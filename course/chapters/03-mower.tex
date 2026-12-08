@@ -364,6 +364,41 @@ swings outwards or inwards in a turn.
   two.
 \end{example}
 
+The front wheels are therefore not parallel in a turn, and a steering is
+built so that they are not. Each wheel turns about its own pivot, through a
+steering arm; a tie rod joins the two arms, and the arms are angled inwards
+so that the four pieces form a trapezoid, not a parallelogram. When the
+steering turns, the trapezoid deforms unevenly and the inner wheel turns
+more than the outer one. A parallelogram would keep the wheels parallel, and
+then their two perpendiculars could not meet the rear axle at the same
+point: at least one front wheel would slide sideways in every turn, wearing
+its tyre and, on a lawn, tearing the grass. A real linkage reproduces the
+angles of Proposition~\ref{prop:ackermann} only approximately, exactly at
+one or two steering angles, which is close enough for the tyres to deform
+slightly instead of sliding.
+
+\begin{proposition}{Bicycle angle from the two wheel angles}{cotmean}
+  Under Ackermann steering,
+  \[
+    \cot\delta = \frac{\cot\delta_\ell + \cot\delta_r}{2}
+    \qquad\text{and}\qquad
+    \cot\delta_r - \cot\delta_\ell = \frac{T}{L}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  By Proposition~\ref{prop:ackermann}, $\cot\delta_\ell = (R - T/2)/L$ and
+  $\cot\delta_r = (R + T/2)/L$, while $\cot\delta = R/L$. Their mean is
+  $R/L$, and their difference is $T/L$.
+\end{proof}
+
+With the values of Example~\ref{ex:fulllock}, $(\cot 49.4° + \cot 33.3°)/2
+= (0.858 + 1.525)/2 = 1.192$ and $\arctan(1/1.192) = 40.0°$. On the machine,
+a sensor measures the angle of one wheel (or of the steering column, which
+sets both); the second relation gives the other wheel's angle, and the first
+the angle $\delta$ of the bicycle model that the planner and the controller
+use.
+
 \section{Exact motion along an arc}
 
 Between two changes of steering, the curvature is constant, and the motion

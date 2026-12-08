@@ -290,7 +290,51 @@ swings outwards or inwards in a turn.
 The word \emph{instantaneous} matters: $C$ stays fixed only while $\kappa$
 does. When the steering turns, $\kappa$ changes, and $C$ slides along the
 line of the rear axle; for $\kappa = 0$ it is at infinity, and the mower
-moves in a straight line.
+moves in a straight line (Figure~\ref{fig:icrslide}).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
+    \def\L{1.2}
+    % the line of the rear axle, extended to the left
+    \draw[black!35] (-5.0,0) -- (1.7,0);
+    \node[black!50, anchor=south east] at (1.7,0.02) {rear axle line};
+    % the mower, heading up the page: x axis up, y axis to the left
+    \draw[black!40, rounded corners=2pt] (-0.47,-0.45) rectangle (0.47,1.55);
+    \foreach \px in {-0.4,0.4}
+      \draw[fill=black!70] (\px-0.06,-0.2) rectangle (\px+0.06,0.2);
+    \draw[thick, black!60] (-0.4,0) -- (0.4,0);
+    \draw[thick, black!60] (0,0) -- (0,\L);
+    \fill (0,0) circle (0.035);
+    \node[below right=-1pt] at (0,0) {$P$};
+    \node[right=2pt] at (0,\L) {$F$};
+    % the virtual front wheel and the centre C for four steering angles
+    \foreach \d/\col/\pos in {15/blue!70!black/north,
+        20/teal!70!black/north, 30/orange!80!black/north,
+        40/red!75!black/north west} {
+      \pgfmathsetmacro{\R}{\L/tan(\d)}
+      \draw[\col, densely dashed] (0,\L) -- (-\R,0);
+      \begin{scope}[shift={(0,\L)}, rotate=\d]
+        \draw[\col, line width=1.8pt] (0,-0.2) -- (0,0.2);
+      \end{scope}
+      \fill[\col] (-\R,0) circle (0.04);
+      \node[\col, anchor=\pos, align=center] at (-\R+0.05,-0.04)
+        {$\delta = \d°$\\$R = \pgfmathprintnumber[fixed, fixed zerofill,
+        precision=2]{\R}$\,m};
+    }
+    \draw[->, blue!70!black] (-4.55,0.3) -- (-5.0,0.3)
+      node[above, pos=0.3] {$\delta \to 0$: $C \to \infty$};
+  \end{tikzpicture}
+  \caption{The instantaneous centre of rotation $C$ for four steering angles
+    $\delta$ of the virtual front wheel (coloured bars at $F$, the middle of
+    the front axle), the mower seen from above and heading up the page. $C$
+    is where the perpendicular to the front wheel through $F$ (dashed) meets
+    the line of the rear axle, at the distance $R = L/\tan\delta$ from $P$.
+    As the steering returns towards straight ahead, $C$ slides away to the
+    left; turning to the right, it would slide along the same line on the
+    other side.}
+  \label{fig:icrslide}
+\end{figure}
 
 \begin{figure}[ht]
   \centering

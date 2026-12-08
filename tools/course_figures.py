@@ -979,9 +979,93 @@ def fig_search_plans():
                   f"{r.time / 60:.2f} min, collisions {r.collisions}", flush=True)
 
 
+# ------------------------------------------------------------ chapter 3 (bis)
+
+def linkage_angle(delta_l, L=1.2, K=0.6, arm=0.15):
+    """Right wheel angle of a steering trapezoid whose arms point at the middle
+    of the rear axle, when the left wheel is turned by delta_l (radians): the
+    tie rod keeps its length (a four-bar linkage). K: distance between the
+    kingpins."""
+    from scipy.optimize import brentq
+    kl, kr = np.array([L, K / 2]), np.array([L, -K / 2])
+    bl, br = math.atan2(-K / 2, -L), math.atan2(K / 2, -L)
+
+    def end(k, b, d):
+        return k + arm * np.array([math.cos(b + d), math.sin(b + d)])
+    rod = np.linalg.norm(end(kl, bl, 0) - end(kr, br, 0))
+    el = end(kl, bl, delta_l)
+    return brentq(lambda d: np.linalg.norm(end(kr, br, d) - el) - rod, -0.5, 1.5)
+
+
+def fig_linkage():
+    """Top view of a steering trapezoid, straight and in a left turn."""
+    L, T, K, arm = 1.2, 0.8, 0.6, 0.15
+    kl, kr = np.array([L, K / 2]), np.array([L, -K / 2])
+    bl, br = math.atan2(-K / 2, -L), math.atan2(K / 2, -L)
+    hub = (T - K) / 2                       # kingpin to wheel centre
+
+    def wheel(ax, k, ang, side, **kw):
+        u = np.array([math.cos(ang), math.sin(ang)])
+        n = np.array([-u[1], u[0]])
+        c = k + side * hub * n
+        pts = [c + 0.2 * u + 0.06 * n, c - 0.2 * u + 0.06 * n,
+               c - 0.2 * u - 0.06 * n, c + 0.2 * u - 0.06 * n]
+        ax.add_patch(plt.Polygon(pts, closed=True, **kw))
+        return c
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.7))
+    dl = math.radians(30.0)
+    dr = linkage_angle(dl, L, K, arm)
+    ideal = math.atan(1 / (1 / math.tan(dl) + K / L))
+    for ax, (al, ar), title in ((axes[0], (0.0, 0.0), "straight"),
+                                (axes[1], (dl, dr), "turning left")):
+        ax.plot([0, 0], [-T / 2, T / 2], color="0.5", lw=3, zorder=1)
+        for y in (-T / 2, T / 2):
+            wheel(ax, np.array([0.0, y - np.sign(y) * hub]), 0.0, np.sign(y),
+                  color="0.25")
+        ax.plot(0, 0, "ko", ms=4)
+        ax.text(-0.05, 0.03, "$P$", ha="right", va="bottom")
+        ax.plot([0, L], [0, 0], color="0.8", lw=1, zorder=0)
+        ax.plot([L, L], [-K / 2, K / 2], color="0.5", lw=3, zorder=1)
+        el = kl + arm * np.array([math.cos(bl + al), math.sin(bl + al)])
+        er = kr + arm * np.array([math.cos(br + ar), math.sin(br + ar)])
+        for k, e, ang, side in ((kl, el, al, 1), (kr, er, ar, -1)):
+            c = wheel(ax, k, ang, side, color="0.25", zorder=2)
+            ax.plot(*zip(k, c), color="0.5", lw=2.5, zorder=1)        # stub axle
+            ax.plot(*zip(k, e), color="#1565c0", lw=3, solid_capstyle="round",
+                    zorder=4)
+        ax.plot(*zip(el, er), color="#c62828", lw=2.5, solid_capstyle="round", zorder=4)
+        ax.plot(*zip(kl, kr), "o", color="k", ms=5, zorder=5)
+        ax.set_title(title)
+        ax.set_aspect("equal")
+        ax.set_xlim(-0.35, 1.75)
+        ax.set_ylim(-0.8, 0.8)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    a = axes[0]
+    for k in (kl, kr):                      # the arms aim at P
+        a.plot([k[0], 0], [k[1], 0], color="#1565c0", lw=0.8, ls="--", zorder=0)
+    mid = kl + 0.5 * arm * np.array([math.cos(bl), math.sin(bl)])
+    lab = dict(fontsize=7, arrowprops=dict(arrowstyle="-", lw=0.6))
+    a.annotate("kingpin", xy=kl, xytext=(1.3, 0.1), **lab)
+    a.annotate("steering arm", xy=mid, xytext=(0.45, 0.62), **lab)
+    a.annotate("tie rod", xy=(el[0], 0.12), xytext=(0.55, -0.68), **lab)
+    a.annotate("front axle", xy=(L, -0.07), xytext=(1.3, -0.66), **lab)
+    a.text(0.03, -0.66, "rear axle", fontsize=7)
+    b = axes[1]
+    wheel(b, kr, ideal, -1, fill=False, ec="#2e7d32", ls="--", lw=1.2, zorder=6)
+    b.text(L + 0.12, K / 2 + 0.3, f"$\\delta_\\ell$ = {math.degrees(dl):.1f}°",
+           fontsize=8)
+    b.text(L - 1.2, -K / 2 - 0.45,
+           f"$\\delta_r$ = {math.degrees(dr):.1f}° (Ackermann: {math.degrees(ideal):.1f}°)",
+           fontsize=8)
+    fig.tight_layout()
+    save(fig, "linkage.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
-              fig_ties, fig_rs_examples, fig_demo],
+              fig_ties, fig_rs_examples, fig_demo, fig_linkage],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],

@@ -195,6 +195,21 @@ Section~\ref{sec:ackermann} comes back to the two real wheels.
     \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
   \]
   ($J$ turns a vector by $+90°$; for example $J u = n$ and $J n = -u$).
+  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,u + b\,n$, where the
+  coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
+  mower is rigid. Only $P$, $u = (\cos\theta, \sin\theta)$ and $n =
+  (-\sin\theta, \cos\theta)$ change with time, and differentiating them
+  gives
+  \[
+    \dot u = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,n
+    = \omega\,J u, \qquad
+    \dot n = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,u
+    = \omega\,J n .
+  \]
+  Hence $v_Q = \dot Q = v_P + a\,\omega\,J u + b\,\omega\,J n = v_P +
+  \omega\,J(a\,u + b\,n) = v_P + \omega\,J(Q - P)$. Relative to $P$, every
+  point turns about $P$: its extra velocity $\omega\,J(Q - P)$ is
+  perpendicular to $Q - P$, of norm $|\omega|\,|Q - P|$.
 
   \emph{Rear wheels.} Their centres are $P \pm \tfrac T2\,n$, so their
   velocities are $v_P \pm \tfrac T2\,\omega\,J n = v_P \mp \tfrac T2\,\omega
@@ -210,7 +225,8 @@ Section~\ref{sec:ackermann} comes back to the two real wheels.
   The wheel points along $\cos\delta\,u + \sin\delta\,n$, so $v_F$ must be
   parallel to it: $(v, \omega L) \parallel (\cos\delta, \sin\delta)$, that
   is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
-  Finally $\kappa = d\theta/ds = \dot\theta / v = \tan\delta / L$.
+  Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
+  \tan\delta / L$ whenever the mower moves ($v \neq 0$).
 \end{proof}
 
 \begin{inwords}

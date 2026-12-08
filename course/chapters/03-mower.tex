@@ -256,14 +256,41 @@ swings outwards or inwards in a turn.
 \end{proposition}
 
 \begin{proof}
-  With $v_P = v\,u$ and $\omega = v\kappa$, the velocity of $C$ is
+  The formula $v_Q = v_P + \omega\,J(Q - P)$ of the proof of
+  Theorem~\ref{thm:bicycle} holds for every point with fixed coordinates
+  $(a, b)$ in the mower frame, even one outside the body of the mower, such
+  as $C$: picture the mower frame as a large rigid sheet carried by the
+  mower. The point $C$ has the coordinates $(0, 1/\kappa)$: it is on the
+  $y$ axis of the mower frame, which is the line of the rear axle.
+
+  \emph{The point $C$ does not move.} By Theorem~\ref{thm:bicycle}, $v_P =
+  v\,u$ and $\omega = \dot\theta = v\kappa$. With $C - P = n/\kappa$ and $J n
+  = -u$,
   \[
-    v_C = v\,u + \omega\,\frac1\kappa\, J n = v\,u - \frac{v\kappa}{\kappa}\,u
-    = 0 .
+    v_C = v_P + \omega\,J(C - P)
+        = v\,u + v\kappa\,\frac1\kappa\,J n
+        = v\,u - v\,u = 0 .
   \]
-  Then for any point $Q$, $v_Q = v_C + \omega J(Q - C) = \omega J(Q - C)$,
-  which is perpendicular to $Q - C$ and of norm $|\omega|\,|Q - C|$.
+
+  \emph{Every point turns about $C$.} Subtracting the formula for $C$ from
+  the formula for $Q$, the terms in $v_P$ cancel and, $J$ being linear,
+  \[
+    v_Q - v_C = \omega\,J(Q - P) - \omega\,J(C - P) = \omega\,J(Q - C),
+  \]
+  so $v_Q = \omega\,J(Q - C)$. The rotation $J$ keeps the length of a vector
+  and turns it by $90°$, so $v_Q$ is perpendicular to $Q - C$ and its norm is
+  $|\omega|\,|Q - C|$: at this instant, $Q$ moves as if on a circle of
+  centre $C$.
+
+  \emph{Where $C$ is.} $C - P = n/\kappa$ has length $1/|\kappa| = R$, and it
+  points along $n$, to the left, when $\kappa > 0$, and to the right when
+  $\kappa < 0$.
 \end{proof}
+
+The word \emph{instantaneous} matters: $C$ stays fixed only while $\kappa$
+does. When the steering turns, $\kappa$ changes, and $C$ slides along the
+line of the rear axle; for $\kappa = 0$ it is at infinity, and the mower
+moves in a straight line.
 
 \begin{figure}[ht]
   \centering
@@ -357,7 +384,8 @@ swings outwards or inwards in a turn.
   In the mower frame, $C = (0, R)$ and the left front wheel is at
   $(L, T/2)$. By Proposition~\ref{prop:icr}, the wheel's centre moves
   perpendicular to $(L, T/2) - C = (L, T/2 - R)$, that is along
-  $(R - T/2, L)$, whose angle with the $x$ axis satisfies
+  $J(L, T/2 - R) = (R - T/2, L)$. To roll without slipping, the wheel must
+  point along this velocity, so its angle with the $x$ axis satisfies
   $\tan\delta_\ell = L/(R - T/2)$. The right wheel, at $(L, -T/2)$, is
   treated the same way with $T/2$ replaced by $-T/2$.
 \end{proof}

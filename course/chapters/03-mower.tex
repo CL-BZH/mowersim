@@ -63,7 +63,8 @@ blades go in a turn, and how much grass they cut per metre.
 \begin{definition}{Mower frame and pose}{pose}
   The \emph{mower frame} has its origin at the middle $P$ of the rear axle,
   its $x$ axis pointing forward and its $y$ axis to the left
-  (Figure~\ref{fig:mower}). The \emph{pose} of the mower is
+  (Figures~\ref{fig:mower} and~\ref{fig:pose}). The \emph{pose} of the
+  mower is
   $q = (x, y, \theta)$: the position of $P$ in the lawn's frame and the
   \emph{heading} $\theta$, the angle from the lawn's $x$ axis to the mower's.
   A point with coordinates $(a, b)$ in the mower frame is, in the lawn's
@@ -74,6 +75,68 @@ blades go in a turn, and how much grass they cut per metre.
     + b \begin{pmatrix} -\sin\theta \\ \cos\theta \end{pmatrix}.
   \]
 \end{definition}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1.55, >=Stealth, font=\small]
+    % a corner of the lawn
+    \fill[green!12] (-0.6,-0.45) -- (7.4,-0.45) -- (7.4,4.6) -- (-0.6,4.6)
+      -- cycle;
+    \draw[green!45!black, thick] (7.4,-0.45) -- (-0.6,-0.45) -- (-0.6,4.6);
+    \node[green!40!black, anchor=north east] at (7.35,4.55) {lawn};
+    % lawn frame
+    \draw[->, thick] (0,0) -- (7.0,0) node[below] {$x$};
+    \draw[->, thick] (0,0) -- (0,4.3) node[left] {$y$};
+    \fill (0,0) circle (0.04);
+    \node[below left] at (0,0) {$O$};
+    % the mower at the pose (x, y, theta) = (2.6, 1.4, 30 deg)
+    \coordinate (P) at (2.6,1.4);
+    \begin{scope}[shift={(P)}, rotate=30]
+      \draw[fill=orange!30, draw=orange!60!black] (-0.45,-0.475)
+        rectangle (1.55,0.475);
+      \foreach \px/\py in {0/0.4, 0/-0.4, 1.2/0.4, 1.2/-0.4}
+        \draw[fill=black!80] (\px-0.2,\py-0.075) rectangle
+          (\px+0.2,\py+0.075);
+      \draw[fill=black!20, draw=black!60] (0.27,-0.515) rectangle
+        (0.83,0.515);
+      \foreach \py in {0.235,-0.235}
+        \draw[fill=white, draw=black!70] (0.55,\py) circle (0.25);
+      % mower frame
+      \draw[->, very thick, blue!70!black] (0,0) -- (2.9,0)
+        node[above right=-2pt] {$x$, along $u$};
+      \draw[->, very thick, blue!70!black] (0,0) -- (0,1.9)
+        node[above left=-2pt] {$y$, along $n$};
+      % a point (a, b) of the mower frame
+      \coordinate (A) at (2.2,0);
+      \coordinate (M) at (2.2,1.15);
+      \draw[densely dashed, red!70!black] (A) -- (M);
+      \draw[densely dashed, red!70!black] (0,1.15) -- (M);
+      \fill[red!70!black] (M) circle (0.045);
+      \node[red!70!black, above right=-1pt] at (M) {$(a, b)$};
+      \node[red!70!black, above=1pt] at (1.1,1.15) {$a$};
+      \node[red!70!black, right=1pt] at (2.2,0.58) {$b$};
+    \end{scope}
+    % heading
+    \draw[densely dotted] (P) -- ++(2.0,0);
+    \draw[->] ($(P)+(1.55,0)$) arc[start angle=0, end angle=30,
+      radius=1.55];
+    \node at ($(P)+(15:1.8)$) {$\theta$};
+    % position of P
+    \draw[densely dotted] (P) -- (2.6,0) node[below] {$x$};
+    \draw[densely dotted] (P) -- (0,1.4) node[left] {$y$};
+    \fill (P) circle (0.045);
+    \node[below left=-1pt] at (P) {$P$};
+    \draw[->, black!60] (0,0) -- (P);
+  \end{tikzpicture}
+  \caption{The lawn's frame (black, origin $O$) and the mower frame (blue,
+    origin $P$, the middle of the rear axle). The pose $(x, y, \theta)$ is
+    the position of $P$ in the lawn's frame and the heading $\theta$, the
+    angle from the lawn's $x$ axis to the mower's. A point with coordinates
+    $(a, b)$ in the mower frame (red) lies at $a$ along the forward vector
+    $u$ and $b$ along the left vector $n$ from $P$; its position in the
+    lawn's frame is that of $P$ plus $a\,u + b\,n$.}
+  \label{fig:pose}
+\end{figure}
 
 The vectors $u = (\cos\theta, \sin\theta)$ (forward) and
 $n = (-\sin\theta, \cos\theta)$ (to the left) are used throughout. The

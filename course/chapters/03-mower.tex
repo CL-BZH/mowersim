@@ -315,6 +315,40 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   the \emph{curvature} of the path of $P$.
 \end{theorem}
 
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
+    \def\t{35}
+    \draw[->] (-1.3,0) -- (1.5,0) node[below] {$x$};
+    \draw[->] (0,-0.4) -- (0,1.4) node[left] {$y$};
+    \draw[black!35] (0,0) circle (1);
+    % u and n at theta, u a little later (dotted)
+    \draw[->, densely dotted, blue!50] (0,0) -- (\t+18:1);
+    \draw[->, very thick, blue!70!black] (0,0) -- (\t:1)
+      node[right=1pt] {$u$};
+    \draw[->, very thick, blue!70!black] (0,0) -- (\t+90:1)
+      node[above left=-1pt] {$n$};
+    % their derivatives, tangent to the circle
+    \draw[->, thick, red!70!black] (\t:1) -- ++(\t+90:0.5)
+      node[above right=-2pt] {$\dot u = \omega\,n$};
+    \draw[->, thick, red!70!black] (\t+90:1) -- ++(\t+180:0.5)
+      node[left] {$\dot n = -\omega\,u$};
+    % the angle theta
+    \draw[->] (0.3,0) arc[start angle=0, end angle=\t, radius=0.3];
+    \node at (\t/2:0.45) {$\theta$};
+    \draw[black!50] (\t:0.12) -- ($(\t:0.12)+(\t+90:0.12)$)
+      -- (\t+90:0.12);
+  \end{tikzpicture}
+  \caption{The unit vectors $u = (\cos\theta, \sin\theta)$ and
+    $n = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
+    the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $u$ a
+    moment later), so their velocities are tangent to the circle, of length
+    $|\omega|$: $\dot u = \omega\,n$ and $\dot n = -\omega\,u$. A vector
+    of fixed length turning at the rate $\omega$ has the derivative
+    $\omega\,J$ times itself, $J$ being the rotation by $+90°$.}
+  \label{fig:rotunit}
+\end{figure}
+
 \begin{proof}
   The mower is a rigid body turning at the angular rate $\omega =
   \dot\theta$. The velocity of any of its points $Q$ is therefore
@@ -327,7 +361,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
   mower is rigid. Only $P$, $u = (\cos\theta, \sin\theta)$ and $n =
   (-\sin\theta, \cos\theta)$ change with time, and differentiating them
-  gives
+  gives (Figure~\ref{fig:rotunit})
   \[
     \dot u = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,n
     = \omega\,J u, \qquad
@@ -337,7 +371,8 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   Hence $v_Q = \dot Q = v_P + a\,\omega\,J u + b\,\omega\,J n = v_P +
   \omega\,J(a\,u + b\,n) = v_P + \omega\,J(Q - P)$.
 
-  The two terms have a simple meaning. The first, $v_P$, is the same for
+  The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
+  first, $v_P$, is the same for
   every point: alone, it would move the whole mower without turning it (a
   translation). The second, $\omega\,J(Q - P)$, is the velocity that $Q$
   would have if $P$ stayed still and the mower turned about $P$ at the rate
@@ -377,6 +412,83 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   constant steering angle gives a circle; driving faster only goes around it
   sooner.
 \end{inwords}
+
+\begin{figure}[ht]
+  \centering
+  \def\body{%
+    \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
+      rectangle (1.6,0.55);
+    \draw[black!50] (0,0) -- (1.2,0);
+    \fill (0,0) circle (0.035) node[below left=-1pt] {$P$};}
+  \def\pts{1.2/0, 1.6/0.55, -0.45/-0.55, 0/0.55, 1.6/-0.55}
+  \def\v{0.6}\def\w{0.4}
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
+    }
+    \draw[->, thick, black!60] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(a) $v_P$: translation};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!50] (0,0) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, blue!70!black] (\a,\b) -- ++(-\w*\b,\w*\a);
+    }
+    \draw[->] (0.3,0) arc[start angle=0, end angle=60, radius=0.3];
+    \node at (0.42,0.3) {$\omega$};
+    \node[anchor=north] at (0.6,-0.85) {(b) $\omega\,J(Q - P)$: rotation
+      about $P$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \pgfmathsetmacro{\R}{\v/\w}
+    \fill[black!60] (0,\R) circle (0.035) node[left] {$C$};
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!35] (0,\R) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, red!70!black] (\a,\b) -- ++(\v-\w*\b,\w*\a);
+    }
+    \draw[densely dotted, black!35] (0,\R) -- (0,0);
+    \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(c) $v_Q$: the sum};
+  \end{tikzpicture}
+  \caption{The velocity $v_Q = v_P + \omega\,J(Q - P)$ of a few points $Q$ of
+    the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
+    units). (a) The part $v_P$ is the same for all points: alone, it slides
+    the mower without turning it. (b) The part $\omega\,J(Q - P)$ is
+    perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
+    its length: alone, it turns the mower about $P$, which does not move.
+    (c) The sum. The velocity of $P$ is along the mower, as the rear wheels
+    require; the velocities of the other points are not. All of them are
+    perpendicular to the line to the point $C$, at the distance
+    $v/\omega = 1.5$ from $P$ on the line of the rear axle: at this instant,
+    the mower turns about $C$ (Proposition~\ref{prop:icr}).}
+  \label{fig:rigidvel}
+\end{figure}
+
+\begin{aside}{Exact, not approximate}
+  The formula $v_Q = v_P + \omega\,J(Q - P)$ is exact: it is a statement
+  about velocities, that is about derivatives, and holds at every instant.
+  What is \emph{instantaneous} is the decomposition itself: $v_P$ and
+  $\omega$ change with time, so the translation and the rotation of one
+  instant are not those of the next. An approximation appears only when a
+  velocity is used over a finite time step $\Delta t$, as in
+  $Q(t + \Delta t) \approx Q(t) + \Delta t\, v_Q(t)$: the point actually
+  moves along a curve, not along its tangent, and the error is proportional
+  to $\Delta t^2$. For a constant steering angle,
+  Section~\ref{sec:arc} avoids this error by integrating the motion exactly.
+
+  A finite move from one pose to another is also, exactly, a rotation and a
+  translation: turn the mower by $\Delta\theta$ about $P$, then slide it so
+  that $P$ reaches its new place. When $\Delta\theta \neq 0$ it is even a
+  single rotation, about a fixed point of the plane (Chasles' theorem).
+  But this rotation only says where the mower ends, not how it got there:
+  the path between the two poses is given by the bicycle model.
+\end{aside}
 
 This is why the pose is the position of the middle of the rear axle: it is
 the only point of the mower whose path is always tangent to the heading, and
@@ -660,6 +772,7 @@ the angle $\delta$ of the bicycle model that the planner and the controller
 use.
 
 \section{Exact motion along an arc}
+\label{sec:arc}
 
 Between two changes of steering, the curvature is constant, and the motion
 can be computed exactly.

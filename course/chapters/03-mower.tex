@@ -228,6 +228,75 @@ applied to the rear and front wheels, gives the whole motion model. The real
 mower has two front wheels; the model first replaces them by one virtual
 wheel in the middle of the front axle (a ``bicycle''), and
 Section~\ref{sec:ackermann} comes back to the two real wheels.
+Figure~\ref{fig:bicycle} shows the quantities involved.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+    \def\L{1.2}\def\T{0.8}\def\d{30}
+    \pgfmathsetmacro{\R}{\L/tan(\d)}
+    \pgfmathsetmacro{\dl}{atan(\L/(\R-\T/2))}
+    \pgfmathsetmacro{\dr}{atan(\L/(\R+\T/2))}
+    % body and axles
+    \draw[black!30, fill=orange!8, rounded corners=2pt] (-0.45,-0.6)
+      rectangle (1.6,0.6);
+    \draw[black!60] (0,-\T/2) -- (0,\T/2);
+    \draw[black!25] (\L,-\T/2) -- (\L,\T/2);
+    \foreach \y in {\T/2,-\T/2}
+      \draw[fill=black!80] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
+    % the real front wheels (grey) and the virtual one (black)
+    \begin{scope}[shift={(\L,\T/2)}, rotate=\dl]
+      \draw[fill=black!20, draw=black!35] (-0.18,-0.05) rectangle
+        (0.18,0.05);
+    \end{scope}
+    \begin{scope}[shift={(\L,-\T/2)}, rotate=\dr]
+      \draw[fill=black!20, draw=black!35] (-0.18,-0.05) rectangle
+        (0.18,0.05);
+    \end{scope}
+    \draw[thick] (0,0) -- (\L,0);
+    \begin{scope}[shift={(\L,0)}, rotate=\d]
+      \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
+    \end{scope}
+    % path of P: a circle of radius R tangent to u at P
+    \draw[green!50!black, thick] (0,\R) ++(-110:\R)
+      arc[start angle=-110, end angle=-58, radius=\R];
+    \node[green!40!black, anchor=east, align=right] at (-0.74,0.16)
+      {path of $P$,\\curvature\\$\kappa = \tan\delta/L$};
+    % the x axis of the mower frame and the steering angle
+    \draw[densely dotted] (0,0) -- (2.15,0) node[right] {$u$};
+    \draw (\L+0.42,0) arc[start angle=0, end angle=\d, radius=0.42];
+    \node at ($(\L,0)+(\d/2:0.55)$) {$\delta$};
+    % the left vector n
+    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above] {$n$};
+    % velocities
+    \draw[->, very thick, red!70!black] (0,0) -- (0.6,0)
+      node[pos=0.55, below=2pt] {$v_P = v\,u$};
+    \draw[densely dashed, red!70!black] (\L,0) -- ++(0.69,0)
+      node[pos=0.75, below=1pt] {$v\,u$};
+    \draw[densely dashed, red!70!black] (\L+0.69,0) -- ++(0,0.4)
+      node[midway, right] {$\omega L\,n$};
+    \draw[->, very thick, red!70!black] (\L,0) -- ++(\d:0.8)
+      node[above] {$v_F$};
+    % points and the wheelbase
+    \fill (0,0) circle (0.03) node[below left=-1pt] {$P$};
+    \fill (\L,0) circle (0.03);
+    \node at ($(\L,0)+(0.0,-0.15)$) {$F$};
+    \draw[decorate, decoration={brace, amplitude=4pt}]
+      (0,0.68) -- node[above=4pt] {$L$} (\L,0.68);
+  \end{tikzpicture}
+  \caption{The bicycle model, in the mower frame (heading to the right). The
+    rear wheels (black, at $\pm T/2$ from $P$) point along $u$; the two real
+    front wheels (grey) are replaced by one virtual wheel at the middle $F$
+    of the front axle (black), steered by the angle $\delta$ and at the
+    distance $L$ (the wheelbase) from $P$. Rolling without slipping, $P$
+    moves along $u$, at the velocity $v_P = v\,u$, and $F$ moves along its
+    wheel. The velocity of $F$ is $v_F = v\,u + \omega L\,n$ (the velocity of
+    $P$, plus the turn of $F$ about $P$ at the rate $\omega$); it points
+    along the wheel only if $\omega L / v = \tan\delta$. The path of $P$
+    (green) is tangent to $u$ and bends with the curvature
+    $\kappa = \tan\delta / L$. Drawn for $\delta = 30°$.}
+  \label{fig:bicycle}
+\end{figure}
 
 \begin{theorem}{Kinematic bicycle model}{bicycle}
   Let $v$ be the signed speed of $P$ (negative in reverse) and $\delta$ the
@@ -277,7 +346,8 @@ Section~\ref{sec:ackermann} comes back to the two real wheels.
   has none either, so $v_P$ has none: $v_P = v\,u$. This is
   $\dot x = v\cos\theta$, $\dot y = v\sin\theta$.
 
-  \emph{Front wheel.} Its centre is $F = P + L\,u$, with velocity
+  \emph{Front wheel.} Its centre is $F = P + L\,u$
+  (Figure~\ref{fig:bicycle}), with velocity
   \[
     v_F = v\,u + \omega L\, J u = v\,u + \omega L\, n .
   \]
@@ -462,7 +532,8 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
       \node at (0.6,1.75) {two front wheels (Ackermann)};
     \end{scope}
   \end{tikzpicture}
-  \caption{Left: the bicycle model at full lock ($\delta = 40°$). The rear
+  \caption{Left: the bicycle model of Figure~\ref{fig:bicycle} at full
+    lock ($\delta = 40°$). The rear
     wheel rolls along the body, so the centre of rotation $C$ is on the line
     of the rear axle; the front wheel rolls along its own direction, so $C$
     is also on the perpendicular to it through $F$. The angle at $C$ between

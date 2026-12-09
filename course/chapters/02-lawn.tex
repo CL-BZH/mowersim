@@ -213,13 +213,30 @@ code uses the crossing rule as implemented in Matplotlib
 Measuring which part of the lawn has been cut means intersecting the lawn
 with the area swept by the blades, a shape bounded by thousands of arcs.
 Rather than computing with these shapes exactly, the code covers the plane
-with small square cells and works cell by cell.
+with small square cells and works cell by cell
+(Figure~\ref{fig:raster}).
 
 \begin{definition}{Raster}{raster}
   A \emph{raster} of resolution $h$ is a grid of square cells of side $h$. A
   cell is a \emph{lawn cell} if its centre is in $\Omega$. The \emph{raster
   area} of the lawn is $h^2$ times the number of lawn cells.
 \end{definition}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/raster}
+  \caption{The raster. (a) The left end of the garden of
+    Figure~\ref{fig:lawns} with \SI{25}{\centi\metre} cells (much coarser than
+    the \SI{5}{\centi\metre} used in practice, to make them visible): dark
+    green cells have their centre on the lawn. (b) and (c) The area cut by a
+    \SI{2}{\metre} straight pass of the mower, measured with
+    \SI{10}{\centi\metre} cells; black lines: the exact edges of the cut band.
+    Green: cut, red: not cut. When the edges run along the grid (b), every
+    cell along an edge is wrong in the same direction and the error adds up
+    (\SI{2.42}{\metre\squared} measured for \SI{2.33}{\metre\squared}); at
+    17° (c), the errors cancel (\SI{2.32}{\metre\squared}).}
+  \label{fig:raster}
+\end{figure}
 
 The default resolution is $h = \SI{5}{\centi\metre}$: a cell is about the
 size of a grass tuft. A blade cuts a cell when the cell's centre is within
@@ -238,8 +255,8 @@ the disc contains 81 centres, 12 of them exactly on its circle; on a cell
 corner, 80; at the middle of a side of a cell, 78; at other positions, as
 few as 74. In one dimension, the same happens to a segment of length
 $2r = 10\,h$ on a row of points $h$ apart: it contains 10 of them, or 11
-when its two ends fall exactly on points. (This is far from the border; near it, only
-lawn cells count.)
+when its two ends fall exactly on points. (This is far from the border;
+near it, only lawn cells count.)
 
 \begin{figure}[ht]
   \centering
@@ -253,30 +270,168 @@ lawn cells count.)
     average over all positions, the count is the area of the disc in cells,
     78.5.}
   \label{fig:disccells}
-\end{figure} The two blades, $d = \SI{0.47}{\metre}$ apart, overlap on a
-thin lens of area
-\[
-  2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2}
-  = 0.125 \arccos 0.94 - 0.235\sqrt{0.0291}
-  \approx \SI{0.0034}{\metre\squared},
-\]
-about 1.4 cells, so the whole deck covers $2 \times 78.5 - 1.4 \approx 156$
-cells at once (between 149 and 160, depending on the position).
+\end{figure}
+
+The deck has two blades, with their axes $d = \SI{0.47}{\metre}$ apart.
+Since $d < 2r$, their discs overlap, on the lens-shaped region of
+Figure~\ref{fig:lens}.
+
+\begin{proposition}{Overlap of two discs}{lens}
+  Two discs of radius $r$ whose centres are at distance $d < 2r$ overlap on
+  a lens of area
+  \[
+    2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2} .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Let $O_1$ and $O_2$ be the centres, and $P$ and $P'$ the two points where
+  the circles cross. Both are at distance $r$ from $O_1$ and from $O_2$, so
+  they lie on the perpendicular bisector of $O_1O_2$: the chord $PP'$ is
+  perpendicular to $O_1O_2$ and meets it at its midpoint $M$, at distance
+  $d/2$ from each centre. The chord cuts the lens into two circular
+  segments, equal by symmetry: the part of the disc of centre $O_1$ beyond
+  the chord, on the side of $O_2$, and the part of the disc of centre $O_2$
+  beyond the chord, on the side of $O_1$.
+
+  The first segment is the sector $O_1PP'$ minus the triangle $O_1PP'$.
+  In the right triangle $O_1MP$, the hypotenuse is $O_1P = r$ and the side
+  next to its angle $\alpha$ at $O_1$ is $O_1M = d/2$, so
+  \[
+    \cos\alpha = \frac{d/2}{r} = \frac{d}{2r},
+    \qquad
+    MP = \sqrt{r^2 - \frac{d^2}{4}} = \frac12\sqrt{4r^2 - d^2} .
+  \]
+  The sector has angle $2\alpha$, so its area is the fraction
+  $2\alpha/(2\pi)$ of the disc: $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
+  The triangle has base $PP' = 2\,MP$ and height $O_1M = d/2$, so its area
+  is
+  \[
+    \frac12 \times 2\,MP \times \frac d2
+    = \frac d2 \times \frac12\sqrt{4r^2 - d^2}
+    = \frac d4\sqrt{4r^2 - d^2} .
+  \]
+  The segment has area $r^2\alpha - \frac d4\sqrt{4r^2 - d^2}$, and the
+  lens, made of two such segments, has area
+  \[
+    2r^2\alpha - \frac d2\sqrt{4r^2 - d^2}
+    = 2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2} .
+  \]
+\end{proof}
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\textwidth]{figures/raster}
-  \caption{The raster. (a) The left end of the garden of
-    Figure~\ref{fig:lawns} with \SI{25}{\centi\metre} cells (much coarser than
-    the \SI{5}{\centi\metre} used in practice, to make them visible): dark
-    green cells have their centre on the lawn. (b) and (c) The area cut by a
-    \SI{2}{\metre} straight pass of the mower, measured with
-    \SI{10}{\centi\metre} cells; black lines: the exact edges of the cut band.
-    Green: cut, red: not cut. When the edges run along the grid (b), every
-    cell along an edge is wrong in the same direction and the error adds up
-    (\SI{2.42}{\metre\squared} measured for \SI{2.33}{\metre\squared}); at
-    17° (c), the errors cancel (\SI{2.32}{\metre\squared}).}
-  \label{fig:raster}
+  \begin{tikzpicture}[scale=2]
+    % drawn with d = 1.2 r instead of 1.88 r, so that the lens is visible
+    \def\r{1.5}\def\d{1.8}
+    \pgfmathsetmacro{\h}{sqrt(\r*\r-\d*\d/4)}
+    \pgfmathsetmacro{\a}{acos(\d/(2*\r))}
+    \begin{scope}
+      \clip (0,0) circle (\r);
+      \fill[green!35] (\d,0) circle (\r);
+    \end{scope}
+    \fill[orange!45] (0,0) -- (\d/2,\h) -- (\d/2,-\h) -- cycle;
+    \draw[blue!70!black, thick] (0,0) circle (\r) (\d,0) circle (\r);
+    \draw (\d/2,\h) -- (\d/2,-\h);
+    \draw[dashed] (0,0) -- (\d,0);
+    \draw (0,0) -- (\d/2,\h) node[midway, above left=-1pt] {$r$};
+    \node[fill=white, inner sep=0.5pt] at (0.5,-0.13) {$d/2$};
+    \draw (0,0) -- (\d/2,-\h);
+    \draw (0.45,0) arc[start angle=0, end angle=\a, radius=0.45];
+    \node at ({0.6*cos(\a/2)},{0.6*sin(\a/2)}) {$\alpha$};
+    \fill (0,0) circle (0.03) node[left] {$O_1$};
+    \fill (\d,0) circle (0.03) node[right] {$O_2$};
+    \fill (\d/2,0) circle (0.03) node[above right=-1pt] {$M$};
+    \fill (\d/2,\h) circle (0.03) node[above] {$P$};
+    \fill (\d/2,-\h) circle (0.03) node[below] {$P'$};
+    \draw[<->] (0,-0.25) -- (\d/2,-0.25);
+  \end{tikzpicture}
+  \caption{The overlap of two discs of radius $r$ whose centres $O_1$ and
+    $O_2$ are $d$ apart (drawn with $d = 1.2\,r$; for the two blades,
+    $d = 1.88\,r$ and the lens is much thinner). The circles cross at $P$
+    and $P'$; the chord $PP'$ meets $O_1O_2$ at its midpoint $M$ and cuts
+    the lens (green) into two equal circular segments. The segment on the
+    right of the chord is the sector $O_1PP'$ of angle $2\alpha$ (orange and
+    green) minus the triangle $O_1PP'$ (orange), with
+    $\cos\alpha = (d/2)/r$.}
+  \label{fig:lens}
+\end{figure}
+
+For the blades, $r = \SI{0.25}{\metre}$ and $d = \SI{0.47}{\metre}$, so
+$d/(2r) = 0.94$, $2r^2 = 0.125$, $d/2 = 0.235$ and $4r^2 - d^2 = 0.0291$:
+\[
+  \begin{aligned}
+    2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2}
+    &= 0.125 \arccos 0.94 - 0.235\sqrt{0.0291} \\
+    &\approx 0.04352 - 0.04009
+    \approx \SI{0.0034}{\metre\squared},
+  \end{aligned}
+\]
+that is $0.0034/0.05^2 \approx 1.4$ cells. The whole deck covers
+$2 \times 78.5 - 1.4 \approx 156$ cells at once (between 149 and 160,
+depending on the position).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    \def\e{0.9}
+    % (a) one segment
+    \begin{scope}
+      \fill[blue!10] (0,-\e) rectangle (4,\e);
+      \fill[orange!30] (0,\e) arc[start angle=90, end angle=270, radius=\e]
+        -- cycle;
+      \fill[orange!30] (4,-\e) arc[start angle=-90, end angle=90,
+        radius=\e] -- cycle;
+      \draw[blue!70!black] (0,\e) -- (4,\e) arc[start angle=90,
+        end angle=-90, radius=\e] -- (0,-\e) arc[start angle=270,
+        end angle=90, radius=\e];
+      \draw[dotted] (0,-\e) -- (0,\e) (4,-\e) -- (4,\e);
+      \draw[very thick] (0,0) -- (4,0);
+      \fill (0,0) circle (0.05) (4,0) circle (0.05);
+      \draw[<->] (0,-\e-0.3) -- (4,-\e-0.3) node[midway, below] {$\ell_i$};
+      \draw[<->] (1,0) -- (1,\e) node[midway, right] {$\varepsilon$};
+      \draw[<->] (4,0) -- ({4+\e*cos(30)},{\e*sin(30)})
+        node[midway, below right=-2pt] {$\varepsilon$};
+      % a cell of side h = eps / sqrt 2 that meets the segment
+      \pgfmathsetmacro{\hh}{\e/sqrt(2)}
+      \draw[green!50!black, thick] (2.5,-0.2) rectangle ++(\hh,\hh);
+      \draw[green!50!black, dashed] (2.5,-0.2) -- ++(\hh,\hh);
+      \node at (2,-2) {(a)};
+    \end{scope}
+    % (b) two consecutive segments
+    \begin{scope}[xshift=7cm]
+      \coordinate (A) at (0,0);
+      \coordinate (B) at (2.6,0);
+      \coordinate (C) at ({2.6+2.2*cos(50)},{2.2*sin(50)});
+      \fill[blue!15, opacity=0.8] (0,\e) -- (2.6,\e) arc[start angle=90,
+        end angle=-90, radius=\e] -- (0,-\e) arc[start angle=270,
+        end angle=90, radius=\e] -- cycle;
+      \begin{scope}[shift={(B)}, rotate=50]
+        \fill[orange!30, opacity=0.8] (0,\e) -- (2.2,\e) arc[start angle=90,
+          end angle=-90, radius=\e] -- (0,-\e) arc[start angle=270,
+          end angle=90, radius=\e] -- cycle;
+        \draw[orange!70!black] (0,\e) -- (2.2,\e) arc[start angle=90,
+          end angle=-90, radius=\e] -- (0,-\e) arc[start angle=270,
+          end angle=90, radius=\e] -- cycle;
+      \end{scope}
+      \draw[blue!70!black] (0,\e) -- (2.6,\e) arc[start angle=90,
+        end angle=-90, radius=\e] -- (0,-\e) arc[start angle=270,
+        end angle=90, radius=\e] -- cycle;
+      \draw[very thick] (A) -- (B) -- (C);
+      \fill (A) circle (0.05) (B) circle (0.05) (C) circle (0.05);
+      \node at (1.4,-2) {(b)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{(a) The points within distance $\varepsilon$ of a segment of
+    length $\ell_i$ (thick) form a stadium: a rectangle
+    $\ell_i \times 2\varepsilon$ (blue) and two half-discs of radius
+    $\varepsilon$ around the ends (orange), of total area
+    $2\varepsilon\,\ell_i + \pi\varepsilon^2$. With
+    $\varepsilon = \sqrt2\,h$, the diagonal of a cell (green), any cell that
+    meets the segment lies in the stadium. (b) Two consecutive segments of
+    the boundary: their stadiums overlap around the common vertex, so the
+    area of their union is less than the sum of their areas.}
+  \label{fig:stadium}
 \end{figure}
 
 \begin{theorem}{Error of the raster area}{rastererror}
@@ -306,11 +461,27 @@ cells at once (between 149 and 160, depending on the position).
   $\sqrt2\,h$, so all its points are within distance $\varepsilon =
   \sqrt2\,h$ of the boundary. The cells are disjoint, so their total area is
   at most the area of the set $T_\varepsilon$ of points within distance
-  $\varepsilon$ of the boundary. For one segment of length $\ell_i$, this set
-  is a rectangle $\ell_i \times 2\varepsilon$ with two half-discs of radius
-  $\varepsilon$ at its ends, of area $2\varepsilon\,\ell_i +
-  \pi\varepsilon^2$. The set $T_\varepsilon$ is the union of these $n$ sets,
-  so
+  $\varepsilon$ of the boundary.
+
+  Number the segments of the boundary $1, \dots, n$, the border and all the
+  holes together, as in the statement (for the garden of
+  Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
+  let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +
+  \ell_n = \ell$. The points within distance $\varepsilon$ of segment $i$
+  form a \emph{stadium} (Figure~\ref{fig:stadium}): the points whose
+  closest point on the segment is inside it form a rectangle
+  $\ell_i \times 2\varepsilon$, with $\varepsilon$ on each side; those
+  whose closest point is an end form a half-disc of radius $\varepsilon$
+  around that end. Its area is
+  \[
+    \ell_i \times 2\varepsilon + 2 \times \frac{\pi\varepsilon^2}{2}
+    = 2\varepsilon\,\ell_i + \pi\varepsilon^2 .
+  \]
+  A point is within distance $\varepsilon$ of the boundary if and only if
+  it is within distance $\varepsilon$ of one of its segments, so
+  $T_\varepsilon$ is the union of these $n$ stadiums. The area of a union is
+  at most the sum of the areas (it is smaller when the sets overlap, as
+  consecutive stadiums do around their common vertex), so
   \[
     \operatorname{area}(T_\varepsilon)
     \le \sum_{i=1}^n \bigl(2\varepsilon\,\ell_i + \pi \varepsilon^2\bigr)

@@ -70,8 +70,8 @@ def fig_raster():
     ax.set_ylim(7, 13)
     ax.set_xticks(np.arange(0, 6.01, 1))
     ax.set_aspect("equal")
-    ax.set_title(f"(a) a cell is lawn if its centre is\n"
-                 f"(cells of {res * 100:.0f} cm for visibility)")
+    ax.set_title(f"(a) lawn cells: centre on the lawn\n"
+                 f"({res * 100:.0f} cm cells, for visibility)", fontsize=8)
     # (b), (c) a straight band on the grid: aligned and at 17 degrees
     for ax, deg, tag in ((axes[1], 0, "(b)"), (axes[2], 17, "(c)")):
         res = 0.1
@@ -89,7 +89,8 @@ def fig_raster():
         ax.set_ylim(-1, 1.6)
         band = M.cutting_width * 2.0
         ax.set_title(f"{tag} band at {deg}°, {res * 100:.0f} cm cells\n"
-                     f"cut area {result.cut_area:.2f} m² (exact {band + 0.389:.2f} m²)")
+                     f"cut {result.cut_area:.2f} m², exact {band + 0.389:.2f} m²",
+                     fontsize=8)
         ax.tick_params(labelsize=7)
     save(fig, "raster.pdf")
 

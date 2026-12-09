@@ -180,11 +180,13 @@ area to mow is simply the sum of all signed areas:
   By the Jordan curve theorem (stated below), the boundary of $P$ separates
   the plane into two regions, the inside (bounded) and the outside
   (unbounded), and the two sides of an edge, near any of its points other
-  than the vertices, lie in different regions. Follow the ray from far away
-  towards $q$. Far enough, the ray is outside $P$, since $P$ is bounded. Each
-  time it crosses an edge (and not at a vertex), it passes from one region to
-  the other; between two crossings it stays in the same region. So after an
-  even number of crossings it is outside, and after an odd number inside.
+  than the vertices, lie in different regions. Walk along the ray from $q$
+  outwards. Each time it crosses an edge (and not at a vertex), it passes
+  from one region to the other; between two crossings it stays in the same
+  region. Far enough, the ray is outside $P$, since $P$ is bounded. So it
+  ends outside after an even number of switches if it started outside, and
+  after an odd number if it started inside: $q$ is inside if and only if the
+  number of crossings is odd.
 \end{proof}
 
 \paragraph{The Jordan curve theorem.}

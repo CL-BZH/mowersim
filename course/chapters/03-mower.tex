@@ -78,7 +78,8 @@ blades go in a turn, and how much grass they cut per metre.
 
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=1.55, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.98, >=Stealth, font=\small, baseline=(base)]
+    \coordinate (base) at (0,-1.0);
     % a corner of the lawn
     \fill[green!12] (-0.6,-0.45) -- (7.4,-0.45) -- (7.4,4.6) -- (-0.6,4.6)
       -- cycle;
@@ -105,7 +106,7 @@ blades go in a turn, and how much grass they cut per metre.
       \draw[->, very thick, blue!70!black] (0,0) -- (2.9,0)
         node[above right=-2pt] {$x$, along $u$};
       \draw[->, very thick, blue!70!black] (0,0) -- (0,1.9)
-        node[above left=-2pt] {$y$, along $n$};
+        node[above] {$y$, along $n$};
       % a point (a, b) of the mower frame
       \coordinate (A) at (2.2,0);
       \coordinate (M) at (2.2,1.15);
@@ -117,24 +118,82 @@ blades go in a turn, and how much grass they cut per metre.
       \node[red!70!black, right=1pt] at (2.2,0.58) {$b$};
     \end{scope}
     % heading
-    \draw[densely dotted] (P) -- ++(2.0,0);
-    \draw[->] ($(P)+(1.55,0)$) arc[start angle=0, end angle=30,
-      radius=1.55];
-    \node at ($(P)+(15:1.8)$) {$\theta$};
+    \draw[densely dotted] (P) -- ++(2.4,0);
+    \draw[->] ($(P)+(2.0,0)$) arc[start angle=0, end angle=30,
+      radius=2.0];
+    \node at ($(P)+(15:2.22)$) {$\theta$};
     % position of P
     \draw[densely dotted] (P) -- (2.6,0) node[below] {$x$};
     \draw[densely dotted] (P) -- (0,1.4) node[left] {$y$};
     \fill (P) circle (0.045);
-    \node[below left=-1pt] at (P) {$P$};
+    \draw[black!70] (P) -- (2.12,0.82) node[below left=-2pt] {$P$};
     \draw[->, black!60] (0,0) -- (P);
+    \node at (3.4,-1.0) {(a)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small, baseline=(base)]
+    % the same geometry, without the mower: theta = 30 deg, a = 3, b = 1.6
+    \coordinate (base) at (0,-1.38);
+    \coordinate (P) at (0,0);
+    \coordinate (A) at (2.598,1.5);      % P + a u
+    \coordinate (M) at (1.798,2.886);    % P + a u + b n
+    \coordinate (H) at (2.598,0);        % foot of A
+    \coordinate (K) at (2.598,2.886);    % corner of the triangle at A
+    % right triangles (legs in grey)
+    \draw[black!45] (P) -- (H) -- (A);
+    \draw[black!45] (A) -- (K) -- (M);
+    \draw[black!45] (H) ++(-0.12,0) -- ++(0,0.12) -- ++(0.12,0);
+    \draw[black!45] (K) ++(-0.12,0) -- ++(0,-0.12) -- ++(0.12,0);
+    % mower axes and the two vectors
+    \draw[densely dotted] (P) -- (3.3,0);
+    \draw[->, very thick, blue!70!black] (P) -- (30:0.75)
+      node[above left=-1pt] {$u$};
+    \draw[->, very thick, blue!70!black] (P) -- (120:0.75)
+      node[left] {$n$};
+    \draw[->, thick, red!70!black] (P) -- (A)
+      node[midway, above left=-1pt] {$a$};
+    \draw[->, thick, red!70!black] (A) -- (M)
+      node[midway, below left=-2pt] {$b$};
+    \draw[black!45] (A) ++(-0.121,-0.07) -- ++(-0.07,0.121) -- ++(0.121,0.07);
+    % the angle theta at P and at A
+    \draw[->] (0.6,0) arc[start angle=0, end angle=30, radius=0.6];
+    \node at (15:0.85) {$\theta$};
+    \draw[densely dotted] (A) -- ++(0,0.75);
+    \draw[->] ($(A)+(0,0.55)$) arc[start angle=90, end angle=120,
+      radius=0.55];
+    \node at ($(A)+(105:0.8)$) {$\theta$};
+    % lengths of the legs
+    \node[below] at (1.3,0) {$a\cos\theta$};
+    \node[right] at (2.598,0.75) {$a\sin\theta$};
+    \node[right] at (2.598,2.19) {$b\cos\theta$};
+    \node[above] at (2.198,2.886) {$b\sin\theta$};
+    % the coordinates of the point relative to P
+    \draw[<->, black!60] (0,-0.6) -- (1.798,-0.6)
+      node[midway, below, black] {$a\cos\theta - b\sin\theta$};
+    \draw[densely dotted, black!60] (M) -- (1.798,-0.6);
+    \draw[<->, black!60] (-0.3,0) -- (-0.3,2.886)
+      node[midway, left, black] {$a\sin\theta + b\cos\theta$};
+    \draw[densely dotted, black!60] (M) -- (-0.3,2.886);
+    \fill (P) circle (0.04) node[below left=-1pt] {$P$};
+    \fill[red!70!black] (M) circle (0.045);
+    \node[red!70!black, above left=-1pt] at (M) {$(a, b)$};
+    \node at (1.3,-1.38) {(b)};
   \end{tikzpicture}
-  \caption{The lawn's frame (black, origin $O$) and the mower frame (blue,
-    origin $P$, the middle of the rear axle). The pose $(x, y, \theta)$ is
-    the position of $P$ in the lawn's frame and the heading $\theta$, the
-    angle from the lawn's $x$ axis to the mower's. A point with coordinates
-    $(a, b)$ in the mower frame (red) lies at $a$ along the forward vector
-    $u$ and $b$ along the left vector $n$ from $P$; its position in the
-    lawn's frame is that of $P$ plus $a\,u + b\,n$.}
+  \caption{(a) The lawn's frame (black, origin $O$) and the mower frame
+    (blue, origin $P$, the middle of the rear axle). The pose
+    $(x, y, \theta)$ is the position of $P$ in the lawn's frame and the
+    heading $\theta$, the angle from the lawn's $x$ axis to the mower's. A
+    point with coordinates $(a, b)$ in the mower frame (red) lies at $a$
+    along the forward vector $u$ and $b$ along the left vector $n$ from $P$;
+    its position in the lawn's frame is that of $P$ plus $a\,u + b\,n$.
+    (b) The same geometry without the mower. The step $a\,u$ is the
+    hypotenuse of a right triangle with angle $\theta$ at $P$: it moves by
+    $a\cos\theta$ along the lawn's $x$ axis and $a\sin\theta$ along its
+    $y$ axis. The step $b\,n$, perpendicular to it, makes the angle
+    $\theta$ with the vertical: it moves by $b\cos\theta$ up and
+    $b\sin\theta$ to the left. Adding the steps gives the offsets
+    $a\cos\theta - b\sin\theta$ and $a\sin\theta + b\cos\theta$ of the
+    point from $P$, the two lines of the formula of
+    Definition~\ref{def:pose}.}
   \label{fig:pose}
 \end{figure}
 

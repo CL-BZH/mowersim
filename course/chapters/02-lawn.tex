@@ -106,8 +106,15 @@ convention is convenient.
   The boundary of a polygon is made of the segments $[p_i, p_{i+1}]$.
   Parametrise one of them by
   $p(t) = p_i + t\,(p_{i+1} - p_i)$, $t \in [0, 1]$, and write
-  $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. Then
-  $dx = \Delta x\,dt$, $dy = \Delta y\,dt$, and
+  $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. In coordinates,
+  \[
+    x(t) = x_i + t\,\Delta x, \qquad y(t) = y_i + t\,\Delta y,
+    \qquad\text{so}\qquad
+    x'(t) = \Delta x, \qquad y'(t) = \Delta y .
+  \]
+  A line integral along a parametrised path is computed by substituting the
+  parametrisation: $dx$ becomes $x'(t)\,dt$ and $dy$ becomes
+  $y'(t)\,dt$. Here $dx = \Delta x\,dt$ and $dy = \Delta y\,dt$, and
   \[
     x\,dy - y\,dx
     = \bigl[(x_i + t\Delta x)\,\Delta y - (y_i + t\Delta y)\,\Delta x\bigr]dt

@@ -24,7 +24,7 @@
 
 % ---------------------------------------------------------------- boxes
 % blue: definitions, red: theorems, amber: propositions, teal: "In words",
-% grey: examples and remarks
+% grey: examples and asides (background notes)
 \newtcbtheorem[number within=chapter]{definition}{Definition}{
   enhanced, breakable, colback=blue!4, colframe=blue!55!black,
   fonttitle=\bfseries, separator sign={.}}{def}
@@ -41,6 +41,8 @@
   colframe=teal!60!black, fonttitle=\bfseries, title={In words}}
 \newtcolorbox{incode}{enhanced, breakable, colback=black!2,
   colframe=black!30, fonttitle=\bfseries, title={In the code}}
+\newtcolorbox{aside}[1]{enhanced, breakable, colback=black!3,
+  colframe=black!45, fonttitle=\bfseries, title={#1}}
 
 \newenvironment{proof}{\par\textit{Proof.}\ }{\hfill$\square$\par}
 

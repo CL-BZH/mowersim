@@ -1063,9 +1063,43 @@ def fig_linkage():
     save(fig, "linkage.pdf")
 
 
+def fig_disc_cells():
+    """The cells whose centre is in a blade's disc, for two positions of the
+    disc on the same grid."""
+    h, r = 0.05, 0.25
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    g = np.arange(-7, 8)
+    for ax, (ox, oy), title in ((axes[0], (0.0, 0.0), "centred on a cell centre"),
+                                (axes[1], (0.0, 0.2), "moved up by a fifth of a cell")):
+        cx, cy = ox * h, oy * h                       # disc centre
+        n = 0
+        for i in g:
+            for j in g:
+                x, y = i * h, j * h                   # cell centre
+                inside = (x - cx) ** 2 + (y - cy) ** 2 <= r * r + 1e-12
+                n += inside
+                ax.add_patch(plt.Rectangle((x - h / 2, y - h / 2), h, h,
+                                           fc="#a5d6a7" if inside else "white",
+                                           ec="0.75", lw=0.4))
+                on = abs((x - cx) ** 2 + (y - cy) ** 2 - r * r) < 1e-9
+                ax.plot(x, y, "o", ms=2.6 if on else 1.2,
+                        color="#c62828" if on else "0.35", zorder=3)
+        ax.add_patch(plt.Circle((cx, cy), r, fill=False, ec="#1565c0", lw=1.4, zorder=4))
+        ax.plot(cx, cy, "+", color="#1565c0", ms=7, zorder=4)
+        ax.set_title(f"{title}: {n} cells", fontsize=9)
+        ax.set_aspect("equal")
+        ax.set_xlim(-0.33, 0.33)
+        ax.set_ylim(-0.33, 0.33)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.tight_layout()
+    save(fig, "disc_cells.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
-              fig_ties, fig_rs_examples, fig_demo, fig_linkage],
+              fig_ties, fig_rs_examples, fig_demo, fig_linkage,
+              fig_disc_cells],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],

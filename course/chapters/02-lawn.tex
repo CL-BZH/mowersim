@@ -229,12 +229,31 @@ cells as its area holds:
 \[
   \frac{\pi r^2}{h^2} = \frac{\pi \times 0.25^2}{0.05^2} \approx 78.5 .
 \]
-The exact count depends on where the disc sits on the grid. The cell
-centres form a regular grid of points $h$ apart, and when the disc moves by
-a fraction of a cell, the centres near its circle enter or leave it: centred
-on a cell centre, the disc contains 81 centres; on a cell corner, 80; at the
-middle of a side of a cell, 78; at other positions, as few as 74. (This is
-far from the border; near it, only lawn cells count.) The two blades, $d = \SI{0.47}{\metre}$ apart, overlap on a
+The exact count depends on where the disc sits on the grid. The raster is
+fixed on the lawn, and the blade moves over it, so the disc is not attached
+to the grid: the cell centres form a regular grid of points $h$ apart, and
+when the disc moves by a fraction of a cell, the centres near its circle
+enter or leave it (Figure~\ref{fig:disccells}). Centred on a cell centre,
+the disc contains 81 centres, 12 of them exactly on its circle; on a cell
+corner, 80; at the middle of a side of a cell, 78; at other positions, as
+few as 74. In one dimension, the same happens to a segment of length
+$2r = 10\,h$ on a row of points $h$ apart: it contains 10 or 11 of them,
+depending on where it starts. (This is far from the border; near it, only
+lawn cells count.)
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/disc_cells}
+  \caption{The disc of one blade (radius \SI{25}{\centi\metre}, blue) on the
+    raster of \SI{5}{\centi\metre} cells; a cell counts as covered (green)
+    when its centre (dot) is in the disc. Left: the disc centred on a cell
+    centre covers 81 cells; the 12 red centres lie exactly on its circle.
+    Right: moved up by \SI{1}{\centi\metre}, a fifth of a cell, the same disc
+    covers 76: centres at the bottom left it, fewer entered at the top. On
+    average over all positions, the count is the area of the disc in cells,
+    78.5.}
+  \label{fig:disccells}
+\end{figure} The two blades, $d = \SI{0.47}{\metre}$ apart, overlap on a
 thin lens of area
 \[
   2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2}

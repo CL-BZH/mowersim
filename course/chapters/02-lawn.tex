@@ -177,14 +177,28 @@ area to mow is simply the sum of all signed areas:
 \end{proposition}
 
 \begin{proof}
-  By the Jordan curve theorem, the boundary of $P$ separates the plane into
-  two regions, the inside (bounded) and the outside (unbounded). Follow the
-  ray from far away towards $q$. Far enough, the ray is outside $P$, since
-  $P$ is bounded. Each time it crosses an edge (and not at a vertex), it
-  passes from one region to the other; between two crossings it stays in the
-  same region. So after an even number of crossings it is outside, and after
-  an odd number inside.
+  By the Jordan curve theorem (stated below), the boundary of $P$ separates
+  the plane into two regions, the inside (bounded) and the outside
+  (unbounded), and the two sides of an edge, near any of its points other
+  than the vertices, lie in different regions. Follow the ray from far away
+  towards $q$. Far enough, the ray is outside $P$, since $P$ is bounded. Each
+  time it crosses an edge (and not at a vertex), it passes from one region to
+  the other; between two crossings it stays in the same region. So after an
+  even number of crossings it is outside, and after an odd number inside.
 \end{proof}
+
+\paragraph{The Jordan curve theorem.}
+A \emph{simple closed curve} in the plane is a closed path that does not
+cross itself, like the boundary of a simple polygon. The theorem, first
+stated by Camille Jordan in 1887, says that the complement of such a curve
+has exactly two connected components: a bounded one, the \emph{inside}, and
+an unbounded one, the \emph{outside}; and that the curve is the boundary of
+each of them, so that every point of the curve can be approached both from
+the inside and from the outside. The statement looks obvious, but for an
+arbitrary continuous curve, which can wiggle at every scale, its proof is
+long and delicate. For a polygon it is elementary: the parity of the number
+of crossings of a ray, the very argument of the proof above, is what defines
+the two regions and shows that they are different.
 
 A point is on the lawn if it is inside the border and inside no hole. The
 code uses the crossing rule as implemented in Matplotlib

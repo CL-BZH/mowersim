@@ -106,7 +106,10 @@ convention is convenient.
   The boundary of a polygon is made of the segments $[p_i, p_{i+1}]$.
   Parametrise one of them by
   $p(t) = p_i + t\,(p_{i+1} - p_i)$, $t \in [0, 1]$, and write
-  $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. In coordinates,
+  $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. Since
+  $p_i = (x_i, y_i)$ (Definition~\ref{def:lawn}) and vectors add coordinate
+  by coordinate, the first coordinate of $p(t)$ is $x_i + t\,(x_{i+1} -
+  x_i)$ and the second $y_i + t\,(y_{i+1} - y_i)$, that is,
   \[
     x(t) = x_i + t\,\Delta x, \qquad y(t) = y_i + t\,\Delta y,
     \qquad\text{so}\qquad

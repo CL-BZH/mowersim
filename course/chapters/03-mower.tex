@@ -1189,43 +1189,6 @@ behind their overlap are two notches, which no blade covers
 notch can cross the discs in two separate arcs: arc~1 in one disc, a gap in
 the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
 
-To see what the gap does, watch the grass from the mower. Seen from the
-mower, the grass on such a circle moves backwards along it: it reaches the
-front end of arc~1 and is cut there, travels along arc~1, crosses the gap,
-and then reaches arc~2.
-\begin{itemize}
-  \item In a turn that is under way, the grass reaching arc~2 has crossed
-    arc~1 first, so it is already cut. On this circle, new grass is cut only
-    at the front end of arc~1, at the rate $\rho\,d\theta$ counted above.
-  \item When a turn begins, for instance after a straight line, the grass
-    that is in the gap at that moment has not crossed arc~1. While the mower
-    drove straight, the front notch was over grass that no blade had reached
-    yet: each disc cuts only up to its front edge, and the notch lies ahead
-    of the edges of both. When that grass reaches arc~2, arc~2 cuts it. So,
-    until the mower has turned by the angle of the gap, the circle has two
-    places where new grass is cut, the front ends of both arcs, and the
-    blades cut new grass on it twice as fast as counted above.
-\end{itemize}
-The rate $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ can therefore
-be exceeded just after a turn begins. The excess is an amount, not a rate:
-it is the grass that sat in the gaps when the turn began, and nothing more.
-For the default deck it is tiny. At full lock only the circles within
-\SI{0.6}{\milli\metre} of $\rho = \SI{1.565}{\metre}$ have a gap, at most
-\SI{1.3}{\centi\metre} long along the circle, and the grass in all these
-gaps together is about \SI{4}{\milli\metre\squared}; for a turning radius
-above \SI{1.65}{\metre}, no circle has a gap at all. But the bound is used
-in Chapter~\ref{ch:measuring} as a bound that always holds, and it must.
-
-The cure is to count with a slightly larger shape that has no notch, the
-\emph{deck hull} $K$: the convex hull of the blade discs, which is the discs
-and the two notches. For two blades whose centres are
-$c = \SI{0.47}{\metre}$ apart, it is a rectangle $c \times 2r$ with a
-half-disc of radius $r$ at each end, of area $a_K = 2cr + \pi r^2$. It
-contains the blade discs, so the blades never cut grass that $K$ has not
-been over; and it meets every circle about $C$ in a single arc, so the
-count above applies to it. The grass in the gaps is then not an excess: it
-is under $K$ from the start, as part of the area $a_K$.
-
 \begin{figure}[H]
   \centering
   \def\d{0.55}\def\y{0.235}\def\r{0.25}
@@ -1306,10 +1269,157 @@ is under $K$ from the start, as part of the area $a_K$.
     the front notch between them (red). Grass reaching arc~2 has crossed
     arc~1 and is already cut, except just after a turn begins: the gap may
     then hold uncut grass, which arc~2 cuts. The hull meets the circle in
-    a single arc (blue and red together). At full lock the gaps are at most
-    \SI{1.3}{\centi\metre} long.}
+    a single arc (blue and red together). At full lock the gaps are much
+    smaller (Figure~\ref{fig:gapfull}).}
   \label{fig:hull}
 \end{figure}
+
+To see what the gap does, watch the grass from the mower. Seen from the
+mower, the grass on such a circle moves backwards along it: it reaches the
+front end of arc~1 and is cut there, travels along arc~1, crosses the gap,
+and then reaches arc~2.
+\begin{itemize}
+  \item In a turn that is under way, the grass reaching arc~2 has crossed
+    arc~1 first, so it is already cut. On this circle, new grass is cut only
+    at the front end of arc~1, at the rate $\rho\,d\theta$ counted above.
+  \item When a turn begins, for instance after a straight line, the grass
+    that is in the gap at that moment has not crossed arc~1. While the mower
+    drove straight, the front notch was over grass that no blade had reached
+    yet: each disc cuts only up to its front edge, and the notch lies ahead
+    of the edges of both. When that grass reaches arc~2, arc~2 cuts it. So,
+    until the mower has turned by the angle of the gap, the circle has two
+    places where new grass is cut, the front ends of both arcs, and the
+    blades cut new grass on it twice as fast as counted above.
+\end{itemize}
+The rate $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ can therefore
+be exceeded just after a turn begins. The excess is an amount, not a rate:
+it is the grass that sat in the gaps when the turn began, and nothing more.
+How much grass is that? It depends on which circles have a gap, and the
+answer is short. Turn to the left, call $U$ the centre of the inner blade
+(the one on the side of $C$) and $L$ the centre of the outer one, $I$ the
+front corner of the notch, where the edges of the two discs cross, and $F$
+the point of the inner disc farthest from $C$; it lies on the line from $C$
+through $U$, at the distance $|CF| = \rho_1 + r$ from $C$, with
+$\rho_1 = |CU|$ (Figure~\ref{fig:gapfull}, a).
+
+\begin{proposition}{Which circles have a gap}{discgaps}
+  Let the blade centres be $U = (d, y)$ and $L = (d, -y)$, with
+  $0 < y < r$, let the mower turn to the left about $C = (0, R)$ with
+  $R > y$, and let $s = \sqrt{r^2 - y^2}$, so that $I = (d + s, 0)$. A
+  circle about $C$ crosses the two discs in two separate arcs with a gap in
+  the front notch exactly when $F$ lies outside the outer disc, and then
+  for the radii $|CI| < \rho \le |CF|$. The point $F$ lies outside the
+  outer disc exactly when
+  \[
+    R \;<\; R^* \;=\; y + \frac{d\,y}{s},
+  \]
+  the distance from $P$ at which the line through $I$ and $U$ meets the
+  line of the rear axle.
+\end{proposition}
+
+\begin{proof}
+  Two different circles cross in at most two points, so a circle about $C$
+  meets each blade disc in a single arc, or not at all. The part of the
+  circle under the blades is the union of these two arcs, and it falls
+  apart into two pieces exactly when the circle meets both discs but not
+  their overlap.
+
+  The circle meets the inner disc when $\rho_1 - r \le \rho \le \rho_1 + r$,
+  and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with
+  $\rho_2 = |CL| > \rho_1$: it meets both when
+  $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is in one piece, so the
+  distances from $C$ to its points fill an interval $[m, M]$, and the
+  circle meets the overlap when $m \le \rho \le M$. The circles with a gap
+  are thus those with $\rho_2 - r \le \rho < m$, which pass the overlap on
+  the side of $C$, through the back notch, and those with
+  $M < \rho \le \rho_1 + r$, which pass it on the far side, through the
+  front notch.
+
+  To find $M$: the overlap is bounded by an arc of the edge of each disc,
+  and the two arcs meet at the corners $I$ and $I' = (d - s, 0)$. Along the
+  edge of a disc, the distance to $C$ grows from the nearest point to the
+  farthest one, on both sides; so on each of the two arcs it is largest at
+  the farthest point of that disc if this point is on the arc, and at a
+  corner otherwise. The farthest point of the outer disc is beyond $L$, far
+  from the overlap; the farthest point of the inner disc is $F$. So
+  $M = |CF| = \rho_1 + r$ if $F$ lies in the outer disc, and no circle has
+  a gap at the front; otherwise $M = |CI|$ ($I$ is farther from $C$ than
+  $I'$: $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$), and the
+  circles with $|CI| < \rho \le |CF|$ have a gap at the front.
+
+  It remains to say where $F$ is. The edge of the inner disc inside the
+  outer disc is its lower arc, from $I'$ to $I$. Seen from $U$, $F$ is in
+  the direction of $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the
+  direction of $\overrightarrow{UI} = (s, -y)$, both pointing down and
+  forward; $F$ is beyond $I$, outside the outer disc, when its direction
+  is the flatter of the two: $(R - y)/d < y/s$, that is,
+  $R < y + d\,y/s$. The line through $I$ and $U$, of slope $-y/s$, meets
+  the line $x = 0$ of the rear axle at the height $y + d\,y/s$.
+\end{proof}
+
+The back notch, between the two discs behind their overlap, works the same
+way with the point of the outer disc nearest to $C$: it gives gaps only
+when $R < d\,y/s - y$, which for the default deck is \SI{1.28}{\metre},
+less than $\Rmin$, so never on this mower.
+
+\begin{example}{The gaps at full lock}{gapsnum}
+  With $d = \SI{0.55}{\metre}$, $y = \SI{0.235}{\metre}$ and
+  $r = \SI{0.25}{\metre}$:
+  \[
+    s = \sqrt{0.25^2 - 0.235^2} = \sqrt{0.0625 - 0.055225}
+      = \sqrt{0.007275} = \SI{0.0853}{\metre},
+  \]
+  \[
+    R^* = 0.235 + \frac{0.55 \times 0.235}{0.0853}
+        = 0.235 + 1.515 = \SI{1.750}{\metre}.
+  \]
+  In a gentler turn, $R > \SI{1.75}{\metre}$, no circle has a gap. At full
+  lock, $R = \SI{1.4301}{\metre} < R^*$, $d + s = \SI{0.6353}{\metre}$, and
+  \[
+    |CI| = \sqrt{0.6353^2 + 1.4301^2} = \sqrt{0.4036 + 2.0452}
+      = \SI{1.5649}{\metre},
+  \]
+  \[
+    |CF| = \rho_1 + r = 1.3156 + 0.25 = \SI{1.5656}{\metre}
+  \]
+  (Example~\ref{ex:uncut}): only the circles in a band
+  \SI{0.7}{\milli\metre} wide have a gap. The longest gap, on the circle
+  through $F$, is \SI{2.0}{\centi\metre} long, and the gaps together hold
+  about \SI{4.7}{\milli\metre\squared} of grass (Figure~\ref{fig:gapfull}).
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/gap_full_lock.pdf}
+  \caption{Where the two blade discs leave a gap, at full lock to the left.
+    (a) $U$ and $L$ are the centres of the inner and outer blades, $I$ the
+    front corner of the notch, and $F$ the point of the inner disc farthest
+    from $C$, on the line from $C$ through $U$ (blue). $C$ is closer to $P$
+    than the point, \SI{1.75}{\metre} from $P$, where the line through $I$
+    and $U$ (dashed) meets the line of the rear axle, so $F$ lies outside
+    the outer disc (Proposition~\ref{prop:discgaps}). (b) The circles about $C$
+    near $I$, unrolled: each horizontal line is one circle, of radius
+    $\rho$, with the length along it from $I$ across, in centimetres, and
+    $\rho - |CI|$ up, in millimetres. Below $\rho = |CI|$ the arcs of the
+    two discs overlap; between $|CI|$ and $|CF|$ they are separate, with
+    the gap (red) between arc~2, in the outer disc, and arc~1, in the inner
+    disc; above $|CF|$ the circle misses the inner disc. The gap is
+    longest, \SI{2.0}{\centi\metre}, on the circle through $F$.}
+  \label{fig:gapfull}
+\end{figure}
+
+The excess is thus a few square millimetres per turn. But the bound is used
+in Chapter~\ref{ch:measuring} as a bound that always holds, and it must.
+
+The cure is to count with a slightly larger shape that has no notch, the
+\emph{deck hull} $K$: the convex hull of the blade discs, which is the discs
+and the two notches. For two blades whose centres are
+$c = \SI{0.47}{\metre}$ apart, it is a rectangle $c \times 2r$ with a
+half-disc of radius $r$ at each end, of area $a_K = 2cr + \pi r^2$. It
+contains the blade discs, so the blades never cut grass that $K$ has not
+been over; and it meets every circle about $C$ in a single arc, so the
+count above applies to it. The grass in the gaps is then not an excess: it
+is under $K$ from the start, as part of the area $a_K$.
 
 \begin{proposition}{Area swept per metre}{weff}
   Let the mower drive on an arc of curvature $\kappa \neq 0$

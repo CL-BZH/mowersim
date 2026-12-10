@@ -1129,10 +1129,115 @@ def fig_disc_cells():
     save(fig, "disc_cells.pdf")
 
 
+def fig_gap_full_lock():
+    """Where the two blade discs leave a gap on a circle about C, at full lock
+    to the left: (a) the deck; (b) the circles near the front corner I of the
+    notch, unrolled: each horizontal line is one circle about C."""
+    d, r = M.deck_offset, M.blade_radius
+    y = max(M.blade_lateral)
+    R = 1.0 / M.max_curvature
+    s = math.sqrt(r * r - y * y)
+    C, U, Lc = np.array([0.0, R]), np.array([d, y]), np.array([d, -y])
+    I = np.array([d + s, 0.0])                       # front corner of the notch
+    F = U + r * (U - C) / np.linalg.norm(U - C)      # point of the inner disc farthest from C
+    r_i, r_f = np.linalg.norm(I - C), np.linalg.norm(F - C)
+    r_star = y + d * y / s                           # no gap when R > r_star
+    green, edge, red, blue = "#a5d6a7", "#2e7d32", "#c62828", "#1565c0"
+
+    def polar(X):
+        return math.atan2(X[1] - C[1], X[0] - C[0])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.9),
+                                   gridspec_kw={"width_ratios": [1, 1.5]})
+    # (a) the deck
+    for X in (U, Lc):
+        ax1.add_patch(Circle(X, r, fc=green, ec=edge, lw=0.8))
+    ax1.plot([0, 0], [-0.3, r_star + 0.05], color="0.5", lw=0.6, ls=":")
+    ax1.plot([0, 0], [-0.1, 0.1], color="k", lw=2)
+    ax1.plot(*np.c_[np.array([0.0, r_star]), I], color="0.3", lw=0.8, ls="--")
+    ax1.plot(*np.c_[C, F], color=blue, lw=0.8)
+    ax1.plot(*C, "ko", ms=3)
+    ax1.annotate("$C$", C, xytext=(-11, -3), textcoords="offset points")
+    ax1.plot(0, r_star, "o", ms=3.5, mfc="white", mec="k")
+    ax1.annotate(f"{r_star:.2f} m from $P$", (0, r_star), xytext=(6, 0),
+                 textcoords="offset points", va="center", fontsize=8)
+    ax1.plot(0, 0, "ko", ms=3)
+    ax1.annotate("$P$", (0, 0), xytext=(-11, -3), textcoords="offset points")
+    for X, name, off in ((U, "$U$", (-12, 2)), (Lc, "$L$", (-12, -6))):
+        ax1.plot(*X, "ko", ms=2.5)
+        ax1.annotate(name, X, xytext=off, textcoords="offset points")
+    ax1.plot(*I, "ko", ms=2.5)
+    ax1.annotate("$I$", I, xytext=(22, -12), textcoords="offset points",
+                 arrowprops=dict(arrowstyle="-", lw=0.5))
+    ax1.plot(*F, "o", color=blue, ms=2.5)
+    ax1.annotate("$F$", F, xytext=(22, 8), textcoords="offset points", color=blue,
+                 arrowprops=dict(arrowstyle="-", lw=0.5, color=blue))
+    ax1.set_aspect("equal")
+    ax1.set_xlim(-0.2, 1.0)
+    ax1.set_ylim(-0.55, r_star + 0.1)
+    ax1.set_xticks([])
+    ax1.set_yticks([])
+    ax1.set_title("(a) full lock to the left", fontsize=9)
+
+    # (b) unrolled: rho - |CI| (mm) up, length along the circle from I (cm) across
+    phi_i = polar(I)
+    rho = np.linspace(r_i - 0.0004, r_f + 0.0003, 3001)
+
+    def interval(X):
+        D = np.linalg.norm(X - C)
+        c = (rho ** 2 + D ** 2 - r * r) / (2 * rho * D)
+        h = np.arccos(np.clip(c, -1, 1))
+        h[np.abs(c) > 1] = np.nan
+        p = polar(X)
+        return rho * (p - h - phi_i) * 100, rho * (p + h - phi_i) * 100
+
+    lo1, hi1 = interval(U)                           # inner disc
+    lo2, hi2 = interval(Lc)                          # outer disc
+    ymm = (rho - r_i) * 1000
+    xmin, xmax = -1.5, 3.5
+    on1 = ~np.isnan(lo1)
+    ax2.fill_betweenx(ymm, np.fmax(lo1, xmin), np.fmin(hi1, xmax), where=on1,
+                      fc=green, ec="none")
+    ax2.fill_betweenx(ymm, xmin, np.fmin(hi2, xmax), fc=green, ec="none")
+    ax2.fill_betweenx(ymm, lo1, hi2, where=on1 & (lo1 < hi2), fc="#66bb6a", ec="none")
+    ax2.plot(lo1, ymm, color=edge, lw=0.8)
+    ax2.plot(hi1, ymm, color=edge, lw=0.8)
+    ax2.plot(hi2, ymm, color=edge, lw=0.8)
+    g = lo1 > hi2
+    ax2.fill_betweenx(ymm, hi2, lo1, where=g, fc=red, ec="none")
+    area = np.trapezoid(np.where(g, lo1 - hi2, 0) / 100, rho) * 1e6
+    for yy, ls in ((0.0, "--"), ((r_f - r_i) * 1000, ":")):
+        ax2.axhline(yy, color="k", lw=0.7, ls=ls)
+    xf = r_f * (polar(F) - phi_i) * 100
+    ax2.plot(0, 0, "ko", ms=3)
+    ax2.annotate("$I$", (0, 0), xytext=(-12, -2), textcoords="offset points")
+    ax2.plot(xf, (r_f - r_i) * 1000, "o", color=blue, ms=3)
+    ax2.annotate("$F$", (xf, (r_f - r_i) * 1000), xytext=(4, 4),
+                 textcoords="offset points", color=blue)
+    ax2.annotate("overlap", (-0.2, -0.3), xytext=(-1.0, -0.3), fontsize=8,
+                 va="center", arrowprops=dict(arrowstyle="-", lw=0.5))
+    ax2.text(-0.8, 0.45, "outer disc\n(arc 2)", ha="center", fontsize=8)
+    ax2.text(2.0, 0.12, "inner disc (arc 1)", ha="center", fontsize=8)
+    ax2.text(2.9, 0.88, "notch", ha="center", fontsize=8)
+    ax2.annotate("gap", (0.9, 0.55), xytext=(1.1, 0.85), color=red, fontsize=8,
+                 arrowprops=dict(arrowstyle="-", lw=0.5, color=red))
+    ax2.text(xmax - 0.05, 0.02, "$\\rho = |CI|$", ha="right", va="bottom", fontsize=8)
+    ax2.text(xmax - 0.05, (r_f - r_i) * 1000 + 0.02, "$\\rho = |CF|$", ha="right",
+             va="bottom", fontsize=8)
+    ax2.set_xlim(xmin, xmax)
+    ax2.set_ylim(ymm[0], ymm[-1])
+    ax2.set_xlabel("length along the circle from $I$ (cm), forward")
+    ax2.set_ylabel(r"$\rho - |CI|$ (mm)")
+    ax2.set_title(f"(b) near $I$, one circle per line: gaps {area:.1f} mm$^2$",
+                  fontsize=9)
+    fig.tight_layout()
+    save(fig, "gap_full_lock.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
-              fig_disc_cells],
+              fig_disc_cells, fig_gap_full_lock],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],

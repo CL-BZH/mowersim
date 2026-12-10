@@ -1267,7 +1267,7 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
     grass, moving backwards as seen from the mower (arrow), meets arc~1,
     then a gap of \SI{8.5}{\centi\metre} in the front notch (red), then
     arc~2. The hull meets the circle in a single arc (blue and red). At full
-    lock the gaps are much smaller (Figure~\ref{fig:gapfull}).}
+    lock the gaps are much smaller (Figure~\ref{fig:gappoints}).}
   \label{fig:hull}
 \end{figure}
 
@@ -1297,12 +1297,110 @@ answer is short. Turn to the left, call $U$ the centre of the inner blade
 front corner of the notch, where the edges of the two discs cross, and $F$
 the point of the inner disc farthest from $C$; it lies on the line from $C$
 through $U$, at the distance $|CF| = \rho_1 + r$ from $C$, with
-$\rho_1 = |CU|$ (Figure~\ref{fig:gapfull}, a).
+$\rho_1 = |CU|$ (Figure~\ref{fig:gappoints}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small]
+    % (a) the deck at full lock to the left, 3 cm per metre
+    \begin{scope}[scale=3]
+      \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.4301}
+      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[densely dotted] (0,-0.35) -- (0,\R+0.08);
+      \draw[thick] (0,-0.1) -- (0,0.1);
+      \fill (0,0) circle (0.012) node[left] {$P$};
+      \fill (0,\R) circle (0.012) node[left] {$C$};
+      \draw[blue!70!black] (0,\R) -- (0.65452,0.0079);
+      \draw[black!50] (0,\R) ++(-73:1.56559)
+        arc[start angle=-73, end angle=-59, radius=1.56559];
+      \fill (\d,\y) circle (0.012) node[above left] {$U$};
+      \fill (\d,-\y) circle (0.012) node[below left] {$L$};
+      \draw[red!75!black, thick] (0.6203,-0.015) rectangle (0.6703,0.02);
+      \coordinate (b1) at (0.6703,0.02);
+      \coordinate (b2) at (0.6703,-0.015);
+      \node[blue!70!black] at (0.42,0.75) {$\rho_1 + r$};
+      \node at (0.45,-0.68) {(a)};
+    \end{scope}
+    % (b) zoom on the corner I: 1.2 cm per real centimetre, origin at I
+    \begin{scope}[shift={(5.4,-0.6)}, x=1.2cm, y=1.2cm]
+      \coordinate (C) at (-63.529,143.01);
+      \coordinate (U) at (-8.529,23.5);
+      \coordinate (L) at (-8.529,-23.5);
+      \coordinate (F) at (1.922,0.79);
+      \coordinate (z1) at (-1.5,2.0);
+      \coordinate (z2) at (-1.5,-1.5);
+      \begin{scope}
+        \clip (-1.5,-1.5) rectangle (3.5,2.0);
+        % the two discs, drawn as narrow sectors (exact at this scale)
+        \def\Done{(U) -- ++(-82:25) arc[start angle=-82, end angle=-50,
+          radius=25] -- cycle}
+        \def\Dtwo{(L) -- ++(50:25) arc[start angle=50, end angle=88,
+          radius=25] -- cycle}
+        \fill[green!25] \Done;
+        \fill[green!25] \Dtwo;
+        \begin{scope}
+          \clip \Dtwo;
+          \fill[green!45] \Done;
+        \end{scope}
+        \draw[green!40!black] (U) ++(-82:25) arc[start angle=-82,
+          end angle=-50, radius=25];
+        \draw[green!40!black] (L) ++(50:25) arc[start angle=50,
+          end angle=88, radius=25];
+        % the gaps: from I along the inner disc to F, back along the
+        % circle about C through F to G, then along the outer disc to I
+        \filldraw[red!75!black, line width=0.6pt, line join=round]
+          (0,0) arc[start angle=-70.0516, end angle=-65.2875, radius=25]
+          arc[start angle=-65.2875, end angle=-66.0203, radius=156.559]
+          arc[start angle=69.8122, end angle=70.0516, radius=25];
+        % the circles about C through I and through F
+        \draw[dashed] (C) ++(-67.2:156.486)
+          arc[start angle=-67.2, end angle=-64.6, radius=156.486];
+        \draw[densely dotted] (C) ++(-67.2:156.559)
+          arc[start angle=-67.2, end angle=-64.6, radius=156.559];
+        \draw[blue!70!black] (F) -- ($(F)!3cm!(C)$);
+      \end{scope}
+      \draw[red!75!black, thick] (-1.5,-1.5) rectangle (3.5,2.0);
+      \fill (0,0) circle (0.05) node[above left] {$I$};
+      \fill[blue!70!black] (F) circle (0.05);
+      \node[blue!70!black, above left] at (F) {$F$};
+      \node at (-0.7,1.4) {inner disc};
+      \node at (1.4,-1.2) {outer disc};
+      \node at (2.7,-0.3) {notch};
+      \draw[red!75!black] (0.9,0.33) -- (1.3,-0.35)
+        node[below, inner sep=1pt] {gaps};
+      \draw (-0.9,-0.40) -- (-0.6,-0.85) node[below, inner sep=1pt]
+        {$\rho = |CI|$};
+      \draw (3.1,1.36) -- (3.0,0.7) node[below, inner sep=1pt]
+        {$\rho = |CF|$};
+      \draw[<->] (-1.5,-1.75) -- (-0.5,-1.75)
+        node[midway, below] {\SI{1}{\centi\metre}};
+      \node at (1,-2.35) {(b)};
+    \end{scope}
+    \draw[red!75!black] (b1) -- (5.4-1.8,-0.6+2.4) (b2) -- (5.4-1.8,-0.6-1.8);
+  \end{tikzpicture}
+  \caption{The points of Proposition~\ref{prop:discgaps}, at full lock to the
+    left. (a) The centres $U$ and $L$ of the inner and outer blades, and the
+    point $F$ of the inner disc farthest from $C$, at the distance
+    $\rho_1 + r$ on the line from $C$ through $U$ (blue); the grey arc is
+    the circle about $C$ through $F$. (b) The small red box of (a),
+    enlarged 120 times. $I$ is the front corner of the notch, where the
+    edges of the two discs cross; the darker green is their overlap. $F$
+    is \SI{2}{\centi\metre} in front of $I$, on the edge of the inner disc,
+    outside the outer disc. The circles about $C$ through $I$ (dashed) and
+    through $F$ (dotted) are \SI{0.7}{\milli\metre} apart. Each circle
+    between them leaves the outer disc, crosses the notch, and meets the
+    inner disc again near $F$: the gaps are the thin sliver (red) between
+    the two discs and the dotted circle, \SI{2}{\centi\metre} long and at
+    most \SI{0.7}{\milli\metre} wide.}
+  \label{fig:gappoints}
+\end{figure}
 
 \begin{proposition}{Which circles have a gap}{discgaps}
   Let the blade centres be $U = (d, y)$ and $L = (d, -y)$, with
   $0 < y < r$, let the mower turn to the left about $C = (0, R)$ with
-  $R > y$, and let $s = \sqrt{r^2 - y^2}$, so that $I = (d + s, 0)$. A
+  $R > y$, and let $s = \sqrt{r^2 - y^2}$, so that $I = (d + s, 0)$
+  (Figure~\ref{fig:fslide}). A
   circle about $C$ crosses the two discs in two separate arcs with a gap in
   the front notch exactly when $F$ lies outside the outer disc, and then
   for the radii $|CI| < \rho \le |CF|$. The point $F$ lies outside the
@@ -1313,6 +1411,86 @@ $\rho_1 = |CU|$ (Figure~\ref{fig:gapfull}, a).
   the distance from $P$ at which the line through $I$ and $U$ meets the
   line of the rear axle.
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small]
+    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\s{0.0853}
+    % (a) true scale, 1.9 cm per metre
+    \begin{scope}[scale=1.9]
+      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[densely dotted] (0,-0.35) -- (0,3.1);
+      \draw[thick] (0,-0.1) -- (0,0.1);
+      \fill (0,0) circle (0.017) node[left] {$P$};
+      \draw[dashed] (0,1.7504) -- (\d+\s,0);
+      \draw[fill=white] (0,1.7504) circle (0.025);
+      \node[left] at (0,1.7504) {$R^* = \SI{1.75}{\metre}$};
+      \draw[blue!70!black] (0,1.4301) -- (0.65452,0.0079);
+      \fill[blue!70!black] (0,1.4301) circle (0.02);
+      \node[left, blue!70!black] at (0,1.4301) {$C$, full lock};
+      \draw[violet] (0,3.0) -- (0.5988,-0.0102);
+      \fill[violet] (0,3.0) circle (0.02);
+      \node[left, violet] at (0,3.0) {$C$, $R = \SI{3}{\metre}$};
+      \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
+      \coordinate (b1) at (0.74,0.27);
+      \coordinate (b2) at (0.74,-0.10);
+      \node at (0.45,-0.7) {(a)};
+    \end{scope}
+    % (b) the red box of (a), 14 cm per metre
+    \begin{scope}[shift={(3.4,-0.9)}, scale=14]
+      \begin{scope}[shift={(-0.47,0.10)}]
+        \begin{scope}
+          \clip (0.47,-0.10) rectangle (0.74,0.27);
+          \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+          \begin{scope}
+            \clip (\d,\y) circle (\r);
+            \fill[green!45] (\d,-\y) circle (\r);
+          \end{scope}
+          \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+          % rays from U: through I, and away from C for the two turns
+          \draw[dashed] (\d,\y) -- ++(-70.05:0.40);
+          \draw[blue!70!black, thick] (\d,\y) -- ++(-65.29:0.40);
+          \draw[violet, thick] (\d,\y) -- ++(-78.75:0.40);
+          % right triangle U, H, I
+          \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
+          \draw (\d,0.012) -- (\d+0.012,0.012) -- (\d+0.012,0);
+        \end{scope}
+        \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
+        \node[left] at (\d,0.12) {$y$};
+        \node[above, inner sep=1pt] at (\d+0.027,0.0) {$s$};
+        \node[right] at (\d+0.045,0.13) {$r$};
+        \fill (\d,\y) circle (0.003) node[above left] {$U$};
+        \fill (\d,0) circle (0.003) node[below left] {$H$};
+        \fill (\d+\s,0) circle (0.003);
+        \draw (\d+\s,0) -- (0.72,-0.025) node[right] {$I$};
+        \fill[blue!70!black] (0.65452,0.0079) circle (0.004);
+        \draw[blue!70!black] (0.65452,0.0079) -- (0.69,0.07)
+          node[above, inner sep=1pt] {$F$};
+        \fill[violet] (0.5988,-0.0102) circle (0.004);
+        \draw[violet] (0.5988,-0.0102) -- (0.52,-0.03) node[left] {$F$};
+        \node at (0.64,0.21) {inner disc};
+        \node at (0.53,-0.085) {outer disc};
+        \node at (0.605,-0.125) {(b)};
+      \end{scope}
+    \end{scope}
+    \draw[red!75!black] (b1) -- (3.4,4.28) (b2) -- (3.4,-0.9);
+  \end{tikzpicture}
+  \caption{Where $F$ is, as $C$ moves along the line of the rear axle.
+    (a) The line through $I$ and $U$ (dashed) meets the line of the rear
+    axle at $R^* = y + d\,y/s = \SI{1.75}{\metre}$ from $P$. At full lock
+    ($R = \SI{1.43}{\metre}$, blue) $C$ is below $R^*$; in a gentle turn
+    ($R = \SI{3}{\metre}$, violet) it is above. Each coloured line goes
+    from $C$ through $U$ to $F$. (b) The red box of (a), enlarged. The
+    right triangle $U H I$, with $H = (d, 0)$, has the sides $y$, $r$ and
+    $s = \sqrt{r^2 - y^2}$, so $I = (d + s, 0)$. Seen from $U$, $F$ lies
+    in the direction away from $C$. At full lock this direction is
+    flatter than the dashed line from $U$ through $I$, and $F$ falls in
+    front of $I$, outside the outer disc. In the gentle turn it is
+    steeper, and $F$ falls behind $I$, inside the outer disc (darker
+    green: the overlap).}
+  \label{fig:fslide}
+\end{figure}
 
 \begin{proof}
   Two different circles cross in at most two points, so a circle about $C$
@@ -1349,7 +1527,8 @@ $\rho_1 = |CU|$ (Figure~\ref{fig:gapfull}, a).
   the direction of $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the
   direction of $\overrightarrow{UI} = (s, -y)$, both pointing down and
   forward; $F$ is beyond $I$, outside the outer disc, when its direction
-  is the flatter of the two: $(R - y)/d < y/s$, that is,
+  is the flatter of the two (Figure~\ref{fig:fslide}, b):
+  $(R - y)/d < y/s$, that is,
   $R < y + d\,y/s$. The line through $I$ and $U$, of slope $-y/s$, meets
   the line $x = 0$ of the rear axle at the height $y + d\,y/s$.
 \end{proof}
@@ -1382,28 +1561,8 @@ less than $\Rmin$, so never on this mower.
   (Example~\ref{ex:uncut}): only the circles in a band
   \SI{0.7}{\milli\metre} wide have a gap. The longest gap, on the circle
   through $F$, is \SI{2.0}{\centi\metre} long, and the gaps together hold
-  about \SI{4.7}{\milli\metre\squared} of grass (Figure~\ref{fig:gapfull}).
+  about \SI{4.7}{\milli\metre\squared} of grass (Figure~\ref{fig:gappoints}, b).
 \end{example}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/gap_full_lock.pdf}
-  \caption{Where the two blade discs leave a gap, at full lock to the left.
-    (a) $U$ and $L$ are the centres of the inner and outer blades, $I$ the
-    front corner of the notch, and $F$ the point of the inner disc farthest
-    from $C$, on the line from $C$ through $U$ (blue). $C$ is closer to $P$
-    than the point, \SI{1.75}{\metre} from $P$, where the line through $I$
-    and $U$ (dashed) meets the line of the rear axle, so $F$ lies outside
-    the outer disc (Proposition~\ref{prop:discgaps}). (b) The circles about $C$
-    near $I$, unrolled: each horizontal line is one circle, of radius
-    $\rho$, with the length along it from $I$ across, in centimetres, and
-    $\rho - |CI|$ up, in millimetres. Below $\rho = |CI|$ the arcs of the
-    two discs overlap; between $|CI|$ and $|CF|$ they are separate, with
-    the gap (red) between arc~2, in the outer disc, and arc~1, in the inner
-    disc; above $|CF|$ the circle misses the inner disc. The gap is
-    longest, \SI{2.0}{\centi\metre}, on the circle through $F$.}
-  \label{fig:gapfull}
-\end{figure}
 
 The excess is thus a few square millimetres per turn. But the bound is used
 in Chapter~\ref{ch:measuring} as a bound that always holds, and it must.

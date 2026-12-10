@@ -1129,10 +1129,93 @@ def fig_disc_cells():
     save(fig, "disc_cells.pdf")
 
 
+def _pose_circles(ax, pose, radius=1.0):
+    """The left and right circles of a pose (grey)."""
+    for side in (1, -1):
+        cx = pose.x - side * radius * math.sin(pose.theta)
+        cy = pose.y + side * radius * math.cos(pose.theta)
+        ax.add_patch(Circle((cx, cy), radius, fill=False, ec="0.7", lw=0.7, ls="--"))
+
+
+def fig_dubins_words():
+    """The six Dubins words from (0, 0, 0) to (4, 1.5, 60 deg), radius 1."""
+    from mowersim.paths import dubins_words, reaches
+    a, b = Pose(0, 0, 0), Pose(4, 1.5, math.radians(60))
+    words = {w.letters: w for w in dubins_words(b.x, b.y, b.theta)
+             if reaches(a, b, w.segments(1.0))}
+    best = min(words.values(), key=lambda w: w.length)
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6))
+    for ax, key in zip(axes.ravel(), ["LSL", "RSR", "LSR", "RSL", "RLR", "LRL"]):
+        _pose_circles(ax, a)
+        _pose_circles(ax, b)
+        if key in words:
+            w = words[key]
+            mark = " (shortest)" if w is best else ""
+            _draw_path(ax, w.segments(1.0), a, b, f"{key}: {w.length:.2f}{mark}",
+                       mowers=False)
+        else:
+            _arrow(ax, a, "#2e7d32", "start")
+            _arrow(ax, b, "#6a1b9a", "goal")
+            ax.set_aspect("equal")
+            ax.set_title(f"{key}: does not exist")
+            ax.tick_params(labelsize=7)
+        ax.set_xlim(-2.6, 6.6)
+        ax.set_ylim(-3.2, 4.2)
+    fig.tight_layout()
+    save(fig, "dubins_words.pdf")
+
+
+def fig_symmetries():
+    """A word, its time flip, its reflection, and both."""
+    from mowersim.paths import Word, drive
+    base = Word("LSL", (0.9, 1.6, 0.7))
+    variants = [
+        (base, "original: L+ S+ L+", "#1565c0"),
+        (Word("LSL", tuple(-t for t in base.lengths)), "time flip: L− S− L−",
+         "#c62828"),
+        (Word("RSR", base.lengths), "reflection: R+ S+ R+", "#2e7d32"),
+        (Word("RSR", tuple(-t for t in base.lengths)), "both: R− S− R−",
+         "#6a1b9a"),
+    ]
+    from mowersim.kinematics import advance
+    fig, ax = plt.subplots(figsize=(5.4, 4.4))
+    start = Pose(0, 0, 0)
+    for w, label, col in variants:
+        pts = [(0.0, 0.0)]
+        pose = start
+        for seg in w.segments(1.0):
+            for f in np.linspace(0, 1, 40)[1:]:
+                q = advance(pose, seg.curvature, seg.signed_length * f)
+                pts.append((q.x, q.y))
+            pose = advance(pose, seg.curvature, seg.signed_length)
+        pts = np.array(pts)
+        ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.8, label=label,
+                ls="--" if w.lengths[0] < 0 else "-")
+        g = drive(start, w.segments(1.0))
+        ax.annotate("", xy=(g.x + 0.45 * math.cos(g.theta), g.y + 0.45 * math.sin(g.theta)),
+                    xytext=(g.x, g.y), arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4))
+        ax.plot(g.x, g.y, "o", color=col, ms=4)
+        ax.annotate(f"({g.x:.2f}, {g.y:.2f}, {math.degrees(g.theta):.0f}°)", (g.x, g.y),
+                    xytext=(-8 if g.x > 0 else 8, -12 if g.y > 0 else 6),
+                    textcoords="offset points", ha="right" if g.x > 0 else "left",
+                    fontsize=7, color=col)
+    ax.annotate("", xy=(0.45, 0), xytext=(0, 0),
+                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4))
+    ax.plot(0, 0, "ko", ms=4)
+    ax.axhline(0, color="0.6", lw=0.6, ls=":")
+    ax.axvline(0, color="0.6", lw=0.6, ls=":")
+    ax.set_aspect("equal")
+    ax.margins(0.12)
+    ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.0, 0.5), frameon=False)
+    ax.tick_params(labelsize=7)
+    fig.tight_layout()
+    save(fig, "symmetries.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
-              fig_disc_cells],
+              fig_disc_cells, fig_dubins_words, fig_symmetries],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],

@@ -934,9 +934,23 @@ differences come from rounding the angles). On the machine,
 a sensor measures the angle of one wheel (or of the steering column, which
 sets both); for exact Ackermann steering, the second relation gives the
 other wheel's angle, and the first the angle $\delta$ of the bicycle model
-that the planner and the controller use. With a real linkage, $\delta$ is
-the mean of the cotangents of the two measured angles, or is calibrated by
-driving a circle and measuring its radius.
+that the planner and the controller use.
+
+A real steering linkage, such as the trapezoid of Figure~\ref{fig:linkage},
+only approximates Ackermann steering: its two wheels do not quite satisfy
+the second relation. In the example above, with kingpins
+\SI{0.60}{\metre} apart, the inner wheel at $30°$ puts the outer one at
+$25.6°$, not $24.1°$, so that $\cot 25.6° - \cot 30° = 2.087 - 1.732 =
+0.355$ instead of $T/L = 0.60/1.20 = 0.500$. The two wheels then turn about
+slightly different centres, and the angle $\delta$ of the bicycle model is
+no longer defined exactly. Two estimates are natural. Measuring both wheel
+angles and taking the mean of their cotangents gives $\cot\delta = (1.732
++ 2.087)/2 = 1.910$, so $\delta = 27.6°$, between the two centres. Measuring
+the inner wheel alone and using both relations as if the steering were
+exact gives $\cot\delta = \cot 30° + T/(2L) = 1.732 + 0.250 = 1.982$, so
+$\delta = 26.8°$. The surest is to calibrate: drive a circle at a given
+setting of the steering, measure its radius $R$ (Appendix~\ref{ch:appendix}),
+and set $\delta = \arctan(L/R)$.
 
 \section{Exact motion along an arc}
 \label{sec:arc}

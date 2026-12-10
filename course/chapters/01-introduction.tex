@@ -17,10 +17,12 @@ This course builds such paths step by step.
 
 \section{What this course covers}
 
-The first part lays the foundations: what a lawn is, how the mower moves,
-how to join two poses by the shortest drivable path, and how to measure a
-path. The second part builds a planner on them, then makes it drivable by a
-real machine and asks what search and learning can add. Each chapter
+The first part (Chapters~\ref{ch:lawn} to~\ref{ch:measuring}) lays the
+foundations: what a lawn is, how the mower moves, how to join two poses by the
+shortest drivable path, and how to measure a path. The second part
+(Chapters~\ref{ch:headlands} to~\ref{ch:search}) builds a planner on them,
+then makes its paths drivable by a real machine and asks what search and
+learning can add. Each chapter
 derives its results completely, then shows where they are in the code.
 
 \begin{description}
@@ -89,8 +91,8 @@ their paths, never by the way they are scored.
     formulas (degrees only when quoting a value).
   \item The \emph{pose} of the mower is the position of the middle of its rear
     axle and its heading (Chapter~\ref{ch:mower} explains this choice).
-  \item Angles are counter-clockwise, and a positive curvature turns to the
-    left.
+  \item Angles are measured counter-clockwise, and a positive curvature turns to
+    the left.
   \item The numerical examples use the default mower of the code: a
     tractor-style ride-on mower with a cutting width of
     \SI{0.97}{\metre} and a minimum turning radius of \SI{1.43}{\metre}. All

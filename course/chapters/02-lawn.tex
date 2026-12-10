@@ -18,8 +18,10 @@ the fine raster on which the cut grass will be measured.
   are simple polygons inside it, pairwise disjoint (the \emph{holes}: trees,
   flower beds, buildings). A polygon is given by its vertices
   $p_1, \dots, p_n$, $p_i = (x_i, y_i)$, joined in order and closed
-  ($p_{n+1} = p_1$). The mower must cut all of $\Omega$, and its body must
-  stay in $\Omega$.
+  ($p_{n+1} = p_1$). Here a polygon is the closed curve through its
+  vertices; $\operatorname{int}(P)$ is the bounded region it encloses, and
+  $\overline{P}$ that region together with the curve. The mower must cut all
+  of $\Omega$, and its body must stay in $\Omega$.
 \end{definition}
 
 A curved border is approximated by a polygon with many vertices: the garden
@@ -88,7 +90,7 @@ convention is convenient.
 \section{Area: the shoelace formula}
 
 \begin{proposition}{Shoelace formula}{shoelace}
-  The \emph{signed area} of a polygon with vertices $p_1, \dots, p_n$
+  The \emph{signed area} of a simple polygon with vertices $p_1, \dots, p_n$
   ($p_{n+1} = p_1$) is
   \[
     A_s \;=\; \frac12 \sum_{i=1}^{n} \bigl(x_i\,y_{i+1} - x_{i+1}\,y_i\bigr).
@@ -170,41 +172,45 @@ area to mow is simply the sum of all signed areas:
 \section{Is a point on the lawn?}
 
 \begin{proposition}{Crossing rule}{crossing}
-  Let $P$ be a simple polygon and $q$ a point not on its boundary. Take a
+  Let $P$ be a simple polygon and $q$ a point not on the curve $P$. Take a
   half-line (a ray) from $q$ that passes through no vertex of $P$. Then $q$ is
   inside $P$ if and only if the ray crosses the edges of $P$ an odd number of
   times.
 \end{proposition}
 
 \begin{proof}
-  By the Jordan curve theorem (stated below), the boundary of $P$ separates
-  the plane into two regions, the inside (bounded) and the outside
-  (unbounded), and the two sides of an edge, near any of its points other
-  than the vertices, lie in different regions. Walk along the ray from $q$
-  outwards. Each time it crosses an edge (and not at a vertex), it passes
-  from one region to the other; between two crossings it stays in the same
-  region. Far enough, the ray is outside $P$, since $P$ is bounded. So it
+  By the Jordan curve theorem (stated below), the curve $P$ separates the
+  plane into two regions, the inside (bounded) and the outside (unbounded),
+  and is the boundary of both. Near a point of an edge that is not a vertex,
+  a small disc is cut by the edge into two half-discs, each in one region
+  (it does not meet the curve elsewhere); since every point of the curve can
+  be approached from both regions, the two half-discs are in different
+  regions: the two sides of an edge lie in different regions. Walk along the ray
+  from $q$ outwards. Each time it crosses an edge (and not at a vertex), it
+  passes from one region to the other; between two crossings it stays in the
+  same region. Far enough, the ray is outside $P$, since $P$ is bounded. So it
   ends outside after an even number of switches if it started outside, and
   after an odd number if it started inside: $q$ is inside if and only if the
   number of crossings is odd.
 \end{proof}
 
-A point is on the lawn if it is inside the border and inside no hole. The
+A point is on the lawn if it is inside the border, and neither inside nor
+on the edge of a hole. The
 code uses the crossing rule as implemented in Matplotlib
 (\code{Path.contains\_points}), applied to the border and to each hole.
 
 \begin{aside}{The Jordan curve theorem}
   A \emph{simple closed curve} in the plane is a closed path that does not
-  cross itself, like the boundary of a simple polygon. The theorem, first
-  stated by Camille Jordan in 1887, says that the complement of such a curve
+  cross itself, like a simple polygon. The theorem, stated and proved by
+  Camille Jordan in 1887, says that the complement of such a curve
   has exactly two connected components: a bounded one, the \emph{inside}, and
   an unbounded one, the \emph{outside}; and that the curve is the boundary of
   each of them, so that every point of the curve can be approached both from
   the inside and from the outside. The statement looks obvious, but for an
   arbitrary continuous curve, which can wiggle at every scale, its proof is
-  long and delicate. For a polygon it is elementary: the parity of the number
-  of crossings of a ray, the very argument of the proof above, is what defines
-  the two regions and shows that they are different.
+  long and delicate. For a polygon it has an elementary proof, which uses
+  the parity of the number of crossings of a ray to define the two regions;
+  the proof above goes the other way and takes the theorem as known.
 \end{aside}
 
 \section{The raster}
@@ -219,7 +225,8 @@ with small square cells and works cell by cell
 \begin{definition}{Raster}{raster}
   A \emph{raster} of resolution $h$ is a grid of square cells of side $h$. A
   cell is a \emph{lawn cell} if its centre is in $\Omega$. The \emph{raster
-  area} of the lawn is $h^2$ times the number of lawn cells.
+  area} $A_{\mathrm{raster}}$ of the lawn is $h^2$ times the number of lawn
+  cells.
 \end{definition}
 
 \begin{figure}[ht]
@@ -234,7 +241,7 @@ with small square cells and works cell by cell
     Green: cut, red: not cut. When the edges run along the grid (b), every
     cell along an edge is wrong in the same direction and the error adds up
     (\SI{2.42}{\metre\squared} measured for \SI{2.33}{\metre\squared}); at
-    17° (c), the errors cancel (\SI{2.32}{\metre\squared}).}
+    17° (c), the errors nearly cancel (\SI{2.32}{\metre\squared}).}
   \label{fig:raster}
 \end{figure}
 
@@ -272,50 +279,51 @@ near it, only lawn cells count.)
   \label{fig:disccells}
 \end{figure}
 
-The deck has two blades, with their axes $d = \SI{0.47}{\metre}$ apart.
-Since $d < 2r$, their discs overlap, on the lens-shaped region of
+The deck has two blades, with their axes $c = \SI{0.47}{\metre}$ apart
+(Chapter~\ref{ch:mower}).
+Since $c < 2r$, their discs overlap, on the lens-shaped region of
 Figure~\ref{fig:lens}.
 
 \begin{proposition}{Overlap of two discs}{lens}
-  Two discs of radius $r$ whose centres are at distance $d < 2r$ overlap on
+  Two discs of radius $r$ whose centres are at distance $c < 2r$ overlap on
   a lens of area
   \[
-    2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2} .
+    2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} .
   \]
 \end{proposition}
 
 \begin{proof}
-  Let $O_1$ and $O_2$ be the centres, and $P$ and $P'$ the two points where
+  Let $O_1$ and $O_2$ be the centres, and $I$ and $I'$ the two points where
   the circles cross. Both are at distance $r$ from $O_1$ and from $O_2$, so
-  they lie on the perpendicular bisector of $O_1O_2$: the chord $PP'$ is
+  they lie on the perpendicular bisector of $O_1O_2$: the chord $II'$ is
   perpendicular to $O_1O_2$ and meets it at its midpoint $M$, at distance
-  $d/2$ from each centre. The chord cuts the lens into two circular
+  $c/2$ from each centre. The chord cuts the lens into two circular
   segments, equal by symmetry: the part of the disc of centre $O_1$ beyond
   the chord, on the side of $O_2$, and the part of the disc of centre $O_2$
   beyond the chord, on the side of $O_1$.
 
-  The first segment is the sector $O_1PP'$ minus the triangle $O_1PP'$.
-  In the right triangle $O_1MP$, the hypotenuse is $O_1P = r$ and the side
-  next to its angle $\alpha$ at $O_1$ is $O_1M = d/2$, so
+  The first segment is the sector $O_1II'$ minus the triangle $O_1II'$.
+  In the right triangle $O_1MI$, the hypotenuse is $O_1I = r$ and the side
+  next to its angle $\alpha$ at $O_1$ is $O_1M = c/2$, so
   \[
-    \cos\alpha = \frac{d/2}{r} = \frac{d}{2r},
+    \cos\alpha = \frac{c/2}{r} = \frac{c}{2r},
     \qquad
-    MP = \sqrt{r^2 - \frac{d^2}{4}} = \frac12\sqrt{4r^2 - d^2} .
+    MI = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
   \]
   The sector has angle $2\alpha$, so its area is the fraction
   $2\alpha/(2\pi)$ of the disc: $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
-  The triangle has base $PP' = 2\,MP$ and height $O_1M = d/2$, so its area
+  The triangle has base $II' = 2\,MI$ and height $O_1M = c/2$, so its area
   is
   \[
-    \frac12 \times 2\,MP \times \frac d2
-    = \frac d2 \times \frac12\sqrt{4r^2 - d^2}
-    = \frac d4\sqrt{4r^2 - d^2} .
+    \frac12 \times 2\,MI \times \frac c2
+    = \frac c2 \times \frac12\sqrt{4r^2 - c^2}
+    = \frac c4\sqrt{4r^2 - c^2} .
   \]
-  The segment has area $r^2\alpha - \frac d4\sqrt{4r^2 - d^2}$, and the
+  The segment has area $r^2\alpha - \frac c4\sqrt{4r^2 - c^2}$, and the
   lens, made of two such segments, has area
   \[
-    2r^2\alpha - \frac d2\sqrt{4r^2 - d^2}
-    = 2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2} .
+    2r^2\alpha - \frac c2\sqrt{4r^2 - c^2}
+    = 2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} .
   \]
 \end{proof}
 
@@ -330,46 +338,49 @@ Figure~\ref{fig:lens}.
       \clip (0,0) circle (\r);
       \fill[green!35] (\d,0) circle (\r);
     \end{scope}
-    \fill[orange!45] (0,0) -- (\d/2,\h) -- (\d/2,-\h) -- cycle;
+    \fill[orange!60, fill opacity=0.55] (0,0) -- (\d/2,\h) -- (\d/2,-\h)
+      -- cycle;
     \draw[blue!70!black, thick] (0,0) circle (\r) (\d,0) circle (\r);
     \draw (\d/2,\h) -- (\d/2,-\h);
     \draw[dashed] (0,0) -- (\d,0);
     \draw (0,0) -- (\d/2,\h) node[midway, above left=-1pt] {$r$};
-    \node[fill=white, inner sep=0.5pt] at (0.5,-0.13) {$d/2$};
+    \node[fill=white, inner sep=0.5pt] at (0.5,-0.13) {$c/2$};
     \draw (0,0) -- (\d/2,-\h);
     \draw (0.45,0) arc[start angle=0, end angle=\a, radius=0.45];
     \node at ({0.6*cos(\a/2)},{0.6*sin(\a/2)}) {$\alpha$};
     \fill (0,0) circle (0.03) node[left] {$O_1$};
     \fill (\d,0) circle (0.03) node[right] {$O_2$};
     \fill (\d/2,0) circle (0.03) node[above right=-1pt] {$M$};
-    \fill (\d/2,\h) circle (0.03) node[above] {$P$};
-    \fill (\d/2,-\h) circle (0.03) node[below] {$P'$};
+    \fill (\d/2,\h) circle (0.03) node[above] {$I$};
+    \fill (\d/2,-\h) circle (0.03) node[below] {$I'$};
     \draw[<->] (0,-0.25) -- (\d/2,-0.25);
   \end{tikzpicture}
   \caption{The overlap of two discs of radius $r$ whose centres $O_1$ and
-    $O_2$ are $d$ apart (drawn with $d = 1.2\,r$; for the two blades,
-    $d = 1.88\,r$ and the lens is much thinner). The circles cross at $P$
-    and $P'$; the chord $PP'$ meets $O_1O_2$ at its midpoint $M$ and cuts
+    $O_2$ are $c$ apart (drawn with $c = 1.2\,r$; for the two blades,
+    $c = 1.88\,r$ and the lens is much thinner). The circles cross at $I$
+    and $I'$; the chord $II'$ meets $O_1O_2$ at its midpoint $M$ and cuts
     the lens (green) into two equal circular segments. The segment on the
-    right of the chord is the sector $O_1PP'$ of angle $2\alpha$ (orange and
-    green) minus the triangle $O_1PP'$ (orange), with
-    $\cos\alpha = (d/2)/r$.}
+    right of the chord is the sector $O_1II'$ of angle $2\alpha$ (the
+    triangle and the right half of the lens) minus the triangle $O_1II'$
+    (orange, drawn transparent so that the lens shows through), with
+    $\cos\alpha = (c/2)/r$.}
   \label{fig:lens}
 \end{figure}
 
-For the blades, $r = \SI{0.25}{\metre}$ and $d = \SI{0.47}{\metre}$, so
-$d/(2r) = 0.94$, $2r^2 = 0.125$, $d/2 = 0.235$ and $4r^2 - d^2 = 0.0291$:
+For the blades, $r = \SI{0.25}{\metre}$ and $c = \SI{0.47}{\metre}$, so
+$c/(2r) = 0.94$, $2r^2 = 0.125$, $c/2 = 0.235$ and $4r^2 - c^2 = 0.0291$:
 \[
   \begin{aligned}
-    2r^2\arccos\frac{d}{2r} - \frac d2\sqrt{4r^2 - d^2}
+    2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2}
     &= 0.125 \arccos 0.94 - 0.235\sqrt{0.0291} \\
     &\approx 0.04352 - 0.04009
     \approx \SI{0.0034}{\metre\squared},
   \end{aligned}
 \]
 that is $0.0034/0.05^2 \approx 1.4$ cells. The whole deck covers
-$2 \times 78.5 - 1.4 \approx 156$ cells at once (between 149 and 160,
-depending on the position).
+$2 \times 78.5 - 1.4 \approx 156$ cells at once (between 149 and 160 when
+the deck is aligned with the grid, depending on its position, and from about
+147 to 162 at other headings).
 
 \begin{figure}[ht]
   \centering
@@ -435,8 +446,8 @@ depending on the position).
 \end{figure}
 
 \begin{theorem}{Error of the raster area}{rastererror}
-  Let the boundary of $\Omega$ (border and holes) be made of $n$ segments of
-  total length $\ell$. Then
+  Let $A$ be the area of $\Omega$, and let its boundary (border and holes) be
+  made of $n$ segments of total length $\ell$. Then
   \[
     \bigl|A_{\mathrm{raster}} - A\bigr|
     \;\le\; 2\sqrt2\,h\,\ell \;+\; 2\pi\,n\,h^2 .
@@ -459,7 +470,8 @@ depending on the position).
 
   Each of these cells contains a point of the boundary, and its diameter is
   $\sqrt2\,h$, so all its points are within distance $\varepsilon =
-  \sqrt2\,h$ of the boundary. The cells are disjoint, so their total area is
+  \sqrt2\,h$ of the boundary. The cells overlap only along their edges,
+  which have no area, so their total area is
   at most the area of the set $T_\varepsilon$ of points within distance
   $\varepsilon$ of the boundary.
 
@@ -492,7 +504,8 @@ depending on the position).
 
 \begin{inwords}
   The error comes only from the cells cut by the boundary, so it grows like
-  the perimeter times the cell size: halving $h$ halves the bound, while
+  the perimeter times the cell size: halving $h$ roughly halves the bound
+  (its main term is proportional to $h$, the other to $h^2$), while
   quadrupling the number of cells. The bound is a worst case. In practice,
   the cells half in and half out make errors of both signs, which cancel.
 \end{inwords}
@@ -504,7 +517,7 @@ depending on the position).
   \[
     2\sqrt2\,h\,\ell + 2\pi\,n\,h^2
     = 2\sqrt2 \times 0.05 \times 104.5 + 2\pi \times 156 \times 0.05^2
-    \approx 14.8 + 2.5 = \SI{17.2}{\metre\squared},
+    \approx 14.78 + 2.45 \approx \SI{17.2}{\metre\squared},
   \]
   4\% of its exact area of \SI{427.97}{\metre\squared}. The actual raster area
   is \SI{427.98}{\metre\squared}: an error of \SI{0.01}{\metre\squared}. The
@@ -518,7 +531,8 @@ depending on the position).
 \begin{incode}
   \code{mowersim/geometry.py}: \code{Lawn.make(outer, holes)} orients the
   polygons, \code{Lawn.area} is the shoelace formula, \code{Lawn.contains}
-  the crossing rule. Lawn files are JSON lists of vertices
+  the crossing rule. Lawn files are JSON objects with the border
+  (\code{outer}), the holes and the start pose
   (\code{lawns/garden.json}); \code{tools/make\_lawns.py} writes the
   examples. \code{mowersim/coverage.py}: \code{Raster.of(lawn, res)} builds
   the raster.

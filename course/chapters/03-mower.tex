@@ -201,7 +201,8 @@ The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and
 $\bn = (-\sin\theta, \cos\theta)$ (to the left) are used throughout.
 Vectors are written in bold: $\bu$, $\bn$, and the velocities $\bv_P$,
 $\bv_Q$ of points of the mower, while the speed $v$ and the angular rate
-$\omega$ are numbers. Points are written in capitals ($P$, $Q$, $C$); the
+$\omega$ are numbers. Points of the mower are written in capitals ($P$, $Q$,
+$C$); the
 difference $Q - P$ of two points is the vector from $P$ to $Q$. The
 dimensions are parameters; the default values describe a typical
 tractor-style ride-on mower:
@@ -213,7 +214,8 @@ tractor-style ride-on mower:
   \midrule
   $L$ & wheelbase (rear axle to front axle) & \SI{1.20}{\metre} \\
   $T$ & track (distance between left and right wheels) & \SI{0.80}{\metre} \\
-  $\delta_{\max}$ & largest steering angle & \SI{40}{\degree} \\
+  $\delta_{\max}$ & largest steering angle (virtual front wheel) &
+    \SI{40}{\degree} \\
   $d$ & deck offset (rear axle to the centre of the deck) &
     \SI{0.55}{\metre} \\
   $r$ & radius of the circle swept by a blade tip & \SI{0.25}{\metre} \\
@@ -276,7 +278,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above]
       {$\bn$};
     % velocities
-    \draw[->, very thick, red!70!black] (0,0) -- (0.6,0);
+    \draw[->, very thick, red!70!black] (0,0) -- (0.69,0);
     \node[red!70!black, anchor=north west] at (0.1,-0.03)
       {$\bv_P = v\,\bu$};
     \draw[densely dashed, red!70!black] (\L,0) -- ++(0.69,0)
@@ -358,8 +360,8 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \dot y = v\sin\theta, \qquad
     \dot\theta = v\,\frac{\tan\delta}{L}.
   \]
-  Equivalently, as a function of the signed distance $s$ travelled by $P$,
-  the heading turns at the rate
+  Equivalently, while the mower moves ($v \neq 0$), as a function of the
+  signed distance $s$ travelled by $P$, the heading turns at the rate
   \[
     \kappa \;=\; \frac{d\theta}{ds} \;=\; \frac{\tan\delta}{L},
   \]
@@ -437,10 +439,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     (the mower heading to the right), with the tracks it has left behind.
     The middle $P$ of the rear axle moves at the speed $v$ on a circle of
     radius $R$ (green), the inner and outer wheels on circles of radii
-    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac T2\,\omega\,\bu$ to
-    the velocity of the rear wheels: along the mower, so they still roll
-    without slipping, but the inner wheel (left, at the distance $R - T/2$
-    from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
+    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac
+    T2\,\omega\,\bu$ to the velocity of the rear wheels: along the mower, so
+    they still roll without slipping, but the inner wheel (left, at the distance
+    $R - T/2$ from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
     (right, at $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With
     $v = \omega R$, these speeds are $\omega(R - T/2)$ and
     $\omega(R + T/2)$: each wheel runs on its own circle about $C$, in the
@@ -489,21 +491,21 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 
   \emph{Rear wheels.} So far nothing says that $P$ moves along the mower:
   a priori it could also slide sideways. Write its velocity as
-  $\bv_P = v\,\bu + w\,\bn$, with $v$ its component along the mower and $w$
-  its component across. The centres of the rear wheels are
+  $\bv_P = v\,\bu + v_\perp\,\bn$, with $v$ its component along the mower
+  and $v_\perp$ its component across. The centres of the rear wheels are
   $P \pm \tfrac T2\,\bn$ ($+$ for the left wheel, $-$ for the right one), so
   their velocities are
   \[
     \bv_P \pm \tfrac T2\,\omega\,J\bn
     = \bv_P \mp \tfrac T2\,\omega\,\bu
-    = \bigl(v \mp \tfrac T2\,\omega\bigr)\,\bu + w\,\bn .
+    = \bigl(v \mp \tfrac T2\,\omega\bigr)\,\bu + v_\perp\,\bn .
   \]
   The turning adds $\mp\tfrac T2\,\omega\,\bu$, which is along $\bu$: it
   changes the speed of each wheel along the mower, but adds nothing across
   it. The rear wheels are not steered: they point along $\bu$, and rolling
   without slipping forbids any velocity across them, along $\bn$. Hence
-  $w = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and this
-  is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
+  $v_\perp = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and
+  this is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
   roll along $\bu$ at the speeds $v - \tfrac T2\,\omega$ (left) and
   $v + \tfrac T2\,\omega$ (right): in a left turn ($\omega > 0$), the inner
   wheel is slower and the outer one faster, on arcs concentric with the
@@ -579,7 +581,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
     its length: alone, it turns the mower about $P$, which does not move.
     (c) The sum. The velocity of $P$ is along the mower, as the rear wheels
-    require; the velocities of the other points are not. All of them are
+    require; the velocities of the points off the line of the rear axle are
+    not (the dot above $P$ is on that line: it moves along the mower too,
+    more slowly). All of them are
     perpendicular to the line to the point $C$, at the distance
     $v/\omega = 1.5$ from $P$ on the line of the rear axle: at this instant,
     the mower turns about $C$ (Proposition~\ref{prop:icr}).}
@@ -601,15 +605,18 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   A finite move from one pose to another is also, exactly, a rotation and a
   translation: turn the mower by $\Delta\theta$ about $P$, then slide it so
   that $P$ reaches its new place. When $\Delta\theta \neq 0$ it is even a
-  single rotation, about a fixed point of the plane (Chasles' theorem).
+  single rotation, about a fixed point of the plane (a classical result of
+  plane kinematics).
   But this rotation only says where the mower ends, not how it got there:
   the path between the two poses is given by the bicycle model.
 \end{aside}
 
-This is why the pose is the position of the middle of the rear axle: it is
-the only point of the mower whose path is always tangent to the heading, and
-whose curvature is exactly $\kappa$. Every other point (the front, the deck)
-swings outwards or inwards in a turn.
+This is why the pose is the position of the middle of the rear axle. The
+points of the line of the rear axle are the only ones whose paths are always
+tangent to the heading, and among them $P$ is the one whose path has exactly
+the curvature $\kappa = \tan\delta/L$, in left and right turns alike. Every
+point off that line (the front, the deck) swings outwards or inwards in a
+turn.
 
 \section{The centre of rotation and the steering geometry}
 \label{sec:ackermann}
@@ -684,7 +691,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
       \pgfmathsetmacro{\R}{\L/tan(\d)}
       \draw[\col, densely dashed] (0,\L) -- (-\R,0);
       \begin{scope}[shift={(0,\L)}, rotate=\d]
-        \draw[\col, line width=1.8pt] (0,-0.2) -- (0,0.2);
+        \draw[\col, line width=1pt] (0,-0.14) -- (0,0.14);
       \end{scope}
       \fill[\col] (-\R,0) circle (0.04);
       \node[\col, anchor=\pos, align=center] at (-\R+0.05,-0.04)
@@ -785,7 +792,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 
 \begin{proposition}{Ackermann steering}{ackermann}
   For the two front wheels, at lateral positions $\pm T/2$, to roll without
-  slipping about the same centre $C$ (a left turn of radius $R$), their
+  slipping about the same centre $C$ (a left turn of radius $R > T/2$), their
   steering angles must be
   \[
     \tan\delta_\ell = \frac{L}{R - T/2}, \qquad
@@ -818,8 +825,10 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     \qquad
     \delta_r = \arctan\frac{1.20}{1.430 + 0.40} = 33.3°
   \]
-  (Figure~\ref{fig:icr}, right). The bicycle model's $40°$ lies between the
-  two.
+  (Figure~\ref{fig:icr}, right), taking the pivots at the wheel centres;
+  with pivots \SI{0.60}{\metre} apart (the kingpins of
+  Figure~\ref{fig:linkage}), they would be $46.7°$ and $34.7°$. The bicycle
+  model's $40°$ lies between the two.
 \end{example}
 
 The front wheels are therefore not parallel in a turn, and a steering is
@@ -881,11 +890,13 @@ more.
 \end{proof}
 
 With the values of Example~\ref{ex:fulllock}, $(\cot 49.4° + \cot 33.3°)/2
-= (0.858 + 1.525)/2 = 1.192$ and $\arctan(1/1.192) = 40.0°$. On the machine,
+= (0.857 + 1.522)/2 = 1.190$ and $\arctan(1/1.190) = 40.0°$. On the machine,
 a sensor measures the angle of one wheel (or of the steering column, which
-sets both); the second relation gives the other wheel's angle, and the first
-the angle $\delta$ of the bicycle model that the planner and the controller
-use.
+sets both); for exact Ackermann steering, the second relation gives the
+other wheel's angle, and the first the angle $\delta$ of the bicycle model
+that the planner and the controller use. With a real linkage, $\delta$ is
+the mean of the cotangents of the two measured angles, or is calibrated by
+driving a circle and measuring its radius.
 
 \section{Exact motion along an arc}
 \label{sec:arc}
@@ -926,7 +937,7 @@ can be computed exactly.
   (full lock to the left) gives
   \begin{align*}
     \theta &= \kappa s = 0.6992 \times 1 = \SI{0.6992}{\radian}
-      \;(40.1°), \\
+      \;(40.1°\text{, close to } \delta_{\max} \text{ by coincidence}), \\
     x &= \frac{\sin\theta - \sin 0}{\kappa} = \frac{0.6436}{0.6992}
       = \SI{0.920}{\metre}, \qquad
     y = -\frac{\cos\theta - \cos 0}{\kappa} = \frac{1 - 0.7653}{0.6992}
@@ -965,13 +976,15 @@ $P$: each point of the mower moves on its own circle around $C$
 \end{proposition}
 
 \begin{proof}
-  The distance from $(a, b)$ to $C = (0, R)$ is $\sqrt{a^2 + (b - R)^2}$; by
-  Proposition~\ref{prop:icr}, the point moves on the circle of that radius
-  about $C$, at speed $|\omega|\rho$, while $P$, at distance $R$, moves at
-  $|\omega| R$. A disc of radius $r$ whose centre stays at distance
-  $\rho_i$ from $C$ covers, as it goes round, exactly the points at distance
-  between $\rho_i - r$ and $\rho_i + r$ from $C$ (or $0$ and $\rho_i + r$ if
-  $\rho_i < r$). The union of overlapping annuli is the annulus from the
+  The distance from $(a, b)$ to $C = (0, R)$ is $\sqrt{a^2 + (b - R)^2}$.
+  While $\kappa$ is constant, $C$ does not move
+  (Proposition~\ref{prop:icr}), and the distance from $(a, b)$ to $C$, two
+  points fixed in the mower frame, does not change: the point moves on the
+  circle of that radius about $C$, at speed $|\omega|\rho$, while $P$, at
+  distance $R$, moves at $|\omega| R$. A disc of radius $r$ whose centre stays
+  at distance $\rho_i$ from $C$ covers, as it goes round, exactly the points at
+  distance between $\rho_i - r$ and $\rho_i + r$ from $C$ (or $0$ and $\rho_i +
+  r$ if $\rho_i < r$). The union of overlapping annuli is the annulus from the
   smallest inner radius to the largest outer one.
 \end{proof}
 
@@ -1004,11 +1017,14 @@ $P$: each point of the mower moves on its own circle around $C$
   \includegraphics[width=0.52\textwidth]{figures/turning_circle}
   \caption{The mower driving a full circle at full lock to the left, drawn at
     three positions, and the area its blades cut, measured by the simulator
-    (green: cut, red: not cut). $C$ is the centre of rotation. The rear axle
-    $P$ follows the solid circle of radius $R = \SI{1.43}{\metre}$; the cut
-    area is the annulus between $\rho_{\mathrm{in}} = \SI{1.07}{\metre}$
-    (dashed) and $\rho_{\mathrm{out}} = \SI{2.00}{\metre}$ (dotted), larger
-    than $R$ on the outside because the deck is ahead of the rear axle.}
+    (green: cut, red: not cut). $C$ is the centre of rotation. The middle
+    $P$ of the rear axle follows the solid circle of radius
+    $R = \SI{1.43}{\metre}$; the cut area is the annulus between
+    $\rho_{\mathrm{in}} = \SI{1.07}{\metre}$ (dashed) and
+    $\rho_{\mathrm{out}} = \SI{2.00}{\metre}$ (dotted): beyond
+    $R + w/2 = \SI{1.92}{\metre}$ on the outside, and beyond
+    $R - w/2 = \SI{0.95}{\metre}$ on the inside, because the deck is ahead
+    of the rear axle.}
   \label{fig:turningcircle}
 \end{figure}
 
@@ -1060,10 +1076,12 @@ of width $w$, so $w$ square metres per metre. In a turn the answer changes.
 \end{figure}
 
 \begin{inwords}
-  In a turn, the blades on the outside travel farther than the rear axle,
-  and those on the inside less; the outside wins, because area grows with
-  the square of the radius. So a metre of turning cuts slightly more grass
-  than a metre in a straight line. This is used in Chapter~\ref{ch:measuring}
+  In a turn, the blades on the outside travel farther than the rear axle and
+  those on the inside less. With the deck on the rear axle the two effects
+  would cancel exactly. But the deck is ahead of the axle, so all its points
+  are a little farther from the centre of rotation and travel a little
+  farther: a metre of turning cuts slightly more grass than a metre in a
+  straight line. This is used in Chapter~\ref{ch:measuring}
   to bound how short a complete mowing path can be.
 \end{inwords}
 

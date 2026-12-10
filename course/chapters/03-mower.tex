@@ -1181,20 +1181,40 @@ has not been over before.
   \end{minipage}
 \end{figure}
 
-There is a catch: the part of a circle under the blades is not always a single
-arc. The two blade discs overlap only near the middle of the deck; in front of
-and behind their overlap are two notches, which no blade covers
+There is a catch: the argument needs the part of each circle under the deck
+to be a single arc, and with the blade discs alone this is not always so.
+The two discs overlap only near the middle of the deck; in front of and
+behind their overlap are two notches, which no blade covers
 (Figure~\ref{fig:hull}, a). A circle about $C$ that passes through the front
-notch crosses the two discs in two separate arcs, with a gap between them
-(Figure~\ref{fig:hull}, b). Each arc has a front end, and both can meet grass
-that has not been cut: the arc in front (the leading blade) cuts ahead of it,
-while the arc behind (the trailing blade) moves into the gap. Usually the gap
-was cut a moment earlier, when the leading blade passed over it, and the
-trailing blade cuts nothing new there. But at the start of an arc, just after
-the mower drove straight, no blade has passed over the front notch yet, and the
-grass in the gap is still uncut: for a short while the trailing blade cuts it,
-and on that circle the blades cut new grass twice as fast as counted above. The
-effect is tiny, but it makes the count false as it stands.
+notch can cross the discs in two separate arcs: arc~1 in one disc, a gap in
+the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
+
+To see what the gap does, watch the grass from the mower. Seen from the
+mower, the grass on such a circle moves backwards along it: it reaches the
+front end of arc~1 and is cut there, travels along arc~1, crosses the gap,
+and then reaches arc~2.
+\begin{itemize}
+  \item In a turn that is under way, the grass reaching arc~2 has crossed
+    arc~1 first, so it is already cut. On this circle, new grass is cut only
+    at the front end of arc~1, at the rate $\rho\,d\theta$ counted above.
+  \item When a turn begins, for instance after a straight line, the grass
+    that is in the gap at that moment has not crossed arc~1. While the mower
+    drove straight, the front notch was over grass that no blade had reached
+    yet: each disc cuts only up to its front edge, and the notch lies ahead
+    of the edges of both. When that grass reaches arc~2, arc~2 cuts it. So,
+    until the mower has turned by the angle of the gap, the circle has two
+    places where new grass is cut, the front ends of both arcs, and the
+    blades cut new grass on it twice as fast as counted above.
+\end{itemize}
+The rate $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ can therefore
+be exceeded just after a turn begins. The excess is an amount, not a rate:
+it is the grass that sat in the gaps when the turn began, and nothing more.
+For the default deck it is tiny. At full lock only the circles within
+\SI{0.6}{\milli\metre} of $\rho = \SI{1.565}{\metre}$ have a gap, at most
+\SI{1.3}{\centi\metre} long along the circle, and the grass in all these
+gaps together is about \SI{4}{\milli\metre\squared}; for a turning radius
+above \SI{1.65}{\metre}, no circle has a gap at all. But the bound is used
+in Chapter~\ref{ch:measuring} as a bound that always holds, and it must.
 
 The cure is to count with a slightly larger shape that has no notch, the
 \emph{deck hull} $K$: the convex hull of the blade discs, which is the discs
@@ -1203,7 +1223,8 @@ $c = \SI{0.47}{\metre}$ apart, it is a rectangle $c \times 2r$ with a
 half-disc of radius $r$ at each end, of area $a_K = 2cr + \pi r^2$. It
 contains the blade discs, so the blades never cut grass that $K$ has not
 been over; and it meets every circle about $C$ in a single arc, so the
-count above applies to it.
+count above applies to it. The grass in the gaps is then not an excess: it
+is under $K$ from the start, as part of the area $a_K$.
 
 \begin{figure}[H]
   \centering
@@ -1254,6 +1275,16 @@ count above applies to it.
       \draw[line width=2.2pt, blue!70!black] (0,\R) ++(-80:\rr)
         arc[start angle=-80, end angle=-22, radius=\rr];
     \end{scope}
+    \draw[->, thick] (C) ++(-14:\rr) arc[start angle=-14, end angle=-26,
+      radius=\rr];
+    \node[right, align=left, font=\footnotesize] at ($(C)+(-14:\rr)$)
+      {grass, seen\\ from the mower};
+    \draw[blue!70!black] ($(C)+(-33.5:\rr)$) -- (0.93,0.16)
+      node[right] {arc 1};
+    \draw[red!75!black] ($(C)+(-40:\rr)$) -- (0.93,0.0)
+      node[right] {gap};
+    \draw[blue!70!black] ($(C)+(-64:\rr)$) -- (0.3,-0.45)
+      node[left] {arc 2};
     \draw[densely dotted] (C) -- (0,-0.3);
     \draw[densely dotted] (C) -- ++(-56:\rr);
     \node[left] at ($(C)!0.5!($(C)+(-56:\rr)$)$) {$\rho$};
@@ -1265,17 +1296,18 @@ count above applies to it.
   \caption{(a) The deck hull $K$ (dashed): the convex hull of the two blade
     discs (green), a rectangle $c \times 2r$ with a half-disc of radius $r$
     at each end. It adds to the discs the two notches (orange) at the front
-    and back of their overlap. (b) A circle of radius $\rho$ about the
-    centre of rotation $C$ can cross the two discs in two separate arcs
-    (blue), with a gap between them in the front notch (red). In this left
-    turn the points of the circle move to the right: the arc in the upper
-    disc leads, the arc in the lower disc trails. At the start of an arc the
-    gap is still uncut, and the trailing blade cuts it while the leading one
-    cuts ahead. The hull meets the circle in a single arc (blue and red
-    together). The
-    turn is drawn tighter than full lock ($R = \SI{0.6}{\metre}$) to make the
-    gap visible; at full lock it is at most about \SI{1}{\centi\metre}
-    long.}
+    and back of their overlap. (b) A turn to the left about $C$,
+    drawn tighter than
+    full lock ($R = \SI{0.6}{\metre}$) to make the gap visible. Seen from
+    the mower, the grass on a circle about $C$ moves backwards along it
+    (arrow). On the circle drawn, of radius $\rho = \SI{0.905}{\metre}$,
+    the blades cover two separate arcs (blue): arc~1 in the upper disc,
+    then arc~2 in the lower one, with a gap of \SI{8.5}{\centi\metre} in
+    the front notch between them (red). Grass reaching arc~2 has crossed
+    arc~1 and is already cut, except just after a turn begins: the gap may
+    then hold uncut grass, which arc~2 cuts. The hull meets the circle in
+    a single arc (blue and red together). At full lock the gaps are at most
+    \SI{1.3}{\centi\metre} long.}
   \label{fig:hull}
 \end{figure}
 

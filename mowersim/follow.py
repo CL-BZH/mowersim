@@ -86,6 +86,18 @@ class Run:
     piece: np.ndarray                # index of the piece of the path at each step
 
 
+def dist_to_polyline(xs: np.ndarray, ys: np.ndarray, px: float, py: float) -> float:
+    """Distance from (px, py) to the polyline through the points (xs, ys)."""
+    if len(xs) == 1:
+        return math.hypot(xs[0] - px, ys[0] - py)
+    ax, ay, bx, by = xs[:-1], ys[:-1], xs[1:], ys[1:]
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    t = np.clip(((px - ax) * dx + (py - ay) * dy) / np.where(L2 > 0, L2, 1.0), 0.0, 1.0)
+    qx, qy = ax + t * dx, ay + t * dy
+    return float(np.sqrt(((qx - px) ** 2 + (qy - py) ** 2).min()))
+
+
 def follow(traj: Trajectory, mower: Mower, f: Follower = Follower(),
            start: Pose | None = None) -> Run:
     """Drive ``traj`` with the follower ``f``, from ``start`` (default: the start of
@@ -124,10 +136,10 @@ def follow(traj: Trajectory, mower: Mower, f: Follower = Follower(),
             j = slice(i, min(i + 200, n))
             d2 = (pc.x[j] - est.x) ** 2 + (pc.y[j] - est.y) ** 2
             i = i + int(np.argmin(d2))
-            # true distance to the path, for the record
+            # true distance to the path (to the polyline through its samples), for
+            # the record
             w = slice(max(i - 100, 0), min(i + 100, n))
-            errors.append(float(np.sqrt(((pc.x[w] - pose.x) ** 2
-                                         + (pc.y[w] - pose.y) ** 2).min())))
+            errors.append(dist_to_polyline(pc.x[w], pc.y[w], pose.x, pose.y))
             owner.append(p_index)
             # the end of the piece: stop when it is reached or passed
             tx, ty = math.cos(pc.theta[-1]), math.sin(pc.theta[-1])

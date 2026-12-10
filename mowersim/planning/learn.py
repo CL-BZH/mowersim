@@ -27,8 +27,8 @@ from .common import Checker, polygons
 from .swaths import (_pass_poses, candidate_directions, estimate_time, plan_passes,
                      swaths, turn_time)
 
-FEATURES = ("estimate (s)", "passes", "length of passes (m)", "end jumps (m)",
-            "short passes", "oblique ends")
+FEATURES = ("passes", "length of passes (m)", "end jumps (m)", "short passes",
+            "oblique ends")
 
 
 def random_cell(rng: np.random.Generator) -> Polygon:
@@ -43,7 +43,9 @@ def random_cell(rng: np.random.Generator) -> Polygon:
 
 
 def features(poly, theta: float, mower: Mower, overlap: float = 0.05) -> np.ndarray:
-    """Features of a cell mowed in the direction theta (see FEATURES)."""
+    """Features of a cell mowed in the direction theta (see FEATURES). The estimate
+    of chapter 7 is not one of them: it is a combination of the number of passes
+    and their length, so its weight could not be read separately."""
     s = mower.cutting_width - overlap
     sw = swaths(poly, theta, mower, overlap)
     lengths = np.array([float(np.linalg.norm(x.b - x.a)) for x in sw])
@@ -53,9 +55,13 @@ def features(poly, theta: float, mower: Mower, overlap: float = 0.05) -> np.ndar
     jumps = float(np.abs(np.diff(a)).sum() + np.abs(np.diff(b)).sum()) if len(sw) > 1 else 0.0
     # obliqueness: how far the ends move per pass, averaged (0 for a rectangle)
     oblique = jumps / max(len(sw) - 1, 1) / s
-    est = estimate_time(poly, theta, mower, overlap, turn_time(mower, s))
-    return np.array([est, len(sw), lengths.sum(), jumps, int((lengths < 2.0).sum()),
-                     oblique])
+    return np.array([len(sw), lengths.sum(), jumps, int((lengths < 2.0).sum()), oblique])
+
+
+def estimate(poly, theta: float, mower: Mower, overlap: float = 0.05) -> float:
+    """The quick estimate of chapter 7 (s)."""
+    s = mower.cutting_width - overlap
+    return estimate_time(poly, theta, mower, overlap, turn_time(mower, s))
 
 
 def cell_time(poly, theta: float, mower: Mower, overlap: float = 0.05,
@@ -101,9 +107,10 @@ def fit(x: np.ndarray, y: np.ndarray, ridge: float = 1e-3) -> Model:
 
 
 def dataset(n: int, mower: Mower, seed: int = 0):
-    """n random (cell, direction) pairs with their features and planned time."""
+    """n random (cell, direction) pairs: their features, planned time and estimate.
+    Cells where a turn cannot be planned are drawn again."""
     rng = np.random.default_rng(seed)
-    xs, ys = [], []
+    xs, ys, es = [], [], []
     while len(ys) < n:
         poly = random_cell(rng)
         dirs = candidate_directions(poly)
@@ -113,7 +120,8 @@ def dataset(n: int, mower: Mower, seed: int = 0):
             continue
         xs.append(features(poly, theta, mower))
         ys.append(t)
-    return np.array(xs), np.array(ys)
+        es.append(estimate(poly, theta, mower))
+    return np.array(xs), np.array(ys), np.array(es)
 
 
 def choose_direction(poly, mower: Mower, how: str, model: Model | None = None,

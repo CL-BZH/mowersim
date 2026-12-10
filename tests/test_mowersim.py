@@ -352,8 +352,8 @@ def test_held_karp_matches_brute_force():
     from mowersim.planning.planner import Way, order_cells
     rng = random.Random(3)
     ways = [[Way((False, True), Pose(rng.uniform(0, 20), rng.uniform(0, 20), 0.0),
-                 Pose(rng.uniform(0, 20), rng.uniform(0, 20), 0.0)) for _ in range(3)]
-            for _ in range(4)]
+                 Pose(rng.uniform(0, 20), rng.uniform(0, 20), 0.0), rng.uniform(0, 10))
+             for _ in range(3)] for _ in range(4)]
 
     def cost(p, q):
         return math.hypot(p.x - q.x, p.y - q.y)
@@ -364,7 +364,7 @@ def test_held_karp_matches_brute_force():
         for choice in itertools.product(range(3), repeat=4):
             here, t = start, 0.0
             for i, a in zip(perm, choice):
-                t += cost(here, ways[i][a].entry)
+                t += cost(here, ways[i][a].entry) + ways[i][a].time
                 here = ways[i][a].exit
             best = min(best, t)
     assert total == pytest.approx(best)
@@ -445,8 +445,37 @@ def test_linear_fit_recovers_a_linear_law():
 
 def test_cell_time_is_close_to_the_estimate_on_a_rectangle():
     from shapely.geometry import box
-    from mowersim.planning.learn import cell_time, features
+    from mowersim.planning.learn import cell_time, estimate
     cell = box(0, 0, 16, 8)
     t = cell_time(cell, 0.0, M)
-    est = features(cell, 0.0, M)[0]
+    est = estimate(cell, 0.0, M)
     assert t == pytest.approx(est, rel=0.05)
+
+
+def test_deck_hull_meets_every_circle_in_one_arc():
+    """Proposition "area swept per metre": for every curvature up to full lock, each
+    circle about the centre of rotation meets the convex hull of the blade discs in a
+    single arc, between the inner and outer radii of the blade discs."""
+    from shapely.geometry import MultiPoint, Point
+    from mowersim.coverage import deck_hull_area
+    r = M.blade_radius
+    hull = MultiPoint([tuple(c) for c in M.blade_centres]).convex_hull.buffer(r, 256)
+    assert hull.area == pytest.approx(deck_hull_area(M), rel=1e-3)
+    centres = np.asarray(M.blade_centres)
+    for R in np.r_[np.linspace(M.min_radius, 5, 12), np.geomspace(5, 500, 6)]:
+        for side in (1, -1):
+            C = np.array([0.0, side * R])
+            dist = np.linalg.norm(centres - C, axis=1)
+            rin, rout = max(0.0, dist.min() - r), dist.max() + r
+            phi0 = math.atan2(-C[1], M.deck_offset)
+            seen = []
+            for rho in np.linspace(rin - 0.005, rout + 0.005, 120):
+                ph = phi0 + np.linspace(-1, 1, 4001) * min(1.0, 1.2 / rho)
+                pts = np.c_[C[0] + rho * np.cos(ph), C[1] + rho * np.sin(ph)]
+                inside = np.array([hull.covers(Point(*p)) for p in pts[::4]])
+                if inside.any():
+                    seen.append(rho)
+                    runs = np.sum(np.diff(inside.astype(int)) == 1) + int(inside[0])
+                    assert runs == 1
+            assert min(seen) == pytest.approx(rin, abs=0.01)
+            assert max(seen) == pytest.approx(rout, abs=0.01)

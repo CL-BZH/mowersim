@@ -129,6 +129,9 @@ def connect(start: Pose, goal: Pose, mower: Mower, checker: Checker | None,
     ``mow_reverse`` in reverse. With ``smooth``, the ``smooth_words`` fastest words
     are given curvature ramps (straight at both ends, course chapter 10) and the
     fastest smoothed path that reaches the goal and stays on the lawn is kept."""
+    if (math.hypot(goal.x - start.x, goal.y - start.y) < 1e-9
+            and abs(math.remainder(goal.theta - start.theta, 2 * math.pi)) < 1e-9):
+        return Connection([], 0.0)             # already there
     best = None
     words = []
     for w in candidates(start, goal, mower.min_radius, reverse)[:max_words]:

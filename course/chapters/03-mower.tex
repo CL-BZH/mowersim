@@ -1031,27 +1031,60 @@ $P$: each point of the mower moves on its own circle around $C$
 How much grass is cut per metre driven? Straight ahead, the blades cut a band
 of width $w$, so $w$ square metres per metre. In a turn the answer changes.
 
+The blade discs themselves are awkward to follow: they overlap only near
+the middle of the deck, so a circle about $C$ can cross them in two separate
+arcs, with uncut grass in the notch between them at the start of an arc. The
+statement is therefore made for the \emph{deck hull} $K$, the convex hull of
+the blade discs: the discs and the notches between them. For two blades
+whose centres are $c = \SI{0.47}{\metre}$ apart, it is a rectangle
+$c \times 2r$ with a half-disc of radius $r$ at each end, of area
+$a_K = 2cr + \pi r^2$.
+
 \begin{proposition}{Area swept per metre}{weff}
-  On an arc of curvature $\kappa \neq 0$ ($R = 1/|\kappa|$), the blades sweep
-  new area at the rate of at most
+  Suppose that every circle about the centre of rotation $C$ of an arc of
+  curvature $\kappa \neq 0$ ($R = 1/|\kappa|$) meets the deck hull $K$ in a
+  single arc, between the radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$
+  of Proposition~\ref{prop:blades}. Then, on that arc, the area swept by $K$,
+  and so the grass cut by the blades, grows at the rate of at most
   \[
     \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
       - \rho_{\mathrm{in}}^2}{2R}
   \]
-  square metres per metre travelled by $P$, with equality when the blade
-  annuli overlap (Proposition~\ref{prop:blades}). Straight ahead,
-  $\weff(0) = w$.
+  square metres per metre travelled by $P$, with equality while $K$ moves
+  into uncut grass. Straight ahead, the rate is at most $\weff(0) = w$.
 \end{proposition}
 
 \begin{proof}
-  While the heading turns by $d\theta$, $P$ travels $ds = R\,d\theta$, and
-  every point cut during that time lies in the sector of the annulus of
-  angle $d\theta$, of area $\tfrac12(\rho_{\mathrm{out}}^2 -
-  \rho_{\mathrm{in}}^2)\,d\theta$. Dividing by $ds = R\,d\theta$ gives the
-  bound. When the annuli overlap, the swept region is the whole sector, so
-  the bound is reached. Straight ahead, during $ds$ the blades sweep a
-  rectangle $w \times ds$.
+  While the heading turns by $d\theta$, $P$ travels $ds = R\,d\theta$ and
+  every point of the mower turns by $d\theta$ about $C$. Take a circle of
+  radius $\rho$ about $C$, with $\rho_{\mathrm{in}} \le \rho \le
+  \rho_{\mathrm{out}}$ (the others do not meet $K$). It meets $K$ in a
+  single arc, which turns by $d\theta$ along the circle: the points of the
+  circle that $K$ reaches for the first time are covered by the front end of
+  that arc, over a length $\rho\,d\theta$ (the back end only leaves points
+  already covered). Adding over the circles, the new area is at most
+  \[
+    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
+    = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
+      d\theta ,
+  \]
+  with equality when all these points are still uncut. The blades lie in
+  $K$, so they cut no more. Dividing by $ds = R\,d\theta$ gives the rate.
+  Straight ahead, every line in the direction of travel meets $K$, a convex
+  set of width $w$ across that direction, in a single segment, and during
+  $ds$ the new area is at most $w\,ds$ in the same way.
 \end{proof}
+
+For the default deck, the hypothesis holds at every curvature
+$|\kappa| \le \kmax$, left and right: the tests of the code check it on
+circles about $C$ for a range of radii, and that the radii
+$\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ of $K$ are those of the
+blade discs. With the discs alone the rate could exceed $\weff$ for a few
+centimetres at the start of an arc, by about \SI{e-5}{\metre\squared} in
+all; the hull removes this exception, at the price of a slightly larger
+area at standstill ($a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2 =
+0.235 + 0.196 = \SI{0.431}{\metre\squared}$, against \SI{0.393}{\metre
+\squared} for the two discs).
 
 \begin{example}{Effective width at full lock}{weffnum}
   With the radii of Example~\ref{ex:uncut}:

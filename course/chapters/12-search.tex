@@ -23,15 +23,16 @@ seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
 surrounds each with a border of \SI{2.02}{\metre} (the depth of two headland
 passes, so that the turns have the room they would have inside a lawn),
 picks a candidate direction, and plans the cell with the planner of
-Chapter~\ref{ch:swaths}.
+Chapter~\ref{ch:swaths} (cells where a turn cannot be planned are drawn
+again).
 
-On 100 such cells, the estimate is \SI{2.7}{\percent} off the planned time
-on average, and up to \SI{13}{\percent}; it is almost always too low (it
-ignores the slower turns at oblique ends and the passes shortened to make a
-turn fit). What matters for the planner, however, is not the time itself
-but which direction it picks. For 60 random cells, the code plans every
-candidate direction in which the cell is monotone, and compares the best
-with the one the estimate picks: the estimate picks the best direction for
+On the 100 cells kept for testing in the next section, the estimate is
+\SI{2.7}{\percent} off the planned time on average, and up to \SI{13}{\percent};
+it is almost always too low (it ignores the slower turns at oblique ends and the
+passes shortened to make a turn fit). What matters for the planner, however, is
+not the time itself but which direction it picks. For 60 random cells, the code
+plans every candidate direction in which the cell is monotone, and compares the
+best with the one the estimate picks: the estimate picks the best direction for
 48 cells, and on average costs \SI{0.50}{\percent} more than the best
 (\SI{8.6}{\percent} in the worst cell). An estimate can be off by several
 percent and still rank the options well, because its errors are similar for
@@ -52,7 +53,7 @@ direction of each cell of the L-shape and of the garden (with the lawn's
 own border, and the lateral order of the passes) picks the directions the
 estimate had picked, $0°$ and $90°$ for the two cells of the L-shape, $0°$
 and $12°$ for the cells of the garden, and the plans are the same
-(\SI{9.02}{\minute} and \SI{15.96}{\minute}). Their cells are close to
+(\SI{9.02}{\minute} and \SI{16.32}{\minute}). Their cells are close to
 rectangles, where the estimate is at its best; the random cells above,
 with their oblique sides, are where it errs.
 
@@ -60,22 +61,30 @@ with their oblique sides, are where it errs.
 
 Between the two, a model can learn from planned examples to predict the
 time of a cell, and replace the estimate where the planner needs a number
-quickly. The features are simple quantities of the swaths: the estimate
-itself, the number of passes, their total length, the sum of the jumps of
-their ends from one pass to the next, the number of passes shorter than
-\SI{2}{\metre}, and the average jump per pass relative to the spacing (how
-oblique the ends are). The model is linear,
+quickly. The features are simple quantities of the swaths: $f_1$ the
+number of passes, $f_2$ their total length, $f_3$ the sum of the jumps of
+their ends from one pass to the next, $f_4$ the number of passes shorter
+than \SI{2}{\metre}, and $f_5$ the average jump per pass relative to the
+spacing (how oblique the ends are). The estimate itself is not one of them:
+it is a combination of $f_1$ and $f_2$, and with it the weights could not be
+read one by one. The model is linear,
 \[
-  \hat t = w_0 + \sum_{i=1}^{6} w_i f_i ,
+  \hat t = w_0 + \sum_{i=1}^{5} w_i f_i ,
 \]
 fitted by least squares (with a little ridge regularisation, after scaling
 each feature) on 400 planned examples and tested on 100 others.
 
 The learned model is off by \SI{1.45}{\percent} on average on the test
 cells (\SI{7.4}{\percent} at most), against \SI{2.7}{\percent} for the
-estimate alone. Its largest weights say what the estimate misses: about
-$w_2 = \SI{6.7}{\second}$ per pass on top of a reduced share of the
-estimate, the cost of a turn that is longer than the standard one. Used to
+estimate alone. Its weights say what the estimate misses. It keeps the
+estimate almost unchanged, \SI{10.7}{\second} per pass and
+\SI{0.82}{\second} per metre of pass ($w_1$ and $w_2$, against
+\SI{10.69}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per metre
+in the estimate), and adds about \SI{0.15}{\second} per metre that the ends
+of the passes jump from one pass to the next ($w_3$), and \SI{2}{\second}
+per cell (its constant $w_0 = \SI{-8.6}{\second}$, against
+\SI{-10.69}{\second} for the estimate, which counts one turn fewer than
+passes). Used to
 choose the directions of the same 60 cells, it picks the best direction for
 53 cells instead of 48, and costs \SI{0.33}{\percent} more than the best on
 average instead of \SI{0.50}{\percent}; the worst cell is the same, at
@@ -119,8 +128,10 @@ checks.
   \item[Continuous-curvature paths.]
     \leavevmode\\
     The turns with ramps of Chapter~\ref{ch:smooth} are adjusted from
-    Reeds--Shepp paths; the exact shortest paths with bounded curvature rate
-    (Fraichard and Scheuer~\cite{fraichard2004reeds}) would be faster.
+    Reeds--Shepp paths; the continuous-curvature paths built directly from
+    circles and clothoids (Fraichard and Scheuer~\cite{fraichard2004reeds}),
+    not optimal either but close to the Reeds--Shepp paths, would avoid the
+    numerical adjustment and could be faster.
   \item[Coverage as a goal.]
     \leavevmode\\
     The planner aims at covering the lawn and measures the result; it could

@@ -27,7 +27,8 @@ The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
     curvature, hence a steering angle.
   \item[Steering.]
     \leavevmode\\
-    The steering turns towards that angle at most at the rate $\omega$
+    The steering turns towards that angle at most at the rate
+    $\dot\delta_{\max}$
     (Chapter~\ref{ch:smooth}).
   \item[Motion.]
     \leavevmode\\
@@ -45,11 +46,12 @@ executed motion is again a list of short arcs, measured as any plan.
 Let $s$ be the distance along the path, $e_y$ the signed distance from the
 rear axle to the closest point of the path (positive to the left of the
 direction of travel), and $e_\theta$ the heading of the mower minus that of
-the path there. For a mower close to the path, driving a distance $ds$
-changes them by
+the path there. For a mower close to the path, to first order in the
+errors (the distance driven and the distance $s$ along the path then
+agree), driving a distance $ds$ changes them by
 \[
-  \frac{de_y}{ds} = \sin e_\theta \approx e_\theta, \qquad
-  \frac{de_\theta}{ds} = \kappa - \kappa_{\mathrm{ref}},
+  \frac{de_y}{ds} \approx \sin e_\theta \approx e_\theta, \qquad
+  \frac{de_\theta}{ds} \approx \kappa - \kappa_{\mathrm{ref}},
 \]
 where $\kappa$ is the curvature the mower drives and
 $\kappa_{\mathrm{ref}}$ that of the path (both counted along the direction
@@ -63,8 +65,10 @@ of travel).
   \]
   gives, for small errors, $e_y(s) = \bigl(e_0 + (e_0/\ell + e'_0)\,s\bigr)
   e^{-s/\ell}$, where $e_0$ and $e'_0$ are the error and its slope at $s =
-  0$: the error dies out over a few times the distance $\ell$, without
-  overshoot.
+  0$: the error dies out over a few times the distance $\ell$, crossing
+  zero at most once, and not at all when $e_0$ and $e_0/\ell + e'_0$ have
+  the same sign (in particular for a mower that starts parallel to the
+  path).
 \end{proposition}
 
 \begin{proof}
@@ -75,7 +79,10 @@ of travel).
   \]
   The characteristic equation $r^2 + 2r/\ell + 1/\ell^2 = 0$ has the double
   root $r = -1/\ell$, so $e_y = (A + Bs)e^{-s/\ell}$; the initial
-  conditions give $A = e_0$ and $B - A/\ell = e'_0$.
+  conditions give $A = e_0$ and $B - A/\ell = e'_0$. The factor
+  $e_0 + (e_0/\ell + e'_0)s$ is linear in $s$, so it vanishes at most once
+  for $s > 0$, and not at all when $e_0$ and $e_0/\ell + e'_0$ have the same
+  sign.
 \end{proof}
 
 The term $\kappa_{\mathrm{ref}}$ (\emph{feedforward}) steers the curvature
@@ -94,7 +101,8 @@ aims at a goal point on the path ahead of the mower and drives the arc that
 reaches it. Coulter takes the goal point at the lookahead distance $L_d$
 from the vehicle, searching forward from the closest point of the path;
 the code here takes it $L_d$ further along the path than the closest
-point.
+point, with $L_d = \SI{0.8}{\metre}$ in arcs, growing in proportion to the
+speed (\SI{1.37}{\metre} on straight lines).
 
 \begin{proposition}{The arc through the goal point}{purepursuit}
   If the goal point is at the distance $D$ from the rear axle and at the
@@ -133,50 +141,64 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
 
 The plan of the rectangle with ramps (Chapter~\ref{ch:smooth}) was driven
 by both controllers with four levels of localisation error, three times each
-with different random errors; the table gives the averages. The distance to
-the path is measured from the rear axle to the planned path.
+with different random errors. The distance to the path is measured from the
+rear axle to the planned path; the table gives its rms and its 95th
+percentile averaged over the three runs, and its largest value over the
+three. The clearance is the smallest distance from the mower's outline to
+the border over the three runs (negative: the outline is off the lawn), and
+the collisions are the samples where the outline leaves the lawn, averaged.
 
 \begin{center}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
   \toprule
   controller & $\sigma_p$ & $\sigma_\theta$ & rms & 95\% & largest
-    & collisions \\
+    & clearance & collisions \\
   \midrule
-  feedback & 0 & 0 & \SI{1.0}{\centi\metre} & 2.2 & 3.4 & 0 \\
-  feedback & \SI{2}{\centi\metre} & $0.5°$ & 2.3 & 4.5 & 10.3 & 0 \\
-  feedback & \SI{5}{\centi\metre} & $1°$ & 5.7 & 11.3 & 28.0 & 62 \\
-  feedback & \SI{10}{\centi\metre} & $2°$ & 9.8 & 19.8 & 52.5 & 182 \\
-  pure pursuit & 0 & 0 & 6.9 & 9.2 & 54.8 & 0 \\
-  pure pursuit & \SI{2}{\centi\metre} & $0.5°$ & 5.6 & 10.0 & 37.6 & 0 \\
-  pure pursuit & \SI{5}{\centi\metre} & $1°$ & 11.7 & 21.7 & 73.3 & 68 \\
-  pure pursuit & \SI{10}{\centi\metre} & $2°$ & 16.6 & 35.1 & 84.3 & 255 \\
+  feedback & 0 & 0 & \SI{0.8}{\centi\metre} & 2.1 & 3.3 & $+6.5$ & 0 \\
+  feedback & \SI{2}{\centi\metre} & $0.5°$ & 2.2 & 4.4 & 12.0 & $+2.3$
+    & 0 \\
+  feedback & \SI{5}{\centi\metre} & $1°$ & 5.6 & 11.3 & 32.4 & $-5.4$
+    & 62 \\
+  feedback & \SI{10}{\centi\metre} & $2°$ & 9.8 & 19.8 & 69.8 & $-13.4$
+    & 182 \\
+  pure pursuit & 0 & 0 & 6.9 & 9.2 & 54.8 & $+1.9$ & 0 \\
+  pure pursuit & \SI{2}{\centi\metre} & $0.5°$ & 5.6 & 9.9 & 43.4 & $+0.2$
+    & 0 \\
+  pure pursuit & \SI{5}{\centi\metre} & $1°$ & 11.7 & 21.7 & 89.9 & $-9.7$
+    & 68 \\
+  pure pursuit & \SI{10}{\centi\metre} & $2°$ & 16.6 & 35.1 & 93.5 & $-30.2$
+    & 255 \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-The distances are in centimetres; collisions count the samples of the
-executed path where the mower's outline enters the margin of
-\SI{5}{\centi\metre} along the border. The plan cuts 89.4\% of the lawn in
-\SI{6.31}{\minute}; every executed path cuts between 88.3\% and 90.2\%, in
-6.30 to \SI{6.47}{\minute}.
+The distances are in centimetres. The plan cuts 89.4\% of the lawn in
+\SI{6.31}{\minute}; the 24 executed paths cut between 88.0\% and 90.3\%,
+in 6.30 to \SI{6.51}{\minute}.
 
 \begin{description}
   \item[Without errors,]
     \leavevmode\\
-    the feedback controller stays within \SI{3.4}{\centi\metre} of the
+    the feedback controller stays within \SI{3.3}{\centi\metre} of the
     path: the path with ramps is one the steering can follow. Pure pursuit
     strays by up to \SI{55}{\centi\metre}, in the short pieces of the
-    manoeuvres, where the goal point runs past the end of the piece.
+    manoeuvres, where the goal point runs past the end of the piece. (With
+    \SI{2}{\centi\metre} of noise it strays less, by chance: the noise
+    happens to break the largest excursions at the ends of the short
+    pieces.)
   \item[With satellite positioning with corrections]
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
-    feedback controller stays within \SI{10}{\centi\metre}, and the mower
-    never enters the margin.
+    feedback controller stays within \SI{12}{\centi\metre}; the mower uses
+    up to \SI{3}{\centi\metre} of the margin of \SI{5}{\centi\metre} and
+    never leaves the lawn.
   \item[With errors of \SI{5}{\centi\metre} and more,]
     \leavevmode\\
-    the largest deviations reach \SI{28}{\centi\metre}, and the mower enters
-    the margin of \SI{5}{\centi\metre} near the border: the margin must
-    then be as large as the largest error, which means a wider uncut strip
+    the largest deviations reach \SI{32}{\centi\metre}
+    (\SI{70}{\centi\metre} with errors of \SI{10}{\centi\metre}), and the
+    outline crosses the border, by up to \SI{5}{\centi\metre}
+    (\SI{13}{\centi\metre} with errors of \SI{10}{\centi\metre}): the margin
+    must then grow to about twice the error, which means a wider uncut strip
     along the border.
 \end{description}
 
@@ -188,14 +210,14 @@ passes; a simple model estimates them.
 \begin{proposition}{Gaps between passes}{gaps}
   If the lateral errors of two neighbouring passes are independent, normal,
   with mean $0$ and standard deviation $\sigma_e$, a gap opens between them
-  where their difference exceeds the overlap $o$, which happens along a
-  fraction
+  where the errors move them apart by more than the overlap $o$, which
+  happens along a fraction
   \[
-    P = \Phi\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
+    p = \Phi\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
   \]
   of their length, where $\Phi$ is the standard normal distribution
-  function. To keep this fraction below $P$, the overlap must be at least
-  $o = \sqrt 2\, \sigma_e\, z_P$, with $\Phi(-z_P) = P$.
+  function. To keep this fraction below $p_{\max}$, the overlap must be at
+  least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi(-z) = p_{\max}$.
 \end{proposition}
 
 \begin{proof}
@@ -207,14 +229,16 @@ passes; a simple model estimates them.
 \end{proof}
 
 \begin{example}{The overlap the errors need}{overlap}
-  With $\sigma_e = \SI{2.3}{\centi\metre}$ (corrected positioning) and $o =
-  \SI{5}{\centi\metre}$, $P = \Phi(-5/(1.414 \times 2.3)) = \Phi(-1.54) =
-  \SI{6}{\percent}$ of the length has a gap, mostly of a centimetre or two.
-  With $\sigma_e = \SI{5.7}{\centi\metre}$, $P = \Phi(-0.62) =
-  \SI{27}{\percent}$. To bring the fraction down to \SI{1}{\percent}
-  ($z_P = 2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
-  3.3\,\sigma_e$: \SI{7.6}{\centi\metre} with corrected positioning,
-  \SI{19}{\centi\metre} without.
+  Taking for $\sigma_e$ the rms distance of the table (an upper estimate,
+  since it includes the turns): with $\sigma_e = \SI{2.2}{\centi\metre}$
+  (corrected positioning) and $o = \SI{5}{\centi\metre}$,
+  $p = \Phi(-5/(1.414 \times 2.2)) = \Phi(-1.61) = \SI{5}{\percent}$ of
+  the length has a gap, mostly of a centimetre or two. With
+  $\sigma_e = \SI{5.6}{\centi\metre}$, $p = \Phi(-0.63) =
+  \SI{26}{\percent}$. To bring the fraction down to \SI{1}{\percent}
+  ($z = 2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
+  3.3\,\sigma_e$: \SI{7.2}{\centi\metre} with corrected positioning,
+  \SI{18}{\centi\metre} with errors of \SI{5}{\centi\metre}.
 \end{example}
 
 Errors at successive points of a pass are not independent (the controller
@@ -230,8 +254,8 @@ Figure~\ref{fig:following} shows one of the runs with errors of
     controller with localisation errors of \SI{5}{\centi\metre} and $1°$.
     Left: the executed path (blue forward, red reverse, grey blades off).
     Right: the grass cut (green once, orange twice, red missed). The passes
-    wander by a few centimetres; near the border the mower enters the margin
-    in a few places.}
+    wander by a few centimetres; near the border the outline crosses it in a
+    few places.}
   \label{fig:following}
 \end{figure}
 
@@ -248,7 +272,10 @@ Figure~\ref{fig:following} shows one of the runs with errors of
 \begin{incode}
   \code{mowersim/follow.py}: \code{Follower} (the settings),
   \code{pieces} (the path cut at the changes of direction) and
-  \code{follow} (the loop, both controllers). From the command line:
+  \code{follow} (the loop, both controllers). From the command line (the
+  heading error defaults to $1°$, as in the row of the table with
+  $\sigma_p = \SI{5}{\centi\metre}$; set it with
+  \code{-{}-follow-heading}):
   \begin{verbatim}
 python -m mowersim plan lawns/rectangle.json --smooth --follow 0.05
   \end{verbatim}

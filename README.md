@@ -63,7 +63,7 @@ blades (the job of a string trimmer), and the corners.
 ## Install and run
 
 ```bash
-pip install -e ".[gif,test]"
+pip install -e ".[gif,test,figures]"
 python -m mowersim plan lawns/garden.json --png garden.png    # the complete planner
 python -m mowersim plan lawns/garden.json --smooth --follow 0.02 --png driven.png
 python -m mowersim mower                       # the mower seen from above

@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.24", "matplotlib>=3.7", "shapely>=2.0"]
 [project.optional-dependencies]
 gif = ["pillow"]
 test = ["pytest", "rsplan"]   # rsplan: an independent Reeds-Shepp implementation, used as a test oracle
+figures = ["scipy"]          # tools/course_figures.py
 
 [tool.setuptools]
 packages = ["mowersim", "mowersim.planning"]

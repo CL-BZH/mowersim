@@ -130,7 +130,8 @@ On the grid, a path that visits $N$ cells needs at least $N - 1$ moves. The
 continuous analogue bounds the length of any path that cuts the whole lawn.
 
 \begin{theorem}{Lower bound on the mowing length}{lowerbound}
-  Let $a_0$ be the area under the blades at standstill, and
+  Let $a_K$ be the area of the deck hull (the convex hull of the blade
+  discs, Proposition~\ref{prop:weff}), and
   \[
     w_{\max} = \max_{|\kappa| \le \kmax} \weff(\kappa)
   \]
@@ -138,46 +139,48 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
   drivable trajectory whose blades are engaged $n$ times and travel a
   distance $\ell_{\mathrm{mow}}$ while engaged cuts an area of at most
   \[
-    n\,a_0 + w_{\max}\,\ell_{\mathrm{mow}} .
+    n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} .
   \]
   Consequently, a trajectory that cuts the whole lawn, of area $A$, satisfies
   \[
-    \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_0}{w_{\max}} .
+    \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_K}{w_{\max}} .
   \]
 \end{theorem}
 
 \begin{proof}
-  When the blades are engaged, they cut at once the discs under them, of
-  area $a_0$ (less if part of it was already cut or is off the lawn). While they
-  stay engaged and $P$ advances by $ds$ on a segment of curvature $\kappa$, the
-  area cut grows by at most $\weff(\kappa)\,ds \le w_{\max}\,ds$
-  (Proposition~\ref{prop:weff}, whose proof holds forward and in reverse, since
-  the swept sector is the same). At a cusp the mower stops and cuts nothing new.
-  Adding over the $n$ engagements and over the segments gives the first
-  inequality. If the whole lawn is cut, $A \le n\,a_0 +
+  Follow the area swept by the deck hull $K$, which contains everything the
+  blades cut. When the blades are engaged, $K$ covers at once an area $a_K$
+  (less if part of it was already covered or is off the lawn). While they
+  stay engaged and $P$ advances by $ds$ on a segment of curvature $\kappa$,
+  the area swept grows by at most $\weff(\kappa)\,ds \le w_{\max}\,ds$
+  (Proposition~\ref{prop:weff}, whose proof holds forward and in reverse,
+  since only the end of each arc that moves changes). At a cusp the mower stops
+  and cuts nothing new. Adding over the $n$ engagements and over the segments
+  gives the first inequality. If the whole lawn is cut, $A \le n\,a_K +
   w_{\max}\,\ell_{\mathrm{mow}}$, which is the second.
 \end{proof}
 
 \begin{example}{The rectangle}{boundrect}
   For the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn ($A =
   \SI{240}{\metre\squared}$), with two blade discs of radius
-  \SI{0.25}{\metre} ($a_0 \le 2\pi \times 0.25^2 = \SI{0.393}{\metre
-  \squared}$), $w_{\max} = \weff(\kmax) = \SI{1.0065}{\metre}$
-  (Example~\ref{ex:weffnum}; $\weff$ grows with $|\kappa|$,
-  Figure~\ref{fig:weff}) and the blades engaged once:
+  \SI{0.25}{\metre} whose centres are \SI{0.47}{\metre} apart
+  ($a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2
+  = \SI{0.431}{\metre\squared}$, Chapter~\ref{ch:mower}), $w_{\max} =
+  \weff(\kmax) = \SI{1.0065}{\metre}$ (Example~\ref{ex:weffnum}; $\weff$ grows
+  with $|\kappa|$, Figure~\ref{fig:weff}) and the blades engaged once:
   \[
-    \ell_{\mathrm{mow}} \ge \frac{240 - 0.393}{1.0065}
-    = \SI{238.1}{\metre}.
+    \ell_{\mathrm{mow}} \ge \frac{240 - 0.431}{1.0065}
+    = \SI{238.0}{\metre}.
   \]
   If the mower only drove straight, $w_{\max}$ would be $w$ and the bound
-  $(240 - 0.393)/0.97 = \SI{247.0}{\metre}$: the turns, which sweep a
+  $(240 - 0.431)/0.97 = \SI{247.0}{\metre}$: the turns, which sweep a
   little faster, lower the guaranteed minimum.
 \end{example}
 
 \begin{definition}{Efficiency}{efficiency}
   The \emph{efficiency} of a trajectory is
   \[
-    \eta = \frac{(A_{\mathrm{cut}} - n\,a_0)/w_{\max}}{\ell_{\mathrm{mow}}},
+    \eta = \frac{(A_{\mathrm{cut}} - n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}},
   \]
   the lower bound for the area it actually cut, with its $n$ engagements,
   divided by the distance it mowed. By Theorem~\ref{thm:lowerbound},
@@ -252,7 +255,7 @@ The table below gives the measures of both versions.
   length (of which reverse) & \SI{251.0}{\metre} (\SI{10.9}{\metre}) &
     \SI{209.8}{\metre} (\SI{9.9}{\metre}) \\
   time & \SI{4.75}{\minute} & \SI{4.07}{\minute} \\
-  efficiency $\eta$ & 0.878 & 0.899 \\
+  efficiency $\eta$ & 0.876 & 0.897 \\
   \bottomrule
 \end{tabular}
 \end{center}

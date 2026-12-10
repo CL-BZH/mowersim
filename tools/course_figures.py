@@ -716,8 +716,9 @@ def fig_breakdown():
     from mowersim.planning.planner import time_breakdown
     names = ("rectangle", "l_shape", "garden")
     parts = (("passes", "straight, blades on", "#43a047"),
-             ("turns", "arcs and reverse, blades on", "#fb8c00"),
-             ("transfers", "blades off", "#9e9e9e"),
+             ("arcs", "arcs, blades on", "#fb8c00"),
+             ("reverse", "reverse, blades off", "#8e24aa"),
+             ("transfers", "transfers, blades off", "#9e9e9e"),
              ("stops", "changes of direction", "#e53935"))
     fig, ax = plt.subplots(figsize=(7.2, 2.4))
     for y, name in enumerate(names):
@@ -884,6 +885,26 @@ def fig_controllers():
     save(fig, "controllers.pdf")
 
 
+def _clearance(lawn, traj, spacing=0.05):
+    """Smallest signed distance from the mower's outline to the border along the
+    trajectory (negative: the outline is off the lawn), in metres."""
+    import shapely
+    from mowersim.planning.common import lawn_polygon
+    poly = lawn_polygon(lawn)
+    edge = poly.boundary
+    pts = M.footprint_points(spacing)
+    smp = traj.sample(spacing)
+    best = math.inf
+    for x, y, th in zip(smp.x, smp.y, smp.theta):
+        w = np.c_[x + np.cos(th) * pts[:, 0] - np.sin(th) * pts[:, 1],
+                  y + np.sin(th) * pts[:, 0] + np.cos(th) * pts[:, 1]]
+        g = shapely.points(w)
+        d = shapely.distance(g, edge)
+        inside = shapely.contains_xy(poly, w[:, 0], w[:, 1])
+        best = min(best, float(np.min(np.where(inside, d, -d))))
+    return best
+
+
 def _follow_table(name="rectangle"):
     from mowersim.follow import Follower, follow
     lawn, traj, info, res = _smooth_plan(name)
@@ -897,13 +918,18 @@ def _follow_table(name="rectangle"):
                 r = evaluate(lawn, M, run.trajectory)
                 e = run.errors
                 stats.append((np.sqrt((e ** 2).mean()), np.percentile(e, 95), e.max(),
-                              r.coverage, r.collisions, run.time / 60))
-            m = np.mean(stats, axis=0)
+                              r.coverage, r.collisions, run.time / 60,
+                              _clearance(lawn, run.trajectory)))
+            st = np.array(stats)
+            m = st.mean(axis=0)
             rows.append((ctrl, pos, head, *m))
             print(f"{name} {ctrl:12s} {pos:.2f} {head:.1f}  rms {100 * m[0]:.1f} cm  p95 "
-                  f"{100 * m[1]:.1f}  max {100 * m[2]:.1f}  cut {100 * m[3]:.2f}%  "
-                  f"collisions {m[4]:.0f}  {m[5]:.2f} min (plan {100 * res.coverage:.2f}%)",
-                  flush=True)
+                  f"{100 * m[1]:.1f}  max mean {100 * m[2]:.1f} max {100 * st[:, 2].max():.1f}"
+                  f"  cut {100 * m[3]:.2f}% [{100 * st[:, 3].min():.2f}, "
+                  f"{100 * st[:, 3].max():.2f}]  collisions {m[4]:.0f} "
+                  f"{st[:, 4].astype(int).tolist()}  {m[5]:.2f} min [{st[:, 5].min():.2f}, "
+                  f"{st[:, 5].max():.2f}]  clearance {[round(100 * c, 1) for c in st[:, 6]]} cm"
+                  f"  (plan {100 * res.coverage:.2f}%)", flush=True)
     return rows
 
 
@@ -931,16 +957,18 @@ def fig_following():
 
 def fig_learning():
     from mowersim.planning.learn import FEATURES, dataset, fit, regret_study
-    x, y = dataset(500, M, seed=0)
+    x, y, e = dataset(500, M, seed=0)
     tr, te = slice(0, 400), slice(400, 500)
     model = fit(x[tr], y[tr])
     pred = model.predict(x[te])
     err_m = np.abs(pred - y[te]) / y[te]
-    err_e = np.abs(x[te, 0] - y[te]) / y[te]
+    err_e = np.abs(e[te] - y[te]) / y[te]
     print("weights", dict(zip(("1",) + FEATURES, np.round(model.weights, 4))))
     print(f"test: estimate {100 * err_e.mean():.2f}% (max {100 * err_e.max():.1f}%), "
           f"model {100 * err_m.mean():.2f}% (max {100 * err_m.max():.1f}%); "
-          f"estimate/plan {np.mean(x[te, 0] / y[te]):.3f}", flush=True)
+          f"estimate/plan {np.mean(e[te] / y[te]):.3f}", flush=True)
+    # the model written per pass, per metre, ...: weights are directly readable
+    print("model per unit:", dict(zip(("1",) + FEATURES, np.round(model.weights, 3))))
     r = np.array(regret_study(60, model, M))
     best, est, mod = r.T
     for name, v in (("estimate", est), ("model", mod)):
@@ -950,7 +978,7 @@ def fig_learning():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0))
     lim = (y[te].min() * 0.95, y[te].max() * 1.05)
     axes[0].plot(lim, lim, color="k", lw=0.7)
-    axes[0].plot(y[te], x[te, 0], "o", ms=3, color="#ef6c00", label="estimate")
+    axes[0].plot(y[te], e[te], "o", ms=3, color="#ef6c00", label="estimate")
     axes[0].plot(y[te], pred, "s", ms=3, color="#1565c0", label="learned model")
     axes[0].set_xlabel("planned time (s)")
     axes[0].set_ylabel("predicted time (s)")

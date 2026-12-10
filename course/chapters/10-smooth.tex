@@ -10,17 +10,18 @@ it, and what it costs.
 
 \section{The steering rate}
 
-Let the steering turn at most at the rate $\omega$. The default is
-$\omega = 40°$ per second, from straight to full lock in one second; it is
+Let the steering turn at most at the rate $\dot\delta_{\max}$. The
+default is $\dot\delta_{\max} = 40°$ per second, from straight to full lock
+in one second; it is
 set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
 
 \begin{proposition}{Rate of change of the curvature}{sharpness}
   Driving at the speed $v$, a path whose curvature changes with the distance
   $s$ at most at the rate
   \[
-    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \sigma = \frac{\omega}{L\, v}
+    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \sigma = \frac{\dot\delta_{\max}}{L\, v}
   \]
-  asks the steering to turn at most at the rate $\omega$.
+  asks the steering to turn at most at the rate $\dot\delta_{\max}$.
 \end{proposition}
 
 \begin{proof}
@@ -29,7 +30,7 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
   \[
     \frac{d\delta}{dt} = L \cos^2\!\delta \; v\, \frac{d\kappa}{ds},
     \qquad
-    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, v\, \sigma = \omega,
+    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, v\, \sigma = \dot\delta_{\max},
   \]
   since $\cos^2\delta \le 1$.
 \end{proof}
@@ -46,7 +47,9 @@ $1/\cos^2 40° = 1.70$ times).
     \ell_c = \frac{\kmax}{\sigma} = \frac{0.699}{0.831} = \SI{0.841}{\metre},
   \]
   where $\ell_c$ is the distance driven while the curvature grows from $0$
-  to $\kmax$ (in \SI{1.20}{\second}). In reverse, at
+  to $\kmax$ (in \SI{1.20}{\second}, not \SI{1}{\second}: on a ramp the
+  steering turns at $\dot\delta_{\max}\cos^2\delta$, slower than its limit
+  near full lock). In reverse, at
   \SI{0.6}{\metre\per\second}, $\sigma = \SI{0.970}{\per\metre\squared}$.
 \end{example}
 
@@ -81,11 +84,11 @@ simplest case is the U-turn at full lock.
 \begin{proposition}{U-turn with ramps}{ccuturn}
   Let a ramp of length $\ell_c = \kmax/\sigma$ start at the origin with
   heading $0$ and end at $(x_c, y_c)$ with heading $\theta_c = \kmax
-  \ell_c/2$. The path made of this ramp, an arc of radius $R = 1/\kmax$
-  and the mirror image of the ramp turns the heading by $\pi$, ends at
-  $(0, 2\Omega_y)$ and reaches $x = \Omega_x + R$, where
+  \ell_c/2 \le \pi/2$. The path made of this ramp, an arc of radius $R =
+  1/\kmax$ and the mirror image of the ramp turns the heading by $\pi$, ends at
+  $(0, 2M_y)$ and reaches $x = M_x + R$, where
   \[
-    \Omega = (\Omega_x, \Omega_y) = (x_c - R\sin\theta_c,\; y_c +
+    M = (M_x, M_y) = (x_c - R\sin\theta_c,\; y_c +
     R\cos\theta_c)
   \]
   is the centre of the arc. Its length is $2\ell_c + R(\pi - 2\theta_c)$.
@@ -94,23 +97,25 @@ simplest case is the U-turn at full lock.
 \begin{proof}
   At the end of the ramp the curvature is $\kmax$, so the arc that follows
   has its centre at the distance $R$ to the left of the heading $\theta_c$:
-  $\Omega = (x_c, y_c) + R(-\sin\theta_c, \cos\theta_c)$. The whole path is
-  symmetric about the line $y = \Omega_y$ (the second ramp is the first
-  driven backwards in the mirror), so it ends at the mirror image of the
-  origin, $(0, 2\Omega_y)$, with the mirror heading $\pi$. The two ramps
+  $M = (x_c, y_c) + R(-\sin\theta_c, \cos\theta_c)$. The whole path is
+  symmetric about the line $y = M_y$: the arc runs from the heading
+  $\theta_c$ to $\pi - \theta_c$, symmetric about the horizontal line
+  through its centre, and the second ramp is the first driven backwards in
+  the mirror; so it ends at the mirror image of the
+  origin, $(0, 2M_y)$, with the mirror heading $\pi$. The two ramps
   turn the heading by $\theta_c$ each, the arc by the rest, $\pi -
   2\theta_c$, on a length $R(\pi - 2\theta_c)$. The point of the arc
-  furthest along $x$ is at $\Omega_x + R$.
+  furthest along $x$ is at $M_x + R$.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
   With $\ell_c = 0.841$ and $\sigma = 0.831$, numerical integration gives
   $x_c = 0.834$, $y_c = 0.082$ and $\theta_c = 0.294$ ($16.9°$), so
   \[
-    \Omega = (0.834 - 1.430 \sin 0.294,\; 0.082 + 1.430 \cos 0.294) =
+    M = (0.834 - 1.430 \sin 0.294,\; 0.082 + 1.430 \cos 0.294) =
     (0.419,\; 1.451).
   \]
-  The U-turn is $2\Omega_y = \SI{2.90}{\metre}$ wide instead of $2R =
+  The U-turn is $2M_y = \SI{2.90}{\metre}$ wide instead of $2R =
   \SI{2.86}{\metre}$, it goes \SI{0.42}{\metre} further, and it is
   $2 \times 0.841 + 1.430\,(\pi - 0.588) = \SI{5.33}{\metre}$ long instead
   of $\pi R = \SI{4.49}{\metre}$: \SI{1.2}{\second} more at
@@ -119,7 +124,7 @@ simplest case is the U-turn at full lock.
 
 Fraichard and Scheuer~\cite{fraichard2004reeds} build on this observation
 the continuous-curvature analogues of the Reeds--Shepp paths, with the
-circles of radius $R$ replaced by circles of radius $|\Omega|$; Sabelhaus
+circles of radius $R$ replaced by circles of radius $|M|$; Sabelhaus
 and others~\cite{sabelhaus2013using} use continuous-curvature paths for the
 headland turns of agricultural machines. The code here takes a more direct
 route.
@@ -139,7 +144,8 @@ while keeping it anchored where it matters.
   \item[Ramps.]
     \leavevmode\\
     In a run, every change of curvature while moving becomes a ramp of slope
-    $\sigma$ (for the speed of the segment after it); the ramps take
+    $\sigma$ for the speed of arcs (or of reverse): the ramp itself is
+    curved, so it is driven at that speed. The ramps take
     distance and turn the heading, so the run no longer ends at its anchor.
   \item[Adjustment.]
     \leavevmode\\
@@ -158,24 +164,26 @@ while keeping it anchored where it matters.
   \item[Other words.]
     \leavevmode\\
     If the adjustment fails, or the smoothed run leaves the lawn, the other
-    Reeds--Shepp words between the same poses are tried, fastest first.
+    Reeds--Shepp words between the same poses are tried, fastest first (also
+    starting a little earlier and ending a little later on the two lines).
 \end{description}
 
-Figure~\ref{fig:clothoid} shows two turns before and after. A ramp-shaped
-turn always takes longer than the original: a ramp covers the same angle
-as half its length at full lock, so the turn needs a longer arc of
-curvature below $\kmax$, and the speed in it is the speed of arcs.
+Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
+ramps takes longer than the original in every case computed here
+(Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading
+by as much as $\ell_c/2$ at full lock, so each pair of ramps adds about
+$\ell_c$ to the path, driven at the speed of arcs.
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{figures/clothoid}
-  \caption{Turns from the end of a pass (green) to the next pass driven the
-    other way (purple), as arcs and lines (dashed grey) and with ramps (blue
-    forward, red reverse). Bottom: the curvature along each path; the
-    vertical dotted lines are the changes of direction, where the steering
-    turns during the stop. Left: the three-point turn into the next pass.
-    Right: the forward turn four passes over, whose first arc no longer
-    reaches full lock.}
+  \caption{Turns from the end of a pass (green) to the start of another
+    pass, driven the other way (purple), as arcs and lines (dashed grey) and
+    with ramps (blue forward, red reverse). Bottom: the curvature along each
+    path; the vertical dotted lines are the changes of direction, where the
+    steering turns during the stop. Left: the three-point turn into the next
+    pass. Right: the forward turn four passes over, whose first arc shrinks to
+    two ramps with \SI{4}{\centi\metre} at full lock between them.}
   \label{fig:clothoid}
 \end{figure}
 
@@ -197,7 +205,7 @@ transfers) is smoothed at the end.
   \caption{The turns of Figure~\ref{fig:turntimes} with ramps (blue) and
     without (dashed grey). Left: the time of the fastest turn, about
     \SI{1.3}{\second} longer for the three-point turns and
-    \SI{1.6}{\second} for the forward ones. Right: the room beyond the rear
+    \SI{1.7}{\second} for the forward ones. Right: the room beyond the rear
     axle, \SI{0.4}{\metre} more.}
   \label{fig:smoothturns}
 \end{figure}
@@ -210,7 +218,7 @@ Proposition~\ref{prop:headlandcount}
   \quad\text{and}\quad
   n = 1 + \Bigl\lceil \frac{3.975 + 0.05 - 1.90}{0.92} \Bigr\rceil = 4
 \]
-headland passes (with $d + r + c_1 + w/2 = 0.80 + 0.615 + 0.485 =
+headland passes (with $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 =
 \SI{1.90}{\metre}$), one more than without ramps in both cases.
 Figure~\ref{fig:smoothplans} and the table below show the complete plans.
 
@@ -232,7 +240,7 @@ Figure~\ref{fig:smoothplans} and the table below show the complete plans.
   \midrule
   rectangle & 91.9\% & \SI{5.71}{\minute} & 89.4\% & \SI{6.31}{\minute} & 0 \\
   L-shape & 92.3\% & \SI{8.40}{\minute} & 90.2\% & \SI{9.29}{\minute} & 0 \\
-  garden & 90.6\% & \SI{15.78}{\minute} & 89.9\% & \SI{16.61}{\minute} & 211 \\
+  garden & 90.6\% & \SI{15.77}{\minute} & 89.9\% & \SI{16.61}{\minute} & 211 \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -260,13 +268,13 @@ behind the plan, and the next chapter measures what that costs.
 
 \begin{incode}
   \code{mowersim/smooth.py}: \code{sharpness}
-  (Proposition~\ref{prop:sharpness}), \code{ramp} (Definition~\ref{def:clothoid}),
-  \code{build}, \code{smooth\_run} (adjustment and continuation),
-  \code{smooth} (a whole trajectory), \code{curvature\_jumps}.
-  \code{connect(..., smooth=True)} in \code{mowersim/planning/common.py},
-  \code{fastest\_turn}, \code{turn\_time} and \code{turn\_ahead} with
-  \code{smooth=True}, and \code{plan(..., smooth=True)}. From the command
-  line:
+  (Proposition~\ref{prop:sharpness}), \code{ramp}
+  (Definition~\ref{def:clothoid}), \code{build}, \code{smooth\_run} (adjustment
+  and continuation), \code{smooth} (a whole trajectory),
+  \code{curvature\_jumps}. \code{connect(..., smooth=True)} in
+  \code{mowersim/planning/common.py}, \code{fastest\_turn}, \code{turn\_time}
+  and \code{turn\_ahead} with \code{smooth=True}, and \code{plan(...,
+  smooth=True)}. From the command line:
   \begin{verbatim}
 python -m mowersim plan lawns/garden.json --smooth
   \end{verbatim}

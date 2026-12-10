@@ -21,10 +21,15 @@ other way from the one before.
   its first pass, and an \emph{exit}, the pose at the end of its last pass.
 \end{definition}
 
-The four ways take the same time inside the cell (the same passes and the
-same turns, in mirror image), but their entries and exits differ: two
-corners of the cell for the entries, two for the exits. A transfer joins
-the exit of one cell to the entry of the next.
+The four ways mow the same passes, but their entries and exits differ: two
+corners of the cell for the entries, two for the exits. On a rectangular
+cell they also take the same time (the same turns, in mirror image); on a
+cell with oblique ends they do not, because the turns move to the other end
+of the passes, where the border makes them longer or shorter: on the cells
+of the garden the four ways differ by a few seconds, up to about ten. The
+planner therefore plans each way of each cell from its entry and records its
+time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
+next.
 
 \section{The order as a travelling salesman problem}
 
@@ -32,30 +37,33 @@ the exit of one cell to the entry of the next.
   For $n$ cells with $k$ ways each, an \emph{order} is a sequence of $n$
   pairs $(i_1, a_1), \dots, (i_n, a_n)$ where $i_1, \dots, i_n$ is a
   permutation of the cells and $a_j$ the way cell $i_j$ is mowed. With
-  $T(p, q)$ the time of a transfer from the pose $p$ to the pose $q$, and
-  $q_0$ the pose at the end of the headland, its cost is
+  $T_{\mathrm{tr}}(p, q)$ the time of a transfer from the pose $p$ to the
+  pose $q$, $t(i, a)$ the time of cell $i$ mowed in the way $a$, and $p_0$
+  the pose at the end of the headland, its cost is
   \[
-    C = T\bigl(q_0, \mathrm{entry}(i_1, a_1)\bigr)
-      + \sum_{j=1}^{n-1} T\bigl(\mathrm{exit}(i_j, a_j),
-        \mathrm{entry}(i_{j+1}, a_{j+1})\bigr).
+    C = T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i_1, a_1)\bigr)
+      + \sum_{j=1}^{n-1} T_{\mathrm{tr}}\bigl(\mathrm{exit}(i_j, a_j),
+        \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
+      + \sum_{j=1}^{n} t(i_j, a_j).
   \]
 \end{definition}
 
 This is a \emph{generalised} travelling salesman problem: every cell is a
-group of $k$ ``cities'' (its ways), and the tour must visit one city per
-group. With a handful of cells, it can be solved exactly by dynamic
-programming over the subsets of cells, the method of Held and
-Karp~\cite{held1962dynamic}.
+group of $k$ ``cities'' (its ways), and the path must visit one city per
+group; the time of a city is added when it is visited. With a handful of cells,
+it can be solved exactly by dynamic programming over the subsets of cells, the
+method of Held and Karp~\cite{held1962dynamic}.
 
 \begin{proposition}{Dynamic programming over subsets}{heldkarp}
   Let $D(S, i, a)$ be the least cost of an order that mows exactly the
   cells of the set $S$ and ends with cell $i \in S$ mowed in the way $a$.
   Then
   \begin{align*}
-    D(\{i\}, i, a) &= T\bigl(q_0, \mathrm{entry}(i, a)\bigr), \\
+    D(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i, a)\bigr)
+      + t(i, a), \\
     D(S \cup \{j\}, j, b) &= \min_{i \in S,\, a}
-      \Bigl[ D(S, i, a) + T\bigl(\mathrm{exit}(i, a),
-      \mathrm{entry}(j, b)\bigr) \Bigr]
+      \Bigl[ D(S, i, a) + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
+      \mathrm{entry}(j, b)\bigr) \Bigr] + t(j, b)
   \end{align*}
   for $j \notin S$, and the best order costs $\min_{i, a} D(\{1, \dots,
   n\}, i, a)$. Computing all the values takes $O(2^n n^2 k^2)$ operations.
@@ -64,8 +72,9 @@ Karp~\cite{held1962dynamic}.
 \begin{proof}
   An order that mows the cells of $S \cup \{j\}$ and ends with $(j, b)$
   is an order of the cells of $S$, ending with some $(i, a)$, followed by
-  the transfer to $(j, b)$; its cost is the cost of the first part plus that
-  of the transfer. The best one therefore uses a best order of $S$ ending
+  the transfer to $(j, b)$ and the cell $j$ mowed in the way $b$; its cost
+  is the cost of the first part plus those of the transfer and of the
+  cell. The best one therefore uses a best order of $S$ ending
   with $(i, a)$, for the best choice of $(i, a)$. There are $2^n$ sets, $n
   k$ ends and $n k$ next steps for each, hence the count.
 \end{proof}
@@ -74,19 +83,24 @@ Karp~\cite{held1962dynamic}.
   With $n = 4$ cells and $k = 4$ ways, the table has at most $2^4 \times 4
   \times 4 = 256$ entries and the recursion makes $2^4 \times (4 \times
   4)^2 = 4096$ steps. It needs the times of $4 \times 4 = 16$ transfers
-  from the headland and $4 \times 3 \times 4^2 = 192$ between cells. Up to
-  about ten cells the computation stays below a second; beyond, a greedy
+  from the headland and $4 \times 3 \times 4^2 = 192$ between cells, and
+  the times of the $4 \times 4 = 16$ ways. Up to about ten cells the
+  recursion stays below a second; the transfer times it needs,
+  $4n + 16\,n(n-1)$ of them at a few hundredths of a second each, then take
+  longer than the recursion. Beyond, a greedy
   order improved by local moves, as for the passes in
   Chapter~\ref{ch:swaths}, would replace it.
 \end{example}
 
 \section{The time of a transfer}
 
-Solving the problem needs $T(p, q)$ for every pair of ways, before any path
+Solving the problem needs $T_{\mathrm{tr}}(p, q)$ for every pair of ways,
+before any path
 is planned. The planner first tries the fastest Reeds--Shepp path from $p$
 to $q$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
-there is one, its time is $T(p, q)$. Otherwise it estimates $T(p, q)$ by
-the larger of two times, each one too short:
+there is one, its time is $T_{\mathrm{tr}}(p, q)$. Otherwise it estimates
+$T_{\mathrm{tr}}(p, q)$ by the larger of two times, each one optimistic (the
+second up to a few percent, Proposition~\ref{prop:heuristic}):
 
 \begin{description}
   \item[The free time.]
@@ -101,8 +115,9 @@ the larger of two times, each one too short:
 \end{description}
 
 The grid distance is computed once for every goal $q$, by Dijkstra's
-algorithm from $q$ over the cells that the mower's reference point can
-occupy, with steps to the eight neighbours of a cell. Only then are the
+algorithm from $q$ over the cells that touch the lawn (shrunk by the
+margin), whether or not the mower fits there, with steps to the eight
+neighbours of a cell, diagonal steps included. Only then are the
 transfers of the chosen order planned, with the search of the next section
 where no direct path exists.
 
@@ -112,8 +127,7 @@ where no direct path exists.
 The planner has used a search for paths around obstacles since
 Chapter~\ref{ch:headlands}: \emph{Hybrid A*}, introduced by Dolgov, Thrun,
 Montemerlo and Diebel~\cite{dolgov2010path} for autonomous cars in car parks.
-It is the A* search on a graph whose nodes are poses reached by driving,
-with two twists.
+It is the A* search on a graph whose nodes are poses reached by driving:
 
 \begin{description}
   \item[Moves.]
@@ -148,7 +162,7 @@ speed.
 \begin{proposition}{The heuristic is nearly a lower bound}{heuristic}
   Every collision-free path from $p$ to $q$ takes at least
   $\ell_{\mathrm{RS}}(p, q)/v_{\max}$, and at least
-  $\ell_{\mathrm{grid}}(p, q)/(1.083\, v_{\max})$ up to the size of a grid
+  $\ell_{\mathrm{grid}}(p, q)/(1.082\, v_{\max})$ up to the size of a grid
   cell.
 \end{proposition}
 
@@ -157,19 +171,22 @@ speed.
   forward or in reverse, so it is at least as long as the shortest such
   path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths});
   driving a length $\ell$ takes at least $\ell / v_{\max}$. The point $P$
-  stays in free cells of the grid, and a path on an 8-connected grid is at
-  most $1/\cos(22.5°) = 1.083$ times longer than the straight segments it
-  follows (the worst case is a direction halfway between a side and a
-  diagonal step); so the grid distance overestimates the length of any
-  path through the same cells by at most this factor, plus the rounding of
-  the end points to their cells.
+  stays in free cells of the grid. Its path through them can be replaced by
+  a polygonal line through the same cells that is no longer, up to one cell
+  per vertex; and a path on an 8-connected grid is at most
+  $1/\cos(22.5°) = 1.082$ times longer than a straight segment it follows
+  (the worst case is a direction halfway between a side and a diagonal
+  step). So the grid distance overestimates the length of any path through
+  the same cells by at most this factor, plus the rounding of the end
+  points to their cells. (This is a sketch: the cells added at the vertices
+  of the polygonal line are not counted precisely.)
 \end{proof}
 
 A heuristic that never overestimates makes A* return an optimal path. This
 one may overestimate a little, and the cells drop poses that a finer
 search would have kept, so Hybrid A* gives a good path rather than the
 best one; it is also not guaranteed to find one, within its budget of 6000
-expansions, when one exists. Its second twist makes it fast in open
+expansions, when one exists. One more device makes it fast in open
 spaces: every ten expansions it tries to finish with a direct
 collision-free Reeds--Shepp path to the goal, which succeeds as soon as the
 goal is in sight (Figure~\ref{fig:hybrid}).
@@ -203,8 +220,8 @@ that join them.
     (Chapter~\ref{ch:headlands}).
   \item Cut the interior into cells, each with its direction
     (Chapter~\ref{ch:split}).
-  \item List the four ways of each cell, estimate the transfers, and
-    choose the order of the cells and their ways
+  \item List the four ways of each cell and plan each to get its time,
+    estimate the transfers, and choose the order of the cells and their ways
     (Proposition~\ref{prop:heldkarp}).
   \item Plan the passes of each cell in the chosen way, the turns between
     them, and the transfer to its entry (direct, or by Hybrid A*).
@@ -228,28 +245,40 @@ that join them.
   lawn & cells & cut & collisions & time & lower bound & $\eta$ \\
   \midrule
   rectangle & 1 & 91.9\% & 0 & \SI{5.71}{\minute} & \SI{3.31}{\minute}
-    & 0.758 \\
+    & 0.756 \\
   L-shape & 2 & 92.3\% & 0 & \SI{8.40}{\minute} & \SI{4.64}{\minute}
-    & 0.760 \\
-  garden & 4 & 90.6\% & 0 & \SI{15.78}{\minute} & \SI{5.90}{\minute}
-    & 0.660 \\
+    & 0.759 \\
+  garden & 4 & 90.6\% & 0 & \SI{15.77}{\minute} & \SI{5.90}{\minute}
+    & 0.657 \\
   \bottomrule
 \end{tabular}
 \end{center}
 
 The lower bound is the time to drive the bound $\ell_{\mathrm{mow}}$ of
-Theorem~\ref{thm:lowerbound} at mowing speed, with no turn.
-Figure~\ref{fig:breakdown} shows where the time goes. The order of the
-cells changes little: on the garden with the lateral order of the passes,
-the optimal order saves \SI{0.16}{\minute} over the greedy one of
-Chapter~\ref{ch:split} (\SI{15.96}{\minute} against \SI{16.12}{\minute}),
-and with the order with jumps both find the same order. On the L-shape the
-optimal order is estimated \SI{4.7}{\second} faster but comes out
-\SI{1}{\second} slower, within the error of the estimates. The transfers,
-blades off, are only 12 to \SI{14}{\percent} of the time. Most of the time
-beyond the lower bound is spent in arcs, in reverse and stopping to change
-direction: on the garden, whose curved border makes the headland rings
-arcs and whose oblique cells make the turns long, these take
+Theorem~\ref{thm:lowerbound} at mowing speed, with no turn, for the whole
+lawn (the plans cut about \SI{92}{\percent} of it).
+Figure~\ref{fig:breakdown} shows where the time goes.
+
+The order of the cells changes little, and the estimates of the transfers
+are its weak point. On the garden with the order with jumps, the optimal
+order is estimated \SI{19}{\second} faster on the transfers than a greedy
+order that takes each time the nearest entry (\SI{24.0}{\second} against
+\SI{43.1}{\second}), and comes out \SI{0.36}{\minute} faster
+(\SI{15.77}{\minute} against \SI{16.13}{\minute}). With the lateral order
+of the passes, the optimal order trades \SI{1}{\second} more of estimated
+transfers for faster ways of mowing the cells, but comes out
+\SI{0.12}{\minute} slower than the greedy one (\SI{16.32}{\minute} against
+\SI{16.20}{\minute}): its last transfer, estimated optimistically, needs
+Hybrid A* and takes \SI{29}{\second}. On the L-shape with jumps, the
+optimal order is estimated \SI{4.7}{\second} faster and comes out
+\SI{1}{\second} slower, within the error of the estimates.
+
+Driving forward with the blades off, between the rings and the cells, is
+only 2 to \SI{4}{\percent} of the time; the reverse legs of the turns and
+corners, also with the blades off, take 9 to \SI{12}{\percent}. Most of the
+time beyond the lower bound is spent in arcs and stopping to change
+direction: on the garden, whose curved border makes the headland rings arcs
+and whose oblique cells make the turns long, these take
 \SI{10.6}{\minute} out of \SI{15.8}{\minute}.
 
 \begin{figure}[ht]
@@ -257,20 +286,20 @@ arcs and whose oblique cells make the turns long, these take
   \includegraphics[width=\textwidth]{figures/breakdown}
   \caption{Where the time goes in the plans of Figure~\ref{fig:final}, in
     minutes: straight with the blades on (the passes and the straight parts
-    of the headland), arcs and reverse with the blades on (turns, corners,
-    the curved parts of the headland), transfers with the blades off, and
-    the stops of \SI{2}{\second} at each change of direction. Black: the
-    lower bound.}
+    of the headland), arcs with the blades on (turns, corners, the curved
+    parts of the headland), reverse (always with the blades off), forward
+    transfers with the blades off, and the stops of \SI{2}{\second} at each
+    change of direction. Black: the lower bound.}
   \label{fig:breakdown}
 \end{figure}
 
 \begin{inwords}
-  The cells are mowed in the order that makes the transfers between them
-  shortest, found exactly by trying all orders in a clever way; the
-  transfers themselves are planned by a search that drives short arcs
-  forward and in reverse, guided by an estimate of the remaining time.
-  On these lawns the order hardly matters: the time is lost in turns,
-  curves and stops, which the next chapters examine.
+  The cells are mowed in the order, and each in the way, that makes the
+  transfers between them and the cells themselves fastest, found exactly by
+  trying all orders in a clever way; the transfers themselves are planned by a
+  search that drives short arcs forward and in reverse, guided by an estimate of
+  the remaining time. On these lawns the order hardly matters: the time is lost
+  in turns, curves and stops, which the next chapters examine.
 \end{inwords}
 
 \begin{incode}

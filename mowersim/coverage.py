@@ -75,8 +75,10 @@ def effective_width(mower: Mower, curvature: float) -> float:
     per radian the area is (rho_out^2 - rho_in^2) / 2, and per metre of the rear
     axle (R metres per radian) it is (rho_out^2 - rho_in^2) / (2 R).
 
-    This is an upper bound on the area newly cut per metre; it is reached when
-    the blade circles leave no gap between them.
+    It bounds the area newly cut per metre by the convex hull of the blade discs
+    (which contains the blades and the notches between them, and meets every
+    circle about C in a single arc, with the same inner and outer radii), and is
+    reached when the blade annuli overlap.
     """
     if abs(curvature) < 1e-12:
         return mower.cutting_width
@@ -101,14 +103,25 @@ def blade_area(mower: Mower) -> float:
     return len(mower.blade_centres) * math.pi * mower.blade_radius ** 2
 
 
+def deck_hull_area(mower: Mower) -> float:
+    """Area of the convex hull of the blade discs: the hull of their centres grown by
+    the blade radius, area A + P r + pi r^2 (A and P the area and perimeter of the
+    hull of the centres; for two centres c apart, 2 c r + pi r^2)."""
+    from shapely.geometry import MultiPoint
+    r = mower.blade_radius
+    hull = MultiPoint([tuple(c) for c in mower.blade_centres]).convex_hull
+    perimeter = 2 * hull.length if hull.geom_type == "LineString" else hull.length
+    return hull.area + perimeter * r + math.pi * r ** 2
+
+
 def length_lower_bound(lawn: Lawn, mower: Mower, engagements: int = 1,
                        area: float | None = None) -> float:
     """No trajectory can cut ``area`` (default: the whole lawn) with less mowing distance
     than (area - n a0) / w_max, where n is the number of times the blades are engaged,
-    a0 the area under the blades when they are engaged, and w_max the largest
+    a0 the area of the convex hull of the blade discs, and w_max the largest
     effective width over all allowed curvatures (Theorem "lower bound" of the course)."""
     a = lawn.area if area is None else area
-    return max(a - engagements * blade_area(mower), 0.0) / max_effective_width(mower)
+    return max(a - engagements * deck_hull_area(mower), 0.0) / max_effective_width(mower)
 
 
 @dataclass

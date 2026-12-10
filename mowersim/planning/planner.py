@@ -35,10 +35,14 @@ class Way:
     variant: tuple[bool, bool]       # (order backwards, first pass forward)
     entry: Pose                      # rear axle at the start of the first pass
     exit: Pose                       # rear axle at the end of the last pass
+    time: float = 0.0                # time to mow the cell this way, from its entry
 
 
 def cell_ways(cell: Cell, mower: Mower, pattern: str, overlap: float,
-              smooth: bool = False) -> list[Way]:
+              smooth: bool = False, checker: Checker | None = None) -> list[Way]:
+    """The four ways of mowing a cell. With a checker, each is planned from its
+    entry to get its time inside the cell: on a cell with oblique ends the turns
+    move to the other end of the passes, and the four times differ."""
     s = mower.cutting_width - overlap
     sw = swaths(cell.polygon, cell.theta, mower, overlap)
     if not sw:
@@ -51,7 +55,14 @@ def cell_ways(cell: Cell, mower: Mower, pattern: str, overlap: float,
         p0, _, h0, _, _ = _pass_poses(sw[order[0]], cell.theta, ff, d)
         last_forward = ((len(order) - 1) % 2 == 0) == ff
         _, p1, h1, _, _ = _pass_poses(sw[order[-1]], cell.theta, last_forward, d)
-        out.append(Way((rev, ff), Pose(*p0, h0), Pose(*p1, h1)))
+        way = Way((rev, ff), Pose(*p0, h0), Pose(*p1, h1))
+        if checker is not None:
+            pp = plan_passes(cell.polygon, cell.theta, mower, checker, way.entry, pattern,
+                             overlap, variant=way.variant, smooth=smooth)
+            m = mower
+            way.time = path_time(pp.trajectory.segments, m.v_mow, m.v_turn, m.v_reverse,
+                                 m.t_shift)
+        out.append(way)
     return out
 
 
@@ -87,16 +98,17 @@ class TransferCost:
 def order_cells(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[int, int]], float]:
     """Exact order of the cells and way of mowing each (Held-Karp dynamic
     programming over subsets): the sequence of (cell, way) that minimises the
-    total estimated transfer time from ``start``."""
+    total estimated transfer time from ``start`` plus the time of each cell in
+    the way chosen."""
     n = len(ways)
     if n == 0:
         return [], 0.0
-    c_start = [[cost(start, w.entry) for w in ways[i]] for i in range(n)]
+    c_start = [[cost(start, w.entry) + w.time for w in ways[i]] for i in range(n)]
     c = {}
     for i, j in itertools.permutations(range(n), 2):
         for a, wa in enumerate(ways[i]):
             for b, wb in enumerate(ways[j]):
-                c[i, a, j, b] = cost(wa.exit, wb.entry)
+                c[i, a, j, b] = cost(wa.exit, wb.entry) + wb.time
     best = {}                                    # (mask, i, a) -> (cost, previous)
     for i in range(n):
         for a in range(len(ways[i])):
@@ -129,10 +141,11 @@ def order_cells(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[in
 
 
 def greedy_order(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[int, int]], float]:
-    """Each time the nearest (cell, way) not yet mowed."""
+    """Each time the nearest (cell, way) not yet mowed (transfer plus cell time)."""
     todo, here, seq, total = set(range(len(ways))), start, [], 0.0
     while todo:
-        t, i, a = min((cost(here, w.entry), i, a) for i in todo for a, w in enumerate(ways[i]))
+        t, i, a = min((cost(here, w.entry) + w.time, i, a)
+                      for i in todo for a, w in enumerate(ways[i]))
         seq.append((i, a))
         total += t
         here = ways[i][a].exit
@@ -176,10 +189,11 @@ def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal"
         from .learn import choose_direction
         for c in cells:
             c.theta = choose_direction(c.polygon, mower, directions, model, checker)
-    ways = [cell_ways(c, mower, pattern, overlap, smooth) for c in cells]
+    ways = [cell_ways(c, mower, pattern, overlap, smooth, checker) for c in cells]
     cost = TransferCost(mower, checker)
     solve = order_cells if order == "optimal" else greedy_order
-    seq, estimate = solve(traj.end, ways, cost)
+    seq, total = solve(traj.end, ways, cost)
+    estimate = total - sum(ways[i][a].time for i, a in seq)   # the transfers alone
     plans = []
     for i, a in seq:
         c = cells[i]
@@ -204,23 +218,26 @@ def transfer_segments(traj: Trajectory) -> float:
 
 
 def time_breakdown(traj: Trajectory, mower: Mower) -> dict[str, float]:
-    """Where the time goes (seconds): straight passes with the blades on, turns
-    with the blades on (arcs and reverse), transfers with the blades off, and the
-    stops to change direction."""
+    """Where the time goes (seconds): straight passes with the blades on, arcs with
+    the blades on (turns, corners, curved headland), reverse legs (always with the
+    blades off), forward transfers with the blades off, and the stops to change
+    direction."""
     m = mower
-    out = dict(passes=0.0, turns=0.0, transfers=0.0, stops=0.0)
+    out = dict(passes=0.0, arcs=0.0, reverse=0.0, transfers=0.0, stops=0.0)
     prev = None
     for sg in traj.segments:
         if sg.length <= 0:
             continue
         v = m.v_reverse if sg.reverse else (m.v_mow if sg.curvature == 0 else m.v_turn)
         t = sg.length / v
-        if not sg.mow:
+        if sg.reverse:
+            out["reverse"] += t
+        elif not sg.mow:
             out["transfers"] += t
-        elif sg.curvature == 0 and not sg.reverse:
+        elif sg.curvature == 0:
             out["passes"] += t
         else:
-            out["turns"] += t
+            out["arcs"] += t
         if prev is not None and prev.reverse != sg.reverse:
             out["stops"] += m.t_shift
         prev = sg

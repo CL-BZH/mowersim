@@ -242,6 +242,19 @@ cost:
   finds the best order.
 \end{example}
 
+Orders of this kind appear in the agricultural literature too. Bochtis
+and others~\cite{bochtis2007field} plan the rows of a field for a machine
+of width \SI{4}{\metre} and minimum turning radius \SI{5}{\metre}, so that
+$2R$ is two and a half rows, with the cost of each turn given by the
+shortest headland turn between the two rows. Their optimal order of ten
+rows, checked by enumerating all orders, is
+\[
+  2, 5, 9, 6, 3, 8, 10, 7, 4, 1,
+\]
+with jumps $3, 4, 3, 3, 5, 2, 3, 3, 3$: as here, mostly jumps of three
+rows or more, far enough for a turn without a loop, in an order that looks
+strange to a driver while being the fastest.
+
 The gain has a price: the headland must leave room for the forward turns.
 With $a_{\mathrm{turn}} = 3.556$ in Proposition~\ref{prop:headlandcount},
 \[

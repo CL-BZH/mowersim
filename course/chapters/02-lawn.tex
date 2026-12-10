@@ -28,7 +28,7 @@ A curved border is approximated by a polygon with many vertices: the garden
 of Figure~\ref{fig:lawns} has 120 vertices on its border and 32 around its
 tree.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/lawns}
   \caption{The three example lawns of the code (\code{lawns/*.json}),
@@ -45,7 +45,7 @@ border counter-clockwise and the holes clockwise, whatever order the file
 gives (Figure~\ref{fig:orientation}); the next section shows why this
 convention is convenient.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
       edge/.style={thick, postaction={decorate}, decoration={markings,
@@ -141,8 +141,48 @@ convention is convenient.
   Each edge contributes the signed area of the triangle it forms with the
   origin. Edges seen counter-clockwise from the origin add area, the others
   remove it, and what is left is exactly the inside of the polygon, wherever
-  the origin is.
+  the origin is: the term $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$ is half the
+  cross product of $p_i$ and $p_{i+1}$, the signed area of the triangle
+  $O\,p_i\,p_{i+1}$ (Figure~\ref{fig:shoelace}).
 \end{inwords}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+    \foreach \sx/\lab/\pos/\neg in {0/(a)/1/0, 6.2/(b)/0/1} {
+      \begin{scope}[xshift=\sx cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (1,1.2);   \coordinate (B) at (4.2,0.8);
+        \coordinate (C) at (4.6,3.2); \coordinate (D) at (1.8,3.8);
+        \ifnum\pos=1
+          \fill[blue!25] (O) -- (B) -- (C) -- cycle;
+          \fill[blue!40] (O) -- (C) -- (D) -- cycle;
+        \fi
+        \ifnum\neg=1
+          \fill[red!30] (O) -- (A) -- (B) -- cycle;
+          \fill[red!45] (O) -- (D) -- (A) -- cycle;
+        \fi
+        \draw[thick, green!40!black] (A) -- (B) -- (C) -- (D) -- cycle;
+        \draw[black!40] (O) -- (A) (O) -- (B) (O) -- (C) (O) -- (D);
+        \fill (O) circle (0.05) node[below left] {$O$};
+        \node[below] at (A) {$p_1$};
+        \node[below right] at (B) {$p_2$};
+        \node[right] at (C) {$p_3$};
+        \node[above] at (D) {$p_4$};
+        \node at (2.5,-0.7) {\lab};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{The shoelace formula, edge by edge, for a polygon
+    $p_1 p_2 p_3 p_4$ (green, counter-clockwise) and the origin $O$
+    outside it. (a) The edges $p_2p_3$ and $p_3p_4$ turn counter-clockwise
+    as seen from $O$: their triangles with $O$ (blue) count positively, and
+    together they cover the polygon and more. (b) The edges $p_1p_2$ and
+    $p_4p_1$ turn clockwise as seen from $O$: their triangles (red) count
+    negatively, and they are exactly the extra part of (a). Blue minus red
+    is the polygon.}
+  \label{fig:shoelace}
+\end{figure}
 
 \begin{example}{The L-shaped lawn}{lshape}
   The L-shaped lawn of Figure~\ref{fig:lawns} has the vertices
@@ -162,6 +202,26 @@ convention is convenient.
   ($216$) plus the $11 \times 11$ square above it ($121$).
 \end{example}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.22, font=\small]
+    \fill[blue!15] (0,0) rectangle (24,9);
+    \fill[orange!25] (0,9) rectangle (11,20);
+    \draw[thick, green!40!black] (0,0) -- (24,0) -- (24,9) -- (11,9)
+      -- (11,20) -- (0,20) -- cycle;
+    \foreach \x/\y/\n/\a in {0/0/1/below left, 24/0/2/below right,
+        24/9/3/above right, 11/9/4/above right, 11/20/5/above right,
+        0/20/6/above left}
+      \fill (\x,\y) circle (0.3) node[\a] {$p_\n = (\x, \y)$};
+    \node at (12,4.5) {$24 \times 9 = 216$};
+    \node at (5.5,14.5) {$11 \times 11 = 121$};
+  \end{tikzpicture}
+  \caption{The L-shaped lawn of Example~\ref{ex:lshape}, with its vertices
+    in metres, counter-clockwise, and its area cut into a rectangle (blue)
+    and a square (orange): $216 + 121 = \SI{337}{\metre\squared}$.}
+  \label{fig:lshape}
+\end{figure}
+
 \paragraph{Holes.}
 Since the holes are stored clockwise, their signed areas are negative, and the
 area to mow is simply the sum of all signed areas:
@@ -177,6 +237,38 @@ area to mow is simply the sum of all signed areas:
   inside $P$ if and only if the ray crosses the edges of $P$ an odd number of
   times.
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+    \fill[green!15] (0,0) -- (7,0) -- (7,4) -- (5,4) -- (5,1.5) -- (2,1.5)
+      -- (2,4) -- (0,4) -- cycle;
+    \draw[thick, green!40!black] (0,0) -- (7,0) -- (7,4) -- (5,4) -- (5,1.5)
+      -- (2,1.5) -- (2,4) -- (0,4) -- cycle;
+    % q1 inside: three crossings
+    \draw[->, blue!70!black, thick] (1,3.2) -- (9,3.2);
+    \fill[blue!70!black] (1,3.2) circle (0.07) node[left] {$q_1$};
+    \foreach \x in {2,5,7} \draw[blue!70!black] (\x,3.2) circle (0.12);
+    \node[blue!70!black, right] at (9,3.2) {3 crossings: inside};
+    % q2 outside: two crossings
+    \draw[->, violet, thick] (3.5,2.4) -- (9,2.4);
+    \fill[violet] (3.5,2.4) circle (0.07) node[left] {$q_2$};
+    \foreach \x in {5,7} \draw[violet] (\x,2.4) circle (0.12);
+    \node[violet, right] at (9,2.4) {2 crossings: outside};
+    % q3: a ray through vertices, not allowed
+    \draw[->, black!50, dashed] (0.8,1.5) -- (9,1.5);
+    \fill[black!60] (0.8,1.5) circle (0.07) node[left] {$q_3$};
+    \node[black!60, right, align=left] at (9,1.3)
+      {through two vertices:\\ not allowed};
+    \node[green!35!black] at (3.5,0.7) {$P$};
+  \end{tikzpicture}
+  \caption{The crossing rule. The ray from $q_1$, inside the polygon $P$,
+    crosses its edges three times (circles); the ray from $q_2$, outside,
+    twice. The ray from $q_3$ runs through two vertices, where it touches
+    the polygon without crossing it: counting there is ambiguous, so the
+    rule takes a ray that passes through no vertex.}
+  \label{fig:crossing}
+\end{figure}
 
 \begin{proof}
   By the Jordan curve theorem (stated below), the curve $P$ separates the
@@ -229,7 +321,7 @@ with small square cells and works cell by cell
   cells.
 \end{definition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/raster}
   \caption{The raster. (a) The left end of the garden of
@@ -262,10 +354,11 @@ the disc contains 81 centres, 12 of them exactly on its circle; on a cell
 corner, 80; at the middle of a side of a cell, 78; at other positions, as
 few as 74. In one dimension, the same happens to a segment of length
 $2r = 10\,h$ on a row of points $h$ apart: it contains 10 of them, or 11
-when its two ends fall exactly on points. (This is far from the border;
+when its two ends fall exactly on points (Figure~\ref{fig:segcount}).
+(This is far from the border;
 near it, only lawn cells count.)
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{figures/disc_cells}
   \caption{The disc of one blade (radius \SI{25}{\centi\metre}, blue) on the
@@ -277,6 +370,27 @@ near it, only lawn cells count.)
     average over all positions, the count is the area of the disc in cells,
     78.5.}
   \label{fig:disccells}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.5, font=\small]
+    \foreach \row/\off/\lab in {0/0.4/{10 points}, -1.6/0/{11 points}} {
+      \foreach \i in {-1,...,12} \fill[black!45] (\i,\row) circle (0.07);
+      \draw[very thick, blue!70!black] (\off,\row) -- (\off+10,\row);
+      \foreach \i in {0,...,10} {
+        \pgfmathparse{(\i >= \off) && (\i <= \off+10) ? 1 : 0}
+        \ifnum\pgfmathresult=1 \fill[red!75!black] (\i,\row) circle (0.13);\fi
+      }
+      \node[right] at (12.6,\row) {\lab};
+    }
+    \draw[<->] (0.4,0.7) -- (10.4,0.7) node[midway, above] {$2r = 10\,h$};
+    \draw[<->] (-1,-2.3) -- (0,-2.3) node[midway, below] {$h$};
+  \end{tikzpicture}
+  \caption{The same effect in one dimension: a segment of length
+    $2r = 10\,h$ (blue) on a row of points $h$ apart contains 10 of them
+    (red) in general, and 11 when both its ends fall on points.}
+  \label{fig:segcount}
 \end{figure}
 
 The deck has two blades, with their axes $c = \SI{0.47}{\metre}$ apart
@@ -292,42 +406,7 @@ Figure~\ref{fig:lens}.
   \]
 \end{proposition}
 
-\begin{proof}
-  Let $O_1$ and $O_2$ be the centres, and $I$ and $I'$ the two points where
-  the circles cross. Both are at distance $r$ from $O_1$ and from $O_2$, so
-  they lie on the perpendicular bisector of $O_1O_2$: the chord $II'$ is
-  perpendicular to $O_1O_2$ and meets it at its midpoint $M$, at distance
-  $c/2$ from each centre. The chord cuts the lens into two circular
-  segments, equal by symmetry: the part of the disc of centre $O_1$ beyond
-  the chord, on the side of $O_2$, and the part of the disc of centre $O_2$
-  beyond the chord, on the side of $O_1$.
-
-  The first segment is the sector $O_1II'$ minus the triangle $O_1II'$.
-  In the right triangle $O_1MI$, the hypotenuse is $O_1I = r$ and the side
-  next to its angle $\alpha$ at $O_1$ is $O_1M = c/2$, so
-  \[
-    \cos\alpha = \frac{c/2}{r} = \frac{c}{2r},
-    \qquad
-    MI = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
-  \]
-  The sector has angle $2\alpha$, so its area is the fraction
-  $2\alpha/(2\pi)$ of the disc: $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
-  The triangle has base $II' = 2\,MI$ and height $O_1M = c/2$, so its area
-  is
-  \[
-    \frac12 \times 2\,MI \times \frac c2
-    = \frac c2 \times \frac12\sqrt{4r^2 - c^2}
-    = \frac c4\sqrt{4r^2 - c^2} .
-  \]
-  The segment has area $r^2\alpha - \frac c4\sqrt{4r^2 - c^2}$, and the
-  lens, made of two such segments, has area
-  \[
-    2r^2\alpha - \frac c2\sqrt{4r^2 - c^2}
-    = 2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} .
-  \]
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2]
     % drawn with d = 1.2 r instead of 1.88 r, so that the lens is visible
@@ -367,6 +446,42 @@ Figure~\ref{fig:lens}.
   \label{fig:lens}
 \end{figure}
 
+\begin{proof}
+  Let $O_1$ and $O_2$ be the centres, and $I$ and $I'$ the two points where
+  the circles cross. Both are at distance $r$ from $O_1$ and from $O_2$, so
+  they lie on the perpendicular bisector of $O_1O_2$: the chord $II'$ is
+  perpendicular to $O_1O_2$ and meets it at its midpoint $M$, at distance
+  $c/2$ from each centre. The chord cuts the lens into two circular
+  segments, equal by symmetry: the part of the disc of centre $O_1$ beyond
+  the chord, on the side of $O_2$, and the part of the disc of centre $O_2$
+  beyond the chord, on the side of $O_1$.
+
+  The first segment is the sector $O_1II'$ minus the triangle $O_1II'$.
+  In the right triangle $O_1MI$, the hypotenuse is $O_1I = r$ and the side
+  next to its angle $\alpha$ at $O_1$ is $O_1M = c/2$, so
+  \[
+    \cos\alpha = \frac{c/2}{r} = \frac{c}{2r},
+    \qquad
+    MI = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
+  \]
+  The sector has angle $2\alpha$, so its area is the fraction
+  $2\alpha/(2\pi)$ of the disc: $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
+  The triangle has base $II' = 2\,MI$ and height $O_1M = c/2$, so its area
+  is
+  \[
+    \frac12 \times 2\,MI \times \frac c2
+    = \frac c2 \times \frac12\sqrt{4r^2 - c^2}
+    = \frac c4\sqrt{4r^2 - c^2} .
+  \]
+  The segment has area $r^2\alpha - \frac c4\sqrt{4r^2 - c^2}$, and the
+  lens, made of two such segments, has area
+  \[
+    2r^2\alpha - \frac c2\sqrt{4r^2 - c^2}
+    = 2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} .
+  \]
+\end{proof}
+
+
 For the blades, $r = \SI{0.25}{\metre}$ and $c = \SI{0.47}{\metre}$, so
 $c/(2r) = 0.94$, $2r^2 = 0.125$, $c/2 = 0.235$ and $4r^2 - c^2 = 0.0291$:
 \[
@@ -382,7 +497,52 @@ $2 \times 78.5 - 1.4 \approx 156$ cells at once (between 149 and 160 when
 the deck is aligned with the grid, depending on its position, and from about
 147 to 162 at other headings).
 
-\begin{figure}[ht]
+
+\begin{theorem}{Error of the raster area}{rastererror}
+  Let $A$ be the area of $\Omega$, and let its boundary (border and holes) be
+  made of $n$ segments of total length $\ell$. Then
+  \[
+    \bigl|A_{\mathrm{raster}} - A\bigr|
+    \;\le\; 2\sqrt2\,h\,\ell \;+\; 2\pi\,n\,h^2 .
+  \]
+\end{theorem}
+
+\begin{proof}
+  Write the error as a sum over the cells $c$:
+  \[
+    A_{\mathrm{raster}} - A
+    = \sum_c \Bigl(h^2\,\mathbf 1[\text{centre of } c \in \Omega]
+      - \operatorname{area}(c \cap \Omega)\Bigr).
+  \]
+  A cell that does not meet the boundary of $\Omega$ is entirely inside or
+  entirely outside $\Omega$ (it is connected), so its centre is classified
+  correctly and its term is $0$. A cell that meets the boundary has a term
+  between $-h^2$ and $h^2$. Hence $|A_{\mathrm{raster}} - A|$ is at most $h^2$
+  times the number of cells that meet the boundary, that is, at most the
+  total area of these cells.
+
+  Each of these cells contains a point of the boundary, and its diameter is
+  $\sqrt2\,h$, so all its points are within distance $\varepsilon =
+  \sqrt2\,h$ of the boundary. The cells overlap only along their edges,
+  which have no area, so their total area is
+  at most the area of the set $T_\varepsilon$ of points within distance
+  $\varepsilon$ of the boundary.
+
+  Number the segments of the boundary $1, \dots, n$, the border and all the
+  holes together, as in the statement (for the garden of
+  Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
+  let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +
+  \ell_n = \ell$. The points within distance $\varepsilon$ of segment $i$
+  form a \emph{stadium} (Figure~\ref{fig:stadium}): the points whose
+  closest point on the segment is inside it form a rectangle
+  $\ell_i \times 2\varepsilon$, with $\varepsilon$ on each side; those
+  whose closest point is an end form a half-disc of radius $\varepsilon$
+  around that end. Its area is
+  \[
+    \ell_i \times 2\varepsilon + 2 \times \frac{\pi\varepsilon^2}{2}
+    = 2\varepsilon\,\ell_i + \pi\varepsilon^2 .
+  \]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.1]
     \def\e{0.9}
@@ -444,51 +604,6 @@ the deck is aligned with the grid, depending on its position, and from about
     area of their union is less than the sum of their areas.}
   \label{fig:stadium}
 \end{figure}
-
-\begin{theorem}{Error of the raster area}{rastererror}
-  Let $A$ be the area of $\Omega$, and let its boundary (border and holes) be
-  made of $n$ segments of total length $\ell$. Then
-  \[
-    \bigl|A_{\mathrm{raster}} - A\bigr|
-    \;\le\; 2\sqrt2\,h\,\ell \;+\; 2\pi\,n\,h^2 .
-  \]
-\end{theorem}
-
-\begin{proof}
-  Write the error as a sum over the cells $c$:
-  \[
-    A_{\mathrm{raster}} - A
-    = \sum_c \Bigl(h^2\,\mathbf 1[\text{centre of } c \in \Omega]
-      - \operatorname{area}(c \cap \Omega)\Bigr).
-  \]
-  A cell that does not meet the boundary of $\Omega$ is entirely inside or
-  entirely outside $\Omega$ (it is connected), so its centre is classified
-  correctly and its term is $0$. A cell that meets the boundary has a term
-  between $-h^2$ and $h^2$. Hence $|A_{\mathrm{raster}} - A|$ is at most $h^2$
-  times the number of cells that meet the boundary, that is, at most the
-  total area of these cells.
-
-  Each of these cells contains a point of the boundary, and its diameter is
-  $\sqrt2\,h$, so all its points are within distance $\varepsilon =
-  \sqrt2\,h$ of the boundary. The cells overlap only along their edges,
-  which have no area, so their total area is
-  at most the area of the set $T_\varepsilon$ of points within distance
-  $\varepsilon$ of the boundary.
-
-  Number the segments of the boundary $1, \dots, n$, the border and all the
-  holes together, as in the statement (for the garden of
-  Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
-  let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +
-  \ell_n = \ell$. The points within distance $\varepsilon$ of segment $i$
-  form a \emph{stadium} (Figure~\ref{fig:stadium}): the points whose
-  closest point on the segment is inside it form a rectangle
-  $\ell_i \times 2\varepsilon$, with $\varepsilon$ on each side; those
-  whose closest point is an end form a half-disc of radius $\varepsilon$
-  around that end. Its area is
-  \[
-    \ell_i \times 2\varepsilon + 2 \times \frac{\pi\varepsilon^2}{2}
-    = 2\varepsilon\,\ell_i + \pi\varepsilon^2 .
-  \]
   A point is within distance $\varepsilon$ of the boundary if and only if
   it is within distance $\varepsilon$ of one of its segments, so
   $T_\varepsilon$ is the union of these $n$ stadiums. The area of a union is

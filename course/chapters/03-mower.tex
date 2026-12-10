@@ -236,19 +236,18 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
-    \def\L{1.2}\def\T{0.8}\def\d{30}
-    \pgfmathsetmacro{\R}{\L/tan(\d)}
-    \pgfmathsetmacro{\dl}{atan(\L/(\R-\T/2))}
-    \pgfmathsetmacro{\dr}{atan(\L/(\R+\T/2))}
-    % body and axles
+  \def\L{1.2}\def\T{0.8}\def\d{30}
+  \pgfmathsetmacro{\R}{\L/tan(\d)}
+  \pgfmathsetmacro{\dl}{atan(\L/(\R-\T/2))}
+  \pgfmathsetmacro{\dr}{atan(\L/(\R+\T/2))}
+  % the mower in its own frame: body, axles, wheels, virtual front wheel
+  \def\bike{%
     \draw[black!30, fill=orange!8, rounded corners=2pt] (-0.45,-0.6)
       rectangle (1.6,0.6);
     \draw[black!60] (0,-\T/2) -- (0,\T/2);
     \draw[black!25] (\L,-\T/2) -- (\L,\T/2);
     \foreach \y in {\T/2,-\T/2}
       \draw[fill=black!80] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
-    % the real front wheels (grey) and the virtual one (black)
     \begin{scope}[shift={(\L,\T/2)}, rotate=\dl]
       \draw[fill=black!20, draw=black!35] (-0.18,-0.05) rectangle
         (0.18,0.05);
@@ -260,21 +259,26 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \draw[thick] (0,0) -- (\L,0);
     \begin{scope}[shift={(\L,0)}, rotate=\d]
       \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
-    \end{scope}
-    % path of P: a circle of radius R tangent to u at P
-    \draw[green!50!black, thick] (0,\R) ++(-110:\R)
+    \end{scope}}
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small, baseline=(base)]
+    \coordinate (base) at (0,-1.0);
+    \bike
+    % path of P: a circle of radius R tangent to u at P (centre (0, R))
+    \draw[green!50!black, thick] ({\R*cos(-110)},{\R+\R*sin(-110)})
       arc[start angle=-110, end angle=-58, radius=\R];
-    \node[green!40!black, anchor=east, align=right] at (-0.74,0.16)
-      {path of $P$,\\curvature\\$\kappa = \tan\delta/L$};
+    \node[green!40!black, anchor=east] at ({\R*cos(-110)},{\R+\R*sin(-110)})
+      {path of $P$};
     % the x axis of the mower frame and the steering angle
     \draw[densely dotted] (0,0) -- (2.15,0) node[right] {$\bu$};
     \draw (\L+0.42,0) arc[start angle=0, end angle=\d, radius=0.42];
-    \node at ($(\L,0)+(\d/2:0.55)$) {$\delta$};
+    \node at ($(\L,0)+(\d/2:0.56)$) {$\delta$};
     % the left vector n
-    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above] {$\bn$};
+    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above]
+      {$\bn$};
     % velocities
-    \draw[->, very thick, red!70!black] (0,0) -- (0.6,0)
-      node[pos=0.55, below=2pt] {$\bv_P = v\,\bu$};
+    \draw[->, very thick, red!70!black] (0,0) -- (0.6,0);
+    \node[red!70!black, anchor=north west] at (0.1,-0.03)
+      {$\bv_P = v\,\bu$};
     \draw[densely dashed, red!70!black] (\L,0) -- ++(0.69,0)
       node[pos=0.75, below=1pt] {$v\,\bu$};
     \draw[densely dashed, red!70!black] (\L+0.69,0) -- ++(0,0.4)
@@ -284,21 +288,64 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     % points and the wheelbase
     \fill (0,0) circle (0.03) node[below left=-1pt] {$P$};
     \fill (\L,0) circle (0.03);
-    \node at ($(\L,0)+(0.0,-0.15)$) {$F$};
+    \node at ($(\L,0)+(0.0,-0.17)$) {$F$};
     \draw[decorate, decoration={brace, amplitude=4pt}]
       (0,0.68) -- node[above=4pt] {$L$} (\L,0.68);
+    \node at (0.6,-1.0) {(a)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small, baseline=(base)]
+    \def\th{30}
+    \coordinate (base) at (1.4,-0.55);
+    \coordinate (P) at (0.8,0.7);
+    % the lawn's frame
+    \draw[->] (-0.1,0) -- (3.2,0) node[below] {$x$};
+    \draw[->] (0,-0.1) -- (0,2.45) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[densely dotted] (P) -- (0.8,0) node[below] {$x$};
+    \draw[densely dotted] (P) -- (0,0.7) node[left] {$y$};
+    % the mower, drawn smaller, turned by theta
+    \begin{scope}[shift={(P)}, rotate=\th, scale=0.75]
+      \bike
+    \end{scope}
+    % path of P: circle of radius 0.75 R, tangent to u at P
+    \pgfmathsetmacro{\r}{0.75*\R}
+    \draw[green!50!black, thick] ($(P)+(\th+90:\r)+(\th-110:\r)$)
+      arc[start angle=\th-110, end angle=\th-50, radius=\r];
+    % heading theta, from the lawn's x direction to u
+    \draw[densely dotted] (P) -- ++(2.0,0);
+    \draw[->] ($(P)+(1.45,0)$) arc[start angle=0, end angle=\th,
+      radius=1.45];
+    \node at ($(P)+(\th/2:1.6)$) {$\theta$};
+    % n, and the velocity of P with its two components
+    \draw[->, very thick, blue!70!black] (P) -- ++(\th+90:0.6)
+      node[above left=-2pt] {$\bn$};
+    \draw[densely dashed, red!70!black] (P) -- ++({1.9*cos(\th)},0)
+      coordinate (X) node[pos=0.8, below] {$\dot x = v\cos\theta$};
+    \draw[densely dashed, red!70!black] (X) -- ++(0,{1.9*sin(\th)})
+      node[midway, right] {$\dot y = v\sin\theta$};
+    \draw[->, very thick, red!70!black] (P) -- ++(\th:1.9)
+      node[above] {$\bv_P = v\,\bu$};
+    \fill (P) circle (0.03);
+    \draw[black!70] (P) -- ++(-0.35,-0.35) node[below left=-2pt] {$P$};
+    \node at (1.4,-0.55) {(b)};
   \end{tikzpicture}
-  \caption{The bicycle model, in the mower frame (heading to the right). The
-    rear wheels (black, at $\pm T/2$ from $P$) point along $\bu$; the two real
-    front wheels (grey) are replaced by one virtual wheel at the middle $F$
-    of the front axle (black), steered by the angle $\delta$ and at the
-    distance $L$ (the wheelbase) from $P$. Rolling without slipping, $P$ moves
-    along $\bu$, at the velocity $\bv_P = v\,\bu$, and $F$ moves along its
-    wheel. The velocity of $F$ is $\bv_F = v\,\bu + \omega L\,\bn$ (the velocity
-    of $P$, plus the turn of $F$ about $P$ at the rate $\omega$); it points
-    along the wheel only if $\omega L / v = \tan\delta$. The path of $P$
-    (green) is tangent to $\bu$ and bends with the curvature
-    $\kappa = \tan\delta / L$. Drawn for $\delta = 30°$.}
+  \caption{The bicycle model, drawn for $\delta = 30°$. (a) In the mower
+    frame (heading to the right). The rear wheels (black, at $\pm T/2$ from
+    $P$) point along $\bu$; the two real front wheels (grey) are replaced by
+    one virtual wheel at the middle $F$ of the front axle (black), steered by
+    the angle $\delta$ and at the distance $L$ (the wheelbase) from $P$.
+    Rolling without slipping, $P$ moves along $\bu$, at the velocity
+    $\bv_P = v\,\bu$, and $F$ moves along its wheel. The velocity of $F$ is
+    $\bv_F = v\,\bu + \omega L\,\bn$ (the velocity of $P$, plus the turn of
+    $F$ about $P$ at the rate $\omega$); it points along the wheel only if
+    $\omega L / v = \tan\delta$. The path of $P$ (green) is tangent to $\bu$
+    and bends with the curvature $\kappa = \tan\delta / L$. (b) The same
+    model in the lawn's frame, the mower at the pose $(x, y, \theta)$
+    (Definition~\ref{def:pose}). The velocity $\bv_P = v\,\bu$, with
+    $\bu = (\cos\theta, \sin\theta)$, has the components
+    $\dot x = v\cos\theta$ and $\dot y = v\sin\theta$ along the lawn's axes,
+    and the heading turns at the rate $\dot\theta = \omega =
+    v\tan\delta/L$: the three equations of Theorem~\ref{thm:bicycle}.}
   \label{fig:bicycle}
 \end{figure}
 

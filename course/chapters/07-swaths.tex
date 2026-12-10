@@ -206,7 +206,8 @@ This is a travelling salesman problem without return to the start (a
 shortest path through all the points), on points that lie on a line but
 with an unusual distance ($T$ does not increase with the jump). It was posed for
 field operations by Bochtis and Vougioukas~\cite{bochtis2008minimising}, who
-report savings of up to half of the non-working distance. For a few dozen
+report that the optimal sequences reduce the non-working distance by
+up to half, depending on the operation. For a few dozen
 passes a local search finds very good orders. The code starts from the lateral
 order and from interleaved blocks ($i, i + k, i + 1, i + k + 1, \dots$ for $k =
 2, \dots, 7$), and improves each of them while one of two moves lowers the

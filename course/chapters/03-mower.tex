@@ -714,7 +714,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.8, >=Stealth, font=\small]
     \def\L{1.2}
     \def\T{0.8}
     \pgfmathsetmacro{\R}{\L/tan(40)}
@@ -751,11 +751,13 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
       \node at (0.6,1.75) {bicycle model};
     \end{scope}
     % right: Ackermann
-    \begin{scope}[xshift=2.4cm]
+    \begin{scope}[xshift=2.95cm]
       \coordinate (P) at (0,0);
       \coordinate (C) at (0,\R);
       \coordinate (FL) at (\L,\T/2);
       \coordinate (FR) at (\L,-\T/2);
+      \coordinate (AL) at (0,\T/2);
+      \coordinate (AR) at (0,-\T/2);
       \draw[thick] (0,-\T/2) -- (0,\T/2);
       \draw[thick] (\L,-\T/2) -- (\L,\T/2);
       \draw[thick] (P) -- (\L,0);
@@ -769,13 +771,40 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
       \begin{scope}[shift={(FR)}, rotate=\dr]
         \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
       \end{scope}
-      \draw[dashed] (0,-\T/2) -- (C);
+      % the right triangles C, rear axle, front wheel (legs R -+ T/2 and L)
+      \draw[dashed] (AR) -- (C);
       \draw[dashed] (FL) -- (C);
       \draw[dashed] (FR) -- (C);
+      \draw[densely dotted] (AL) -- (FL) -- ++(0.55,0);
+      \draw[densely dotted] (AR) -- (FR) -- ++(0.6,0);
+      \draw[black!50] (AL) ++(0.07,0) -- ++(0,0.07) -- ++(-0.07,0);
+      \draw[black!50] (AR) ++(0.07,0) -- ++(0,0.07) -- ++(-0.07,0);
+      \node[above, font=\footnotesize] at ($(AL)!0.3!(FL)$) {$L$};
+      \node[below, font=\footnotesize] at ($(AR)!0.42!(FR)$) {$L$};
+      \draw[decorate, decoration={brace, amplitude=3pt}]
+        (-0.28,\T/2) -- node[left=3pt] {$R - \tfrac T2$} (-0.28,\R);
+      \draw[decorate, decoration={brace, amplitude=3pt}]
+        (-0.8,-\T/2) -- node[left=3pt] {$R + \tfrac T2$} (-0.8,\R);
+      % the velocities of the wheel centres, along (R -+ T/2, L)
+      \draw[->, very thick, blue!70!black] (FL) -- ++(\dl:0.5)
+        node[above right=-2pt] {$(R - \tfrac T2,\, L)$};
+      \draw[->, very thick, blue!70!black] (FR) -- ++(\dr:0.5)
+        node[right] {$(R + \tfrac T2,\, L)$};
+      % the angles at the wheels and at C
+      \coordinate (FLx) at ($(FL)+(0.5,0)$);
+      \coordinate (FLw) at ($(FL)+(\dl:0.5)$);
+      \coordinate (FRx) at ($(FR)+(0.5,0)$);
+      \coordinate (FRw) at ($(FR)+(\dr:0.5)$);
+      \pic[draw, "$\delta_\ell$", angle radius=0.75cm, angle eccentricity=1.35]
+        {angle=FLx--FL--FLw};
+      \pic[draw, "$\delta_r$", angle radius=0.95cm, angle eccentricity=1.3]
+        {angle=FRx--FR--FRw};
+      \pic[draw, angle radius=1.5cm] {angle=AL--C--FL};
+      \node at ($(C)+(-90+40:0.62)$) {$\delta_\ell$};
+      \pic[draw, "$\delta_r$", angle radius=0.75cm, angle eccentricity=1.45]
+        {angle=AR--C--FR};
       \fill (C) circle (0.025);
       \node[above] at (C) {$C$};
-      \node[right] at ($(FL)+(0.12,0.12)$) {$\delta_\ell \approx 49.4°$};
-      \node[right] at ($(FR)+(0.12,-0.12)$) {$\delta_r \approx 33.3°$};
       \node at (0.6,1.75) {two front wheels (Ackermann)};
     \end{scope}
   \end{tikzpicture}
@@ -786,7 +815,14 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     is also on the perpendicular to it through $F$. The angle at $C$ between
     $CP$ and $CF$ equals $\delta$, hence $\tan\delta = L/R$. Right: with two
     real front wheels, each must be perpendicular to its own line to $C$, so
-    the inner wheel turns more than the outer one.}
+    the inner wheel turns more than the outer one. The centre of the left
+    (inner) wheel moves along $(R - T/2, L)$ and that of the right (outer)
+    wheel along $(R + T/2, L)$ (blue), perpendicular to their dashed lines to
+    $C$. Each wheel, $C$ and the end of the rear axle on its side form a right
+    triangle with legs $R \mp T/2$ and $L$; its angle at $C$ equals the
+    steering angle of the wheel, so $\tan\delta_\ell = L/(R - T/2)$ and
+    $\tan\delta_r = L/(R + T/2)$: here $\delta_\ell = 49.4°$ and
+    $\delta_r = 33.3°$ (Example~\ref{ex:fulllock}).}
   \label{fig:icr}
 \end{figure}
 

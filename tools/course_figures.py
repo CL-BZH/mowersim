@@ -1212,10 +1212,59 @@ def fig_symmetries():
     save(fig, "symmetries.pdf")
 
 
+def fig_turn_room():
+    """How far the mower's footprint goes during the turn into the next pass."""
+    from mowersim.demo import front_reach, turn_extent
+    from mowersim.mower import to_world
+    from mowersim.paths import fastest
+    spacing = M.cutting_width - 0.05
+    a, b = Pose(0.0, 0.0, 0.0), Pose(0.0, spacing, math.pi)
+    segs = fastest(a, b, M)
+    traj = Trajectory(a).extend(segs)
+    smp = traj.sample(0.02)
+    pts = M.footprint_points(0.05)
+    world = np.vstack([to_world(pts, x, y, t) for x, y, t in zip(smp.x, smp.y, smp.theta)])
+    ahead, above, below = turn_extent(M, spacing)
+    fig, ax = plt.subplots(figsize=(7.0, 4.2))
+    ax.plot(world[:, 0], world[:, 1], ",", color="0.75", zorder=1)
+    # the outline of the mower at the start, at the cusps and at the end
+    from mowersim.kinematics import advance
+    poses = [a]
+    for seg in segs:
+        poses.append(advance(poses[-1], seg.curvature, seg.signed_length))
+    styles = [("#2e7d32", "-"), ("0.35", "--"), ("0.35", "--"), ("#6a1b9a", "-")]
+    for q, (col, ls) in zip(poses, styles):
+        for outline in (M.body_outline(), M.deck_outline()):
+            o = to_world(np.vstack([outline, outline[:1]]), q.x, q.y, q.theta)
+            ax.plot(o[:, 0], o[:, 1], color=col, lw=1.2, ls=ls, zorder=3)
+    draw_trajectory(ax, traj, lw=1.8)
+    ax.axhline(0, color="#2e7d32", lw=0.8, ls="--")
+    ax.axhline(spacing, color="#6a1b9a", lw=0.8, ls="--")
+    ax.text(-3.4, 0.05, "pass", color="#2e7d32", fontsize=8)
+    ax.text(-3.4, spacing + 0.05, "next pass", color="#6a1b9a", fontsize=8)
+    for x, lab, yy in ((0.0, "end of the pass\n(rear axle)", -1.0),
+                       (front_reach(M), f"front of the mower\nstanding: {front_reach(M):.2f} m",
+                        -1.45),
+                       (ahead, f"farthest in the turn:\n{ahead:.2f} m", -1.9)):
+        ax.axvline(x, color="k", lw=0.7, ls=":")
+        ax.text(x + 0.04, yy, lab, fontsize=7, va="bottom")
+    ax.axhline(spacing + above, color="#c62828", lw=0.7, ls=":")
+    ax.annotate("", xy=(-2.6, spacing + above), xytext=(-2.6, spacing),
+                arrowprops=dict(arrowstyle="<->", color="#c62828", lw=0.9))
+    ax.text(-2.55, spacing + above / 2, f"{above:.2f} m beyond\nthe next pass", fontsize=7,
+            color="#c62828", va="center")
+    ax.set_aspect("equal")
+    ax.set_xlim(-3.5, 4.2)
+    ax.set_ylim(-2.0, spacing + above + 0.3)
+    ax.tick_params(labelsize=7)
+    fig.tight_layout()
+    save(fig, "turn_room.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
-              fig_disc_cells, fig_dubins_words, fig_symmetries],
+              fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],

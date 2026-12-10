@@ -41,6 +41,33 @@ the end of a piece, the mower stops, waits $t_{\mathrm{shift}}$ and turns
 the steering towards the start of the next piece while standing. The
 executed motion is again a list of short arcs, measured as any plan.
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small, node distance=1.5cm,
+      box/.style={draw, rounded corners=2pt, fill=black!4, align=center,
+        minimum height=0.9cm, minimum width=1.9cm}]
+    \node[box] (loc) {localisation\\ \footnotesize every \SI{0.1}{\second}};
+    \node[box, right=of loc] (ctl) {controller};
+    \node[box, right=of ctl] (str) {steering\\ \footnotesize rate
+      $\le \dot\delta_{\max}$};
+    \node[box, right=of str] (mot) {motion\\ \footnotesize $v\,\Delta t$
+      on an arc};
+    \node[above=0.5cm of ctl] (plan) {planned path};
+    \draw[->] (loc) -- node[above, font=\footnotesize] {estimate} (ctl);
+    \draw[->] (ctl) -- node[above, font=\footnotesize] {$\kappa$, $\delta$}
+      (str);
+    \draw[->] (str) -- node[above, font=\footnotesize] {$\delta$} (mot);
+    \draw[->] (plan) -- (ctl);
+    \draw[->] (mot.south) -- ++(0,-0.6) -| node[pos=0.25, below,
+      font=\footnotesize] {true pose (+ noise, odometry)} (loc.south);
+  \end{tikzpicture}
+  \caption{The simulated loop, repeated every \SI{20}{\milli\second}: the
+    controller compares the estimated pose with the planned path and asks
+    for a curvature; the steering turns towards it at a limited rate; the
+    mower moves; the estimate of its new pose carries noise.}
+  \label{fig:loop}
+\end{figure}
+
 \section{Feedback with feedforward}
 
 Let $s$ be the distance along the path, $e_y$ the signed distance from the
@@ -56,6 +83,31 @@ agree), driving a distance $ds$ changes them by
 where $\kappa$ is the curvature the mower drives and
 $\kappa_{\mathrm{ref}}$ that of the path (both counted along the direction
 of travel).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+    \draw[very thick, blue!70!black] (-0.5,0) .. controls (1.5,0)
+      and (3.0,0.2) .. (4.5,0.9);
+    \coordinate (Q) at (1.5,0.05);
+    \coordinate (P) at (1.45,0.65);
+    \fill (Q) circle (0.03) node[below] {closest point};
+    \draw[->, thick, blue!70!black] (Q) -- ++(4:0.9) coordinate (T);
+    \draw[thick] (P) -- ++(-0.13,0.22) (P) -- ++(0.13,-0.22);
+    \draw[->, very thick] (P) -- ++(24:0.9) coordinate (H);
+    \fill (P) circle (0.03) node[above left] {$P$};
+    \draw[<->, red!70!black] (Q) -- (P) node[midway, left] {$e_y$};
+    \draw[densely dotted] (P) -- ++(4:1.0) coordinate (Pt);
+    \pic[draw, red!70!black, "$e_\theta$", angle radius=0.75cm,
+      angle eccentricity=1.3] {angle=Pt--P--H};
+    \node[blue!70!black, below] at (3.6,0.45) {planned path};
+  \end{tikzpicture}
+  \caption{The errors of the mower with respect to the path: $e_y$, the
+    signed distance from the rear axle $P$ to the closest point of the path
+    (positive to the left), and $e_\theta$, the heading of the mower minus
+    that of the path at that point.}
+  \label{fig:errors}
+\end{figure}
 
 \begin{proposition}{A critically damped correction}{feedback}
   The control
@@ -85,6 +137,32 @@ of travel).
   sign.
 \end{proof}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1.2cm, y=4cm, >=Stealth, font=\small]
+    \draw[->] (0,0) -- (8.2,0) node[right] {$s/\ell$};
+    \draw[->] (0,-0.25) -- (0,0.4) node[left] {$e_y$ (m)};
+    \foreach \x in {1,...,8} \draw (\x,0.01) -- (\x,-0.01) node[below]
+      {\footnotesize\x};
+    \draw[very thick, blue!70!black, domain=0:8, samples=120]
+      plot (\x, {(0.3+0.3*\x)*exp(-\x)});
+    \draw[very thick, orange!80!black, domain=0:8, samples=120]
+      plot (\x, {0.3*exp(-\x)});
+    \draw[very thick, red!70!black, dashed, domain=0:8, samples=120]
+      plot (\x, {(0.3-0.3*\x)*exp(-\x)});
+    \node[blue!70!black, right] at (3.5,0.34) {parallel start: $e'_0 = 0$};
+    \node[orange!80!black, right] at (3.5,0.24)
+      {$e'_0 = -e_0/\ell$: a pure exponential};
+    \node[red!70!black, right] at (3.5,-0.16)
+      {$e'_0 = -2e_0/\ell$: one crossing};
+  \end{tikzpicture}
+  \caption{The error under the control of Proposition~\ref{prop:feedback},
+    from \SI{0.3}{\metre} to the left of the path ($\ell = 1$), for three
+    initial slopes: it crosses zero at most once and dies out within a
+    few~$\ell$.}
+  \label{fig:damped}
+\end{figure}
+
 The term $\kappa_{\mathrm{ref}}$ (\emph{feedforward}) steers the curvature
 of the path before any error appears; the two others (\emph{feedback})
 correct the errors. The distance $\ell$ sets how firmly: a short $\ell$
@@ -111,6 +189,35 @@ speed (\SI{1.37}{\metre} on straight lines).
   $\kappa = 2 y_g / D^2$.
 \end{proposition}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
+    \def\R{2.5}
+    \coordinate (P) at (0,0);
+    \coordinate (C) at (0,\R);
+    \coordinate (G) at ({\R*sin(50)},{\R-\R*cos(50)});
+    \draw[very thick, blue!70!black] (-0.6,0.05) .. controls (0.8,0.1)
+      and (1.5,0.5) .. (2.6,1.6);
+    \draw[thick, orange!80!black] (P) arc[start angle=-90, end angle=-40,
+      radius=\R];
+    \draw[->, very thick] (P) -- (0.7,0) node[below] {direction of travel};
+    \draw[dashed] (P) -- (G) node[midway, above left=-2pt] {$D$};
+    \draw[densely dotted] (G) -- ({\R*sin(50)},0);
+    \draw[<->, red!70!black] ({\R*sin(50)+0.15},0) --
+      ({\R*sin(50)+0.15},{\R-\R*cos(50)}) node[midway, right] {$y_g$};
+    \draw[dashed, black!40] (P) -- (C) -- (G);
+    \fill (C) circle (0.03) node[above] {centre $(0, 1/\kappa)$};
+    \fill (P) circle (0.03) node[below left] {$P$};
+    \fill[red!70!black] (G) circle (0.04) node[above left] {goal point};
+  \end{tikzpicture}
+  \caption{Pure pursuit: the goal point lies on the path (blue), ahead of
+    the closest point; the mower drives the arc (orange) that starts along
+    its direction of travel and passes through the goal, at the distance
+    $D$ and the lateral offset $y_g$. Its centre is on the line of the rear
+    axle, and $\kappa = 2y_g/D^2$.}
+  \label{fig:purepursuit}
+\end{figure}
+
 \begin{proof}
   The centre of the arc is on the lateral axis, at $(0, 1/\kappa)$ in the
   frame of the mower. The goal $(x_g, y_g)$ is on the circle:
@@ -123,7 +230,7 @@ it robust; but it starts turning when the goal point enters a bend, before
 the mower reaches it, and so cuts the inside of every bend.
 Figure~\ref{fig:controllers} compares the two on a forward turn.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/controllers}
   \caption{The two controllers on a straight line, a forward turn with
@@ -220,6 +327,35 @@ passes; a simple model estimates them.
   least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi(-z) = p_{\max}$.
 \end{proposition}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1.0cm, y=1.0cm, >=Stealth, font=\small]
+    % planned: two bands of width w overlapping by o
+    \fill[green!35, opacity=0.8] (0,1.6) rectangle (4.85,2.1);
+    \fill[green!55, opacity=0.8] (4.6,1.6) rectangle (9.45,2.1);
+    \node[left] at (0,1.85) {planned};
+    \draw[<->] (4.6,2.3) -- (4.85,2.3) node[above] {$o$};
+    \draw[<->] (0,2.55) -- (4.85,2.55) node[midway, above] {$w$};
+    % executed: errors move them apart by more than o
+    \fill[green!35, opacity=0.8] (-0.3,0) rectangle (4.55,0.5);
+    \fill[green!55, opacity=0.8] (4.9,0) rectangle (9.75,0.5);
+    \fill[red!60] (4.55,0) rectangle (4.9,0.5);
+    \node[left] at (-0.3,0.25) {driven};
+    \draw[->, thick] (2.4,0.75) -- (2.1,0.75) node[left=1pt,
+      font=\footnotesize] {$e_1$};
+    \draw[->, thick] (7.0,0.75) -- (7.3,0.75) node[right=1pt,
+      font=\footnotesize] {$e_2$};
+    \node[red!70!black, below] at (4.72,0) {gap: $e_2 - e_1 > o$};
+  \end{tikzpicture}
+  \caption{Two neighbouring passes, in a cross-section. Planned (top), their
+    cut bands of width $w$ overlap by $o$. Driven (bottom), each is shifted
+    by its lateral error; where the errors move them apart by more than $o$,
+    a gap opens (red). With independent normal errors of standard deviation
+    $\sigma_e$, the difference $e_2 - e_1$ has standard deviation
+    $\sqrt 2\,\sigma_e$.}
+  \label{fig:gapmodel}
+\end{figure}
+
 \begin{proof}
   The two passes are $s = w - o$ apart, and their cuts meet as long as the
   distance between them stays below $w$, that is as long as their errors
@@ -247,7 +383,7 @@ scattered points, but their total length follows the same fraction.
 Figure~\ref{fig:following} shows one of the runs with errors of
 \SI{5}{\centi\metre}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/following}
   \caption{The plan of the rectangle with ramps, driven by the feedback

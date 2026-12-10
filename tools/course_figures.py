@@ -1354,6 +1354,29 @@ def fig_ccuturn():
     save(fig, "ccuturn.pdf")
 
 
+def fig_random_cells():
+    """A few random cells of chapter 12, with their swaths and their features."""
+    from mowersim.planning.learn import features, random_cell
+    from mowersim.planning.swaths import swaths
+    rng = np.random.default_rng(3)
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.4))
+    for ax in axes:
+        cell = random_cell(rng)
+        theta = float(rng.choice([0.0, math.pi / 4, math.pi / 2]))
+        border = cell.buffer(2.02, join_style=2)
+        ax.fill(*border.exterior.xy, color="#e0e0e0")
+        ax.fill(*cell.exterior.xy, color="#c8e6c9", ec="#2e7d32", lw=0.8)
+        for sw in swaths(cell, theta, M):
+            ax.plot([sw.a[0], sw.b[0]], [sw.a[1], sw.b[1]], color="#1565c0", lw=0.8)
+        f = features(cell, theta, M)
+        ax.set_title(f"{int(f[0])} passes, {f[1]:.0f} m\njumps {f[2]:.0f} m, "
+                     f"{int(f[3])} short", fontsize=7)
+        ax.set_aspect("equal")
+        ax.axis("off")
+    fig.tight_layout()
+    save(fig, "random_cells.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
@@ -1364,7 +1387,7 @@ FIGURES = {
     "ch9": [fig_hybrid, fig_final, fig_breakdown],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans],
     "ch11": [fig_controllers, fig_following],
-    "ch12": [fig_learning, fig_search_plans],
+    "ch12": [fig_random_cells, fig_learning, fig_search_plans],
 }
 
 

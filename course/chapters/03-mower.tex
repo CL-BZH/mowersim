@@ -7,7 +7,7 @@ blades go in a turn, and how much grass they cut per metre.
 
 \section{The mower seen from above}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=4.6, >=Stealth, font=\small]
     % body
@@ -76,7 +76,7 @@ blades go in a turn, and how much grass they cut per metre.
   \]
 \end{definition}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=0.98, >=Stealth, font=\small, baseline=(base)]
     \coordinate (base) at (0,-1.0);
@@ -236,7 +236,7 @@ wheel in the middle of the front axle (a ``bicycle''), and
 Section~\ref{sec:ackermann} comes back to the two real wheels.
 Figure~\ref{fig:bicycle} shows the quantities involved.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \def\L{1.2}\def\T{0.8}\def\d{30}
   \pgfmathsetmacro{\R}{\L/tan(\d)}
@@ -368,7 +368,30 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   the \emph{curvature} of the path of $P$.
 \end{theorem}
 
-\begin{figure}[ht]
+
+\begin{proof}
+  The mower is a rigid body turning at the angular rate $\omega =
+  \dot\theta$. The velocity of any of its points $Q$ is therefore
+  \[
+    \bv_Q = \bv_P + \omega\, J(Q - P),
+    \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+  \]
+  ($J$ turns a vector by $+90°$; for example $J \bu = \bn$ and $J \bn = -\bu$).
+  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,\bu + b\,\bn$, where the
+  coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
+  mower is rigid. Only $P$, $\bu = (\cos\theta, \sin\theta)$ and $\bn =
+  (-\sin\theta, \cos\theta)$ change with time, and differentiating them
+  gives (Figure~\ref{fig:rotunit})
+  \[
+    \dot \bu = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,\bn
+    = \omega\,J \bu, \qquad
+    \dot \bn = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,\bu
+    = \omega\,J \bn .
+  \]
+  Hence $\bv_Q = \dot Q = \bv_P + a\,\omega\,J \bu + b\,\omega\,J \bn = \bv_P +
+  \omega\,J(a\,\bu + b\,\bn) = \bv_P + \omega\,J(Q - P)$.
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     \def\t{35}
@@ -402,78 +425,6 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \label{fig:rotunit}
 \end{figure}
 
-\begin{figure}[ht]
-  \centering
-  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
-    % a left turn of radius R = 2 about C, track T = 0.8; the arrows have
-    % the lengths 0.8 (R - T/2) / R, 0.8 and 0.8 (R + T/2) / R
-    \def\R{2.0}\def\T{0.8}
-    \coordinate (C) at (0,0);
-    % the rear axle, on the radius below C, the mower heading to the right
-    \draw[black!50] (0,-\R-\T/2) -- (0,-\R+\T/2);
-    \foreach \y in {\T/2,-\T/2}
-      \draw[fill=black!80] (-0.18,-\R+\y-0.05) rectangle
-        (0.18,-\R+\y+0.05);
-    % the tracks already driven: three concentric arcs about C
-    \foreach \r/\col/\a/\lab in {1.6/blue!70!black/-118/{$R - T/2$},
-        2.0/green!50!black/-138/{$R$}, 2.4/orange!80!black/-158/{$R + T/2$}}
-    {
-      \draw[\col, thick] (-165:\r) arc[start angle=-165, end angle=-90,
-        radius=\r];
-      \node[\col, fill=white, inner sep=1pt] at (\a:\r) {\lab};
-    }
-    \draw[densely dotted] (C) -- (0,-1.6);
-    \draw[->] (-0.7,0) arc[start angle=180, end angle=240, radius=0.7];
-    \node at (-0.75,-0.4) {$\omega$};
-    \fill (C) circle (0.035) node[above] {$C$};
-    % velocities: the speed of each point, along the mower
-    \foreach \y/\sp/\lab in {-1.6/0.64/{$v - \tfrac T2\,\omega$},
-        -2.0/0.8/{$v$}, -2.4/0.96/{$v + \tfrac T2\,\omega$}} {
-      \fill (0,\y) circle (0.03);
-      \draw[->, very thick, red!70!black] (0,\y) -- ++(\sp,0);
-      \node[red!70!black, anchor=west] at (\sp+0.08,\y) {\lab};
-    }
-    \node[below right=-1pt] at (0.05,-2.0) {$P$};
-  \end{tikzpicture}
-  \caption{The rear axle in a left turn about the centre of rotation $C$
-    (the mower heading to the right), with the tracks it has left behind.
-    The middle $P$ of the rear axle moves at the speed $v$ on a circle of
-    radius $R$ (green), the inner and outer wheels on circles of radii
-    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac
-    T2\,\omega\,\bu$ to the velocity of the rear wheels: along the mower, so
-    they still roll without slipping, but the inner wheel (left, at the distance
-    $R - T/2$ from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
-    (right, at $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With
-    $v = \omega R$, these speeds are $\omega(R - T/2)$ and
-    $\omega(R + T/2)$: each wheel runs on its own circle about $C$, in the
-    same time as $P$, and the three arcs are concentric. Drawn for $R = 2.5\,T$;
-    the differential between the rear wheels lets them turn at different
-    speeds.}
-  \label{fig:rearwheels}
-\end{figure}
-
-\begin{proof}
-  The mower is a rigid body turning at the angular rate $\omega =
-  \dot\theta$. The velocity of any of its points $Q$ is therefore
-  \[
-    \bv_Q = \bv_P + \omega\, J(Q - P),
-    \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
-  \]
-  ($J$ turns a vector by $+90°$; for example $J \bu = \bn$ and $J \bn = -\bu$).
-  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,\bu + b\,\bn$, where the
-  coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
-  mower is rigid. Only $P$, $\bu = (\cos\theta, \sin\theta)$ and $\bn =
-  (-\sin\theta, \cos\theta)$ change with time, and differentiating them
-  gives (Figure~\ref{fig:rotunit})
-  \[
-    \dot \bu = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,\bn
-    = \omega\,J \bu, \qquad
-    \dot \bn = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,\bu
-    = \omega\,J \bn .
-  \]
-  Hence $\bv_Q = \dot Q = \bv_P + a\,\omega\,J \bu + b\,\omega\,J \bn = \bv_P +
-  \omega\,J(a\,\bu + b\,\bn) = \bv_P + \omega\,J(Q - P)$.
-
   The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
   first, $\bv_P$, is the same for
   every point: alone, it would move the whole mower without turning it (a
@@ -489,49 +440,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   $\bv_F = \bv_P + \omega L\,\bn$ (Figure~\ref{fig:bicycle}): the velocity of
   $P$, plus $\omega L$ across the mower, to the left when $\omega > 0$.
 
-  \emph{Rear wheels.} So far nothing says that $P$ moves along the mower:
-  a priori it could also slide sideways. Write its velocity as
-  $\bv_P = v\,\bu + v_\perp\,\bn$, with $v$ its component along the mower
-  and $v_\perp$ its component across. The centres of the rear wheels are
-  $P \pm \tfrac T2\,\bn$ ($+$ for the left wheel, $-$ for the right one), so
-  their velocities are
-  \[
-    \bv_P \pm \tfrac T2\,\omega\,J\bn
-    = \bv_P \mp \tfrac T2\,\omega\,\bu
-    = \bigl(v \mp \tfrac T2\,\omega\bigr)\,\bu + v_\perp\,\bn .
-  \]
-  The turning adds $\mp\tfrac T2\,\omega\,\bu$, which is along $\bu$: it
-  changes the speed of each wheel along the mower, but adds nothing across
-  it. The rear wheels are not steered: they point along $\bu$, and rolling
-  without slipping forbids any velocity across them, along $\bn$. Hence
-  $v_\perp = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and
-  this is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
-  roll along $\bu$ at the speeds $v - \tfrac T2\,\omega$ (left) and
-  $v + \tfrac T2\,\omega$ (right): in a left turn ($\omega > 0$), the inner
-  wheel is slower and the outer one faster, on arcs concentric with the
-  path of $P$ (Figure~\ref{fig:rearwheels}).
-
-  \emph{Front wheel.} Its centre is $F = P + L\,\bu$
-  (Figure~\ref{fig:bicycle}), with velocity
-  \[
-    \bv_F = v\,\bu + \omega L\, J \bu = v\,\bu + \omega L\, \bn .
-  \]
-  The wheel points along $\cos\delta\,\bu + \sin\delta\,\bn$, so $\bv_F$ must be
-  parallel to it: $(v, \omega L) \parallel (\cos\delta, \sin\delta)$, that
-  is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
-  Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
-  \tan\delta / L$ whenever the mower moves ($v \neq 0$).
-\end{proof}
-
-\begin{inwords}
-  The middle of the rear axle always moves straight ahead, like the back of
-  a bicycle: its path is tangent to the mower. How fast the path bends
-  depends only on the steering angle and the wheelbase, not on the speed. A
-  constant steering angle gives a circle; driving faster only goes around it
-  sooner.
-\end{inwords}
-
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \def\body{%
     \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
@@ -589,6 +498,98 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     the mower turns about $C$ (Proposition~\ref{prop:icr}).}
   \label{fig:rigidvel}
 \end{figure}
+
+  \emph{Rear wheels.} So far nothing says that $P$ moves along the mower:
+  a priori it could also slide sideways. Write its velocity as
+  $\bv_P = v\,\bu + v_\perp\,\bn$, with $v$ its component along the mower
+  and $v_\perp$ its component across. The centres of the rear wheels are
+  $P \pm \tfrac T2\,\bn$ ($+$ for the left wheel, $-$ for the right one), so
+  their velocities are
+  \[
+    \bv_P \pm \tfrac T2\,\omega\,J\bn
+    = \bv_P \mp \tfrac T2\,\omega\,\bu
+    = \bigl(v \mp \tfrac T2\,\omega\bigr)\,\bu + v_\perp\,\bn .
+  \]
+  The turning adds $\mp\tfrac T2\,\omega\,\bu$, which is along $\bu$: it
+  changes the speed of each wheel along the mower, but adds nothing across
+  it. The rear wheels are not steered: they point along $\bu$, and rolling
+  without slipping forbids any velocity across them, along $\bn$. Hence
+  $v_\perp = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and
+  this is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
+  roll along $\bu$ at the speeds $v - \tfrac T2\,\omega$ (left) and
+  $v + \tfrac T2\,\omega$ (right): in a left turn ($\omega > 0$), the inner
+  wheel is slower and the outer one faster, on arcs concentric with the
+  path of $P$ (Figure~\ref{fig:rearwheels}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
+    % a left turn of radius R = 2 about C, track T = 0.8; the arrows have
+    % the lengths 0.8 (R - T/2) / R, 0.8 and 0.8 (R + T/2) / R
+    \def\R{2.0}\def\T{0.8}
+    \coordinate (C) at (0,0);
+    % the rear axle, on the radius below C, the mower heading to the right
+    \draw[black!50] (0,-\R-\T/2) -- (0,-\R+\T/2);
+    \foreach \y in {\T/2,-\T/2}
+      \draw[fill=black!80] (-0.18,-\R+\y-0.05) rectangle
+        (0.18,-\R+\y+0.05);
+    % the tracks already driven: three concentric arcs about C
+    \foreach \r/\col/\a/\lab in {1.6/blue!70!black/-118/{$R - T/2$},
+        2.0/green!50!black/-138/{$R$}, 2.4/orange!80!black/-158/{$R + T/2$}}
+    {
+      \draw[\col, thick] (-165:\r) arc[start angle=-165, end angle=-90,
+        radius=\r];
+      \node[\col, fill=white, inner sep=1pt] at (\a:\r) {\lab};
+    }
+    \draw[densely dotted] (C) -- (0,-1.6);
+    \draw[->] (-0.7,0) arc[start angle=180, end angle=240, radius=0.7];
+    \node at (-0.75,-0.4) {$\omega$};
+    \fill (C) circle (0.035) node[above] {$C$};
+    % velocities: the speed of each point, along the mower
+    \foreach \y/\sp/\lab in {-1.6/0.64/{$v - \tfrac T2\,\omega$},
+        -2.0/0.8/{$v$}, -2.4/0.96/{$v + \tfrac T2\,\omega$}} {
+      \fill (0,\y) circle (0.03);
+      \draw[->, very thick, red!70!black] (0,\y) -- ++(\sp,0);
+      \node[red!70!black, anchor=west] at (\sp+0.08,\y) {\lab};
+    }
+    \node[below right=-1pt] at (0.05,-2.0) {$P$};
+  \end{tikzpicture}
+  \caption{The rear axle in a left turn about the centre of rotation $C$
+    (the mower heading to the right), with the tracks it has left behind.
+    The middle $P$ of the rear axle moves at the speed $v$ on a circle of
+    radius $R$ (green), the inner and outer wheels on circles of radii
+    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac
+    T2\,\omega\,\bu$ to the velocity of the rear wheels: along the mower, so
+    they still roll without slipping, but the inner wheel (left, at the distance
+    $R - T/2$ from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
+    (right, at $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With
+    $v = \omega R$, these speeds are $\omega(R - T/2)$ and
+    $\omega(R + T/2)$: each wheel runs on its own circle about $C$, in the
+    same time as $P$, and the three arcs are concentric. Drawn for $R = 2.5\,T$;
+    the differential between the rear wheels lets them turn at different
+    speeds.}
+  \label{fig:rearwheels}
+\end{figure}
+
+  \emph{Front wheel.} Its centre is $F = P + L\,\bu$
+  (Figure~\ref{fig:bicycle}), with velocity
+  \[
+    \bv_F = v\,\bu + \omega L\, J \bu = v\,\bu + \omega L\, \bn .
+  \]
+  The wheel points along $\cos\delta\,\bu + \sin\delta\,\bn$, so $\bv_F$ must be
+  parallel to it: $(v, \omega L) \parallel (\cos\delta, \sin\delta)$, that
+  is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
+  Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
+  \tan\delta / L$ whenever the mower moves ($v \neq 0$).
+\end{proof}
+
+\begin{inwords}
+  The middle of the rear axle always moves straight ahead, like the back of
+  a bicycle: its path is tangent to the mower. How fast the path bends
+  depends only on the steering angle and the wheelbase, not on the speed. A
+  constant steering angle gives a circle; driving faster only goes around it
+  sooner.
+\end{inwords}
 
 \begin{aside}{Exact, not approximate}
   The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ is exact: it is a statement
@@ -668,7 +669,7 @@ does. When the steering turns, $\kappa$ changes, and $C$ slides along the
 line of the rear axle; for $\kappa = 0$ it is at infinity, and the mower
 moves in a straight line (Figure~\ref{fig:icrslide}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
     \def\L{1.2}
@@ -712,7 +713,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
   \label{fig:icrslide}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.8, >=Stealth, font=\small]
     \def\L{1.2}
@@ -894,7 +895,7 @@ turns a plate between the wheels, with one rod from the plate to each arm;
 the same idea, two arms angled inwards, still makes the inner wheel turn
 more.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/linkage}
   \caption{A steering trapezoid seen from above, to scale (wheelbase
@@ -970,6 +971,60 @@ can be computed exactly.
   $y(s) = y_0 + s\sin\theta_0$.
 \end{proposition}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=2.4, >=Stealth, font=\small]
+    \def\R{1.4301}\def\t{40.06}
+    \coordinate (C) at (0,\R);
+    \coordinate (P0) at (0,0);
+    \coordinate (P1) at (0.920,0.336);
+    \coordinate (P2) at (-0.920,0.336);
+    \draw[->] (-1.4,0) -- (1.5,0) node[below] {$x$};
+    \draw[->] (0,-0.25) -- (0,1.75) node[left] {$y$};
+    \draw[black!25] (C) ++(-150:\R) arc[start angle=-150, end angle=-30,
+      radius=\R];
+    % forward (green) and reverse (orange) arcs
+    \draw[very thick, green!50!black, ->] (C) ++(-90:\R)
+      arc[start angle=-90, end angle=-90+\t, radius=\R];
+    \draw[very thick, orange!80!black, dashed, ->] (C) ++(-90:\R)
+      arc[start angle=-90, end angle=-90-\t, radius=\R];
+    % radii and the angle kappa s at C
+    \draw[densely dotted] (C) -- (P0) (C) -- (P1) (C) -- (P2);
+    \draw[->] (C) ++(-90:0.45) arc[start angle=-90, end angle=-90+\t,
+      radius=0.45];
+    \node at ($(C)+(-90+\t/2:0.6)$) {$\kappa s$};
+    \node[left] at ($(C)!0.5!(P2)$) {$1/\kappa$};
+    % headings
+    \draw[->, very thick, blue!70!black] (P0) -- ++(0:0.45)
+      node[below] {$\theta_0 = 0$};
+    \draw[->, very thick, blue!70!black] (P1) -- ++(\t:0.45)
+      node[right] {$\theta = 40.1°$};
+    \draw[->, very thick, blue!70!black] (P2) -- ++(-\t:0.45);
+    \node[blue!70!black, left] at (P2) {$\theta = -40.1°$};
+    % offsets of P1
+    \draw[densely dashed, red!70!black] (P1) -- (0.920,0)
+      node[below] {$0.920$};
+    \draw[densely dashed, red!70!black] (P1) -- (0,0.336)
+      node[left] {$0.336$};
+    \fill (C) circle (0.025) node[above right] {$C$};
+    \fill (P0) circle (0.025) node[below left] {$P_0$};
+    \fill (P1) circle (0.025) node[above=1pt] {$P(1)$};
+    \fill (P2) circle (0.025) node[above=1pt] {$P(-1)$};
+  \end{tikzpicture}
+  \caption{Motion at constant curvature, drawn for Example~\ref{ex:onemetre}:
+    from $P_0 = (0, 0)$ with $\theta_0 = 0$, at full lock to the left
+    ($\kappa = \SI{0.6992}{\per\metre}$). $P$ stays on the circle of radius
+    $1/\kappa$ about $C = P_0 + \bn_0/\kappa$, here $(0, 1.43)$; driving the
+    distance $s$ turns the heading, and the radius $CP$, by $\kappa s$.
+    Forward one metre (green), $P$ reaches $(0.920, 0.336)$ with
+    $\theta = 40.1°$; in reverse one metre (orange, dashed), it reaches
+    $(-0.920, 0.336)$ with $\theta = -40.1°$. In general
+    $P(s) = C + \frac1\kappa(\sin\theta(s), -\cos\theta(s))$; subtracting
+    the same expression at $s = 0$ gives the formulas of
+    Proposition~\ref{prop:arc}.}
+  \label{fig:arc}
+\end{figure}
+
 \begin{proof}
   By Theorem~\ref{thm:bicycle}, $d\theta/ds = \kappa$, $dx/ds =
   \cos\theta$, $dy/ds = \sin\theta$. The first gives $\theta(s) = \theta_0 +
@@ -1029,6 +1084,60 @@ $P$: each point of the mower moves on its own circle around $C$
   \]
   A right turn is the mirror image.
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+    \def\R{1.4301}\def\d{0.55}\def\y{0.235}\def\r{0.25}
+    \coordinate (C) at (0,\R);
+    % the annulus swept by the blades, between rho_in and rho_out
+    \fill[green!15, even odd rule] (C) ++(-125:2.0036)
+      arc[start angle=-125, end angle=-15, radius=2.0036]
+      -- ($(C)+(-15:1.0656)$)
+      arc[start angle=-15, end angle=-125, radius=1.0656] -- cycle;
+    \draw[green!45!black, dashed] (C) ++(-125:1.0656)
+      arc[start angle=-125, end angle=-15, radius=1.0656];
+    \draw[green!45!black, densely dotted, thick] (C) ++(-125:2.0036)
+      arc[start angle=-125, end angle=-15, radius=2.0036];
+    % circles of the blade centres
+    \draw[blue!60!black, thin] (C) ++(-125:1.3156)
+      arc[start angle=-125, end angle=-15, radius=1.3156];
+    \draw[blue!60!black, thin] (C) ++(-125:1.7536)
+      arc[start angle=-125, end angle=-15, radius=1.7536];
+    % rear axle line, P, the deck
+    \draw[black!40] (0,-0.62) -- (0,\R+0.1);
+    \draw[thick] (0,-0.1) -- (0,0.1);
+    \fill (0,0) circle (0.02) node[left] {$P$};
+    \foreach \yy in {\y,-\y} {
+      \fill[white, opacity=0.6] (\d,\yy) circle (\r);
+      \draw[black!70] (\d,\yy) circle (\r);
+      \fill (\d,\yy) circle (0.018);
+    }
+    % the right triangle for rho_1
+    \draw[red!70!black] (C) -- (\d,\y) node[pos=0.6, right] {$\rho_1$};
+    \draw[red!70!black, densely dashed] (C) -- (\d,\R) -- (\d,\y);
+    \node[above, red!70!black] at (\d/2,\R) {$d$};
+    \node[right, red!70!black] at (\d,{(\R+\y)/2+0.15}) {$R - y_1$};
+    \draw[blue!60!black] (C) -- (\d,-\y);
+    \node[blue!60!black, left] at ($(C)!0.78!(\d,-\y)$) {$\rho_2$};
+    \fill (C) circle (0.025) node[left] {$C$};
+    \node[left] at (0,\R/2) {$R$};
+    % labels of the radii
+    \node[green!40!black, fill=white, inner sep=1pt] at ($(C)+(-118:1.0656)$)
+      {$\rho_{\mathrm{in}}$};
+    \node[green!40!black, fill=white, inner sep=1pt] at ($(C)+(-118:2.0036)$)
+      {$\rho_{\mathrm{out}}$};
+  \end{tikzpicture}
+  \caption{The circles of the blades at full lock to the left, to scale. The
+    blade centres, at $(d, \pm y_1)$ in the mower frame, stay at the
+    distances $\rho_1$ (inner blade) and $\rho_2$ (outer blade) from $C$
+    and move on the blue circles; $\rho_1$ is the hypotenuse of the right
+    triangle with legs $d$ and $R - y_1$ (red). Each blade disc sweeps the
+    annulus $\rho_i \pm r$ about $C$; the two annuli overlap, and together
+    the blades sweep the annulus (green) between $\rho_{\mathrm{in}} =
+    \rho_1 - r$ (dashed) and $\rho_{\mathrm{out}} = \rho_2 + r$ (dotted).}
+  \label{fig:bladecircles}
+\end{figure}
 
 \begin{proof}
   The distance from $(a, b)$ to $C = (0, R)$ is $\sqrt{a^2 + (b - R)^2}$.
@@ -1635,7 +1744,7 @@ uses it.
   (Figure~\ref{fig:weff}).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.55\textwidth]{figures/effective_width}
   \caption{Area swept by the blades per metre driven by the middle of the

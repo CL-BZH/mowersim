@@ -1196,7 +1196,8 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
     radius=\r] -- cycle}
-  \begin{tikzpicture}[scale=3.6, >=Stealth, font=\small, baseline=(base)]
+  \begin{tikzpicture}[scale=2.5, >=Stealth, font=\footnotesize,
+      baseline=(base)]
     \coordinate (base) at (0,-0.62);
     \fill[orange!45] \hull;
     \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -1215,9 +1216,10 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
     \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d+0.15,0.0);
     \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d-0.15,0.0);
     \draw[->] (\d-0.3,0.62) -- (\d-0.05,0.62) node[right] {forward};
-    \node at (\d,-0.75) {(a)};
+    \node at (\d,-0.82) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=5.2, >=Stealth, font=\small, baseline=(base)]
+  \begin{tikzpicture}[scale=3.5, >=Stealth, font=\footnotesize,
+      baseline=(base)]
     % schematic: a turn about C = (0, 0.6), tighter than full lock
     \def\R{0.6}\def\rr{0.905}
     \coordinate (base) at (0,-0.62);
@@ -1254,23 +1256,18 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
     \fill (C) circle (0.015) node[above] {$C$};
     \draw[thick] (0,-0.12) -- (0,0.12);
     \fill (0,0) circle (0.012) node[left] {$P$};
-    \node at (\d,-0.75) {(b)};
+    \node at (\d,-0.763) {(b)};
   \end{tikzpicture}
-  \caption{(a) The deck hull $K$ (dashed): the convex hull of the two blade
-    discs (green), a rectangle $c \times 2r$ with a half-disc of radius $r$
-    at each end. It adds to the discs the two notches (orange) at the front
-    and back of their overlap. (b) A turn to the left about $C$,
-    drawn tighter than
-    full lock ($R = \SI{0.6}{\metre}$) to make the gap visible. Seen from
-    the mower, the grass on a circle about $C$ moves backwards along it
-    (arrow). On the circle drawn, of radius $\rho = \SI{0.905}{\metre}$,
-    the blades cover two separate arcs (blue): arc~1 in the upper disc,
-    then arc~2 in the lower one, with a gap of \SI{8.5}{\centi\metre} in
-    the front notch between them (red). Grass reaching arc~2 has crossed
-    arc~1 and is already cut, except just after a turn begins: the gap may
-    then hold uncut grass, which arc~2 cuts. The hull meets the circle in
-    a single arc (blue and red together). At full lock the gaps are much
-    smaller (Figure~\ref{fig:gapfull}).}
+  \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
+    the two notches (orange) at the front and back of their overlap, a
+    rectangle $c \times 2r$ with a half-disc of radius $r$ at each end.
+    (b) A left turn about $C$, tighter than full lock
+    ($R = \SI{0.6}{\metre}$) to make the gap visible. The circle of radius
+    $\rho = \SI{0.905}{\metre}$ crosses the discs in two arcs (blue): the
+    grass, moving backwards as seen from the mower (arrow), meets arc~1,
+    then a gap of \SI{8.5}{\centi\metre} in the front notch (red), then
+    arc~2. The hull meets the circle in a single arc (blue and red). At full
+    lock the gaps are much smaller (Figure~\ref{fig:gapfull}).}
   \label{fig:hull}
 \end{figure}
 

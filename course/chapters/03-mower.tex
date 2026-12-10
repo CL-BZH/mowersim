@@ -1075,9 +1075,13 @@ on the line of the rear axle, at least $\Rmin$ from $P$.
   (Figure~\ref{fig:turningcircle}).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.52\textwidth]{figures/turning_circle}
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/turning_circle}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.54\textwidth}
   \caption{The mower driving a full circle at full lock to the left, drawn at
     three positions, and the area its blades cut, measured by the simulator
     (green: cut, red: not cut). $C$ is the centre of rotation. The middle
@@ -1089,6 +1093,7 @@ on the line of the rear axle, at least $\Rmin$ from $P$.
     $R - w/2 = \SI{0.95}{\metre}$ on the inside, because the deck is ahead
     of the rear axle.}
   \label{fig:turningcircle}
+  \end{minipage}
 \end{figure}
 
 How much grass is cut per metre driven? Straight ahead, the blades cut a band
@@ -1103,7 +1108,7 @@ whose centres are $c = \SI{0.47}{\metre}$ apart, it is a rectangle
 $c \times 2r$ with a half-disc of radius $r$ at each end, of area
 $a_K = 2cr + \pi r^2$ (Figure~\ref{fig:hull}).
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \def\d{0.55}\def\y{0.235}\def\r{0.25}
   % the deck hull: a rectangle c x 2r with two half-discs

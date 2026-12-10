@@ -104,9 +104,9 @@ blades go in a turn, and how much grass they cut per metre.
         \draw[fill=white, draw=black!70] (0.55,\py) circle (0.25);
       % mower frame
       \draw[->, very thick, blue!70!black] (0,0) -- (2.9,0)
-        node[above right=-2pt] {$x$, along $u$};
+        node[above right=-2pt] {$x$, along $\bu$};
       \draw[->, very thick, blue!70!black] (0,0) -- (0,1.9)
-        node[above] {$y$, along $n$};
+        node[above] {$y$, along $\bn$};
       % a point (a, b) of the mower frame
       \coordinate (A) at (2.2,0);
       \coordinate (M) at (2.2,1.15);
@@ -134,8 +134,8 @@ blades go in a turn, and how much grass they cut per metre.
     % the same geometry, without the mower: theta = 30 deg, a = 3, b = 1.6
     \coordinate (base) at (0,-1.38);
     \coordinate (P) at (0,0);
-    \coordinate (A) at (2.598,1.5);      % P + a u
-    \coordinate (M) at (1.798,2.886);    % P + a u + b n
+    \coordinate (A) at (2.598,1.5);      % P + a \bu
+    \coordinate (M) at (1.798,2.886);    % P + a \bu + b \bn
     \coordinate (H) at (2.598,0);        % foot of A
     \coordinate (K) at (2.598,2.886);    % corner of the triangle at A
     % right triangles (legs in grey)
@@ -146,9 +146,9 @@ blades go in a turn, and how much grass they cut per metre.
     % mower axes and the two vectors
     \draw[densely dotted] (P) -- (3.3,0);
     \draw[->, very thick, blue!70!black] (P) -- (30:0.75)
-      node[above left=-1pt] {$u$};
+      node[above left=-1pt] {$\bu$};
     \draw[->, very thick, blue!70!black] (P) -- (120:0.75)
-      node[left] {$n$};
+      node[left] {$\bn$};
     \draw[->, thick, red!70!black] (P) -- (A)
       node[midway, above left=-1pt] {$a$};
     \draw[->, thick, red!70!black] (A) -- (M)
@@ -183,12 +183,12 @@ blades go in a turn, and how much grass they cut per metre.
     $(x, y, \theta)$ is the position of $P$ in the lawn's frame and the
     heading $\theta$, the angle from the lawn's $x$ axis to the mower's. A
     point with coordinates $(a, b)$ in the mower frame (red) lies at $a$
-    along the forward vector $u$ and $b$ along the left vector $n$ from $P$;
-    its position in the lawn's frame is that of $P$ plus $a\,u + b\,n$.
-    (b) The same geometry without the mower. The step $a\,u$ is the
+    along the forward vector $\bu$ and $b$ along the left vector $\bn$ from $P$;
+    its position in the lawn's frame is that of $P$ plus $a\,\bu + b\,\bn$.
+    (b) The same geometry without the mower. The step $a\,\bu$ is the
     hypotenuse of a right triangle with angle $\theta$ at $P$: it moves by
     $a\cos\theta$ along the lawn's $x$ axis and $a\sin\theta$ along its
-    $y$ axis. The step $b\,n$, perpendicular to it, makes the angle
+    $y$ axis. The step $b\,\bn$, perpendicular to it, makes the angle
     $\theta$ with the vertical: it moves by $b\cos\theta$ up and
     $b\sin\theta$ to the left. Adding the steps gives the offsets
     $a\cos\theta - b\sin\theta$ and $a\sin\theta + b\cos\theta$ of the
@@ -197,8 +197,12 @@ blades go in a turn, and how much grass they cut per metre.
   \label{fig:pose}
 \end{figure}
 
-The vectors $u = (\cos\theta, \sin\theta)$ (forward) and
-$n = (-\sin\theta, \cos\theta)$ (to the left) are used throughout. The
+The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and
+$\bn = (-\sin\theta, \cos\theta)$ (to the left) are used throughout.
+Vectors are written in bold: $\bu$, $\bn$, and the velocities $\bv_P$,
+$\bv_Q$ of points of the mower, while the speed $v$ and the angular rate
+$\omega$ are numbers. Points are written in capitals ($P$, $Q$, $C$); the
+difference $Q - P$ of two points is the vector from $P$ to $Q$. The
 dimensions are parameters; the default values describe a typical
 tractor-style ride-on mower:
 
@@ -263,20 +267,20 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \node[green!40!black, anchor=east, align=right] at (-0.74,0.16)
       {path of $P$,\\curvature\\$\kappa = \tan\delta/L$};
     % the x axis of the mower frame and the steering angle
-    \draw[densely dotted] (0,0) -- (2.15,0) node[right] {$u$};
+    \draw[densely dotted] (0,0) -- (2.15,0) node[right] {$\bu$};
     \draw (\L+0.42,0) arc[start angle=0, end angle=\d, radius=0.42];
     \node at ($(\L,0)+(\d/2:0.55)$) {$\delta$};
     % the left vector n
-    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above] {$n$};
+    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.78) node[above] {$\bn$};
     % velocities
     \draw[->, very thick, red!70!black] (0,0) -- (0.6,0)
-      node[pos=0.55, below=2pt] {$v_P = v\,u$};
+      node[pos=0.55, below=2pt] {$\bv_P = v\,\bu$};
     \draw[densely dashed, red!70!black] (\L,0) -- ++(0.69,0)
-      node[pos=0.75, below=1pt] {$v\,u$};
+      node[pos=0.75, below=1pt] {$v\,\bu$};
     \draw[densely dashed, red!70!black] (\L+0.69,0) -- ++(0,0.4)
-      node[midway, right] {$\omega L\,n$};
+      node[midway, right] {$\omega L\,\bn$};
     \draw[->, very thick, red!70!black] (\L,0) -- ++(\d:0.8)
-      node[above] {$v_F$};
+      node[above] {$\bv_F$};
     % points and the wheelbase
     \fill (0,0) circle (0.03) node[below left=-1pt] {$P$};
     \fill (\L,0) circle (0.03);
@@ -285,15 +289,15 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
       (0,0.68) -- node[above=4pt] {$L$} (\L,0.68);
   \end{tikzpicture}
   \caption{The bicycle model, in the mower frame (heading to the right). The
-    rear wheels (black, at $\pm T/2$ from $P$) point along $u$; the two real
+    rear wheels (black, at $\pm T/2$ from $P$) point along $\bu$; the two real
     front wheels (grey) are replaced by one virtual wheel at the middle $F$
     of the front axle (black), steered by the angle $\delta$ and at the
-    distance $L$ (the wheelbase) from $P$. Rolling without slipping, $P$
-    moves along $u$, at the velocity $v_P = v\,u$, and $F$ moves along its
-    wheel. The velocity of $F$ is $v_F = v\,u + \omega L\,n$ (the velocity of
-    $P$, plus the turn of $F$ about $P$ at the rate $\omega$); it points
+    distance $L$ (the wheelbase) from $P$. Rolling without slipping, $P$ moves
+    along $\bu$, at the velocity $\bv_P = v\,\bu$, and $F$ moves along its
+    wheel. The velocity of $F$ is $\bv_F = v\,\bu + \omega L\,\bn$ (the velocity
+    of $P$, plus the turn of $F$ about $P$ at the rate $\omega$); it points
     along the wheel only if $\omega L / v = \tan\delta$. The path of $P$
-    (green) is tangent to $u$ and bends with the curvature
+    (green) is tangent to $\bu$ and bends with the curvature
     $\kappa = \tan\delta / L$. Drawn for $\delta = 30°$.}
   \label{fig:bicycle}
 \end{figure}
@@ -325,25 +329,25 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     % u and n at theta, u a little later (dotted)
     \draw[->, densely dotted, blue!50] (0,0) -- (\t+18:1);
     \draw[->, very thick, blue!70!black] (0,0) -- (\t:1)
-      node[right=1pt] {$u$};
+      node[right=1pt] {$\bu$};
     \draw[->, very thick, blue!70!black] (0,0) -- (\t+90:1)
-      node[above left=-1pt] {$n$};
+      node[above left=-1pt] {$\bn$};
     % their derivatives, tangent to the circle
     \draw[->, thick, red!70!black] (\t:1) -- ++(\t+90:0.5)
-      node[above right=-2pt] {$\dot u = \omega\,n$};
+      node[above right=-2pt] {$\dot \bu = \omega\,\bn$};
     \draw[->, thick, red!70!black] (\t+90:1) -- ++(\t+180:0.5)
-      node[left] {$\dot n = -\omega\,u$};
+      node[left] {$\dot \bn = -\omega\,\bu$};
     % the angle theta
     \draw[->] (0.3,0) arc[start angle=0, end angle=\t, radius=0.3];
     \node at (\t/2:0.45) {$\theta$};
     \draw[black!50] (\t:0.12) -- ($(\t:0.12)+(\t+90:0.12)$)
       -- (\t+90:0.12);
   \end{tikzpicture}
-  \caption{The unit vectors $u = (\cos\theta, \sin\theta)$ and
-    $n = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
-    the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $u$ a
+  \caption{The unit vectors $\bu = (\cos\theta, \sin\theta)$ and
+    $\bn = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
+    the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $\bu$ a
     moment later), so their velocities are tangent to the circle, of length
-    $|\omega|$: $\dot u = \omega\,n$ and $\dot n = -\omega\,u$. A vector
+    $|\omega|$: $\dot \bu = \omega\,\bn$ and $\dot \bn = -\omega\,\bu$. A vector
     of fixed length turning at the rate $\omega$ has the derivative
     $\omega\,J$ times itself, $J$ being the rotation by $+90°$.}
   \label{fig:rotunit}
@@ -353,26 +357,26 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   The mower is a rigid body turning at the angular rate $\omega =
   \dot\theta$. The velocity of any of its points $Q$ is therefore
   \[
-    v_Q = v_P + \omega\, J(Q - P),
+    \bv_Q = \bv_P + \omega\, J(Q - P),
     \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
   \]
-  ($J$ turns a vector by $+90°$; for example $J u = n$ and $J n = -u$).
-  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,u + b\,n$, where the
+  ($J$ turns a vector by $+90°$; for example $J \bu = \bn$ and $J \bn = -\bu$).
+  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,\bu + b\,\bn$, where the
   coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
-  mower is rigid. Only $P$, $u = (\cos\theta, \sin\theta)$ and $n =
+  mower is rigid. Only $P$, $\bu = (\cos\theta, \sin\theta)$ and $\bn =
   (-\sin\theta, \cos\theta)$ change with time, and differentiating them
   gives (Figure~\ref{fig:rotunit})
   \[
-    \dot u = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,n
-    = \omega\,J u, \qquad
-    \dot n = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,u
-    = \omega\,J n .
+    \dot \bu = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,\bn
+    = \omega\,J \bu, \qquad
+    \dot \bn = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,\bu
+    = \omega\,J \bn .
   \]
-  Hence $v_Q = \dot Q = v_P + a\,\omega\,J u + b\,\omega\,J n = v_P +
-  \omega\,J(a\,u + b\,n) = v_P + \omega\,J(Q - P)$.
+  Hence $\bv_Q = \dot Q = \bv_P + a\,\omega\,J \bu + b\,\omega\,J \bn = \bv_P +
+  \omega\,J(a\,\bu + b\,\bn) = \bv_P + \omega\,J(Q - P)$.
 
   The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
-  first, $v_P$, is the same for
+  first, $\bv_P$, is the same for
   every point: alone, it would move the whole mower without turning it (a
   translation). The second, $\omega\,J(Q - P)$, is the velocity that $Q$
   would have if $P$ stayed still and the mower turned about $P$ at the rate
@@ -382,23 +386,23 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   angular rate. So, seen by an observer who moves with $P$ without turning
   (whose axes keep the directions of the lawn's), every point of the mower
   stays at the same distance from $P$ and goes round $P$ at the rate
-  $\omega$. For example, the front point $F = P + L\,u$ has
-  $v_F = v_P + \omega L\,n$ (Figure~\ref{fig:bicycle}): the velocity of
+  $\omega$. For example, the front point $F = P + L\,\bu$ has
+  $\bv_F = \bv_P + \omega L\,\bn$ (Figure~\ref{fig:bicycle}): the velocity of
   $P$, plus $\omega L$ across the mower, to the left when $\omega > 0$.
 
-  \emph{Rear wheels.} Their centres are $P \pm \tfrac T2\,n$, so their
-  velocities are $v_P \pm \tfrac T2\,\omega\,J n = v_P \mp \tfrac T2\,\omega
-  \,u$. The rear wheels are not steered: they point along $u$, so these
-  velocities have no component along $n$. The term $\mp\tfrac T2\,\omega\,u$
-  has none either, so $v_P$ has none: $v_P = v\,u$. This is
-  $\dot x = v\cos\theta$, $\dot y = v\sin\theta$.
+  \emph{Rear wheels.} Their centres are $P \pm \tfrac T2\,\bn$, so their
+  velocities are $\bv_P \pm \tfrac T2\,\omega\,J \bn = \bv_P \mp \tfrac
+  T2\,\omega\,\bu$. The rear wheels are not steered: they point along $\bu$, so
+  these velocities have no component along $\bn$. The term $\mp\tfrac
+  T2\,\omega\,\bu$ has none either, so $\bv_P$ has none: $\bv_P = v\,\bu$. This
+  is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$.
 
-  \emph{Front wheel.} Its centre is $F = P + L\,u$
+  \emph{Front wheel.} Its centre is $F = P + L\,\bu$
   (Figure~\ref{fig:bicycle}), with velocity
   \[
-    v_F = v\,u + \omega L\, J u = v\,u + \omega L\, n .
+    \bv_F = v\,\bu + \omega L\, J \bu = v\,\bu + \omega L\, \bn .
   \]
-  The wheel points along $\cos\delta\,u + \sin\delta\,n$, so $v_F$ must be
+  The wheel points along $\cos\delta\,\bu + \sin\delta\,\bn$, so $\bv_F$ must be
   parallel to it: $(v, \omega L) \parallel (\cos\delta, \sin\delta)$, that
   is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
   Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
@@ -429,7 +433,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
       \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
     }
     \draw[->, thick, black!60] (0,0) -- ++(\v,0);
-    \node[anchor=north] at (0.6,-0.85) {(a) $v_P$: translation};
+    \node[anchor=north] at (0.6,-0.85) {(a) $\bv_P$: translation};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
     \body
@@ -454,11 +458,11 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     }
     \draw[densely dotted, black!35] (0,\R) -- (0,0);
     \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
-    \node[anchor=north] at (0.6,-0.85) {(c) $v_Q$: the sum};
+    \node[anchor=north] at (0.6,-0.85) {(c) $\bv_Q$: the sum};
   \end{tikzpicture}
-  \caption{The velocity $v_Q = v_P + \omega\,J(Q - P)$ of a few points $Q$ of
-    the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
-    units). (a) The part $v_P$ is the same for all points: alone, it slides
+  \caption{The velocity $\bv_Q = \bv_P + \omega\,J(Q - P)$ of a few points $Q$
+    of the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
+    units). (a) The part $\bv_P$ is the same for all points: alone, it slides
     the mower without turning it. (b) The part $\omega\,J(Q - P)$ is
     perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
     its length: alone, it turns the mower about $P$, which does not move.
@@ -471,13 +475,13 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 \end{figure}
 
 \begin{aside}{Exact, not approximate}
-  The formula $v_Q = v_P + \omega\,J(Q - P)$ is exact: it is a statement
+  The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ is exact: it is a statement
   about velocities, that is about derivatives, and holds at every instant.
-  What is \emph{instantaneous} is the decomposition itself: $v_P$ and
+  What is \emph{instantaneous} is the decomposition itself: $\bv_P$ and
   $\omega$ change with time, so the translation and the rotation of one
   instant are not those of the next. An approximation appears only when a
   velocity is used over a finite time step $\Delta t$, as in
-  $Q(t + \Delta t) \approx Q(t) + \Delta t\, v_Q(t)$: the point actually
+  $Q(t + \Delta t) \approx Q(t) + \Delta t\, \bv_Q(t)$: the point actually
   moves along a curve, not along its tangent, and the error is proportional
   to $\Delta t^2$. For a constant steering angle,
   Section~\ref{sec:arc} avoids this error by integrating the motion exactly.
@@ -501,7 +505,7 @@ swings outwards or inwards in a turn.
 \begin{proposition}{Instantaneous centre of rotation}{icr}
   If $\kappa \neq 0$, the mower turns about the point
   \[
-    C = P + \frac1\kappa\, n,
+    C = P + \frac1\kappa\, \bn,
   \]
   on the line of the rear axle, at the distance $R = 1/|\kappa|$ from $P$
   (on the left if $\kappa > 0$). Every point $Q$ of the mower moves
@@ -509,34 +513,34 @@ swings outwards or inwards in a turn.
 \end{proposition}
 
 \begin{proof}
-  The formula $v_Q = v_P + \omega\,J(Q - P)$ of the proof of
+  The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ of the proof of
   Theorem~\ref{thm:bicycle} holds for every point with fixed coordinates
   $(a, b)$ in the mower frame, even one outside the body of the mower, such
   as $C$: picture the mower frame as a large rigid sheet carried by the
   mower. The point $C$ has the coordinates $(0, 1/\kappa)$: it is on the
   $y$ axis of the mower frame, which is the line of the rear axle.
 
-  \emph{The point $C$ does not move.} By Theorem~\ref{thm:bicycle}, $v_P =
-  v\,u$ and $\omega = \dot\theta = v\kappa$. With $C - P = n/\kappa$ and $J n
-  = -u$,
+  \emph{The point $C$ does not move.} By Theorem~\ref{thm:bicycle}, $\bv_P =
+  v\,\bu$ and $\omega = \dot\theta = v\kappa$. With $C - P = \bn/\kappa$ and
+  $J \bn = -\bu$,
   \[
-    v_C = v_P + \omega\,J(C - P)
-        = v\,u + v\kappa\,\frac1\kappa\,J n
-        = v\,u - v\,u = 0 .
+    \bv_C = \bv_P + \omega\,J(C - P)
+        = v\,\bu + v\kappa\,\frac1\kappa\,J \bn
+        = v\,\bu - v\,\bu = \bm 0 .
   \]
 
   \emph{Every point turns about $C$.} Subtracting the formula for $C$ from
-  the formula for $Q$, the terms in $v_P$ cancel and, $J$ being linear,
+  the formula for $Q$, the terms in $\bv_P$ cancel and, $J$ being linear,
   \[
-    v_Q - v_C = \omega\,J(Q - P) - \omega\,J(C - P) = \omega\,J(Q - C),
+    \bv_Q - \bv_C = \omega\,J(Q - P) - \omega\,J(C - P) = \omega\,J(Q - C),
   \]
-  so $v_Q = \omega\,J(Q - C)$. The rotation $J$ keeps the length of a vector
-  and turns it by $90°$, so $v_Q$ is perpendicular to $Q - C$ and its norm is
+  so $\bv_Q = \omega\,J(Q - C)$. The rotation $J$ keeps the length of a vector
+  and turns it by $90°$, so $\bv_Q$ is perpendicular to $Q - C$ and its norm is
   $|\omega|\,|Q - C|$: at this instant, $Q$ moves as if on a circle of
   centre $C$.
 
-  \emph{Where $C$ is.} $C - P = n/\kappa$ has length $1/|\kappa| = R$, and it
-  points along $n$, to the left, when $\kappa > 0$, and to the right when
+  \emph{Where $C$ is.} $C - P = \bn/\kappa$ has length $1/|\kappa| = R$, and it
+  points along $\bn$, to the left, when $\kappa > 0$, and to the right when
   $\kappa < 0$.
 \end{proof}
 
@@ -617,9 +621,9 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
         {angle=Fx--F--Fw};
       \draw[densely dotted] (F) -- (Fx);
       \draw[->, very thick, blue!70!black] (P) -- ++(-90:0.0) -- ++(0.42,0)
-        node[below] {$v_P$};
+        node[below] {$\bv_P$};
       \draw[->, very thick, blue!70!black] (F) -- ++(40:0.42)
-        node[right] {$v_F$};
+        node[right] {$\bv_F$};
       \node at (-0.3,0) {$P$};
       \node at ($(F)+(0.12,-0.22)$) {$F$};
       \node[left] at ($(P)!0.5!(C)$) {$R$};

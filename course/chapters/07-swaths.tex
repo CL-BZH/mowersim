@@ -13,14 +13,14 @@ such pieces.
 \section{The swaths}
 
 \begin{definition}{Swath}{swath}
-  For a direction $\theta$, with $u = (\cos\theta, \sin\theta)$ and $n =
+  For a direction $\theta$, with $\bu = (\cos\theta, \sin\theta)$ and $\bn =
   (-\sin\theta, \cos\theta)$, a \emph{swath} is the segment followed by the
-  centre of the deck during a pass: a piece of a line $\{p : p \cdot n =
+  centre of the deck during a pass: a piece of a line $\{p : p \cdot \bn =
   q\}$ inside the interior, where $q$ is its \emph{lateral position}. The
   rear axle follows the same line, a distance $d$ behind the deck's centre.
 \end{definition}
 
-Let $q_0$ and $q_1$ be the smallest and the largest value of $p \cdot n$ over
+Let $q_0$ and $q_1$ be the smallest and the largest value of $p \cdot \bn$ over
 the interior: $W = q_1 - q_0$ is its \emph{width} across the direction
 $\theta$. The first pass must cut up to the edge of the interior, with the
 same overlap $o$ as between two passes, so its deck's centre is at $q_0 +
@@ -255,19 +255,19 @@ narrowest is therefore a good choice.
 \end{theorem}
 
 \begin{proof}
-  The width only depends on the extreme values of $p \cdot n(\theta)$, which
+  The width only depends on the extreme values of $p \cdot \bn(\theta)$, which
   are reached at vertices of the convex hull; take its vertices $v_i$. Over
   an interval of directions where the same vertex $v_a$ gives the largest
   value and the same vertex $v_b$ the smallest,
   \[
-    W(\theta) = (v_a - v_b) \cdot n(\theta) = |v_a - v_b| \cos(\theta -
+    W(\theta) = (v_a - v_b) \cdot \bn(\theta) = |v_a - v_b| \cos(\theta -
     \gamma)
   \]
   for a fixed angle $\gamma$. This is positive on the interval, so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its
   ends. The ends are the directions where $v_a$ or $v_b$ changes, that is,
-  where $n(\theta)$ is perpendicular to an edge of the hull: $\theta$ is
+  where $\bn(\theta)$ is perpendicular to an edge of the hull: $\theta$ is
   then the direction of that edge.
 \end{proof}
 

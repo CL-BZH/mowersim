@@ -226,6 +226,9 @@ def fig_rs_examples():
         sig = " ".join(f"{c}{'+' if x > 0 else '−'}" for c, x in zip(w.letters, w.lengths))
         _draw_path(ax, w.segments(R), Pose(0, 0, 0), b, f"{sig}   ({w.length * R:.2f} m)",
                    mowers=False)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(3, prune="lower"))
+        ax.tick_params(axis="x", labelsize=6)
+        ax.yaxis.set_major_locator(plt.MaxNLocator(4))
     fig.tight_layout()
     save(fig, "rs_examples.pdf")
 
@@ -294,8 +297,9 @@ def fig_swing():
     ax.plot(smp.x, smp.y, color=C["forward"], lw=1.8, label="rear axle")
     h = 0.515
     ax.axvline(1.5 + R + h, color="black", ls="--", lw=1)
-    ax.text(1.5 + R + h + 0.05, 0.3, "half-width\nfrom the end\nof the turn",
-            fontsize=7, va="bottom")
+    ax.text(1.5 + R + h - 0.05, 3.1, "right side at the\nend of the turn",
+            fontsize=7, va="top", ha="right",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1))
     # the farthest point reached to the right
     xs = []
     for x, y, th in zip(smp.x, smp.y, smp.theta):
@@ -374,7 +378,7 @@ def fig_headlands():
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}: two headland passes, c₁ = {h.first_offset:.2f} m")
+        axes[row, 0].set_title(f"{name}: two headland passes, c₁ = {h.first_offset:.3f} m")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min")
         for ax in axes[row]:

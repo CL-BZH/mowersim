@@ -19,7 +19,7 @@ that the mower can drive without leaving the lawn.
     \Omega) \ge c \,\}.
   \]
   In mathematical morphology it is the \emph{erosion} of $\Omega$ by the disc
-  of radius $c$: the set of centres of the discs of radius $c$ that fit in
+  of radius $c$: the set of centres of the open discs of radius $c$ that fit in
   $\Omega$.
 \end{definition}
 
@@ -56,7 +56,7 @@ curves into paths the mower can drive.
 \section{How close to the border?}
 
 Driving straight along the border, the middle of the rear axle must stay at
-least $h + m$ from it, where $h$ is the half-width of the mower
+least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
 (\SI{0.515}{\metre}, the deck housing) and $m$ a safety margin
 (\SI{5}{\centi\metre}). In a turn, the mower needs more room.
 
@@ -66,54 +66,63 @@ least $h + m$ from it, where $h$ is the half-width of the mower
   $C = (0, R)$. On the right of the mower, the outline therefore reaches
   \[
     e(R) = \max_{(a, b) \in \text{outline}} \sqrt{a^2 + (R - b)^2}
-      \;-\; (R + h)
+      \;-\; (R + b_{\max})
   \]
-  farther from $C$ than it does in a straight line. For a front corner
-  $(a, -b)$, the excess $\sqrt{a^2 + (R + b)^2} - (R + b)$ is reached when
-  the heading has turned by $\psi^* = \arctan\bigl(a / (R + b)\bigr)$.
+  farther from $C$ than its right side, which is at $R + b_{\max}$ from $C$.
+  For a front corner $(a_f, -b_f)$, the excess is
+  $\sqrt{a_f^2 + (R + b_f)^2} - (R + b_{\max})$; the corner points in any
+  given direction $\psi^* = \arctan\bigl(a_f / (R + b_f)\bigr)$ of turn
+  before the right side of the mower does, so on an arc that ends parallel
+  to a line, the corner is farthest out across that line when the heading
+  still has $\psi^*$ to turn.
 \end{proposition}
 
 \begin{proof}
   By Proposition~\ref{prop:icr}, every point of the mower moves on a circle
   about $C$, and by Pythagoras the point $(a, b)$ is at the distance
   $\sqrt{a^2 + (R - b)^2}$ from $C = (0, R)$. Along the rear axle, the right
-  side of the mower is at the lateral position $-h$, at the distance $R + h$
-  from $C$; this is how far the mower reaches on that side when it only
-  translates. During the turn each point keeps its distance to $C$ while
-  its direction from $C$ rotates with the mower, so in any fixed direction
+  side of the mower is at the lateral position $-b_{\max}$, at the distance
+  $R + b_{\max}$ from $C$. During the turn each point keeps its distance to $C$
+  while its direction from $C$ rotates with the mower, so in any fixed direction
   it reaches out to that distance, when the vector from $C$ to the point
   points that way. Hence the excess $e(R)$.
 
-  For the front corner $(a, -b)$, the vector from $C$ is $(a, -(R + b))$; it
-  makes the angle $\arctan\bigl(a/(R + b)\bigr)$ with the rear axle
-  direction $(0, -1)$, which is the direction of the right side. The mower
-  turns left, so after it has turned by that angle, the vector points along
-  the original rear axle direction: the corner is then farthest out on the
-  right, at $\sqrt{a^2 + (R + b)^2}$ from $C$.
+  For the front corner $(a_f, -b_f)$, the vector from $C$ is
+  $(a_f, -(R + b_f))$; it is ahead of the direction $(0, -1)$ of the right
+  side by the angle $\arctan\bigl(a_f/(R + b_f)\bigr)$, in the sense of
+  the turn. Both turn with the mower, so the corner points in a given
+  direction of the plane $\psi^*$ of turn before the right side does. If
+  the arc ends with the mower parallel to a line on its right, the corner
+  pointed straight at that line $\psi^*$ before the end (provided the arc
+  turns by at least $\psi^*$), at the distance
+  $\sqrt{a_f^2 + (R + b_f)^2}$ from $C$, while the right side ends at
+  $R + b_{\max}$.
 \end{proof}
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/swing}
   \caption{A quarter turn at full lock to the left after a straight start:
-    the outline of the mower at successive positions (red). At the end of
-    the turn, heading north, the right side of the mower would be at the
-    dashed line if it had only translated; during the turn its front corner
-    went \SI{0.51}{\metre} beyond it.}
+    the outline of the mower at successive positions. At the end of the
+    turn, heading north, the right side of the mower is on the dashed line,
+    at $R + b_{\max}$ from the centre of rotation, and stays there if the
+    mower drives straight on; during the turn the front corner went
+    \SI{0.51}{\metre} beyond it (red line), about $39°$ before the end.}
   \label{fig:swing}
 \end{figure}
 
 \begin{example}{Swing-out of the default mower}{swingnum}
-  The front corner of the body is at $(a, -b) = (1.55, -0.475)$, and $h =
-  0.515$. At full lock ($R = \SI{1.43}{\metre}$):
+  The front corner of the body is at $(a_f, -b_f) = (1.55, -0.475)$, and
+  $b_{\max} = 0.515$. At full lock ($R = \SI{1.43}{\metre}$):
   \begin{align*}
     e &= \sqrt{1.55^2 + (1.43 + 0.475)^2} - (1.43 + 0.515) \\
       &= \sqrt{2.4025 + 3.6290} - 1.945 = 2.4559 - 1.945 = \SI{0.511}{\metre},
   \end{align*}
-  reached after $\psi^* = \arctan(1.55/1.905) = 39.1°$. On wider arcs the
-  swing-out shrinks: \SI{0.30}{\metre} at $R = \SI{2.86}{\metre}$,
-  \SI{0.15}{\metre} at \SI{5.72}{\metre}, \SI{0.06}{\metre} at
-  \SI{11.4}{\metre}.
+  reached $\psi^* = \arctan(1.55/1.905) = 39.1°$ before the end of the turn
+  (at the heading $50.9°$ in the quarter turn of Figure~\ref{fig:swing}).
+  On wider arcs the swing-out shrinks: \SI{0.30}{\metre} at
+  $R = \SI{2.86}{\metre}$, \SI{0.15}{\metre} at \SI{5.72}{\metre},
+  \SI{0.06}{\metre} at \SI{11.4}{\metre}.
 \end{example}
 
 \begin{inwords}
@@ -122,25 +131,28 @@ least $h + m$ from it, where $h$ is the half-width of the mower
   needs much more. The same effect appears when the mower steers back onto a
   line parallel to a wall: during the last arc its nose leads, and sticks
   out by up to $e$ of that arc. This is why the outermost headland pass
-  cannot simply run at $h + m$ from the border.
+  cannot simply run at $b_{\max} + m$ from the border.
 \end{inwords}
 
 The code therefore uses a first clearance
 \[
-  c_1 = h + m + \varepsilon,
+  c_1 = b_{\max} + m + \varepsilon,
 \]
 with an extra slack $\varepsilon$ chosen by steps of \SI{5}{\centi\metre},
 from $0$ to \SI{0.5}{\metre}. A larger slack leaves a strip of area about
-$\varepsilon P$ out of reach along the border, where $P$ is the length of
-the border and of the holes; a corner of the first ring without a
+$\varepsilon \ell$ out of reach along the border, where $\ell$ is the
+length of the border and of the holes; a corner of the first ring without a
 collision-free path (Section~\ref{sec:corners}) cuts the ring and leaves a
 patch of a few square metres. The planner keeps the slack that minimises
 \[
-  \varepsilon P + 4F,
+  \varepsilon \ell + 4F + s\,\ell_{\mathrm{trim}},
 \]
 with $F$ the number of such corners (and of pieces of the ring that still
 collide: at $\varepsilon = 0$ the outline grazes the margin), counting
-\SI{4}{\metre\squared} per failure. On the three example lawns it keeps
+\SI{4}{\metre\squared} per failure, and $\ell_{\mathrm{trim}}$ the length
+trimmed off the cut rings to keep them on the lawn (Section~\ref{sec:corners}),
+a band of width
+$s$ left uncut. On the three example lawns it keeps
 $\varepsilon = \SI{0.05}{\metre}$ and $c_1 = \SI{0.615}{\metre}$: every
 corner fits on the rectangle and the L-shape, and the garden accepts one
 cut ring, at its sharp tip, rather than a slack of \SI{0.5}{\metre} all
@@ -157,9 +169,10 @@ follow circular arcs tangent to its edges.
 \begin{proposition}{Fillet}{fillet}
   At a vertex where the path turns by the angle $\varphi$, an arc of radius
   $\rho$ tangent to both edges starts and ends at the distance
-  $t = \rho\tan(|\varphi|/2)$ from the vertex. Since the arcs of two
-  consecutive vertices must not overlap, $t$ may not exceed half of either
-  adjacent edge, so the largest possible radius is
+  $t = \rho\tan(|\varphi|/2)$ from the vertex. So that the arcs of two
+  consecutive vertices cannot overlap, each vertex is allotted half of each
+  adjacent edge: $t$ may not exceed half of either adjacent edge, and the
+  largest radius allowed is
   \[
     \rho_{\max} = \frac{\min(\ell_{\mathrm{prev}}, \ell_{\mathrm{next}})}
       {2\tan(|\varphi|/2)} .
@@ -180,16 +193,18 @@ $\rho_{\max}$: on a finely sampled curve, consecutive arcs then meet and
 reproduce the curve. A vertex is a \emph{bend}, followed by its arc, if it
 turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
 \emph{corner}. On a bend that turns left, the swing-out of
-Proposition~\ref{prop:swingout} may exceed the slack: the planner moves the
-vertices of such bends inwards by the missing clearance, plus
-\SI{5}{\centi\metre}, taking for each vertex the largest shortfall within
-\SI{1.5}{\metre} along the ring, so that the pushed ring stays smooth.
+Proposition~\ref{prop:swingout} needs room: the planner moves the vertices
+of the left bends inwards by the swing-out $e(\rho_{\max})$ of their arc,
+plus \SI{5}{\centi\metre}, less the extra clearance $(k - 1)s$ that the
+$k$-th ring already has (on the first ring, by the whole swing-out), taking for
+each vertex the largest shortfall within \SI{1.5}{\metre} along the ring, so
+that the pushed ring stays smooth.
 
 \section{Corners}
 \label{sec:corners}
 
-At a corner, the planner looks for the best of two manoeuvres, in this
-order.
+At a corner, the planner tries two manoeuvres, in this order, and keeps the
+first that fits.
 
 \paragraph{Shift and turn.}
 Move inwards by a distance $\delta$ with an S-curve, turn with an arc of
@@ -222,10 +237,11 @@ less), and keeps the first combination whose path keeps the whole mower on
 the lawn and fits in the edges around the corner.
 
 \paragraph{Manoeuvre with reverse.}
-If no shifted turn fits, the planner stops at a distance $b$ before the
-corner on the incoming edge and joins the outgoing edge at $b$ after it with
+If no shifted turn fits, the planner stops at a distance $\beta$ before the
+corner on the incoming edge and joins the outgoing edge at $\beta$ after it
+with
 the fastest Reeds--Shepp path that stays on the lawn
-(Chapter~\ref{ch:paths}); $b$ grows from $0$ by steps of
+(Chapter~\ref{ch:paths}); $\beta$ grows from $0$ by steps of
 \SI{0.2}{\metre}.
 
 \paragraph{No manoeuvre.}
@@ -233,9 +249,9 @@ Where the offset region pinches (Figure~\ref{fig:offsets}, middle), the ring
 can have a near-hairpin corner that nothing can follow. The ring is then cut
 there: it becomes an open path, which the mower drives in whichever
 direction is easier to reach, trimmed at both ends to its longest stretch
-where the mower's outline stays on the lawn. Two corners closer than \SI{2}{\metre} are
-first merged into one, at the meeting point of the edges before and after
-them, since no manoeuvre fits between them.
+where the mower's outline stays on the lawn. Two corners closer than
+\SI{2}{\metre} are first merged into one, at the meeting point of the edges
+before and after them, since no manoeuvre fits between them.
 
 \begin{figure}[ht]
   \centering
@@ -271,8 +287,8 @@ cuts up to $c_1 + (k - 1)s + w/2$ from the border.
   \]
   that is, for the smallest such $n$,
   \[
-    n = 1 + \Bigl\lceil \frac{a_{\mathrm{turn}} + m - (d + r) - c_1
-      - w/2}{s} \Bigr\rceil .
+    n = \max\Bigl(1,\; 1 + \Bigl\lceil \frac{a_{\mathrm{turn}} + m - (d + r)
+      - c_1 - w/2}{s} \Bigr\rceil\Bigr) .
   \]
 \end{proposition}
 
@@ -304,15 +320,18 @@ a path around them (the search of Chapter~\ref{ch:order}).
     the rear axle, blue forward, red dashed reverse, grey with the blades
     off; right: the grass cut, green once, orange twice, red not yet). The
     interior is left for the main passes of the next chapter; the corners of
-    the first ring on the rectangle and the L-shape are three-point
-    manoeuvres, those of the second ring simple arcs.}
+    the first ring on the rectangle and the L-shape are manoeuvres with a
+    reverse leg, those of the second ring simple arcs.}
   \label{fig:headlands}
 \end{figure}
+
+The table gives, for each lawn, the clearance kept, the share of the lawn
+cut by the two rings, and their time.
 
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
   \toprule
-  lawn & $c_1$ & cut & collisions & time \\
+  lawn & $c_1$ & cut by the headland & collisions & time \\
   \midrule
   rectangle & \SI{0.615}{\metre} & 43.1\% & 0 & \SI{2.65}{\minute} \\
   L-shape & \SI{0.615}{\metre} & 43.8\% & 0 & \SI{3.72}{\minute} \\

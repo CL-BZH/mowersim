@@ -32,8 +32,8 @@ The effect on coverage is small when the steering is fast compared with the
 driving speed.
 
 \paragraph{Blades in reverse.}
-Ride-on mowers stop their blades when reversing, for safety, unless the
-driver presses an override button. The flag $m_i$ models this: the code's
+Many ride-on mowers stop their blades when reversing, for safety, unless
+the driver presses an override button. The flag $m_i$ models this: the code's
 turns reverse with the blades off unless asked otherwise.
 
 \section{What has been cut}
@@ -50,29 +50,34 @@ Section~\ref{sec:raster}: it samples the trajectory finely, and at each
 sample marks every cell whose centre lies inside a blade circle.
 
 \begin{proposition}{Sampling step}{step}
-  Let $\rho_{\max}$ be the largest distance from $P$ to a point of the blade
-  circles. If the middle of the rear axle advances by at most
+  Let $\rho_{\mathrm{tip}}$ be the largest distance from $P$ to a point of the
+  blade circles. If the middle of the rear axle advances by at most
   \[
-    \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\max}}
+    \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
   \]
   between two samples, no point of a blade circle moves more than $h/2$
-  between them, so no cell crossed by a blade can be missed.
+  between them. A cell centre covered by a blade at some moment is then
+  within $h/4$ of a blade circle at the nearest sample: sampling moves the
+  edge of the cut region by at most a quarter of a cell.
 \end{proposition}
 
 \begin{proof}
   On an arc of radius $R \ge \Rmin$, a point $Q$ of the mower moves at
   $|Q - C| / R$ times the speed of $P$ (Proposition~\ref{prop:icr}), and by
   the triangle inequality $|Q - C| \le |C - P| + |P - Q| \le R +
-  \rho_{\max}$. Its speed ratio is therefore at most $(R + \rho_{\max})/R
-  \le (\Rmin + \rho_{\max})/\Rmin$, since this decreases with $R$. Straight
-  ahead the ratio is 1. While $P$ advances by $\Delta s$, $Q$ moves by at
-  most $\Delta s\,(\Rmin + \rho_{\max})/\Rmin = h/2$.
+  \rho_{\mathrm{tip}}$. Its speed ratio is therefore at most $(R +
+  \rho_{\mathrm{tip}})/R \le (\Rmin + \rho_{\mathrm{tip}})/\Rmin$, since this
+  decreases with $R$. Straight ahead the ratio is 1. While $P$ advances by
+  $\Delta s$, $Q$ moves by at most $\Delta s\,(\Rmin +
+  \rho_{\mathrm{tip}})/\Rmin = h/2$. The nearest sample to any moment is at most
+  $\Delta s/2$ away along the path, so a point of a blade circle is then at most
+  $h/4$ from where it was.
 \end{proof}
 
 \begin{example}{The default sampling step}{stepnum}
   The farthest blade point is the tip of a blade, at
-  $\rho_{\max} = \sqrt{d^2 + y_1^2} + r = \sqrt{0.55^2 + 0.235^2} + 0.25 =
-  0.598 + 0.25 = \SI{0.848}{\metre}$ from $P$. With $h = \SI{0.05}{\metre}$
+  $\rho_{\mathrm{tip}} = \sqrt{d^2 + y_1^2} + r = \sqrt{0.55^2 + 0.235^2} + 0.25
+  = 0.598 + 0.25 = \SI{0.848}{\metre}$ from $P$. With $h = \SI{0.05}{\metre}$
   and $\Rmin = \SI{1.430}{\metre}$:
   \[
     \Delta s = \frac{0.05}{2} \times \frac{1.430}{1.430 + 0.848}
@@ -88,7 +93,9 @@ distances; a new pass starts when two successive cuts are separated by more
 than the length of the deck plus a margin (\SI{0.66}{\metre} by default).
 The \emph{area cut twice} is the area of the cells cut in two passes or more.
 Reversing straight back over a strip just cut counts as a second pass, as it
-should, as soon as the deck has left the cell in between.
+should, except over the last \SI{0.3}{\metre} or so before the point where
+the mower turned back, which the blades come back to within the
+\SI{0.66}{\metre}.
 
 \paragraph{Accuracy.}
 Two errors remain: the raster (Theorem~\ref{thm:rastererror}), and the
@@ -140,15 +147,15 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
 \end{theorem}
 
 \begin{proof}
-  When the blades are engaged, they cut at once the discs under them, an
-  area at most $a_0$. While they stay engaged and $P$ advances by $ds$ on a
-  segment of curvature $\kappa$, the area cut grows by at most
-  $\weff(\kappa)\,ds \le w_{\max}\,ds$ (Proposition~\ref{prop:weff}, whose
-  proof holds forward and in reverse, since the swept sector is the same).
-  At a cusp the mower stops and cuts nothing new. Adding over the $n$
-  engagements and over the segments gives the first inequality. If the whole
-  lawn is cut, $A \le n\,a_0 + w_{\max}\,\ell_{\mathrm{mow}}$, which is the
-  second.
+  When the blades are engaged, they cut at once the discs under them, of
+  area $a_0$ (less if part of it was already cut or is off the lawn). While they
+  stay engaged and $P$ advances by $ds$ on a segment of curvature $\kappa$, the
+  area cut grows by at most $\weff(\kappa)\,ds \le w_{\max}\,ds$
+  (Proposition~\ref{prop:weff}, whose proof holds forward and in reverse, since
+  the swept sector is the same). At a cusp the mower stops and cuts nothing new.
+  Adding over the $n$ engagements and over the segments gives the first
+  inequality. If the whole lawn is cut, $A \le n\,a_0 +
+  w_{\max}\,\ell_{\mathrm{mow}}$, which is the second.
 \end{proof}
 
 \begin{example}{The rectangle}{boundrect}
@@ -156,14 +163,15 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
   \SI{240}{\metre\squared}$), with two blade discs of radius
   \SI{0.25}{\metre} ($a_0 \le 2\pi \times 0.25^2 = \SI{0.393}{\metre
   \squared}$), $w_{\max} = \weff(\kmax) = \SI{1.0065}{\metre}$
-  (Example~\ref{ex:weffnum}) and the blades engaged once:
+  (Example~\ref{ex:weffnum}; $\weff$ grows with $|\kappa|$,
+  Figure~\ref{fig:weff}) and the blades engaged once:
   \[
     \ell_{\mathrm{mow}} \ge \frac{240 - 0.393}{1.0065}
     = \SI{238.1}{\metre}.
   \]
   If the mower only drove straight, $w_{\max}$ would be $w$ and the bound
-  $240/0.97 = \SI{247.4}{\metre}$: the turns, which sweep a little faster,
-  lower the guaranteed minimum.
+  $(240 - 0.393)/0.97 = \SI{247.0}{\metre}$: the turns, which sweep a
+  little faster, lower the guaranteed minimum.
 \end{example}
 
 \begin{definition}{Efficiency}{efficiency}
@@ -205,7 +213,8 @@ versions:
 \begin{description}
   \item[Passes to the edge.]
     \leavevmode\\
-    The passes run until the front of the mower reaches the border.
+    The passes run until the front of the mower reaches the border (less a
+    margin of \SI{5}{\centi\metre}).
   \item[Room for the turns.]
     \leavevmode\\
     The passes stop early enough for the whole turn, mower included, to stay
@@ -229,6 +238,8 @@ versions:
   \label{fig:demo}
 \end{figure}
 
+The table below gives the measures of both versions.
+
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
   \toprule
@@ -250,13 +261,15 @@ Neither version is acceptable. Running the passes to the edge cuts most of
 the lawn but drives off it at every turn: on a real lawn, into the flower bed
 or the fence. Leaving room for the turns keeps the mower on the lawn but
 leaves almost a quarter of it uncut, in the strips where it turns. The area
-cut twice is where consecutive turns overlap.
+cut twice is the \SI{5}{\centi\metre} overlap between neighbouring passes
+(the orange lines, about half of it) and the places where consecutive turns
+overlap.
 
 This is the problem every real mowing pattern solves first: the mower needs a
 \emph{headland}, a band along the border where it can turn, and the headland
 itself must be mowed, by passes that follow the border. Designing the
 headland passes, choosing the direction of the main passes and joining
-everything with feasible turns is the subject of the next chapter.
+everything with feasible turns is the subject of the next two chapters.
 
 \begin{incode}
   \code{mowersim/kinematics.py}: \code{Trajectory}, \code{Segment},
@@ -266,6 +279,6 @@ everything with feasible turns is the subject of the next chapter.
   the passes, \code{collisions} checks the footprint,
   \code{length\_lower\_bound} is Theorem~\ref{thm:lowerbound}.
   \code{python -m mowersim demo lawns/rectangle.json -{}-png demo.png} runs the
-  experiment (\code{-{}-no-room} for the passes to the edge, \code{-{}-gif} for an
-  animation).
+  experiment (\code{-{}-no-room} for the passes to the edge,
+  \code{-{}-gif} for an animation).
 \end{incode}

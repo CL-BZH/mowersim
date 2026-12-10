@@ -10,8 +10,8 @@ it can only drive forward, then when it can also reverse?
 
 \section{The problem, and how to simplify it}
 
-\begin{definition}{Feasible path}{feasible}
-  A \emph{feasible path} from the pose $q_0$ to the pose $q_1$ is a path of
+\begin{definition}{Drivable path}{feasible}
+  A \emph{drivable path} from the pose $q_0$ to the pose $q_1$ is a path of
   the middle of the rear axle that starts at $q_0$, ends at $q_1$, and
   satisfies the bicycle model (Theorem~\ref{thm:bicycle}) with
   $|\kappa| \le \kmax = 1/\Rmin$ at every point. Its \emph{length} counts
@@ -26,10 +26,10 @@ it can only drive forward, then when it can also reverse?
     \\
     y' &= \frac{-\sin\theta_0\,(x_1 - x_0) + \cos\theta_0\,(y_1 - y_0)}{R},
     \\
-    \varphi &= \theta_1 - \theta_0 .
+    \varphi &= \theta_1 - \theta_0 \quad (\text{modulo } 2\pi) .
   \end{align*}
-  The feasible paths from $q_0$ to $q_1$ with curvature at most $1/R$
-  correspond one to one to the feasible paths from $(0, 0, 0)$ to
+  The drivable paths from $q_0$ to $q_1$ with curvature at most $1/R$
+  correspond one to one to the drivable paths from $(0, 0, 0)$ to
   $(x', y', \varphi)$ with curvature at most $1$, and their lengths are in
   the ratio $R$.
 \end{proposition}
@@ -53,7 +53,7 @@ forward, straight line forward, left arc forward''.
 \section{Forward only: Dubins paths}
 
 \begin{theorem}{Dubins, 1957}{dubins}
-  Between any two poses, a shortest feasible path that only drives forward
+  Between any two poses, a shortest drivable path that only drives forward
   exists, and it is one of the six words
   \[
     LSL,\quad RSR,\quad LSR,\quad RSL \quad (\text{type } CSC),
@@ -74,7 +74,8 @@ to the goal, and the straight line is a common tangent of these circles.
   Let $c_0 = (0, 1)$ be the centre of the left circle of the start pose and
   $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
   of the goal $(x, y, \varphi)$. Write $c_1 - c_0 = u\,(\cos\alpha,
-  \sin\alpha)$ with $u \ge 0$. Then $L^+ S^+ L^+$ with lengths
+  \sin\alpha)$ with $u \ge 0$ (any $\alpha$ if $u = 0$). Then $L^+ S^+ L^+$ with
+  lengths
   \[
     t = \alpha \bmod 2\pi, \qquad u = |c_1 - c_0|, \qquad
     v = (\varphi - \alpha) \bmod 2\pi
@@ -100,6 +101,12 @@ to the goal, and the straight line is a common tangent of these circles.
   heading from $0$ to $\alpha$, an arc of length $t = \alpha \bmod 2\pi$;
   the last turns it from $\alpha$ to $\varphi$, an arc of length $(\varphi -
   \alpha) \bmod 2\pi$.
+
+  Conversely, with these lengths the first arc ends at $c_0 - \bn_\alpha$
+  with heading $\alpha$, the straight line ends at $c_0 - \bn_\alpha +
+  (c_1 - c_0) = c_1 - \bn_\alpha$, a point of the goal's left circle with
+  the heading of that circle there, and the last arc turns the heading to
+  $\varphi$, which it reaches at $c_1 - \bn_\varphi = (x, y)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -132,6 +139,10 @@ to the goal, and the straight line is a common tangent of these circles.
     \draw[dashed] (c0) -- (T0);
     \pic[draw, "$t$", angle radius=0.55cm, angle eccentricity=1.35]
       {angle=O--c0--T0};
+    \draw[dashed] (c1) -- (T1);
+    \draw[dashed] (c1) -- (G);
+    \pic[draw, "$v$", angle radius=0.5cm, angle eccentricity=1.4]
+      {angle=T1--c1--G};
   \end{tikzpicture}
   \caption{The construction of an $L^+S^+L^+$ path (normalised, turning
     radius 1) from $(0, 0, 0)$ to $(4, 1.5, 60°)$. The first arc runs on the
@@ -163,17 +174,17 @@ really reach the goal, and returns the shortest.
 \section{With reverse: Reeds--Shepp paths}
 
 \begin{theorem}{Reeds and Shepp, 1990~\cite{reeds1990optimal}}{reedsshepp}
-  If the vehicle may also reverse, a shortest feasible path between two poses
-  is one of 48 words of at most five segments, with at most two cusps. Up to
-  the symmetries below, they form nine families, written with ``$|$'' at a
-  cusp:
+  If the vehicle may also reverse, a shortest drivable path between two poses
+  is one of 48 words of at most five segments, with at most two cusps.
+  Writing $C$ for an arc on either side (L or R), they form nine families,
+  written with ``$|$'' at a cusp:
   \begin{gather*}
     C|C|C,\qquad CC|C,\qquad C|CC,\qquad CSC,\qquad CC_u|C_uC,\\
     C|C_uC_u|C,\qquad C|C_{\pi/2}SC,\qquad CSC_{\pi/2}|C,\qquad
     C|C_{\pi/2}SC_{\pi/2}|C,
   \end{gather*}
-  where $C_u$ denotes two arcs of the same length $u$ and $C_{\pi/2}$ an arc
-  of a quarter turn.
+  where the two arcs written $C_u$ have the same length $u$, and $C_{\pi/2}$
+  is an arc of a quarter turn.
 \end{theorem}
 
 The 48 words do not need 48 formulas. Two symmetries map solutions onto
@@ -217,8 +228,12 @@ solutions:
 So to find the words of a given type reaching $(x, y, \varphi)$, it is enough
 to have one formula, and to apply it to the four goals $(x, y, \varphi)$,
 $(-x, y, -\varphi)$, $(x, -y, -\varphi)$ and $(-x, -y, \varphi)$, then flip,
-reflect, or both, the solutions found. Twelve base formulas, applied four
-times each, give the 48 words. Reeds and Shepp count up to 68 formulas,
+reflect, or both, the solutions found. Three families need two base
+formulas, because no symmetry exchanges a word whose first and last arcs
+turn the same way with one where they turn opposite ways: $CSC$ ($LSL$ and
+$LSR$), $C|C_{\pi/2}SC$ ($LRSL$ and $LRSR$) and $CSC_{\pi/2}|C$ ($LSRL$ and
+$LSLR$). The other six need one: twelve base formulas in all, which applied
+to the four goals give the 48 words. Reeds and Shepp count up to 68 formulas,
 because the equations of the words of five families ($C|C|C$, $C|CC$,
 $CC|C$, $CC_u|C_uC$ and $C|C_{\pi/2}SC_{\pi/2}|C$) have two roots; they
 observed that one formula per word always sufficed, without proving it, and
@@ -273,7 +288,8 @@ make a three-point turn instead.
     path, a bulb turn $RLR$ of \SI{9.35}{\metre}. Right: the shortest path
     with reverse, a three-point turn $L^+R^-L^+$ of \SI{4.49}{\metre}; the
     mower is drawn at its two cusps (black triangles). Blue: forward, red:
-    reverse. Times use the speeds of Table~\ref{tab:speeds}.}
+    reverse. Above each panel: the word, its length and its time with the
+    speeds of Table~\ref{tab:speeds}.}
   \label{fig:nextpass}
 \end{figure}
 
@@ -360,5 +376,6 @@ candidates), but it is the right choice among them.
   \code{candidates} (each word is driven to check it reaches the goal),
   \code{shortest}, \code{fastest} and \code{path\_time}
   (Definition~\ref{def:time}). \code{python -m mowersim path 0 0.92 180
-  -{}-compare} prints Example~\ref{ex:threepoint}.
+  -{}-compare} prints the lengths and times of
+  Example~\ref{ex:threepoint}.
 \end{incode}

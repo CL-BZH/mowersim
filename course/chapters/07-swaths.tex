@@ -32,6 +32,55 @@ so overlaps the headland by $2o$ sideways (the band $o$ of the interior,
 and $o$ more). Likewise the last one is at $q_{\max} - w/2 + o$, and the
 passes in between are $s = w - o$ apart.
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \def\inter{(0,0) -- (6,0.4) -- (5.6,3.2) -- (0.5,3.0) -- cycle}
+    \fill[black!8] (-0.4,-0.4) rectangle (6.4,3.6);
+    \fill[green!12] \inter;
+    \draw[green!40!black, thick] \inter;
+    \begin{scope}
+      \clip \inter;
+      \foreach \q in {0.3,1.0,1.7,2.4,2.9}
+        \draw[very thick, blue!70!black] (-1,\q) -- (7,\q);
+    \end{scope}
+    \node[black!50] at (5.9,-0.2) {headland};
+    \node[green!35!black] at (3.0,2.65) {interior};
+    \draw[->, thick] (0.6,1.35) -- (1.4,1.35) node[right] {$\bu$};
+    \draw[->, thick] (0.6,1.35) -- (0.6,2.15) node[left] {$\bn$};
+    % the q axis and the extremes
+    \draw[densely dashed] (-0.4,0) -- (7.0,0) (-0.4,3.2) -- (7.0,3.2);
+    \node[right] at (7.0,0) {$q_{\min}$};
+    \node[right] at (7.0,3.2) {$q_{\max}$};
+    % cross-section: the band cut by each pass
+    \begin{scope}[xshift=8.6cm]
+      \fill[black!8] (0,-0.4) rectangle (0.25,0);
+      \fill[black!8] (0,3.2) rectangle (0.25,3.6);
+      \fill[green!12] (0,0) rectangle (0.25,3.2);
+      \draw (0,-0.4) -- (0,3.6);
+      \foreach \q/\x in {0.3/0.45, 1.0/0.75, 1.7/0.45, 2.4/0.75, 2.9/1.05} {
+        \fill[green!50, opacity=0.8] (\x,\q-0.4) rectangle (\x+0.22,\q+0.4);
+        \fill[blue!70!black] (\x+0.11,\q) circle (0.045);
+      }
+      \draw[densely dashed] (-0.2,0) -- (1.5,0) (-0.2,3.2) -- (1.5,3.2);
+      \draw[<->] (1.4,-0.1) -- (1.4,0) node[right] {$o$};
+      \draw[<->] (1.6,-0.4) -- (1.6,0.4) node[midway, right] {$w$};
+      \draw[<->] (-0.35,0.3) -- (-0.35,1.0) node[midway, left] {$s$};
+      \draw[<->] (-0.65,0) -- (-0.65,3.2) node[midway, left] {$W$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Swaths across an interior (green), for passes along $\bu$ (here
+    $\theta = 0$). Left: each swath (blue) is a piece of a line
+    $p \cdot \bn = q$ inside the interior; $q_{\min}$ and $q_{\max}$ are the
+    extreme lateral positions, $W = q_{\max} - q_{\min}$ the width. Right:
+    the band of width $w$ cut by each pass, along $\bn$ (staggered to be
+    seen). The first band reaches $o$ beyond $q_{\min}$ into the headland,
+    the passes are $s = w - o$ apart, and the last one is moved back so that
+    its band ends $o$ beyond $q_{\max}$. Drawn with $w = 0.8$, $o = 0.1$
+    and $W = 3.2$: $N = 5$ passes.}
+  \label{fig:swathpositions}
+\end{figure}
+
 \begin{proposition}{Number of passes}{passcount}
   An interior of width $W \ge w - 2o$ across $\theta$ needs
   \[
@@ -96,7 +145,7 @@ Example~\ref{ex:threepoint}), and the mower reaches further: its outline
 goes up to $a_{\mathrm{turn}} = \SI{2.62}{\metre}$ beyond the rear axle at
 the end of the pass, the room that the headland must leave.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/shift}
   \caption{The end of a pass (start, green arrow: the rear axle) and the
@@ -129,6 +178,44 @@ called the \emph{jump}.
   \]
   of which $\pi R$ on arcs and the rest on the straight line.
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+    \def\R{1.43}
+    \coordinate (C1) at (0,1.43);
+    \coordinate (C2) at (1.1,2.25);
+    \coordinate (T1) at (0.855,0.283);
+    \coordinate (T2) at (1.955,1.103);
+    \draw[green!50!black, thick] (-2.2,0) -- (0,0);
+    \draw[violet, thick] (1.1,3.68) -- (-2.2,3.68);
+    \draw[->, very thick, green!50!black] (-0.6,0) -- (0,0);
+    \draw[->, very thick, violet] (1.1,3.68) -- (0.5,3.68);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=-53.3, radius=\R] -- (T2) arc[start angle=-53.3,
+      end angle=90, radius=\R];
+    \draw[black!30] (C1) circle (\R) (C2) circle (\R);
+    \draw[dashed] (C1) -- (C2);
+    \fill (C1) circle (0.03) node[left] {$C_1$};
+    \fill (C2) circle (0.03) node[above left] {$C_2$};
+    \coordinate (Tx) at ($(T1)+(0.6,0)$);
+    \draw[densely dotted] (T1) -- (Tx);
+    \pic[draw, "$\beta$", angle radius=0.45cm, angle eccentricity=1.4]
+      {angle=Tx--T1--T2};
+    \draw[<->] (0,4.1) -- (1.1,4.1) node[midway, above] {$2d$};
+    \draw[densely dotted] (0,0) -- (0,4.2) (1.1,3.68) -- (1.1,4.2);
+    \draw[<->] (-2.4,0) -- (-2.4,3.68) node[midway, left] {$\Delta$};
+    \node[green!40!black, below] at (-1.4,0) {end of a pass};
+    \node[violet, above] at (-1.4,3.68) {start of the pass $j$ over};
+  \end{tikzpicture}
+  \caption{The forward turn $L^+S^+L^+$ over a jump $\Delta$, drawn for
+    Example~\ref{ex:fourover} ($\Delta = \SI{3.68}{\metre}$, four passes
+    over). The first arc goes round $C_1$, the second round $C_2$; the
+    straight line between them is parallel to $C_2 - C_1 =
+    (2d, \Delta - 2R)$, at the heading $\beta$. The two arcs turn by $\pi$
+    in all.}
+  \label{fig:forwardturn}
+\end{figure}
 
 \begin{proof}
   Turning left from $(0, 0, 0)$, the rear axle goes round the centre
@@ -173,7 +260,7 @@ are fastest at three or four passes over and then grow by about
 \SI{0.7}{\second} per pass. The forward turns need more room:
 $a_{\mathrm{turn}} = \SI{3.56}{\metre}$ instead of \SI{2.62}{\metre}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/turn_times}
   \caption{Turns from the end of a pass to a pass a number of passes away,
@@ -227,6 +314,33 @@ cost:
     put it back elsewhere, in either direction.
 \end{description}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small,
+      b/.style={draw, minimum width=0.62cm, minimum height=0.5cm,
+        inner sep=0pt},
+      h/.style={b, fill=orange!30}]
+    \node[left] at (-0.4,0) {reversal:};
+    \foreach \t [count=\i from 0] in {a,b,c,d,e,f,g}
+      \node[\ifnum\i>1 \ifnum\i<5 h\else b\fi\else b\fi] at (\i*0.7,0) {\t};
+    \draw[->] (5.0,0) -- (5.6,0);
+    \foreach \t [count=\i from 0] in {a,b,e,d,c,f,g}
+      \node[\ifnum\i>1 \ifnum\i<5 h\else b\fi\else b\fi] at (6.0+\i*0.7,0) {\t};
+    \node[left] at (-0.4,-1) {move:};
+    \foreach \t [count=\i from 0] in {a,b,c,d,e,f,g}
+      \node[\ifnum\i>1 \ifnum\i<4 h\else b\fi\else b\fi] at (\i*0.7,-1) {\t};
+    \draw[->] (5.0,-1) -- (5.6,-1);
+    \foreach \t [count=\i from 0] in {a,b,e,f,d,c,g}
+      \node[\ifnum\i>3 \ifnum\i<6 h\else b\fi\else b\fi]
+        at (6.0+\i*0.7,-1) {\t};
+  \end{tikzpicture}
+  \caption{The two moves of the local search on a sequence of passes
+    $a, \dots, g$. Reversal: the stretch $c, d, e$ is driven backwards.
+    Move: the run $c, d$ is taken out and put back after $f$, here reversed.
+    A move is kept if it lowers the total time of the turns.}
+  \label{fig:moves}
+\end{figure}
+
 \begin{example}{Nine passes}{ninepasses}
   With $T(1) = 10.69$, $T(2) = 10.60$, $T(3) = 7.52$, $T(4) = 7.56$, $T(5)
   = \SI{8.13}{\second}$, the lateral order of nine passes costs $8 \times
@@ -241,6 +355,44 @@ cost:
   Enumerating all $9!$ orders gives the same cost: here the local search
   finds the best order.
 \end{example}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.85cm, y=0.8cm, >=Stealth, font=\small]
+    \foreach \i in {0,...,8} {
+      \draw[black!25, line width=3pt] (\i,0) -- (\i,3);
+      \node[below] at (\i,-0.95) {\i};
+    }
+    \node[left] at (-0.4,-1.2) {pass};
+    % visit order: 8 5 1 4 7 2 6 3 0, alternating up and down
+    \foreach \k/\p/\dir in {1/8/1, 2/5/-1, 3/1/1, 4/4/-1, 5/7/1, 6/2/-1,
+        7/6/1, 8/3/-1, 9/0/1} {
+      \ifnum\dir=1
+        \draw[->, very thick, blue!70!black] (\p,0) -- (\p,3);
+      \else
+        \draw[->, very thick, blue!70!black] (\p,3) -- (\p,0);
+      \fi
+      \node[circle, draw, inner sep=1pt, fill=white] at (\p,1.5) {\k};
+    }
+    % turns: at the top after an upward pass, at the bottom after a downward
+    \foreach \a/\b/\top in {8/5/1, 5/1/0, 1/4/1, 4/7/0, 7/2/1, 2/6/0,
+        6/3/1, 3/0/0} {
+      \pgfmathsetmacro{\h}{0.35+0.12*abs(\a-\b)}
+      \ifnum\top=1
+        \draw[orange!80!black, thick] (\a,3) .. controls (\a,3+\h+0.3)
+          and (\b,3+\h+0.3) .. (\b,3);
+      \else
+        \draw[orange!80!black, thick] (\a,0) .. controls (\a,-\h-0.3)
+          and (\b,-\h-0.3) .. (\b,0);
+      \fi
+    }
+  \end{tikzpicture}
+  \caption{The order of Example~\ref{ex:ninepasses}: the passes, numbered
+    $0$ to $8$ by lateral position, are driven in the order of the circled
+    numbers, alternately up and down, and joined by forward turns (orange)
+    over jumps of three to five passes.}
+  \label{fig:ninepasses}
+\end{figure}
 
 Orders of this kind appear in the agricultural literature too. Bochtis
 and others~\cite{bochtis2007field} plan the rows of a field for a machine
@@ -282,6 +434,36 @@ narrowest is therefore a good choice.
   the direction of an edge of its convex hull.
 \end{theorem}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+    \def\poly{(0,0) -- (3,-0.3) -- (4,1.5) -- (2.2,2.8) -- (0.3,2.2) -- cycle}
+    \foreach \sx/\t/\pa/\pb/\lab/\W/\at in
+        {0/20/{(0.3,2.2)}/{(3,-0.3)}/(a)/3.27/2.0,
+        6.6/-5.7/{(2.2,2.8)}/{(0,0)}/(b)/3.00/4.0} {
+      \begin{scope}[xshift=\sx cm]
+        \fill[green!15] \poly;
+        \draw[thick, green!40!black] \poly;
+        \draw[blue!70!black] \pa ++(\t:-2.2) -- ++(\t:5.6);
+        \draw[blue!70!black] \pb ++(\t:-1.6) -- ++(\t:5.6);
+        \fill[blue!70!black] \pa circle (0.06) \pb circle (0.06);
+        \draw[<->] \pb ++(\t:\at) -- ++(\t+90:\W) node[midway, right]
+          {$W = \W$};
+        \draw[->, thick] (1.4,1.0) -- ++(\t:0.8) node[right] {$\bu$};
+        \node at (2,-1.3) {\lab};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{The width of a convex polygon across a direction $\bu$: the
+    distance between the two lines along $\bu$ that touch it (blue), each at
+    a vertex. (a) For a direction at $20°$, $W = 3.27$. (b) Turned until one
+    of the lines lies along an edge, the width is at its smallest,
+    $W = 3.00$: between two changes of the touching vertices, $W$ is a
+    concave function of the direction, so it is smallest at a direction where
+    a line lies along an edge.}
+  \label{fig:minwidth}
+\end{figure}
+
 \begin{proof}
   The width only depends on the extreme values of $p \cdot \bn(\theta)$, which
   are reached at vertices of the convex hull. Over
@@ -312,7 +494,7 @@ the width), and keeps the fastest. Figure~\ref{fig:direction} shows the
 estimate for the interiors of the rectangle and the L-shape: the passes run
 along the long side, in both cases at $\theta = 0$.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/direction}
   \caption{Estimated time to mow the interior left by two headland passes,
@@ -340,6 +522,32 @@ engaged on the forward legs of the turn, which cuts most of what the
 shortened passes leave. If still nothing fits, it searches a path around the
 obstacle (Hybrid A*, Section~\ref{sec:hybrid}).
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    \fill[black!8] (5.2,-0.6) -- (7.6,-0.6) -- (7.6,2.4) -- (4.0,2.4) -- cycle;
+    \draw[thick, green!40!black] (5.2,-0.6) -- (4.0,2.4);
+    \node[black!50] at (6.6,1.6) {headland};
+    \draw[very thick, blue!70!black] (0,0) -- (3.9,0);
+    \draw[densely dotted, blue!70!black] (3.9,0) -- (4.95,0);
+    \draw[very thick, blue!70!black] (3.2,1.84) -- (0,1.84);
+    \draw[densely dotted, blue!70!black] (4.25,1.84) -- (3.2,1.84);
+    \draw[->, very thick, blue!70!black] (2.6,0) -- (3.0,0);
+    \draw[->, very thick, blue!70!black] (1.0,1.84) -- (0.6,1.84);
+    \draw[orange!80!black, thick] (3.9,0) .. controls (4.6,0) and (4.6,0.6)
+      .. (4.2,0.9) .. controls (3.8,1.2) and (3.6,1.84) .. (3.2,1.84);
+    \draw[<->] (3.9,-0.35) -- (4.95,-0.35) node[midway, below] {$c_p$};
+    \draw[<->] (3.2,2.15) -- (4.25,2.15) node[midway, above] {$c_n$};
+    \node[left] at (0,0) {previous pass};
+    \node[left] at (0,1.84) {next pass};
+  \end{tikzpicture}
+  \caption{When no turn fits near an oblique border (green), the planner
+    stops the previous pass $c_p$ early and starts the next one $c_n$ late
+    (dotted: the parts given up), and joins them with a turn (orange) that
+    fits; the blades stay on along its forward legs.}
+  \label{fig:shorten}
+\end{figure}
+
 The first pass is reached from the end of the headland with the blades off.
 The order may be driven forwards or backwards, and the first pass in
 either direction; of these four starts the planner keeps the one with the
@@ -351,9 +559,9 @@ Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
 shows it on the rectangle with both orders and on the L-shape with the
 lateral order; the table below gives the four combinations.
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/patterns}
+  \includegraphics[width=0.8\textwidth]{figures/patterns}
   \caption{Complete plans: headland passes, then the interior (numbers: the
     order of the passes). Top: the rectangle with the lateral order, two
     headland passes, and nine passes joined by eight three-point turns.

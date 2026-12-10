@@ -75,6 +75,53 @@ derives its results completely, then shows where they are in the code.
     learning from plans can gain.
 \end{description}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small, node distance=0.35cm and 0.45cm,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm,
+        text width=2.2cm, fill=#1},
+      box/.default=black!4]
+    \node[box=green!10] (lawn) {lawn\\ \footnotesize Ch.~\ref{ch:lawn}};
+    \node[box=orange!10, below=of lawn] (mower) {mower\\ \footnotesize
+      Ch.~\ref{ch:mower}};
+    \node[box=blue!8, below=of mower] (paths) {shortest paths\\
+      \footnotesize Ch.~\ref{ch:paths}};
+    \node[box=black!6, below=of paths] (meas) {measuring\\ \footnotesize
+      Ch.~\ref{ch:measuring}};
+    \node[box, right=1.1cm of lawn] (head) {headlands\\ \footnotesize
+      Ch.~\ref{ch:headlands}};
+    \node[box, right=of head] (swath) {swaths, turns\\ \footnotesize
+      Ch.~\ref{ch:swaths}};
+    \node[box, right=of swath] (split) {cells\\ \footnotesize
+      Ch.~\ref{ch:split}};
+    \node[box, below=of split] (order) {order, transfers\\ \footnotesize
+      Ch.~\ref{ch:order}};
+    \node[box, left=of order] (smooth) {smooth steering\\ \footnotesize
+      Ch.~\ref{ch:smooth}};
+    \node[box, left=of smooth] (follow) {following\\ \footnotesize
+      Ch.~\ref{ch:following}};
+    \node[box, below=of order] (search) {search, learning\\ \footnotesize
+      Ch.~\ref{ch:search}};
+    \draw[->] (head) -- (swath);
+    \draw[->] (swath) -- (split);
+    \draw[->] (split) -- (order);
+    \draw[->] (order) -- (smooth);
+    \draw[->] (smooth) -- (follow);
+    \draw[->] (order) -- (search);
+    \draw[->, thick, black!40] (lawn.east) -- (head.west);
+    \draw[->, thick, black!40] (mower.east) -- ++(0.55,0) |- (head.west);
+    \draw[->, thick, black!40] (paths.east) -- ++(0.55,0) |- (head.west);
+    \node[above=0.1cm of lawn, font=\footnotesize] {foundations};
+    \node[above=0.1cm of swath, font=\footnotesize] {the planner, and beyond};
+  \end{tikzpicture}
+  \caption{The plan of the course. The four chapters on the left are the
+    foundations used everywhere; the planner is built from the headlands to
+    the order of the cells, then made drivable, followed with a real
+    controller, and improved by search and learning. Every plan is judged by
+    the measures of Chapter~\ref{ch:measuring}.}
+  \label{fig:courseplan}
+\end{figure}
+
 \section{The code}
 
 Everything in this course is implemented in the Python package

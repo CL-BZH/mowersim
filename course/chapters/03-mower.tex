@@ -1018,11 +1018,12 @@ $P$: each point of the mower moves on its own circle around $C$
   $(a, b)$ of the mower moves on the circle of centre $C$ and radius
   $\rho = \sqrt{a^2 + (R - b)^2}$, at $\rho/R$ times the speed of $P$. A
   blade whose centre is at $(d, y_i)$ sweeps the annulus between the radii
-  $\max(0, \rho_i - r)$ and $\rho_i + r$, where $\rho_i = \sqrt{d^2 + (R -
-  y_i)^2}$. If these annuli overlap, the blades together sweep the annulus
+  $\rho_i - r$ and $\rho_i + r$, where $\rho_i = \sqrt{d^2 + (R -
+  y_i)^2}$ (here $\rho_i > r$: the centre of rotation is never under a
+  blade). If these annuli overlap, the blades together sweep the annulus
   between
   \[
-    \rho_{\mathrm{in}} = \max\Bigl(0, \min_i \rho_i - r\Bigr)
+    \rho_{\mathrm{in}} = \min_i \rho_i - r
     \quad\text{and}\quad
     \rho_{\mathrm{out}} = \max_i \rho_i + r .
   \]
@@ -1037,10 +1038,18 @@ $P$: each point of the mower moves on its own circle around $C$
   circle of that radius about $C$, at speed $|\omega|\rho$, while $P$, at
   distance $R$, moves at $|\omega| R$. A disc of radius $r$ whose centre stays
   at distance $\rho_i$ from $C$ covers, as it goes round, exactly the points at
-  distance between $\rho_i - r$ and $\rho_i + r$ from $C$ (or $0$ and $\rho_i +
-  r$ if $\rho_i < r$). The union of overlapping annuli is the annulus from the
-  smallest inner radius to the largest outer one.
+  distance between $\rho_i - r$ and $\rho_i + r$ from $C$, provided $C$ is
+  not inside the disc ($\rho_i \ge r$). This always holds here: $\rho_i \ge
+  d = \SI{0.55}{\metre}$, and also $\rho_i \ge |R - y_i| \ge \Rmin - |y_i|
+  = 1.430 - 0.235 = \SI{1.195}{\metre}$, both larger than
+  $r = \SI{0.25}{\metre}$. The union of overlapping annuli is the annulus
+  from the smallest inner radius to the largest outer one.
 \end{proof}
+
+Only a machine that could turn about a point under one of its blades would
+need the case $\rho_i < r$, where that blade covers the whole disc of radius
+$\rho_i + r$ about $C$. A car-like mower cannot: its centre of rotation is
+on the line of the rear axle, at least $\Rmin$ from $P$.
 
 \begin{example}{The uncut circle at full lock}{uncut}
   With $R = \SI{1.4301}{\metre}$, $d = \SI{0.55}{\metre}$, blade centres at

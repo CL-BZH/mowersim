@@ -1261,6 +1261,99 @@ def fig_turn_room():
     save(fig, "turn_room.pdf")
 
 
+def _clothoid(k0, sigma, length, x0=0.0, y0=0.0, th0=0.0, n=2000):
+    s = np.linspace(0, length, n)
+    k = k0 + sigma * s
+    th = th0 + k0 * s + sigma * s ** 2 / 2
+    ds = s[1] - s[0]
+    x = x0 + np.concatenate([[0], np.cumsum((np.cos(th[1:]) + np.cos(th[:-1])) / 2 * ds)])
+    y = y0 + np.concatenate([[0], np.cumsum((np.sin(th[1:]) + np.sin(th[:-1])) / 2 * ds)])
+    return s, k, th, x, y
+
+
+def fig_ramp():
+    """The ramp from straight to full lock: curvature and path."""
+    kmax = M.max_curvature
+    sigma = math.radians(M.max_steer_rate_deg) / (M.wheelbase * M.v_turn)
+    lc = kmax / sigma
+    s, k, th, x, y = _clothoid(0.0, sigma, lc)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.9),
+                                   gridspec_kw={"width_ratios": [1, 1.25]})
+    ax1.plot(s, k, color="#1565c0", lw=1.8, label="clothoid")
+    edges = np.linspace(0, lc, 13)
+    mids = (edges[1:] + edges[:-1]) / 2
+    ax1.step(edges, np.r_[sigma * mids, sigma * mids[-1]], where="post", color="#e65100",
+             lw=1.0, label="12 arcs")
+    ax1.axhline(kmax, color="0.5", ls=":", lw=0.8)
+    ax1.text(0.05, kmax - 0.06, r"$\kappa_{\max}$", fontsize=8)
+    ax1.set_xlabel("distance $s$ (m)")
+    ax1.set_ylabel(r"curvature $\kappa$ (1/m)")
+    ax1.legend(fontsize=7, frameon=False, loc="lower right")
+    ax1.set_title(f"(a) $\\kappa = \\sigma s$, $\\sigma$ = {sigma:.3f} /m², up to {lc:.3f} m",
+                  fontsize=9)
+    # the path, against the arc at full lock from the start
+    R = 1 / kmax
+    t = np.linspace(0, lc / R, 200)
+    ax2.plot(R * np.sin(t), R * (1 - np.cos(t)), color="0.6", ls="--", lw=1.0,
+             label="arc at full lock")
+    ax2.plot(x, y, color="#1565c0", lw=1.8, label="ramp (clothoid)")
+    ax2.plot([x[-1]], [y[-1]], "o", color="#1565c0", ms=4)
+    ax2.annotate(f"$(x_c, y_c)$ = ({x[-1]:.3f}, {y[-1]:.3f})\n"
+                 f"$\\theta_c$ = {math.degrees(th[-1]):.1f}°",
+                 (x[-1], y[-1]), xytext=(-110, 18), textcoords="offset points", fontsize=7,
+                 arrowprops=dict(arrowstyle="-", lw=0.5))
+    ax2.set_aspect("equal")
+    ax2.set_xlabel("$x$ (m)")
+    ax2.set_ylabel("$y$ (m)")
+    ax2.legend(fontsize=7, frameon=False, loc="upper left")
+    ax2.set_title("(b) the path of the ramp", fontsize=9)
+    ax2.tick_params(labelsize=7)
+    ax1.tick_params(labelsize=7)
+    fig.tight_layout()
+    save(fig, "ramp.pdf")
+
+
+def fig_ccuturn():
+    """U-turn with ramps (ramp, arc, mirrored ramp) against the semicircle."""
+    kmax = M.max_curvature
+    sigma = math.radians(M.max_steer_rate_deg) / (M.wheelbase * M.v_turn)
+    lc = kmax / sigma
+    R = 1 / kmax
+    s, k, th, x, y = _clothoid(0.0, sigma, lc)
+    xc, yc, thc = x[-1], y[-1], th[-1]
+    Mx, My = xc - R * math.sin(thc), yc + R * math.cos(thc)
+    a = np.linspace(thc - math.pi / 2, math.pi / 2 - thc, 300)
+    ax_, ay_ = Mx + R * np.cos(a), My + R * np.sin(a)
+    fig, ax = plt.subplots(figsize=(5.0, 4.8))
+    t = np.linspace(-math.pi / 2, math.pi / 2, 300)
+    ax.plot(R * np.cos(t), R + R * np.sin(t), color="0.6", ls="--", lw=1.0,
+            label=f"half-turn at full lock: width {2 * R:.2f} m")
+    ax.plot(x, y, color="#e65100", lw=2.0, label="ramps")
+    ax.plot(x, 2 * My - y, color="#e65100", lw=2.0)
+    ax.plot(ax_, ay_, color="#1565c0", lw=2.0, label=f"arc at full lock: width {2 * My:.2f} m")
+    ax.plot([Mx], [My], "k+", ms=8)
+    ax.annotate("$M$", (Mx, My), xytext=(5, 4), textcoords="offset points")
+    ax.plot([0, R], [R, R], "+", color="0.6", ms=6)
+    ax.plot([xc], [yc], "o", color="#e65100", ms=4)
+    ax.annotate("$(x_c, y_c)$", (xc, yc), xytext=(6, -12), textcoords="offset points",
+                fontsize=8)
+    ax.axvline(Mx + R, color="#1565c0", lw=0.6, ls=":")
+    ax.axvline(R, color="0.6", lw=0.6, ls=":")
+    ax.annotate("", xy=(Mx + R, 0.25), xytext=(R, 0.25),
+                arrowprops=dict(arrowstyle="<->", lw=0.8))
+    ax.text((Mx + 2 * R) / 2, 0.32, f"{Mx:.2f} m", ha="center", fontsize=8)
+    ax.annotate("", xy=(-0.35, 0), xytext=(0, 0),
+                arrowprops=dict(arrowstyle="<|-", color="#2e7d32", lw=1.4))
+    ax.set_aspect("equal")
+    ax.set_xlim(-0.6, 2.3)
+    ax.legend(fontsize=7, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    ax.set_xlabel("$x$ (m)")
+    ax.set_ylabel("$y$ (m)")
+    ax.tick_params(labelsize=7)
+    fig.tight_layout()
+    save(fig, "ccuturn.pdf")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
@@ -1269,7 +1362,7 @@ FIGURES = {
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
     "ch9": [fig_hybrid, fig_final, fig_breakdown],
-    "ch10": [fig_clothoid, fig_smooth_turns, fig_smooth_plans],
+    "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans],
     "ch11": [fig_controllers, fig_following],
     "ch12": [fig_learning, fig_search_plans],
 }

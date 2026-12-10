@@ -71,6 +71,19 @@ of the ramp of Example~\ref{ex:fullramp} is then within
 \SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
 segments that the rest of the code already handles.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ramp}
+  \caption{The ramp of Example~\ref{ex:fullramp}, from straight to full lock
+    at \SI{0.7}{\metre\per\second}. (a) Its curvature grows linearly with the
+    distance (blue); the code replaces it by twelve arcs of constant
+    curvature (orange). (b) Its path, which bends more and more, against
+    the arc at full lock from the same start (dashed): at its end the
+    heading has turned by $\theta_c = 16.9°$, half of what the arc turns
+    over the same distance.}
+  \label{fig:ramp}
+\end{figure}
+
 Where the mower stops to change direction, it can turn the steering while
 standing: in the $t_{\mathrm{shift}} = \SI{2}{\second}$ of the stop, the
 steering turns by up to $80°$, from full lock on one side to full lock on
@@ -93,6 +106,18 @@ simplest case is the U-turn at full lock.
   \]
   is the centre of the arc. Its length is $2\ell_c + R(\pi - 2\theta_c)$.
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{figures/ccuturn}
+  \caption{A U-turn with ramps (orange: the ramp and its mirror image;
+    blue: the arc at full lock about $M$) against the half-turn at full lock
+    (dashed), from the green arrow, drawn to scale for the default mower
+    (Example~\ref{ex:ccnumbers}). The ramps shift the arc: its centre $M$
+    is \SI{0.42}{\metre} further along $x$, and the turn is
+    \SI{2.90}{\metre} wide instead of \SI{2.86}{\metre}.}
+  \label{fig:ccuturn}
+\end{figure}
 
 \begin{proof}
   At the end of the ramp the curvature is $\kmax$, so the arc that follows
@@ -170,13 +195,39 @@ while keeping it anchored where it matters.
     starting a little earlier and ending a little later on the two lines).
 \end{description}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
+    \draw[very thick, blue!70!black] (0,0) -- (6,0);
+    \draw[very thick, blue!70!black] (6,1.8) -- (0,1.8);
+    \draw[very thick, blue!70!black] (0,3.6) -- (6,3.6);
+    \draw[thick, orange!80!black] (6,0) .. controls (7.4,0) and (7.4,1.8)
+      .. (6,1.8);
+    \draw[thick, orange!80!black] (0,1.8) .. controls (-1.4,1.8)
+      and (-1.4,3.6) .. (0,3.6);
+    \foreach \p in {(3,0),(3,1.8),(3,3.6)}
+      \fill[red!70!black] \p circle (0.1);
+    \node[red!70!black, below] at (3,0) {anchor};
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (7.6,-0.1)
+      -- (7.6,1.9);
+    \node[right, align=left] at (7.8,0.9) {a run: from one anchor\\ to the
+      next};
+  \end{tikzpicture}
+  \caption{Anchors and runs. The middle of every long straight segment
+    (red) is an anchor, where the pose is kept; the path between two
+    anchors is a run, here half a pass, a turn (orange) and half of the next
+    pass. Each run is smoothed on its own, and must still end at its
+    anchor.}
+  \label{fig:anchors}
+\end{figure}
+
 Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
 ramps takes longer than the original in every case computed here
 (Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading
 by as much as $\ell_c/2$ at full lock, so each pair of ramps adds about
 $\ell_c$ to the path, driven at the speed of arcs.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/clothoid}
   \caption{Turns from the end of a pass (green) to the start of another
@@ -201,7 +252,7 @@ number of headland passes (Proposition~\ref{prop:headlandcount}), and in
 the turns between passes; the rest of the path (the headland, the
 transfers) is smoothed at the end.
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/smooth_turns}
   \caption{The turns of Figure~\ref{fig:turntimes} with ramps (blue) and
@@ -224,9 +275,9 @@ headland passes (with $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 =
 \SI{1.90}{\metre}$), one more than without ramps in both cases.
 Figure~\ref{fig:smoothplans} and the table below show the complete plans.
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/smooth_plans}
+  \includegraphics[width=0.85\textwidth]{figures/smooth_plans}
   \caption{The complete planner with turns and paths that the steering can
     follow (curvature ramps everywhere), on the three example lawns. Left:
     the path of the rear axle (blue forward, red reverse, grey blades off).

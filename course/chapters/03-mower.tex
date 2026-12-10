@@ -400,6 +400,56 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \label{fig:rotunit}
 \end{figure}
 
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
+    % a left turn of radius R = 2 about C, track T = 0.8; the arrows have
+    % the lengths 0.8 (R - T/2) / R, 0.8 and 0.8 (R + T/2) / R
+    \def\R{2.0}\def\T{0.8}
+    \coordinate (C) at (0,0);
+    % the rear axle, on the radius below C, the mower heading to the right
+    \draw[black!50] (0,-\R-\T/2) -- (0,-\R+\T/2);
+    \foreach \y in {\T/2,-\T/2}
+      \draw[fill=black!80] (-0.18,-\R+\y-0.05) rectangle
+        (0.18,-\R+\y+0.05);
+    % the tracks already driven: three concentric arcs about C
+    \foreach \r/\col/\a/\lab in {1.6/blue!70!black/-118/{$R - T/2$},
+        2.0/green!50!black/-138/{$R$}, 2.4/orange!80!black/-158/{$R + T/2$}}
+    {
+      \draw[\col, thick] (-165:\r) arc[start angle=-165, end angle=-90,
+        radius=\r];
+      \node[\col, fill=white, inner sep=1pt] at (\a:\r) {\lab};
+    }
+    \draw[densely dotted] (C) -- (0,-1.6);
+    \draw[->] (-0.7,0) arc[start angle=180, end angle=240, radius=0.7];
+    \node at (-0.75,-0.4) {$\omega$};
+    \fill (C) circle (0.035) node[above] {$C$};
+    % velocities: the speed of each point, along the mower
+    \foreach \y/\sp/\lab in {-1.6/0.64/{$v - \tfrac T2\,\omega$},
+        -2.0/0.8/{$v$}, -2.4/0.96/{$v + \tfrac T2\,\omega$}} {
+      \fill (0,\y) circle (0.03);
+      \draw[->, very thick, red!70!black] (0,\y) -- ++(\sp,0);
+      \node[red!70!black, anchor=west] at (\sp+0.08,\y) {\lab};
+    }
+    \node[below right=-1pt] at (0.05,-2.0) {$P$};
+  \end{tikzpicture}
+  \caption{The rear axle in a left turn about the centre of rotation $C$
+    (the mower heading to the right), with the tracks it has left behind.
+    The middle $P$ of the rear axle moves at the speed $v$ on a circle of
+    radius $R$ (green), the inner and outer wheels on circles of radii
+    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac T2\,\omega\,\bu$ to
+    the velocity of the rear wheels: along the mower, so they still roll
+    without slipping, but the inner wheel (left, at the distance $R - T/2$
+    from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
+    (right, at $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With
+    $v = \omega R$, these speeds are $\omega(R - T/2)$ and
+    $\omega(R + T/2)$: each wheel runs on its own circle about $C$, in the
+    same time as $P$, and the three arcs are concentric. Drawn for $R = 2.5\,T$;
+    the differential between the rear wheels lets them turn at different
+    speeds.}
+  \label{fig:rearwheels}
+\end{figure}
+
 \begin{proof}
   The mower is a rigid body turning at the angular rate $\omega =
   \dot\theta$. The velocity of any of its points $Q$ is therefore
@@ -437,12 +487,27 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   $\bv_F = \bv_P + \omega L\,\bn$ (Figure~\ref{fig:bicycle}): the velocity of
   $P$, plus $\omega L$ across the mower, to the left when $\omega > 0$.
 
-  \emph{Rear wheels.} Their centres are $P \pm \tfrac T2\,\bn$, so their
-  velocities are $\bv_P \pm \tfrac T2\,\omega\,J \bn = \bv_P \mp \tfrac
-  T2\,\omega\,\bu$. The rear wheels are not steered: they point along $\bu$, so
-  these velocities have no component along $\bn$. The term $\mp\tfrac
-  T2\,\omega\,\bu$ has none either, so $\bv_P$ has none: $\bv_P = v\,\bu$. This
-  is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$.
+  \emph{Rear wheels.} So far nothing says that $P$ moves along the mower:
+  a priori it could also slide sideways. Write its velocity as
+  $\bv_P = v\,\bu + w\,\bn$, with $v$ its component along the mower and $w$
+  its component across. The centres of the rear wheels are
+  $P \pm \tfrac T2\,\bn$ ($+$ for the left wheel, $-$ for the right one), so
+  their velocities are
+  \[
+    \bv_P \pm \tfrac T2\,\omega\,J\bn
+    = \bv_P \mp \tfrac T2\,\omega\,\bu
+    = \bigl(v \mp \tfrac T2\,\omega\bigr)\,\bu + w\,\bn .
+  \]
+  The turning adds $\mp\tfrac T2\,\omega\,\bu$, which is along $\bu$: it
+  changes the speed of each wheel along the mower, but adds nothing across
+  it. The rear wheels are not steered: they point along $\bu$, and rolling
+  without slipping forbids any velocity across them, along $\bn$. Hence
+  $w = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and this
+  is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
+  roll along $\bu$ at the speeds $v - \tfrac T2\,\omega$ (left) and
+  $v + \tfrac T2\,\omega$ (right): in a left turn ($\omega > 0$), the inner
+  wheel is slower and the outer one faster, on arcs concentric with the
+  path of $P$ (Figure~\ref{fig:rearwheels}).
 
   \emph{Front wheel.} Its centre is $F = P + L\,\bu$
   (Figure~\ref{fig:bicycle}), with velocity

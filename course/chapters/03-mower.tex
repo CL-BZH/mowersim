@@ -1371,74 +1371,82 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
 \begin{figure}[H]
   \centering
   \def\d{0.55}\def\y{0.235}\def\r{0.25}
-  % the deck hull: a rectangle c x 2r with two half-discs
+  % the deck hull in the mower frame: a rectangle c x 2r with two half-discs;
+  % both panels are drawn with the mower heading up the page
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
     radius=\r] -- cycle}
-  \begin{tikzpicture}[scale=2.5, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    \coordinate (base) at (0,-0.62);
-    \fill[orange!45] \hull;
-    \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-    \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-    \draw[very thick, dashed] \hull;
-    \fill (\d,\y) circle (0.012) (\d,-\y) circle (0.012);
-    \draw[<->] (\d-\r-0.08,-\y) -- (\d-\r-0.08,\y) node[midway, left] {$c$};
-    \draw[densely dotted] (\d-\r-0.1,\y) -- (\d,\y) (\d-\r-0.1,-\y) --
-      (\d,-\y);
-    \draw[->] (\d,\y) -- ++(50:\r) node[pos=0.55, above left=-2pt] {$r$};
-    \draw[<->] (\d-\r,-\y-0.33) -- (\d+\r,-\y-0.33)
-      node[midway, below] {$2r$};
-    \draw[densely dotted] (\d-\r,-\y-0.35) -- (\d-\r,-\y)
-      (\d+\r,-\y-0.35) -- (\d+\r,-\y);
-    \node[orange!70!black, anchor=west] at (\d+\r+0.05,0.0) {notches};
-    \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d+0.15,0.0);
-    \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d-0.15,0.0);
-    \draw[->] (\d-0.3,0.62) -- (\d-0.05,0.62) node[right] {forward};
-    \node at (\d,-0.82) {(a)};
+    \coordinate (base) at (0,-0.15);
+    \begin{scope}[rotate=90]
+      \fill[orange!45] \hull;
+      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[very thick, dashed] \hull;
+      \fill (\d,\y) circle (0.012) (\d,-\y) circle (0.012);
+      \draw[->] (\d,\y) -- ++(50:\r);
+    \end{scope}
+    \node at (-0.30,0.71) {$r$};
+    % c, between the blade centres
+    \draw[densely dotted] (-0.235,0.55) -- (-0.235,0.17) (0.235,0.55) --
+      (0.235,0.17);
+    \draw[<->] (-0.235,0.2) -- (0.235,0.2) node[midway, below] {$c$};
+    % 2r, the length of the deck along the mower
+    \draw[densely dotted] (-0.62,0.3) -- (-0.235,0.3) (-0.62,0.8) --
+      (-0.235,0.8);
+    \draw[<->] (-0.6,0.3) -- (-0.6,0.8) node[midway, left] {$2r$};
+    % the notches
+    \node[orange!70!black, anchor=west] at (0.6,0.55) {notches};
+    \draw[orange!70!black] (0.6,0.55) -- (0.03,0.7) (0.6,0.55) --
+      (0.03,0.4);
+    \draw[->] (0.62,0.9) -- (0.62,1.12) node[right] {forward};
+    \node at (0,-0.15) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=3.5, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=3.4, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    % schematic: a turn about C = (0, 0.6), tighter than full lock
+    % schematic: a turn about C, tighter than full lock (R = 0.6), drawn in
+    % the mower frame turned by 90 degrees: C is on the left of P
     \def\R{0.6}\def\rr{0.905}
-    \coordinate (base) at (0,-0.62);
-    \coordinate (C) at (0,\R);
-    \fill[orange!45] \hull;
-    \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-    \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-    \draw[dashed] \hull;
-    \draw[black!50] (0,\R) ++(-80:\rr) arc[start angle=-80,
-      end angle=-22, radius=\rr];
-    \begin{scope}
-      \clip \hull;
-      \draw[line width=2.2pt, red!75!black] (0,\R) ++(-80:\rr)
-        arc[start angle=-80, end angle=-22, radius=\rr];
+    \coordinate (base) at (0,-0.22);
+    \begin{scope}[rotate=90]
+      \coordinate (C) at (0,\R);
+      \fill[orange!45] \hull;
+      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \draw[dashed] \hull;
+      \draw[black!50] (0,\R) ++(-80:\rr) arc[start angle=-80,
+        end angle=-22, radius=\rr];
+      \begin{scope}
+        \clip \hull;
+        \draw[line width=2.2pt, red!75!black] (0,\R) ++(-80:\rr)
+          arc[start angle=-80, end angle=-22, radius=\rr];
+      \end{scope}
+      \begin{scope}
+        \clip (\d,\y) circle (\r) (\d,-\y) circle (\r);
+        \draw[line width=2.2pt, blue!70!black] (0,\R) ++(-80:\rr)
+          arc[start angle=-80, end angle=-22, radius=\rr];
+      \end{scope}
+      \draw[->, thick] (C) ++(-14:\rr) arc[start angle=-14, end angle=-26,
+        radius=\rr];
+      \draw[densely dotted] (C) -- ++(-56:\rr);
     \end{scope}
-    \begin{scope}
-      \clip (\d,\y) circle (\r) (\d,-\y) circle (\r);
-      \draw[line width=2.2pt, blue!70!black] (0,\R) ++(-80:\rr)
-        arc[start angle=-80, end angle=-22, radius=\rr];
-    \end{scope}
-    \draw[->, thick] (C) ++(-14:\rr) arc[start angle=-14, end angle=-26,
-      radius=\rr];
-    \node[right, align=left, font=\footnotesize] at ($(C)+(-14:\rr)$)
+    % labels, in the page frame (the mower frame turned by 90 degrees)
+    \node[above left=-1pt, align=right] at (-0.381,0.878)
       {grass, seen\\ from the mower};
-    \draw[blue!70!black] ($(C)+(-33.5:\rr)$) -- (0.93,0.16)
-      node[right] {arc 1};
-    \draw[red!75!black] ($(C)+(-40:\rr)$) -- (0.93,0.0)
-      node[right] {gap};
-    \draw[blue!70!black] ($(C)+(-64:\rr)$) -- (0.3,-0.45)
-      node[left] {arc 2};
-    \draw[densely dotted] (C) -- (0,-0.3);
-    \draw[densely dotted] (C) -- ++(-56:\rr);
-    \node[left] at ($(C)!0.5!($(C)+(-56:\rr)$)$) {$\rho$};
-    \fill (C) circle (0.015) node[above] {$C$};
-    \draw[thick] (0,-0.12) -- (0,0.12);
-    \fill (0,0) circle (0.012) node[left] {$P$};
-    \node at (\d,-0.763) {(b)};
+    \draw[blue!70!black] (-0.100,0.755) -- (-0.62,0.62) node[left] {arc 1};
+    \draw[red!75!black] (-0.018,0.693) -- (0.6,0.95) node[right] {gap};
+    \draw[blue!70!black] (0.213,0.397) -- (0.6,0.3) node[right] {arc 2};
+    \node[below right=-1pt] at (-0.225,0.253) {$\rho$};
+    \draw[densely dotted] (-0.6,0) -- (0.3,0);
+    \fill (-0.6,0) circle (0.015) node[left] {$C$};
+    \draw[thick] (-0.12,0) -- (0.12,0);
+    \fill (0,0) circle (0.012) node[below right=-1pt] {$P$};
+    \node at (0,-0.22) {(b)};
   \end{tikzpicture}
-  \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
-    the two notches (orange) at the front and back of their overlap, a
+  \caption{The deck, the mower heading up the page. (a) The deck hull $K$
+    (dashed): the two blade discs (green) and the two notches (orange) at
+    the front and back of their overlap, a
     rectangle $c \times 2r$ with a half-disc of radius $r$ at each end.
     (b) A left turn about $C$, tighter than full lock
     ($R = \SI{0.6}{\metre}$) to make the gap visible. The circle of radius

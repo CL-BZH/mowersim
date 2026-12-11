@@ -1866,7 +1866,89 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   meets each blade disc in a single arc, or not at all. The part of the
   circle under the blades is the union of these two arcs, and it falls
   apart into two pieces exactly when the circle meets both discs but not
-  their overlap.
+  their overlap (Figure~\ref{fig:twoarcs}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize,
+      baseline=(b)]
+    \coordinate (b) at (0,-2.25);
+    \begin{scope}
+      \clip (-1.3,-1.85) rectangle (1.5,1.85);
+      \fill[green!25] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!50] (0,-0.8) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \draw[black!45] (-1.5,1.2) ++(-100:1.95) arc[start angle=-100,
+        end angle=10, radius=1.95];
+      \begin{scope}
+        \clip (0,0.8) circle (1) (0,-0.8) circle (1);
+        \draw[line width=2pt, blue!70!black] (-1.5,1.2) ++(-100:1.95)
+          arc[start angle=-100, end angle=10, radius=1.95];
+      \end{scope}
+    \end{scope}
+    \draw[->, black!60] (-0.9,1.75) -- (-1.25,1.95) node[left=-1pt]
+      {$C$};
+    \node at (0.1,-2.25) {(a)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize,
+      baseline=(b)]
+    \coordinate (b) at (0,-2.25);
+    \begin{scope}
+      \clip (-1.3,-1.85) rectangle (1.5,1.85);
+      \fill[green!25] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!50] (0,-0.8) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \draw[black!45] (-1.5,1.2) ++(-100:2.53) arc[start angle=-100,
+        end angle=10, radius=2.53];
+      \begin{scope}
+        \clip (0,0.8) circle (1) (0,-0.8) circle (1);
+        \draw[line width=2pt, blue!70!black] (-1.5,1.2) ++(-100:2.53)
+          arc[start angle=-100, end angle=10, radius=2.53];
+      \end{scope}
+      \draw[line width=2pt, red!75!black] (-1.5,1.2) ++(-30.21:2.53)
+        arc[start angle=-30.21, end angle=-21.02, radius=2.53];
+    \end{scope}
+    \draw[->, black!60] (-0.9,1.75) -- (-1.25,1.95) node[left=-1pt]
+      {$C$};
+    \node at (0.1,-2.25) {(b)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize,
+      baseline=(b)]
+    \coordinate (b) at (0,-2.25);
+    \begin{scope}
+      \clip (-1.3,-1.85) rectangle (1.5,1.85);
+      \fill[green!25] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!50] (0,-0.8) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \draw[black!45] (-1.5,1.2) ++(-100:3.00) arc[start angle=-100,
+        end angle=10, radius=3.00];
+      \begin{scope}
+        \clip (0,0.8) circle (1) (0,-0.8) circle (1);
+        \draw[line width=2pt, blue!70!black] (-1.5,1.2) ++(-100:3.00)
+          arc[start angle=-100, end angle=10, radius=3.00];
+      \end{scope}
+    \end{scope}
+    \draw[->, black!60] (-0.9,1.75) -- (-1.25,1.95) node[left=-1pt]
+      {$C$};
+    \node at (0.1,-2.25) {(c)};
+  \end{tikzpicture}
+  \caption{How a circle about $C$ ($C$ up and to the left, arrow) meets two
+    overlapping discs (green; darker: the overlap), drawn schematically. It
+    crosses each disc in a single arc (blue). (a) Through the overlap: the
+    two arcs share a piece and form one arc. (b) Beyond the overlap: two
+    separate arcs, with a gap (red) between them. (c) One disc only: one
+    arc.}
+\label{fig:twoarcs}
+\end{figure}
 
   The circle meets the inner disc when $\rho_1 - r \le \rho \le \rho_1 + r$,
   and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with

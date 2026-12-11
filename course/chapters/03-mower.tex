@@ -442,72 +442,57 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 
 \begin{figure}[H]
   \centering
-  % the mower heading up the page: mower frame turned by 90 degrees
   \def\body{%
     \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
       rectangle (1.6,0.55);
-    \draw[black!50] (0,0) -- (1.2,0);}
+    \draw[black!50] (0,0) -- (1.2,0);
+    \fill (0,0) circle (0.035) node[below left=-1pt] {$P$};}
   \def\pts{1.2/0, 1.6/0.55, -0.45/-0.55, 0/0.55, 1.6/-0.55}
   \def\v{0.6}\def\w{0.4}
-  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small, baseline=(b)]
-    \coordinate (b) at (0,-0.75);
-    \begin{scope}[rotate=90]
-      \body
-      \foreach \a/\b in \pts {
-        \fill (\a,\b) circle (0.03);
-        \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
-      }
-      \draw[->, thick, black!60] (0,0) -- ++(\v,0);
-    \end{scope}
-    \fill (0,0) circle (0.035) node[below right=-1pt] {$P$};
-    \node[anchor=north, align=center] at (0,-0.65) {(a) $\bv_P$:\\
-      translation};
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
+    }
+    \draw[->, thick, black!60] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(a) $\bv_P$: translation};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small, baseline=(b)]
-    \coordinate (b) at (0,-0.75);
-    \begin{scope}[rotate=90]
-      \body
-      \foreach \a/\b in \pts {
-        \draw[densely dotted, black!50] (0,0) -- (\a,\b);
-        \fill (\a,\b) circle (0.03);
-        \draw[->, thick, blue!70!black] (\a,\b) -- ++(-\w*\b,\w*\a);
-      }
-      \draw[->] (0.3,0) arc[start angle=0, end angle=60, radius=0.3];
-    \end{scope}
-    \node at (-0.3,0.42) {$\omega$};
-    \fill (0,0) circle (0.035) node[below right=-1pt] {$P$};
-    \node[anchor=north, align=center] at (0,-0.65) {(b) $\omega\,J(Q - P)$:\\
-      rotation about $P$};
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!50] (0,0) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, blue!70!black] (\a,\b) -- ++(-\w*\b,\w*\a);
+    }
+    \draw[->] (0.3,0) arc[start angle=0, end angle=60, radius=0.3];
+    \node at (0.42,0.3) {$\omega$};
+    \node[anchor=north] at (0.6,-0.85) {(b) $\omega\,J(Q - P)$: rotation
+      about $P$};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small, baseline=(b)]
-    \coordinate (b) at (0,-0.75);
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
     \pgfmathsetmacro{\R}{\v/\w}
-    \begin{scope}[rotate=90]
-      \body
-      \foreach \a/\b in \pts {
-        \draw[densely dotted, black!35] (0,\R) -- (\a,\b);
-        \fill (\a,\b) circle (0.03);
-        \draw[->, thick, red!70!black] (\a,\b) -- ++(\v-\w*\b,\w*\a);
-      }
-      \draw[densely dotted, black!35] (0,\R) -- (0,0);
-      \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
-    \end{scope}
-    \fill[black!60] (-\R,0) circle (0.035) node[below] {$C$};
-    \fill (0,0) circle (0.035) node[below right=-1pt] {$P$};
-    \node[anchor=north, align=center] at (-0.4,-0.65) {(c) $\bv_Q$:\\
-      the sum};
+    \fill[black!60] (0,\R) circle (0.035) node[left] {$C$};
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!35] (0,\R) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, red!70!black] (\a,\b) -- ++(\v-\w*\b,\w*\a);
+    }
+    \draw[densely dotted, black!35] (0,\R) -- (0,0);
+    \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(c) $\bv_Q$: the sum};
   \end{tikzpicture}
   \caption{The velocity $\bv_Q = \bv_P + \omega\,J(Q - P)$ of a few points $Q$
     of the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
-    units), the mower heading up the page. (a) The part $\bv_P$ is the same
-    for all points: alone, it slides
+    units). (a) The part $\bv_P$ is the same for all points: alone, it slides
     the mower without turning it. (b) The part $\omega\,J(Q - P)$ is
     perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
     its length: alone, it turns the mower about $P$, which does not move.
     (c) The sum. The velocity of $P$ is along the mower, as the rear wheels
     require; the velocities of the points off the line of the rear axle are
-    not (the dot to the left of $P$ is on that line: it moves along the
-    mower too, more slowly). All of them are
+    not (the dot above $P$ is on that line: it moves along the mower too,
+    more slowly). All of them are
     perpendicular to the line to the point $C$, at the distance
     $v/\omega = 1.5$ from $P$ on the line of the rear axle: at this instant,
     the mower turns about $C$ (Proposition~\ref{prop:icr}).}
@@ -1371,46 +1356,41 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
 \begin{figure}[H]
   \centering
   \def\d{0.55}\def\y{0.235}\def\r{0.25}
-  % the deck hull in the mower frame: a rectangle c x 2r with two half-discs;
-  % both panels are drawn with the mower heading up the page
+  % the deck hull: a rectangle c x 2r with two half-discs
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
     radius=\r] -- cycle}
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=2.5, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    \coordinate (base) at (0,-0.15);
-    \begin{scope}[rotate=90]
-      \fill[orange!45] \hull;
-      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-      \draw[very thick, dashed] \hull;
-      \fill (\d,\y) circle (0.012) (\d,-\y) circle (0.012);
-      \draw[->] (\d,\y) -- ++(50:\r);
-    \end{scope}
-    \node at (-0.30,0.71) {$r$};
-    % c, between the blade centres
-    \draw[densely dotted] (-0.235,0.55) -- (-0.235,0.17) (0.235,0.55) --
-      (0.235,0.17);
-    \draw[<->] (-0.235,0.2) -- (0.235,0.2) node[midway, below] {$c$};
-    % 2r, the length of the deck along the mower
-    \draw[densely dotted] (-0.62,0.3) -- (-0.235,0.3) (-0.62,0.8) --
-      (-0.235,0.8);
-    \draw[<->] (-0.6,0.3) -- (-0.6,0.8) node[midway, left] {$2r$};
-    % the notches
-    \node[orange!70!black, anchor=west] at (0.6,0.55) {notches};
-    \draw[orange!70!black] (0.6,0.55) -- (0.03,0.7) (0.6,0.55) --
-      (0.03,0.4);
-    \draw[->] (0.62,0.9) -- (0.62,1.12) node[right] {forward};
-    \node at (0,-0.15) {(a)};
+    \coordinate (base) at (0,-0.62);
+    \fill[orange!45] \hull;
+    \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+    \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+    \draw[very thick, dashed] \hull;
+    \fill (\d,\y) circle (0.012) (\d,-\y) circle (0.012);
+    \draw[<->] (\d-\r-0.08,-\y) -- (\d-\r-0.08,\y) node[midway, left] {$c$};
+    \draw[densely dotted] (\d-\r-0.1,\y) -- (\d,\y) (\d-\r-0.1,-\y) --
+      (\d,-\y);
+    \draw[->] (\d,\y) -- ++(50:\r) node[pos=0.55, above left=-2pt] {$r$};
+    \draw[<->] (\d-\r,-\y-0.33) -- (\d+\r,-\y-0.33)
+      node[midway, below] {$2r$};
+    \draw[densely dotted] (\d-\r,-\y-0.35) -- (\d-\r,-\y)
+      (\d+\r,-\y-0.35) -- (\d+\r,-\y);
+    \node[orange!70!black, anchor=west] at (\d+\r+0.05,0.0) {notches};
+    \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d+0.15,0.0);
+    \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d-0.15,0.0);
+    \draw[->] (\d-0.3,0.62) -- (\d-0.05,0.62) node[right] {forward};
+    \node at (\d,-0.82) {(a)};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=3.4, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    % schematic: a turn about C, tighter than full lock (R = 0.6), drawn in
-    % the mower frame turned by 90 degrees: C is on the left of P
+    % schematic: a turn about C = (0, 0.6), tighter than full lock, drawn at
+    % the moment when the centre of the deck is level with C (the mower
+    % frame turned by 47.5 degrees about C)
     \def\R{0.6}\def\rr{0.905}
-    \coordinate (base) at (0,-0.22);
-    \begin{scope}[rotate=90]
-      \coordinate (C) at (0,\R);
+    \coordinate (base) at (0,-0.08);
+    \coordinate (C) at (0,\R);
+    \begin{scope}[rotate around={47.49:(C)}]
       \fill[orange!45] \hull;
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -1429,27 +1409,29 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
       \end{scope}
       \draw[->, thick] (C) ++(-14:\rr) arc[start angle=-14, end angle=-26,
         radius=\rr];
+      \draw[densely dotted] (C) -- (0,-0.25);
       \draw[densely dotted] (C) -- ++(-56:\rr);
+      \draw[thick] (0,-0.12) -- (0,0.12);
     \end{scope}
-    % labels, in the page frame (the mower frame turned by 90 degrees)
-    \node[above left=-1pt, align=right] at (-0.381,0.878)
-      {grass, seen\\ from the mower};
-    \draw[blue!70!black] (-0.100,0.755) -- (-0.62,0.62) node[left] {arc 1};
-    \draw[red!75!black] (-0.018,0.693) -- (0.6,0.95) node[right] {gap};
-    \draw[blue!70!black] (0.213,0.397) -- (0.6,0.3) node[right] {arc 2};
-    \node[below right=-1pt] at (-0.225,0.253) {$\rho$};
-    \draw[densely dotted] (-0.6,0) -- (0.3,0);
-    \fill (-0.6,0) circle (0.015) node[left] {$C$};
-    \draw[thick] (-0.12,0) -- (0.12,0);
-    \fill (0,0) circle (0.012) node[below right=-1pt] {$P$};
-    \node at (0,-0.22) {(b)};
+    % labels, in the page frame
+    \node[above, align=center] at (0.755,1.099) {grass, seen\\ from the
+      mower};
+    \draw[blue!70!black] (0.878,0.819) -- (1.38,0.98) node[right] {arc 1};
+    \draw[red!75!black] (0.897,0.718) -- (1.38,0.72) node[right] {gap};
+    \draw[blue!70!black] (0.868,0.343) -- (1.38,0.28) node[right] {arc 2};
+    \node[below] at (0.45,0.53) {$\rho$};
+    \fill (C) circle (0.015) node[left] {$C$};
+    \fill (0.442,0.195) circle (0.012) node[left=2pt] {$P$};
+    \node at (0.75,-0.08) {(b)};
   \end{tikzpicture}
-  \caption{The deck, the mower heading up the page. (a) The deck hull $K$
-    (dashed): the two blade discs (green) and the two notches (orange) at
-    the front and back of their overlap, a
+  \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
+    the two notches (orange) at the front and back of their overlap, a
     rectangle $c \times 2r$ with a half-disc of radius $r$ at each end.
     (b) A left turn about $C$, tighter than full lock
-    ($R = \SI{0.6}{\metre}$) to make the gap visible. The circle of radius
+    ($R = \SI{0.6}{\metre}$) to make the gap visible, drawn at the moment
+    when the centre of the deck is level with $C$; $P$ is the middle of the
+    rear axle (thick), and the dotted line through it the line of the rear
+    axle. The circle of radius
     $\rho = \SI{0.905}{\metre}$ crosses the discs in two arcs (blue): the
     grass, moving backwards as seen from the mower (arrow), meets arc~1,
     then a gap of \SI{8.5}{\centi\metre} in the front notch (red), then

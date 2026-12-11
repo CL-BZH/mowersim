@@ -1384,11 +1384,10 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=3.0, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    % a turn about C = (0, 1) in the mower frame (R = 1 m), drawn at the
-    % moment when the centre of the deck is level with C: the mower frame is
-    % turned by 61.19 degrees about C
+    % a left turn about C = (0, 1) (R = 1 m), in the mower frame: the mower
+    % heads to the right and C is on its left, above
     \def\R{1.0}\def\rr{1.1907}
-    \coordinate (base) at (0,0.25);
+    \coordinate (base) at (0,-0.75);
     \coordinate (C) at (0,\R);
     \def\scene{%
       \fill[orange!45] \hull;
@@ -1408,51 +1407,48 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
           arc[start angle=-85, end angle=-40, radius=\rr];
       \end{scope}}
     % the whole deck
-    \begin{scope}[rotate around={61.19:(C)}]
-      \scene
-      \draw[->, thick] (C) ++(-43:\rr) arc[start angle=-43, end angle=-50,
-        radius=\rr];
-      \draw[densely dotted] (C) -- (0,-0.25);
-      \draw[densely dotted] (C) -- ++(-75:\rr);
-      \draw[thick] (0,-0.12) -- (0,0.12);
-    \end{scope}
-    \node[above left=-2pt, align=right] at (1.143,1.332) {grass, seen\\
+    \scene
+    \draw[->, thick] (C) ++(-43:\rr) arc[start angle=-43, end angle=-50,
+      radius=\rr];
+    \node[align=center, anchor=south] (g) at (0.62,0.55) {grass, seen\\
       from the mower};
-    \node[below left] at (0.578,0.858) {$\rho$};
-    \fill (C) circle (0.012) node[left] {$C$};
-    \fill (0.876,0.518) circle (0.01) node[left=2pt] {$P$};
+    \draw (g.south) -- (0.86,0.21);
+    \draw[densely dotted] (C) -- (0,-0.3);
+    \draw[densely dotted] (C) -- ++(-75:\rr);
+    \node[left] at (0.17,0.42) {$\rho$};
+    \draw[thick] (0,-0.12) -- (0,0.12);
+    \fill (C) circle (0.012) node[above] {$C$};
+    \fill (0,0) circle (0.01) node[left] {$P$};
     % the zoom: the box around the front notch, enlarged 9 times
-    \draw[red!75!black] (1.12,1.04) rectangle (1.26,1.18);
-    \draw[red!75!black] (1.26,1.18) -- (1.920,1.630)
-      (1.26,1.04) -- (1.920,0.370);
-    \begin{scope}[shift={(2.550,1.000)}]
+    \draw[red!75!black] (0.59,-0.06) rectangle (0.73,0.08);
+    \draw[red!75!black] (0.73,0.08) -- (1.120,0.880)
+      (0.73,-0.06) -- (1.120,-0.380);
+    \begin{scope}[shift={(1.750,0.250)}]
       \begin{scope}
         \clip (-0.63,-0.63) rectangle (0.63,0.63);
-        \begin{scope}[scale=9, shift={(-1.19,-1.11)}]
-          \begin{scope}[rotate around={61.19:(0,1)}]
-            \scene
-          \end{scope}
+        \begin{scope}[scale=9, shift={(-0.66,-0.01)}]
+          \scene
         \end{scope}
       \end{scope}
       \draw[red!75!black] (-0.63,-0.63) rectangle (0.63,0.63);
-      \draw[blue!70!black] (-0.071,0.295) -- (0.85,0.45) node[right]
+      \draw[blue!70!black] (0.313,0.207) -- (0.85,0.45) node[right]
         {arc 1};
-      \draw[red!75!black] (-0.029,-0.125) -- (0.85,0.0) node[right] {gap};
-      \draw[blue!70!black] (-0.010,-0.394) -- (0.85,-0.45) node[right]
+      \draw[red!75!black] (-0.035,-0.032) -- (0.85,0.0) node[right] {gap};
+      \draw[blue!70!black] (-0.261,-0.178) -- (0.85,-0.45) node[right]
         {arc 2};
       \draw[<->] (-0.63,-0.75) -- (0.27,-0.75)
         node[midway, below] {\SI{10}{\centi\metre}};
     \end{scope}
-    \node at (1.4,0.25) {(b)};
+    \node at (1.0,-0.75) {(b)};
   \end{tikzpicture}
   \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
     the two notches (orange) at the front and back of their overlap, a
     rectangle $c \times 2r$ with a half-disc of radius $r$ at each end.
     (b) A left turn about $C$ of radius $R = \SI{1}{\metre}$, tighter than
-    full lock to make the gap visible, drawn at the moment when the centre
-    of the deck is level with $C$; $P$ is the middle of the rear axle
-    (thick), on the line of the rear axle (dotted). The box on the right
-    enlarges the front notch 9 times. The circle of radius
+    full lock to make the gap visible, the mower heading to the right; $P$
+    is the middle of the rear axle (thick), on the line of the rear axle
+    (dotted). The box on the right enlarges the front notch 9 times. The
+    circle of radius
     $\rho = \SI{1.19}{\metre}$ crosses the discs in two arcs (blue): the
     grass, moving backwards as seen from the mower (arrow), meets arc~1,
     then a gap of \SI{3.3}{\centi\metre} in the front notch (red), then

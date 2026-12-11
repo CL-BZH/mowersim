@@ -368,7 +368,6 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   the \emph{curvature} of the path of $P$.
 \end{theorem}
 
-
 \begin{proof}
   The mower is a rigid body turning at the angular rate $\omega =
   \dot\theta$. The velocity of any of its points $Q$ is therefore
@@ -881,6 +880,82 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     $\delta_r = 33.3°$ (Example~\ref{ex:fulllock}).}
   \label{fig:icr}
 \end{figure}
+
+\begin{aside}{A single point at infinity}
+  Figure~\ref{fig:icrslide} suggests that the two ends of the line of the
+  rear axle are joined. Turn the wheel from a little to the left to a little
+  to the right: $C$ runs off to the left, and comes back from the right. In
+  the signed distance $R = 1/\kappa$ along $\bn$ this is a jump from
+  $+\infty$ to $-\infty$; in the curvature $\kappa = \tan\delta/L$ nothing
+  happens at all, $\kappa$ goes smoothly through $0$. So the right picture
+  is the line closed by one point at infinity, reached when $\kappa = 0$:
+  the real projective line $\mathbb{R} \cup \{\infty\}$, a circle.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.62, >=Stealth, font=\small]
+    \draw[thick] (-5.2,0) -- (5.2,0);
+    \draw[->] (-5.2,0) -- (-5.5,0);
+    \draw[->] (5.2,0) -- (5.5,0);
+    \draw (0,1.5) circle (1.5);
+    \draw[red!70!black, densely dotted] (0,3.0) -- (-1.430,0);
+    \fill[red!70!black] (-1.430,0) circle (0.07);
+    \fill[red!70!black] (-1.165,0.555) circle (0.08);
+    \draw[red!70!black, densely dotted] (0,3.0) -- (1.430,0);
+    \fill[red!70!black] (1.430,0) circle (0.07);
+    \fill[red!70!black] (1.165,0.555) circle (0.08);
+    \draw[orange!80!black, densely dotted] (0,3.0) -- (-2.078,0);
+    \fill[orange!80!black] (-2.078,0) circle (0.07);
+    \fill[orange!80!black] (-1.404,0.973) circle (0.08);
+    \draw[orange!80!black, densely dotted] (0,3.0) -- (2.078,0);
+    \fill[orange!80!black] (2.078,0) circle (0.07);
+    \fill[orange!80!black] (1.404,0.973) circle (0.08);
+    \draw[teal, densely dotted] (0,3.0) -- (-3.297,0);
+    \fill[teal] (-3.297,0) circle (0.07);
+    \fill[teal] (-1.493,1.641) circle (0.08);
+    \draw[teal, densely dotted] (0,3.0) -- (3.297,0);
+    \fill[teal] (3.297,0) circle (0.07);
+    \fill[teal] (1.493,1.641) circle (0.08);
+    \draw[blue!70!black, densely dotted] (0,3.0) -- (-4.478,0);
+    \fill[blue!70!black] (-4.478,0) circle (0.07);
+    \fill[blue!70!black] (-1.387,2.071) circle (0.08);
+    \draw[blue!70!black, densely dotted] (0,3.0) -- (4.478,0);
+    \fill[blue!70!black] (4.478,0) circle (0.07);
+    \fill[blue!70!black] (1.387,2.071) circle (0.08);
+    \fill (0,0) circle (0.07) node[below] {$P$};
+    \fill (0,3.0) circle (0.09) node[above] {$\infty$: $\kappa = 0$};
+    \node[below] at (-3.3,-0.1) {left turns};
+    \node[below] at (3.3,-0.1) {right turns};
+  \end{tikzpicture}
+  \end{center}
+  The line of the rear axle closed into a circle: each position of $C$ on
+  the line (dots on the line, for $\delta = \pm 40°$, $\pm 30°$, $\pm 20°$
+  and $\pm 15°$, with the colours of Figure~\ref{fig:icrslide}) is joined
+  to the top of the circle, and the segment meets the circle once (dots on
+  the circle). As
+  $C$ runs off to either end of the line, its point on the circle climbs to
+  the top, the single point at infinity.
+
+  Two remarks make this precise.
+  \begin{itemize}
+    \item $C$ is where the line through $F$ perpendicular to the front
+      wheel meets the line of the rear axle. These perpendiculars are all
+      the lines through $F$, each given by the angle $\delta$ up to a half
+      turn; each meets the rear axle in one point, except the one for
+      $\delta = 0$, which is parallel to it. Adding one point at infinity,
+      shared by the two ends of the line, makes the correspondence complete:
+      the lines through $F$ form a circle (the angle $\delta$ modulo $\pi$),
+      and so do the positions of $C$.
+    \item The point at infinity has a meaning: a rotation about a point
+      infinitely far away is a translation. With $\omega = \kappa v$ and the
+      rigid-body velocity of Theorem~\ref{thm:bicycle},
+      $\bv_Q = v\,\bu + \kappa v\,J(Q - P)$, which tends to $v\,\bu$ for
+      every point $Q$ as $\kappa \to 0$, from either side: driving straight
+      is turning about the point at infinity.
+  \end{itemize}
+  This is also why the code describes a turn by its curvature $\kappa$, never
+  by its radius: $\kappa$ is an honest coordinate on that circle near
+  straight driving, where $R$ is not.
+\end{aside}
 
 \begin{proposition}{Ackermann steering}{ackermann}
   For the two front wheels, at lateral positions $\pm T/2$, to roll without

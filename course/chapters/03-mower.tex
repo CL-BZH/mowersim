@@ -522,8 +522,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   path of $P$ (Figure~\ref{fig:rearwheels}).
 
 \begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
     % a left turn of radius R = 2 about C, track T = 0.8; the arrows have
     % the lengths 0.8 (R - T/2) / R, 0.8 and 0.8 (R + T/2) / R
     \def\R{2.0}\def\T{0.8}
@@ -554,25 +555,28 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     }
     \node[below right=-1pt] at (0.05,-2.0) {$P$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
   \caption{The rear axle in a left turn about the centre of rotation $C$
     (the mower heading to the right), with the tracks it has left behind.
     The middle $P$ of the rear axle moves at the speed $v$ on a circle of
     radius $R$ (green), the inner and outer wheels on circles of radii
-    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds $\mp\tfrac
-    T2\,\omega\,\bu$ to the velocity of the rear wheels: along the mower, so
-    they still roll without slipping, but the inner wheel (left, at the distance
-    $R - T/2$ from $C$) is slowed to $v - \tfrac T2\,\omega$ and the outer wheel
-    (right, at $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With
-    $v = \omega R$, these speeds are $\omega(R - T/2)$ and
-    $\omega(R + T/2)$: each wheel runs on its own circle about $C$, in the
-    same time as $P$, and the three arcs are concentric. Drawn for $R = 2.5\,T$;
-    the differential between the rear wheels lets them turn at different
-    speeds.}
+    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds
+    $\mp\tfrac T2\,\omega\,\bu$ to the velocity of the rear wheels: along
+    the mower, so they still roll without slipping, but the inner wheel
+    (left, at the distance $R - T/2$ from $C$) is slowed to}
   \label{fig:rearwheels}
+  \end{minipage}\par\smallskip
+  \noindent $v - \tfrac T2\,\omega$ and the outer wheel (right, at
+  $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With $v = \omega R$, these
+  speeds are $\omega(R - T/2)$ and $\omega(R + T/2)$: each wheel runs on its
+  own circle about $C$, in the same time as $P$, and the three arcs are
+  concentric. Drawn for $R = 2.5\,T$; the differential between the rear
+  wheels lets them turn at different speeds.
 \end{figure}
 
   \emph{Front wheel.} Its centre is $F = P + L\,\bu$
-  (Figure~\ref{fig:bicycle}), with velocity
+  (Figure~\ref{fig:frontwheel}), with velocity
   \[
     \bv_F = v\,\bu + \omega L\, J \bu = v\,\bu + \omega L\, \bn .
   \]
@@ -581,6 +585,57 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
   Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
   \tan\delta / L$ whenever the mower moves ($v \neq 0$).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+      \def\L{1.2}\def\R{2.078}
+      \coordinate (P) at (0,0);
+      \coordinate (F) at (\L,0);
+      \coordinate (C) at (0,\R);
+      \draw[black!50] (0,-0.4) -- (0,0.4);
+      \foreach \y in {0.4,-0.4}
+        \draw[fill=black!80] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
+      \draw[thick] (P) -- (F);
+      \begin{scope}[shift={(F)}, rotate=30]
+        \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
+      \end{scope}
+      \draw[dashed] (P) -- (C) node[midway, left] {$R$};
+      \draw[dashed] (F) -- (C);
+      % velocity of P, and of F with its two parts
+      \draw[->, very thick, red!70!black] (P) -- ++(0.8,0)
+        node[pos=0.6, above] {$v\,\bu$};
+      \draw[->, thick, red!70!black, densely dashed] (F) -- ++(0.8,0)
+        node[below] {$v\,\bu$};
+      \draw[->, thick, red!70!black, densely dashed] (\L+0.8,0) -- ++(0,0.462)
+        node[midway, right] {$\omega L\,\bn$};
+      \draw[->, very thick, red!70!black] (F) -- ++(30:0.924)
+        node[above left=-1pt] {$\bv_F$};
+      \coordinate (Fx) at (\L+0.5,0);
+      \coordinate (Fw) at ($(F)+(30:0.5)$);
+      \pic[draw, "$\delta$", angle radius=0.55cm, angle eccentricity=1.35]
+        {angle=Fx--F--Fw};
+      \pic[draw, "$\delta$", angle radius=0.6cm, angle eccentricity=1.35]
+        {angle=P--C--F};
+      \fill (C) circle (0.03) node[above] {$C$};
+      \fill (P) circle (0.03) node[below left] {$P$};
+      \fill (F) circle (0.03) node[below=3pt] {$F$};
+      \draw[decorate, decoration={brace, amplitude=3pt, mirror}]
+        (0,-0.55) -- node[below=3pt] {$L$} (\L,-0.55);
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{The front wheel, drawn for $\delta = 30°$. Its centre $F$, at
+    the distance $L$ ahead of $P$, moves at $\bv_F = v\,\bu +
+    \omega L\,\bn$ (red): the velocity of $P$ plus the turn about $P$. To
+    roll without slipping, the wheel must point along $\bv_F$, so the two
+    parts are in the ratio $\omega L / v = \tan\delta$. Then $\bv_F$ is
+    perpendicular to $FC$, and the angle at $C$ between $CP$ and $CF$ is
+    $\delta$ too: $\tan\delta = L/R$.}
+  \label{fig:frontwheel}
+  \end{minipage}
+\end{figure}
 \end{proof}
 
 \begin{inwords}

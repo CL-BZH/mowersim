@@ -1363,9 +1363,7 @@ has not been over before.
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[c]{0.40\textwidth}
-  \centering
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
     \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.43}\def\a{14}
     \def\rr{1.48}
     \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
@@ -1405,8 +1403,6 @@ has not been over before.
     \draw[thick] (0,-0.1) -- (0,0.1);
     \fill (0,0) circle (0.015) node[left] {$P$};
   \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.56\textwidth}
   \caption{The deck (here its hull $K$, defined below) before (dashed,
     grey) and after (solid) the mower turns by a small angle $d\theta$
     about $C$, drawn with $d\theta = 14°$. On a circle of radius $\rho$
@@ -1417,7 +1413,6 @@ has not been over before.
     $\frac12(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)\,d\theta$, while
     $P$, the middle of the rear axle (black), travels $R\,d\theta$.}
   \label{fig:sliding}
-  \end{minipage}
 \end{figure}
 
 There is a catch: the argument needs the part of each circle under the deck

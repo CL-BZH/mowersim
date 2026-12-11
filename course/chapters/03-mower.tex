@@ -1360,9 +1360,10 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
     radius=\r] -- cycle}
-  \begin{tikzpicture}[scale=2.5, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\footnotesize,
       baseline=(base)]
-    \coordinate (base) at (0,-0.62);
+    % the mower frame, as in (b): P at the origin, heading to the right
+    \coordinate (base) at (0,-0.75);
     \fill[orange!45] \hull;
     \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
     \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -1379,7 +1380,12 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
     \node[orange!70!black, anchor=west] at (\d+\r+0.05,0.0) {notches};
     \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d+0.15,0.0);
     \draw[orange!70!black] (\d+\r+0.05,0.0) -- (\d-0.15,0.0);
-    \draw[->] (\d-0.3,0.62) -- (\d-0.05,0.62) node[right] {forward};
+    \draw[->] (\d-0.3,0.78) -- (\d-0.05,0.78) node[right] {forward};
+    % the rear axle
+    \draw[thick] (0,-0.12) -- (0,0.12);
+    \fill (0,0) circle (0.01) node[below left] {$P$};
+    \draw[<->] (0,0.56) -- (\d,0.56) node[midway, above] {$d$};
+    \draw[densely dotted] (0,0.12) -- (0,0.6) (\d,\y) -- (\d,0.6);
     \node at (\d,-0.82) {(a)};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=3.0, >=Stealth, font=\footnotesize,
@@ -1443,7 +1449,9 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
   \end{tikzpicture}
   \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
     the two notches (orange) at the front and back of their overlap, a
-    rectangle $c \times 2r$ with a half-disc of radius $r$ at each end.
+    rectangle $c \times 2r$ with a half-disc of radius $r$ at each end, its
+    centre $d$ ahead of the middle $P$ of the rear axle; drawn at the same
+    scale and in the same position as (b).
     (b) A left turn about $C$ of radius $R = \SI{1}{\metre}$, tighter than
     full lock to make the gap visible, the mower heading to the right; $P$
     is the middle of the rear axle (thick), on the line of the rear axle

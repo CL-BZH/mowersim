@@ -1337,91 +1337,25 @@ on the line of the rear axle, at least $\Rmin$ from $P$.
 
 How much grass is cut per metre driven? Straight ahead, the blades cut a
 band of width $w$: $w$ square metres per metre. In a turn the answer
-changes, and the clearest way to see how is to follow the circles
-about $C$.
+changes. What is needed is more than an average: a bound on the grass newly
+cut over every short stretch of a trajectory, because
+Chapter~\ref{ch:measuring} adds these stretches up. Its lower bound on the
+length of a mowing path (Theorem~\ref{thm:lowerbound}) counts the grass cut
+by a whole trajectory as at most the area under the deck each time the
+blades are engaged, plus, for every metre driven, the largest area that one
+metre can add. This section finds that largest area, by following the
+circles about $C$.
 
-In a turn of constant curvature, every point of the mower goes round $C$
-(Proposition~\ref{prop:icr}): its distance to $C$ does not change, only its
-direction from $C$. Take a circle of radius $\rho$ about $C$, and the part
-of it that lies under the deck. When the mower turns by a small angle
-$d\theta$, this part slides along the circle by the length $\rho\,d\theta$,
-like a bead on a ring (Figure~\ref{fig:sliding}). If the part under the deck
-is a single arc, the points of the circle that come under the deck for the
-first time form the piece of length $\rho\,d\theta$ just in front of the
-arc; the back of the arc only leaves points it has already been over. The
-circles between $\rho$ and $\rho + d\rho$ thus add a thin piece of area
-$\rho\,d\theta\,d\rho$, and all the circles that meet the deck, from
-$\rho_{\mathrm{in}}$ to $\rho_{\mathrm{out}}$, add
-\[
-  \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
-  = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,d\theta .
-\]
-Meanwhile $P$, at the distance $R$ from $C$, travels $R\,d\theta$. Per metre
-travelled by $P$, the deck therefore comes over at most
-$(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ square metres that it
-has not been over before.
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
-    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.43}\def\a{14}
-    \def\rr{1.48}
-    \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
-      radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
-      radius=\r] -- cycle}
-    \coordinate (C) at (0,\R);
-    % the deck before (grey) and after turning by d theta about C
-    \fill[black!15] \hull;
-    \begin{scope}
-      \clip[rotate around={\a:(C)}] \hull;
-      \fill[green!35, rotate around={\a:(C)}] \hull;
-      \fill[black!15] \hull;
-    \end{scope}
-    \draw[dashed] \hull;
-    \draw[thick, rotate around={\a:(C)}] \hull;
-    % one circle about C, and its pieces
-    \draw[black!50] (C) ++(-75:\rr) arc[start angle=-75, end angle=-30,
-      radius=\rr];
-    \begin{scope}
-      \clip[rotate around={\a:(C)}] \hull;
-      \draw[line width=2pt, green!50!black] (C) ++(-75:\rr)
-        arc[start angle=-75, end angle=-30, radius=\rr];
-    \end{scope}
-    \begin{scope}
-      \clip \hull;
-      \draw[line width=2pt, blue!70!black] (C) ++(-75:\rr)
-        arc[start angle=-75, end angle=-30, radius=\rr];
-    \end{scope}
-    \draw[densely dotted] (C) -- node[right] {$\rho$} ++(-60:\rr);
-    \fill (C) circle (0.02) node[above] {$C$};
-    \draw[densely dotted] (C) -- (0,0) (C) -- ++(-90+\a:\R);
-    \draw[->] ($(C)+(-90:0.8)$) arc[start angle=-90, end angle=-90+\a,
-      radius=0.8];
-    \node[right] at ($(C)+(-86:0.88)$) {$d\theta$};
-    \draw[thick, rotate around={\a:(C)}] (0,-0.1) -- (0,0.1);
-    \fill[rotate around={\a:(C)}] (0,0) circle (0.015);
-    \draw[thick] (0,-0.1) -- (0,0.1);
-    \fill (0,0) circle (0.015) node[left] {$P$};
-  \end{tikzpicture}
-  \caption{The deck (here its hull $K$, defined below) before (dashed,
-    grey) and after (solid) the mower turns by a small angle $d\theta$
-    about $C$, drawn with $d\theta = 14°$. On a circle of radius $\rho$
-    about $C$, the arc under the deck (blue) slides forward by
-    $\rho\,d\theta$: only the piece in front of it (dark green) comes under
-    the deck for the first time. All these pieces together form the region
-    covered for the first time (light green), of area
-    $\frac12(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)\,d\theta$, while
-    $P$, the middle of the rear axle (black), travels $R\,d\theta$.}
-  \label{fig:sliding}
-\end{figure}
-
-There is a catch: the argument needs the part of each circle under the deck
-to be a single arc, and with the blade discs alone this is not always so.
-The two discs overlap only near the middle of the deck; in front of and
-behind their overlap are two notches, which no blade covers
-(Figure~\ref{fig:hull}, a). A circle about $C$ that passes through the front
-notch can cross the discs in two separate arcs: arc~1 in one disc, a gap in
-the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
+The blades cut only inside their two discs, but it is simpler, and it will
+turn out to be necessary, to follow a slightly larger shape: the
+\emph{deck hull} $K$, the convex hull of the blade discs, which is the two
+discs and the two notches between them (Figure~\ref{fig:hull}, a). For two
+blades whose centres are $c = \SI{0.47}{\metre}$ apart, it is a rectangle
+$c \times 2r$ with a half-disc of radius $r$ at each end, of area
+$a_K = 2cr + \pi r^2$. Since $K$ contains the blade discs, whatever the
+blades cut, $K$ has been over: a bound on the area that $K$ covers is also a
+bound on the grass cut. Why the discs themselves are not followed is
+explained at the end of the section.
 
 \begin{figure}[H]
   \centering
@@ -1535,6 +1469,168 @@ the notch, then arc~2 in the other disc (Figure~\ref{fig:hull}, b).
   \label{fig:hull}
 \end{figure}
 
+In a turn of constant curvature, every point of the mower goes round $C$
+(Proposition~\ref{prop:icr}): its distance to $C$ does not change, only its
+direction from $C$. Take a circle of radius $\rho$ about $C$, and the part
+of it that lies in $K$. When the mower turns by a small angle $d\theta$,
+this part slides along the circle by the length $\rho\,d\theta$, like a
+bead on a ring (Figure~\ref{fig:sliding}). If the part in $K$ is a single
+arc (for the hull and the turns of this mower it is, as checked below), the
+points of the circle that $K$ covers for the first time form the piece of
+length $\rho\,d\theta$ just in front of the arc; the back of the arc only
+leaves points it has already been over. The
+circles between $\rho$ and $\rho + d\rho$ thus add a thin piece of area
+$\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from
+$\rho_{\mathrm{in}}$ to $\rho_{\mathrm{out}}$, add
+\[
+  \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
+  = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,d\theta .
+\]
+Meanwhile $P$, at the distance $R$ from $C$, travels $R\,d\theta$. Per metre
+travelled by $P$, $K$ therefore comes over at most
+$(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ square metres that it
+has not been over before, and the blades cut at most that much new grass.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
+    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.43}\def\a{14}
+    \def\rr{1.48}
+    \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
+      radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
+      radius=\r] -- cycle}
+    \coordinate (C) at (0,\R);
+    % the deck before (grey) and after turning by d theta about C
+    \fill[black!15] \hull;
+    \begin{scope}
+      \clip[rotate around={\a:(C)}] \hull;
+      \fill[green!35, rotate around={\a:(C)}] \hull;
+      \fill[black!15] \hull;
+    \end{scope}
+    \draw[dashed] \hull;
+    \draw[thick, rotate around={\a:(C)}] \hull;
+    % one circle about C, and its pieces
+    \draw[black!50] (C) ++(-75:\rr) arc[start angle=-75, end angle=-30,
+      radius=\rr];
+    \begin{scope}
+      \clip[rotate around={\a:(C)}] \hull;
+      \draw[line width=2pt, green!50!black] (C) ++(-75:\rr)
+        arc[start angle=-75, end angle=-30, radius=\rr];
+    \end{scope}
+    \begin{scope}
+      \clip \hull;
+      \draw[line width=2pt, blue!70!black] (C) ++(-75:\rr)
+        arc[start angle=-75, end angle=-30, radius=\rr];
+    \end{scope}
+    \draw[densely dotted] (C) -- node[right] {$\rho$} ++(-60:\rr);
+    \fill (C) circle (0.02) node[above] {$C$};
+    \draw[densely dotted] (C) -- (0,0) (C) -- ++(-90+\a:\R);
+    \draw[->] ($(C)+(-90:0.8)$) arc[start angle=-90, end angle=-90+\a,
+      radius=0.8];
+    \node[right] at ($(C)+(-86:0.88)$) {$d\theta$};
+    \draw[thick, rotate around={\a:(C)}] (0,-0.1) -- (0,0.1);
+    \fill[rotate around={\a:(C)}] (0,0) circle (0.015);
+    \draw[thick] (0,-0.1) -- (0,0.1);
+    \fill (0,0) circle (0.015) node[left] {$P$};
+  \end{tikzpicture}
+  \caption{The deck hull $K$ before (dashed,
+    grey) and after (solid) the mower turns by a small angle $d\theta$
+    about $C$, drawn with $d\theta = 14°$. On a circle of radius $\rho$
+    about $C$, the arc under the deck (blue) slides forward by
+    $\rho\,d\theta$: only the piece in front of it (dark green) comes under
+    the deck for the first time. All these pieces together form the region
+    covered for the first time (light green), of area
+    $\frac12(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)\,d\theta$, while
+    $P$, the middle of the rear axle (black), travels $R\,d\theta$.}
+  \label{fig:sliding}
+\end{figure}
+
+\begin{proposition}{Area swept per metre}{weff}
+  Let the mower drive on an arc of curvature $\kappa \neq 0$
+  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that every circle
+  about $C$ meets the deck hull $K$ in a single arc (or not at all). While
+  $P$ travels a distance $ds$, the area that $K$ covers for the first time
+  is at most $\weff(\kappa)\,ds$, where
+  \[
+    \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
+      - \rho_{\mathrm{in}}^2}{2R}
+  \]
+  with $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ the smallest and the
+  largest distance from $C$ to a point of $K$, with equality when that area
+  was not cut before. The grass the blades cut during that time is at most
+  the same. Straight ahead, the same holds with $\weff(0) = w$.
+\end{proposition}
+
+\begin{proof}
+  While the heading turns by $d\theta$, $P$ travels $ds = R\,d\theta$ and
+  every point of the mower turns by $d\theta$ about $C$. A circle of radius
+  $\rho$ about $C$ meets $K$ only if $\rho_{\mathrm{in}} \le \rho \le
+  \rho_{\mathrm{out}}$, and then in a single arc. That arc turns by
+  $d\theta$ along the circle, so the points of the circle that $K$ covers
+  for the first time lie in the piece of length $\rho\,d\theta$ in front of
+  it (Figure~\ref{fig:sliding}). Adding the pieces over all the circles,
+  the area $K$ covers for the first time is at most
+  \[
+    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
+    = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
+      d\theta
+    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, ds ,
+  \]
+  with equality when all these pieces are still uncut. The blades lie in
+  $K$, so what they cut is part of what $K$ covers. Straight ahead, the
+  lines in the direction of travel play the part of the circles: each meets
+  $K$, a convex set of width $w$ across that direction, in a single
+  segment, which advances by $ds$, and the new area is at most $w\,ds$.
+\end{proof}
+
+For the default deck, the hypothesis holds at every curvature
+$|\kappa| \le \kmax$, left and right, and the radii $\rho_{\mathrm{in}}$
+and $\rho_{\mathrm{out}}$ of $K$ are those of the blade discs
+(Proposition~\ref{prop:blades}): the tests of the code check both on
+circles about $C$ for a range of radii. The area of the hull is
+$a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2 = 0.235 + 0.196 =
+\SI{0.431}{\metre\squared}$; Chapter~\ref{ch:measuring} uses it.
+
+\begin{example}{Effective width at full lock}{weffnum}
+  With the radii of Example~\ref{ex:uncut}:
+  \[
+    \weff(\kmax) = \frac{2.0036^2 - 1.0656^2}{2 \times 1.4301}
+    = \frac{4.0144 - 1.1355}{2.8602} = \SI{1.0065}{\metre},
+  \]
+  which is more than the cutting width $w = \SI{0.97}{\metre}$
+  (Figure~\ref{fig:weff}).
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{figures/effective_width}
+  \caption{Area swept by the blades per metre driven by the middle of the
+    rear axle, as a function of the curvature, for the default mower. It
+    grows from $w = \SI{0.97}{\metre}$ (straight) to \SI{1.0065}{\metre} at
+    full lock ($\kmax = \SI{0.699}{\per\metre}$): in a turn, the deck is
+    ahead of the rear axle and on the outside of its path, so it moves faster
+    than $P$.}
+  \label{fig:weff}
+\end{figure}
+
+\begin{inwords}
+  In a turn, the blades on the outside travel farther than the rear axle and
+  those on the inside less. With the deck on the rear axle the two effects
+  would cancel exactly. But the deck is ahead of the axle, so all its points
+  are a little farther from the centre of rotation and travel a little
+  farther: a metre of turning cuts slightly more grass than a metre in a
+  straight line. This is used in Chapter~\ref{ch:measuring}
+  to bound how short a complete mowing path can be.
+\end{inwords}
+
+\paragraph{Why the hull, and not the discs?}
+The integral above is exact for any shape that meets every circle about $C$
+in a single arc. The hull does; the two discs alone do not always. They
+overlap only near the middle of the deck, and a circle about $C$ that
+passes through the front notch can cross them in two separate arcs: arc~1
+in one disc, a gap in the notch, then arc~2 in the other disc
+(Figure~\ref{fig:hull}, b).
+
 To see what the gap does, watch the grass from the mower. Seen from the
 mower, the grass on such a circle moves backwards along it: it reaches the
 front end of arc~1 and is cut there, travels along arc~1, crosses the gap,
@@ -1552,16 +1648,25 @@ and then reaches arc~2.
     places where new grass is cut, the front ends of both arcs, and the
     blades cut new grass on it twice as fast as counted above.
 \end{itemize}
-The rate $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ can therefore
-be exceeded just after a turn begins. The excess is an amount, not a rate:
-it is the grass that sat in the gaps when the turn began, and nothing more.
-How much grass is that? It depends on which circles have a gap, and the
-answer is short. Turn to the left, call $U$ the centre of the inner blade
-(the one on the side of $C$) and $L$ the centre of the outer one, $I$ the
-front corner of the notch, where the edges of the two discs cross, and $F$
-the point of the inner disc farthest from $C$; it lies on the line from $C$
-through $U$, at the distance $|CF| = \rho_1 + r$ from $C$, with
-$\rho_1 = |CU|$ (Figure~\ref{fig:gappoints}).
+So, for the discs alone, the grass cut per metre can exceed
+$(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ for an instant, just
+after a turn begins: the integral is not wrong, it simply does not apply to
+two separate arcs. The excess is an amount, not a rate: it is the grass that
+sat in the gaps when the turn began, and nothing more. With the hull, that
+grass lies in the notch, under $K$, from the moment the blades are engaged:
+it is already counted in the area $a_K$ under the deck, and the count per
+metre of Proposition~\ref{prop:weff} holds at every instant. This is exactly
+what the bound of Theorem~\ref{thm:lowerbound} needs: it adds one $a_K$ per
+engagement of the blades and at most $w_{\max}$ per metre driven, and with
+the discs the second term could be exceeded.
+
+How much grass would the excess be? It depends on which circles have a gap, and
+the answer is short. Turn to the left, call $U$ the centre of the inner blade
+(the one on the side of $C$) and $L$ the centre of the outer one, $I$ the front
+corner of the notch, where the edges of the two discs cross, and $F$ the point
+of the inner disc farthest from $C$; it lies on the line from $C$ through $U$,
+at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
+(Figure~\ref{fig:gappoints}).
 
 \begin{figure}[H]
   \centering
@@ -1828,98 +1933,12 @@ less than $\Rmin$, so never on this mower.
   about \SI{4.7}{\milli\metre\squared} of grass (Figure~\ref{fig:gappoints}, b).
 \end{example}
 
-The excess is thus a few square millimetres per turn. But the bound is used
-in Chapter~\ref{ch:measuring} as a bound that always holds, and it must.
-
-The cure is to count with a slightly larger shape that has no notch, the
-\emph{deck hull} $K$: the convex hull of the blade discs, which is the discs
-and the two notches. For two blades whose centres are
-$c = \SI{0.47}{\metre}$ apart, it is a rectangle $c \times 2r$ with a
-half-disc of radius $r$ at each end, of area $a_K = 2cr + \pi r^2$. It
-contains the blade discs, so the blades never cut grass that $K$ has not
-been over; and it meets every circle about $C$ in a single arc, so the
-count above applies to it. The grass in the gaps is then not an excess: it
-is under $K$ from the start, as part of the area $a_K$.
-
-\begin{proposition}{Area swept per metre}{weff}
-  Let the mower drive on an arc of curvature $\kappa \neq 0$
-  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that every circle
-  about $C$ meets the deck hull $K$ in a single arc (or not at all). While
-  $P$ travels a distance $ds$, the area that $K$ covers for the first time
-  is at most $\weff(\kappa)\,ds$, where
-  \[
-    \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
-      - \rho_{\mathrm{in}}^2}{2R}
-  \]
-  with $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ the smallest and the
-  largest distance from $C$ to a point of $K$, with equality when that area
-  was not cut before. The grass the blades cut during that time is at most
-  the same. Straight ahead, the same holds with $\weff(0) = w$.
-\end{proposition}
-
-\begin{proof}
-  While the heading turns by $d\theta$, $P$ travels $ds = R\,d\theta$ and
-  every point of the mower turns by $d\theta$ about $C$. A circle of radius
-  $\rho$ about $C$ meets $K$ only if $\rho_{\mathrm{in}} \le \rho \le
-  \rho_{\mathrm{out}}$, and then in a single arc. That arc turns by
-  $d\theta$ along the circle, so the points of the circle that $K$ covers
-  for the first time lie in the piece of length $\rho\,d\theta$ in front of
-  it (Figure~\ref{fig:sliding}). Adding the pieces over all the circles,
-  the area $K$ covers for the first time is at most
-  \[
-    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
-    = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
-      d\theta
-    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, ds ,
-  \]
-  with equality when all these pieces are still uncut. The blades lie in
-  $K$, so what they cut is part of what $K$ covers. Straight ahead, the
-  lines in the direction of travel play the part of the circles: each meets
-  $K$, a convex set of width $w$ across that direction, in a single
-  segment, which advances by $ds$, and the new area is at most $w\,ds$.
-\end{proof}
-
-For the default deck, the hypothesis holds at every curvature
-$|\kappa| \le \kmax$, left and right, and the radii $\rho_{\mathrm{in}}$
-and $\rho_{\mathrm{out}}$ of $K$ are those of the blade discs
-(Proposition~\ref{prop:blades}): the tests of the code check both on
-circles about $C$ for a range of radii. The price of the hull is a slightly
-larger area under the deck at standstill, $a_K = 2 \times 0.47 \times 0.25
-+ \pi \times 0.25^2 = 0.235 + 0.196 = \SI{0.431}{\metre\squared}$, against
-\SI{0.393}{\metre\squared} for the two discs; Chapter~\ref{ch:measuring}
-uses it.
-
-\begin{example}{Effective width at full lock}{weffnum}
-  With the radii of Example~\ref{ex:uncut}:
-  \[
-    \weff(\kmax) = \frac{2.0036^2 - 1.0656^2}{2 \times 1.4301}
-    = \frac{4.0144 - 1.1355}{2.8602} = \SI{1.0065}{\metre},
-  \]
-  which is more than the cutting width $w = \SI{0.97}{\metre}$
-  (Figure~\ref{fig:weff}).
-\end{example}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.55\textwidth]{figures/effective_width}
-  \caption{Area swept by the blades per metre driven by the middle of the
-    rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{0.97}{\metre}$ (straight) to \SI{1.0065}{\metre} at
-    full lock ($\kmax = \SI{0.699}{\per\metre}$): in a turn, the deck is
-    ahead of the rear axle and on the outside of its path, so it moves faster
-    than $P$.}
-  \label{fig:weff}
-\end{figure}
-
-\begin{inwords}
-  In a turn, the blades on the outside travel farther than the rear axle and
-  those on the inside less. With the deck on the rear axle the two effects
-  would cancel exactly. But the deck is ahead of the axle, so all its points
-  are a little farther from the centre of rotation and travel a little
-  farther: a metre of turning cuts slightly more grass than a metre in a
-  straight line. This is used in Chapter~\ref{ch:measuring}
-  to bound how short a complete mowing path can be.
-\end{inwords}
+The excess would thus be a few square millimetres at the start of a turn:
+following the discs would give practically the same numbers. But
+Theorem~\ref{thm:lowerbound} is a bound for every trajectory, and with the
+hull it holds exactly, at the price of a slightly larger area under the deck,
+$a_K = \SI{0.431}{\metre\squared}$ against \SI{0.393}{\metre\squared} for
+the two discs.
 
 \begin{incode}
   \code{mowersim/mower.py}: \code{Mower} holds the dimensions

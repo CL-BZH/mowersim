@@ -1959,7 +1959,69 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   are thus those with $\rho_2 - r \le \rho < m$, which pass the overlap on
   the side of $C$, through the back notch, and those with
   $M < \rho \le \rho_1 + r$, which pass it on the far side, through the
-  front notch.
+  front notch (Figure~\ref{fig:gapbands}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
+    \coordinate (C) at (-2.000,0.300);
+    \begin{scope}
+      \clip (-2.3,-1.9) rectangle (1.6,2.6);
+      \fill[green!25] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!50] (0,-0.8) circle (1);
+      \end{scope}
+      \fill[red!60, opacity=0.35] (C) ++(-55:1.432) arc[start angle=-55, end angle=40,
+        radius=1.432] -- ($(C)+(40:1.283)$) arc[start angle=40,
+        end angle=-55, radius=1.283] -- cycle;
+      \fill[black!40, opacity=0.3] (C) ++(-55:2.617) arc[start angle=-55, end angle=40,
+        radius=2.617] -- ($(C)+(40:1.432)$) arc[start angle=40,
+        end angle=-55, radius=1.432] -- cycle;
+      \fill[red!60, opacity=0.35] (C) ++(-55:3.062) arc[start angle=-55, end angle=40,
+        radius=3.062] -- ($(C)+(40:2.617)$) arc[start angle=40,
+        end angle=-55, radius=2.617] -- cycle;
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \draw[densely dotted] (C) ++(-55:1.283) arc[start angle=-55, end angle=40,
+        radius=1.283];
+      \draw[dashed] (C) ++(-55:1.432) arc[start angle=-55, end angle=40,
+        radius=1.432];
+      \draw[dashed] (C) ++(-55:2.617) arc[start angle=-55, end angle=40,
+        radius=2.617];
+      \draw[densely dotted] (C) ++(-55:3.062) arc[start angle=-55, end angle=40,
+        radius=3.062];
+    \end{scope}
+    \fill (C) circle (0.04) node[left] {$C$};
+    \fill (-0.600,0.000) circle (0.04);
+    \fill (0.600,0.000) circle (0.04);
+    \fill[blue!70!black] (0.970,1.043) circle (0.045) node[right] {$F$};
+    \fill[blue!70!black] (-0.876,-0.318) circle (0.045);
+    \node[below, font=\footnotesize] at ($(C)+(-62:1.283)$)
+      {$\rho_2 - r$};
+    \node[above, font=\footnotesize] at ($(C)+(47:1.432)$)
+      {$m$};
+    \node[above, font=\footnotesize] at ($(C)+(44:2.617)$)
+      {$M$};
+    \node[above right, font=\footnotesize] at ($(C)+(40:3.062)$)
+      {$\rho_1 + r$};
+    \draw[red!70!black] (-0.960,-0.572) -- (-1.75,-1.45) node[below,
+      align=center, font=\footnotesize] {gaps:\\ back notch};
+    \draw[red!70!black] (0.507,-1.033) -- (1.35,-1.6) node[below,
+      align=center, font=\footnotesize] {gaps:\\ front notch};
+    \node[font=\footnotesize] at (0,1.5) {inner disc};
+    \node[font=\footnotesize] at (0,-1.5) {outer disc};
+  \end{tikzpicture}
+  \caption{The circles about $C$ that have a gap, drawn schematically with
+    discs that overlap more than the blades do. The distances from $C$ to
+    the overlap (darker green) fill the interval $[m, M]$ (grey band): $m$
+    and $M$ are reached at the two black dots. The circles that meet both
+    discs go from $\rho_2 - r$, which touches the outer disc at its point
+    nearest to $C$, to $\rho_1 + r$, which touches the inner disc at its
+    point $F$ farthest from $C$ (blue dots). Those that meet both discs but
+    not the overlap (red bands) pass it on the side of $C$, through the back
+    notch, or on the far side, through the front notch.}
+  \label{fig:gapbands}
+\end{figure}
 
   To find $M$: the overlap is bounded by an arc of the edge of each disc,
   and the two arcs meet at the corners $I$ and $I' = (d - s, 0)$. Along the

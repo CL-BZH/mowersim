@@ -142,8 +142,19 @@ convention is convenient.
   origin. Edges seen counter-clockwise from the origin add area, the others
   remove it, and what is left is exactly the inside of the polygon, wherever
   the origin is: the term $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$ is half the
-  cross product of $p_i$ and $p_{i+1}$, the signed area of the triangle
-  $O\,p_i\,p_{i+1}$ (Figure~\ref{fig:shoelace}).
+  determinant
+  \[
+    \det(p_i, p_{i+1}) =
+    \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}
+    = x_i\,y_{i+1} - x_{i+1}\,y_i ,
+  \]
+  the wedge product $p_i \wedge p_{i+1}$, which is the signed area of the
+  parallelogram built on $p_i$ and $p_{i+1}$; half of it is the signed area
+  of the triangle $O\,p_i\,p_{i+1}$ (Figure~\ref{fig:shoelace}). It is
+  positive when $p_{i+1}$ is counter-clockwise from $p_i$, as seen from $O$.
+  (It is also the third component of the cross product of $(x_i, y_i, 0)$
+  and $(x_{i+1}, y_{i+1}, 0)$, whence the name ``cross product'' sometimes
+  given to it in the plane.)
 \end{inwords}
 
 \begin{figure}[H]

@@ -554,10 +554,41 @@ solutions:
   the new word ends at $(x, -y, -\varphi)$.
 \end{proof}
 
-So to find the words of a given type reaching $(x, y, \varphi)$, it is enough
-to have one formula, and to apply it to the four goals $(x, y, \varphi)$,
-$(-x, y, -\varphi)$, $(x, -y, -\varphi)$ and $(-x, -y, \varphi)$, then flip,
-reflect, or both, the solutions found. Three families need two base
+\paragraph{How the symmetries save formulas.} Flipping twice, or
+reflecting twice, gives back the word and the goal one started from. So
+Proposition~\ref{prop:symmetries} works both ways: a word $W$ reaches
+$(x, y, \varphi)$ exactly when its time flip reaches $(-x, y, -\varphi)$,
+its reflection reaches $(x, -y, -\varphi)$, and its flip and reflection
+together reach $(-x, -y, \varphi)$. Now suppose a formula is known for one
+word $W$: given a goal, it returns the lengths of $W$ that reach it, or
+says that there are none. It then also gives the three words obtained
+from $W$ by the symmetries, at no cost. To reach $(x, y, \varphi)$:
+\begin{itemize}
+  \item with the time flip of $W$: apply the formula to $(-x, y, -\varphi)$,
+    then change the signs of the lengths;
+  \item with the reflection of $W$: apply it to $(x, -y, -\varphi)$, then
+    change every L into R and every R into L;
+  \item with both: apply it to $(-x, -y, \varphi)$, then do both changes.
+\end{itemize}
+One formula, applied to four goals, thus gives four words.
+
+\begin{example}{$RSR$ from the formula of $LSL$}{rsrfromlsl}
+  $RSR$ is the reflection of $LSL$. To find the $RSR$ path to
+  $(4, 1.5, 60°)$, apply Proposition~\ref{prop:lsl} to the goal
+  $(4, -1.5, -60°)$: $c_1 = (4 - \sin(-60°),\; -1.5 + \cos(-60°))
+  = (4.8660, -1.0)$, so $c_1 - c_0 = (4.8660, -2.0)$ and
+  \begin{align*}
+    \ell_2 &= \sqrt{4.8660^2 + 2.0^2} = 5.2610, \qquad
+    \alpha = \atantwo(-2.0, 4.8660) = \SI{-0.3900}{\radian}\;(-22.3°), \\
+    \ell_1 &= \alpha \bmod 2\pi = 5.8932, \qquad
+    \ell_3 = (-1.0472 + 0.3900) \bmod 2\pi = 5.6260 .
+  \end{align*}
+  This $LSL$ reaches $(4, -1.5, -60°)$, so $RSR$ with the same lengths
+  reaches $(4, 1.5, 60°)$: a total length of $16.78$, the $RSR$ path of
+  Figure~\ref{fig:dubinswords}.
+\end{example}
+
+Three families need two base
 formulas, because no symmetry exchanges a word whose first and last arcs
 turn the same way with one where they turn opposite ways: $CSC$ ($LSL$ and
 $LSR$), $C|C_{\pi/2}SC$ ($LRSL$ and $LRSR$) and $CSC_{\pi/2}|C$ ($LSRL$ and

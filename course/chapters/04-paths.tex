@@ -22,16 +22,16 @@ it can only drive forward, then when it can also reverse?
 \begin{proposition}{Normalisation}{normalise}
   Let $q_0 = (x_0, y_0, \theta_0)$ and $q_1 = (x_1, y_1, \theta_1)$, and
   \begin{align*}
-    x' &= \frac{\cos\theta_0\,(x_1 - x_0) + \sin\theta_0\,(y_1 - y_0)}{R},
+    \hat x &= \frac{\cos\theta_0\,(x_1 - x_0) + \sin\theta_0\,(y_1 - y_0)}{R},
     \\
-    y' &= \frac{-\sin\theta_0\,(x_1 - x_0) + \cos\theta_0\,(y_1 - y_0)}{R},
+    \hat y &= \frac{-\sin\theta_0\,(x_1 - x_0) + \cos\theta_0\,(y_1 - y_0)}{R},
     \\
     \varphi &= \theta_1 - \theta_0 \quad (\text{modulo } 2\pi) .
   \end{align*}
   The drivable paths from $q_0$ to $q_1$ with curvature at most $1/R$
   correspond one to one to the drivable paths from $(0, 0, 0)$ to
-  $(x', y', \varphi)$ with curvature at most $1$, and their lengths are in
-  the ratio $R$ (Figure~\ref{fig:normalise}).
+  $(\hat x, \hat y, \varphi)$ with curvature at most $1$, and their
+  lengths are in the ratio $R$ (Figure~\ref{fig:normalise}).
 \end{proposition}
 
 \begin{figure}[!t]
@@ -58,7 +58,7 @@ it can only drive forward, then when it can also reverse?
       \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
       \draw[->, very thick, violet] (3.015,0.222) -- ++(70:0.9);
       \fill[violet] (3.015,0.222) circle (0.06) node[below]
-        {$(R x', R y', \varphi)$};
+        {$(R \hat x, R \hat y, \varphi)$};
       \draw[densely dotted] (0,0) -- (3.015,0.222);
       \node at (1.8,-1.0) {(b) rotated by $-\theta_0$};
     \end{scope}
@@ -71,7 +71,7 @@ it can only drive forward, then when it can also reverse?
       \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
       \draw[->, very thick, violet] (2.01,0.148) -- ++(70:0.6);
       \fill[violet] (2.01,0.148) circle (0.06) node[below]
-        {$(x', y', \varphi)$};
+        {$(\hat x, \hat y, \varphi)$};
       \draw[densely dotted] (0,0) -- (2.01,0.148);
       \node at (1.3,-1.0) {(c) scaled by $1/R$};
     \end{scope}
@@ -80,9 +80,9 @@ it can only drive forward, then when it can also reverse?
     the lawn's frame, and a circle of the turning radius $R$ tangent to
     $q_0$ (dashed). (b) Translating $q_0$ to the origin and rotating by
     $-\theta_0$ keeps lengths and curvatures: $q_0$ becomes $(0, 0, 0)$ and
-    $q_1$ becomes $(R x', R y', \varphi)$, with $\varphi = \theta_1 -
+    $q_1$ becomes $(R \hat x, R \hat y, \varphi)$, with $\varphi = \theta_1 -
     \theta_0$. (c) Scaling by $1/R$ makes the turning radius $1$ and the
-    goal $(x', y', \varphi)$; every path shrinks in the same ratio.}
+    goal $(\hat x, \hat y, \varphi)$; every path shrinks in the same ratio.}
   \label{fig:normalise}
 \end{figure}
 
@@ -106,7 +106,7 @@ it can only drive forward, then when it can also reverse?
   So a point $p$ goes to $\Phi(p) = S\,Q\,(p - p_0)$. In homogeneous
   coordinates, where the translation is a matrix too, this is the product
   \[
-    \begin{pmatrix} x' \\ y' \\ 1 \end{pmatrix}
+    \begin{pmatrix} \hat x \\ \hat y \\ 1 \end{pmatrix}
     =
     \begin{pmatrix} \frac1R & 0 & 0 \\ 0 & \frac1R & 0 \\ 0 & 0 & 1
     \end{pmatrix}
@@ -117,7 +117,7 @@ it can only drive forward, then when it can also reverse?
     \end{pmatrix}
     \begin{pmatrix} x_1 \\ y_1 \\ 1 \end{pmatrix} ,
   \]
-  and multiplying out gives the formulas for $x'$ and $y'$ of the
+  and multiplying out gives the formulas for $\hat x$ and $\hat y$ of the
   statement; the same product takes $p_0$ to $(0, 0)$.
 
   \emph{Headings.} The heading $\theta$ is the direction of the unit
@@ -137,21 +137,23 @@ it can only drive forward, then when it can also reverse?
 
   \emph{Lengths and curvatures.} Let $p(s)$, $0 \le s \le \ell$, be a
   drivable path parametrised by arc length, with heading $\theta(s)$:
-  $p'(s) = \pm u(\theta(s))$ ($+$ forward, $-$ in reverse) and its
-  curvature is $\kappa = \theta'(s)$. Its image is
+  its derivative is $\frac{dp}{ds}(s) = \pm u(\theta(s))$ ($+$ forward,
+  $-$ in reverse) and its curvature is $\kappa(s) = \frac{d\theta}{ds}(s)$.
+  Its image is
   $r(\sigma) = \Phi\bigl(p(R\sigma)\bigr) = \frac1R Q\,\bigl(p(R\sigma) -
   p_0\bigr)$ for $0 \le \sigma \le \ell/R$, and by the chain rule
   \[
-    r'(\sigma) = \frac1R\,Q\,p'(R\sigma)\,R = \pm\,Q\,u\bigl(\theta(R\sigma)
-    \bigr) = \pm\,u\bigl(\theta(R\sigma) - \theta_0\bigr) .
+    \frac{dr}{d\sigma}(\sigma) = \frac1R\,Q\,\frac{dp}{ds}(R\sigma)\,R
+    = \pm\,Q\,u\bigl(\theta(R\sigma)\bigr)
+    = \pm\,u\bigl(\theta(R\sigma) - \theta_0\bigr) .
   \]
   This is a unit vector, so $\sigma$ is the arc length of $r$: its length
   is $\ell/R$, and it drives forward and in reverse at the same places as
   $p$. Its heading is $\tilde\theta(\sigma) = \theta(R\sigma) - \theta_0$,
   so its curvature is
   \[
-    \tilde\kappa(\sigma) = \tilde\theta'(\sigma) = R\,\theta'(R\sigma)
-    = R\,\kappa(R\sigma) ,
+    \tilde\kappa(\sigma) = \frac{d\tilde\theta}{d\sigma}(\sigma)
+    = R\,\frac{d\theta}{ds}(R\sigma) = R\,\kappa(R\sigma) ,
   \]
   and $|\kappa| \le 1/R$ becomes $|\tilde\kappa| \le 1$.
 
@@ -162,7 +164,8 @@ it can only drive forward, then when it can also reverse?
   back, hence the one-to-one correspondence.
 \end{proof}
 
-From now on the start is $(0, 0, 0)$ and the turning radius is $1$: an arc
+From now on the start is $(0, 0, 0)$, the turning radius is $1$, and the
+goal $(\hat x, \hat y, \varphi)$ is simply written $(x, y, \varphi)$: an arc
 of length $t$ turns the heading by $t$ radians. A path made of arcs of
 maximal curvature and straight lines is written as a \emph{word}: L for an
 arc to the left, R to the right, S for a straight line, each with a signed
@@ -190,9 +193,9 @@ circles tangent to the start pose, the last on one of the two circles tangent
 to the goal, and the straight line is a common tangent of these circles
 (Figure~\ref{fig:dubinswords}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/dubins_words}
+  \includegraphics[width=0.85\textwidth]{figures/dubins_words}
   \caption{The six Dubins words from $(0, 0, 0)$ (green) to $(4, 1.5, 60°)$
     (violet), normalised (turning radius $1$), with their lengths. Dashed:
     the left and right circles of the start and of the goal. A $CSC$ word
@@ -349,8 +352,11 @@ solutions:
 \end{proposition}
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.55\textwidth}
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/symmetries}
+  \includegraphics[width=\textwidth]{figures/symmetries}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\textwidth}
   \caption{The two symmetries on the word $L^+S^+L^+$ (blue), normalised. The
     time flip (red) drives the same letters backwards: the path is the mirror
     image in the $y$ axis, and the goal $(x, y, \varphi)$ becomes
@@ -358,6 +364,7 @@ solutions:
     image in the $x$ axis, with the goal $(x, -y, -\varphi)$. Both together
     (violet) give $(-x, -y, \varphi)$. Dashed: driven in reverse.}
   \label{fig:symmetries}
+  \end{minipage}
 \end{figure}
 
 \begin{proof}
@@ -413,7 +420,7 @@ Algorithms}~\cite{lavalle2006planning} (Figure~\ref{fig:rsexamples}).
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/rs_examples}
+  \includegraphics[width=0.86\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
     arrow) to six other poses (purple arrows), for the default mower
     (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
@@ -438,9 +445,9 @@ forward only, the mower cannot simply turn round: it must first swing away
 from the next pass, then loop back (a ``bulb'' turn). With reverse, it can
 make a three-point turn instead.
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/next_pass}
+  \includegraphics[width=0.82\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
     start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
     heading west), for the default mower. Left: the shortest forward-only
@@ -504,7 +511,7 @@ estimates the time of a path with a simple model:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/ties}
+  \includegraphics[width=0.9\textwidth]{figures/ties}
   \caption{The four shortest Reeds--Shepp paths for the turn of
     Figure~\ref{fig:nextpass}: all are \SI{4.49}{\metre} long, but they take
     different times, because they reverse over different distances. Above

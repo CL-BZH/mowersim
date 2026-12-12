@@ -642,7 +642,7 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
   \centering
   \begin{tikzpicture}[font=\small, >=Stealth, node distance=0.75cm,
       box/.style={draw, rounded corners, align=center, inner sep=4pt,
-        fill=blue!6}]
+        fill=blue!18}]
     \node[box] (g) {start and\\goal};
     \node[box, right=of g] (w) {word formulas\\(step 1)};
     \node[box, right=of w] (a) {arc formulas:\\end pose (step 2)};
@@ -654,13 +654,14 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
     \draw[->] (k) -- node[above, font=\footnotesize] {yes} (r);
     \draw[->] (k.south) -- ++(0,-0.35) node[right, font=\footnotesize]
       {no: rejected};
-    \node[box, fill=orange!10, below=1.0cm of a] (t)
+    \node[box, fill=orange!30, below=1.0cm of a] (t)
       {software tests: end pose again by small steps,\\
        all 48 words, distance, \code{rsplan}, Dubins};
     \draw[->, dashed] (r.south) |- (t.east);
   \end{tikzpicture}
-  \caption{How the planner computes a path between two poses (blue), and
-    what the software tests check on its answers (orange). The word
+  \caption{How the planner computes a path between two poses (blue
+    boxes), and what the software tests check on its answers (orange
+    box). The word
     formulas propose candidate paths; the arc formulas compute where each
     one ends; only those that end at the goal are kept.}
   \label{fig:pipeline}

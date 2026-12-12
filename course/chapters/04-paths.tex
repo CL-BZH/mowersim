@@ -178,29 +178,87 @@ it can only drive forward, then when it can also reverse?
 \end{proof}
 
 From now on the start is $(0, 0, 0)$, the turning radius is $1$, and the
-goal $(\hat x, \hat y, \varphi)$ is simply written $(x, y, \varphi)$: an arc
-of length $t$ turns the heading by $t$ radians. A path made of arcs of
-maximal curvature and straight lines is written as a \emph{word}: L for an
-arc to the left, R to the right, S for a straight line, each with a signed
-length (negative in reverse). For example $L^+ S^+ L^+$ is ``left arc
-forward, straight line forward, left arc forward''.
+goal $(\hat x, \hat y, \varphi)$ is simply written $(x, y, \varphi)$: the
+curvature is bounded by $|\kappa| \le 1$, and an arc of curvature $\pm 1$
+and length $t$ turns the heading by $t$ radians.
+
+The shortest paths will turn out to be made of three kinds of pieces only
+(Figure~\ref{fig:letters}):
+\begin{itemize}
+  \item L, an arc at full lock to the left: curvature $\kappa = +1$;
+  \item R, an arc at full lock to the right: curvature $\kappa = -1$;
+  \item S, a straight line: curvature $\kappa = 0$.
+\end{itemize}
+A path made of such pieces is written as a \emph{word}, the sequence of its
+letters, each with a signed length: positive forward, negative in reverse
+(the change of the signed distance $s$ along the piece). For example
+$L^+ S^+ L^+$ is ``left arc forward, straight line forward, left arc
+forward''. The letter $C$ (for ``circular'') stands for an arc on either
+side, L or R: $CSC$ means any of $LSL$, $LSR$, $RSL$, $RSR$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    \draw[black!30, dashed] (0,1) circle (1) (0,-1) circle (1);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=0, radius=1] node[right] {L, $\kappa = +1$};
+    \draw[very thick, red!70!black] (0,0) arc[start angle=90,
+      end angle=0, radius=1] node[right] {R, $\kappa = -1$};
+    \draw[very thick, black] (0,0) -- (2.2,0) node[right] {S, $\kappa = 0$};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.5,0);
+    \fill[green!50!black] (0,0) circle (0.05);
+    \fill (0,1) circle (0.03) node[left] {$(0, 1)$};
+    \fill (0,-1) circle (0.03) node[left] {$(0, -1)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{The three letters, driven forward from the start $(0, 0, 0)$
+    (green arrow), normalised. L runs on the left circle of the start
+    (centre $(0, 1)$), R on its right circle (centre $(0, -1)$), both at
+    full lock; S goes straight. Each is drawn here over a quarter turn or a
+    comparable length; in a word each letter has its own length.}
+  \label{fig:letters}
+  \end{minipage}
+\end{figure}
 
 \section{Forward only: Dubins paths}
 
-\begin{theorem}{Dubins, 1957}{dubins}
+\paragraph{The problem.} Driving forward only means that the signed speed
+stays positive, $v > 0$. The length of a path depends only on its shape,
+not on how fast it is driven, so the speed can be taken constant,
+$v = 1$; then $s = t$, and the bicycle model (Theorem~\ref{thm:bicycle})
+becomes
+\[
+  \frac{dx}{ds} = \cos\theta, \qquad \frac{dy}{ds} = \sin\theta, \qquad
+  \frac{d\theta}{ds} = \kappa(s), \qquad |\kappa(s)| \le 1 ,
+\]
+where the curvature $\kappa(s)$, that is, the steering, can be any
+piecewise continuous function of $s$ within the bound. This vehicle is
+known as the \emph{Dubins car}. The question is: among all such paths
+from $(0, 0, 0)$ to $(x, y, \varphi)$, which is the shortest?
+Nothing says yet that the steering should be at full lock or straight:
+this is what the theorem proves.
+
+\begin{theorem}[unbreakable]{Dubins, 1957}{dubins}
   Between any two poses, a shortest drivable path that only drives forward
   exists, and it is one of the six words
   \[
     LSL,\quad RSR,\quad LSR,\quad RSL \quad (\text{type } CSC),
     \qquad RLR,\quad LRL \quad (\text{type } CCC),
   \]
-  where each arc has the maximal curvature, and in a $CCC$ word the middle
-  arc is longer than $\pi$.
+  with arcs of length less than $2\pi$ and a straight line of length
+  $\ge 0$ (a length may be zero, so $LS$ or $L$ alone are included), and,
+  in a $CCC$ word, a middle arc longer than $\pi$. In other words, along a
+  shortest path the curvature only takes the values $+1$, $-1$ and $0$,
+  and changes at most twice.
 \end{theorem}
 
 The proof~\cite{dubins1957curves} is
-beyond this course; the theorem turns an optimisation over all paths into a
-choice among six candidates, each given by a closed formula. The idea of the
+beyond this course (LaValle~\cite{lavalle2006planning}, Section~15.3,
+sketches it with optimal control); the theorem turns an optimisation over
+all paths into a choice among six candidates, each given by a closed
+formula. The idea of the
 $CSC$ formulas is plain geometry: the first arc runs on one of the two
 circles tangent to the start pose, the last on one of the two circles tangent
 to the goal, and the straight line is a common tangent of these circles
@@ -233,9 +291,9 @@ to the goal, and the straight line is a common tangent of these circles
   drives from $(0, 0, 0)$ to $(x, y, \varphi)$.
 \end{proposition}
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
     \def\a{17.697}
     \coordinate (c0) at (0,1);
     \coordinate (c1) at (3.134,2);
@@ -335,7 +393,7 @@ really reach the goal, and returns the shortest.
 
 \section{With reverse: Reeds--Shepp paths}
 
-\begin{theorem}{Reeds and Shepp, 1990~\cite{reeds1990optimal}}{reedsshepp}
+\begin{theorem}{Reeds and Shepp, 1990}{reedsshepp}
   If the vehicle may also reverse, a shortest drivable path between two poses
   is one of 48 words of at most five segments, with at most two cusps.
   Writing $C$ for an arc on either side (L or R), they form nine families,
@@ -349,7 +407,8 @@ really reach the goal, and returns the shortest.
   is an arc of a quarter turn.
 \end{theorem}
 
-The 48 words do not need 48 formulas. Two symmetries map solutions onto
+The proof~\cite{reeds1990optimal} is beyond this course too. The 48 words
+do not need 48 formulas. Two symmetries map solutions onto
 solutions:
 
 \begin{proposition}{Time flip and reflection}{symmetries}

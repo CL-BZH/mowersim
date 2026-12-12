@@ -600,18 +600,51 @@ observed that one formula per word always sufficed, without proving it, and
 the code uses one.
 
 \paragraph{How the code makes sure every word is right.}
-The closed formulas are easy to get subtly wrong. The code therefore never
-trusts a formula alone: each candidate word is driven with the exact arc
-formulas of Proposition~\ref{prop:arc}, and kept only if it ends at the goal
-(within $10^{-5}$). The tests then check, on thousands of random pairs of
-poses, that all 48 words occur, that the distance found is symmetric
-(as short from $q_0$ to $q_1$ as back) and satisfies the triangle
-inequality, that it is never longer than the result of an independent
-implementation, and that whenever the shortest Reeds--Shepp path happens to
-drive only forward, it has exactly the length of the shortest Dubins path.
-Both families, with the geometric arguments behind them, are presented in
-Section~15.3 of LaValle's \emph{Planning
-Algorithms}~\cite{lavalle2006planning} (Figure~\ref{fig:rsexamples}).
+The twelve base formulas are long trigonometric expressions, and the
+symmetries add sign changes and letter swaps on top of them. A single wrong
+sign, or a $\bmod 2\pi$ in the wrong place, gives a word that looks
+plausible but does not end at the goal, or loses a word that would have
+been the shortest. Such errors do not show by reading the code, so the code
+guards against them in two ways.
+
+\emph{Every time the planner runs: check by driving.} The formulas only
+propose candidate words. Each candidate is turned into segments (its letters
+and its lengths times $R_{\min}$) and driven from the start with the exact
+arc formulas of Proposition~\ref{prop:arc}. It is kept only if it ends at
+the goal, within $10^{-5}$ (in metres for the position, in radians for the
+heading); the shortest of the words kept is the answer. So a wrong formula
+can never produce a path that misses the goal: at worst it loses a word,
+and that is what the tests look for.
+
+\emph{Once, in the tests: check the answers against what must hold.} The
+tests draw thousands of random pairs of poses (positions in a
+$\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings) and check:
+\begin{itemize}
+  \item \emph{the path reaches the goal}, driven again by a separate
+    step-by-step integration of the bicycle model, which does not use the
+    arc formulas, and its curvature stays within the bound;
+  \item \emph{all 48 words occur}: each one is found, and passes the check
+    by driving, for at least one pair, so that no formula is dead;
+  \item \emph{the length behaves like a distance} $d$: $d(a, b) = d(b, a)$,
+    since a path from $a$ to $b$ driven back in the opposite gear goes
+    from $b$ to $a$ with the same length; $d(a, c) \le d(a, b) + d(b, c)$,
+    since otherwise going through $b$ would beat the shortest path from
+    $a$ to $c$; and $d(a, b)$ is at least the straight-line distance;
+  \item \emph{it is never longer than the result of an independent
+    implementation} (the library \code{rsplan}, when it is installed): a
+    longer result would mean a lost word;
+  \item \emph{Dubins and Reeds--Shepp agree}: the shortest Dubins path is
+    never shorter than the shortest Reeds--Shepp path (it has fewer paths
+    to choose from), and when the shortest Reeds--Shepp path happens to
+    drive only forward, it is a Dubins path, so the two lengths must be
+    equal.
+\end{itemize}
+Each check would catch a different kind of mistake: a path that misses
+the goal, a formula that never works, a word lost for some goals only, or
+the two families getting out of step. Both families, with the geometric
+arguments behind them, are presented in Section~15.3 of LaValle's
+\emph{Planning Algorithms}~\cite{lavalle2006planning}
+(Figure~\ref{fig:rsexamples}).
 
 \begin{figure}[!t]
   \centering

@@ -2075,21 +2075,52 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 
   \emph{Round a circle, the distance to $C$ only depends on the angle from
   the farthest point.} Take a point $X$ on the edge of the inner disc, and
-  let $\varphi$ be the angle at $U$ between $\overrightarrow{UF}$ and
-  $\overrightarrow{UX}$. The vector $\overrightarrow{UF}$ has length $r$
-  and the direction of $\overrightarrow{CU}$, of length $\rho_1$, so
-  $\overrightarrow{CX} = \overrightarrow{CU} + \overrightarrow{UX}$ gives
+  let $\varphi \in [0, \pi]$ be the angle at $U$ between
+  $\overrightarrow{UF}$ and $\overrightarrow{UX}$. We have
+  $|\overrightarrow{CU}| = \rho_1$ and
+  $|\overrightarrow{UF}| = |\overrightarrow{UX}| = r$, since $F$ and $X$
+  are on the edge of the disc of centre $U$ and radius $r$. The point $F$
+  is on the line from $C$ through $U$, beyond $U$, so
+  $\overrightarrow{UF}$ has the direction of $\overrightarrow{CU}$:
   \[
-    |CX|^2 = \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
+    \overrightarrow{CU} = \frac{\rho_1}{r}\,\overrightarrow{UF} .
   \]
-  This is largest at $F$ ($\varphi = 0$, where $|CX| = \rho_1 + r$), and
-  it decreases as $X$ moves away from $F$, the same way on both sides, down
-  to $\rho_1 - r$ at the point opposite $F$ ($\varphi = \pi$). So on an arc
-  of this circle, the distance to $C$ is largest at the point of the arc
-  nearest to $F$: at $F$ itself if the arc contains $F$, and otherwise at
-  the end of the arc on the side of $F$ (Figure~\ref{fig:distcircle}). The
-  same holds round the outer disc, with its own farthest point $F_2$, on
-  the line from $C$ through $L$.
+  Going from $C$ to $X$ through $U$,
+  $\overrightarrow{CX} = \overrightarrow{CU} + \overrightarrow{UX}$, and
+  expanding the square of the length with the dot product,
+  \begin{align*}
+    |CX|^2
+    &= \bigl(\overrightarrow{CU} + \overrightarrow{UX}\bigr) \cdot
+       \bigl(\overrightarrow{CU} + \overrightarrow{UX}\bigr) \\
+    &= |\overrightarrow{CU}|^2
+       + 2\,\overrightarrow{CU} \cdot \overrightarrow{UX}
+       + |\overrightarrow{UX}|^2 \\
+    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\,
+       \overrightarrow{UF} \cdot \overrightarrow{UX} + r^2 \\
+    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\,
+       |\overrightarrow{UF}|\,|\overrightarrow{UX}|\cos\varphi + r^2 \\
+    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\, r \cdot r\cos\varphi + r^2 \\
+    &= \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
+  \end{align*}
+  The only thing that varies with $X$ is $\cos\varphi$, and $\cos$
+  decreases on $[0, \pi]$, from $1$ to $-1$. So $|CX|$ is largest at $F$,
+  where $\varphi = 0$:
+  \[
+    |CF|^2 = \rho_1^2 + 2\rho_1 r + r^2 = (\rho_1 + r)^2 ,
+  \]
+  it decreases as $X$ moves away from $F$, that is, as $\varphi$ grows,
+  the same way on both sides (a point and its mirror image in the line
+  $CF$ have the same $\varphi$), and it is smallest at the point $N$
+  opposite $F$, where $\varphi = \pi$:
+  \[
+    |CN|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
+  \]
+  So on an arc of this circle, the distance to $C$ is largest at the point
+  of the arc with the smallest $\varphi$, that is, the nearest to $F$: at
+  $F$ itself if the arc contains $F$, and otherwise at the end of the arc
+  on the side of $F$ (Figure~\ref{fig:distcircle}). The same holds round
+  the outer disc, with its own farthest point $F_2$, on the line from $C$
+  through $L$, beyond $L$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}

@@ -2414,8 +2414,64 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     \frac{R - y}{d} < \frac{y}{s}
     \iff R < y + \frac{d\,y}{s} .
   \]
-  This bound is where the line through $I$ and $U$, of slope $-y/s$,
-  meets the line $x = 0$ of the rear axle: at the height $y + d\,y/s$.
+  The bound $R^* = y + d\,y/s$ has a simple picture
+  (Figure~\ref{fig:rstar}). The limit case $\beta = \alpha$ is when $C$,
+  $U$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
+  line through $I$ and $U$ crosses the line $x = 0$ of the rear axle. That
+  line goes through $U = (d, y)$ and $I = (d + s, 0)$, so its slope is
+  \[
+    \frac{0 - y}{(d + s) - d} = -\frac{y}{s} ,
+  \]
+  and its point at the abscissa $x$ has the height
+  $y - \frac{y}{s}(x - d)$. At $x = 0$ this is $y + d\,y/s = R^*$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.42\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.75, >=Stealth, font=\small]
+    \coordinate (P) at (0,0);
+    \coordinate (U) at (2,0.8);
+    \coordinate (I) at (2.6,0);
+    \coordinate (R*) at (0,3.467);
+    \fill[green!20] (U) circle (1) (2,-0.8) circle (1);
+    \begin{scope}
+      \clip (U) circle (1);
+      \fill[green!45] (2,-0.8) circle (1);
+    \end{scope}
+    \draw[green!40!black] (U) circle (1) (2,-0.8) circle (1);
+    \draw[densely dotted] (0,-0.6) -- (0,4.8);
+    \draw[black!50] (-0.3,0) -- (3.3,0);
+    \draw[dashed] (R*) -- ($(R*)!1.25!(I)$);
+    \draw[red!70!black, thick] (0,2.6) -- (2.743,0.131);
+    \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
+    \draw (U) -- (2,0) -- (I);
+    \node[left, font=\footnotesize] at (2,0.4) {$y$};
+    \node[below, font=\footnotesize] at (2.3,0) {$s$};
+    \fill (P) circle (0.04) node[below left] {$P$};
+    \fill (U) circle (0.04) node[left=1pt] {$U$};
+    \fill (I) circle (0.045) node[below right=-1pt] {$I$};
+    \draw[fill=white] (R*) circle (0.06) node[left] {$R^*$};
+    \fill[red!70!black] (0,2.6) circle (0.06) node[left] {$C$};
+    \fill[violet] (0,4.6) circle (0.06) node[left] {$C$};
+    \fill[red!70!black] (2.743,0.131) circle (0.06);
+    \node[red!70!black, right] at (2.743,0.2) {$F$};
+    \fill[violet] (2.466,-0.085) circle (0.06);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\textwidth}
+  \caption{The bound $R^*$, schematically. The line through $I$ and $U$
+    (dashed), of slope $-y/s$, crosses the line of the rear axle (dotted)
+    at the height $R^* = y + d\,y/s$ above $P$. With $C$ below $R^*$
+    (red), the line from $C$ through $U$ is flatter than the dashed line,
+    and $F$ falls in front of $I$, outside the outer disc: a gap at the
+    front. With $C$ above $R^*$ (violet), it is steeper, and $F$ falls
+    inside the outer disc.}
+  \label{fig:rstar}
+  \end{minipage}
+\end{figure}
+
+  So $C$ below this crossing ($R < R^*$) gives a gap at the front, and $C$
+  above it none.
 \end{proof}
 
 The back notch, between the two discs behind their overlap, works the same

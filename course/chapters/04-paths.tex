@@ -745,7 +745,7 @@ make a three-point turn $L^+R^-L^+$ instead, only \SI{4.49}{\metre} long
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{figures/next_pass}
+  \includegraphics[width=0.85\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
     start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
     heading west), for the default mower. Left: the shortest forward-only
@@ -796,19 +796,29 @@ estimates the time of a path with a simple model:
   the end of the pass, against \SI{1.3}{\metre} in the three-point turn.
 \end{example}
 
+The three-point turn of Example~\ref{ex:threepoint}, into the next pass,
+from $(0, 0, 0)$ to $(0, \SI{0.92}{\metre}, 180°)$, is not the only
+shortest path for that turn: four Reeds--Shepp words have the same length,
+\SI{4.49}{\metre}, but different times (Figure~\ref{fig:ties}).
+
 \begin{figure}[H]
+  \begin{minipage}[c]{0.6\textwidth}
   \centering
-  \includegraphics[width=0.68\textwidth]{figures/ties}
-  \caption{The four shortest Reeds--Shepp paths for the turn of
-    Figure~\ref{fig:nextpass}: all are \SI{4.49}{\metre} long, but they take
+  \includegraphics[width=\textwidth]{figures/ties}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.37\textwidth}
+  \caption{The four shortest Reeds--Shepp paths for the turn into the next
+    pass, from $(0, 0, 0)$ to $(0, \SI{0.92}{\metre}, 180°)$
+    (Figure~\ref{fig:nextpass}, right): all are \SI{4.49}{\metre} long, but
+    they take
     different times, because they reverse over different distances. Above
     each panel: the word, its length and its time with the speeds of
     Definition~\ref{def:time}.}
   \label{fig:ties}
+  \end{minipage}
 \end{figure}
 
-For this turn there are four shortest paths (Figure~\ref{fig:ties}), with the
-same length but different times. This is why the code has two functions:
+ This is why the code has two functions:
 \code{shortest} returns a shortest path, and \code{fastest} returns, among
 all the Reeds--Shepp candidates, the one with the least time. The latter is
 not a time-optimal planner (the fastest path might be none of the

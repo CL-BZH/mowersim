@@ -194,14 +194,15 @@ def fig_ties():
     a, b = Pose(0, 0, 0), Pose(0, spacing, math.pi)
     words = [w for w in candidates(a, b, R) if abs(w.length - candidates(a, b, R)[0].length)
              < 1e-6]
-    fig, axes = plt.subplots(1, len(words), figsize=(7.2, 2.4))
-    for ax, w in zip(axes, words):
+    fig, axes = plt.subplots(2, 2, figsize=(6.0, 6.4))
+    for ax, w in zip(axes.flat, words):
         segs = w.segments(R)
         t = path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
         sig = " ".join(f"{c}{'+' if x > 0 else '−'}" for c, x in zip(w.letters, w.lengths))
         _draw_path(ax, segs, a, b, f"{sig}\n{w.length * R:.2f} m, {t:.2f} s")
-        ax.set_xlim(-3.2, 3.2)
-        ax.set_ylim(-2.3, 3.2)
+        ax.set_xlim(-2.7, 2.7)
+        ax.set_ylim(-2.3, 3.1)
+    fig.tight_layout()
     save(fig, "ties.pdf")
 
 

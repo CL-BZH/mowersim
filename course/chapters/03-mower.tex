@@ -1963,7 +1963,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
     \coordinate (C) at (-3.500,1.500);
     \begin{scope}
       \clip (-3.8,-1.95) rectangle (1.7,2.05);
@@ -2038,7 +2038,88 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   $M = |CF| = \rho_1 + r$ if $F$ lies in the outer disc, and no circle has
   a gap at the front; otherwise $M = |CI|$ ($I$ is farther from $C$ than
   $I'$: $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$), and the
-  circles with $|CI| < \rho \le |CF|$ have a gap at the front.
+  circles with $|CI| < \rho \le |CF|$ have a gap at the front
+  (Figure~\ref{fig:findM}).
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small,
+      baseline=(b)]
+    \coordinate (b) at (0,-2.3);
+    \begin{scope}
+      \clip (-2.6,-1.95) rectangle (1.75,3.5);
+      \fill[green!20] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!45] (0,-0.8) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      % the edge of the overlap: an arc of each disc
+      \draw[very thick, blue!70!black] (0,0.8) ++(-126.87:1)
+        arc[start angle=-126.87, end angle=-53.13, radius=1];
+      \draw[very thick, orange!80!black] (0,-0.8) ++(53.13:1)
+        arc[start angle=53.13, end angle=126.87, radius=1];
+      \draw[densely dotted, thick] (-1.000,3.200) ++(-88:3.600)
+        arc[start angle=-88, end angle=-55, radius=3.600];
+      \draw[densely dotted, black!50] (-1.000,3.200) -- (0.385,-0.123);
+    \end{scope}
+    \fill (-1.000,3.200) circle (0.05) node[above] {$C$};
+    \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U$};
+    \fill (0.6,0) circle (0.045) node[below right=-1pt] {$I$};
+    \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
+    \fill[blue!70!black] (0.385,-0.123) circle (0.06);
+    \node[blue!70!black, below=2pt] at (0.385,-0.123) {$F$};
+    \node[right, font=\footnotesize] at (1.065,0.251) {$M = |CF|$};
+    \node[font=\footnotesize] at (-0.4,-2.3) {(a) $F$ in the outer disc};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small,
+      baseline=(b)]
+    \coordinate (b) at (0,-2.3);
+    \begin{scope}
+      \clip (-2.6,-1.95) rectangle (1.75,3.5);
+      \fill[green!20] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \begin{scope}
+        \clip (0,0.8) circle (1);
+        \fill[green!45] (0,-0.8) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
+      \fill[red!60, opacity=0.35] (-2.200,1.400) ++(-55:3.280)
+        arc[start angle=-55, end angle=0, radius=3.280]
+        -- ($(-2.200,1.400)+(0:3.130)$)
+        arc[start angle=0, end angle=-55, radius=3.130] -- cycle;
+      % the edge of the overlap: an arc of each disc
+      \draw[very thick, blue!70!black] (0,0.8) ++(-126.87:1)
+        arc[start angle=-126.87, end angle=-53.13, radius=1];
+      \draw[very thick, orange!80!black] (0,-0.8) ++(53.13:1)
+        arc[start angle=53.13, end angle=126.87, radius=1];
+      \draw[dashed, thick] (-2.200,1.400) ++(-55:3.130)
+        arc[start angle=-55, end angle=0, radius=3.130];
+      \draw[densely dotted] (-2.200,1.400) ++(-55:3.280)
+        arc[start angle=-55, end angle=0, radius=3.280];
+      \draw[densely dotted, black!50] (-2.200,1.400) -- (0.965,0.537);
+    \end{scope}
+    \fill (-2.200,1.400) circle (0.05) node[above] {$C$};
+    \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U$};
+    \fill (0.6,0) circle (0.045) node[below right=-1pt] {$I$};
+    \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
+    \fill[blue!70!black] (0.965,0.537) circle (0.06);
+    \node[blue!70!black, right=2pt] at (0.965,0.537) {$F$};
+    \node[left, font=\footnotesize] at (-0.404,-1.164) {$M = |CI|$};
+    \node[above, font=\footnotesize] at (1.080,1.400) {$|CF|$};
+    \node[font=\footnotesize] at (-0.4,-2.3) {(b) $F$ outside the outer disc};
+  \end{tikzpicture}
+  \caption{Finding $M$, the largest distance from $C$ to the overlap (darker
+    green), schematically. The edge of the overlap is an arc of the inner
+    disc (blue) and an arc of the outer disc (orange), meeting at $I$ and
+    $I'$. Round the inner disc, the distance to $C$ grows towards its
+    farthest point $F$, on the line $CU$ (dotted). (a) Gentle turn: $F$ is
+    on the blue arc, so $M = |CF|$: no gap at the front. (b) Tight turn: $F$
+    is beyond $I$, outside the outer disc, so along the blue arc the
+    distance is largest at $I$ and $M = |CI|$; the circles between $|CI|$
+    (dashed) and $|CF|$ (dotted, red band) reach both discs but not the
+    overlap: a gap in the front notch.}
+\label{fig:findM}
+\end{figure}
 
   It remains to say where $F$ is. The edge of the inner disc inside the
   outer disc is its lower arc, from $I'$ to $I$. Seen from $U$, $F$ is in

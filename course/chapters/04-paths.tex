@@ -466,8 +466,24 @@ really reach the goal, and returns the shortest.
   is an arc of a quarter turn.
 \end{theorem}
 
-The proof~\cite{reeds1990optimal} is beyond this course too. The 48 words
-do not need 48 formulas. Two symmetries map solutions onto
+The proof~\cite{reeds1990optimal} is beyond this course too; Section~15.3
+of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning} presents
+both families with the geometric arguments behind them.
+Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
+goals.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/rs_examples}
+  \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
+    arrow) to six other poses (purple arrows), for the default mower
+    (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
+    reverse; black triangles: cusps. The word above each panel gives each
+    segment's letter and direction ($+$ forward, $-$ reverse).}
+  \label{fig:rsexamples}
+\end{figure}
+
+The 48 words do not need 48 formulas. Two symmetries map solutions onto
 solutions:
 
 \begin{proposition}{Time flip and reflection}{symmetries}
@@ -616,8 +632,12 @@ heading); the shortest of the words kept is the answer. So a wrong formula
 can never produce a path that misses the goal: at worst it loses a word,
 and that is what the tests look for.
 
-\emph{Once, in the tests: check the answers against what must hold.} The
-tests draw thousands of random pairs of poses (positions in a
+\emph{In the software tests: check the answers against what must hold.}
+The repository comes with automated tests (\code{tests/test\_mowersim.py},
+run with \code{pytest}), small programs that call the planner on chosen
+inputs and fail if a result is wrong. They are run whenever the code is
+changed, not when the planner is used. For the path words, they draw
+thousands of random pairs of poses (positions in a
 $\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings) and check:
 \begin{itemize}
   \item \emph{the path reaches the goal}, driven again by a separate
@@ -641,21 +661,7 @@ $\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings) and check:
 \end{itemize}
 Each check would catch a different kind of mistake: a path that misses
 the goal, a formula that never works, a word lost for some goals only, or
-the two families getting out of step. Both families, with the geometric
-arguments behind them, are presented in Section~15.3 of LaValle's
-\emph{Planning Algorithms}~\cite{lavalle2006planning}
-(Figure~\ref{fig:rsexamples}).
-
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.76\textwidth]{figures/rs_examples}
-  \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
-    arrow) to six other poses (purple arrows), for the default mower
-    (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
-    reverse; black triangles: cusps. The word above each panel gives each
-    segment's letter and direction ($+$ forward, $-$ reverse).}
-  \label{fig:rsexamples}
-\end{figure}
+the two families getting out of step.
 
 \section{The mowing case: turning into the next pass}
 \label{sec:nextpass}

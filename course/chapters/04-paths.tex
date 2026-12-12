@@ -287,9 +287,9 @@ to the goal, and the straight line is a common tangent of these circles
 \begin{proposition}{The word $LSL$}{lsl}
   Let $c_0 = (0, 1)$ be the centre of the left circle of the start pose and
   $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
-  of the goal $(x, y, \varphi)$. Write $c_1 - c_0 = u\,(\cos\alpha,
-  \sin\alpha)$ with $u \ge 0$ (any $\alpha$ if $u = 0$). Then $L^+ S^+ L^+$ with
-  lengths
+  of the goal $(x, y, \varphi)$ (Figure~\ref{fig:lsl}, a). Write
+  $c_1 - c_0 = u\,(\cos\alpha, \sin\alpha)$ with $u \ge 0$ (any $\alpha$
+  if $u = 0$). Then $L^+ S^+ L^+$ with lengths
   \[
     t = \alpha \bmod 2\pi, \qquad u = |c_1 - c_0|, \qquad
     v = (\varphi - \alpha) \bmod 2\pi
@@ -299,7 +299,43 @@ to the goal, and the straight line is a common tangent of these circles
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.4, >=Stealth, font=\small,
+      baseline=(ba)]
+    % (a) the goal (x, y) at the origin, phi = 60 degrees
+    \coordinate (G) at (0,0);
+    \coordinate (C1) at (-0.866,0.5);
+    \coordinate (U) at (0.5,0.866);
+    \coordinate (H) at (-0.866,0);
+    \coordinate (ba) at (0,-0.4);
+    \draw[black!40] (C1) ++(-60:1) arc[start angle=-60, end angle=10,
+      radius=1];
+    \draw[densely dotted] (-1.05,0) -- (0.85,0);
+    \draw[densely dotted] (0,0) -- (0,0.95);
+    \draw[thick, black!60] (G) -- (H) node[midway, below]
+      {$\sin\varphi$};
+    \draw[thick, black!60] (H) -- (C1) node[midway, left]
+      {$\cos\varphi$};
+    \draw[->, very thick, violet] (G) -- (U) node[above, align=center,
+      font=\footnotesize] {$\bu_\varphi =$\\$(\cos\varphi, \sin\varphi)$};
+    \draw[->, very thick, orange!80!black] (G) -- (C1) node[midway,
+      below=-1pt, font=\footnotesize] {$1$};
+    \node[orange!80!black, align=center, font=\footnotesize]
+      at (-0.62,0.95) {$\bn_\varphi =$\\$(-\sin\varphi, \cos\varphi)$};
+    \draw (G) ++(60:0.08) -- ++(150:0.08) -- ++(240:0.08);
+    \coordinate (E) at (0.8,0);
+    \coordinate (N) at (0,0.8);
+    \pic[draw, "$\varphi$", angle radius=0.45cm, angle eccentricity=1.4]
+      {angle=E--G--U};
+    \pic[draw, "$\varphi$", angle radius=0.75cm, angle eccentricity=1.25]
+      {angle=N--G--C1};
+    \fill (G) circle (0.03) node[below right] {$(x, y)$};
+    \fill (C1) circle (0.03) node[above left] {$c_1$};
+    \node[font=\normalsize] at (-0.1,-0.4) {(a)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small,
+      baseline=(bb)]
+    \coordinate (bb) at (0,-0.75);
+    \node[font=\normalsize] at (2.0,-0.75) {(b)};
     \def\a{17.697}
     \coordinate (c0) at (0,1);
     \coordinate (c1) at (3.134,2);
@@ -342,7 +378,16 @@ to the goal, and the straight line is a common tangent of these circles
     \fill (T1) circle (0.035);
     \node[below right=-1pt, font=\footnotesize] at (T1) {$c_1 - \bn_\alpha$};
   \end{tikzpicture}
-  \caption{The construction of an $L^+S^+L^+$ path (normalised, turning
+  \caption{(a) The centre of the left circle of the goal $(x, y, \varphi)$.
+    It is at the distance $1$ (the turning radius) from $(x, y)$, on the
+    left of the heading $\bu_\varphi$: along $\bn_\varphi$, which is
+    $\bu_\varphi$ turned by $+90°$. Both make the angle $\varphi$,
+    $\bu_\varphi$ with the horizontal and $\bn_\varphi$ with the vertical,
+    so going from
+    $(x, y)$ to $c_1$ moves by $\sin\varphi$ to the left and $\cos\varphi$
+    up: $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$. Drawn for
+    $\varphi = 60°$.
+    (b) The construction of an $L^+S^+L^+$ path (normalised, turning
     radius 1) from $(0, 0, 0)$ to $(4, 1.5, 60°)$. The first arc runs on the
     left circle of the start (centre $c_0$), the last on the left circle of
     the goal (centre $c_1$), and the straight line, parallel to $c_1 - c_0$,

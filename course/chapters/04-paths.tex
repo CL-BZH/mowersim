@@ -499,26 +499,59 @@ solutions:
 \end{figure}
 
 \begin{proof}
-  Along the path, the pose $(x(s), y(s), \theta(s))$ satisfies
-  $d\theta/ds = \kappa$, $dx/ds = \cos\theta$, $dy/ds = \sin\theta$.
-
-  \emph{Time flip.} Let $\tilde s = -s$ and $(\tilde x, \tilde y,
-  \tilde\theta) = (-x, y, -\theta)$. Then
+  \emph{The idea.} Drive the word in time, as in the bicycle model
+  (Theorem~\ref{thm:bicycle}): at the time $t$ the pose is
+  $(x(t), y(t), \theta(t))$, the signed speed is $v(t)$ and the curvature
+  is $\kappa(t)$, which is $+1$ on an L, $-1$ on an R and $0$ on an S. The
+  pose follows
   \[
-    \frac{d\tilde\theta}{d\tilde s} = \frac{d\theta}{ds} = \kappa, \quad
-    \frac{d\tilde x}{d\tilde s} = \frac{dx}{ds} = \cos\theta
-      = \cos\tilde\theta, \quad
-    \frac{d\tilde y}{d\tilde s} = -\frac{dy}{ds} = -\sin\theta
-      = \sin\tilde\theta,
+    \frac{dx}{dt} = v\cos\theta, \qquad
+    \frac{dy}{dt} = v\sin\theta, \qquad
+    \frac{d\theta}{dt} = v\,\kappa ,
   \]
-  so the new pose follows the bicycle model with the same curvature (the
-  same letters), along signed lengths of opposite signs. It starts at
-  $(0, 0, 0)$ and ends at $(-x, y, -\varphi)$.
+  and the signed length of a piece is the integral of $v$ over its time.
+  These equations fix the path once the start pose and the functions
+  $v(t)$ and $\kappa(t)$ are given: piece by piece, an arc or a segment is
+  determined by its start pose, its letter and its signed length. So to
+  find the path of the new word, it is enough to guess a path, and check
+  that it starts at $(0, 0, 0)$ and satisfies the three equations with the
+  new $v$ and $\kappa$: it is then \emph{the} path of the new word, and its
+  end is the new goal.
 
-  \emph{Reflection.} Let $(\tilde x, \tilde y, \tilde\theta) = (x, -y,
-  -\theta)$ with the same $s$. Then $d\tilde\theta/ds = -\kappa$ (L and R
-  swap), $d\tilde x/ds = \cos\theta = \cos\tilde\theta$ and $d\tilde y/ds =
-  -\sin\theta = \sin\tilde\theta$. It ends at $(x, -y, -\varphi)$.
+  \emph{Time flip.} The new word has the same letters, so the same
+  $\kappa$, and the opposite signed lengths: it is driven with the speed
+  $\tilde v = -v$ (same gear changes, opposite directions). The guess is
+  the mirror image in the $y$ axis,
+  $(\tilde x, \tilde y, \tilde\theta) = (-x, y, -\theta)$. It starts at
+  $(0, 0, 0)$, and, using $\cos(-\theta) = \cos\theta$ and
+  $\sin(-\theta) = -\sin\theta$,
+  \begin{align*}
+    \frac{d\tilde x}{dt} &= -\frac{dx}{dt} = -v\cos\theta
+      = \tilde v\cos\tilde\theta , \\
+    \frac{d\tilde y}{dt} &= \frac{dy}{dt} = v\sin\theta
+      = (-\tilde v)(-\sin\tilde\theta) = \tilde v\sin\tilde\theta , \\
+    \frac{d\tilde\theta}{dt} &= -\frac{d\theta}{dt} = -v\,\kappa
+      = \tilde v\,\kappa .
+  \end{align*}
+  These are the three equations with $\tilde v$ and the same $\kappa$, so
+  the new word drives along the mirror image and ends at
+  $(-x, y, -\varphi)$.
+
+  \emph{Reflection.} The new word has the same signed lengths, so the
+  same $v$, and L and R swapped, so the curvature $\tilde\kappa = -\kappa$
+  (S stays S). The guess is the mirror image in the $x$ axis,
+  $(\tilde x, \tilde y, \tilde\theta) = (x, -y, -\theta)$. It starts at
+  $(0, 0, 0)$, and
+  \begin{align*}
+    \frac{d\tilde x}{dt} &= \frac{dx}{dt} = v\cos\theta
+      = v\cos\tilde\theta , \\
+    \frac{d\tilde y}{dt} &= -\frac{dy}{dt} = -v\sin\theta
+      = v\sin\tilde\theta , \\
+    \frac{d\tilde\theta}{dt} &= -\frac{d\theta}{dt} = -v\,\kappa
+      = v\,\tilde\kappa .
+  \end{align*}
+  These are the three equations with the same $v$ and $\tilde\kappa$, so
+  the new word ends at $(x, -y, -\varphi)$.
 \end{proof}
 
 So to find the words of a given type reaching $(x, y, \varphi)$, it is enough

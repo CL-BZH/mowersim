@@ -63,8 +63,12 @@ def fig_raster():
     r = Raster.of(lawn, res)
     ax = axes[0]
     ny, nx = r.shape
-    ax.imshow(np.where(r.mask, 1, 0), origin="lower", cmap="Greens", vmin=-0.3, vmax=1.6,
-              extent=(r.x0, r.x0 + nx * res, r.y0, r.y0 + ny * res), interpolation="nearest")
+    from matplotlib.colors import ListedColormap
+    xs = r.x0 + np.arange(nx + 1) * res
+    ys = r.y0 + np.arange(ny + 1) * res
+    ax.pcolormesh(xs, ys, np.where(r.mask, 1, 0),
+                  cmap=ListedColormap(["#c5e8b7", "#2e7d32"]), vmin=0, vmax=1,
+                  edgecolors="white", linewidth=0.3)
     ax.plot(*np.r_[lawn.outer, lawn.outer[:1]].T, color="#263238", lw=1.2)
     ax.set_xlim(0, 6)
     ax.set_ylim(7, 13)

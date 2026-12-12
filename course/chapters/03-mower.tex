@@ -1963,7 +1963,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.4, >=Stealth, font=\small]
     \coordinate (C) at (-3.500,1.500);
     \begin{scope}
       \clip (-3.8,-1.95) rectangle (1.7,2.05);
@@ -2039,14 +2039,14 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   (Figure~\ref{fig:edgemax}).
 
 \begin{figure}[H]
-  \begin{minipage}[c]{0.45\textwidth}
+  \begin{minipage}[c]{0.52\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.9, >=Stealth, font=\small]
     \coordinate (C) at (-2.4,0.9);
     \coordinate (Q) at (-0.15,0.05);
     \coordinate (Q') at (0.347,-0.138);
     \begin{scope}
-    \clip (-2.6,-1.15) rectangle (1.3,1.15);
+    \clip (-2.6,-1.55) rectangle (1.3,1.55);
     \fill[green!20] (0,0.8) circle (1) (0,-0.8) circle (1);
     \begin{scope}
       \clip (0,0.8) circle (1);
@@ -2063,7 +2063,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     \node[red!70!black, below=1pt] at (Q') {$Q'$};
   \end{tikzpicture}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.52\textwidth}
+  \begin{minipage}[c]{0.45\textwidth}
   \caption{Why the farthest point of the overlap (darker green) is on its
     edge, schematically. The half-line from $C$ through a point $Q$ inside
     the overlap (dotted) crosses the overlap along the thick segment; it
@@ -2073,8 +2073,54 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   \end{minipage}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small]
+    \coordinate (C) at (-3.4,1.4);
+    \coordinate (U) at (0,0);
+    \coordinate (F) at (1.110,-0.457);
+    \coordinate (N) at (-1.110,0.457);
+    \coordinate (X) at (0.883,0.813);
+    \coordinate (X') at (0.055,-1.199);
+    \coordinate (A) at (0.556,-1.063);
+    \fill[green!20] (U) circle (1.2);
+    \draw[green!40!black] (U) circle (1.2);
+    % circle about C through X and X'
+    \draw[dashed, black!60] (C) ++(-38.5:4.323)
+      arc[start angle=-38.5, end angle=-4, radius=4.323];
+    % an arc that does not contain F
+    \draw[line width=2pt, violet!80!black] (U) ++(-62.38:1.2)
+      arc[start angle=-62.38, end angle=-132.38, radius=1.2];
+    \draw[densely dotted, black!50] (C) -- (F);
+    \draw (C) -- (X);
+    \draw (U) -- (X);
+    \draw (U) -- (F);
+    \draw (U) ++(-22.38:0.38) arc[start angle=-22.38, end angle=42.62,
+      radius=0.38];
+    \node at (10.12:0.58) {$\varphi$};
+    \fill (C) circle (0.05) node[above] {$C$};
+    \fill (U) circle (0.04) node[left] {$U$};
+    \fill (N) circle (0.045) node[above left=-1pt] {$N$};
+    \fill[blue!70!black] (F) circle (0.06) node[right] {$F$};
+    \fill (X) circle (0.045) node[above right=-1pt] {$X$};
+    \fill (X') circle (0.045) node[below left=-1pt] {$X'$};
+    \fill[violet!80!black] (A) circle (0.06);
+    \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
+      font=\footnotesize] {largest on the arc};
+  \end{tikzpicture}
+  \caption{The distance from $C$ round a circle of centre $U$. It is
+    largest at $F$, on the line from $C$ through $U$ (dotted), smallest at
+    the opposite point $N$, and in between it only depends on the angle
+    $\varphi$ between $UF$ and $UX$: $X$ and its mirror image $X'$ are at
+    the same distance from $C$ (dashed circle about $C$). On an arc that
+    does not contain $F$ (violet), the distance is largest at the end on
+    the side of $F$.}
+  \label{fig:distcircle}
+\end{figure}
+
   \emph{Round a circle, the distance to $C$ only depends on the angle from
-  the farthest point.} Take a point $X$ on the edge of the inner disc, and
+  the farthest point.} Take a point $X$ on the edge of the inner disc
+  (Figure~\ref{fig:distcircle}), and
   let $\varphi \in [0, \pi]$ be the angle at $U$ between
   $\overrightarrow{UF}$ and $\overrightarrow{UX}$. We have
   $|\overrightarrow{CU}| = \rho_1$ and
@@ -2118,84 +2164,13 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   So on an arc of this circle, the distance to $C$ is largest at the point
   of the arc with the smallest $\varphi$, that is, the nearest to $F$: at
   $F$ itself if the arc contains $F$, and otherwise at the end of the arc
-  on the side of $F$ (Figure~\ref{fig:distcircle}). The same holds round
+  on the side of $F$. The same holds round
   the outer disc, with its own farthest point $F_2$, on the line from $C$
   through $L$, beyond $L$.
 
 \begin{figure}[H]
-  \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
-    \coordinate (C) at (-3.4,1.4);
-    \coordinate (U) at (0,0);
-    \coordinate (F) at (1.110,-0.457);
-    \coordinate (N) at (-1.110,0.457);
-    \coordinate (X) at (0.883,0.813);
-    \coordinate (X') at (0.055,-1.199);
-    \coordinate (A) at (0.556,-1.063);
-    \fill[green!20] (U) circle (1.2);
-    \draw[green!40!black] (U) circle (1.2);
-    % circle about C through X and X'
-    \draw[dashed, black!60] (C) ++(-38.5:4.323)
-      arc[start angle=-38.5, end angle=-4, radius=4.323];
-    % an arc that does not contain F
-    \draw[line width=2pt, violet!80!black] (U) ++(-62.38:1.2)
-      arc[start angle=-62.38, end angle=-132.38, radius=1.2];
-    \draw[densely dotted, black!50] (C) -- (F);
-    \draw (C) -- (X);
-    \draw (U) -- (X);
-    \draw (U) -- (F);
-    \draw (U) ++(-22.38:0.38) arc[start angle=-22.38, end angle=42.62,
-      radius=0.38];
-    \node at (10.12:0.58) {$\varphi$};
-    \fill (C) circle (0.05) node[above] {$C$};
-    \fill (U) circle (0.04) node[left] {$U$};
-    \fill (N) circle (0.045) node[above left=-1pt] {$N$};
-    \fill[blue!70!black] (F) circle (0.06) node[right] {$F$};
-    \fill (X) circle (0.045) node[above right=-1pt] {$X$};
-    \fill (X') circle (0.045) node[below left=-1pt] {$X'$};
-    \fill[violet!80!black] (A) circle (0.06);
-    \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
-      font=\footnotesize] {largest on the arc};
-  \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.52\textwidth}
-  \caption{The distance from $C$ round a circle of centre $U$. It is
-    largest at $F$, on the line from $C$ through $U$ (dotted), smallest at
-    the opposite point $N$, and in between it only depends on the angle
-    $\varphi$ between $UF$ and $UX$: $X$ and its mirror image $X'$ are at
-    the same distance from $C$ (dashed circle about $C$). On an arc that
-    does not contain $F$ (violet), the distance is largest at the end on
-    the side of $F$.}
-  \label{fig:distcircle}
-  \end{minipage}
-\end{figure}
-
-  \emph{The two arcs of the edge.} The edge of the overlap is made of two
-  arcs, which meet at the corners $I$ and $I' = (d - s, 0)$. A point of the
-  edge of the inner disc lies in the outer disc when it is at least as
-  close to $L$ as to $U$, that is, on the side of $L$ of the line $II'$,
-  the perpendicular bisector of $UL$: the first arc is the lower arc of the
-  inner disc (blue in Figure~\ref{fig:findM}). In the same way the second
-  arc is the upper arc of the outer disc (orange). The point $F_2$ is
-  beyond $L$ seen from $C$, so below $L$, and not on the upper arc: on the
-  orange arc the distance is largest at a corner, $I$ or $I'$. Both
-  corners are also ends of the blue arc, so $M$ is the largest distance to
-  $C$ on the blue arc alone. Two cases (Figure~\ref{fig:findM}):
-  \begin{itemize}
-    \item If $F$ is on the blue arc, that is, in the outer disc, then
-      $M = |CF| = \rho_1 + r$: every circle that meets the inner disc also
-      meets the overlap, and no circle has a gap at the front.
-    \item Otherwise $M$ is reached at a corner, and it is $I$, which is
-      farther from $C$ than $I'$:
-      $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$. Then
-      $M = |CI| < |CF|$, and the circles with $|CI| < \rho \le |CF|$ have a
-      gap at the front.
-  \end{itemize}
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small,
       baseline=(b)]
     \coordinate (b) at (0,-2.3);
     \begin{scope}
@@ -2224,7 +2199,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     \node[right, font=\footnotesize] at (1.065,0.251) {$M = |CF|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(a) $F$ in the outer disc};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small,
       baseline=(b)]
     \coordinate (b) at (0,-2.3);
     \begin{scope}
@@ -2272,6 +2247,28 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     overlap: a gap in the front notch.}
 \label{fig:findM}
 \end{figure}
+
+  \emph{The two arcs of the edge.} The edge of the overlap is made of two
+  arcs, which meet at the corners $I$ and $I' = (d - s, 0)$. A point of the
+  edge of the inner disc lies in the outer disc when it is at least as
+  close to $L$ as to $U$, that is, on the side of $L$ of the line $II'$,
+  the perpendicular bisector of $UL$: the first arc is the lower arc of the
+  inner disc (blue in Figure~\ref{fig:findM}). In the same way the second
+  arc is the upper arc of the outer disc (orange). The point $F_2$ is
+  beyond $L$ seen from $C$, so below $L$, and not on the upper arc: on the
+  orange arc the distance is largest at a corner, $I$ or $I'$. Both
+  corners are also ends of the blue arc, so $M$ is the largest distance to
+  $C$ on the blue arc alone. Two cases (Figure~\ref{fig:findM}):
+  \begin{itemize}
+    \item If $F$ is on the blue arc, that is, in the outer disc, then
+      $M = |CF| = \rho_1 + r$: every circle that meets the inner disc also
+      meets the overlap, and no circle has a gap at the front.
+    \item Otherwise $M$ is reached at a corner, and it is $I$, which is
+      farther from $C$ than $I'$:
+      $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$. Then
+      $M = |CI| < |CF|$, and the circles with $|CI| < \rho \le |CF|$ have a
+      gap at the front.
+  \end{itemize}
 
   It remains to say when $F$ is on the blue arc, from $I'$ to $I$. Seen
   from $U$, $F$ is in the direction of

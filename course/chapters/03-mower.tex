@@ -2092,18 +2092,24 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     \draw[line width=2pt, violet!80!black] (U) ++(-62.38:1.2)
       arc[start angle=-62.38, end angle=-132.38, radius=1.2];
     \draw[densely dotted, black!50] (C) -- (F);
+    \draw[very thick, red!70!black] (U) -- (0.469,-0.193);
+    \draw[very thick, red!70!black] (0.469,-0.193) -- (X);
+    \draw[red!70!black] (0.469,-0.193) -- ++(67.62:0.12) -- ++(-22.38:0.12)
+      -- ++(247.62:0.12);
     \draw (C) -- (X);
     \draw (U) -- (X);
     \draw (U) -- (F);
-    \draw (U) ++(-22.38:0.38) arc[start angle=-22.38, end angle=42.62,
-      radius=0.38];
-    \node at (10.12:0.58) {$\varphi$};
+    \draw (U) ++(-22.38:0.25) arc[start angle=-22.38, end angle=42.62,
+      radius=0.25];
+    \node at (10.12:0.42) {$\varphi$};
     \fill (C) circle (0.05) node[above] {$C$};
     \fill (U) circle (0.04) node[left] {$U$};
     \fill (N) circle (0.045) node[above left=-1pt] {$N$};
     \fill[blue!70!black] (F) circle (0.06) node[right] {$F$};
     \fill (X) circle (0.045) node[above right=-1pt] {$X$};
     \fill (X') circle (0.045) node[below left=-1pt] {$X'$};
+    \fill (0.469,-0.193) circle (0.04);
+    \node[below=1pt] at (0.469,-0.193) {$H$};
     \fill[violet!80!black] (A) circle (0.06);
     \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
       font=\footnotesize] {largest on the arc};
@@ -2112,7 +2118,9 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     largest at $F$, on the line from $C$ through $U$ (dotted), smallest at
     the opposite point $N$, and in between it only depends on the angle
     $\varphi$ between $UF$ and $UX$: $X$ and its mirror image $X'$ are at
-    the same distance from $C$ (dashed circle about $C$). On an arc that
+    the same distance from $C$ (dashed circle about $C$). The right
+    triangle $UHX$ (red) has the sides $|UH| = r|\cos\varphi|$ and
+    $|HX| = r\sin\varphi$. On an arc that
     does not contain $F$ (violet), the distance is largest at the end on
     the side of $F$.}
   \label{fig:distcircle}
@@ -2120,33 +2128,30 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 
   \emph{Round a circle, the distance to $C$ only depends on the angle from
   the farthest point.} Take a point $X$ on the edge of the inner disc
-  (Figure~\ref{fig:distcircle}), and
-  let $\varphi \in [0, \pi]$ be the angle at $U$ between
-  $\overrightarrow{UF}$ and $\overrightarrow{UX}$. We have
-  $|\overrightarrow{CU}| = \rho_1$ and
-  $|\overrightarrow{UF}| = |\overrightarrow{UX}| = r$, since $F$ and $X$
-  are on the edge of the disc of centre $U$ and radius $r$. The point $F$
-  is on the line from $C$ through $U$, beyond $U$, so
-  $\overrightarrow{UF}$ has the direction of $\overrightarrow{CU}$:
+  (Figure~\ref{fig:distcircle}), and let $\varphi \in [0, \pi]$ be the
+  angle at $U$ between $UF$ and $UX$; recall $|CU| = \rho_1$ and
+  $|UX| = r$. Let $H$ be the foot of the perpendicular from $X$ to the
+  line $CF$. In the right triangle $UHX$, of hypotenuse $|UX| = r$, the
+  two other sides are
   \[
-    \overrightarrow{CU} = \frac{\rho_1}{r}\,\overrightarrow{UF} .
+    |UH| = r\,|\cos\varphi| , \qquad |HX| = r\sin\varphi
   \]
-  Going from $C$ to $X$ through $U$,
-  $\overrightarrow{CX} = \overrightarrow{CU} + \overrightarrow{UX}$, and
-  expanding the square of the length with the dot product,
+  ($\sin\varphi \ge 0$ on $[0, \pi]$). Seen from $C$, $H$ is beyond $U$
+  when $\varphi < \pi/2$, and between $C$ and $U$ when $\varphi > \pi/2$;
+  in both cases
+  \[
+    |CH| = \rho_1 + r\cos\varphi ,
+  \]
+  which is positive since $\rho_1 > r$. The triangle $CHX$ is right-angled
+  at $H$, so by Pythagoras
   \begin{align*}
-    |CX|^2
-    &= \bigl(\overrightarrow{CU} + \overrightarrow{UX}\bigr) \cdot
-       \bigl(\overrightarrow{CU} + \overrightarrow{UX}\bigr) \\
-    &= |\overrightarrow{CU}|^2
-       + 2\,\overrightarrow{CU} \cdot \overrightarrow{UX}
-       + |\overrightarrow{UX}|^2 \\
-    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\,
-       \overrightarrow{UF} \cdot \overrightarrow{UX} + r^2 \\
-    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\,
-       |\overrightarrow{UF}|\,|\overrightarrow{UX}|\cos\varphi + r^2 \\
-    &= \rho_1^2 + 2\,\frac{\rho_1}{r}\, r \cdot r\cos\varphi + r^2 \\
-    &= \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
+    |CX|^2 &= |CH|^2 + |HX|^2
+            = (\rho_1 + r\cos\varphi)^2 + (r\sin\varphi)^2 \\
+           &= \rho_1^2 + 2\rho_1 r\cos\varphi + r^2\cos^2\varphi
+              + r^2\sin^2\varphi \\
+           &= \rho_1^2 + 2\rho_1 r\cos\varphi
+              + r^2(\cos^2\varphi + \sin^2\varphi) \\
+           &= \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
   \end{align*}
   The only thing that varies with $X$ is $\cos\varphi$, and $\cos$
   decreases on $[0, \pi]$, from $1$ to $-1$. So $|CX|$ is largest at $F$,

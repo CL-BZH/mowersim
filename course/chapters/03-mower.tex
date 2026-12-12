@@ -1838,7 +1838,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
           node[above, inner sep=1pt] {$F$};
         \fill[violet] (0.5988,-0.0102) circle (0.004);
         \draw[violet] (0.5988,-0.0102) -- (0.52,-0.03) node[left] {$F$};
-        \node at (0.64,0.21) {inner disc};
+        \node at (0.66,0.255) {inner disc};
         \node at (0.53,-0.085) {outer disc};
         \node at (0.605,-0.125) {(b)};
       \end{scope}
@@ -2350,6 +2350,14 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
       \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
       \draw (\d,0.010) -- (\d+0.010,0.010) -- (\d+0.010,0);
     \end{scope}
+    % the horizontal from U, and the angles alpha (to I), beta (to F)
+    \draw[densely dotted] (\d,\y) -- (0.74,\y);
+    \draw (\d,\y) ++(0:0.05) arc[start angle=0, end angle=-70.05,
+      radius=0.05];
+    \node at ($(\d,\y)+(-35:0.065)$) {$\alpha$};
+    \draw[red!70!black] (\d,\y) ++(0:0.10) arc[start angle=0,
+      end angle=-65.29, radius=0.10];
+    \node[red!70!black] at ($(\d,\y)+(-20:0.115)$) {$\beta$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y$};
     \node[above, inner sep=1pt] at (\d+0.027,0.0) {$s$};
@@ -2364,7 +2372,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
       node[above, inner sep=1pt] {$F$};
     \fill[violet] (0.5988,-0.0102) circle (0.004);
     \draw[violet] (0.5988,-0.0102) -- (0.54,-0.055) node[left] {$F$};
-    \node at (0.64,0.21) {inner disc};
+    \node at (0.66,0.255) {inner disc};
     \node at (0.66,-0.085) {outer disc};
   \end{tikzpicture}
   \end{minipage}\hfill
@@ -2374,23 +2382,40 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
     $I$. The right triangle $UHI$, with $H = (d, 0)$, has the sides $y$,
     $r$ and $s = \sqrt{r^2 - y^2}$, so $I = (d + s, 0)$. Seen from $U$,
     $F$ lies in the direction away from $C$. At full lock
-    ($R = \SI{1.43}{\metre}$, red) this direction is flatter than the
+    ($R = \SI{1.43}{\metre}$, red) this direction is at the angle $\beta$
+    below the horizontal (dotted), smaller than the angle $\alpha$ of the
     dashed line from $U$ through $I$, and $F$ falls in front of $I$, off
     the blue arc, outside the outer disc. In a gentle turn
-    ($R = \SI{3}{\metre}$, violet) it is steeper, and $F$ falls on the
-    blue arc, inside the outer disc.}
+    ($R = \SI{3}{\metre}$, violet) the angle is larger than $\alpha$, and
+    $F$ falls on the blue arc, inside the outer disc.}
   \label{fig:fzoom}
   \end{minipage}
 \end{figure}
 
-  Seen from $U$, $F$ is in the direction of
-  $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the direction of
-  $\overrightarrow{UI} = (s, -y)$, both pointing down and forward. $F$ is
-  beyond $I$, off the blue arc and outside the outer disc, when its
-  direction is the flatter of the two (Figure~\ref{fig:fzoom}): when
-  $(R - y)/d < y/s$, that is, $R < y + d\,y/s$. The line through $I$ and
-  $U$, of slope $-y/s$, meets the line $x = 0$ of the rear axle at the
-  height $y + d\,y/s$.
+  Look at the circle of the inner disc from its centre $U$, and measure
+  each direction by its angle below the horizontal, forward
+  (Figure~\ref{fig:fzoom}). Turning down from the horizontal (angle $0$,
+  the front point of the circle) to the vertical (angle $90^\circ$, its
+  lowest point), the direction meets first the points of the circle
+  outside the outer disc, then the corner $I$, then the blue arc.
+  \begin{itemize}
+    \item The corner $I$: in the right triangle $UHI$, going from $U$ to
+      $I$ drops by $y$ over the forward distance $s$, so $I$ is at the
+      angle $\alpha$ with $\tan\alpha = y/s$.
+    \item The point $F$ is in the direction of
+      $\overrightarrow{CU} = (d, -(R - y))$, which drops by $R - y$ over
+      the forward distance $d > 0$, so $F$ is at the angle $\beta$ with
+      $\tan\beta = (R - y)/d$, between $0$ and $90^\circ$.
+  \end{itemize}
+  So $F$ is on the blue arc when $\beta \ge \alpha$, and before $I$, off
+  the blue arc and outside the outer disc, when $\beta < \alpha$, that is,
+  since $\tan$ increases,
+  \[
+    \frac{R - y}{d} < \frac{y}{s}
+    \iff R < y + \frac{d\,y}{s} .
+  \]
+  This bound is where the line through $I$ and $U$, of slope $-y/s$,
+  meets the line $x = 0$ of the rear axle: at the height $y + d\,y/s$.
 \end{proof}
 
 The back notch, between the two discs behind their overlap, works the same

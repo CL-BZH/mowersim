@@ -31,7 +31,7 @@ it can only drive forward, then when it can also reverse?
   The drivable paths from $q_0$ to $q_1$ with curvature at most $1/R$
   correspond one to one to the drivable paths from $(0, 0, 0)$ to
   $(x', y', \varphi)$ with curvature at most $1$, and their lengths are in
-  the ratio $R$.
+  the ratio $R$ (Figure~\ref{fig:normalise}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -120,7 +120,8 @@ beyond this course; the theorem turns an optimisation over all paths into a
 choice among six candidates, each given by a closed formula. The idea of the
 $CSC$ formulas is plain geometry: the first arc runs on one of the two
 circles tangent to the start pose, the last on one of the two circles tangent
-to the goal, and the straight line is a common tangent of these circles.
+to the goal, and the straight line is a common tangent of these circles
+(Figure~\ref{fig:dubinswords}).
 
 \begin{figure}[H]
   \centering
@@ -276,7 +277,7 @@ solutions:
       -s_k$ drive from $(0, 0, 0)$ to $(-x, y, -\varphi)$;
     \item \emph{reflection}: the lengths $s_1, \dots, s_k$ with every L
       changed into R and every R into L drive from $(0, 0, 0)$ to
-      $(x, -y, -\varphi)$.
+      $(x, -y, -\varphi)$ (Figure~\ref{fig:symmetries}).
   \end{enumerate}
 \end{proposition}
 
@@ -340,9 +341,10 @@ inequality, that it is never longer than the result of an independent
 implementation, and that whenever the shortest Reeds--Shepp path happens to
 drive only forward, it has exactly the length of the shortest Dubins path.
 Both families, with the geometric arguments behind them, are presented in
-Section~15.3 of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning}.
+Section~15.3 of LaValle's \emph{Planning
+Algorithms}~\cite{lavalle2006planning} (Figure~\ref{fig:rsexamples}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
@@ -371,7 +373,7 @@ make a three-point turn instead.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/next_pass}
+  \includegraphics[width=0.92\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
     start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
     heading west), for the default mower. Left: the shortest forward-only

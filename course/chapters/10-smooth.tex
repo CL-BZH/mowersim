@@ -69,7 +69,7 @@ The code represents a clothoid from $\kappa_0$ to $\kappa_1$ by twelve
 short arcs, each with the curvature of the clothoid at its middle; the end
 of the ramp of Example~\ref{ex:fullramp} is then within
 \SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
-segments that the rest of the code already handles.
+segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
 
 \begin{figure}[H]
   \centering
@@ -104,7 +104,8 @@ simplest case is the U-turn at full lock.
     M = (M_x, M_y) = (x_c - R\sin\theta_c,\; y_c +
     R\cos\theta_c)
   \]
-  is the centre of the arc. Its length is $2\ell_c + R(\pi - 2\theta_c)$.
+  is the centre of the arc. Its length is $2\ell_c + R(\pi - 2\theta_c)$
+  (Figure~\ref{fig:ccuturn}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -192,7 +193,8 @@ while keeping it anchored where it matters.
     \leavevmode\\
     If the adjustment fails, or the smoothed run leaves the lawn, the other
     Reeds--Shepp words between the same poses are tried, fastest first (also
-    starting a little earlier and ending a little later on the two lines).
+    starting a little earlier and ending a little later on the two lines;
+    Figure~\ref{fig:anchors}).
 \end{description}
 
 \begin{figure}[H]
@@ -275,7 +277,7 @@ headland passes (with $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 =
 \SI{1.90}{\metre}$), one more than without ramps in both cases.
 Figure~\ref{fig:smoothplans} and the table below show the complete plans.
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/smooth_plans}
   \caption{The complete planner with turns and paths that the steering can

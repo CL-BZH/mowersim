@@ -30,7 +30,7 @@ $p \cdot \bn$ over the interior: $W = q_{\max} - q_{\min}$ is its
 its deck's centre at $q_{\min} + w/2 - o$; it cuts from $q_{\min} - o$, and
 so overlaps the headland by $2o$ sideways (the band $o$ of the interior,
 and $o$ more). Likewise the last one is at $q_{\max} - w/2 + o$, and the
-passes in between are $s = w - o$ apart.
+passes in between are $s = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 \begin{figure}[H]
   \centering
@@ -176,7 +176,8 @@ called the \emph{jump}.
   \[
     \ell = \pi R + \sqrt{(2d)^2 + (\Delta - 2R)^2},
   \]
-  of which $\pi R$ on arcs and the rest on the straight line.
+  of which $\pi R$ on arcs and the rest on the straight line
+  (Figure~\ref{fig:forwardturn}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -311,7 +312,7 @@ cost:
   \item[Move (or-opt).]
     \leavevmode\\
     Take a run of one to three consecutive passes out of the sequence and
-    put it back elsewhere, in either direction.
+    put it back elsewhere, in either direction (Figure~\ref{fig:moves}).
 \end{description}
 
 \begin{figure}[H]
@@ -353,7 +354,7 @@ cost:
     C = 5 \times 7.52 + 2 \times 7.56 + 8.13 = \SI{60.85}{\second}.
   \]
   Enumerating all $9!$ orders gives the same cost: here the local search
-  finds the best order.
+  finds the best order (Figure~\ref{fig:ninepasses}).
 \end{example}
 
 \begin{figure}[H]
@@ -431,7 +432,7 @@ narrowest is therefore a good choice.
 
 \begin{theorem}{Minimum width}{minwidth}
   The smallest width $\min_\theta W(\theta)$ of a polygon is reached at
-  the direction of an edge of its convex hull.
+  the direction of an edge of its convex hull (Figure~\ref{fig:minwidth}).
 \end{theorem}
 
 \begin{figure}[H]
@@ -520,7 +521,7 @@ for the pairs $(c_p, c_n)$ on a grid of \SI{0.25}{\metre} up to
 \SI{3}{\metre}, in increasing order of $c_p + c_n$; the blades stay
 engaged on the forward legs of the turn, which cuts most of what the
 shortened passes leave. If still nothing fits, it searches a path around the
-obstacle (Hybrid A*, Section~\ref{sec:hybrid}).
+obstacle (Hybrid A*, Section~\ref{sec:hybrid}; Figure~\ref{fig:shorten}).
 
 \begin{figure}[H]
   \centering

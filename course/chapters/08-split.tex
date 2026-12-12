@@ -13,7 +13,8 @@ each of which is mowed by its own passes, in its own direction.
 
 \begin{definition}{Monotone region}{monotone}
   A region is \emph{monotone} in the direction $\theta$ if every line
-  parallel to $\theta$ meets it in at most one segment.
+  parallel to $\theta$ meets it in at most one segment
+  (Figure~\ref{fig:monotone}).
 \end{definition}
 
 \begin{figure}[H]
@@ -85,7 +86,8 @@ coverage.
 \begin{proposition}{Pieces are trapezoids}{trapezoids}
   Each piece of a strip between two consecutive vertex lines is a trapezoid
   with two horizontal sides (a triangle when its two other sides meet at a
-  vertex on one of the lines); it is convex, hence monotone.
+  vertex on one of the lines); it is convex, hence monotone
+  (Figure~\ref{fig:strip}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -150,7 +152,7 @@ there the number of pieces on a horizontal line changes from one to two or
 from two to one. Every other cut line disappears in the merge. In
 Figure~\ref{fig:decomposition}, the eight pieces of the rectangle with a
 pond become four cells, and the cuts that remain go through the lowest
-and the highest vertex of the pond.
+and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
 
 \begin{figure}[H]
   \centering
@@ -187,7 +189,7 @@ and the highest vertex of the pond.
   \label{fig:criticalpoint}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/decomposition}
   \caption{Top: a \SI{20}{\metre} by \SI{14}{\metre} region with a pond, cut
@@ -216,12 +218,13 @@ passes. The planner therefore adds a rule to the merge.
   piece $B$ above is the larger of the distances between the left ends and
   between the right ends of the top side of $A$ and the bottom side of $B$.
   The planner merges $A$ and $B$ only if the end jump is at most
-  \SI{1}{\metre}.
+  \SI{1}{\metre} (Figure~\ref{fig:endjump}).
 \end{definition}
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.32, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.3, >=Stealth, font=\small]
     \fill[green!20] (0,0) rectangle (24,9);
     \fill[green!35] (0,9) rectangle (11,20);
     \draw[thick, green!40!black] (0,0) -- (24,0) -- (24,9) -- (11,9)
@@ -235,6 +238,8 @@ passes. The planner therefore adds a rule to the merge.
     \node at (5.5,19) {$B$};
     \node at (20,1) {$A$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
   \caption{The end jump on the L-shape, for horizontal passes. The top side
     of the lower piece $A$ and the bottom side of the upper piece $B$ lie on
     the same line (dashed), with the same left end; their right ends are
@@ -242,6 +247,7 @@ passes. The planner therefore adds a rule to the merge.
     passes (blue) of a merged cell would end in two places, so the planner
     keeps $A$ and $B$ apart.}
   \label{fig:endjump}
+  \end{minipage}
 \end{figure}
 
 The two sides are on the same line, so their ends differ only where an
@@ -309,11 +315,11 @@ Chapter~\ref{ch:order} improves it.
 A pass may now end on a cut, inside the lawn, rather than on the headland.
 The turn there runs over the neighbouring cell, which is lawn: the
 collision checker accepts it, and the blades, engaged in turns, cut some of
-that cell early.
+that cell early (Figure~\ref{fig:cellplans}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/cell_plans}
+  \includegraphics[width=0.93\textwidth]{figures/cell_plans}
   \caption{Plans cell by cell. Top: the L-shape in two cells with the order
     with jumps (three headland passes); the vertical passes of the left
     cell turn in the headland at both ends. Bottom: the garden in four

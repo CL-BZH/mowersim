@@ -26,15 +26,17 @@ that the mower can drive without leaving the lawn.
 When $\Omega$ is a polygon with holes, $\Omega_c$ is bounded by segments
 parallel to the edges of $\Omega$ at the distance $c$, and by arcs of radius
 $c$ around the reflex corners of $\Omega$ (where the border juts into the
-lawn). The code uses the geometry library Shapely, whose \code{buffer(-c)}
+lawn; Figure~\ref{fig:offsetgeom}). The code uses the geometry library
+Shapely, whose \code{buffer(-c)}
 computes $\Omega_c$, and replaces the arcs by sharp corners (``mitred
 joins''): a corner then stays a single vertex, which the planner treats once.
 As $c$ grows, the holes grow, and the region can pinch and split
 (Figure~\ref{fig:offsets}).
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.72, >=Stealth, font=\small]
     \fill[green!15] (0,0) -- (6,0) -- (6,2.5) -- (3,2.5) -- (3,4.5) -- (0,4.5)
       -- cycle;
     \draw[thick, green!40!black] (0,0) -- (6,0) -- (6,2.5) -- (3,2.5)
@@ -53,6 +55,8 @@ As $c$ grows, the holes grow, and the region can pinch and split
     \node[blue!70!black] at (1.5,2.6) {$\Omega_c$};
     \node[green!35!black] at (4.6,2.2) {$\Omega$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
   \caption{The offset $\Omega_c$ (blue) of a lawn $\Omega$ (green). Its
     boundary runs at the distance $c$ from the edges, and goes round the
     reflex corner on an arc of radius $c$; the code replaces this arc by the
@@ -60,6 +64,7 @@ As $c$ grows, the holes grow, and the region can pinch and split
     $\Omega_c$ is the set of centres of the discs of radius $c$ that fit in
     $\Omega$ (orange: two of them, on the boundary of $\Omega_c$).}
   \label{fig:offsetgeom}
+  \end{minipage}
 \end{figure}
 
 \begin{figure}[H]
@@ -104,7 +109,7 @@ least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
   given direction $\psi^* = \arctan\bigl(a_f / (R + b_f)\bigr)$ of turn
   before the right side of the mower does, so on an arc that ends parallel
   to a line, the corner is farthest out across that line when the heading
-  still has $\psi^*$ to turn.
+  still has $\psi^*$ to turn (Figure~\ref{fig:swinggeom}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -167,7 +172,7 @@ least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
   $R + b_{\max}$.
 \end{proof}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/swing}
   \caption{A quarter turn at full lock to the left after a straight start:
@@ -226,7 +231,7 @@ corner fits on the rectangle and the L-shape, and the garden accepts one
 cut ring, at its sharp tip, rather than a slack of \SI{0.5}{\metre} all
 along its \SI{105}{\metre} of border and holes. Along the border, a strip
 of width $c_1 - w/2 = \SI{0.13}{\metre}$ is out of reach of the blades: on
-a real lawn, the job of a string trimmer.
+a real lawn, the job of a string trimmer (Figure~\ref{fig:clearance}).
 
 \begin{figure}[H]
   \centering
@@ -273,8 +278,9 @@ follow circular arcs tangent to its edges.
   largest radius allowed is
   \[
     \rho_{\max} = \frac{\min(\ell_{\mathrm{prev}}, \ell_{\mathrm{next}})}
-      {2\tan(|\varphi|/2)} .
+      {2\tan(|\varphi|/2)}
   \]
+  (Figure~\ref{fig:fillet}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -349,7 +355,7 @@ $\alpha$, moves the mower sideways without changing its heading:
   second right by $\alpha$, shift the mower sideways by
   $\delta = 2R_s(1 - \cos\alpha)$ and forward by $2R_s\sin\alpha$, with the
   same final heading. For a given shift,
-  $\alpha = \arccos\bigl(1 - \delta/(2R_s)\bigr)$.
+  $\alpha = \arccos\bigl(1 - \delta/(2R_s)\bigr)$ (Figure~\ref{fig:scurve}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -418,7 +424,8 @@ there: it becomes an open path, which the mower drives in whichever
 direction is easier to reach, trimmed at both ends to its longest stretch
 where the mower's outline stays on the lawn. Two corners closer than
 \SI{2}{\metre} are first merged into one, at the meeting point of the edges
-before and after them, since no manoeuvre fits between them.
+before and after them, since no manoeuvre fits between them
+(Figure~\ref{fig:corner}).
 
 \begin{figure}[H]
   \centering
@@ -455,8 +462,9 @@ cuts up to $c_1 + (k - 1)s + w/2$ from the border.
   that is, for the smallest such $n$,
   \[
     n = \max\Bigl(1,\; 1 + \Bigl\lceil \frac{a_{\mathrm{turn}} + m - (d + r)
-      - c_1 - w/2}{s} \Bigr\rceil\Bigr) .
+      - c_1 - w/2}{s} \Bigr\rceil\Bigr)
   \]
+  (Figure~\ref{fig:depth}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -512,9 +520,10 @@ The planner drives the rings one after the other, outermost first. From the
 end of one ring it tries several entry points on the next (closest first),
 and keeps the fastest Reeds--Shepp connection that stays on the lawn, with
 the blades off. Where obstacles block every direct connection, it searches
-a path around them (Hybrid A*, Section~\ref{sec:hybrid}).
+a path around them (Hybrid A*, Section~\ref{sec:hybrid};
+Figure~\ref{fig:headlands}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/headlands}
   \caption{Two headland passes on the three example lawns (left: the path of

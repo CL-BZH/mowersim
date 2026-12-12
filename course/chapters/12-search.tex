@@ -24,7 +24,7 @@ surrounds each with a border of \SI{2.02}{\metre} (the depth of two headland
 passes, so that the turns have the room they would have inside a lawn),
 picks a candidate direction, and plans the cell with the planner of
 Chapter~\ref{ch:swaths} (cells where a turn cannot be planned are drawn
-again).
+again; Figure~\ref{fig:randomcells}).
 
 \begin{figure}[H]
   \centering
@@ -81,9 +81,10 @@ read one by one. The model is linear,
   \hat t = w_0 + \sum_{i=1}^{5} w_i f_i ,
 \]
 fitted by least squares (with a little ridge regularisation, after scaling
-each feature) on 400 planned examples and tested on 100 others.
+each feature) on 400 planned examples and tested on 100 others
+(Figure~\ref{fig:features}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
     \fill[green!15] (0.2,0) -- (8,0) -- (8,4.4) -- (6.6,4.4) -- cycle;
@@ -125,7 +126,8 @@ passes). Used to
 choose the directions of the same 60 cells, it picks the best direction for
 53 cells instead of 48, and costs \SI{0.33}{\percent} more than the best on
 average instead of \SI{0.50}{\percent}; the worst cell is the same, at
-\SI{8.6}{\percent}, a direction that neither predicts.
+\SI{8.6}{\percent}, a direction that neither predicts
+(Figure~\ref{fig:learning}).
 
 \begin{figure}[H]
   \centering

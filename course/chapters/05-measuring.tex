@@ -15,7 +15,7 @@ chapters are judged by these measures, computed by the same function.
   the rear axle, a direction $\sigma_i \in \{+1, -1\}$ (forward or
   reverse), and whether the blades are engaged, $m_i \in \{\text{on},
   \text{off}\}$. It is \emph{drivable} if $|\kappa_i| \le \kmax$ for all
-  $i$.
+  $i$ (Figure~\ref{fig:trajectory}).
 \end{definition}
 
 \begin{figure}[H]
@@ -90,7 +90,8 @@ sample marks every cell whose centre lies inside a blade circle.
   between two samples, no point of a blade circle moves more than $h/2$
   between them. A cell centre covered by a blade at some moment is then
   within $h/4$ of a blade circle at the nearest sample: sampling moves the
-  edge of the cut region by at most a quarter of a cell.
+  edge of the cut region by at most a quarter of a cell
+  (Figure~\ref{fig:samplestep}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -163,7 +164,7 @@ The \emph{area cut twice} is the area of the cells cut in two passes or more.
 Reversing straight back over a strip just cut counts as a second pass, as it
 should, except over the last \SI{0.3}{\metre} or so before the point where
 the mower turned back, which the blades come back to within the
-\SI{0.66}{\metre}.
+\SI{0.66}{\metre} (Figure~\ref{fig:passes}).
 
 \begin{figure}[H]
   \centering
@@ -214,7 +215,7 @@ and checks that they all fall on lawn cells. An obstacle smaller than $h$
 could slip between two points; for lawns this is not a limitation, since a
 tree trunk or a post is much larger than \SI{5}{\centi\metre}. A real robot
 also needs a safety margin for its localisation error; a later chapter will
-add it.
+add it (Figure~\ref{fig:collision}).
 
 \begin{figure}[H]
   \centering
@@ -278,8 +279,9 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
   \]
   Consequently, a trajectory that cuts the whole lawn, of area $A$, satisfies
   \[
-    \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_K}{w_{\max}} .
+    \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_K}{w_{\max}}
   \]
+  (Figure~\ref{fig:sweptstraight}).
 \end{theorem}
 
 \begin{figure}[H]
@@ -407,7 +409,7 @@ versions:
   \label{fig:turnroom}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/demo}
   \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
@@ -420,7 +422,8 @@ versions:
   \label{fig:demo}
 \end{figure}
 
-The table below gives the measures of both versions.
+Figure~\ref{fig:demo} shows both versions, and the table below gives their
+measures.
 
 \begin{center}
 \begin{tabular}{@{}lrr@{}}

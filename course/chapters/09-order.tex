@@ -18,7 +18,8 @@ other way from the one before.
   A \emph{way} of mowing a cell is a choice of the direction of its order
   of passes (forwards or backwards) and of the direction of its first pass.
   Each way has an \emph{entry}, the pose of the rear axle at the start of
-  its first pass, and an \emph{exit}, the pose at the end of its last pass.
+  its first pass, and an \emph{exit}, the pose at the end of its last pass
+  (Figure~\ref{fig:ways}).
 \end{definition}
 
 \begin{figure}[H]
@@ -91,7 +92,7 @@ This is a \emph{generalised} travelling salesman problem: every cell is a
 group of $k$ ``cities'' (its ways), and the path must visit one city per
 group; the time of a city is added when it is visited. With a handful of cells,
 it can be solved exactly by dynamic programming over the subsets of cells, the
-method of Held and Karp~\cite{held1962dynamic}.
+method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 
 \begin{figure}[H]
   \centering
@@ -181,7 +182,7 @@ second up to a few percent, Proposition~\ref{prop:heuristic}):
     \leavevmode\\
     The length of the shortest path from $p$ to $q$ on a grid of
     \SI{25}{\centi\metre} cells over the lawn, at the mowing speed: it goes
-    around the holes but turns on the spot.
+    around the holes but turns on the spot (Figure~\ref{fig:twoestimates}).
 \end{description}
 
 \begin{figure}[H]
@@ -239,7 +240,7 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     one is kept in each cell of a grid over $(x, y, \theta)$ of
     \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$: a pose that reaches a
     cell already reached at a lower cost is dropped. This keeps the search
-    finite.
+    finite (Figure~\ref{fig:hamoves}).
 \end{description}
 
 \begin{figure}[H]
@@ -287,7 +288,7 @@ speed.
   Every collision-free path from $p$ to $q$ takes at least
   $\ell_{\mathrm{RS}}(p, q)/v_{\max}$, and at least
   $\ell_{\mathrm{grid}}(p, q)/(1.082\, v_{\max})$ up to the size of a grid
-  cell.
+  cell (Figure~\ref{fig:gridfactor}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -374,6 +375,8 @@ that join them.
   \item Plan the passes of each cell in the chosen way, the turns between
     them, and the transfer to its entry (direct, or by Hybrid A*).
 \end{enumerate}
+Figure~\ref{fig:final} shows the plans on the three example lawns, and the
+table below their numbers.
 
 \begin{figure}[H]
   \centering

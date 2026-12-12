@@ -39,7 +39,8 @@ The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
 The path is driven piece by piece between its changes of direction: at
 the end of a piece, the mower stops, waits $t_{\mathrm{shift}}$ and turns
 the steering towards the start of the next piece while standing. The
-executed motion is again a list of short arcs, measured as any plan.
+executed motion is again a list of short arcs, measured as any plan
+(Figure~\ref{fig:loop}).
 
 \begin{figure}[H]
   \centering
@@ -82,7 +83,7 @@ agree), driving a distance $ds$ changes them by
 \]
 where $\kappa$ is the curvature the mower drives and
 $\kappa_{\mathrm{ref}}$ that of the path (both counted along the direction
-of travel).
+of travel; Figure~\ref{fig:errors}).
 
 \begin{figure}[H]
   \centering
@@ -134,7 +135,7 @@ of travel).
   conditions give $A = e_0$ and $B - A/\ell = e'_0$. The factor
   $e_0 + (e_0/\ell + e'_0)s$ is linear in $s$, so it vanishes at most once
   for $s > 0$, and not at all when $e_0$ and $e_0/\ell + e'_0$ have the same
-  sign.
+  sign (Figure~\ref{fig:damped}).
 \end{proof}
 
 \begin{figure}[H]
@@ -186,10 +187,10 @@ speed (\SI{1.37}{\metre} on straight lines).
   If the goal point is at the distance $D$ from the rear axle and at the
   lateral offset $y_g$ from the direction of travel, the arc that starts
   along the direction of travel and passes through it has curvature
-  $\kappa = 2 y_g / D^2$.
+  $\kappa = 2 y_g / D^2$ (Figure~\ref{fig:purepursuit}).
 \end{proposition}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     \def\R{2.5}
@@ -324,7 +325,8 @@ passes; a simple model estimates them.
   \]
   of their length, where $\Phi$ is the standard normal distribution
   function. To keep this fraction below $p_{\max}$, the overlap must be at
-  least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi(-z) = p_{\max}$.
+  least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi(-z) = p_{\max}$
+  (Figure~\ref{fig:gapmodel}).
 \end{proposition}
 
 \begin{figure}[H]

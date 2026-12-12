@@ -34,11 +34,11 @@ it can only drive forward, then when it can also reverse?
   the ratio $R$ (Figure~\ref{fig:normalise}).
 \end{proposition}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
     % (a) in the lawn's frame, R = 1.5
-    \begin{scope}[scale=0.8]
+    \begin{scope}[scale=0.72]
       \draw[->, black!50] (-0.3,0) -- (5.0,0) node[below] {$x$};
       \draw[->, black!50] (0,-0.3) -- (0,4.2) node[left] {$y$};
       \draw[black!30, dashed] ($(1,0.5)+(120:1.5)$) circle (1.5);
@@ -50,7 +50,7 @@ it can only drive forward, then when it can also reverse?
       \node at (2.3,-1.0) {(a) turning radius $R$};
     \end{scope}
     % (b) moved so that q0 is at the origin, heading 0
-    \begin{scope}[xshift=4.9cm, scale=0.8]
+    \begin{scope}[xshift=4.45cm, scale=0.72]
       \draw[->, black!50] (-0.3,0) -- (4.0,0);
       \draw[->, black!50] (0,-0.3) -- (0,3.4);
       \draw[black!30, dashed] (0,1.5) circle (1.5);
@@ -63,7 +63,7 @@ it can only drive forward, then when it can also reverse?
       \node at (1.8,-1.0) {(b) rotated by $-\theta_0$};
     \end{scope}
     % (c) scaled by 1/R
-    \begin{scope}[xshift=9.9cm, scale=0.8]
+    \begin{scope}[xshift=9.0cm, scale=0.72]
       \draw[->, black!50] (-0.3,0) -- (3.0,0);
       \draw[->, black!50] (0,-0.3) -- (0,3.4);
       \draw[black!30, dashed] (0,1) circle (1);
@@ -87,12 +87,79 @@ it can only drive forward, then when it can also reverse?
 \end{figure}
 
 \begin{proof}
-  Moving the plane so that $q_0$ goes to the origin with heading $0$ is a
-  rotation by $-\theta_0$ after a translation; it preserves lengths and
-  curvatures, and takes $q_1$ to $(R x', R y', \varphi)$. Then scaling the
-  plane by $1/R$ divides all lengths by $R$ and multiplies all curvatures by
-  $R$, so $|\kappa| \le 1/R$ becomes $|\kappa| \le 1$. Both maps can be
-  undone, hence the one-to-one correspondence.
+  Write points as columns, $p = (x, y)^{\mathsf T}$, and $p_0$, $p_1$ for
+  the positions of $q_0$, $q_1$. The map of Figure~\ref{fig:normalise} is
+  made of three steps:
+  \begin{itemize}
+    \item the translation $p \mapsto p - p_0$, which takes $p_0$ to the
+      origin;
+    \item the rotation by $-\theta_0$, of matrix
+      \[
+        Q = \begin{pmatrix} \cos(-\theta_0) & -\sin(-\theta_0) \\
+                            \sin(-\theta_0) & \cos(-\theta_0) \end{pmatrix}
+          = \begin{pmatrix} \cos\theta_0 & \sin\theta_0 \\
+                            -\sin\theta_0 & \cos\theta_0 \end{pmatrix} ;
+      \]
+    \item the scaling by $1/R$, of matrix
+      $S = \begin{pmatrix} 1/R & 0 \\ 0 & 1/R \end{pmatrix}$.
+  \end{itemize}
+  So a point $p$ goes to $\Phi(p) = S\,Q\,(p - p_0)$. In homogeneous
+  coordinates, where the translation is a matrix too, this is the product
+  \[
+    \begin{pmatrix} x' \\ y' \\ 1 \end{pmatrix}
+    =
+    \begin{pmatrix} \frac1R & 0 & 0 \\ 0 & \frac1R & 0 \\ 0 & 0 & 1
+    \end{pmatrix}
+    \begin{pmatrix} \cos\theta_0 & \sin\theta_0 & 0 \\
+                    -\sin\theta_0 & \cos\theta_0 & 0 \\ 0 & 0 & 1
+    \end{pmatrix}
+    \begin{pmatrix} 1 & 0 & -x_0 \\ 0 & 1 & -y_0 \\ 0 & 0 & 1
+    \end{pmatrix}
+    \begin{pmatrix} x_1 \\ y_1 \\ 1 \end{pmatrix} ,
+  \]
+  and multiplying out gives the formulas for $x'$ and $y'$ of the
+  statement; the same product takes $p_0$ to $(0, 0)$.
+
+  \emph{Headings.} The heading $\theta$ is the direction of the unit
+  vector $u(\theta) = (\cos\theta, \sin\theta)^{\mathsf T}$, and
+  \[
+    Q\,u(\theta)
+    = \begin{pmatrix} \cos\theta_0\cos\theta + \sin\theta_0\sin\theta \\
+                      -\sin\theta_0\cos\theta + \cos\theta_0\sin\theta
+      \end{pmatrix}
+    = \begin{pmatrix} \cos(\theta - \theta_0) \\ \sin(\theta - \theta_0)
+      \end{pmatrix}
+    = u(\theta - \theta_0) .
+  \]
+  The translation and the scaling do not change directions, so every
+  heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_1$
+  the heading $\varphi = \theta_1 - \theta_0$.
+
+  \emph{Lengths and curvatures.} Let $p(s)$, $0 \le s \le \ell$, be a
+  drivable path parametrised by arc length, with heading $\theta(s)$:
+  $p'(s) = \pm u(\theta(s))$ ($+$ forward, $-$ in reverse) and its
+  curvature is $\kappa = \theta'(s)$. Its image is
+  $r(\sigma) = \Phi\bigl(p(R\sigma)\bigr) = \frac1R Q\,\bigl(p(R\sigma) -
+  p_0\bigr)$ for $0 \le \sigma \le \ell/R$, and by the chain rule
+  \[
+    r'(\sigma) = \frac1R\,Q\,p'(R\sigma)\,R = \pm\,Q\,u\bigl(\theta(R\sigma)
+    \bigr) = \pm\,u\bigl(\theta(R\sigma) - \theta_0\bigr) .
+  \]
+  This is a unit vector, so $\sigma$ is the arc length of $r$: its length
+  is $\ell/R$, and it drives forward and in reverse at the same places as
+  $p$. Its heading is $\tilde\theta(\sigma) = \theta(R\sigma) - \theta_0$,
+  so its curvature is
+  \[
+    \tilde\kappa(\sigma) = \tilde\theta'(\sigma) = R\,\theta'(R\sigma)
+    = R\,\kappa(R\sigma) ,
+  \]
+  and $|\kappa| \le 1/R$ becomes $|\tilde\kappa| \le 1$.
+
+  \emph{One to one.} $\Phi$ can be undone:
+  $p = p_0 + R\,Q^{\mathsf T}\,\Phi(p)$, since $Q^{\mathsf T}Q = I$
+  ($Q^{\mathsf T}$ is the rotation by $+\theta_0$). The same computation
+  with $Q^{\mathsf T}$ and $R$ in place of $Q$ and $1/R$ takes the paths
+  back, hence the one-to-one correspondence.
 \end{proof}
 
 From now on the start is $(0, 0, 0)$ and the turning radius is $1$: an arc
@@ -123,7 +190,7 @@ circles tangent to the start pose, the last on one of the two circles tangent
 to the goal, and the straight line is a common tangent of these circles
 (Figure~\ref{fig:dubinswords}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/dubins_words}
   \caption{The six Dubins words from $(0, 0, 0)$ (green) to $(4, 1.5, 60°)$

@@ -628,9 +628,14 @@ propose candidate words. Each candidate is turned into segments (its letters
 and its lengths times $R_{\min}$) and driven from the start with the exact
 arc formulas of Proposition~\ref{prop:arc}. It is kept only if it ends at
 the goal, within $10^{-5}$ (in metres for the position, in radians for the
-heading); the shortest of the words kept is the answer. So a wrong formula
-can never produce a path that misses the goal: at worst it loses a word,
-and that is what the tests look for.
+heading); the shortest of the words kept is the answer. A wrong formula
+does produce a candidate that misses the goal, but this check rejects it,
+so it never comes out of the planner: every path the planner returns does
+reach the goal. What a wrong formula costs is the word it was meant to
+give, which is then missing from the candidates. If that word was the
+shortest, the planner silently returns a longer one, still correct but
+not optimal. The check by driving cannot see this, since a missing word
+fails no check; finding lost words is the job of the tests.
 
 \emph{In the software tests: check the answers against what must hold.}
 The repository comes with automated tests (\code{tests/test\_mowersim.py},
@@ -638,29 +643,48 @@ run with \code{pytest}), small programs that call the planner on chosen
 inputs and fail if a result is wrong. They are run whenever the code is
 changed, not when the planner is used. For the path words, they draw
 thousands of random pairs of poses (positions in a
-$\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings) and check:
-\begin{itemize}
-  \item \emph{the path reaches the goal}, driven again by a separate
-    step-by-step integration of the bicycle model, which does not use the
-    arc formulas, and its curvature stays within the bound;
-  \item \emph{all 48 words occur}: each one is found, and passes the check
-    by driving, for at least one pair, so that no formula is dead;
-  \item \emph{the length behaves like a distance} $d$: $d(a, b) = d(b, a)$,
-    since a path from $a$ to $b$ driven back in the opposite gear goes
-    from $b$ to $a$ with the same length; $d(a, c) \le d(a, b) + d(b, c)$,
-    since otherwise going through $b$ would beat the shortest path from
-    $a$ to $c$; and $d(a, b)$ is at least the straight-line distance;
-  \item \emph{it is never longer than the result of an independent
-    implementation} (the library \code{rsplan}, when it is installed): a
-    longer result would mean a lost word;
-  \item \emph{Dubins and Reeds--Shepp agree}: the shortest Dubins path is
-    never shorter than the shortest Reeds--Shepp path (it has fewer paths
-    to choose from), and when the shortest Reeds--Shepp path happens to
-    drive only forward, it is a Dubins path, so the two lengths must be
-    equal.
-\end{itemize}
-Each check would catch a different kind of mistake: a path that misses
-the goal, a formula that never works, a word lost for some goals only, or
+$\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings), ask the
+planner for paths between them, and check five things.
+\begin{enumerate}
+  \item \emph{The path reaches the goal, checked a second way.} The check
+    by driving inside the planner relies on the code of the arc formulas
+    (Proposition~\ref{prop:arc}); an error in that code could let a wrong
+    path through. So the test drives the path again without those
+    formulas: it cuts every segment into small steps of
+    \SI{0.1}{\milli\metre}, and at each step moves the pose by the
+    equations of the bicycle model, $\Delta x = \cos\theta\,\Delta s$,
+    $\Delta y = \sin\theta\,\Delta s$, $\Delta\theta = \kappa\,\Delta s$
+    (with $\theta$ taken at the middle of the step). The pose reached at
+    the end must be the goal, within $10^{-6}$. The test also checks that
+    every segment has $|\kappa| \le \kappa_{\max}$, so that the mower can
+    drive the path.
+  \item \emph{All 48 words occur.} Over 3000 pairs, each of the 48 words
+    (its letters and the directions of its segments) must be among the
+    candidates that pass the check by driving at least once. A formula
+    with an error that makes it always fail would leave its word out.
+  \item \emph{The length behaves like a distance.} Write $d(a, b)$ for the
+    length of the shortest path from the pose $a$ to the pose $b$. Then:
+    $d(a, b) = d(b, a)$, since a path from $a$ to $b$ driven backwards, in
+    the opposite gear, goes from $b$ to $a$ with the same length;
+    $d(a, c) \le d(a, b) + d(b, c)$, since going from $a$ to $c$ through
+    $b$ is one path among others; and $d(a, b)$ is at least the
+    straight-line distance between the two positions. A lost word can
+    break these: if the planner misses the shortest path from $a$ to $c$
+    but finds good paths from $a$ to $b$ and from $b$ to $c$, the second
+    inequality fails.
+  \item \emph{It is never longer than an independent implementation.}
+    When the library \code{rsplan} (written by others) is installed, its
+    shortest path is compared with the planner's: the planner's must never
+    be longer, since a longer one would mean a lost word.
+  \item \emph{Dubins and Reeds--Shepp agree.} The shortest Dubins path can
+    never be shorter than the shortest Reeds--Shepp path, which has more
+    paths to choose from. And when the shortest Reeds--Shepp path happens
+    to drive only forward, it is a Dubins path too, so the two lengths
+    must be equal: this ties the six Dubins formulas to the twelve
+    Reeds--Shepp ones.
+\end{enumerate}
+Each test catches a different kind of mistake: an error in the arc
+formulas, a formula that never works, a word lost for some goals only, or
 the two families getting out of step.
 
 \section{The mowing case: turning into the next pass}
@@ -699,7 +723,7 @@ The shortest path is not the end of the story. Changing direction means
 stopping, changing gear and starting again, and reversing is slower. The code
 estimates the time of a path with a simple model:
 
-\begin{definition}{Time of a path}{time}
+\begin{definition}[unbreakable]{Time of a path}{time}
   With $v_{\mathrm{mow}}$ the forward speed on straight lines,
   $v_{\mathrm{turn}}$ the forward speed on arcs, $v_{\mathrm{rev}}$ the
   reverse speed and $t_{\mathrm{shift}}$ the time lost at each cusp,

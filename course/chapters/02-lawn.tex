@@ -24,6 +24,12 @@ the fine raster on which the cut grass will be measured.
   of $\Omega$, and its body must stay in $\Omega$.
 \end{definition}
 
+The two requirements pull against each other along the border: a mower
+whose body stays in $\Omega$ cannot bring its blades right up to the edge,
+since the deck housing is wider than the cut. How close it can get, and how
+the band along the border is mowed, is the subject of
+Chapter~\ref{ch:headlands}.
+
 A curved border is approximated by a polygon with many vertices: the garden
 of Figure~\ref{fig:lawns} has 120 vertices on its border and 32 around its
 tree.
@@ -41,8 +47,9 @@ tree.
 \paragraph{Orientation.}
 A polygon is \emph{counter-clockwise} (positively oriented) when the region
 it encloses is on the left as one walks along its edges. The code stores the
-border counter-clockwise and the holes clockwise, whatever order the file
-gives (Figure~\ref{fig:orientation}); the next section shows why this
+border counter-clockwise and the holes clockwise, whichever direction the
+file lists their vertices in (Figure~\ref{fig:orientation}); the next section
+shows why this
 convention is convenient.
 
 \begin{figure}[H]
@@ -141,7 +148,11 @@ convention is convenient.
   Each edge contributes the signed area of the triangle it forms with the
   origin. Edges seen counter-clockwise from the origin add area, the others
   remove it, and what is left is exactly the inside of the polygon, wherever
-  the origin is: the term $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$ is half the
+  the origin is (when the origin is inside, every edge is seen
+  counter-clockwise and only adds; when it is outside, the edges seen
+  clockwise remove what the others added beyond the polygon,
+  Figure~\ref{fig:shoelace}): the term $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$
+  is half the
   determinant
   \[
     \det(p_i, p_{i+1}) =
@@ -299,14 +310,24 @@ area to mow is simply the sum of all signed areas:
 \end{proof}
 
 A point is on the lawn if it is inside the border, and neither inside nor
-on the edge of a hole. The
-code uses the crossing rule as implemented in Matplotlib
+on the edge of a hole: by Definition~\ref{def:lawn},
+\[
+  q \in \Omega \iff q \in \operatorname{int}(P_0)
+  \text{ and } q \notin \overline{P_i} \text{ for } i = 1, \dots, k .
+\]
+The code uses the crossing rule as implemented in Matplotlib
 (\code{Path.contains\_points}), applied to the border and to each hole.
+The rule does not depend on the orientation of the polygons, which only
+matters for the signs of the shoelace formula. For a point exactly on an
+edge, Matplotlib's answer is not specified; in the code this only concerns
+centres of raster cells falling exactly on an edge, a set of zero area.
 
 \begin{aside}{The Jordan curve theorem}
   A \emph{simple closed curve} in the plane is a closed path that does not
-  cross itself, like a simple polygon. The theorem, stated and proved by
-  Camille Jordan in 1887, says that the complement of such a curve
+  cross itself, like a simple polygon. The theorem, stated by Camille
+  Jordan in 1887 (his proof was long judged incomplete, and the first proof
+  accepted as rigorous is Oswald Veblen's, in 1905), says that the complement
+  of such a curve
   has exactly two connected components: a bounded one, the \emph{inside}, and
   an unbounded one, the \emph{outside}; and that the curve is the boundary of
   each of them, so that every point of the curve can be approached both from
@@ -339,7 +360,8 @@ with small square cells and works cell by cell
   \caption{The raster. (a) The left end of the garden of
     Figure~\ref{fig:lawns} with \SI{25}{\centi\metre} cells (much coarser than
     the \SI{5}{\centi\metre} used in practice, to make them visible): dark
-    green cells have their centre on the lawn. (b) and (c) The area cut by a
+    green cells have their centre on the lawn, light green ones do not. (b) and
+    (c) The area cut by a
     \SI{2}{\metre} straight pass of the mower, measured with
     \SI{10}{\centi\metre} cells; black lines: the exact edges of the cut band.
     Green: cut, red: not cut. When the edges run along the grid (b), every

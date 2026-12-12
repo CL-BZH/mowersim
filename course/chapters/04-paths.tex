@@ -616,26 +616,63 @@ observed that one formula per word always sufficed, without proving it, and
 the code uses one.
 
 \paragraph{How the code makes sure every word is right.}
-The twelve base formulas are long trigonometric expressions, and the
-symmetries add sign changes and letter swaps on top of them. A single wrong
-sign, or a $\bmod 2\pi$ in the wrong place, gives a word that looks
-plausible but does not end at the goal, or loses a word that would have
-been the shortest. Such errors do not show by reading the code, so the code
-guards against them in two ways.
+Two kinds of formulas are at work in the planner, and it helps to keep
+them apart.
+\begin{itemize}
+  \item \emph{The word formulas}: Proposition~\ref{prop:lsl} and the eleven
+    other base formulas, with the symmetries. From the goal, they compute
+    the lengths of a word. A word with its lengths \emph{is} a path: a list
+    of segments, each a letter (L, R or S) and a signed length.
+  \item \emph{The arc formulas} of Proposition~\ref{prop:arc}. From a pose
+    and one segment, they compute the pose at the end of the segment.
+    Applied segment after segment, they give the pose at the end of a
+    whole path. This is what ``driving'' a path means in the code: a
+    computation of where the mower would end, not a motion.
+\end{itemize}
+The planner works in four steps (Figure~\ref{fig:pipeline}):
+\begin{enumerate}
+  \item the word formulas compute the candidate paths, up to 48;
+  \item for each candidate, the arc formulas compute its end pose;
+  \item a candidate is kept only if its end pose is the goal, within
+    $10^{-5}$ (in metres for the position, in radians for the heading);
+  \item the shortest candidate kept is the path returned.
+\end{enumerate}
 
-\emph{Every time the planner runs: check by driving.} The formulas only
-propose candidate words. Each candidate is turned into segments (its letters
-and its lengths times $R_{\min}$) and driven from the start with the exact
-arc formulas of Proposition~\ref{prop:arc}. It is kept only if it ends at
-the goal, within $10^{-5}$ (in metres for the position, in radians for the
-heading); the shortest of the words kept is the answer. A wrong formula
-does produce a candidate that misses the goal, but this check rejects it,
-so it never comes out of the planner: every path the planner returns does
-reach the goal. What a wrong formula costs is the word it was meant to
-give, which is then missing from the candidates. If that word was the
-shortest, the planner silently returns a longer one, still correct but
-not optimal. The check by driving cannot see this, since a missing word
-fails no check; finding lost words is the job of the tests.
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Stealth, node distance=0.75cm,
+      box/.style={draw, rounded corners, align=center, inner sep=4pt,
+        fill=blue!6}]
+    \node[box] (g) {start and\\goal};
+    \node[box, right=of g] (w) {word formulas\\(step 1)};
+    \node[box, right=of w] (a) {arc formulas:\\end pose (step 2)};
+    \node[box, right=of a] (k) {end pose\\$=$ goal?\\(step 3)};
+    \node[box, right=of k] (r) {shortest\\kept (step 4)};
+    \draw[->] (g) -- (w);
+    \draw[->] (w) -- (a);
+    \draw[->] (a) -- (k);
+    \draw[->] (k) -- node[above, font=\footnotesize] {yes} (r);
+    \draw[->] (k.south) -- ++(0,-0.35) node[right, font=\footnotesize]
+      {no: rejected};
+    \node[box, fill=orange!10, below=1.0cm of a] (t)
+      {software tests: end pose again by small steps,\\
+       all 48 words, distance, \code{rsplan}, Dubins};
+    \draw[->, dashed] (r.south) |- (t.east);
+  \end{tikzpicture}
+  \caption{How the planner computes a path between two poses (blue), and
+    what the software tests check on its answers (orange). The word
+    formulas propose candidate paths; the arc formulas compute where each
+    one ends; only those that end at the goal are kept.}
+  \label{fig:pipeline}
+\end{figure}
+
+So a wrong word formula cannot make the planner return a path that misses
+the goal: the path it computes ends elsewhere, step 3 rejects it, and the
+planner returns another word. What the error costs is the word it was
+meant to give. If that word was the shortest, the planner returns a longer
+one, still correct but not optimal, and nothing in steps 1 to 4 notices.
+Two weak points remain: a lost word, and an error in the code of the arc
+formulas themselves, since step 3 trusts them.
 
 \emph{In the software tests: check the answers against what must hold.}
 The repository comes with automated tests (\code{tests/test\_mowersim.py},
@@ -644,26 +681,24 @@ inputs and fail if a result is wrong. They are run whenever the code is
 changed, not when the planner is used. For the path words, they draw
 thousands of random pairs of poses (positions in a
 $\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings), ask the
-planner for paths between them, and check five things.
+planner for the path between them, and check five things.
 \begin{enumerate}
-  \item \emph{The path reaches the goal, checked a second way.} The check
-    by driving inside the planner relies on the code of the arc formulas
-    (Proposition~\ref{prop:arc}); an error in that code could let a wrong
-    path through. So the test drives the path again without those
-    formulas: it cuts every segment into small steps of
-    \SI{0.1}{\milli\metre}, and at each step moves the pose by the
-    equations of the bicycle model, $\Delta x = \cos\theta\,\Delta s$,
-    $\Delta y = \sin\theta\,\Delta s$, $\Delta\theta = \kappa\,\Delta s$
-    (with $\theta$ taken at the middle of the step). The pose reached at
-    the end must be the goal, within $10^{-6}$. The test also checks that
-    every segment has $|\kappa| \le \kappa_{\max}$, so that the mower can
-    drive the path.
+  \item \emph{The returned path ends at the goal, computed without the arc
+    formulas.} This covers the second weak point. The test takes the path
+    returned in step 4 and computes its end pose in another way: it cuts
+    every segment into small steps of \SI{0.1}{\milli\metre}, and at each
+    step moves the pose by the equations of the bicycle model,
+    $\Delta x = \cos\theta\,\Delta s$, $\Delta y = \sin\theta\,\Delta s$,
+    $\Delta\theta = \kappa\,\Delta s$ (with $\theta$ taken at the middle
+    of the step). The end pose found this way must be the goal, within
+    $10^{-6}$. The test also checks that every segment has
+    $|\kappa| \le \kappa_{\max}$, so that the mower can drive the path.
   \item \emph{All 48 words occur.} Over 3000 pairs, each of the 48 words
-    (its letters and the directions of its segments) must be among the
-    candidates that pass the check by driving at least once. A formula
-    with an error that makes it always fail would leave its word out.
+    (its letters and the directions of its segments) must pass step 3 at
+    least once. A word formula with an error that makes it always fail
+    would leave its word out.
   \item \emph{The length behaves like a distance.} Write $d(a, b)$ for the
-    length of the shortest path from the pose $a$ to the pose $b$. Then:
+    length of the path returned from the pose $a$ to the pose $b$. Then
     $d(a, b) = d(b, a)$, since a path from $a$ to $b$ driven backwards, in
     the opposite gear, goes from $b$ to $a$ with the same length;
     $d(a, c) \le d(a, b) + d(b, c)$, since going from $a$ to $c$ through
@@ -683,9 +718,8 @@ planner for paths between them, and check five things.
     must be equal: this ties the six Dubins formulas to the twelve
     Reeds--Shepp ones.
 \end{enumerate}
-Each test catches a different kind of mistake: an error in the arc
-formulas, a formula that never works, a word lost for some goals only, or
-the two families getting out of step.
+Test 1 covers an error in the arc formulas; tests 2 to 5 cover lost words,
+each in a different way.
 
 \section{The mowing case: turning into the next pass}
 \label{sec:nextpass}
@@ -707,7 +741,7 @@ make a three-point turn $L^+R^-L^+$ instead, only \SI{4.49}{\metre} long
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.74\textwidth]{figures/next_pass}
+  \includegraphics[width=0.66\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
     start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
     heading west), for the default mower. Left: the shortest forward-only
@@ -723,7 +757,7 @@ The shortest path is not the end of the story. Changing direction means
 stopping, changing gear and starting again, and reversing is slower. The code
 estimates the time of a path with a simple model:
 
-\begin{definition}[unbreakable]{Time of a path}{time}
+\begin{definition}{Time of a path}{time}
   With $v_{\mathrm{mow}}$ the forward speed on straight lines,
   $v_{\mathrm{turn}}$ the forward speed on arcs, $v_{\mathrm{rev}}$ the
   reverse speed and $t_{\mathrm{shift}}$ the time lost at each cusp,
@@ -760,7 +794,7 @@ estimates the time of a path with a simple model:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\textwidth]{figures/ties}
+  \includegraphics[width=0.68\textwidth]{figures/ties}
   \caption{The four shortest Reeds--Shepp paths for the turn of
     Figure~\ref{fig:nextpass}: all are \SI{4.49}{\metre} long, but they take
     different times, because they reverse over different distances. Above

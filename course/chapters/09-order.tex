@@ -272,11 +272,11 @@ It is the A* search on a graph whose nodes are poses reached by driving:
   \label{fig:hamoves}
 \end{figure}
 
-A* expands first the pose with the smallest $g + h$, where $g$ is the cost
-from the start and $h$ an estimate of the cost to the goal. The planner
+A* expands first the pose with the smallest $g + H$, where $g$ is the cost
+from the start and $H$ an estimate of the cost to the goal. The planner
 uses
 \[
-  h(p) = \frac{\max\bigl(\ell_{\mathrm{RS}}(p, q),\;
+  H(p) = \frac{\max\bigl(\ell_{\mathrm{RS}}(p, q),\;
     \ell_{\mathrm{grid}}(p, q)\bigr)}{v_{\max}},
 \]
 where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path

@@ -1289,7 +1289,7 @@ def fig_ramp():
     ax1.set_xlabel("distance $s$ (m)")
     ax1.set_ylabel(r"curvature $\kappa$ (1/m)")
     ax1.legend(fontsize=7, frameon=False, loc="lower right")
-    ax1.set_title(f"(a) $\\kappa = \\sigma s$, $\\sigma$ = {sigma:.3f} /m², up to {lc:.3f} m",
+    ax1.set_title(f"(a) $\\kappa = \\mu s$, $\\mu$ = {sigma:.3f} /m², up to {lc:.3f} m",
                   fontsize=9)
     # the path, against the arc at full lock from the start
     R = 1 / kmax

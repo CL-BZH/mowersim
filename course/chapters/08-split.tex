@@ -128,15 +128,15 @@ coverage.
 \end{proof}
 
 \begin{proposition}{Merging keeps monotone cells}{merge}
-  Let $A$ be a monotone cell whose top is on the line $y = c$ and $B$ a
+  Let $A$ be a monotone cell whose top is on the line $y = y_c$ and $B$ a
   monotone piece whose bottom is on the same line. If $A$ and $B$ touch
   along that line, then $A \cup B$ is monotone.
 \end{proposition}
 
 \begin{proof}
-  A horizontal line below $c$ meets $A \cup B$ only in $A$, and one above
-  $c$ only in $B$: one segment at most, since both are monotone. On the line
-  $y = c$, the top of $A$ and the bottom of $B$ are single segments (the
+  A horizontal line below $y_c$ meets $A \cup B$ only in $A$, and one above
+  $y_c$ only in $B$: one segment at most, since both are monotone. On the line
+  $y = y_c$, the top of $A$ and the bottom of $B$ are single segments (the
   closures of monotone regions) that overlap, since $A$ and $B$ touch along
   this line; their union is one segment.
 \end{proof}
@@ -163,7 +163,7 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
       \draw[dashed, red!70!black] (-0.8,1.5) -- (5.0,1.5);
       \node at (2,0.7) {$A$};
       \node at (2,2.2) {$B$};
-      \node[right] at (5.0,1.5) {$y = c$};
+      \node[right] at (5.0,1.5) {$y = y_c$};
       \node at (2,-0.6) {(a) a merge};
     \end{scope}
     \begin{scope}[xshift=8cm]
@@ -181,7 +181,7 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
     \end{scope}
   \end{tikzpicture}
   \caption{(a) A monotone cell $A$ and a monotone piece $B$ that touch along
-    the line $y = c$, each the only neighbour of the other: their union is
+    the line $y = y_c$, each the only neighbour of the other: their union is
     monotone, and the cut between them disappears. (b) At the lowest vertex
     of a hole (red), both edges go up and the region is on both sides: the
     piece below has two neighbours above, the merge stops, and the cut

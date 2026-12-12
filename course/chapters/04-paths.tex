@@ -639,10 +639,13 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
 \end{enumerate}
 
 \begin{figure}[H]
+  \definecolor{boxblue}{RGB}{31,119,180}%
+  \definecolor{boxorange}{RGB}{255,127,14}%
   \centering
   \begin{tikzpicture}[font=\small, >=Stealth, node distance=0.75cm,
       box/.style={draw, rounded corners, align=center, inner sep=4pt,
-        fill=blue!35, draw=blue!70!black, thick}]
+        draw=boxblue, thick, fill=boxblue, fill opacity=0.25,
+        text opacity=1}]
     \node[box] (g) {start and\\goal};
     \node[box, right=of g] (w) {word formulas\\(step 1)};
     \node[box, right=of w] (a) {arc formulas:\\end pose (step 2)};
@@ -654,7 +657,7 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
     \draw[->] (k) -- node[above, font=\footnotesize] {yes} (r);
     \draw[->] (k.south) -- ++(0,-0.35) node[right, font=\footnotesize]
       {no: rejected};
-    \node[box, fill=orange!50, draw=orange!70!black, below=1.0cm of a] (t)
+    \node[box, draw=boxorange, fill=boxorange, below=1.0cm of a] (t)
       {software tests: end pose again by small steps,\\
        all 48 words, distance, \code{rsplan}, Dubins};
     \draw[->, dashed] (r.south) |- (t.east);

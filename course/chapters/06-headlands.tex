@@ -80,10 +80,10 @@ As $c$ grows, the holes grow, and the region can pinch and split
 
 The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
 \[
-  c_k = c_1 + (k - 1)\,s,
+  c_k = c_1 + (k - 1)\,\lambda,
 \]
-where $s$ is the spacing between passes (the cutting width minus a small
-overlap, $s = 0.97 - 0.05 = \SI{0.92}{\metre}$). Each boundary curve is
+where $\lambda$ is the spacing between passes (the cutting width minus a small
+overlap, $\lambda = 0.97 - 0.05 = \SI{0.92}{\metre}$). Each boundary curve is
 walked with the lawn on its left: counter-clockwise along the border,
 clockwise around a hole. What remains is to choose $c_1$, and to turn these
 curves into paths the mower can drive.
@@ -96,20 +96,24 @@ least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
 (\SI{5}{\centi\metre}). In a turn, the mower needs more room.
 
 \begin{proposition}{Swing-out}{swingout}
-  On a left arc of radius $R$, a point $(a, b)$ of the mower (mower frame)
-  stays at the distance $\sqrt{a^2 + (R - b)^2}$ from the centre of rotation
-  $C = (0, R)$. On the right of the mower, the outline therefore reaches
+  On a left arc of radius $R$, every point of the mower turns about the
+  centre of rotation $C = (0, R)$ (mower frame, $x$ forward, $y$ to the
+  left). A point $(a, b)$ of the mower stays at the distance
+  $\sqrt{a^2 + (R - b)^2}$ from $C$, while the right side of the mower, at
+  the lateral position $-b_{\max}$ next to the rear axle, stays at
+  $R + b_{\max}$. The \emph{swing-out}, how much farther from $C$ than the
+  right side the outline reaches, is
   \[
     e(R) = \max_{(a, b) \in \text{outline}} \sqrt{a^2 + (R - b)^2}
-      \;-\; (R + b_{\max})
+      \;-\; (R + b_{\max}).
   \]
-  farther from $C$ than its right side, which is at $R + b_{\max}$ from $C$.
-  For a front corner $(a_f, -b_f)$, the excess is
-  $\sqrt{a_f^2 + (R + b_f)^2} - (R + b_{\max})$; the corner points in any
-  given direction $\psi^* = \arctan\bigl(a_f / (R + b_f)\bigr)$ of turn
-  before the right side of the mower does, so on an arc that ends parallel
-  to a line, the corner is farthest out across that line when the heading
-  still has $\psi^*$ to turn (Figure~\ref{fig:swinggeom}).
+  For the front right corner $(a_f, -b_f)$, it is
+  $\sqrt{a_f^2 + (R + b_f)^2} - (R + b_{\max})$. The corner is ahead of the
+  right side, seen from $C$, by the angle
+  $\psi^* = \arctan\bigl(a_f / (R + b_f)\bigr)$: on an arc that ends with
+  the mower parallel to a line on its right, the corner is farthest across
+  that line when the heading still has $\psi^*$ to turn
+  (Figure~\ref{fig:swinggeom}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -218,14 +222,14 @@ length of the border and of the holes; a corner of the first ring without a
 collision-free path (Section~\ref{sec:corners}) cuts the ring and leaves a
 patch of a few square metres. The planner keeps the slack that minimises
 \[
-  \varepsilon \ell + 4F + s\,\ell_{\mathrm{trim}},
+  \varepsilon \ell + 4F + \lambda\,\ell_{\mathrm{trim}},
 \]
 with $F$ the number of such corners (and of pieces of the ring that still
 collide: at $\varepsilon = 0$ the outline grazes the margin), counting
 \SI{4}{\metre\squared} per failure, and $\ell_{\mathrm{trim}}$ the length
 trimmed off the cut rings to keep them on the lawn (Section~\ref{sec:corners}),
 a band of width
-$s$ left uncut. On the three example lawns it keeps
+$\lambda$ left uncut. On the three example lawns it keeps
 $\varepsilon = \SI{0.05}{\metre}$ and $c_1 = \SI{0.615}{\metre}$: every
 corner fits on the rectangle and the L-shape, and the garden accepts one
 cut ring, at its sharp tip, rather than a slack of \SI{0.5}{\metre} all
@@ -278,9 +282,10 @@ follow circular arcs tangent to its edges.
   largest radius allowed is
   \[
     \rho_{\max} = \frac{\min(\ell_{\mathrm{prev}}, \ell_{\mathrm{next}})}
-      {2\tan(|\varphi|/2)}
+      {2\tan(|\varphi|/2)} ,
   \]
-  (Figure~\ref{fig:fillet}).
+  where $\ell_{\mathrm{prev}}$ and $\ell_{\mathrm{next}}$ are the lengths of
+  the edges before and after the vertex (Figure~\ref{fig:fillet}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -333,7 +338,7 @@ turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
 \emph{corner}. On a bend that turns left, the swing-out of
 Proposition~\ref{prop:swingout} needs room: the planner moves the vertices
 of the left bends inwards by the swing-out $e(\rho_{\max})$ of their arc,
-plus \SI{5}{\centi\metre}, less the extra clearance $(k - 1)s$ that the
+plus \SI{5}{\centi\metre}, less the extra clearance $(k - 1)\lambda$ that the
 $k$-th ring already has (on the first ring, by the whole swing-out), taking for
 each vertex the largest shortfall within \SI{1.5}{\metre} along the ring, so
 that the pushed ring stays smooth.
@@ -345,7 +350,7 @@ At a corner, the planner tries two manoeuvres, in this order, and keeps the
 first that fits.
 
 \paragraph{Shift and turn.}
-Move inwards by a distance $\delta$ with an S-curve, turn with an arc of
+Move inwards by a distance $\Delta y$ with an S-curve, turn with an arc of
 radius $\rho \ge \Rmin$ tangent to the two shifted edges, and shift back.
 An S-curve made of two opposite arcs of radius $R_s$, each turning by
 $\alpha$, moves the mower sideways without changing its heading:
@@ -353,9 +358,9 @@ $\alpha$, moves the mower sideways without changing its heading:
 \begin{proposition}{S-curve}{scurve}
   Two arcs of radius $R_s$, the first turning left by $\alpha$ and the
   second right by $\alpha$, shift the mower sideways by
-  $\delta = 2R_s(1 - \cos\alpha)$ and forward by $2R_s\sin\alpha$, with the
+  $\Delta y = 2R_s(1 - \cos\alpha)$ and forward by $2R_s\sin\alpha$, with the
   same final heading. For a given shift,
-  $\alpha = \arccos\bigl(1 - \delta/(2R_s)\bigr)$ (Figure~\ref{fig:scurve}).
+  $\alpha = \arccos\bigl(1 - \Delta y/(2R_s)\bigr)$ (Figure~\ref{fig:scurve}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -380,14 +385,14 @@ $\alpha$, moves the mower sideways without changing its heading:
       {angle=E--O2--B};
     \draw[->, very thick, green!50!black] (-0.5,0) -- (A);
     \draw[->, very thick, green!50!black] (E) -- ++(0.5,0);
-    \draw[<->] (2.45,0) -- (2.45,0.702) node[midway, right] {$\delta$};
+    \draw[<->] (2.45,0) -- (2.45,0.702) node[midway, right] {$\Delta y$};
     \draw[<->] (0,-0.25) -- (1.928,-0.25) node[midway, below]
       {$2R_s\sin\alpha$};
     \fill (O1) circle (0.025) (O2) circle (0.025) (B) circle (0.025);
   \end{tikzpicture}
   \caption{An S-curve: a left arc and a right arc of the same radius $R_s$,
     each turning by $\alpha$, shift the mower sideways by
-    $\delta = 2R_s(1 - \cos\alpha)$ over a forward distance
+    $\Delta y = 2R_s(1 - \cos\alpha)$ over a forward distance
     $2R_s\sin\alpha$, with the same heading at both ends (drawn for
     $\alpha = 40°$).}
   \label{fig:scurve}
@@ -403,7 +408,7 @@ $\alpha$, moves the mower sideways without changing its heading:
   result.
 \end{proof}
 
-The search tries $\delta$ from $0$ to \SI{1.5}{\metre} by steps of
+The search tries $\Delta y$ from $0$ to \SI{1.5}{\metre} by steps of
 \SI{0.1}{\metre}, then $\rho \in \{\Rmin, \Rmin + 0.5, \Rmin + 1, \Rmin +
 2\}$ and $R_s \in \{2\Rmin, 4\Rmin, 8\Rmin\}$ (a wider S-curve swings out
 less), and keeps the first combination whose path keeps the whole mower on
@@ -451,13 +456,13 @@ Section~\ref{sec:shift}), so a pass
 must end at $a_{\mathrm{turn}} + m$ from the border. Its blades cut up to
 $d + r$ ahead of the rear axle, so a depth of $a_{\mathrm{turn}} + m - (d
 + r)$ along the border is left for the headland. The $k$-th headland pass
-cuts up to $c_1 + (k - 1)s + w/2$ from the border.
+cuts up to $c_1 + (k - 1)\lambda + w/2$ from the border.
 
 \begin{proposition}{Number of headland passes}{headlandcount}
   The headland passes cut the whole depth left by the main passes if their
   number $n$ satisfies
   \[
-    c_1 + (n - 1)\,s + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d + r),
+    c_1 + (n - 1)\,\lambda + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d + r),
   \]
   that is, for the smallest such $n$,
   \[
@@ -490,20 +495,20 @@ cuts up to $c_1 + (k - 1)s + w/2$ from the border.
     \draw[<->] (1.867,-0.05) -- (2.667,-0.05)
       node[midway, above=-1pt, font=\footnotesize] {$d + r$};
     \draw[<->] (0,2.3) -- (2.02,2.3)
-      node[midway, above] {$c_1 + (n - 1)s + w/2$};
+      node[midway, above] {$c_1 + (n - 1)\lambda + w/2$};
   \end{tikzpicture}
   \caption{How many headland passes, in a cross-section at right angles to
     the border (to scale for the default mower). A main pass ends with the
     rear axle at $a_{\mathrm{turn}} + m$ from the border, and its blades cut
     up to $d + r$ ahead of it. The headland rings must cut at least that
-    far: two rings reach $c_1 + s + w/2 = \SI{2.02}{\metre}$, beyond the
+    far: two rings reach $c_1 + \lambda + w/2 = \SI{2.02}{\metre}$, beyond the
     \SI{1.87}{\metre} where the main passes stop cutting.}
   \label{fig:depth}
 \end{figure}
 
 \begin{example}{Two passes}{twopasses}
   With $a_{\mathrm{turn}} = 2.617$, $m = 0.05$, $d + r = 0.80$,
-  $c_1 = 0.615$, $w/2 = 0.485$ and $s = 0.92$:
+  $c_1 = 0.615$, $w/2 = 0.485$ and $\lambda = 0.92$:
   \[
     n = 1 + \Bigl\lceil \frac{2.617 + 0.05 - 0.80 - 0.615 - 0.485}{0.92}
       \Bigr\rceil = 1 + \lceil 0.834 \rceil = 2 .

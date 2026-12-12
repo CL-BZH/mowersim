@@ -3,10 +3,12 @@
 
 Once the headland is mowed (Chapter~\ref{ch:headlands}), the region left
 inside it, the \emph{interior}, is mowed by parallel straight passes. With
-$n$ headland rings, the last at the clearance $c_n = c_1 + (n - 1)s$, the
+$n$ headland rings, the last at the clearance $c_n = c_1 + (n - 1)\lambda$, the
 interior is the lawn offset (Definition~\ref{def:offset}) by
-$c_n + w/2 - o$: what the rings leave, plus a band of width $o$ that the
-last ring has already cut, so that the passes overlap the headland. This
+$c_n + w/2 - o$, where $o = \SI{5}{\centi\metre}$ is the overlap kept
+between neighbouring passes ($\lambda = w - o$): what the rings leave, plus
+a band of width $o$ that the last ring has already cut, so that the passes
+overlap the headland. This
 chapter places these passes, studies the turn from the end of one to the
 start of another, chooses the order in which they are driven and the
 direction they run in, and puts everything together into a first complete
@@ -30,7 +32,7 @@ $p \cdot \bn$ over the interior: $W = q_{\max} - q_{\min}$ is its
 its deck's centre at $q_{\min} + w/2 - o$; it cuts from $q_{\min} - o$, and
 so overlaps the headland by $2o$ sideways (the band $o$ of the interior,
 and $o$ more). Likewise the last one is at $q_{\max} - w/2 + o$, and the
-passes in between are $s = w - o$ apart (Figure~\ref{fig:swathpositions}).
+passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 \begin{figure}[H]
   \centering
@@ -65,7 +67,7 @@ passes in between are $s = w - o$ apart (Figure~\ref{fig:swathpositions}).
       \draw[densely dashed] (-0.2,0) -- (1.5,0) (-0.2,3.2) -- (1.5,3.2);
       \draw[<->] (1.4,-0.1) -- (1.4,0) node[right] {$o$};
       \draw[<->] (1.6,-0.4) -- (1.6,0.4) node[midway, right] {$w$};
-      \draw[<->] (-0.35,0.3) -- (-0.35,1.0) node[midway, left] {$s$};
+      \draw[<->] (-0.35,0.3) -- (-0.35,1.0) node[midway, left] {$\lambda$};
       \draw[<->] (-0.65,0) -- (-0.65,3.2) node[midway, left] {$W$};
     \end{scope}
   \end{tikzpicture}
@@ -75,7 +77,8 @@ passes in between are $s = w - o$ apart (Figure~\ref{fig:swathpositions}).
     extreme lateral positions, $W = q_{\max} - q_{\min}$ the width. Right:
     the band of width $w$ cut by each pass, along $\bn$ (staggered to be
     seen). The first band reaches $o$ beyond $q_{\min}$ into the headland,
-    the passes are $s = w - o$ apart, and the last one is moved back so that
+    the passes are $\lambda = w - o$ apart, and the last one is moved back so
+    that
     its band ends $o$ beyond $q_{\max}$. Drawn with $w = 0.8$, $o = 0.1$
     and $W = 3.2$: $N = 5$ passes.}
   \label{fig:swathpositions}
@@ -84,19 +87,22 @@ passes in between are $s = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \begin{proposition}{Number of passes}{passcount}
   An interior of width $W \ge w - 2o$ across $\theta$ needs
   \[
-    N = 1 + \Bigl\lceil \frac{W - w + 2o}{s} \Bigr\rceil
+    N = 1 + \Bigl\lceil \frac{W - w + 2o}{\lambda} \Bigr\rceil
   \]
-  passes, at the lateral positions $q_{\min} + w/2 - o + i s$ for
+  passes, at the lateral positions $q_{\min} + w/2 - o + i \lambda$ for
   $i = 0, \dots, N - 2$, and $q_{\max} - w/2 + o$ for the last one.
 \end{proposition}
 
 \begin{proof}
   The first and the last positions are
   $(q_{\max} - w/2 + o) - (q_{\min} + w/2 - o) = W - w + 2o$ apart. With a
-  spacing of at most $s$, at least $(W - w + 2o)/s$ gaps are needed between
-  them, so $\lceil (W - w + 2o)/s \rceil$ gaps and one more pass than gaps.
-  Placing the passes $s$ apart from the first and moving the last one back onto
-  $q_{\max} - w/2 + o$ makes the last gap at most $s$.
+  spacing of at most $\lambda$, at least $(W - w + 2o)/\lambda$ gaps are needed
+  between
+  them, so $\lceil (W - w + 2o)/\lambda \rceil$ gaps and one more pass than
+  gaps.
+  Placing the passes $\lambda$ apart from the first and moving the last one
+  back onto
+  $q_{\max} - w/2 + o$ makes the last gap at most $\lambda$.
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
@@ -116,7 +122,7 @@ before the edge of the interior: the front of the blades then reaches the
 edge. This is what Proposition~\ref{prop:headlandcount} assumed when it
 counted the headland passes, up to the overlap $o$: since the interior
 reaches $o$ into the cut of the last ring, the condition actually needed is
-$c_1 + (n - 1)s + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. Both
+$c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. Both
 examples of this chapter satisfy it ($0.615 + 0.92 + 0.485 - 0.05 = 1.97
 \ge 2.617 + 0.05 - 0.80 = 1.867$ with two rings, and $2.89 \ge 2.806$ with
 three).
@@ -163,7 +169,7 @@ the end of the pass, the room that the headland must leave.
 
 \section{Turning over a jump}
 
-Since $s = \SI{0.92}{\metre}$ is much less than $2\Rmin =
+Since $\lambda = \SI{0.92}{\metre}$ is much less than $2\Rmin =
 \SI{2.86}{\metre}$, the mower cannot turn forward into the next pass without
 a loop (Section~\ref{sec:nextpass}). It can, however, turn forward into a
 pass further away; the lateral distance $\Delta$ between the two passes is
@@ -239,7 +245,8 @@ this is what happens three passes over, $\Delta = \SI{2.76}{\metre}$, where
 it costs \SI{0.15}{\metre} of right turn.
 
 \begin{example}{Four passes over}{fourover}
-  With $R = \SI{1.430}{\metre}$, $2d = \SI{1.10}{\metre}$ and $\Delta = 4 s
+  With $R = \SI{1.430}{\metre}$, $2d = \SI{1.10}{\metre}$ and $\Delta = 4
+  \lambda
   = \SI{3.68}{\metre}$:
   \[
     \ell = \pi \times 1.430 + \sqrt{1.10^2 + (3.68 - 2.860)^2}
@@ -283,10 +290,11 @@ every pass once, and its cost is the sum of the times of its turns.
 
 \begin{definition}{Pass order}{passorder}
   For $N$ passes and the turn time $T(j)$ over a jump of $j$ passes, a
-  \emph{pass order} is a permutation $(\sigma_1, \dots, \sigma_N)$ of
-  $\{0, \dots, N - 1\}$, and its cost is
+  \emph{pass order} is a permutation $(i_1, \dots, i_N)$ of
+  $\{0, \dots, N - 1\}$: the pass driven $k$-th is the pass $i_k$ (passes
+  numbered by lateral position). Its cost is
   \[
-    C(\sigma) = \sum_{k=1}^{N-1} T\bigl(|\sigma_{k+1} - \sigma_k|\bigr).
+    C = \sum_{k=1}^{N-1} T\bigl(|i_{k+1} - i_k|\bigr).
   \]
 \end{definition}
 
@@ -306,8 +314,8 @@ cost:
     \leavevmode\\
     Drive a stretch of the sequence backwards:
     \[
-      (\dots, \sigma_i, \sigma_{i+1}, \dots, \sigma_j, \dots) \;\to\;
-      (\dots, \sigma_j, \dots, \sigma_{i+1}, \sigma_i, \dots).
+      (\dots, i_a, i_{a+1}, \dots, i_b, \dots) \;\to\;
+      (\dots, i_b, \dots, i_{a+1}, i_a, \dots).
     \]
   \item[Move (or-opt).]
     \leavevmode\\
@@ -425,7 +433,8 @@ results below compare them.
 
 The time to mow the interior is roughly the length of the passes at mowing
 speed plus one turn between consecutive passes. The total length of the passes
-is close to the area of the interior divided by $s$, whatever the direction,
+is close to the area of the interior divided by $\lambda$, whatever the
+direction,
 while the number of turns follows the width $W(\theta)$ through
 Proposition~\ref{prop:passcount}. The direction that makes the interior
 narrowest is therefore a good choice.
@@ -474,7 +483,10 @@ narrowest is therefore a good choice.
     W(\theta) = (v_a - v_b) \cdot \bn(\theta) = |v_a - v_b| \cos(\theta -
     \gamma)
   \]
-  for a fixed angle $\gamma$. This is positive on the interval, so $\theta -
+  where $\gamma$ is the direction for which $\bn(\gamma)$ points along
+  $v_a - v_b$ (the cosine of the angle between two unit vectors
+  $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
+  positive on the interval, so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its
   ends. The ends are the directions where $v_a$ or $v_b$ changes, that is,
@@ -516,9 +528,9 @@ closer than expected. For each turn, the planner tries the Reeds--Shepp
 paths from the end of the pass to the start of the next, fastest first,
 and keeps the first one that the collision checker of
 Chapter~\ref{ch:headlands} accepts. If none fits, it stops the previous
-pass a distance $c_p$ early and starts the next one a distance $c_n$ late,
-for the pairs $(c_p, c_n)$ on a grid of \SI{0.25}{\metre} up to
-\SI{3}{\metre}, in increasing order of $c_p + c_n$; the blades stay
+pass a distance $g_p$ early and starts the next one a distance $g_n$ late,
+for the pairs $(g_p, g_n)$ on a grid of \SI{0.25}{\metre} up to
+\SI{3}{\metre}, in increasing order of $g_p + g_n$; the blades stay
 engaged on the forward legs of the turn, which cuts most of what the
 shortened passes leave. If still nothing fits, it searches a path around the
 obstacle (Hybrid A*, Section~\ref{sec:hybrid}; Figure~\ref{fig:shorten}).
@@ -537,13 +549,13 @@ obstacle (Hybrid A*, Section~\ref{sec:hybrid}; Figure~\ref{fig:shorten}).
     \draw[->, very thick, blue!70!black] (1.0,1.84) -- (0.6,1.84);
     \draw[orange!80!black, thick] (3.9,0) .. controls (4.6,0) and (4.6,0.6)
       .. (4.2,0.9) .. controls (3.8,1.2) and (3.6,1.84) .. (3.2,1.84);
-    \draw[<->] (3.9,-0.35) -- (4.95,-0.35) node[midway, below] {$c_p$};
-    \draw[<->] (3.2,2.15) -- (4.25,2.15) node[midway, above] {$c_n$};
+    \draw[<->] (3.9,-0.35) -- (4.95,-0.35) node[midway, below] {$g_p$};
+    \draw[<->] (3.2,2.15) -- (4.25,2.15) node[midway, above] {$g_n$};
     \node[left] at (0,0) {previous pass};
     \node[left] at (0,1.84) {next pass};
   \end{tikzpicture}
   \caption{When no turn fits near an oblique border (green), the planner
-    stops the previous pass $c_p$ early and starts the next one $c_n$ late
+    stops the previous pass $g_p$ early and starts the next one $g_n$ late
     (dotted: the parts given up), and joins them with a turn (orange) that
     fits; the blades stay on along its forward legs.}
   \label{fig:shorten}

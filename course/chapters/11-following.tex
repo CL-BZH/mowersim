@@ -116,10 +116,14 @@ of travel; Figure~\ref{fig:errors}).
     \kappa = \kappa_{\mathrm{ref}} - \frac{e_y}{\ell^2}
       - \frac{2 \sin e_\theta}{\ell}
   \]
-  gives, for small errors, $e_y(s) = \bigl(e_0 + (e_0/\ell + e'_0)\,s\bigr)
-  e^{-s/\ell}$, where $e_0$ and $e'_0$ are the error and its slope at $s =
-  0$: the error dies out over a few times the distance $\ell$, crossing
-  zero at most once, and not at all when $e_0$ and $e_0/\ell + e'_0$ have
+  gives, for small errors, $e_y(s) = \bigl(e_0 + (e_0/\ell +
+  e_{\theta,0})\,s\bigr)
+  e^{-s/\ell}$, where $e_0 = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are the
+  errors at
+  $s = 0$ ($e_{\theta,0}$ is also the slope $de_y/ds$ there): the error dies
+  out over a few times the distance $\ell$, crossing
+  zero at most once, and not at all when $e_0$ and $e_0/\ell + e_{\theta,0}$
+  have
   the same sign (in particular for a mower that starts parallel to the
   path).
 \end{proposition}
@@ -132,9 +136,11 @@ of travel; Figure~\ref{fig:errors}).
   \]
   The characteristic equation $r^2 + 2r/\ell + 1/\ell^2 = 0$ has the double
   root $r = -1/\ell$, so $e_y = (A + Bs)e^{-s/\ell}$; the initial
-  conditions give $A = e_0$ and $B - A/\ell = e'_0$. The factor
-  $e_0 + (e_0/\ell + e'_0)s$ is linear in $s$, so it vanishes at most once
-  for $s > 0$, and not at all when $e_0$ and $e_0/\ell + e'_0$ have the same
+  conditions give $A = e_0$ and $B - A/\ell = e_{\theta,0}$. The factor
+  $e_0 + (e_0/\ell + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
+  once
+  for $s > 0$, and not at all when $e_0$ and $e_0/\ell + e_{\theta,0}$ have the
+  same
   sign (Figure~\ref{fig:damped}).
 \end{proof}
 
@@ -151,11 +157,12 @@ of travel; Figure~\ref{fig:errors}).
       plot (\x, {0.3*exp(-\x)});
     \draw[very thick, red!70!black, dashed, domain=0:8, samples=120]
       plot (\x, {(0.3-0.3*\x)*exp(-\x)});
-    \node[blue!70!black, right] at (3.5,0.34) {parallel start: $e'_0 = 0$};
+    \node[blue!70!black, right] at (3.5,0.34) {parallel start: $e_{\theta,0} =
+    0$};
     \node[orange!80!black, right] at (3.5,0.24)
-      {$e'_0 = -e_0/\ell$: a pure exponential};
+      {$e_{\theta,0} = -e_0/\ell$: a pure exponential};
     \node[red!70!black, right] at (3.5,-0.16)
-      {$e'_0 = -2e_0/\ell$: one crossing};
+      {$e_{\theta,0} = -2e_0/\ell$: one crossing};
   \end{tikzpicture}
   \caption{The error under the control of Proposition~\ref{prop:feedback},
     from \SI{0.3}{\metre} to the left of the path ($\ell = 1$), for three
@@ -223,7 +230,8 @@ speed (\SI{1.37}{\metre} on straight lines).
   The centre of the arc is on the lateral axis, at $(0, 1/\kappa)$ in the
   frame of the mower. The goal $(x_g, y_g)$ is on the circle:
   $x_g^2 + (y_g - 1/\kappa)^2 = 1/\kappa^2$, that is $x_g^2 + y_g^2 =
-  2 y_g/\kappa$, and $x_g^2 + y_g^2 = D^2$.
+  2 y_g/\kappa$. Since $x_g^2 + y_g^2 = D^2$, this gives
+  $D^2 = 2y_g/\kappa$, that is $\kappa = 2y_g/D^2$.
 \end{proof}
 
 Pure pursuit needs no curvature of the path, only points of it, which makes
@@ -359,7 +367,7 @@ passes; a simple model estimates them.
 \end{figure}
 
 \begin{proof}
-  The two passes are $s = w - o$ apart, and their cuts meet as long as the
+  The two passes are $\lambda = w - o$ apart, and their cuts meet as long as the
   distance between them stays below $w$, that is as long as their errors
   move them apart by less than $o$. The difference of two independent
   normal errors is normal with standard deviation $\sqrt 2\,\sigma_e$, and

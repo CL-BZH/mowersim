@@ -78,7 +78,7 @@ spacing (how oblique the ends are). The estimate itself is not one of them:
 it is a combination of $f_1$ and $f_2$, and with it the weights could not be
 read one by one. The model is linear,
 \[
-  \hat t = w_0 + \sum_{i=1}^{5} w_i f_i ,
+  \hat t = \omega_0 + \sum_{i=1}^{5} \omega_i f_i ,
 \]
 fitted by least squares (with a little ridge regularisation, after scaling
 each feature) on 400 planned examples and tested on 100 others
@@ -116,11 +116,11 @@ The learned model is off by \SI{1.45}{\percent} on average on the test
 cells (\SI{7.4}{\percent} at most), against \SI{2.7}{\percent} for the
 estimate alone. Its weights say what the estimate misses. It keeps the
 estimate almost unchanged, \SI{10.7}{\second} per pass and
-\SI{0.82}{\second} per metre of pass ($w_1$ and $w_2$, against
+\SI{0.82}{\second} per metre of pass ($\omega_1$ and $\omega_2$, against
 \SI{10.69}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per metre
 in the estimate), and adds about \SI{0.15}{\second} per metre that the ends
-of the passes jump from one pass to the next ($w_3$), and \SI{2}{\second}
-per cell (its constant $w_0 = \SI{-8.6}{\second}$, against
+of the passes jump from one pass to the next ($\omega_3$), and \SI{2}{\second}
+per cell (its constant $\omega_0 = \SI{-8.6}{\second}$, against
 \SI{-10.69}{\second} for the estimate, which counts one turn fewer than
 passes). Used to
 choose the directions of the same 60 cells, it picks the best direction for

@@ -19,7 +19,7 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
   Driving at the speed $v$, a path whose curvature changes with the distance
   $s$ at most at the rate
   \[
-    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \sigma = \frac{\dot\delta_{\max}}{L\, v}
+    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \mu = \frac{\dot\delta_{\max}}{L\, v}
   \]
   asks the steering to turn at most at the rate $\dot\delta_{\max}$.
 \end{proposition}
@@ -30,7 +30,7 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
   \[
     \frac{d\delta}{dt} = L \cos^2\!\delta \; v\, \frac{d\kappa}{ds},
     \qquad
-    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, v\, \sigma = \dot\delta_{\max},
+    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, v\, \mu = \dot\delta_{\max},
   \]
   since $\cos^2\delta \le 1$.
 \end{proof}
@@ -40,23 +40,24 @@ where the same change of steering changes the curvature more (by
 $1/\cos^2 40° = 1.70$ times).
 
 \begin{example}{From straight to full lock}{fullramp}
-  In arcs the mower drives at $v = \SI{0.7}{\metre\per\second}$, so
+  In arcs the mower drives at $v = \SI{0.7}{\metre\per\second}$, and
+  $\dot\delta_{\max} = 40° = \SI{0.698}{\radian}$ per second, so
   \[
-    \sigma = \frac{0.698}{1.20 \times 0.7} = \SI{0.831}{\per\metre\squared},
+    \mu = \frac{0.698}{1.20 \times 0.7} = \SI{0.831}{\per\metre\squared},
     \qquad
-    \ell_c = \frac{\kmax}{\sigma} = \frac{0.699}{0.831} = \SI{0.841}{\metre},
+    \ell_c = \frac{\kmax}{\mu} = \frac{0.699}{0.831} = \SI{0.841}{\metre},
   \]
   where $\ell_c$ is the distance driven while the curvature grows from $0$
   to $\kmax$ (in \SI{1.20}{\second}, not \SI{1}{\second}: on a ramp the
   steering turns at $\dot\delta_{\max}\cos^2\delta$, slower than its limit
   near full lock). In reverse, at
-  \SI{0.6}{\metre\per\second}, $\sigma = \SI{0.970}{\per\metre\squared}$.
+  \SI{0.6}{\metre\per\second}, $\mu = \SI{0.970}{\per\metre\squared}$.
 \end{example}
 
 \begin{definition}{Clothoid}{clothoid}
   A \emph{clothoid} (or Euler spiral) is a path whose curvature changes
-  linearly with the distance: $\kappa(s) = \kappa_0 + \sigma s$. Its
-  heading is $\theta(s) = \theta_0 + \kappa_0 s + \sigma s^2/2$ and its
+  linearly with the distance: $\kappa(s) = \kappa_0 + \mu s$. Its
+  heading is $\theta(s) = \theta_0 + \kappa_0 s + \mu s^2/2$ and its
   points are
   \[
     x(s) = x_0 + \int_0^s \cos\theta(u)\,du, \qquad
@@ -95,7 +96,7 @@ Replacing the jumps of curvature by ramps changes where a turn goes. The
 simplest case is the U-turn at full lock.
 
 \begin{proposition}{U-turn with ramps}{ccuturn}
-  Let a ramp of length $\ell_c = \kmax/\sigma$ start at the origin with
+  Let a ramp of length $\ell_c = \kmax/\mu$ start at the origin with
   heading $0$ and end at $(x_c, y_c)$ with heading $\theta_c = \kmax
   \ell_c/2 \le \pi/2$. The path made of this ramp, an arc of radius $R =
   1/\kmax$ and the mirror image of the ramp turns the heading by $\pi$, ends at
@@ -135,7 +136,7 @@ simplest case is the U-turn at full lock.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
-  With $\ell_c = 0.841$ and $\sigma = 0.831$, numerical integration gives
+  With $\ell_c = 0.841$ and $\mu = 0.831$, numerical integration gives
   $x_c = 0.834$, $y_c = 0.082$ and $\theta_c = 0.294$ ($16.9°$), so
   \[
     M = (0.834 - 1.430 \sin 0.294,\; 0.082 + 1.430 \cos 0.294) =
@@ -172,7 +173,7 @@ while keeping it anchored where it matters.
   \item[Ramps.]
     \leavevmode\\
     In a run, every change of curvature while moving becomes a ramp of slope
-    $\sigma$ for the speed of arcs (or of reverse): the ramp itself is
+    $\mu$ for the speed of arcs (or of reverse): the ramp itself is
     curved, so it is driven at that speed. The ramps take
     distance and turn the heading, so the run no longer ends at its anchor.
   \item[Adjustment.]
@@ -306,7 +307,7 @@ its own, and the turns with ramps leave slightly larger gaps where they
 meet the headland. On the garden they cost \SI{5}{\percent}: much of its
 time was already spent on the arcs of its curved border, at the speed of
 arcs. The last column counts the places where the curvature still changes
-faster than the steering can follow (by more than $\sigma$ times
+faster than the steering can follow (by more than $\mu$ times
 \SI{15}{\centi\metre}). On the rectangle and the L-shape there are none. On
 the garden, 211 remain, in seven stretches of its curved headland made of
 many short arcs, where the smoothed path either drifted or pushed the mower

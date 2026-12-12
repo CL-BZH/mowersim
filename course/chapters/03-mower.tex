@@ -1963,56 +1963,61 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
-    \coordinate (C) at (-2.000,0.300);
+  \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+    \coordinate (C) at (-3.500,1.500);
     \begin{scope}
-      \clip (-2.3,-1.9) rectangle (1.6,2.6);
+      \clip (-3.8,-1.95) rectangle (1.7,2.05);
       \fill[green!25] (0,0.8) circle (1) (0,-0.8) circle (1);
       \begin{scope}
         \clip (0,0.8) circle (1);
         \fill[green!50] (0,-0.8) circle (1);
       \end{scope}
-      \fill[red!60, opacity=0.35] (C) ++(-55:1.432) arc[start angle=-55, end angle=40,
-        radius=1.432] -- ($(C)+(40:1.283)$) arc[start angle=40,
-        end angle=-55, radius=1.283] -- cycle;
-      \fill[black!40, opacity=0.3] (C) ++(-55:2.617) arc[start angle=-55, end angle=40,
-        radius=2.617] -- ($(C)+(40:1.432)$) arc[start angle=40,
-        end angle=-55, radius=1.432] -- cycle;
-      \fill[red!60, opacity=0.35] (C) ++(-55:3.062) arc[start angle=-55, end angle=40,
-        radius=3.062] -- ($(C)+(40:2.617)$) arc[start angle=40,
-        end angle=-55, radius=2.617] -- cycle;
+      \fill[red!60, opacity=0.35] (C) ++(-50:3.265)
+        arc[start angle=-50, end angle=8,
+        radius=3.265] -- ($(C)+(8:3.188)$) arc[start angle=8,
+        end angle=-50, radius=3.188] -- cycle;
+      \fill[black!40, opacity=0.3] (C) ++(-50:4.366)
+        arc[start angle=-50, end angle=8,
+        radius=4.366] -- ($(C)+(8:3.265)$) arc[start angle=8,
+        end angle=-50, radius=3.265] -- cycle;
+      \fill[red!60, opacity=0.35] (C) ++(-50:4.569)
+        arc[start angle=-50, end angle=8,
+        radius=4.569] -- ($(C)+(8:4.366)$) arc[start angle=8,
+        end angle=-50, radius=4.366] -- cycle;
       \draw[green!40!black] (0,0.8) circle (1) (0,-0.8) circle (1);
-      \draw[densely dotted] (C) ++(-55:1.283) arc[start angle=-55, end angle=40,
-        radius=1.283];
-      \draw[dashed] (C) ++(-55:1.432) arc[start angle=-55, end angle=40,
-        radius=1.432];
-      \draw[dashed] (C) ++(-55:2.617) arc[start angle=-55, end angle=40,
-        radius=2.617];
-      \draw[densely dotted] (C) ++(-55:3.062) arc[start angle=-55, end angle=40,
-        radius=3.062];
+      \draw[densely dotted] (C) ++(-50:3.188) arc[start angle=-50, end angle=8,
+        radius=3.188];
+      \draw[dashed] (C) ++(-50:3.265) arc[start angle=-50, end angle=8,
+        radius=3.265];
+      \draw[dashed] (C) ++(-50:4.366) arc[start angle=-50, end angle=8,
+        radius=4.366];
+      \draw[densely dotted] (C) ++(-50:4.569) arc[start angle=-50, end angle=8,
+        radius=4.569];
     \end{scope}
-    \fill (C) circle (0.04) node[left] {$C$};
+    \fill (C) circle (0.04) node[above] {$C$};
+    \draw[densely dotted, black!40] (C) -- (0.600,0.000);
     \fill (-0.600,0.000) circle (0.04);
     \fill (0.600,0.000) circle (0.04);
-    \fill[blue!70!black] (0.970,1.043) circle (0.045) node[right] {$F$};
-    \fill[blue!70!black] (-0.876,-0.318) circle (0.045);
-    \node[below, font=\footnotesize] at ($(C)+(-62:1.283)$)
+    \fill[blue!70!black] (0.981,0.604) circle (0.045) node[right] {$F$};
+    \fill[blue!70!black] (-0.836,-0.251) circle (0.045);
+    \node[above left, font=\footnotesize] at ($(C)+(8:3.188)$)
       {$\rho_2 - r$};
-    \node[above, font=\footnotesize] at ($(C)+(47:1.432)$)
+    \node[above right, font=\footnotesize] at ($(C)+(8:3.265)$)
       {$m$};
-    \node[above, font=\footnotesize] at ($(C)+(44:2.617)$)
+    \node[above left, font=\footnotesize] at ($(C)+(8:4.366)$)
       {$M$};
-    \node[above right, font=\footnotesize] at ($(C)+(40:3.062)$)
+    \node[above right, font=\footnotesize] at ($(C)+(8:4.569)$)
       {$\rho_1 + r$};
-    \draw[red!70!black] (-0.960,-0.572) -- (-1.75,-1.45) node[below,
+    \draw[red!70!black] (-1.028,-0.574) -- (-1.9,-1.7) node[left,
       align=center, font=\footnotesize] {gaps:\\ back notch};
-    \draw[red!70!black] (0.507,-1.033) -- (1.35,-1.6) node[below,
+    \draw[red!70!black] (0.160,-1.062) -- (1.5,-1.7) node[right,
       align=center, font=\footnotesize] {gaps:\\ front notch};
     \node[font=\footnotesize] at (0,1.5) {inner disc};
     \node[font=\footnotesize] at (0,-1.5) {outer disc};
   \end{tikzpicture}
   \caption{The circles about $C$ that have a gap, drawn schematically with
-    discs that overlap more than the blades do. The distances from $C$ to
+    discs that overlap more than the blades do, and $C$ up and to the left,
+    as in a left turn. The distances from $C$ to
     the overlap (darker green) fill the interval $[m, M]$ (grey band): $m$
     and $M$ are reached at the two black dots. The circles that meet both
     discs go from $\rho_2 - r$, which touches the outer disc at its point

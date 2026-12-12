@@ -360,8 +360,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \dot y = v\sin\theta, \qquad
     \dot\theta = v\,\frac{\tan\delta}{L}.
   \]
-  Equivalently, while the mower moves ($v \neq 0$), as a function of the
-  signed distance $s$ travelled by $P$, the heading turns at the rate
+  Let $s(t) = \int_0^t v(\tau)\,d\tau$ be the \emph{signed distance}
+  travelled by $P$: it grows when the mower drives forward, decreases when
+  it reverses, and $ds = v\,dt$. Equivalently, while the mower moves
+  ($v \neq 0$), as a function of $s$, the heading turns at the rate
   \[
     \kappa \;=\; \frac{d\theta}{ds} \;=\; \frac{\tan\delta}{L},
   \]

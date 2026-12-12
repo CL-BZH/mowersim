@@ -139,7 +139,8 @@ it can only drive forward, then when it can also reverse?
   drivable path: $p(t)$ is the position of the middle of the rear axle at
   the time $t$, $\theta(t)$ its heading and $v(t)$ its signed speed
   (negative in reverse). The bicycle model (Theorem~\ref{thm:bicycle})
-  says, in vector form and with $\kappa = d\theta/ds$,
+  says, in vector form and with the curvature $\kappa = d\theta/ds$ ($s$
+  the signed distance travelled),
   \[
     \frac{dp}{dt} = \begin{pmatrix} v\cos\theta \\ v\sin\theta
     \end{pmatrix} = v\,u(\theta) ,

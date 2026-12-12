@@ -2417,13 +2417,7 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   The bound $R^* = y + d\,y/s$ has a simple picture
   (Figure~\ref{fig:rstar}). The limit case $\beta = \alpha$ is when $C$,
   $U$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
-  line through $I$ and $U$ crosses the line $x = 0$ of the rear axle. That
-  line goes through $U = (d, y)$ and $I = (d + s, 0)$, so its slope is
-  \[
-    \frac{0 - y}{(d + s) - d} = -\frac{y}{s} ,
-  \]
-  and its point at the abscissa $x$ has the height
-  $y - \frac{y}{s}(x - d)$. At $x = 0$ this is $y + d\,y/s = R^*$.
+  line through $I$ and $U$ crosses the line of the rear axle.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
@@ -2469,6 +2463,23 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   \label{fig:rstar}
   \end{minipage}
 \end{figure}
+
+  Write the coordinates of a point as $(X, Y)$, with capitals since $y$
+  is already the lateral offset of the blades. The line through
+  $U = (d, y)$ and $I = (d + s, 0)$ has the slope
+  $(0 - y)/\bigl((d + s) - d\bigr) = -y/s$, so its equation is
+  $Y = -\frac{y}{s}X + b$; it goes through $I$, so
+  \[
+    0 = -\frac{y}{s}(d + s) + b
+    \quad\Longrightarrow\quad
+    b = \frac{y}{s}(d + s) = y + \frac{d\,y}{s} .
+  \]
+  So the line through $I$ and $U$ is
+  \[
+    Y = -\frac{y}{s}X + y + \frac{d\,y}{s}
+  \]
+  (at $X = d$ it gives $Y = y$: it goes through $U$ too). It crosses the
+  line of the rear axle, $X = 0$, at the height $Y = y + d\,y/s = R^*$.
 
   So $C$ below this crossing ($R < R^*$) gives a gap at the front, and $C$
   above it none.

@@ -2253,15 +2253,22 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 \label{fig:findM}
 \end{figure}
 
-  \emph{The two arcs of the edge.} The edge of the overlap is made of two
-  arcs, which meet at the corners $I$ and $I' = (d - s, 0)$. A point of the
-  edge of the inner disc lies in the outer disc when it is at least as
-  close to $L$ as to $U$, that is, on the side of $L$ of the line $II'$,
-  the perpendicular bisector of $UL$: the first arc is the lower arc of the
-  inner disc (blue in Figure~\ref{fig:findM}). In the same way the second
-  arc is the upper arc of the outer disc (orange). The point $F_2$ is
-  beyond $L$ seen from $C$, so below $L$, and not on the upper arc: on the
-  orange arc the distance is largest at a corner, $I$ or $I'$. Both
+  \emph{The two arcs of the edge.} The edges of the two discs cross at the
+  corners $I$ and $I' = (d - s, 0)$, which cut each edge into two arcs
+  from $I'$ to $I$, one above the line $II'$ and one below it. A point of
+  the edge of the overlap is on the edge of one disc and in the other
+  disc, so the edge of the overlap is made of:
+  \begin{itemize}
+    \item the arc of the edge of the inner disc that lies in the outer
+      disc: the lower one (blue in Figure~\ref{fig:findM}), since its
+      lowest point $(d, y - r)$ is at the distance $|2y - r| < r$ from
+      $L = (d, -y)$, as $0 < y < r$;
+    \item the arc of the edge of the outer disc that lies in the inner
+      disc: the upper one (orange), by symmetry.
+  \end{itemize}
+  The orange arc is above the line $II'$, while $F_2$, beyond $L$ seen
+  from $C$, is below $L$, so below $II'$: $F_2$ is not on the orange arc,
+  and on this arc the distance is largest at a corner, $I$ or $I'$. Both
   corners are also ends of the blue arc, so $M$ is the largest distance to
   $C$ on the blue arc alone. Two cases (Figure~\ref{fig:findM}):
   \begin{itemize}

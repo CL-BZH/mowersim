@@ -2028,18 +2028,101 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   \label{fig:gapbands}
 \end{figure}
 
-  To find $M$: the overlap is bounded by an arc of the edge of each disc,
-  and the two arcs meet at the corners $I$ and $I' = (d - s, 0)$. Along the
-  edge of a disc, the distance to $C$ grows from the nearest point to the
-  farthest one, on both sides; so on each of the two arcs it is largest at
-  the farthest point of that disc if this point is on the arc, and at a
-  corner otherwise. The farthest point of the outer disc is beyond $L$, far
-  from the overlap; the farthest point of the inner disc is $F$. So
-  $M = |CF| = \rho_1 + r$ if $F$ lies in the outer disc, and no circle has
-  a gap at the front; otherwise $M = |CI|$ ($I$ is farther from $C$ than
-  $I'$: $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$), and the
-  circles with $|CI| < \rho \le |CF|$ have a gap at the front
-  (Figure~\ref{fig:findM}).
+  To find $M$, we look for the point of the overlap farthest from $C$, in
+  three steps.
+
+  \emph{It is on the edge of the overlap.} If $P$ is inside the overlap,
+  the ray from $C$ through $P$ goes on beyond $P$ before it leaves the
+  overlap, and the point where it leaves is farther from $C$ than $P$.
+
+  \emph{Round a circle, the distance to $C$ only depends on the angle from
+  the farthest point.} Take a point $P$ on the edge of the inner disc, and
+  let $\varphi$ be the angle at $U$ between $\overrightarrow{UF}$ and
+  $\overrightarrow{UP}$. The vector $\overrightarrow{UF}$ has length $r$
+  and the direction of $\overrightarrow{CU}$, of length $\rho_1$, so
+  $\overrightarrow{CP} = \overrightarrow{CU} + \overrightarrow{UP}$ gives
+  \[
+    |CP|^2 = \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
+  \]
+  This is largest at $F$ ($\varphi = 0$, where $|CP| = \rho_1 + r$), and
+  it decreases as $P$ moves away from $F$, the same way on both sides, down
+  to $\rho_1 - r$ at the point opposite $F$ ($\varphi = \pi$). So on an arc
+  of this circle, the distance to $C$ is largest at the point of the arc
+  nearest to $F$: at $F$ itself if the arc contains $F$, and otherwise at
+  the end of the arc on the side of $F$ (Figure~\ref{fig:distcircle}). The
+  same holds round the outer disc, with its own farthest point $F_2$, on
+  the line from $C$ through $L$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    \coordinate (C) at (-3.4,1.4);
+    \coordinate (U) at (0,0);
+    \coordinate (F) at (1.110,-0.457);
+    \coordinate (N) at (-1.110,0.457);
+    \coordinate (P) at (0.883,0.813);
+    \coordinate (P') at (0.055,-1.199);
+    \coordinate (A) at (0.556,-1.063);
+    \fill[green!20] (U) circle (1.2);
+    \draw[green!40!black] (U) circle (1.2);
+    % circle about C through P and P'
+    \draw[dashed, black!60] (C) ++(-38.5:4.323)
+      arc[start angle=-38.5, end angle=-4, radius=4.323];
+    % an arc that does not contain F
+    \draw[line width=2pt, violet!80!black] (U) ++(-62.38:1.2)
+      arc[start angle=-62.38, end angle=-132.38, radius=1.2];
+    \draw[densely dotted, black!50] (C) -- (F);
+    \draw (C) -- (P);
+    \draw (U) -- (P);
+    \draw (U) -- (F);
+    \draw (U) ++(-22.38:0.38) arc[start angle=-22.38, end angle=42.62,
+      radius=0.38];
+    \node at (10.12:0.58) {$\varphi$};
+    \fill (C) circle (0.05) node[above] {$C$};
+    \fill (U) circle (0.04) node[left] {$U$};
+    \fill (N) circle (0.045) node[above left=-1pt] {$N$};
+    \fill[blue!70!black] (F) circle (0.06) node[right] {$F$};
+    \fill (P) circle (0.045) node[above right=-1pt] {$P$};
+    \fill (P') circle (0.045) node[below left=-1pt] {$P'$};
+    \fill[violet!80!black] (A) circle (0.06);
+    \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
+      font=\footnotesize] {largest on the arc};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{The distance from $C$ round a circle of centre $U$. It is
+    largest at $F$, on the line from $C$ through $U$ (dotted), smallest at
+    the opposite point $N$, and in between it only depends on the angle
+    $\varphi$ between $UF$ and $UP$: $P$ and its mirror image $P'$ are at
+    the same distance from $C$ (dashed circle about $C$). On an arc that
+    does not contain $F$ (violet), the distance is largest at the end on
+    the side of $F$.}
+  \label{fig:distcircle}
+  \end{minipage}
+\end{figure}
+
+  \emph{The two arcs of the edge.} The edge of the overlap is made of two
+  arcs, which meet at the corners $I$ and $I' = (d - s, 0)$. A point of the
+  edge of the inner disc lies in the outer disc when it is at least as
+  close to $L$ as to $U$, that is, on the side of $L$ of the line $II'$,
+  the perpendicular bisector of $UL$: the first arc is the lower arc of the
+  inner disc (blue in Figure~\ref{fig:findM}). In the same way the second
+  arc is the upper arc of the outer disc (orange). The point $F_2$ is
+  beyond $L$ seen from $C$, so below $L$, and not on the upper arc: on the
+  orange arc the distance is largest at a corner, $I$ or $I'$. Both
+  corners are also ends of the blue arc, so $M$ is the largest distance to
+  $C$ on the blue arc alone. Two cases (Figure~\ref{fig:findM}):
+  \begin{itemize}
+    \item If $F$ is on the blue arc, that is, in the outer disc, then
+      $M = |CF| = \rho_1 + r$: every circle that meets the inner disc also
+      meets the overlap, and no circle has a gap at the front.
+    \item Otherwise $M$ is reached at a corner, and it is $I$, which is
+      farther from $C$ than $I'$:
+      $|CI|^2 = (d + s)^2 + R^2 > (d - s)^2 + R^2 = |CI'|^2$. Then
+      $M = |CI| < |CF|$, and the circles with $|CI| < \rho \le |CF|$ have a
+      gap at the front.
+  \end{itemize}
 
 \begin{figure}[!t]
   \centering
@@ -2121,10 +2204,10 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
 \label{fig:findM}
 \end{figure}
 
-  It remains to say where $F$ is. The edge of the inner disc inside the
-  outer disc is its lower arc, from $I'$ to $I$. Seen from $U$, $F$ is in
-  the direction of $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the
-  direction of $\overrightarrow{UI} = (s, -y)$, both pointing down and
+  It remains to say when $F$ is on the blue arc, from $I'$ to $I$. Seen
+  from $U$, $F$ is in the direction of
+  $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the direction of
+  $\overrightarrow{UI} = (s, -y)$, both pointing down and
   forward; $F$ is beyond $I$, outside the outer disc, when its direction
   is the flatter of the two (Figure~\ref{fig:fslide}, b):
   $(R - y)/d < y/s$, that is,

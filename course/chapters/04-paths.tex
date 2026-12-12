@@ -287,14 +287,18 @@ to the goal, and the straight line is a common tangent of these circles
 \begin{proposition}{The word $LSL$}{lsl}
   Let $c_0 = (0, 1)$ be the centre of the left circle of the start pose and
   $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
-  of the goal $(x, y, \varphi)$ (Figure~\ref{fig:lsl}, a). Write
-  $c_1 - c_0 = u\,(\cos\alpha, \sin\alpha)$ with $u \ge 0$ (any $\alpha$
-  if $u = 0$). Then $L^+ S^+ L^+$ with lengths
+  of the goal $(x, y, \varphi)$ (Figure~\ref{fig:lsl}, a), and $\alpha$ the
+  direction of $c_1 - c_0$: $c_1 - c_0 = |c_1 - c_0|\,(\cos\alpha,
+  \sin\alpha)$ (any $\alpha$ if $c_1 = c_0$). Then $L^+ S^+ L^+$ with the
+  lengths
   \[
-    t = \alpha \bmod 2\pi, \qquad u = |c_1 - c_0|, \qquad
-    v = (\varphi - \alpha) \bmod 2\pi
+    \ell_1 = \alpha \bmod 2\pi, \qquad \ell_2 = |c_1 - c_0|, \qquad
+    \ell_3 = (\varphi - \alpha) \bmod 2\pi
   \]
-  drives from $(0, 0, 0)$ to $(x, y, \varphi)$.
+  (first arc, straight line, last arc) drives from $(0, 0, 0)$ to
+  $(x, y, \varphi)$. On a circle of radius $1$, the length of an arc is the
+  angle it turns, in radians: $\ell_1$ and $\ell_3$ are also the angles
+  by which the two arcs turn the heading.
 \end{proposition}
 
 \begin{figure}[H]
@@ -332,7 +336,7 @@ to the goal, and the straight line is a common tangent of these circles
     \fill (C1) circle (0.03) node[above left] {$c_1$};
     \node[font=\normalsize] at (-0.1,-0.4) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small,
       baseline=(bb)]
     \coordinate (bb) at (0,-0.75);
     \node[font=\normalsize] at (2.0,-0.75) {(b)};
@@ -343,7 +347,7 @@ to the goal, and the straight line is a common tangent of these circles
     \draw[black!40] (c1) circle (1);
     \fill (c0) circle (0.04) node[left] {$c_0$};
     \fill (c1) circle (0.04) node[above right] {$c_1$};
-    \draw[densely dotted] (c0) -- (c1) node[pos=0.55, above] {$u$};
+    \draw[densely dotted] (c0) -- (c1) node[pos=0.55, above] {$\ell_2$};
     % tangent points: c - n_alpha
     \coordinate (T0) at ($(c0)+({sin(\a)},{-cos(\a)})$);
     \coordinate (T1) at ($(c1)+({sin(\a)},{-cos(\a)})$);
@@ -361,12 +365,13 @@ to the goal, and the straight line is a common tangent of these circles
     \coordinate (O) at (0,0);
     \draw[dashed] (c0) -- (O);
     \draw[dashed] (c0) -- (T0);
-    \pic[draw, "$t$", angle radius=0.55cm, angle eccentricity=1.35]
-      {angle=O--c0--T0};
+    \pic[draw, angle radius=0.55cm] {angle=O--c0--T0};
+    \draw[black!50] ($(c0)+(-81:0.5)$) -- ($(c0)+(-0.45,-0.45)$)
+      node[left, font=\footnotesize, black] {$\alpha$};
     \draw[dashed] (c1) -- (T1);
     \draw[dashed] (c1) -- (G);
-    \pic[draw, "$v$", angle radius=0.5cm, angle eccentricity=1.4]
-      {angle=T1--c1--G};
+    \pic[draw, angle radius=0.5cm] {angle=T1--c1--G};
+    \node[font=\footnotesize] at ($(c1)+(-51:0.78)$) {$\varphi{-}\alpha$};
     % the angle alpha of c1 - c0, and the tangent points
     \coordinate (cx) at ($(c0)+(1.3,0)$);
     \draw[densely dotted] (c0) -- (cx);
@@ -392,10 +397,12 @@ to the goal, and the straight line is a common tangent of these circles
     left circle of the start (centre $c_0$), the last on the left circle of
     the goal (centre $c_1$), and the straight line, parallel to $c_1 - c_0$,
     is tangent to both, at the points $c_0 - \bn_\alpha$ and
-    $c_1 - \bn_\alpha$; $\alpha$ is the direction of $c_1 - c_0$. Here
-    $u = 3.290$, $t = 0.309$ ($17.7°$) and
-    $v = 0.738$ ($42.3°$), for a total length of $4.337$; it is the
-    shortest of the five Dubins words that exist for this goal.}
+    $c_1 - \bn_\alpha$; $\alpha$ is the direction of $c_1 - c_0$. The
+    first arc turns the heading from $0$ to $\alpha$, the last from $\alpha$
+    to $\varphi$, by $\varphi - \alpha$. Here $\ell_1 = \alpha = 0.309$
+    ($17.7°$), $\ell_2 = 3.290$ and $\ell_3 = \varphi - \alpha = 0.738$
+    ($42.3°$), for a total length of $4.337$; it is the shortest of the
+    five Dubins words that exist for this goal.}
   \label{fig:lsl}
 \end{figure}
 
@@ -413,10 +420,10 @@ to the goal, and the straight line is a common tangent of these circles
   $c_0 - \bn_\alpha$ and $c_1 - \bn_\alpha$, with $\bn_\alpha = (-\sin\alpha,
   \cos\alpha)$. The segment between them is $c_1 - c_0$, which must point
   along $(\cos\alpha, \sin\alpha)$: this is the definition of $\alpha$, and
-  the length of the segment is $u = |c_1 - c_0|$. The first arc turns the
-  heading from $0$ to $\alpha$, an arc of length $t = \alpha \bmod 2\pi$;
-  the last turns it from $\alpha$ to $\varphi$, an arc of length $(\varphi -
-  \alpha) \bmod 2\pi$.
+  the length of the segment is $\ell_2 = |c_1 - c_0|$. The first arc turns
+  the heading from $0$ to $\alpha$, an arc of length
+  $\ell_1 = \alpha \bmod 2\pi$; the last turns it from $\alpha$ to
+  $\varphi$, an arc of length $\ell_3 = (\varphi - \alpha) \bmod 2\pi$.
 
   Conversely, with these lengths the first arc ends at $c_0 - \bn_\alpha$
   with heading $\alpha$, the straight line ends at $c_0 - \bn_\alpha +
@@ -429,9 +436,10 @@ to the goal, and the straight line is a common tangent of these circles
   With $\varphi = 60°$: $c_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) = (4 -
   0.8660,\; 1.5 + 0.5) = (3.1340, 2.0)$, so $c_1 - c_0 = (3.1340, 1.0)$ and
   \begin{align*}
-    u &= \sqrt{3.1340^2 + 1.0^2} = 3.2897, \qquad
+    \ell_2 &= \sqrt{3.1340^2 + 1.0^2} = 3.2897, \qquad
     \alpha = \atantwo(1.0, 3.1340) = \SI{0.3089}{\radian}\;(17.7°), \\
-    t &= 0.3089, \qquad v = \varphi - \alpha = 1.0472 - 0.3089
+    \ell_1 &= \alpha = 0.3089, \qquad
+    \ell_3 = \varphi - \alpha = 1.0472 - 0.3089
       = \SI{0.7383}{\radian}\;(42.3°),
   \end{align*}
   a total length of $0.3089 + 3.2897 + 0.7383 = 4.3369$ times the turning

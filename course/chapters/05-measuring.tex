@@ -14,7 +14,8 @@ chapters are judged by these measures, computed by the same function.
   curvature $\kappa_i$, a length $\ell_i \ge 0$ travelled by the middle of
   the rear axle, a direction $\sigma_i \in \{+1, -1\}$ (forward or
   reverse), and whether the blades are engaged, $m_i \in \{\text{on},
-  \text{off}\}$. It is \emph{drivable} if $|\kappa_i| \le \kmax$ for all
+  \text{off}\}$. The signed length of Chapter~\ref{ch:paths} is
+  $\sigma_i \ell_i$. It is \emph{drivable} if $|\kappa_i| \le \kmax$ for all
   $i$ (Figure~\ref{fig:trajectory}).
 \end{definition}
 
@@ -78,8 +79,12 @@ turns reverse with the blades off unless asked otherwise.
 \end{definition}
 
 The simulator computes the cut region on the raster of
-Section~\ref{sec:raster}: it samples the trajectory finely, and at each
-sample marks every cell whose centre lies inside a blade circle.
+Section~\ref{sec:raster}, made of square cells of side $h$
+(Definition~\ref{def:raster}; $h = \SI{5}{\centi\metre}$ by default). It
+computes the pose at a sequence of points along the trajectory, the
+\emph{samples}, spaced $\Delta s$ apart, and at each sample marks every cell
+whose centre lies inside a blade circle. The spacing must be small enough
+for the blades not to jump over cells between two samples.
 
 \begin{proposition}{Sampling step}{step}
   Let $\rho_{\mathrm{tip}}$ be the largest distance from $P$ to a point of the
@@ -156,15 +161,26 @@ sample marks every cell whose centre lies inside a blade circle.
 \end{example}
 
 \paragraph{Counting passes.}
-For each cell, the simulator lists the distances along the trajectory at
-which it was cut. A pass of the deck over a cell gives a run of close
-distances; a new pass starts when two successive cuts are separated by more
-than the length of the deck plus a margin (\SI{0.66}{\metre} by default).
-The \emph{area cut twice} is the area of the cells cut in two passes or more.
-Reversing straight back over a strip just cut counts as a second pass, as it
-should, except over the last \SI{0.3}{\metre} or so before the point where
-the mower turned back, which the blades come back to within the
-\SI{0.66}{\metre} (Figure~\ref{fig:passes}).
+Definition~\ref{def:cut} says that a point is cut twice if it is cut, then
+left, then cut again; the simulator needs a rule to decide when a cell has
+been ``left''. Call \emph{distance along the trajectory} the total length
+driven since its start, forward and reverse alike (unlike the signed
+distance $s$, it never decreases). For each cell, the simulator lists the
+distances at which the cell was under a blade at a sample. While the deck
+passes over the cell, these come one per sample, $\Delta s$ apart, and they
+cannot last longer than it takes the deck to pass: the deck housing is
+$2(r + \SI{0.03}{\metre}) = \SI{0.56}{\metre}$ long in the direction of
+travel. So a gap of more than $\SI{0.56}{\metre} + \SI{0.1}{\metre} =
+\SI{0.66}{\metre}$ between two successive distances means that the deck
+left the cell and came back: a new pass starts there
+(Figure~\ref{fig:passes}). The \emph{area cut twice} is the area of the
+cells cut in two passes or more.
+
+The rule misses one case. When the mower reverses straight back over a strip
+it has just cut, a cell at less than about \SI{0.3}{\metre} from the point
+where it turned back is reached again after less than about
+$2 \times \SI{0.3}{\metre}$ of driving: the gap is too short, and the two
+passes count as one.
 
 \begin{figure}[H]
   \centering
@@ -285,8 +301,9 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
 \end{theorem}
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
     \def\hull{(-0.25,-0.235) -- (-0.25,0.235) arc[start angle=180,
       end angle=0, radius=0.25] -- (0.25,-0.235) arc[start angle=0,
       end angle=-180, radius=0.25] -- cycle}
@@ -304,6 +321,8 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
     \node at (2,0) {$w\,\ell$};
     \draw[->, blue!70!black, thick] (1.3,0.75) -- (2.7,0.75);
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
   \caption{The deck hull $K$ driven straight by $\ell$: at the start it
     covers $a_K$ (orange, dashed outline), and then each metre adds a band of
     its width $w$ (green). The area swept is exactly $a_K + w\,\ell$. In a
@@ -311,6 +330,7 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
     (Proposition~\ref{prop:weff}), which gives the bound of
     Theorem~\ref{thm:lowerbound}, one $a_K$ per engagement of the blades.}
   \label{fig:sweptstraight}
+  \end{minipage}
 \end{figure}
 
 \begin{proof}
@@ -338,18 +358,23 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
     \ell_{\mathrm{mow}} \ge \frac{240 - 0.431}{1.0065}
     = \SI{238.0}{\metre}.
   \]
-  If the mower only drove straight, $w_{\max}$ would be $w$ and the bound
+  If the mower only drove straight, $w_{\max}$ would be the cutting width
+  $w = \SI{0.97}{\metre}$ and the bound
   $(240 - 0.431)/0.97 = \SI{247.0}{\metre}$: the turns, which sweep a
   little faster, lower the guaranteed minimum.
 \end{example}
 
 \begin{definition}{Efficiency}{efficiency}
-  The \emph{efficiency} of a trajectory is
+  Let $A_{\mathrm{cut}}$ be the area of the lawn that a trajectory cuts (at
+  least once), $n$ the number of times its blades are engaged and
+  $\ell_{\mathrm{mow}}$ the distance it drives with them engaged. Its
+  \emph{efficiency} is
   \[
-    \eta = \frac{(A_{\mathrm{cut}} - n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}},
+    \eta = \frac{(A_{\mathrm{cut}} - n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}}:
   \]
-  the lower bound for the area it actually cut, with its $n$ engagements,
-  divided by the distance it mowed. By Theorem~\ref{thm:lowerbound},
+  the shortest mowing distance that could cut the area $A_{\mathrm{cut}}$
+  (Theorem~\ref{thm:lowerbound}), divided by the distance actually
+  mowed. By Theorem~\ref{thm:lowerbound},
   $\eta \le 1$.
 \end{definition}
 

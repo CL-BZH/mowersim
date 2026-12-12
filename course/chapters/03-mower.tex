@@ -2324,15 +2324,73 @@ at the distance $|CF| = \rho_1 + r$ from $C$, with $\rho_1 = |CU|$
   \end{minipage}
 \end{figure}
 
-  It remains to say when $F$ is on the blue arc, from $I'$ to $I$. Seen
-  from $U$, $F$ is in the direction of
+  It remains to say when $F$ is on the blue arc, from $I'$ to $I$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small, scale=18]
+    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\s{0.0853}
+    \begin{scope}
+      \clip (0.44,-0.10) rectangle (0.74,0.27);
+      \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      \begin{scope}
+        \clip (\d,\y) circle (\r);
+        \fill[green!45] (\d,-\y) circle (\r);
+      \end{scope}
+      \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
+      % the blue arc: lower arc of the inner disc, from I' to I
+      \draw[line width=2pt, blue!70!black] (\d,\y) ++(-109.95:\r)
+        arc[start angle=-109.95, end angle=-70.05, radius=\r];
+      % rays from U: through I, and away from C for the two turns
+      \draw[dashed] (\d,\y) -- ++(-70.05:0.40);
+      \draw[red!70!black, thick] (\d,\y) -- ++(-65.29:0.40);
+      \draw[violet, thick] (\d,\y) -- ++(-78.75:0.40);
+      % right triangle U, H, I
+      \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
+      \draw (\d,0.010) -- (\d+0.010,0.010) -- (\d+0.010,0);
+    \end{scope}
+    \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
+    \node[left] at (\d,0.12) {$y$};
+    \node[above, inner sep=1pt] at (\d+0.027,0.0) {$s$};
+    \node[right] at (\d+0.045,0.13) {$r$};
+    \fill (\d,\y) circle (0.003) node[above left] {$U$};
+    \fill (\d,0) circle (0.003) node[below left] {$H$};
+    \fill (\d+\s,0) circle (0.003);
+    \fill (\d-\s,0) circle (0.003) node[below left=-1pt] {$I'$};
+    \draw (\d+\s,0) -- (0.70,-0.035) node[right] {$I$};
+    \fill[red!70!black] (0.65452,0.0079) circle (0.004);
+    \draw[red!70!black] (0.65452,0.0079) -- (0.69,0.07)
+      node[above, inner sep=1pt] {$F$};
+    \fill[violet] (0.5988,-0.0102) circle (0.004);
+    \draw[violet] (0.5988,-0.0102) -- (0.54,-0.055) node[left] {$F$};
+    \node at (0.64,0.21) {inner disc};
+    \node at (0.66,-0.085) {outer disc};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{Near the corner $I$, at true scale (the red box of
+    Figure~\ref{fig:fslide}, a, enlarged). The blue arc goes from $I'$ to
+    $I$. The right triangle $UHI$, with $H = (d, 0)$, has the sides $y$,
+    $r$ and $s = \sqrt{r^2 - y^2}$, so $I = (d + s, 0)$. Seen from $U$,
+    $F$ lies in the direction away from $C$. At full lock
+    ($R = \SI{1.43}{\metre}$, red) this direction is flatter than the
+    dashed line from $U$ through $I$, and $F$ falls in front of $I$, off
+    the blue arc, outside the outer disc. In a gentle turn
+    ($R = \SI{3}{\metre}$, violet) it is steeper, and $F$ falls on the
+    blue arc, inside the outer disc.}
+  \label{fig:fzoom}
+  \end{minipage}
+\end{figure}
+
+  Seen from $U$, $F$ is in the direction of
   $\overrightarrow{CU} = (d, -(R - y))$ and $I$ in the direction of
-  $\overrightarrow{UI} = (s, -y)$, both pointing down and
-  forward; $F$ is beyond $I$, outside the outer disc, when its direction
-  is the flatter of the two (Figure~\ref{fig:fslide}, b):
-  $(R - y)/d < y/s$, that is,
-  $R < y + d\,y/s$. The line through $I$ and $U$, of slope $-y/s$, meets
-  the line $x = 0$ of the rear axle at the height $y + d\,y/s$.
+  $\overrightarrow{UI} = (s, -y)$, both pointing down and forward. $F$ is
+  beyond $I$, off the blue arc and outside the outer disc, when its
+  direction is the flatter of the two (Figure~\ref{fig:fzoom}): when
+  $(R - y)/d < y/s$, that is, $R < y + d\,y/s$. The line through $I$ and
+  $U$, of slope $-y/s$, meets the line $x = 0$ of the rear axle at the
+  height $y + d\,y/s$.
 \end{proof}
 
 The back notch, between the two discs behind their overlap, works the same

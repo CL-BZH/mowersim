@@ -237,8 +237,14 @@ where the curvature $\kappa(s)$, that is, the steering, can be any
 piecewise continuous function of $s$ within the bound. This vehicle is
 known as the \emph{Dubins car}. The question is: among all such paths
 from $(0, 0, 0)$ to $(x, y, \varphi)$, which is the shortest?
-Nothing says yet that the steering should be at full lock or straight:
-this is what the theorem proves.
+The start and the goal are poses, not points: the straight segment from
+$(0, 0)$ to $(x, y)$ is a drivable path only if both headings, $0$ and
+$\varphi$, point along it. Otherwise the path must turn, and since
+$|d\theta/ds| \le 1$, turning the heading by an angle $a$ takes at least
+the distance $a$; this is why the shortest paths of
+Figure~\ref{fig:dubinswords} begin and end with arcs. Nothing says yet that
+the steering should be at full lock or straight: this is what the theorem
+proves.
 
 \begin{theorem}[unbreakable]{Dubins, 1957}{dubins}
   Between any two poses, a shortest drivable path that only drives forward

@@ -135,27 +135,39 @@ it can only drive forward, then when it can also reverse?
   heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_1$
   the heading $\varphi = \theta_1 - \theta_0$.
 
-  \emph{Lengths and curvatures.} Let $p(s)$, $0 \le s \le \ell$, be a
-  drivable path parametrised by arc length, with heading $\theta(s)$:
-  its derivative is $\frac{dp}{ds}(s) = \pm u(\theta(s))$ ($+$ forward,
-  $-$ in reverse) and its curvature is $\kappa(s) = \frac{d\theta}{ds}(s)$.
-  Its image is
-  $r(\sigma) = \Phi\bigl(p(R\sigma)\bigr) = \frac1R Q\,\bigl(p(R\sigma) -
-  p_0\bigr)$ for $0 \le \sigma \le \ell/R$, and by the chain rule
+  \emph{Lengths and curvatures.} Follow the mower in time along a
+  drivable path: $p(t)$ is the position of the middle of the rear axle at
+  the time $t$, $\theta(t)$ its heading and $v(t)$ its signed speed
+  (negative in reverse). The bicycle model (Theorem~\ref{thm:bicycle})
+  says, in vector form and with $\kappa = d\theta/ds$,
   \[
-    \frac{dr}{d\sigma}(\sigma) = \frac1R\,Q\,\frac{dp}{ds}(R\sigma)\,R
-    = \pm\,Q\,u\bigl(\theta(R\sigma)\bigr)
-    = \pm\,u\bigl(\theta(R\sigma) - \theta_0\bigr) .
+    \frac{dp}{dt} = \begin{pmatrix} v\cos\theta \\ v\sin\theta
+    \end{pmatrix} = v\,u(\theta) ,
+    \qquad
+    \frac{d\theta}{dt} = v\,\kappa ,
   \]
-  This is a unit vector, so $\sigma$ is the arc length of $r$: its length
-  is $\ell/R$, and it drives forward and in reverse at the same places as
-  $p$. Its heading is $\tilde\theta(\sigma) = \theta(R\sigma) - \theta_0$,
-  so its curvature is
+  and the length of the path is $\ell = \int |v|\,dt$. The image of the
+  path is $r(t) = \Phi\bigl(p(t)\bigr) = \frac1R\,Q\,\bigl(p(t) -
+  p_0\bigr)$, followed at the same times. Differentiating ($Q$, $p_0$ and
+  $R$ are constants),
   \[
-    \tilde\kappa(\sigma) = \frac{d\tilde\theta}{d\sigma}(\sigma)
-    = R\,\frac{d\theta}{ds}(R\sigma) = R\,\kappa(R\sigma) ,
+    \frac{dr}{dt} = \frac1R\,Q\,\frac{dp}{dt}
+    = \frac{v}{R}\,Q\,u(\theta) = \frac{v}{R}\,u(\theta - \theta_0) .
   \]
-  and $|\kappa| \le 1/R$ becomes $|\tilde\kappa| \le 1$.
+  This is the bicycle model again, with the heading
+  $\tilde\theta = \theta - \theta_0$ and the signed speed
+  $\tilde v = v/R$:
+  \begin{itemize}
+    \item $\tilde v$ has the sign of $v$, so the image drives forward and
+      in reverse at the same times as the path;
+    \item its length is $\int |\tilde v|\,dt = \frac1R\int |v|\,dt =
+      \ell/R$;
+    \item its curvature $\tilde\kappa$ satisfies
+      $d\tilde\theta/dt = \tilde v\,\tilde\kappa$, and
+      $d\tilde\theta/dt = d\theta/dt = v\,\kappa = \tilde v\,(R\kappa)$,
+      so $\tilde\kappa = R\kappa$: $|\kappa| \le 1/R$ becomes
+      $|\tilde\kappa| \le 1$.
+  \end{itemize}
 
   \emph{One to one.} $\Phi$ can be undone:
   $p = p_0 + R\,Q^{\mathsf T}\,\Phi(p)$, since $Q^{\mathsf T}Q = I$
@@ -193,7 +205,7 @@ circles tangent to the start pose, the last on one of the two circles tangent
 to the goal, and the straight line is a common tangent of these circles
 (Figure~\ref{fig:dubinswords}).
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/dubins_words}
   \caption{The six Dubins words from $(0, 0, 0)$ (green) to $(4, 1.5, 60°)$
@@ -220,7 +232,7 @@ to the goal, and the straight line is a common tangent of these circles
   drives from $(0, 0, 0)$ to $(x, y, \varphi)$.
 \end{proposition}
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
     \def\a{17.697}
@@ -420,7 +432,7 @@ Algorithms}~\cite{lavalle2006planning} (Figure~\ref{fig:rsexamples}).
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/rs_examples}
+  \includegraphics[width=0.76\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
     arrow) to six other poses (purple arrows), for the default mower
     (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
@@ -447,7 +459,7 @@ make a three-point turn instead.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.82\textwidth]{figures/next_pass}
+  \includegraphics[width=0.74\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
     start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
     heading west), for the default mower. Left: the shortest forward-only
@@ -455,7 +467,7 @@ make a three-point turn instead.
     with reverse, a three-point turn $L^+R^-L^+$ of \SI{4.49}{\metre}; the
     mower is drawn at its two cusps (black triangles). Blue: forward, red:
     reverse. Above each panel: the word, its length and its time with the
-    speeds of Table~\ref{tab:speeds}.}
+    default speeds of Definition~\ref{def:time}.}
   \label{fig:nextpass}
 \end{figure}
 
@@ -473,23 +485,12 @@ estimates the time of a path with a simple model:
       + \sum_{\text{reverse}} \frac{\ell_i}{v_{\mathrm{rev}}}
       + n_{\mathrm{cusps}}\, t_{\mathrm{shift}} .
   \]
+  The default values, parameters of the mower, are
+  $v_{\mathrm{mow}} = \SI{1.2}{\metre\per\second}$,
+  $v_{\mathrm{turn}} = \SI{0.7}{\metre\per\second}$,
+  $v_{\mathrm{rev}} = \SI{0.6}{\metre\per\second}$ and
+  $t_{\mathrm{shift}} = \SI{2}{\second}$.
 \end{definition}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{@{}lr@{}}
-    \toprule
-    forward speed on straight lines, $v_{\mathrm{mow}}$ &
-      \SI{1.2}{\metre\per\second} \\
-    forward speed on arcs, $v_{\mathrm{turn}}$ & \SI{0.7}{\metre\per\second} \\
-    reverse speed, $v_{\mathrm{rev}}$ & \SI{0.6}{\metre\per\second} \\
-    time lost at each change of direction, $t_{\mathrm{shift}}$ &
-      \SI{2}{\second} \\
-    \bottomrule
-  \end{tabular}
-  \caption{Default speeds of the time model (parameters of the mower).}
-  \label{tab:speeds}
-\end{table}
 
 \begin{example}{Bulb turn or three-point turn?}{threepoint}
   The bulb turn $R^+L^+R^+$ has arcs of \SI{1.2140}{\metre},
@@ -511,12 +512,12 @@ estimates the time of a path with a simple model:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\textwidth]{figures/ties}
+  \includegraphics[width=0.76\textwidth]{figures/ties}
   \caption{The four shortest Reeds--Shepp paths for the turn of
     Figure~\ref{fig:nextpass}: all are \SI{4.49}{\metre} long, but they take
     different times, because they reverse over different distances. Above
     each panel: the word, its length and its time with the speeds of
-    Table~\ref{tab:speeds}.}
+    Definition~\ref{def:time}.}
   \label{fig:ties}
 \end{figure}
 

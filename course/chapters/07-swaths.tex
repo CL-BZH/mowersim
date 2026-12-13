@@ -626,21 +626,34 @@ lateral order; the table below gives the four combinations.
   \toprule
   lawn & order & headland & passes & cut & changes & time \\
   \midrule
-  rectangle & adjacent & 2 & 9 & 92.6\% & 26 & \SI{6.24}{\minute} \\
-  rectangle & skip & 3 & 7 & 91.9\% & 12 & \SI{5.71}{\minute} \\
-  L-shape & adjacent & 2 & 18 & 93.1\% & 48 & \SI{9.85}{\minute} \\
-  L-shape & skip & 3 & 16 & 92.6\% & 20 & \SI{9.95}{\minute} \\
+  rectangle & adjacent & \cnum{patrectangleadjacenthl} &
+    \cnum{patrectangleadjacentpasses} & \cnum{patrectangleadjacentcut}\% &
+    \cnum{patrectangleadjacentchanges} &
+    \SI{\cnum{patrectangleadjacenttime}}{\minute} \\
+  rectangle & skip & \cnum{patrectangleskiphl} &
+    \cnum{patrectangleskippasses} & \cnum{patrectangleskipcut}\% &
+    \cnum{patrectangleskipchanges} & \SI{\cnum{patrectangleskiptime}}{\minute}
+    \\
+  L-shape & adjacent & \cnum{patl_shapeadjacenthl} &
+    \cnum{patl_shapeadjacentpasses} & \cnum{patl_shapeadjacentcut}\% &
+    \cnum{patl_shapeadjacentchanges} &
+    \SI{\cnum{patl_shapeadjacenttime}}{\minute} \\
+  L-shape & skip & \cnum{patl_shapeskiphl} & \cnum{patl_shapeskippasses} &
+    \cnum{patl_shapeskipcut}\% & \cnum{patl_shapeskipchanges} &
+    \SI{\cnum{patl_shapeskiptime}}{\minute} \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-On the rectangle the order with jumps saves half a minute, 8.5\%, with
+On the rectangle the order with jumps saves half a minute,
+\cnum{patsaving}\%, with
 fewer than half as many changes of direction. One of its six turns, the
 outermost, does not fit forward near the border: the planner takes the next
 fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape it
 does not: the cost $T(j)$ assumes that every pass ends on the same line, but
 here the passes of the two arms end in different places, and the jumps send the
-mower from one arm to the other. The uncut \SI{7}{\percent} or so is the strip
+mower from one arm to the other. The uncut \cnum{patuncutmin} to
+\SI{\cnum{patuncutmax}}{\percent} is the strip
 along the border and the corners of the lawn left by the headland
 (Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
 passes.

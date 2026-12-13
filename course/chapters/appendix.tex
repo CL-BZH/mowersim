@@ -3,11 +3,17 @@
 
 \section{Notation}
 
-\begin{center}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\textwidth}l@{}}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.5\textwidth}l@{}}
   \toprule
   symbol & meaning & where \\
   \midrule
+  \endfirsthead
+  \toprule
+  symbol & meaning & where \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
   $\Omega$, $A$ & the lawn and its area & Chapter~\ref{ch:lawn} \\
   $A_s$ & signed area of a polygon & Proposition~\ref{prop:shoelace} \\
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
@@ -73,9 +79,7 @@
     \\
   $\sigma_p$, $\sigma_\theta$, $\sigma_e$ & standard deviations of the
     position, heading and lateral errors & Chapter~\ref{ch:following} \\
-  \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
 
 A few letters have a local meaning in one chapter, stated where they
 appear: in Chapter~\ref{ch:lawn}, $P$, $P_0, \dots, P_k$ are polygons, $q$
@@ -101,6 +105,7 @@ python -m mowersim plan lawns/garden.json --smooth --follow 0.02 \
     --follow-heading 0.5
 python -m pytest                              # the tests
 python tools/course_figures.py                # redraw the figures
+python tools/check_numbers.py                 # and check the numbers
 \end{verbatim}
 
 The dimensions and speeds of the mower are in \code{mower.json}; to use

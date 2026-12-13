@@ -302,8 +302,9 @@ convex hull and every $15°$), and for each of them:
 
 It keeps the decomposition with the smallest estimate. On the L-shape, it
 cuts vertically: the upper arm and the part of the lower arm below it make
-one cell of \SI{113.4}{\metre\squared}, mowed with vertical passes, and
-the rest of the lower arm a cell of \SI{65.8}{\metre\squared}, with
+one cell of \SI{\cnum{decvert}}{\metre\squared}, mowed with vertical
+passes, and the rest of the lower arm a cell of
+\SI{\cnum{dechoriz}}{\metre\squared}, with
 horizontal passes (Figure~\ref{fig:decomposition}, bottom right). On the
 garden it finds four cells (Figure~\ref{fig:gardencells}).
 
@@ -353,22 +354,36 @@ that cell early (Figure~\ref{fig:cellplans}).
   \toprule
   lawn & order & cells & passes & cut & changes & time \\
   \midrule
-  L-shape & adjacent & 2 & 14 & 93.0\% & 40 & \SI{9.11}{\minute} \\
-  L-shape & skip & 2 & 10 & 92.2\% & 20 & \SI{8.38}{\minute} \\
-  garden & adjacent & 4 & 33 & 91.1\% & 90 & \SI{16.04}{\minute} \\
-  garden & skip & 4 & 24 & 90.6\% & 78 & \SI{15.78}{\minute} \\
+  L-shape & adjacent & \cnum{cpl_shapeadjacentcells} &
+    \cnum{cpl_shapeadjacentpasses} & \cnum{cpl_shapeadjacentcut}\% &
+    \cnum{cpl_shapeadjacentchanges} &
+    \SI{\cnum{cpl_shapeadjacenttime}}{\minute} \\
+  L-shape & skip & \cnum{cpl_shapeskipcells} & \cnum{cpl_shapeskippasses} &
+    \cnum{cpl_shapeskipcut}\% & \cnum{cpl_shapeskipchanges} &
+    \SI{\cnum{cpl_shapeskiptime}}{\minute} \\
+  garden & adjacent & \cnum{cpgardenadjacentcells} &
+    \cnum{cpgardenadjacentpasses} & \cnum{cpgardenadjacentcut}\% &
+    \cnum{cpgardenadjacentchanges} &
+    \SI{\cnum{cpgardenadjacenttime}}{\minute} \\
+  garden & skip & \cnum{cpgardenskipcells} & \cnum{cpgardenskippasses} &
+    \cnum{cpgardenskipcut}\% & \cnum{cpgardenskipchanges} &
+    \SI{\cnum{cpgardenskiptime}}{\minute} \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-On the L-shape the two cells save \SI{0.74}{\minute} over the single cell
-of Chapter~\ref{ch:swaths} with the lateral order, and \SI{1.57}{\minute}
-with the order with jumps (\SI{9.95}{\minute} there, \SI{8.38}{\minute}
-here): with the ends of the passes in line, the jumps pay off again. The
+On the L-shape the two cells save \SI{\cnum{cpsavingadjacent}}{\minute}
+over the single cell of Chapter~\ref{ch:swaths} with the lateral order, and
+\SI{\cnum{cpsavingskip}}{\minute} with the order with jumps
+(\SI{\cnum{patl_shapeskiptime}}{\minute} there,
+\SI{\cnum{cpl_shapeskiptime}}{\minute} here): with the ends of the passes in
+line, the jumps pay off again. The
 rectangle is a single cell, and its plan is that of
 Chapter~\ref{ch:swaths}. For the first time the planner mows the whole
-garden, holes included, with no collision, in about \SI{16}{\minute}; the
-\SI{9}{\percent} it misses are the strip along the border, the patch at its
+garden, holes included, with no collision, in
+\SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps; the
+\SI{\cnum{cpgardenskipmissed}}{\percent} it misses are the strip along the
+border, the patch at its
 sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
 thin gaps where cells meet the headland.
 

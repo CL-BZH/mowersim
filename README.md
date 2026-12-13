@@ -19,9 +19,9 @@ This repository has two parts that go together:
   the code does, with drawings of the mower seen from above, its turns and
   the area its blades sweep.
 
-On the three example lawns the planner mows 90.5–92.3% of the grass with no
+On the three example lawns the planner mows 91.9–92.8% of the grass with no
 collision: the 20 m × 12 m rectangle in 5.7 minutes, the L-shaped lawn in
-8.4 minutes, the garden with a tree and a flower bed in 15.8 minutes. What is
+8.4 minutes, the garden with a tree and a flower bed in 16.2 minutes. What is
 left uncut is mostly a 13 cm strip along the border, out of reach of the
 blades (the job of a string trimmer), and the corners.
 
@@ -123,8 +123,15 @@ blades are on.
 ```bash
 python tools/course_figures.py          # all figures drawn by the code (slow)
 python tools/course_figures.py ch9      # or those of one chapter: ch2-5, ch6 ... ch12
+python tools/check_numbers.py           # every number the text quotes is computed
 cd course && latexmk -pdf main.tex
 ```
+
+The numbers that the course quotes from plans and simulations are not typed:
+`tools/course_figures.py` writes them, with the figures, to
+`course/figures/numbers-<chapter>.tex`, and the text prints them with
+`\cnum{key}`. Rerun a chapter's figures after changing the code, and the text
+follows.
 
 ## License
 

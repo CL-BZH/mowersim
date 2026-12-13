@@ -46,8 +46,13 @@ def slices(region, theta: float) -> list[list]:
     """Step 1 and 2: the pieces of each strip, bottom to top, in the frame where
     theta points along x."""
     geom = _rotate(region, theta)
-    ys = sorted({round(y, 9) for p in polygons(geom)
-                 for ring in (p.exterior, *p.interiors) for _, y in ring.coords})
+    # cut at the true heights of the vertices (rounding them could move a cut to the
+    # wrong side of a critical vertex), dropping only heights that coincide
+    ys = []
+    for y in sorted(y for p in polygons(geom)
+                    for ring in (p.exterior, *p.interiors) for _, y in ring.coords):
+        if not ys or y - ys[-1] > 1e-9:
+            ys.append(y)
     x0, _, x1, _ = geom.bounds
     strips = []
     for ya, yb in zip(ys, ys[1:]):

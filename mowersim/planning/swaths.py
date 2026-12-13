@@ -178,10 +178,14 @@ def candidate_directions(region, step_deg: float = 15.0) -> list[float]:
     """Directions of the edges of the convex hull (where the width is smallest, see
     the course), plus a regular sweep."""
     hull = np.asarray(region.convex_hull.exterior.coords)
-    dirs = {round(math.atan2(*(b - a)[::-1]) % math.pi, 6) for a, b in zip(hull, hull[1:])
-            if np.linalg.norm(b - a) > 0.5}
-    dirs |= {round(math.radians(d), 6) for d in np.arange(0, 180, step_deg)}
-    return sorted(dirs)
+    raw = [math.atan2(*(b - a)[::-1]) % math.pi for a, b in zip(hull, hull[1:])
+           if np.linalg.norm(b - a) > 0.5]
+    raw += [math.radians(d) for d in np.arange(0, 180, step_deg)]
+    dirs = []                       # a direction and the same one a half-turn away are one
+    for d in sorted(0.0 if math.pi - x < 1e-4 else x for x in raw):
+        if not dirs or d - dirs[-1] > 1e-4:
+            dirs.append(round(d, 6))
+    return dirs
 
 
 def estimate_time(region, theta: float, mower: Mower, overlap: float, turn_time: float) -> float:

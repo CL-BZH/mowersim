@@ -136,7 +136,13 @@ class Trajectory:
             m = len(d)
             rows["curvature"].append(np.full(m, seg.curvature))
             rows["reverse"].append(np.full(m, seg.reverse))
-            rows["mow"].append(np.full(m, seg.mow))
+            mow = np.full(m, seg.mow)
+            # the first sample of a segment is also the last pose of the previous one: it
+            # carries the blades if either segment does, so that the pose where the
+            # blades stop is stamped too
+            if i > 0 and self.segments[i - 1].mow:
+                mow[0] = True
+            rows["mow"].append(mow)
             rows["segment"].append(np.full(m, i))
             rows["s"].append(s0 + d)
             pose = advance(pose, seg.curvature, seg.signed_length)

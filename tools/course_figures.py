@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 from mowersim import Lawn, Mower, Pose, Trajectory, evaluate, example_lawns  # noqa: E402
 from mowersim.coverage import Raster, effective_width  # noqa: E402
 from mowersim.demo import back_and_forth  # noqa: E402
+from mowersim.planning.common import lateral_half_width  # noqa: E402
 from mowersim.geometry import rectangle  # noqa: E402
 from mowersim.paths import candidates, path_time  # noqa: E402
 from mowersim.viz import C, draw_coverage, draw_lawn, draw_mower, draw_trajectory  # noqa: E402
@@ -35,6 +36,27 @@ M = Mower()
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9,
                      "pdf.fonttype": 42,
                      "figure.dpi": 150, "savefig.bbox": "tight", "savefig.pad_inches": 0.03})
+
+
+# Numbers quoted in the text, written as LaTeX macros: \cnum{key} in the course reads
+# them from course/figures/numbers-<group>.tex (one file per group of chapters, so that
+# redrawing one group rewrites only its numbers).
+NUMS: dict[str, dict[str, str]] = {}
+_GROUP = ["misc"]
+
+
+def put(key: str, value, fmt: str = "{:.2f}") -> None:
+    r"""Record a number for the text: ``\cnum{key}`` prints it."""
+    NUMS.setdefault(_GROUP[0], {})[key] = value if isinstance(value, str) else fmt.format(value)
+
+
+def save_numbers(group: str) -> None:
+    table = NUMS.get(group, {})
+    lines = [f"% numbers of {group}, written by tools/course_figures.py: do not edit"]
+    lines += [f"\\expandafter\\def\\csname cnum@{k}\\endcsname{{{v}}}"
+              for k, v in sorted(table.items())]
+    (OUT / f"numbers-{group}.tex").write_text("\n".join(lines) + "\n")
+    print("wrote", OUT / f"numbers-{group}.tex", flush=True)
 
 
 def save(fig, name):
@@ -111,6 +133,8 @@ def fig_raster():
         # blade discs (back halves at the start, front halves at the end)
         discs = unary_union([Point(c).buffer(M.blade_radius, 256) for c in M.blade_centres])
         band = M.cutting_width * 2.0 + discs.area
+        put(f"band{deg}", result.cut_area)
+        put("bandexact", band)
         ax.set_title(f"{tag} band at {deg}°, {res * 100:.0f} cm cells\n"
                      f"cut {result.cut_area:.2f} m², exact {band:.2f} m²",
                      fontsize=8)
@@ -123,6 +147,7 @@ def fig_turning_circle():
     lawn = Lawn.make(rectangle(-3.5, -1.5, 3.5, 5))
     t = Trajectory(Pose(0, 0, 0)).then(M.max_curvature, 2 * math.pi * R)
     res = evaluate(lawn, M, t, check_collisions=False)
+    put("annulussim", res.cut_area)
     fig, ax = plt.subplots(figsize=(4.2, 4.2))
     draw_coverage(ax, res)
     icr = (0.0, R)
@@ -207,6 +232,8 @@ def fig_next_pass():
         w = candidates(a, b, R, reverse=rev)[0]
         segs = w.segments(R)
         t = path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
+        sm = Trajectory(a, segs).sample(0.005)
+        put("reach" + ("rs" if rev else "dubins"), float(sm.x.max()), "{:.1f}")
         _draw_path(ax, segs, a, b, f"{name}: {w.letters}\n{w.length * R:.2f} m, {t:.1f} s")
     save(fig, "next_pass.pdf")
 
@@ -264,6 +291,15 @@ def fig_demo():
         traj = back_and_forth(lawn, M, room_for_turns=room)
         res = evaluate(lawn, M, traj)
         d = res.as_dict()
+        k = "demoroom" if room else "demoedge"
+        put(k + "cut", 100 * res.coverage, "{:.1f}")
+        put(k + "missed", res.missed_area, "{:.1f}")
+        put(k + "twice", res.overlap_area, "{:.1f}")
+        put(k + "coll", res.collisions, "{:d}")
+        put(k + "len", res.length, "{:.1f}")
+        put(k + "rev", res.length_reverse, "{:.1f}")
+        put(k + "time", res.time / 60, "{:.2f}")
+        put(k + "eta", res.efficiency, "{:.3f}")
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_mower(axes[row, 0], M, traj.start)
@@ -331,6 +367,7 @@ def fig_swing():
     ax.axvline(max(xs), color="#c62828", lw=1)
     ax.annotate("", xy=(max(xs), 1.6), xytext=(1.5 + R + h, 1.6),
                 arrowprops=dict(arrowstyle="<->", color="#c62828"))
+    put("swingfig", max(xs) - (1.5 + R + h))
     ax.text(max(xs) + 0.05, 1.6, f"{max(xs) - (1.5 + R + h):.2f} m",
             color="#c62828", ha="left", va="center", fontsize=8)
     draw_mower(ax, M, advance(advance(start, 0, 1.5), M.max_curvature, R * 0.6),
@@ -399,6 +436,12 @@ def fig_headlands():
         lawn, h, traj = _headland(name)
         res = evaluate(lawn, M, traj)
         d = res.as_dict()
+        put(f"hl{name}c", h.first_offset, "{:.3f}")
+        put(f"hl{name}slack", h.first_offset - lateral_half_width(M) - 0.05)
+        put(f"hl{name}cut", 100 * res.coverage, "{:.1f}")
+        put(f"hl{name}coll", res.collisions, "{:d}")
+        put(f"hl{name}time", res.time / 60)
+        put(f"hl{name}cutrings", sum(r.failed > 0 for r in h.rings), "{:d}")
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)
@@ -515,6 +558,20 @@ def fig_direction():
 
 
 def fig_patterns():
+    for name in ("rectangle", "l_shape"):          # the table of section 7.7
+        for pattern in ("adjacent", "skip"):
+            lawn, traj, info, res = _plan(name, pattern)
+            k = f"pat{name}{pattern}"
+            put(k + "hl", info["headland_passes"], "{:d}")
+            put(k + "passes", info["passes"], "{:d}")
+            put(k + "cut", 100 * res.coverage, "{:.1f}")
+            put(k + "changes", res.direction_changes, "{:d}")
+            put(k + "time", res.time / 60)
+    ta, ts = _plan("rectangle", "adjacent")[3].time, _plan("rectangle", "skip")[3].time
+    put("patsaving", 100 * (ta - ts) / ta, "{:.1f}")
+    cuts = [_plan(n, p)[3].coverage for n in ("rectangle", "l_shape") for p in ("adjacent", "skip")]
+    put("patuncutmin", 100 - 100 * max(cuts), "{:.0f}")
+    put("patuncutmax", 100 - 100 * min(cuts), "{:.0f}")
     rows = (("rectangle", "adjacent"), ("rectangle", "skip"), ("l_shape", "adjacent"))
     fig, axes = plt.subplots(3, 2, figsize=(7.2, 9.0),
                              gridspec_kw={"height_ratios": [12, 12, 20]})
@@ -605,6 +662,8 @@ def fig_decomposition():
                  f"{len(two)} with the rule on the ends")
     ax = axes[1, 1]
     best = best_decomposition(h.interior, M)
+    for c in best:                                  # section 8.3: the two cells
+        put("decvert" if abs(math.cos(c.theta)) < 0.5 else "dechoriz", c.polygon.area, "{:.1f}")
     _fill_cells(ax, best, swath_lines=True)
     ax.set_title(f"L-shape, best: {len(best)} cells, own directions")
     fig.tight_layout()
@@ -641,6 +700,20 @@ def _cell_plan(name, pattern):
 
 
 def fig_cell_plans():
+    for name in ("l_shape", "garden"):              # the table of section 8.5
+        for pattern in ("adjacent", "skip"):
+            lawn, traj, info, res = _cell_plan(name, pattern)
+            k = f"cp{name}{pattern}"
+            put(k + "cells", len(info["cells"]), "{:d}")
+            put(k + "passes", info["passes"], "{:d}")
+            put(k + "cut", 100 * res.coverage, "{:.1f}")
+            put(k + "missed", 100 - 100 * res.coverage, "{:.0f}")
+            put(k + "changes", res.direction_changes, "{:d}")
+            put(k + "time", res.time / 60)
+            put(k + "coll", res.collisions, "{:d}")
+    for pattern in ("adjacent", "skip"):            # against one cell (chapter 7)
+        one = _plan("l_shape", pattern)[3].time / 60
+        put(f"cpsaving{pattern}", one - _cell_plan("l_shape", pattern)[3].time / 60)
     rows = (("l_shape", "skip"), ("garden", "adjacent"))
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.6), gridspec_kw={"height_ratios": [20, 21]})
     for row, (name, pattern) in enumerate(rows):
@@ -711,6 +784,38 @@ def _final(name):
     return _FINAL[name]
 
 
+def numbers_order():
+    """The optimal order of the cells against the greedy one (section 9.6)."""
+    from mowersim.planning.planner import plan
+    for name, pattern in (("garden", "skip"), ("garden", "adjacent"), ("l_shape", "skip")):
+        lawn = example_lawns()[name]
+        out = {}
+        for order in ("optimal", "greedy"):
+            traj, info = plan(lawn, M, pattern=pattern, order=order)
+            out[order] = (info["transfer_estimate"], evaluate(lawn, M, traj).time)
+        k = f"ord{name}{pattern}"
+        (eo, to), (eg, tg) = out["optimal"], out["greedy"]
+        put(k + "estopt", eo, "{:.1f}")
+        put(k + "estgreedy", eg, "{:.1f}")
+        put(k + "estdiff", abs(eg - eo), "{:.1f}")
+        put(k + "estword", "less" if eo <= eg else "more")
+        put(k + "timeopt", to / 60)
+        put(k + "timegreedy", tg / 60)
+        put(k + "timediff", abs(tg - to) / 60)
+        put(k + "timeword", "faster" if to <= tg else "slower")
+    # how much the four ways of mowing a cell differ, on the garden's final plan
+    from mowersim.planning.common import Checker
+    from mowersim.planning.planner import cell_ways
+    lawn, traj, info, res = _final("garden")
+    ck = Checker(lawn, M, 0.05)
+    spreads = []
+    for c in info["cells"]:
+        times = [w.time for w in cell_ways(c, M, info["pattern"], 0.05, False, ck)]
+        spreads.append(max(times) - min(times))
+    put("waysmin", math.floor(min(spreads)), "{:d}")
+    put("waysmax", math.ceil(max(spreads)), "{:d}")
+
+
 def fig_final():
     fig, axes = plt.subplots(3, 2, figsize=(7.2, 9.4),
                              gridspec_kw={"height_ratios": [12, 20, 21]})
@@ -725,6 +830,16 @@ def fig_final():
                               color="white", zorder=9, fontweight="bold",
                               bbox=dict(boxstyle="circle,pad=0.2", fc="#37474f", ec="none"))
         draw_coverage(axes[row, 1], res, lawn)
+        k = f"fin{name}"
+        put(k + "cells", len(info["cells"]), "{:d}")
+        put(k + "cut", 100 * res.coverage, "{:.1f}")
+        put(k + "coll", res.collisions, "{:d}")
+        put(k + "time", res.time / 60)
+        put(k + "bound", res.lower_bound / M.v_mow / 60)
+        put(k + "eta", res.efficiency, "{:.3f}")
+        put(k + "pattern", info["pattern"])
+        put(k + "hl", info["headland_passes"], "{:d}")
+        put(k + "dirs", ", ".join(f"{math.degrees(c.theta):.0f}°" for c in info["cells"]))
         axes[row, 0].set_title(f"{name}: {info['pattern']}, {len(info['cells'])} cell"
                                f"{'s' if len(info['cells']) > 1 else ''}")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
@@ -745,9 +860,16 @@ def fig_breakdown():
              ("transfers", "transfers, blades off", "#9e9e9e"),
              ("stops", "changes of direction", "#e53935"))
     fig, ax = plt.subplots(figsize=(7.2, 2.4))
+    tr, rv = [], []
     for y, name in enumerate(names):
         lawn, traj, info, res = _final(name)
         b = time_breakdown(traj, M)
+        total = sum(b.values())
+        tr.append(100 * b["transfers"] / total)
+        rv.append(100 * b["reverse"] / total)
+        if name == "garden":
+            put("bdgardenarcsstops", (b["arcs"] + b["stops"]) / 60, "{:.1f}")
+            put("bdgardentotal", total / 60, "{:.1f}")
         left = 0.0
         for key, label, color in parts:
             w = b[key] / 60
@@ -759,6 +881,10 @@ def fig_breakdown():
         lb = res.as_dict()["lower_bound_m"] / M.v_mow / 60
         ax.plot([lb, lb], [y - 0.4, y + 0.4], color="k", lw=1.5,
                 label="lower bound" if y == 0 else None)
+    put("bdtransfersmin", math.floor(min(tr)), "{:d}")
+    put("bdtransfersmax", math.ceil(max(tr)), "{:d}")
+    put("bdreversemin", math.floor(min(rv)), "{:d}")
+    put("bdreversemax", math.ceil(max(rv)), "{:d}")
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels(names)
     ax.invert_yaxis()
@@ -827,6 +953,19 @@ def fig_smooth_turns():
                      **style)
         axes[1].plot(j, [turn_ahead(M, k * sp, smooth=smooth) for k in j], ms=3.5, label=label,
                      **style)
+    from mowersim.planning.swaths import min_forward_jump
+    jf = min_forward_jump(M, sp)
+    dt = [turn_time(M, k * sp, smooth=True) - turn_time(M, k * sp) for k in j]
+    da = [turn_ahead(M, k * sp, smooth=True) - turn_ahead(M, k * sp) for k in j]
+    put("smturn3p", np.mean([x for k, x in zip(j, dt) if k < jf]), "{:.1f}")
+    put("smturnfwd", np.mean([x for k, x in zip(j, dt) if k >= jf]), "{:.1f}")
+    put("smturnroom", np.mean(da), "{:.1f}")
+    put("smahead3p", turn_ahead(M, sp, smooth=True), "{:.3f}")
+    put("smaheadfwd", max(turn_ahead(M, jf * sp, smooth=True),
+                          turn_ahead(M, (jf + 1) * sp, smooth=True)), "{:.3f}")
+    for key in ("3p", "fwd"):                       # example 10.5: the headland passes
+        a = float(NUMS[_GROUP[0]][f"smahead{key}"])
+        put(f"smhl{key}", 1 + math.ceil((a + 0.05 - 1.90) / 0.92), "{:d}")
     axes[0].set_ylabel("time of the fastest turn (s)")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$ (m)")
     for ax in axes:
@@ -849,6 +988,17 @@ def _smooth_plan(name):
         _SMOOTH[name] = (lawn, traj, info, evaluate(lawn, M, traj))
         from mowersim.planning.planner import time_breakdown
         from mowersim.smooth import curvature_jumps
+        res = _SMOOTH[name][3]
+        k = f"sm{name}"
+        put(k + "cut", 100 * res.coverage, "{:.1f}")
+        put(k + "time", res.time / 60)
+        put(k + "coll", res.collisions, "{:d}")
+        put(k + "jumps", curvature_jumps(traj.segments, M), "{:d}")
+        st = info["smooth_stats"]
+        put(k + "keptparts", st.failed, "{:d}")
+        put(k + "pattern", info["pattern"])
+        put(k + "hl", info["headland_passes"], "{:d}")
+        put(k + "segments", len(traj.segments), "{:d}")
         print(name, info["pattern"], info["compared"], info["headland_passes"],
               info["smooth_stats"], "jumps", curvature_jumps(traj.segments, M),
               {k: round(v / 60, 2) for k, v in time_breakdown(traj, M).items()},
@@ -857,6 +1007,12 @@ def _smooth_plan(name):
 
 
 def fig_smooth_plans():
+    for name in ("rectangle", "l_shape", "garden"):  # the table of section 10.4
+        t_arcs = _final(name)[3].time
+        t_ramps = _smooth_plan(name)[3].time
+        put(f"sm{name}cost", 100 * (t_ramps - t_arcs) / t_arcs, "{:.0f}")
+        put(f"sm{name}lost", 100 * (_final(name)[3].coverage - _smooth_plan(name)[3].coverage),
+            "{:.1f}")
     fig, axes = plt.subplots(3, 2, figsize=(7.2, 9.4),
                              gridspec_kw={"height_ratios": [12, 20, 21]})
     for row, name in enumerate(("rectangle", "l_shape", "garden")):
@@ -899,6 +1055,9 @@ def fig_controllers():
         travelled = np.cumsum([0.0] + [sg.length for sg in run.trajectory.segments])
         dist = travelled[:len(run.errors)]
         axes[1].plot(dist, run.errors * 100, color=color, lw=1.2, label=label)
+        turn = (dist >= 6.0) & (dist <= 6.0 + sum(sg.length for sg in segs[1:-1]))
+        put(f"ctrlturn{'fb' if ctrl == 'feedback' else 'pp'}", 100 * run.errors[turn].max(),
+            "{:.0f}")
     axes[0].set_aspect("equal")
     zoom.set_xlim(6.0, 7.6)
     zoom.set_ylim(-0.05, 0.75)
@@ -938,9 +1097,37 @@ def _clearance(lawn, traj, spacing=0.05):
     return best
 
 
+def _deck_rms(traj, run):
+    """Rms lateral error of the deck, e_y + d sin(e_theta), on the straight mowing
+    passes driven forward (the band the blades cut), from the driven poses."""
+    from mowersim.follow import pieces
+    from mowersim.kinematics import advance
+    from mowersim.paths import pify
+    d = M.deck_offset
+    pcs = pieces(traj, M)
+    pose, idx, segs, ed = traj.start, 0, run.trajectory.segments, []
+    for p_i, pc in enumerate(pcs):
+        n = int((run.piece == p_i).sum())
+        straight = ((pc.curvature == 0) & pc.mow) if not pc.reverse else np.zeros(len(pc.s), bool)
+        for j in range(n):
+            i = int(np.argmin((pc.x - pose.x) ** 2 + (pc.y - pose.y) ** 2))
+            if straight[i] and 0 < i < len(pc.s) - 1:
+                ux, uy = math.cos(pc.theta[i]), math.sin(pc.theta[i])
+                e = -uy * (pose.x - pc.x[i]) + ux * (pose.y - pc.y[i])
+                ed.append(e + d * math.sin(pify(pose.theta - pc.theta[i])))
+            if j < n - 1:
+                sg = segs[idx]
+                pose = advance(pose, sg.curvature, sg.signed_length)
+                idx += 1
+    return float(np.sqrt(np.mean(np.square(ed))))
+
+
 def _follow_table(name="rectangle"):
     from mowersim.follow import Follower, follow
     lawn, traj, info, res = _smooth_plan(name)
+    put("followplancut", 100 * res.coverage, "{:.1f}")
+    put("followplantime", res.time / 60)
+    cuts, times = [], []
     rows = []
     for ctrl in ("feedback", "pure_pursuit"):
         for pos, head in ((0.0, 0.0), (0.02, 0.5), (0.05, 1.0), (0.10, 2.0)):
@@ -952,10 +1139,23 @@ def _follow_table(name="rectangle"):
                 e = run.errors
                 stats.append((np.sqrt((e ** 2).mean()), np.percentile(e, 95), e.max(),
                               r.coverage, r.collisions, run.time / 60,
-                              _clearance(lawn, run.trajectory)))
+                              _clearance(lawn, run.trajectory),
+                              _deck_rms(traj, run) if ctrl == "feedback" and pos in (0.02, 0.05)
+                              else 0.0))
+                cuts.append(r.coverage)
+                times.append(run.time / 60)
             st = np.array(stats)
             m = st.mean(axis=0)
             rows.append((ctrl, pos, head, *m))
+            k = f"fol{'fb' if ctrl == 'feedback' else 'pp'}{int(round(100 * pos))}"
+            put(k + "rms", 100 * m[0], "{:.1f}")
+            put(k + "pninefive", 100 * m[1], "{:.1f}")
+            put(k + "max", 100 * st[:, 2].max(), "{:.1f}")
+            put(k + "clear", 100 * st[:, 6].min(), "{:+.1f}")
+            put(k + "clearv", 100 * st[:, 6].min(), "{:.1f}")
+            put(k + "coll", m[4], "{:.0f}")
+            if ctrl == "feedback" and pos in (0.02, 0.05):
+                put(k + "deck", 100 * m[7], "{:.1f}")
             print(f"{name} {ctrl:12s} {pos:.2f} {head:.1f}  rms {100 * m[0]:.1f} cm  p95 "
                   f"{100 * m[1]:.1f}  max mean {100 * m[2]:.1f} max {100 * st[:, 2].max():.1f}"
                   f"  cut {100 * m[3]:.2f}% [{100 * st[:, 3].min():.2f}, "
@@ -963,6 +1163,18 @@ def _follow_table(name="rectangle"):
                   f"{st[:, 4].astype(int).tolist()}  {m[5]:.2f} min [{st[:, 5].min():.2f}, "
                   f"{st[:, 5].max():.2f}]  clearance {[round(100 * c, 1) for c in st[:, 6]]} cm"
                   f"  (plan {100 * res.coverage:.2f}%)", flush=True)
+    from scipy.stats import norm
+    for p in (2, 5):                                # example 11.4: the gaps
+        s = float(NUMS[_GROUP[0]][f"folfb{p}rms"])
+        z = 5 / (math.sqrt(2) * s)
+        put(f"gapzfb{p}", z)
+        put(f"gappfb{p}", 100 * norm.cdf(-z), "{:.0f}")
+        put(f"overlapfb{p}", math.sqrt(2) * norm.ppf(0.99) * s, "{:.1f}" if p == 2 else "{:.0f}")
+    put("followcutmin", 100 * min(cuts), "{:.1f}")
+    put("followcutmax", 100 * max(cuts), "{:.1f}")
+    put("followtimemin", min(times))
+    put("followtimemax", max(times))
+    put("followruns", len(cuts), "{:d}")
     return rows
 
 
@@ -990,6 +1202,7 @@ def fig_following():
 
 def fig_learning():
     from mowersim.planning.learn import FEATURES, dataset, fit, regret_study
+    from mowersim.planning.swaths import turn_time
     x, y, e = dataset(500, M, seed=0)
     tr, te = slice(0, 400), slice(400, 500)
     model = fit(x[tr], y[tr])
@@ -1002,8 +1215,25 @@ def fig_learning():
           f"estimate/plan {np.mean(e[te] / y[te]):.3f}", flush=True)
     # the model written per pass, per metre, ...: weights are directly readable
     print("model per unit:", dict(zip(("1",) + FEATURES, np.round(model.weights, 3))))
+    put("lrnestmean", 100 * err_e.mean(), "{:.1f}")
+    put("lrnestmax", 100 * err_e.max(), "{:.0f}")
+    put("lrnmodmean", 100 * err_m.mean(), "{:.2f}")
+    put("lrnmodmax", 100 * err_m.max(), "{:.1f}")
+    put("lrnestlow", int((e[te] < y[te]).sum()), "{:d}")
+    put("lrntest", len(y[te]), "{:d}")
+    w = model.weights
+    for i, fmt in enumerate(("{:.1f}", "{:.1f}", "{:.2f}", "{:.2f}", "{:.2f}", "{:.2f}")):
+        put(f"lrnw{i}", w[i], fmt)
+    put("lrnwcell", w[0] - (-turn_time(M, M.cutting_width - 0.05)), "{:.0f}")
+    put("lrnturn", turn_time(M, M.cutting_width - 0.05))
     r = np.array(regret_study(60, model, M))
     best, est, mod = r.T
+    put("lrncells", len(r), "{:d}")
+    for name, v in (("est", est), ("mod", mod)):
+        extra = (v - best) / best
+        put(f"rg{name}best", int((extra < 1e-9).sum()), "{:d}")
+        put(f"rg{name}mean", 100 * extra.mean())
+        put(f"rg{name}worst", 100 * extra.max(), "{:.1f}")
     for name, v in (("estimate", est), ("model", mod)):
         extra = (v - best) / best
         print(f"{name}: extra {100 * extra.mean():.2f}% on average, worst {100 * extra.max():.1f}%,"
@@ -1041,8 +1271,16 @@ def fig_search_plans():
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
             r = evaluate(lawn, M, traj)
             dirs = [round(math.degrees(c.theta)) for c in info["cells"]]
+            k = f"srch{name}{how}"
+            put(k + "dirs", ", ".join(f"{x}°" for x in dirs))
+            put(k + "time", r.time / 60)
+            put(k + "cut", 100 * r.coverage, "{:.1f}")
             print(f"{name} {how}: directions {dirs}, cut {100 * r.coverage:.2f}%, "
                   f"{r.time / 60:.2f} min, collisions {r.collisions}", flush=True)
+    num = NUMS[_GROUP[0]]
+    same = all(num[f"srch{n}estimatedirs"] == num[f"srch{n}searchdirs"]
+               for n in ("l_shape", "garden"))
+    put("srchverdict", "search changes nothing" if same else "search changes some directions")
 
 
 # ------------------------------------------------------------ chapter 3 (bis)
@@ -1258,6 +1496,11 @@ def fig_turn_room():
     pts = M.footprint_points(0.05)
     world = np.vstack([to_world(pts, x, y, t) for x, y, t in zip(smp.x, smp.y, smp.theta)])
     ahead, above, below = turn_extent(M, spacing)
+    put("turnahead", ahead)
+    put("turnabove", above)
+    put("turnbelow", below)
+    put("standing", front_reach(M))
+    put("firstpass", below + 0.05)
     fig, ax = plt.subplots(figsize=(7.0, 4.2))
     ax.plot(world[:, 0], world[:, 1], ",", color="0.75", zorder=1)
     # the outline of the mower at the start, at the cusps and at the end
@@ -1410,14 +1653,79 @@ def fig_random_cells():
     save(fig, "random_cells.pdf")
 
 
+def numbers_lawn():
+    """Numbers of chapter 2 that no figure computes: the garden's raster, the cells
+    under one blade and under the deck."""
+    garden = example_lawns()["garden"]
+    n_out, n_holes = len(garden.outer), [len(hh) for hh in garden.holes]
+    put("gardenborder", n_out, "{:d}")
+    for k, nh in enumerate(n_holes):
+        put(f"gardenhole{k + 1}", nh, "{:d}")
+    n = n_out + sum(n_holes)
+    put("gardensegments", n, "{:d}")
+    rings = [garden.outer, *garden.holes]
+    ell = sum(float(np.linalg.norm(np.roll(r, -1, axis=0) - r, axis=1).sum()) for r in rings)
+    h = 0.05
+    t1, t2 = 2 * math.sqrt(2) * h * ell, 2 * math.pi * n * h * h
+    put("gardenperimeter", ell, "{:.1f}")
+    put("gardenboundA", t1)
+    put("gardenboundB", t2)
+    put("gardenbound", t1 + t2, "{:.1f}")
+    put("gardenarea", garden.area)
+    put("gardenboundpct", 100 * (t1 + t2) / garden.area, "{:.0f}")
+    ra = float(Raster.of(garden, h).mask.sum()) * h * h
+    put("gardenraster", ra)
+    put("gardenrastererr", abs(ra - garden.area))
+    # cells whose centre is in one blade disc of radius r (in cells: 5), for a few
+    # positions, and over many generic positions
+    r = M.blade_radius / h
+    g = np.arange(-12, 13)
+    X, Y = np.meshgrid(g, g)
+
+    def disc(cx, cy, eps=1e-9):
+        return int(((X - cx) ** 2 + (Y - cy) ** 2 <= r * r + eps).sum())
+    put("disccentre", disc(0, 0), "{:d}")
+    put("disconcircle", int((np.abs((X ** 2 + Y ** 2) - r * r) < 1e-9).sum()), "{:d}")
+    put("disccorner", disc(0.5, 0.5), "{:d}")
+    put("discside", disc(0.5, 0.0), "{:d}")
+    put("discmoved", disc(0.0, 0.2), "{:d}")
+    a = (X ** 2 + Y ** 2 <= r * r + 1e-9)
+    b = (X ** 2 + (Y - 0.2) ** 2 <= r * r + 1e-9)
+    put("discleft", int((a & ~b).sum()), "{:d}")
+    put("discleftbottom", int((a & ~b & (Y < 0)).sum()), "{:d}")
+    put("discentered", int((b & ~a).sum()), "{:d}")
+    N = 400
+    counts = [disc((i + 0.5) / N, (j + 0.5) / N, 0.0) for i in range(N) for j in range(N)]
+    put("discmin", min(counts), "{:d}")
+    put("discmean", math.pi * r * r, "{:.1f}")
+    # the two discs of the deck (centres c apart, across the heading phi)
+    c = (M.blade_lateral[0] - M.blade_lateral[1]) / 2 / h
+
+    def deck(cx, cy, phi, eps=0.0):
+        dx, dy = -math.sin(phi) * c, math.cos(phi) * c
+        a = (((X - cx - dx) ** 2 + (Y - cy - dy) ** 2 <= r * r + eps)
+             | ((X - cx + dx) ** 2 + (Y - cy + dy) ** 2 <= r * r + eps))
+        return int(a.sum())
+    n = 100
+    aligned = [deck(i / n, j / n, phi, eps) for phi in (0.0, math.pi / 2)
+               for i in range(n) for j in range(n) for eps in (0.0, 1e-9)]
+    other = [deck((i + 0.5) / n, (j + 0.5) / n, phi) for phi in np.radians(np.arange(0.5, 90, 0.5))
+             for i in range(n) for j in range(n)]
+    put("deckalignedmin", min(aligned), "{:d}")
+    put("deckalignedmax", max(aligned), "{:d}")
+    put("deckothermin", min(other), "{:d}")
+    put("deckothermax", max(other), "{:d}")
+
+
 FIGURES = {
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
-              fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room],
+              fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room,
+              numbers_lawn],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
-    "ch9": [fig_hybrid, fig_final, fig_breakdown],
+    "ch9": [fig_hybrid, fig_final, fig_breakdown, numbers_order],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans],
     "ch11": [fig_controllers, fig_following],
     "ch12": [fig_random_cells, fig_learning, fig_search_plans],
@@ -1428,8 +1736,10 @@ def main(argv=None):
     """``python tools/course_figures.py [chapters...]``, e.g. ``ch6``; all by default."""
     names = (argv if argv is not None else sys.argv[1:]) or list(FIGURES)
     for name in names:
+        _GROUP[0] = name
         for f in FIGURES[name]:
             f()
+        save_numbers(name)
 
 
 if __name__ == "__main__":

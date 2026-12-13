@@ -247,10 +247,7 @@ def evaluate(lawn: Lawn, mower: Mower, traj: Trajectory, res: float = 0.05,
     cut = (passes > 0) & lawn_cells
     bad = []
     if check_collisions:
-        # check about every 2.5 cm of travel: enough for a 5 cm raster
-        every = max(int(round(0.025 / (samples.s[1] - samples.s[0]))) if len(samples.s) > 1
-                    else 1, 1)
-        bad = collisions(samples, mower, raster, every)
+        bad = collisions(samples, mower, raster)         # at every sample
     segs = traj.segments
     # the blades are engaged at the start of every run of segments with mow=True
     engagements = sum(1 for i, sg in enumerate(segs)

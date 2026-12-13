@@ -110,12 +110,9 @@ for the blades not to jump over cells between two samples.
   miss a band at most $h/4$ wide, a quarter of a cell.
 \end{proposition}
 
-One exception in the code: a sample at the junction of two segments
-belongs to the second, so at the end of a run of mowing segments, where the
-next segment has the blades off, the pose where the blades stop is not
-stamped. Over the last step of each mowing run the nearest mowing sample can
-then be up to $\Delta s$ away, and the band missed there is at most $h/2$
-wide instead of $h/4$.
+A sample at the junction of two segments is stamped with the blades if
+either segment has them engaged, so the pose where the blades stop is
+stamped too, and the bound holds up to the end of every mowing run.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
@@ -351,12 +348,10 @@ Example~\ref{ex:uncut}) within 1\%, and a straight pass at 17° within 0.5\%.
 
 The simulator places points every $h$ along the outlines of the body and of
 the deck housing, moves them to the sample poses (Definition~\ref{def:pose}),
-and checks that they all fall on lawn cells (Figure~\ref{fig:collision}). To
-save time it does so at every second sample only, that is every $2\Delta s$
-of driving of $P$ (\SI{3.1}{\centi\metre} for the default mower); a corner
-of the body, farther from $C$ than $P$, moves up to about
-\SI{7}{\centi\metre} meanwhile at full lock, so a brief collision smaller
-than that can be missed. An obstacle smaller than $h$ could also slip
+and checks that they all fall on lawn cells (Figure~\ref{fig:collision}).
+It does so at every sample; between two samples, a corner of the body,
+farther from $C$ than $P$, moves by up to about \SI{3}{\centi\metre} at
+full lock, less than a cell. An obstacle smaller than $h$ could slip
 between two points; for lawns this is not a limitation, since a tree trunk
 or a post is much larger than \SI{5}{\centi\metre}. A real robot also needs
 a safety margin for its localisation error; a later chapter will add it.
@@ -556,13 +551,14 @@ versions:
     The passes stop early enough for the whole turn, mower included, to stay
     on the lawn. The code computes this room by driving the turn and
     measuring, on Figure~\ref{fig:turnroom}, how far the footprint goes
-    beyond the end of the pass: \SI{2.46}{\metre} ahead of the rear axle,
-    against $L + L_{\mathrm{front}} = \SI{1.55}{\metre}$ for the mower
-    standing still. It also measures how far the footprint bulges sideways
-    beyond the next pass (\SI{1.64}{\metre}), and how far below the pass it
-    leaves (\SI{0.61}{\metre}), which, with the margin of
-    \SI{5}{\centi\metre}, sets the first pass \SI{0.66}{\metre} above the
-    bottom edge.
+    beyond the end of the pass: \SI{\cnum{turnahead}}{\metre} ahead of the
+    rear axle, against $L + L_{\mathrm{front}} =
+    \SI{\cnum{standing}}{\metre}$ for the mower standing still. It also
+    measures how far the footprint bulges sideways beyond the next pass
+    (\SI{\cnum{turnabove}}{\metre}), and how far below the pass it leaves
+    (\SI{\cnum{turnbelow}}{\metre}), which, with the margin of
+    \SI{5}{\centi\metre}, sets the first pass \SI{\cnum{firstpass}}{\metre}
+    above the bottom edge.
 \end{description}
 
 \begin{figure}[H]
@@ -573,8 +569,9 @@ versions:
     every sample of the turn; outlines: the mower at the end of the pass
     (green), at its two cusps (dashed) and at the start of the next pass
     (violet). Standing at the end of the pass, the mower reaches
-    \SI{1.55}{\metre} ahead of its rear axle; during the turn, its outline
-    reaches \SI{2.46}{\metre} ahead, and \SI{1.64}{\metre} beyond the next
+    \SI{\cnum{standing}}{\metre} ahead of its rear axle; during the turn,
+    its outline reaches \SI{\cnum{turnahead}}{\metre} ahead, and
+    \SI{\cnum{turnabove}}{\metre} beyond the next
     pass.}
   \label{fig:turnroom}
 \end{figure}
@@ -602,14 +599,18 @@ measures.
   \toprule
   & passes to the edge & room for the turns \\
   \midrule
-  coverage & 90.3\% & 77.1\% \\
-  missed area & \SI{23.2}{\metre\squared} & \SI{54.9}{\metre\squared} \\
-  area cut twice & \SI{17.0}{\metre\squared} & \SI{14.6}{\metre\squared} \\
-  collision samples (every second sample) & 1205 & 0 \\
-  length (of which reverse) & \SI{251.0}{\metre} (\SI{10.9}{\metre}) &
-    \SI{209.8}{\metre} (\SI{9.9}{\metre}) \\
-  time & \SI{4.75}{\minute} & \SI{4.07}{\minute} \\
-  efficiency $\eta$ & 0.876 & 0.897 \\
+  coverage & \cnum{demoedgecut}\% & \cnum{demoroomcut}\% \\
+  missed area & \SI{\cnum{demoedgemissed}}{\metre\squared} &
+    \SI{\cnum{demoroommissed}}{\metre\squared} \\
+  area cut twice & \SI{\cnum{demoedgetwice}}{\metre\squared} &
+    \SI{\cnum{demoroomtwice}}{\metre\squared} \\
+  collision samples & \cnum{demoedgecoll} & \cnum{demoroomcoll} \\
+  length (of which reverse) & \SI{\cnum{demoedgelen}}{\metre}
+    (\SI{\cnum{demoedgerev}}{\metre}) & \SI{\cnum{demoroomlen}}{\metre}
+    (\SI{\cnum{demoroomrev}}{\metre}) \\
+  time & \SI{\cnum{demoedgetime}}{\minute} &
+    \SI{\cnum{demoroomtime}}{\minute} \\
+  efficiency $\eta$ & \cnum{demoedgeeta} & \cnum{demoroometa} \\
   \bottomrule
 \end{tabular}
 \end{center}

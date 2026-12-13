@@ -479,3 +479,29 @@ def test_deck_hull_meets_every_circle_in_one_arc():
                     assert runs == 1
             assert min(seen) == pytest.approx(rin, abs=0.01)
             assert max(seen) == pytest.approx(rout, abs=0.01)
+
+
+def test_cells_stay_monotone_at_oblique_sweeps():
+    # cutting at rounded heights used to merge the two sides of the pond at 30 deg
+    from shapely.geometry import Polygon, box
+    from mowersim.planning.cells import decompose, is_monotone
+    pond = box(0, 0, 20, 14).difference(Polygon([(7, 5), (12, 4), (13, 9), (8, 10)]))
+    for deg in (0, 17, 30, 45, 61, 90):
+        t = math.radians(deg)
+        cells = decompose(pond, t)
+        assert all(is_monotone(c.polygon, t, step=0.02) for c in cells), deg
+
+
+def test_candidate_directions_have_no_duplicates_modulo_a_half_turn():
+    from shapely.geometry import box
+    from mowersim.planning.swaths import candidate_directions
+    ds = candidate_directions(box(0, 0, 24, 9).union(box(0, 9, 11, 20)))
+    assert all(0 <= d < math.pi - 1e-4 for d in ds)
+    assert all(b - a > 1e-4 for a, b in zip(ds, ds[1:]))
+
+
+def test_mower_rejects_geometries_the_course_does_not_cover():
+    with pytest.raises(ValueError):
+        Mower(deck_offset=0.2)                      # deck within a blade radius of the axle
+    with pytest.raises(ValueError):
+        Mower(blade_lateral=(0.3, -0.3))            # blade circles do not overlap

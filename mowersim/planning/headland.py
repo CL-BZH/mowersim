@@ -183,28 +183,31 @@ class Ring:
         return Trajectory(self.start, list(self.segments))
 
 
-def push_tight_bends(pts: list[np.ndarray], mower: Mower, clearance: float,
-                     need: float, smooth: float = 1.5) -> list[np.ndarray]:
+def push_tight_bends(pts: list[np.ndarray], mower: Mower, clearance,
+                     need: float, smooth: float = 1.5):
     """Move the vertices of left bends inwards where the front corner's swing-out needs
     more clearance than the ring has (``need`` is the clearance in a straight line).
 
     Each vertex i needs the clearance need + swing_out(rho_i); it is moved along its
     inward normal by the shortfall, taken as the largest shortfall within ``smooth``
-    metres along the ring so that the pushed ring stays smooth."""
+    metres along the ring so that the pushed ring stays smooth. ``clearance`` is the
+    clearance the ring already has, one number or one per vertex. Returns the moved
+    vertices and how far each was moved."""
     n = len(pts)
+    clearance = np.broadcast_to(np.asarray(clearance, dtype=float), (n,))
     vs = classify(pts, mower)
     short = np.zeros(n)
     for i, vx in enumerate(vs):
         if vx.kind == "bend" and vx.phi > 0:
             # 5 cm of tolerance: the fillets of neighbouring vertices interact
-            short[i] = max(0.0, need + swing_out(mower, vx.radius) + 0.05 - clearance)
+            short[i] = max(0.0, need + swing_out(mower, vx.radius) + 0.05 - clearance[i])
     if not short.any():
-        return pts
+        return pts, np.zeros(n)
     # largest shortfall within `smooth` metres along the ring
     cum = np.concatenate([[0], np.cumsum([np.linalg.norm(pts[(i + 1) % n] - pts[i])
                                           for i in range(n)])])
     total = cum[-1]
-    pushed = []
+    pushed, moved = [], np.zeros(n)
     for i in range(n):
         d = np.abs(cum[:n] - cum[i])
         d = np.minimum(d, total - d)
@@ -213,7 +216,8 @@ def push_tight_bends(pts: list[np.ndarray], mower: Mower, clearance: float,
         t = (c - a) / max(np.linalg.norm(c - a), 1e-12)
         normal = np.array([-t[1], t[0]])                  # left = inside the lawn
         pushed.append(b + delta * normal)
-    return pushed
+        moved[i] = delta
+    return pushed, moved
 
 
 def shift_arcs(delta: float, radius: float, left: bool) -> tuple[list[Segment], float]:
@@ -285,8 +289,12 @@ def build_ring(coords: np.ndarray, offset: float, mower: Mower, checker: Checker
     if len(pts) < 3:
         return None
     if need is not None:
+        # twice: the first push changes the arcs; the second only adds what is still
+        # short, counting the clearance each vertex has already gained
+        gained = np.zeros(len(pts))
         for _ in range(2):
-            pts = push_tight_bends(pts, mower, offset, need)
+            pts, moved = push_tight_bends(pts, mower, offset + gained, need)
+            gained = gained + moved
     pts = merge_close_corners(pts, mower)
     vs = classify(pts, mower)
     n = len(vs)

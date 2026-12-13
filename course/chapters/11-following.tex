@@ -299,9 +299,9 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
     inset, where pure pursuit runs inside the turn. Right: the distance to
     the path. Feedback
     with feedforward converges as in Proposition~\ref{prop:feedback} and
-    stays within \SI{2}{\centi\metre} through the turn; pure pursuit
-    converges faster here, but cuts the turn by up to
-    \SI{7}{\centi\metre}.}
+    stays within \SI{\cnum{ctrlturnfb}}{\centi\metre} through the turn; pure
+    pursuit converges faster here, but cuts the turn by up to
+    \SI{\cnum{ctrlturnpp}}{\centi\metre}.}
   \label{fig:controllers}
 \end{figure}
 
@@ -322,56 +322,63 @@ the collisions are the samples where the outline leaves the lawn, averaged.
   controller & $\sigma_p$ & $\sigma_\theta$ & rms & 95\% & largest
     & clearance & collisions \\
   \midrule
-  feedback & 0 & 0 & \SI{0.8}{\centi\metre} & 2.1 & 3.3 & $+6.5$ & 0 \\
-  feedback & \SI{2}{\centi\metre} & $0.5°$ & 2.2 & 4.4 & 12.0 & $+2.3$
-    & 0 \\
-  feedback & \SI{5}{\centi\metre} & $1°$ & 5.6 & 11.3 & 32.4 & $-5.4$
-    & 62 \\
-  feedback & \SI{10}{\centi\metre} & $2°$ & 9.8 & 19.8 & 69.8 & $-13.4$
-    & 182 \\
-  pure pursuit & 0 & 0 & 6.9 & 9.2 & 54.8 & $+1.9$ & 0 \\
-  pure pursuit & \SI{2}{\centi\metre} & $0.5°$ & 5.6 & 9.9 & 43.4 & $+0.2$
-    & 0 \\
-  pure pursuit & \SI{5}{\centi\metre} & $1°$ & 11.7 & 21.7 & 89.9 & $-9.7$
-    & 68 \\
-  pure pursuit & \SI{10}{\centi\metre} & $2°$ & 16.6 & 35.1 & 93.5 & $-30.2$
-    & 255 \\
+  feedback & 0 & 0 & \cnum{folfb0rms} & \cnum{folfb0pninefive}
+    & \cnum{folfb0max} & $\cnum{folfb0clear}$ & \cnum{folfb0coll} \\
+  feedback & \SI{2}{\centi\metre} & $0.5°$ & \cnum{folfb2rms} &
+  \cnum{folfb2pninefive}
+    & \cnum{folfb2max} & $\cnum{folfb2clear}$ & \cnum{folfb2coll} \\
+  feedback & \SI{5}{\centi\metre} & $1°$ & \cnum{folfb5rms} &
+  \cnum{folfb5pninefive}
+    & \cnum{folfb5max} & $\cnum{folfb5clear}$ & \cnum{folfb5coll} \\
+  feedback & \SI{10}{\centi\metre} & $2°$ & \cnum{folfb10rms} &
+  \cnum{folfb10pninefive}
+    & \cnum{folfb10max} & $\cnum{folfb10clear}$ & \cnum{folfb10coll} \\
+  pure pursuit & 0 & 0 & \cnum{folpp0rms} & \cnum{folpp0pninefive}
+    & \cnum{folpp0max} & $\cnum{folpp0clear}$ & \cnum{folpp0coll} \\
+  pure pursuit & \SI{2}{\centi\metre} & $0.5°$ & \cnum{folpp2rms} &
+  \cnum{folpp2pninefive}
+    & \cnum{folpp2max} & $\cnum{folpp2clear}$ & \cnum{folpp2coll} \\
+  pure pursuit & \SI{5}{\centi\metre} & $1°$ & \cnum{folpp5rms} &
+  \cnum{folpp5pninefive}
+    & \cnum{folpp5max} & $\cnum{folpp5clear}$ & \cnum{folpp5coll} \\
+  pure pursuit & \SI{10}{\centi\metre} & $2°$ & \cnum{folpp10rms} &
+  \cnum{folpp10pninefive}
+    & \cnum{folpp10max} & $\cnum{folpp10clear}$ & \cnum{folpp10coll} \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-The distances are in centimetres. The plan cuts 89.4\% of the lawn in
-\SI{6.31}{\minute}; the 24 executed paths cut between 88.0\% and 90.3\%,
-in 6.30 to \SI{6.51}{\minute}.
+The distances are in centimetres. The plan cuts \cnum{followplancut}\% of
+the lawn in \SI{\cnum{followplantime}}{\minute}; the \cnum{followruns}
+executed paths cut between \cnum{followcutmin}\% and \cnum{followcutmax}\%,
+in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
 
 \begin{description}
   \item[Without errors,]
     \leavevmode\\
-    the feedback controller stays within \SI{3.3}{\centi\metre} of the
-    path: the path with ramps is one the steering can follow. Pure pursuit
-    strays by up to \SI{55}{\centi\metre}. At the end of a short reverse
-    piece of a manoeuvre its goal point runs past the end of the piece,
-    and the mower leaves the piece with a heading error ($12°$ in the worst
-    case); the next piece starts with arcs at full lock, where the steering
-    is saturated and cannot correct it, and the error grows there, about
-    \SI{4}{\metre} into the piece. Within the short pieces themselves, pure
-    pursuit stays within \SI{10}{\centi\metre}. The largest deviations of
-    the feedback controller with errors are on the same arcs at full
-    lock.
+    the feedback controller stays within \SI{\cnum{folfb0max}}{\centi\metre}
+    of the path: the path with ramps is one the steering can follow. Pure
+    pursuit strays by up to \SI{\cnum{folpp0max}}{\centi\metre}. At the end
+    of a short reverse piece of a manoeuvre its goal point runs past the
+    end of the piece, and the mower leaves the piece with a heading error;
+    when the next piece starts with arcs at full lock, the steering is
+    saturated there and cannot correct it, and the error grows.
   \item[With satellite positioning with corrections]
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
-    feedback controller stays within \SI{12}{\centi\metre}; the mower uses
-    up to \SI{3}{\centi\metre} of the margin of \SI{5}{\centi\metre} and
-    never leaves the lawn.
+    feedback controller stays within \SI{\cnum{folfb2max}}{\centi\metre}; its
+    outline comes within \SI{\cnum{folfb2clearv}}{\centi\metre} of the border
+    (the plan keeps a margin of \SI{5}{\centi\metre}).
   \item[With errors of \SI{5}{\centi\metre} and more,]
     \leavevmode\\
-    the largest deviations reach \SI{32}{\centi\metre}
-    (\SI{70}{\centi\metre} with errors of \SI{10}{\centi\metre}), and the
-    outline crosses the border, by up to \SI{5}{\centi\metre}
-    (\SI{13}{\centi\metre} with errors of \SI{10}{\centi\metre}): in these
-    runs the outline came about twice the error closer to the border than
-    the margin allows, so the margin must grow accordingly, which means a
+    the largest deviations reach \SI{\cnum{folfb5max}}{\centi\metre}
+    (\SI{\cnum{folfb10max}}{\centi\metre} with errors of
+    \SI{10}{\centi\metre}), and the smallest clearance of the outline is
+    \SI{\cnum{folfb5clearv}}{\centi\metre}
+    (\SI{\cnum{folfb10clearv}}{\centi\metre} with errors of
+    \SI{10}{\centi\metre}; negative: across the border): in these runs the
+    outline came about twice the error closer to the border than the margin
+    allows, so the margin must grow accordingly, which means a
     wider uncut strip along the border.
 \end{description}
 
@@ -438,17 +445,21 @@ passes; a simple model estimates them.
   error is $e_y + d\sin e_\theta$, not $e_y$. Taking for $\sigma_e$ the rms
   distance of the table, measured at the rear axle over the whole path
   (on the straight passes alone, the simulation gives about
-  \SI{2.1}{\centi\metre} and \SI{3.6}{\centi\metre} at the deck for the
-  two levels below, so these values are a rough guide): with $\sigma_e =
-  \SI{2.2}{\centi\metre}$ (corrected positioning) and $o =
-  \SI{5}{\centi\metre}$, $p = \Phi_{\mathcal N}(-5/(1.414 \times 2.2)) =
-  \Phi_{\mathcal N}(-1.61) = \SI{5}{\percent}$ of the length has a gap,
-  mostly of a centimetre or two. With $\sigma_e = \SI{5.6}{\centi\metre}$,
-  $p = \Phi_{\mathcal N}(-0.63) = \SI{26}{\percent}$. To bring the fraction
+  \SI{\cnum{folfb2deck}}{\centi\metre} and
+  \SI{\cnum{folfb5deck}}{\centi\metre} at the deck for the two levels below,
+  so these values are a rough guide): with $\sigma_e =
+  \SI{\cnum{folfb2rms}}{\centi\metre}$ (corrected positioning) and $o =
+  \SI{5}{\centi\metre}$, $p = \Phi_{\mathcal N}(-5/(1.414 \times
+  \cnum{folfb2rms})) = \Phi_{\mathcal N}(-\cnum{gapzfb2}) =
+  \SI{\cnum{gappfb2}}{\percent}$ of the length has a gap, mostly of a
+  centimetre or two. With $\sigma_e = \SI{\cnum{folfb5rms}}{\centi\metre}$,
+  $p = \Phi_{\mathcal N}(-\cnum{gapzfb5}) = \SI{\cnum{gappfb5}}{\percent}$. To
+  bring the fraction
   down to \SI{1}{\percent}
   ($z = 2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
-  3.3\,\sigma_e$: \SI{7.2}{\centi\metre} with corrected positioning,
-  \SI{18}{\centi\metre} with errors of \SI{5}{\centi\metre}.
+  3.3\,\sigma_e$: \SI{\cnum{overlapfb2}}{\centi\metre} with corrected
+  positioning, \SI{\cnum{overlapfb5}}{\centi\metre} with errors of
+  \SI{5}{\centi\metre}.
 \end{example}
 
 Errors at successive points of a pass are not independent (the controller

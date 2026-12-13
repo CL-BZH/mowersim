@@ -264,7 +264,11 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
     from .paths import candidates, path_time
     m = mower
     goal = end_pose(pose, run)
-    needs = any(a.curvature != b.curvature and a.reverse == b.reverse
+    # a step that a ramp piece makes (at most the steering's change over 15 cm, as in
+    # curvature_jumps) needs nothing: otherwise the ramps of turns already built with
+    # ramps would be smoothed again, into ramps of ramps
+    needs = any(a.reverse == b.reverse
+                and abs(a.curvature - b.curvature) > sharpness(m, b.reverse) * 0.15
                 for a, b in zip(run, run[1:]))
     if not needs:
         return run

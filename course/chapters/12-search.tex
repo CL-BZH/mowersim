@@ -39,18 +39,21 @@ the numbers below can be reproduced.
   \label{fig:randomcells}
 \end{figure}
 
-On the 100 cells kept for testing in the next section, the estimate is
-\SI{2.7}{\percent} off the planned time on average, and up to \SI{13}{\percent};
-it is too low in all 100 cells (it ignores the slower turns at oblique ends and
+On the \cnum{lrntest} cells kept for testing in the next section, the
+estimate is \SI{\cnum{lrnestmean}}{\percent} off the planned time on
+average, and up to \SI{\cnum{lrnestmax}}{\percent}; it is too low in
+\cnum{lrnestlow} of them (it ignores the slower turns at oblique ends and
 the passes shortened to make a turn fit). What matters for the planner,
 however, is
-not the time itself but which direction it picks. For 60 random cells, the code
+not the time itself but which direction it picks. For \cnum{lrncells} random
+cells, the code
 plans every candidate direction in which the cell is monotone (directions
 whose plan fails are left out, and cells with fewer than two directions
 that can be planned are drawn again), and compares the best with the one
 the estimate picks: the estimate picks the best direction for
-48 cells, and on average costs \SI{0.50}{\percent} more than the best
-(\SI{8.6}{\percent} in the worst cell). An estimate can be off by several
+\cnum{rgestbest} cells, and on average costs \SI{\cnum{rgestmean}}{\percent}
+more than the best (\SI{\cnum{rgestworst}}{\percent} in the worst cell). An
+estimate can be off by several
 percent and still rank the options well, because its errors are similar for
 all the directions of a cell.
 
@@ -64,19 +67,21 @@ decomposition, the directions and the order of the cells), the number of
 combinations grows too fast to plan them all, and the estimates come back
 as the way to prune them.
 
-On the example lawns, search changes nothing: planning every candidate
-direction of each cell of the L-shape and of the garden (with the lawn's
-own border, and the lateral order of the passes) picks the directions the
-estimate had picked, $0°$ and $90°$ for the two cells of the L-shape, $0°$
-and $12°$ for the cells of the garden, and the plans are the same
-(\SI{9.02}{\minute} and \SI{16.32}{\minute}). (Search ranks the directions
-with the lateral order whatever the order of the plan. With the order with
-jumps, it picks $180°$ instead of $0°$ for the first cell of the L-shape:
-the same direction driven the other way, which the code lists twice, as
-$0°$ and $179.996°$, and which wins by a fraction of a second.) Their cells
-are close to
-rectangles, where the estimate is at its best; the random cells above,
-with their oblique sides, are where it errs.
+On the example lawns, \cnum{srchverdict}. Planning every candidate
+direction of each cell of the L-shape and of the garden (with the lawn's own
+border, and the lateral
+order of the passes; search ranks the directions with the lateral order
+whatever the order of the plan) picks the directions
+\cnum{srchl_shapesearchdirs} for the cells of the L-shape, against
+\cnum{srchl_shapeestimatedirs} by the estimate, and
+\cnum{srchgardensearchdirs} for the cells of the garden, against
+\cnum{srchgardenestimatedirs}. The plans take
+\SI{\cnum{srchl_shapesearchtime}}{\minute} and
+\SI{\cnum{srchgardensearchtime}}{\minute} with search, against
+\SI{\cnum{srchl_shapeestimatetime}}{\minute} and
+\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. Their cells
+are close to rectangles, where the estimate is at its best; the random
+cells above, with their oblique sides, are where it errs.
 
 \section{Learning a better estimate}
 
@@ -126,23 +131,27 @@ largest absolute value) on 400 planned examples and tested on 100 others
   \label{fig:features}
 \end{figure}
 
-The learned model is off by \SI{1.45}{\percent} on average on the test
-cells (\SI{7.4}{\percent} at most), against \SI{2.7}{\percent} for the
-estimate alone. Its weights say what the estimate misses. It keeps the
-estimate almost unchanged, \SI{10.7}{\second} per pass and
-\SI{0.82}{\second} per metre of pass ($\beta_1$ and $\beta_2$, against
-\SI{10.69}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per metre
-in the estimate), and adds about \SI{0.15}{\second} per metre that the ends
-of the passes jump from one pass to the next ($\beta_3$), and \SI{2}{\second}
-per cell (its constant $\beta_0 = \SI{-8.6}{\second}$, against
-\SI{-10.69}{\second} for the estimate, which counts one turn fewer than
-passes). The two other weights are negligible ($\beta_4 =
-\SI{-0.16}{\second}$ per short pass, $\beta_5 = \SI{0.07}{\second}$): once
-the jumps are counted, the short passes and the obliqueness add nothing. Used to
-choose the directions of the same 60 cells, it picks the best direction for
-53 cells instead of 48, and costs \SI{0.33}{\percent} more than the best on
-average instead of \SI{0.50}{\percent}; the worst cell is the same, at
-\SI{8.6}{\percent}, a direction that neither predicts
+The learned model is off by \SI{\cnum{lrnmodmean}}{\percent} on average on
+the test cells (\SI{\cnum{lrnmodmax}}{\percent} at most), against
+\SI{\cnum{lrnestmean}}{\percent} for the estimate alone. Its weights say
+what the estimate misses. It keeps the estimate almost unchanged,
+\SI{\cnum{lrnw1}}{\second} per pass and \SI{\cnum{lrnw2}}{\second} per
+metre of pass ($\beta_1$ and $\beta_2$, against
+\SI{\cnum{lrnturn}}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per
+metre in the estimate), and adds about \SI{\cnum{lrnw3}}{\second} per metre
+that the ends of the passes jump from one pass to the next ($\beta_3$), and
+\SI{\cnum{lrnwcell}}{\second} per cell (its constant $\beta_0 =
+\SI{\cnum{lrnw0}}{\second}$, against \SI{-\cnum{lrnturn}}{\second} for the
+estimate, which counts one turn fewer than passes). The two other weights
+are negligible ($\beta_4 = \SI{\cnum{lrnw4}}{\second}$ per short pass,
+$\beta_5 = \SI{\cnum{lrnw5}}{\second}$): once the jumps are counted, the
+short passes and the obliqueness add nothing. Used to choose the directions
+of the same \cnum{lrncells} cells, it picks the best direction for
+\cnum{rgmodbest} cells instead of \cnum{rgestbest}, and costs
+\SI{\cnum{rgmodmean}}{\percent} more than the best on average instead of
+\SI{\cnum{rgestmean}}{\percent}; the worst cell costs
+\SI{\cnum{rgmodworst}}{\percent} with the model and
+\SI{\cnum{rgestworst}}{\percent} with the estimate
 (Figure~\ref{fig:learning}).
 
 \begin{figure}[H]
@@ -150,8 +159,10 @@ average instead of \SI{0.50}{\percent}; the worst cell is the same, at
   \includegraphics[width=\textwidth]{figures/learning}
   \caption{Left: the relative error of the time predicted by the estimate
     (orange) and by the learned model (blue), against the planned time, for
-    100 random cells not used to fit the model; the black line is a perfect
-    prediction. Right: for 60 other random cells, the extra time of the
+    \cnum{lrntest} random cells not used to fit the model; the black line is a
+    perfect
+    prediction. Right: for \cnum{lrncells} other random cells, the extra time
+    of the
     direction chosen by the estimate (orange) and by the model (blue),
     compared with the best direction found by planning them all; most
     choices are the best (0\,\%).}

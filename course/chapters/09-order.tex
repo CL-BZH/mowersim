@@ -69,7 +69,8 @@ the last one, and so are the exits. On a rectangular
 cell they also take the same time (the same turns, in mirror image); on a
 cell with oblique ends they do not, because the turns move to the other end
 of the passes, where the border makes them longer or shorter: on the cells
-of the garden the four ways differ by 1 to 14 seconds. The
+of the garden the four ways differ by \cnum{waysmin} to \cnum{waysmax}
+seconds. The
 planner therefore plans each way of each cell from its entry and records its
 time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
 next.
@@ -399,8 +400,10 @@ table below their numbers.
     of the rear axle (blue forward, red reverse, grey blades off) and the
     order of the cells (numbers). Right: the grass cut (green once, orange
     twice, red missed), with the efficiency $\eta$ of
-    Definition~\ref{def:efficiency}. The order of the passes with jumps
-    (\code{skip}) was the faster on all three lawns.}
+    Definition~\ref{def:efficiency}. The order of the passes kept, the
+    faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
+    \code{\cnum{finl_shapepattern}} on the L-shape and
+    \code{\cnum{fingardenpattern}} on the garden.}
   \label{fig:final}
 \end{figure}
 
@@ -409,43 +412,64 @@ table below their numbers.
   \toprule
   lawn & cells & cut & collisions & time & lower bound & $\eta$ \\
   \midrule
-  rectangle & 1 & 91.9\% & 0 & \SI{5.71}{\minute} & \SI{3.31}{\minute}
-    & 0.756 \\
-  L-shape & 2 & 92.3\% & 0 & \SI{8.40}{\minute} & \SI{4.64}{\minute}
-    & 0.759 \\
-  garden & 4 & 90.6\% & 0 & \SI{15.77}{\minute} & \SI{5.90}{\minute}
-    & 0.657 \\
+  rectangle & \cnum{finrectanglecells} & \cnum{finrectanglecut}\% &
+    \cnum{finrectanglecoll} & \SI{\cnum{finrectangletime}}{\minute} &
+    \SI{\cnum{finrectanglebound}}{\minute} & \cnum{finrectangleeta} \\
+  L-shape & \cnum{finl_shapecells} & \cnum{finl_shapecut}\% &
+    \cnum{finl_shapecoll} & \SI{\cnum{finl_shapetime}}{\minute} &
+    \SI{\cnum{finl_shapebound}}{\minute} & \cnum{finl_shapeeta} \\
+  garden & \cnum{fingardencells} & \cnum{fingardencut}\% &
+    \cnum{fingardencoll} & \SI{\cnum{fingardentime}}{\minute} &
+    \SI{\cnum{fingardenbound}}{\minute} & \cnum{fingardeneta} \\
   \bottomrule
 \end{tabular}
 \end{center}
 
 The lower bound is the time to drive the bound $\ell_{\mathrm{mow}}$ of
 Theorem~\ref{thm:lowerbound} at mowing speed, with no turn, for the whole
-lawn (the plans cut 91 to \SI{92}{\percent} of it).
+lawn (the plans cut only part of it, as the table shows).
 Figure~\ref{fig:breakdown} shows where the time goes.
 
 The order of the cells changes little, and the estimates of the transfers
-are its weak point. On the garden with the order with jumps, the optimal
-order is estimated \SI{19}{\second} faster on the transfers than a greedy
-order that takes each time the nearest entry (\SI{24.0}{\second} against
-\SI{43.1}{\second}), and comes out \SI{0.36}{\minute} faster
-(\SI{15.77}{\minute} against \SI{16.13}{\minute}). With the lateral order
-of the passes, the optimal order trades \SI{1}{\second} more of estimated
-transfers for faster ways of mowing the cells, but comes out
-\SI{0.12}{\minute} slower than the greedy one (\SI{16.32}{\minute} against
-\SI{16.20}{\minute}): its last transfer, estimated optimistically, needs
-Hybrid A* and takes \SI{29}{\second}. On the L-shape with jumps, the
-optimal order is estimated \SI{4.7}{\second} faster and comes out
-\SI{1}{\second} slower, within the error of the estimates.
+are its weak point. Against a greedy order that takes each time the
+nearest entry, the optimal order of the cells gives:
+\begin{itemize}
+  \item on the garden with the order with jumps,
+    \SI{\cnum{ordgardenskipestdiff}}{\second} \cnum{ordgardenskipestword} of
+    estimated transfers (\SI{\cnum{ordgardenskipestopt}}{\second} against
+    \SI{\cnum{ordgardenskipestgreedy}}{\second}), and a plan
+    \SI{\cnum{ordgardenskiptimediff}}{\minute}
+    \cnum{ordgardenskiptimeword} (\SI{\cnum{ordgardenskiptimeopt}}{\minute}
+    against \SI{\cnum{ordgardenskiptimegreedy}}{\minute});
+  \item on the garden with the lateral order,
+    \SI{\cnum{ordgardenadjacentestdiff}}{\second}
+    \cnum{ordgardenadjacentestword} of estimated transfers
+    (\SI{\cnum{ordgardenadjacentestopt}}{\second} against
+    \SI{\cnum{ordgardenadjacentestgreedy}}{\second}), and a plan
+    \SI{\cnum{ordgardenadjacenttimediff}}{\minute}
+    \cnum{ordgardenadjacenttimeword}
+    (\SI{\cnum{ordgardenadjacenttimeopt}}{\minute} against
+    \SI{\cnum{ordgardenadjacenttimegreedy}}{\minute});
+  \item on the L-shape with jumps, \SI{\cnum{ordl_shapeskipestdiff}}{\second}
+    \cnum{ordl_shapeskipestword} of estimated transfers, and a plan
+    \SI{\cnum{ordl_shapeskiptimediff}}{\minute}
+    \cnum{ordl_shapeskiptimeword}.
+\end{itemize}
+The optimal order can trade a little more estimated transfer for faster
+ways of mowing the cells, and since the transfer estimates are optimistic
+(a transfer that needs Hybrid A* takes longer than estimated), a plan
+whose order is optimal for the estimates is not always the faster: the
+differences stay within the error of the estimates.
 
 Driving forward with the blades off, between the rings and the cells, is
-only 2 to \SI{4}{\percent} of the time; the reverse legs of the turns,
-corners and transfers, also with the blades off, take 9 to
-\SI{12}{\percent}. Most of the
+only \cnum{bdtransfersmin} to \SI{\cnum{bdtransfersmax}}{\percent} of the
+time; the reverse legs of the turns, corners and transfers, also with the
+blades off, take \cnum{bdreversemin} to \SI{\cnum{bdreversemax}}{\percent}.
+Most of the
 time beyond the lower bound is spent in arcs and stopping to change
-direction: on the garden, whose curved border makes the headland rings arcs
-and whose oblique cells make the turns long, these take
-\SI{10.6}{\minute} out of \SI{15.8}{\minute}.
+direction: on the garden, whose curved border makes the headland rings
+arcs, these take \SI{\cnum{bdgardenarcsstops}}{\minute} out of
+\SI{\cnum{bdgardentotal}}{\minute}.
 
 \begin{figure}[H]
   \centering

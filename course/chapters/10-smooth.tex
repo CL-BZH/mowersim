@@ -74,11 +74,9 @@ short arcs, each with the curvature of the clothoid at its middle; the end
 of the ramp of Example~\ref{ex:fullramp} is then within
 \SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
 segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
-(In the final plans with ramps, Section~\ref{sec:smoothplans}, the code
-smooths the whole path once more after building its turns with ramps, so
-the steps between the twelve arcs of a ramp are themselves rounded off
-into shorter pieces; the curvature still changes at most at the rate
-$\mu$, and the times do not change.)
+The steps of curvature between these arcs are small enough for the
+steering ($\mu$ times their length at most), so a path smoothed once is not
+smoothed again.
 
 \begin{figure}[H]
   \centering
@@ -289,9 +287,9 @@ the paths found by Hybrid A*) is smoothed at the end.
   \includegraphics[width=\textwidth]{figures/smooth_turns}
   \caption{The turns of Figure~\ref{fig:turntimes} with ramps (blue) and
     without (dashed grey). Left: the time of the fastest turn, about
-    \SI{1.3}{\second} longer for the three-point turns and
-    \SI{1.7}{\second} for the forward ones. Right: the room beyond the rear
-    axle, \SI{0.4}{\metre} more.}
+    \SI{\cnum{smturn3p}}{\second} longer for the three-point turns and
+    \SI{\cnum{smturnfwd}}{\second} for the forward ones. Right: the room
+    beyond the rear axle, about \SI{\cnum{smturnroom}}{\metre} more.}
   \label{fig:smoothturns}
 \end{figure}
 
@@ -300,13 +298,16 @@ larger, and so may be the number of headland passes of
 Proposition~\ref{prop:headlandcount}.
 
 \begin{example}{Headland passes with ramps}{rampheadland}
-  For the default mower, $a_{\mathrm{turn}} = \SI{3.051}{\metre}$ for the
-  three-point turn and \SI{3.975}{\metre} for the forward turns, and
+  For the default mower, $a_{\mathrm{turn}} = \SI{\cnum{smahead3p}}{\metre}$
+  for the three-point turn and \SI{\cnum{smaheadfwd}}{\metre} for the
+  forward turns, and
   $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 = \SI{1.90}{\metre}$, so
   \[
-    n = 1 + \Bigl\lceil \frac{3.051 + 0.05 - 1.90}{0.92} \Bigr\rceil = 3
+    n = 1 + \Bigl\lceil \frac{\cnum{smahead3p} + 0.05 - 1.90}{0.92}
+      \Bigr\rceil = \cnum{smhl3p}
     \quad\text{and}\quad
-    n = 1 + \Bigl\lceil \frac{3.975 + 0.05 - 1.90}{0.92} \Bigr\rceil = 4
+    n = 1 + \Bigl\lceil \frac{\cnum{smaheadfwd} + 0.05 - 1.90}{0.92}
+      \Bigr\rceil = \cnum{smhlfwd}
   \]
   headland passes, one more than without ramps in both cases.
 \end{example}
@@ -318,10 +319,12 @@ Figure~\ref{fig:smoothplans} and the table below show the complete plans.
   \centering
   \includegraphics[width=0.85\textwidth]{figures/smooth_plans}
   \caption{The complete planner with turns and paths that the steering can
-    follow (curvature ramps everywhere on the rectangle and the L-shape; on
-    the garden, seven stretches of the headland are kept as planned, and
-    the lateral order of the passes is now the faster), on the three example
-    lawns. Left:
+    follow (curvature ramps everywhere, except, on the garden,
+    \cnum{smgardenkeptparts} stretches of the headland kept as planned), on
+    the three example lawns; the orders of the passes kept are
+    \code{\cnum{smrectanglepattern}}, \code{\cnum{sml_shapepattern}} and
+    \code{\cnum{smgardenpattern}}, with \cnum{smrectanglehl},
+    \cnum{sml_shapehl} and \cnum{smgardenhl} headland passes. Left:
     the path of the rear axle (blue forward, red reverse, grey blades off).
     Right: the grass cut (green once, orange twice, red missed).}
   \label{fig:smoothplans}
@@ -333,25 +336,33 @@ Figure~\ref{fig:smoothplans} and the table below show the complete plans.
   & \multicolumn{2}{c}{arcs and lines} & \multicolumn{3}{c}{with ramps} \\
   lawn & cut & time & cut & time & jumps left \\
   \midrule
-  rectangle & 91.9\% & \SI{5.71}{\minute} & 89.4\% & \SI{6.31}{\minute} & 0 \\
-  L-shape & 92.3\% & \SI{8.40}{\minute} & 90.2\% & \SI{9.29}{\minute} & 0 \\
-  garden & 90.6\% & \SI{15.77}{\minute} & 89.9\% & \SI{16.61}{\minute} & 211 \\
+  rectangle & \cnum{finrectanglecut}\% & \SI{\cnum{finrectangletime}}{\minute}
+    & \cnum{smrectanglecut}\% & \SI{\cnum{smrectangletime}}{\minute} &
+    \cnum{smrectanglejumps} \\
+  L-shape & \cnum{finl_shapecut}\% & \SI{\cnum{finl_shapetime}}{\minute} &
+    \cnum{sml_shapecut}\% & \SI{\cnum{sml_shapetime}}{\minute} &
+    \cnum{sml_shapejumps} \\
+  garden & \cnum{fingardencut}\% & \SI{\cnum{fingardentime}}{\minute} &
+    \cnum{smgardencut}\% & \SI{\cnum{smgardentime}}{\minute} &
+    \cnum{smgardenjumps} \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-The ramps cost about \SI{10}{\percent} of the time on the rectangle and the
-L-shape, and two points of coverage: the extra headland pass has corners of
-its own, and the turns with ramps leave slightly larger gaps where they
-meet the headland. On the garden they cost \SI{5}{\percent}: much of its
-time was already spent on the arcs of its curved border, at the speed of
-arcs. The last column counts the places where the curvature still changes
-faster than the steering can follow (by more than $\mu$ times
-\SI{15}{\centi\metre}). On the rectangle and the L-shape there are none. On
-the garden, 211 remain, in seven stretches of its curved headland made of
-many short arcs, where the smoothed path either drifted or pushed the mower
-into the margin, and which were kept as planned; there the steering lags
-behind the plan, and the next chapter measures what that costs.
+The ramps cost \SI{\cnum{smrectanglecost}}{\percent} of the time on the
+rectangle and \SI{\cnum{sml_shapecost}}{\percent} on the L-shape, and
+\cnum{smrectanglelost} and \cnum{sml_shapelost} points of coverage: the
+extra headland pass has corners of its own, and the turns with ramps leave
+slightly larger gaps where they meet the headland. On the garden they cost
+\SI{\cnum{smgardencost}}{\percent}: much of its time was already spent on
+the arcs of its curved border, at the speed of arcs. The last column counts
+the places where the curvature still changes faster than the steering can
+follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
+nearly all of them lie in the \cnum{smgardenkeptparts} stretches of its curved
+headland, made
+of many short arcs, where the smoothed path either drifted or pushed the
+mower into the margin, and which were kept as planned; there the steering
+lags behind the plan, and the next chapter measures what that costs.
 
 \begin{inwords}
   A steering that turns at a limited speed cannot follow the sudden changes

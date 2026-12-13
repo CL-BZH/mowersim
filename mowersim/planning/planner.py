@@ -22,7 +22,7 @@ from ..kinematics import Trajectory
 from ..mower import Mower
 from ..paths import fastest, path_time
 from .cells import Cell, best_decomposition
-from .common import Checker, connect
+from .common import Checker, connect, lateral_half_width
 from .search import grid_distance
 from .swaths import _pass_poses, min_forward_jump, pass_order, plan_passes, swaths, turn_ahead
 
@@ -179,7 +179,8 @@ def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal"
         j = 1 if pattern == "adjacent" else min_forward_jump(mower, s, smooth)
         ahead = max(turn_ahead(mower, j * s, smooth=smooth),
                     turn_ahead(mower, (j + 1) * s, smooth=smooth))
-        headland_passes = headland_passes_needed(mower, ahead, 0.515 + margin + 0.05, s, margin)
+        c1 = lateral_half_width(mower) + margin + 0.05      # the usual slack of 5 cm
+        headland_passes = headland_passes_needed(mower, ahead, c1, s, margin)
     hl = plan_headland(lawn, mower, passes=headland_passes, overlap=overlap, margin=margin,
                        checker=checker)
     traj = link_rings(hl.rings, mower, checker)

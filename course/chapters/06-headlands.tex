@@ -207,7 +207,8 @@ $m = \SI{5}{\centi\metre}$. In a turn, the mower needs more room.
     turn, heading north, the right side of the mower is on the dashed line,
     at $R + b_{\max}$ from the centre of rotation, and stays there if the
     mower drives straight on; during the turn the front corner went
-    \SI{0.51}{\metre} beyond it (red line), about $39°$ before the end.}
+    \SI{\cnum{swingfig}}{\metre} beyond it (red line), about $39°$ before
+    the end.}
   \label{fig:swing}
 \end{figure}
 
@@ -256,12 +257,13 @@ with $F$ the number of such corners (and of pieces of the ring that still
 collide: at $\varepsilon = 0$ the outline grazes the margin), counting
 \SI{4}{\metre\squared} per failure, and $\ell_{\mathrm{trim}}$ the length
 trimmed off the cut rings to keep them on the lawn (Section~\ref{sec:corners}),
-a band of width
-$\lambda$ left uncut. On the three example lawns it keeps
-$\varepsilon = \SI{0.05}{\metre}$ and $c_1 = \SI{0.615}{\metre}$: every
-corner fits on the rectangle and the L-shape, and the garden accepts one
-cut ring, at its sharp tip, rather than a slack of \SI{0.5}{\metre} all
-along its \SI{105}{\metre} of border and holes. Along a straight border, a
+a band of width $\lambda$ left uncut. On the three example lawns it keeps
+$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $c_1 =
+\SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
+L-shape, and the garden accepts \cnum{hlgardencutrings} cut ring, at its
+sharp tip, rather than a slack of \SI{0.5}{\metre} all along its
+\SI{\cnum{gardenperimeter}}{\metre} of border and holes. Along a straight
+border, a
 strip of width $c_1 - w/2 = \SI{0.13}{\metre}$ is out of reach of the
 blades: on a real lawn, the job of a string trimmer
 (Figure~\ref{fig:clearance}). Along a curved border the strip is wider, by
@@ -387,10 +389,9 @@ the first ring, the whole swing-out plus \SI{5}{\centi\metre}). The planner
 moves every vertex of the ring inwards by the largest shortfall within
 \SI{1.5}{\metre} of it along the ring, so that the pushed ring stays smooth;
 vertices near a left bend therefore move too, whatever their kind. It does
-this twice, since the first push changes the arcs; the second time it again
-counts only the clearance the ring had before the first push, so a vertex
-can end up moved by up to about twice its shortfall: a safe but generous
-rule.
+this twice, since the first push changes the arcs: the second time, each
+vertex is moved only by what it still lacks, counting the clearance it
+gained in the first.
 
 \section{Corners}
 \label{sec:corners}
@@ -620,9 +621,12 @@ cut by the two rings, and their time.
   \toprule
   lawn & $c_1$ & cut by the headland & collisions & time \\
   \midrule
-  rectangle & \SI{0.615}{\metre} & 43.1\% & 0 & \SI{2.65}{\minute} \\
-  L-shape & \SI{0.615}{\metre} & 43.8\% & 0 & \SI{3.72}{\minute} \\
-  garden & \SI{0.615}{\metre} & 43.9\% & 0 & \SI{6.93}{\minute} \\
+  rectangle & \SI{\cnum{hlrectanglec}}{\metre} & \cnum{hlrectanglecut}\% &
+    \cnum{hlrectanglecoll} & \SI{\cnum{hlrectangletime}}{\minute} \\
+  L-shape & \SI{\cnum{hll_shapec}}{\metre} & \cnum{hll_shapecut}\% &
+    \cnum{hll_shapecoll} & \SI{\cnum{hll_shapetime}}{\minute} \\
+  garden & \SI{\cnum{hlgardenc}}{\metre} & \cnum{hlgardencut}\% &
+    \cnum{hlgardencoll} & \SI{\cnum{hlgardentime}}{\minute} \\
   \bottomrule
 \end{tabular}
 \end{center}

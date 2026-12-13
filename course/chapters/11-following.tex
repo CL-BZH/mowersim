@@ -233,8 +233,9 @@ reaches it. Coulter takes the goal point at the lookahead distance $L_d$
 from the vehicle, searching forward from the closest point of the path;
 the code here takes it $L_d$ further along the path than the closest
 point, with $L_d = L_0 \max(v/v_{\mathrm{turn}}, 1)$ and $L_0 =
-\SI{0.8}{\metre}$: \SI{0.8}{\metre} in arcs and in reverse, and
-$0.8 \times 1.2/0.7 = \SI{1.37}{\metre}$ on forward straight lines.
+\SI{\cnum{ldzero}}{\metre}$: \SI{\cnum{ldzero}}{\metre} in arcs and in
+reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
+\SI{\cnum{ldstraight}}{\metre}$ on forward straight lines.
 
 \begin{proposition}{The arc through the goal point}{purepursuit}
   If the goal point is at the distance $D$ from the rear axle and at the
@@ -368,7 +369,7 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
     feedback controller stays within \SI{\cnum{folfb2max}}{\centi\metre}; its
     outline comes within \SI{\cnum{folfb2clearv}}{\centi\metre} of the border
-    (the plan keeps a margin of \SI{5}{\centi\metre}).
+    (the plan keeps a margin of \SI{\cnum{mgcm}}{\centi\metre}).
   \item[With errors of \SI{5}{\centi\metre} and more,]
     \leavevmode\\
     the largest deviations reach \SI{\cnum{folfb5max}}{\centi\metre}
@@ -384,7 +385,7 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
 
 The coverage hardly changes, and even grows a little: the wandering passes
 cut some of the strip along the border that the plan leaves. The raster of
-\SI{5}{\centi\metre} cannot see the thinner gaps that open between two
+\SI{\cnum{hcm}}{\centi\metre} cannot see the thinner gaps that open between two
 passes; a simple model estimates them.
 
 \begin{proposition}{Gaps between passes}{gaps}
@@ -449,7 +450,8 @@ passes; a simple model estimates them.
   \SI{\cnum{folfb5deck}}{\centi\metre} at the deck for the two levels below,
   so these values are a rough guide): with $\sigma_e =
   \SI{\cnum{folfb2rms}}{\centi\metre}$ (corrected positioning) and $o =
-  \SI{5}{\centi\metre}$, $p = \Phi_{\mathcal N}(-5/(1.414 \times
+  \SI{\cnum{ocm}}{\centi\metre}$, $p = \Phi_{\mathcal N}(-\cnum{ocm}/(1.414
+  \times
   \cnum{folfb2rms})) = \Phi_{\mathcal N}(-\cnum{gapzfb2}) =
   \SI{\cnum{gappfb2}}{\percent}$ of the length has a gap, mostly of a
   centimetre or two. With $\sigma_e = \SI{\cnum{folfb5rms}}{\centi\metre}$,

@@ -284,7 +284,8 @@ convex hull and every $15°$), and for each of them:
   \item[Decomposes.]
     \leavevmode\\
     It cuts and merges as above, then merges each cell smaller than $4w^2$
-    (\SI{3.8}{\metre\squared}) into a neighbour: the one with the longest
+    (\SI{\cnum{mincell}}{\metre\squared}) into a neighbour: the one with the
+    longest
     shared boundary for which the union is a single polygon and is still
     monotone in the direction of the sweep (tested on lines
     \SI{0.2}{\metre} apart).

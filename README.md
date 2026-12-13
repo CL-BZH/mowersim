@@ -122,16 +122,18 @@ blades are on.
 
 ```bash
 python tools/course_figures.py          # all figures drawn by the code (slow)
-python tools/course_figures.py ch9      # or those of one chapter: ch2-5, ch6 ... ch12
+python tools/course_figures.py ch9      # or one group: defaults, ch2-5, ch6 ... ch12
 python tools/check_numbers.py           # every number the text quotes is computed
 cd course && latexmk -pdf main.tex
 ```
 
-The numbers that the course quotes from plans and simulations are not typed:
-`tools/course_figures.py` writes them, with the figures, to
-`course/figures/numbers-<chapter>.tex`, and the text prints them with
-`\cnum{key}`. Rerun a chapter's figures after changing the code, and the text
-follows.
+The numbers that the course quotes are not typed: `tools/course_figures.py`
+writes them, with the figures, to `course/figures/numbers-<group>.tex`, and
+the text prints them with `\cnum{key}`. The group `defaults`
+(`tools/course_numbers.py`, a few seconds) computes the worked examples from
+the default mower of `mower.json`; the chapter groups take the results of
+plans and simulations. Rerun the groups after changing the code or the
+mower, and the text follows.
 
 ## License
 

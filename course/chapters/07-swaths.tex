@@ -5,7 +5,7 @@ Once the headland is mowed (Chapter~\ref{ch:headlands}), the region left
 inside it, the \emph{interior}, is mowed by parallel straight passes. With
 $n$ headland rings, the last at the clearance $c_n = c_1 + (n - 1)\lambda$, the
 interior is the lawn offset (Definition~\ref{def:offset}) by
-$c_n + w/2 - o$, where $o = \SI{5}{\centi\metre}$ is the overlap kept
+$c_n + w/2 - o$, where $o = \SI{\cnum{ocm}}{\centi\metre}$ is the overlap kept
 between neighbouring passes ($\lambda = w - o$): what the rings leave, plus
 a band of width $o$ that the last ring has already cut, so that the passes
 overlap the headland. This
@@ -107,14 +107,16 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
-  With two headland passes ($c_2 = 0.615 + 0.92 = \SI{1.535}{\metre}$) the
-  rectangle is offset by $1.535 + 0.485 - 0.05 = \SI{1.97}{\metre}$, and
-  its interior is $20 - 2 \times 1.97 = \SI{16.06}{\metre}$ by
-  $12 - 3.94 = \SI{8.06}{\metre}$. With passes along the long side
-  ($\theta = 0$), $W = 8.06$ and
+  With two headland passes ($c_2 = \cnum{cone} + \cnum{lambda} =
+  \SI{\cnum{ctwo}}{\metre}$) the rectangle is offset by $\cnum{ctwo} +
+  \cnum{mwhalf} - \cnum{om} = \SI{\cnum{rioff}}{\metre}$, and its interior
+  is $\cnum{rectL} - 2 \times \cnum{rioff} = \SI{\cnum{riL}}{\metre}$ by
+  $\cnum{rectW} - \cnum{rioffx} = \SI{\cnum{riW}}{\metre}$. With passes
+  along the long side ($\theta = 0$), $W = \cnum{riW}$ and
   \[
-    N = 1 + \Bigl\lceil \frac{8.06 - 0.97 + 2 \times 0.05}{0.92}
-      \Bigr\rceil = 1 + \lceil 7.815 \rceil = 9 .
+    N = 1 + \Bigl\lceil \frac{\cnum{riW} - \cnum{mw} + 2 \times
+      \cnum{om}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil \cnum{riq} \rceil =
+      \cnum{riN} .
   \]
 \end{example}
 
@@ -126,8 +128,10 @@ counted the headland passes, up to the overlap $o$: since the interior
 reaches $o$ into the cut of the last ring, the condition actually needed is
 $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
 the default mower, both examples of this chapter satisfy it: with two
-rings, $0.615 + 0.92 + 0.485 - 0.05 = 1.97 \ge 2.617 + 0.05 - 0.80 =
-1.867$, and with three, $2.89 \ge 2.806$.
+rings, $\cnum{cone} + \cnum{lambda} + \cnum{mwhalf} - \cnum{om} =
+\cnum{condtwo} \ge \cnum{aturn} + \cnum{mgm} - \cnum{dr} =
+\cnum{condtwoneed}$, and with three, $\cnum{condthree} \ge
+\cnum{condthreeneed}$.
 
 \section{Where a pass ends and the next begins}
 \label{sec:shift}
@@ -137,21 +141,22 @@ is on the line where the swaths stop, and the rear axle is $d$ behind it,
 inside the interior. The next pass, driven the other way, starts with its
 deck's centre on the same line, so its rear axle is $d$ behind that line,
 on the side of the headland: $d - r$ beyond the edge of the interior
-(\SI{0.30}{\metre} for the default mower; Figure~\ref{fig:shift}).
+(\SI{\cnum{dminusr}}{\metre} for the default mower; Figure~\ref{fig:shift}).
 
 \begin{inwords}
   Between the end of a pass and the start of the next, the rear axle must
   move a distance $2d$ further out, towards the border. Every turn at the
   end of a pass is a turn from the pose $(0, 0, 0)$ to the pose $(2d,
   \Delta, \pi)$, where $\Delta$ is the lateral distance to the next pass
-  (with $d = \SI{0.55}{\metre}$, $2d = \SI{1.10}{\metre}$).
+  (with $d = \SI{\cnum{md}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$).
 \end{inwords}
 
 The turns of Chapter~\ref{ch:paths} went from $(0, 0, 0)$ to $(0, \Delta,
 \pi)$. The shift makes the three-point turn to the next pass a little
-slower ($\SI{10.69}{\second}$ against $\SI{10.65}{\second}$ in
-Example~\ref{ex:threepoint}), and the mower reaches further: its outline
-goes up to $a_{\mathrm{turn}} = \SI{2.62}{\metre}$ beyond the rear axle at
+slower ($\SI{\cnum{Tone}}{\second}$ against $\SI{\cnum{tptime}}{\second}$
+in Example~\ref{ex:threepoint}), and the mower reaches further: its outline
+goes up to $a_{\mathrm{turn}} = \SI{\cnum{aturntwo}}{\metre}$ beyond the rear
+axle at
 the end of the pass, the room that the headland must leave.
 
 \begin{figure}[H]
@@ -165,16 +170,17 @@ the end of the pass, the room that the headland must leave.
     are $2d$ apart. The path of the rear axle is blue forward and red
     reverse; black triangles mark the changes of direction. The red dashed
     line is the farthest point reached by the mower's outline. Left: to the
-    next pass, $\Delta = \SI{0.92}{\metre}$, a three-point turn. Right: four
-    passes over, $\Delta = \SI{3.68}{\metre}$, a forward turn, faster but
-    reaching \SI{0.94}{\metre} further.}
+    next pass, $\Delta = \SI{\cnum{lambda}}{\metre}$, a three-point turn.
+    Right: four passes over, $\Delta = \SI{\cnum{jumpfour}}{\metre}$, a
+    forward turn, faster but reaching \SI{\cnum{afwdmore}}{\metre} further.}
   \label{fig:shift}
 \end{figure}
 
 \section{Turning over a jump}
 
-Since $\lambda = \SI{0.92}{\metre}$ is much less than $2\Rmin =
-\SI{2.86}{\metre}$, the mower cannot turn forward into the next pass without
+Since $\lambda = \SI{\cnum{lambda}}{\metre}$ is much less than $2\Rmin =
+\SI{\cnum{twoR}}{\metre}$, the mower cannot turn forward into the next pass
+without
 a loop (Section~\ref{sec:nextpass}). It can, however, turn forward into a
 pass further away; the lateral distance $\Delta$ between the two passes is
 called the \emph{jump}.
@@ -193,18 +199,19 @@ called the \emph{jump}.
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
-    \def\R{1.43}
-    \coordinate (C1) at (0,1.43);
-    \coordinate (C2) at (1.1,2.25);
-    \coordinate (T1) at (0.855,0.283);
-    \coordinate (T2) at (1.955,1.103);
+    \def\R{\cnum{flRtwo}}
+    \def\D{\cnum{jumpfour}}\def\dd{\cnum{twodone}}
+    \coordinate (C1) at (0,\R);
+    \coordinate (C2) at (\dd,\cnum{foCtwoy});
+    \coordinate (T1) at (\cnum{foTonex},\cnum{foToney});
+    \coordinate (T2) at (\cnum{foTtwox},\cnum{foTtwoy});
     \draw[green!50!black, thick] (-2.2,0) -- (0,0);
-    \draw[violet, thick] (1.1,3.68) -- (-2.2,3.68);
+    \draw[violet, thick] (\dd,\D) -- (-2.2,\D);
     \draw[->, very thick, green!50!black] (-0.6,0) -- (0,0);
-    \draw[->, very thick, violet] (1.1,3.68) -- (0.5,3.68);
+    \draw[->, very thick, violet] (\dd,\D) -- (\dd-0.6,\D);
     \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
-      end angle=-53.3, radius=\R] -- (T2) arc[start angle=-53.3,
-      end angle=90, radius=\R];
+      end angle=\cnum{fobeta}, radius=\R] -- (T2) arc[start
+      angle=\cnum{fobeta}, end angle=90, radius=\R];
     \draw[black!30] (C1) circle (\R) (C2) circle (\R);
     \draw[dashed] (C1) -- (C2);
     \fill (C1) circle (0.03) node[left] {$C_1$};
@@ -213,14 +220,15 @@ called the \emph{jump}.
     \draw[densely dotted] (T1) -- (Tx);
     \pic[draw, "$\beta$", angle radius=0.45cm, angle eccentricity=1.4]
       {angle=Tx--T1--T2};
-    \draw[<->] (0,4.1) -- (1.1,4.1) node[midway, above] {$2d$};
-    \draw[densely dotted] (0,0) -- (0,4.2) (1.1,3.68) -- (1.1,4.2);
-    \draw[<->] (-2.4,0) -- (-2.4,3.68) node[midway, left] {$\Delta$};
+    \draw[<->] (0,\D+0.42) -- (\dd,\D+0.42) node[midway, above] {$2d$};
+    \draw[densely dotted] (0,0) -- (0,\D+0.52) (\dd,\D) -- (\dd,\D+0.52);
+    \draw[<->] (-2.4,0) -- (-2.4,\D) node[midway, left] {$\Delta$};
     \node[green!40!black, below] at (-1.4,0) {end of a pass};
-    \node[violet, above] at (-1.4,3.68) {start of the pass four over};
+    \node[violet, above] at (-1.4,\D) {start of the pass four over};
   \end{tikzpicture}
   \caption{The forward turn $L^+S^+L^+$ over a jump $\Delta$, drawn for
-    Example~\ref{ex:fourover} ($\Delta = \SI{3.68}{\metre}$, four passes
+    Example~\ref{ex:fourover} ($\Delta = \SI{\cnum{jumpfour}}{\metre}$, four
+    passes
     over). The first arc goes round $C_1$, the second round $C_2$; the
     straight line between them is parallel to $C_2 - C_1 =
     (2d, \Delta - 2R)$, at the heading $\beta$. The two arcs turn by $\pi$
@@ -251,32 +259,35 @@ called the \emph{jump}.
 When $\Delta < 2R$, the angle $\beta$ is negative and the first arc would
 have to turn by $2\pi + \beta$, a loop. For $\Delta$ a little below $2R$ the
 shortest forward path starts with a short right turn instead ($R^+S^+L^+$):
-this is what happens three passes over, $\Delta = \SI{2.76}{\metre}$, where
-it costs \SI{0.15}{\metre} of right turn.
+this is what happens three passes over, $\Delta =
+\SI{\cnum{jumpthree}}{\metre}$, where it costs
+\SI{\cnum{threeright}}{\metre} of right turn.
 
 \begin{example}{Four passes over}{fourover}
-  With $R = \SI{1.430}{\metre}$, $2d = \SI{1.10}{\metre}$ and $\Delta = 4
-  \lambda
-  = \SI{3.68}{\metre}$:
+  With $R = \SI{\cnum{flR}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$ and
+  $\Delta = 4 \lambda = \SI{\cnum{jumpfour}}{\metre}$:
   \[
-    \ell = \pi \times 1.430 + \sqrt{1.10^2 + (3.68 - 2.860)^2}
-         = 4.493 + 1.372 = \SI{5.865}{\metre}.
+    \ell = \pi \times \cnum{flR} + \sqrt{\cnum{twod}^2 + (\cnum{jumpfour} -
+      \cnum{fotwoR})^2}
+         = \cnum{foarcs} + \cnum{foline} = \SI{\cnum{folen}}{\metre}.
   \]
-  At \SI{0.7}{\metre\per\second} on the arcs and \SI{1.2}{\metre\per\second}
-  on the straight line, it takes
+  At \SI{\cnum{mvturn}}{\metre\per\second} on the arcs and
+  \SI{\cnum{mvmow}}{\metre\per\second} on the straight line, it takes
   \[
-    t = \frac{4.493}{0.7} + \frac{1.372}{1.2} = 6.418 + 1.143
-      = \SI{7.56}{\second},
+    t = \frac{\cnum{foarcs}}{\cnum{mvturn}} + \frac{\cnum{foline}}{\cnum{mvmow}}
+      = \cnum{foarct} + \cnum{folinet} = \SI{\cnum{fot}}{\second},
   \]
-  against \SI{10.69}{\second} for the three-point turn to the next pass.
+  against \SI{\cnum{Tone}}{\second} for the three-point turn to the next
+  pass.
 \end{example}
 
 Figure~\ref{fig:turntimes} shows the time of the fastest turn and the room
 it needs for jumps of one to ten passes. The fastest turns over one and two
 passes have reverse legs; from three passes on they are forward turns, which
 are fastest at three or four passes over and then grow by about
-\SI{0.7}{\second} per pass. The forward turns need more room:
-$a_{\mathrm{turn}} = \SI{3.56}{\metre}$ instead of \SI{2.62}{\metre}.
+\SI{\cnum{Tslope}}{\second} per pass. The forward turns need more room:
+$a_{\mathrm{turn}} = \SI{\cnum{afwdtwo}}{\metre}$ instead of
+\SI{\cnum{aturntwo}}{\metre}.
 
 \begin{figure}[H]
   \centering
@@ -364,18 +375,18 @@ cost:
 \end{figure}
 
 \begin{example}{Nine passes}{ninepasses}
-  With $T(1) = 10.69$, $T(2) = 10.60$, $T(3) = 7.52$, $T(4) = 7.56$, $T(5)
-  = \SI{8.13}{\second}$, the lateral order of nine passes costs $8 \times
-  10.69 = \SI{85.5}{\second}$. The local search finds the order
+  With $T(1) = \cnum{Tone}$, $T(2) = \cnum{Ttwo}$, $T(3) = \cnum{Tthree}$,
+  $T(4) = \cnum{Tfour}$, $T(5) = \SI{\cnum{Tfive}}{\second}$, the lateral
+  order of nine passes costs $8 \times \cnum{Tone} =
+  \SI{\cnum{ninelateral}}{\second}$. The local search finds the order
   \[
-    8, 5, 1, 4, 7, 2, 6, 3, 0,
+    \cnum{nineorder},
   \]
-  with jumps $3, 4, 3, 3, 5, 4, 3, 3$: all forward turns, for
+  with jumps $\cnum{ninejumps}$: \cnum{nineforward}, for
   \[
-    C = 5 \times 7.52 + 2 \times 7.56 + 8.13 = \SI{60.85}{\second}.
+    C = \cnum{nineexpr} = \SI{\cnum{ninecost}}{\second}.
   \]
-  Enumerating all $9!$ orders gives the same cost: here the local search
-  finds the best order (Figure~\ref{fig:ninepasses}).
+  Enumerating all $9!$ orders \cnum{ninebrute} (Figure~\ref{fig:ninepasses}).
 \end{example}
 
 \begin{figure}[H]
@@ -434,11 +445,12 @@ which reach farther, $a_{\mathrm{turn}}$ being larger in
 Proposition~\ref{prop:headlandcount}.
 
 \begin{example}{Headland passes for the forward turns}{jumpheadland}
-  For the default mower, $a_{\mathrm{turn}} = \SI{3.556}{\metre}$, and
+  For the default mower, $a_{\mathrm{turn}} = \SI{\cnum{afwd}}{\metre}$, and
   Proposition~\ref{prop:headlandcount} gives
   \[
-    n = 1 + \Bigl\lceil \frac{3.556 + 0.05 - 0.80 - 0.615 - 0.485}{0.92}
-      \Bigr\rceil = 1 + \lceil 1.854 \rceil = 3
+    n = 1 + \Bigl\lceil \frac{\cnum{afwd} + \cnum{mgm} - \cnum{dr} -
+      \cnum{cone} - \cnum{mwhalf}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil
+      \cnum{hpqthree} \rceil = \cnum{hpnthree}
   \]
   headland passes instead of two.
 \end{example}
@@ -545,7 +557,8 @@ along the long side, in both cases at $\theta = 0$.
   \includegraphics[width=\textwidth]{figures/direction}
   \caption{Estimated time to mow the interior left by two headland passes,
     against the direction of the passes: the length of the passes at
-    \SI{1.2}{\metre\per\second}, plus \SI{10.69}{\second} per turn. The dots
+    \SI{\cnum{mvmow}}{\metre\per\second}, plus \SI{\cnum{Tone}}{\second} per
+    turn. The dots
     are the minima, at $\theta = 0$ (passes along the $x$ axis) for both
     lawns. The steps come from the number of passes, a whole number.}
   \label{fig:direction}

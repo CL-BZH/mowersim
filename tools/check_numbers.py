@@ -17,15 +17,22 @@ def main() -> int:
     used = set()
     for tex in sorted((COURSE / "chapters").glob("*.tex")):
         used |= set(re.findall(r"\\cnum\{([^}]*)\}", tex.read_text()))
-    defined = set()
+    values: dict[str, str] = {}
+    status = 0
     for num in sorted((COURSE / "figures").glob("numbers-*.tex")):
-        defined |= set(re.findall(r"\\csname cnum@([^\\]*)\\endcsname", num.read_text()))
+        for key, value in re.findall(r"\\csname cnum@([^\\]*)\\endcsname\{(.*)\}$",
+                                     num.read_text(), flags=re.M):
+            if values.get(key, value) != value:
+                print(f"defined twice, differently: {key} ({values[key]}, {value})")
+                status = 1
+            values[key] = value
+    defined = set(values)
     missing = sorted(used - defined)
     for key in missing:
         print("missing:", key)
     for key in sorted(defined - used):
         print("unused:", key)
-    return 1 if missing else 0
+    return 1 if missing else status
 
 
 if __name__ == "__main__":

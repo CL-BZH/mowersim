@@ -102,7 +102,8 @@ The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
 \]
 where $\lambda = w - o$ is the spacing between passes, the cutting width
 $w$ minus a small overlap $o$ (for the default mower,
-$\lambda = 0.97 - 0.05 = \SI{0.92}{\metre}$). Each boundary curve is
+$\lambda = \cnum{mw} - \cnum{om} = \SI{\cnum{lambda}}{\metre}$). Each boundary
+curve is
 walked with the lawn on its left: counter-clockwise along the border,
 clockwise around a hole. What remains is to choose $c_1$, and to turn these
 curves into paths the mower can drive.
@@ -112,8 +113,8 @@ curves into paths the mower can drive.
 Driving straight along the border, the middle of the rear axle must stay at
 least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
 (that of the deck housing, its widest part) and $m$ a safety margin; for the
-default mower, $b_{\max} = \SI{0.515}{\metre}$ and
-$m = \SI{5}{\centi\metre}$. In a turn, the mower needs more room.
+default mower, $b_{\max} = \SI{\cnum{bmax}}{\metre}$ and
+$m = \SI{\cnum{mgcm}}{\centi\metre}$. In a turn, the mower needs more room.
 
 \begin{proposition}{Swing-out}{swingout}
   On a left arc of radius $R$, every point of the mower turns about the
@@ -141,7 +142,7 @@ $m = \SI{5}{\centi\metre}$. In a turn, the mower needs more room.
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.9, >=Stealth, font=\small]
-    \def\R{1.43}
+    \def\R{\cnum{flRtwo}}
     \coordinate (C) at (0,\R);
     \coordinate (Fc) at (1.55,-0.475);
     \coordinate (S) at (0,-0.515);
@@ -207,27 +208,32 @@ $m = \SI{5}{\centi\metre}$. In a turn, the mower needs more room.
     turn, heading north, the right side of the mower is on the dashed line,
     at $R + b_{\max}$ from the centre of rotation, and stays there if the
     mower drives straight on; during the turn the front corner went
-    \SI{\cnum{swingfig}}{\metre} beyond it (red line), about $39°$ before
+    \SI{\cnum{swingfig}}{\metre} beyond it (red line), about
+    $\cnum{swpsizero}°$ before
     the end.}
   \label{fig:swing}
 \end{figure}
 
 \begin{example}{Swing-out of the default mower}{swingnum}
   The front corner of the body is at $(a_f, -b_f) = (L + L_{\mathrm{front}},
-  -W_{\mathrm{body}}/2) = (1.55, -0.475)$, and $b_{\max} = 0.515$. It gives
-  the maximum of the definition at full lock: the other far points of the
-  outline, the front corners of the deck housing at $(0.83, -0.515)$, are
-  at $\sqrt{0.83^2 + 1.945^2} = 2.115$ from $C$, less than the $2.456$
-  below. At full lock ($R = \SI{1.43}{\metre}$):
+  -W_{\mathrm{body}}/2) = (\cnum{af}, -\cnum{bf})$, and $b_{\max} =
+  \cnum{bmax}$. It gives the maximum of the definition at full lock: the
+  other far points of the outline, the front corners of the deck housing
+  at $(\cnum{deckfx}, -\cnum{bmax})$, are at $\sqrt{\cnum{deckfx}^2 +
+  \cnum{swRb}^2} = \cnum{swdeck}$ from $C$, less than the
+  $\cnum{swrootthree}$ below. At full lock ($R = \SI{\cnum{flRtwo}}{\metre}$):
   \begin{align*}
-    e &= \sqrt{1.55^2 + (1.43 + 0.475)^2} - (1.43 + 0.515) \\
-      &= \sqrt{2.4025 + 3.6290} - 1.945 = 2.4559 - 1.945 = \SI{0.511}{\metre},
+    e &= \sqrt{\cnum{af}^2 + (\cnum{flRtwo} + \cnum{bf})^2} - (\cnum{flRtwo}
+      + \cnum{bmax}) \\
+      &= \sqrt{\cnum{swafsq} + \cnum{swbsq}} - \cnum{swRb} = \cnum{swroot} -
+      \cnum{swRb} = \SI{\cnum{swe}}{\metre},
   \end{align*}
-  reached $\psi^* = \arctan(1.55/1.905) = 39.1°$ before the end of the turn
-  (at the heading $50.9°$ in the quarter turn of Figure~\ref{fig:swing}).
-  On wider arcs the swing-out shrinks: \SI{0.30}{\metre} at
-  $R = \SI{2.86}{\metre}$, \SI{0.15}{\metre} at \SI{5.72}{\metre},
-  \SI{0.06}{\metre} at \SI{11.4}{\metre}.
+  reached $\psi^* = \arctan(\cnum{af}/\cnum{swRbf}) = \cnum{swpsi}°$ before
+  the end of the turn (at the heading $\cnum{swheading}°$ in the quarter
+  turn of Figure~\ref{fig:swing}). On wider arcs the swing-out shrinks:
+  \SI{\cnum{swetwo}}{\metre} at $R = \SI{\cnum{swRtwo}}{\metre}$,
+  \SI{\cnum{swefour}}{\metre} at \SI{\cnum{swRfour}}{\metre},
+  \SI{\cnum{sweeight}}{\metre} at \SI{\cnum{swReight}}{\metre}.
 \end{example}
 
 \begin{inwords}
@@ -264,7 +270,8 @@ L-shape, and the garden accepts \cnum{hlgardencutrings} cut ring, at its
 sharp tip, rather than a slack of \SI{0.5}{\metre} all along its
 \SI{\cnum{gardenperimeter}}{\metre} of border and holes. Along a straight
 border, a
-strip of width $c_1 - w/2 = \SI{0.13}{\metre}$ is out of reach of the
+strip of width $c_1 - w/2 = \SI{\cnum{conestrip}}{\metre}$ is out of reach of
+the
 blades: on a real lawn, the job of a string trimmer
 (Figure~\ref{fig:clearance}). Along a curved border the strip is wider, by
 the push of the next section.
@@ -278,18 +285,21 @@ the push of the next section.
       (0,2.2);
     \draw[thick] (0,0) -- (0,2.2);
     \node[above] at (-0.06,2.2) {outside};
-    \fill[red!30] (0,0) rectangle (0.13,0.5);
-    \fill[green!40] (0.13,0) rectangle (1.10,0.5);
+    \fill[red!30] (0,0) rectangle (\cnum{conestrip},0.5);
+    \fill[green!40] (\cnum{conestrip},0) rectangle (\cnum{conefar},0.5);
     \node at (0.62,0.25) {cut by the first headland pass, width $w$};
     % the mower's half width, the margin and the slack
-    \draw[thick, blue!70!black] (0.615,0.6) -- (0.615,2.2);
-    \node[above, blue!70!black] at (0.615,2.2) {$P$ on the first pass};
-    \draw[<->] (0.615,1.9) -- (0.10,1.9) node[midway, above] {$b_{\max}$};
-    \draw[<->] (0.10,1.4) -- (0.05,1.4) node[right=6pt] {$\varepsilon$};
-    \draw[<->] (0.05,1.0) -- (0,1.0) node[right=10pt] {$m$};
-    \draw[densely dotted] (0.10,0.6) -- (0.10,2.0) (0.05,0.6) -- (0.05,1.5);
-    \draw[<->] (0,-0.35) -- (0.615,-0.35) node[midway, below] {$c_1$};
-    \draw[<->] (0,0.75) -- (0.13,0.75);
+    \draw[thick, blue!70!black] (\cnum{cone},0.6) -- (\cnum{cone},2.2);
+    \node[above, blue!70!black] at (\cnum{cone},2.2) {$P$ on the first pass};
+    \draw[<->] (\cnum{cone},1.9) -- (\cnum{mgslack},1.9) node[midway, above]
+    {$b_{\max}$};
+    \draw[<->] (\cnum{mgslack},1.4) -- (\cnum{mgm},1.4) node[right=6pt]
+    {$\varepsilon$};
+    \draw[<->] (\cnum{mgm},1.0) -- (0,1.0) node[right=10pt] {$m$};
+    \draw[densely dotted] (\cnum{mgslack},0.6) -- (\cnum{mgslack},2.0)
+    (\cnum{mgm},0.6) -- (\cnum{mgm},1.5);
+    \draw[<->] (0,-0.35) -- (\cnum{cone},-0.35) node[midway, below] {$c_1$};
+    \draw[<->] (0,0.75) -- (\cnum{conestrip},0.75);
     \node[red!70!black, right] at (0.14,0.75) {$c_1 - w/2$: not cut};
     % zoom on the margin and the slack, next to the border
     \spy on (0.055,1.2) in node at (1.45,1.1);
@@ -490,7 +500,8 @@ than \SI{4}{\metre} from either corner.
   \centering
   \includegraphics[width=\textwidth]{figures/corner}
   \caption{The bottom-right corner of the rectangle for the first headland
-    pass ($c_1 = \SI{0.615}{\metre}$; dotted: the offset lines), with the
+    pass ($c_1 = \SI{\cnum{hlrectanglec}}{\metre}$; dotted: the offset lines),
+    with the
     mower drawn at four moments. Left: a plain arc at full lock; the front
     corner swings out of the lawn (red: poses in collision with the lawn
     shrunk by the safety margin). Right: what the planner does: a manoeuvre
@@ -504,7 +515,7 @@ than \SI{4}{\metre} from either corner.
 
 The main passes end where the mower must turn. A turn into the next pass
 sticks out by $a_{\mathrm{turn}}$ beyond the rear axle at the end of the pass
-(\SI{2.62}{\metre} for the fastest three-point turn of
+(\SI{\cnum{aturntwo}}{\metre} for the fastest three-point turn of
 Section~\ref{sec:nextpass}, including the front of the mower and the
 shift of $2d$ between the ends of two passes explained in
 Section~\ref{sec:shift}), so a pass
@@ -513,7 +524,7 @@ $d + r$ ahead of the rear axle on the axes of the two blades, so a depth of
 at least $a_{\mathrm{turn}} + m - (d + r)$ along the border is left for the
 headland. (Between and beside the blade axes the cut front is the edge of
 the blade circles, closer to the axle: $d + \sqrt{r^2 - y_1^2} =
-\SI{0.635}{\metre}$ ahead of it on the middle line for the default mower.
+\SI{\cnum{dfmid}}{\metre}$ ahead of it on the middle line for the default mower.
 The small cusps left there between the circles are cut, if at all, by the
 forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
 - 1)\lambda + w/2$ from the border.
@@ -550,23 +561,24 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
     \fill[pattern=north east lines, pattern color=black!40] (-0.12,0) rectangle
       (0,2.6);
     \draw[thick] (0,0) -- (0,2.6);
-    \fill[green!40] (0.13,1.6) rectangle (1.10,2.0);
-    \node at (0.615,1.8) {ring 1};
-    \fill[green!55] (1.05,1.1) rectangle (2.02,1.5);
-    \node at (1.535,1.3) {ring 2};
-    \fill[green!25] (1.867,0.4) rectangle (3.2,0.8);
+    \fill[green!40] (\cnum{conestrip},1.6) rectangle (\cnum{conefar},2.0);
+    \node at (\cnum{cone},1.8) {ring 1};
+    \fill[green!55] (\cnum{ringtwoin},1.1) rectangle (\cnum{hpreach},1.5);
+    \node at (\cnum{ringtwo},1.3) {ring 2};
+    \fill[green!25] (\cnum{hpdeckback},0.4) rectangle (3.2,0.8);
     \node at (2.95,0.6) {main passes};
-    \draw[densely dotted] (1.867,0) -- (1.867,0.9) (2.667,0) -- (2.667,0.9)
-      (2.02,1.0) -- (2.02,1.6);
+    \draw[densely dotted] (\cnum{hpdeckback},0) -- (\cnum{hpdeckback},0.9)
+    (\cnum{hpstop},0) -- (\cnum{hpstop},0.9)
+      (\cnum{hpreach},1.0) -- (\cnum{hpreach},1.6);
     % the mower at the end of a main pass, heading towards the border
-    \draw[->, very thick, blue!70!black] (3.2,0.2) -- (2.667,0.2);
-    \fill[blue!70!black] (2.667,0.2) circle (0.03);
-    \node[blue!70!black, above left=-1pt] at (2.667,0.2) {$P$};
-    \draw[<->] (0,-0.3) -- (2.667,-0.3)
+    \draw[->, very thick, blue!70!black] (3.2,0.2) -- (\cnum{hpstop},0.2);
+    \fill[blue!70!black] (\cnum{hpstop},0.2) circle (0.03);
+    \node[blue!70!black, above left=-1pt] at (\cnum{hpstop},0.2) {$P$};
+    \draw[<->] (0,-0.3) -- (\cnum{hpstop},-0.3)
       node[midway, below] {$a_{\mathrm{turn}} + m$};
-    \draw[<->] (1.867,-0.05) -- (2.667,-0.05)
+    \draw[<->] (\cnum{hpdeckback},-0.05) -- (\cnum{hpstop},-0.05)
       node[midway, above=-1pt, font=\footnotesize] {$d + r$};
-    \draw[<->] (0,2.3) -- (2.02,2.3)
+    \draw[<->] (0,2.3) -- (\cnum{hpreach},2.3)
       node[midway, above] {$c_1 + (n - 1)\lambda + w/2$};
   \end{tikzpicture}
   \caption{How many headland passes, in a cross-section at right angles to
@@ -574,17 +586,20 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
     rear axle at $a_{\mathrm{turn}} + m$ from the border, and its blades cut
     up to $d + r$ ahead of it on their axes. The headland rings must cut at
     least that
-    far: two rings reach $c_1 + \lambda + w/2 = \SI{2.02}{\metre}$, beyond the
-    \SI{1.87}{\metre} where the main passes stop cutting.}
+    far: two rings reach $c_1 + \lambda + w/2 = \SI{\cnum{hpreach}}{\metre}$,
+    beyond the \SI{\cnum{hpneed}}{\metre} where the main passes stop
+    cutting.}
   \label{fig:depth}
 \end{figure}
 
 \begin{example}{Two passes}{twopasses}
-  With $a_{\mathrm{turn}} = 2.617$, $m = 0.05$, $d + r = 0.80$,
-  $c_1 = 0.615$, $w/2 = 0.485$ and $\lambda = 0.92$:
+  With $a_{\mathrm{turn}} = \cnum{aturn}$, $m = \cnum{mgm}$, $d + r =
+  \cnum{dr}$, $c_1 = \cnum{cone}$, $w/2 = \cnum{mwhalf}$ and $\lambda =
+  \cnum{lambda}$:
   \[
-    n = 1 + \Bigl\lceil \frac{2.617 + 0.05 - 0.80 - 0.615 - 0.485}{0.92}
-      \Bigr\rceil = 1 + \lceil 0.834 \rceil = 2 .
+    n = 1 + \Bigl\lceil \frac{\cnum{aturn} + \cnum{mgm} - \cnum{dr} -
+      \cnum{cone} - \cnum{mwhalf}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil
+      \cnum{hpq} \rceil = \cnum{hpn} .
   \]
 \end{example}
 

@@ -485,7 +485,8 @@ goals.
   \includegraphics[width=0.76\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
     arrow) to six other poses (violet arrows), for the default mower
-    (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
+    (turning radius \SI{\cnum{flRtwo}}{\metre}, axes in metres). Blue:
+    forward, red:
     reverse; black triangles: cusps. The word above each panel gives each
     segment's letter and direction ($+$ forward, $-$ reverse).}
   \label{fig:rsexamples}
@@ -749,29 +750,33 @@ Every back-and-forth pattern meets the same manoeuvre: at the end of a pass
 heading east, go to the start of the next pass, one cutting width $w$ over
 minus a small overlap $o$ between neighbouring bands, heading west: the goal
 $(0, w - o, 180°)$ from $(0, 0, 0)$. For the default mower, with $o =
-\SI{5}{\centi\metre}$, $w - o = 0.97 - 0.05 = \SI{0.92}{\metre}$, with
-$\Rmin = \SI{1.4301}{\metre}$; in normalised coordinates,
-$(0,\; 0.92 / 1.4301,\; \pi) = (0, 0.6433, \pi)$.
+\SI{\cnum{ocm}}{\centi\metre}$, $w - o = \cnum{mw} - \cnum{om} =
+\SI{\cnum{sp}}{\metre}$, with $\Rmin = \SI{\cnum{flRfour}}{\metre}$; in
+normalised coordinates, $(0,\; \cnum{sp} / \cnum{flRfour},\; \pi) = (0,
+\cnum{spnorm}, \pi)$.
 
 The difficulty is that the next pass is too close. Turning round on a
 single circle, a half-turn at full lock, brings the mower back heading the
 other way on a line $2\Rmin$ to the side of where it started, the diameter
-of the circle ($\SI{2.86}{\metre}$ for the default mower). The next pass is
+of the circle ($\SI{\cnum{twoR}}{\metre}$ for the default mower). The next
+pass is
 only $w - o$ to the side, much less than $2\Rmin$. Driving
 forward only, the mower cannot simply turn round: it must first swing away
 from the next pass, then loop back, a ``bulb'' turn $RLR$ of
-\SI{9.35}{\metre} (Figure~\ref{fig:nextpass}, left). With reverse, it can
-make a three-point turn $L^+R^-L^+$ instead, only \SI{4.49}{\metre} long
+\SI{\cnum{bulblen}}{\metre} (Figure~\ref{fig:nextpass}, left). With
+reverse, it can make a three-point turn $L^+R^-L^+$ instead, only
+\SI{\cnum{rslen}}{\metre} long
 (Figure~\ref{fig:nextpass}, right).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
-    start of the next one, \SI{0.92}{\metre} to the left (violet arrow,
-    heading west), for the default mower. Left: the shortest forward-only
-    path, a bulb turn $RLR$ of \SI{9.35}{\metre}. Right: the shortest path
-    with reverse, a three-point turn $L^+R^-L^+$ of \SI{4.49}{\metre}; the
+    start of the next one, \SI{\cnum{sp}}{\metre} to the left (violet
+    arrow, heading west), for the default mower. Left: the shortest
+    forward-only path, a bulb turn $RLR$ of \SI{\cnum{bulblen}}{\metre}.
+    Right: the shortest path with reverse, a three-point turn $L^+R^-L^+$
+    of \SI{\cnum{rslen}}{\metre}; the
     mower is drawn at its two cusps (black triangles). Blue: forward, red:
     reverse. Above each panel: the word, its length and its time with the
     default speeds of Definition~\ref{def:time}.}
@@ -798,23 +803,27 @@ estimates the time of a path with a simple model:
 \end{definition}
 
 The four values are parameters of the mower; for the default mower,
-$v_{\mathrm{mow}} = \SI{1.2}{\metre\per\second}$,
-$v_{\mathrm{turn}} = \SI{0.7}{\metre\per\second}$,
-$v_{\mathrm{rev}} = \SI{0.6}{\metre\per\second}$ and
-$t_{\mathrm{shift}} = \SI{2}{\second}$.
+$v_{\mathrm{mow}} = \SI{\cnum{mvmow}}{\metre\per\second}$,
+$v_{\mathrm{turn}} = \SI{\cnum{mvturn}}{\metre\per\second}$,
+$v_{\mathrm{rev}} = \SI{\cnum{mvrev}}{\metre\per\second}$ and
+$t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$.
 
 \begin{example}{Bulb turn or three-point turn?}{threepoint}
-  The bulb turn $R^+L^+R^+$ has arcs of \SI{1.2140}{\metre},
-  \SI{6.9208}{\metre} and \SI{1.2140}{\metre}, all forward on arcs:
+  The bulb turn $R^+L^+R^+$ has arcs of \SI{\cnum{bulbone}}{\metre},
+  \SI{\cnum{bulbtwo}}{\metre} and \SI{\cnum{bulbone}}{\metre}, all forward
+  on arcs:
   \[
-    t = \frac{1.2140 + 6.9208 + 1.2140}{0.7} = \frac{9.3488}{0.7}
-    = \SI{13.36}{\second}.
+    t = \frac{\cnum{bulbone} + \cnum{bulbtwo} + \cnum{bulbone}}{\cnum{mvturn}}
+    = \frac{\cnum{bulbsum}}{\cnum{mvturn}} = \SI{\cnum{bulbtime}}{\second}.
   \]
   The three-point turn $L^+R^-L^+$ has two forward arcs of
-  \SI{1.7515}{\metre}, a reverse arc of \SI{0.9897}{\metre} and two cusps:
+  \SI{\cnum{tpfwd}}{\metre}, a reverse arc of \SI{\cnum{tprev}}{\metre} and
+  \cnum{tpcusps} cusps:
   \[
-    t = \frac{1.7515 + 1.7515}{0.7} + \frac{0.9897}{0.6} + 2 \times 2
-    = 5.004 + 1.650 + 4 = \SI{10.65}{\second}.
+    t = \frac{\cnum{tpfwd} + \cnum{tpfwd}}{\cnum{mvturn}} +
+      \frac{\cnum{tprev}}{\cnum{mvrev}} + \cnum{tpcusps} \times \cnum{mtshift}
+    = \cnum{tpfwdtime} + \cnum{tprevtime} + \cnum{tpshift} =
+      \SI{\cnum{tptime}}{\second}.
   \]
   Even with two stops, the three-point turn is faster, and it needs much
   less room: in the bulb turn, the rear axle goes
@@ -823,9 +832,10 @@ $t_{\mathrm{shift}} = \SI{2}{\second}$.
 \end{example}
 
 The three-point turn of Example~\ref{ex:threepoint}, into the next pass,
-from $(0, 0, 0)$ to $(0, \SI{0.92}{\metre}, 180°)$, is not the only
-shortest path for that turn: four Reeds--Shepp words have the same length,
-\SI{4.49}{\metre}, but different times (Figure~\ref{fig:ties}).
+from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$, is not the only
+shortest path for that turn: \cnum{rsties} Reeds--Shepp words have the same
+length,
+\SI{\cnum{rslen}}{\metre}, but different times (Figure~\ref{fig:ties}).
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.6\textwidth}
@@ -833,9 +843,11 @@ shortest path for that turn: four Reeds--Shepp words have the same length,
   \includegraphics[width=\textwidth]{figures/ties}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.37\textwidth}
-  \caption{The four shortest Reeds--Shepp paths for the turn into the next
-    pass, from $(0, 0, 0)$ to $(0, \SI{0.92}{\metre}, 180°)$
-    (Figure~\ref{fig:nextpass}, right): all are \SI{4.49}{\metre} long, but
+  \caption{The \cnum{rsties} shortest Reeds--Shepp paths for the turn into the
+  next
+    pass, from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$
+    (Figure~\ref{fig:nextpass}, right): all are \SI{\cnum{rslen}}{\metre}
+    long, but
     they take
     different times, because they reverse over different distances. Above
     each panel: the word, its length and its time with the speeds of
@@ -864,7 +876,7 @@ candidates), but it is the right choice among them.
   \code{reeds\_shepp\_words} (Proposition~\ref{prop:symmetries}),
   \code{candidates} (each word is driven to check it reaches the goal),
   \code{shortest}, \code{fastest} and \code{path\_time}
-  (Definition~\ref{def:time}). \code{python -m mowersim path 0 0.92 180
+  (Definition~\ref{def:time}). \code{python -m mowersim path 0 \cnum{sp} 180
   -{}-compare} prints the lengths and times of
   Example~\ref{ex:threepoint}, rounded.
 \end{incode}

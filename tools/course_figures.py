@@ -47,7 +47,11 @@ _GROUP = ["misc"]
 
 def put(key: str, value, fmt: str = "{:.2f}") -> None:
     r"""Record a number for the text: ``\cnum{key}`` prints it."""
-    NUMS.setdefault(_GROUP[0], {})[key] = value if isinstance(value, str) else fmt.format(value)
+    text = value if isinstance(value, str) else fmt.format(value)
+    old = NUMS.setdefault(_GROUP[0], {}).get(key)
+    if old is not None and old != text:
+        print(f"warning: {key} = {old}, now {text}", file=sys.stderr)
+    NUMS[_GROUP[0]][key] = text
 
 
 def save_numbers(group: str) -> None:
@@ -385,10 +389,11 @@ def fig_corner():
     from mowersim.planning.headland import corner_path, unit
     lawn = example_lawns()["rectangle"]
     ck = Checker(lawn, M, 0.05)
-    c1 = 0.615
+    c1 = lateral_half_width(M) + 0.05 + 0.05        # margin and the usual slack
     V = np.array([20 - c1, c1])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
-    cases = ((0.0, M.min_radius, 2 * M.min_radius, "no shift: Δy = 0, ρ = 1.43 m"),
+    cases = ((0.0, M.min_radius, 2 * M.min_radius,
+              f"no shift: Δy = 0, ρ = {M.min_radius:.2f} m"),
              None)
     # the solution the planner finds
     from mowersim.planning.headland import Vertex, solve_corner, solve_corner_shift
@@ -528,7 +533,7 @@ def fig_turn_times():
     axes[1].plot(j, ah, "s-", color="#1565c0", ms=3.5, label="with reverse (Reeds–Shepp)")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$: reach beyond the axle (m)")
     for ax in axes:
-        ax.set_xlabel("jump (passes of s = 0.92 m)")
+        ax.set_xlabel(f"jump (passes of s = {s:.2f} m)")
         ax.set_xticks(j)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)
@@ -915,6 +920,13 @@ def fig_clothoid():
         a, b = Pose(0, 0, 0), Pose(2 * d, jump * sp, math.pi)
         raw = fastest_turn(M, jump * sp)
         smo = fastest_turn(M, jump * sp, smooth=True)
+        if jump == 4:                               # the first arc at full lock
+            full = [abs(abs(g.curvature) - M.max_curvature) < 1e-9 for g in smo]
+            i = full.index(True)
+            k = i
+            while k < len(smo) and full[k]:
+                k += 1
+            put("clfulllock", 100 * sum(g.length for g in smo[i:k]), "{:.0f}")
         ax = axes[0, col]
         sm = Trajectory(a, raw).sample(0.02)
         ax.plot(sm.x, sm.y, color="0.55", lw=1.2, ls="--", label="arcs and lines")
@@ -965,11 +977,14 @@ def fig_smooth_turns():
                           turn_ahead(M, (jf + 1) * sp, smooth=True)), "{:.3f}")
     for key in ("3p", "fwd"):                       # example 10.5: the headland passes
         a = float(NUMS[_GROUP[0]][f"smahead{key}"])
-        put(f"smhl{key}", 1 + math.ceil((a + 0.05 - 1.90) / 0.92), "{:d}")
+        c1 = lateral_half_width(M) + 0.05 + 0.05
+        put(f"smhl{key}", 1 + math.ceil((a + 0.05 - round(M.deck_offset + M.blade_radius + c1
+                                                     + M.cutting_width / 2, 2))
+                                        / round(sp, 2)), "{:d}")
     axes[0].set_ylabel("time of the fastest turn (s)")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$ (m)")
     for ax in axes:
-        ax.set_xlabel("jump (passes of s = 0.92 m)")
+        ax.set_xlabel(f"jump (passes of s = {sp:.2f} m)")
         ax.set_xticks(j)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)
@@ -1166,7 +1181,8 @@ def _follow_table(name="rectangle"):
     from scipy.stats import norm
     for p in (2, 5):                                # example 11.4: the gaps
         s = float(NUMS[_GROUP[0]][f"folfb{p}rms"])
-        z = 5 / (math.sqrt(2) * s)
+        from course_numbers import OVERLAP
+        z = 100 * OVERLAP / (math.sqrt(2) * s)
         put(f"gapzfb{p}", z)
         put(f"gappfb{p}", 100 * norm.cdf(-z), "{:.0f}")
         put(f"overlapfb{p}", math.sqrt(2) * norm.ppf(0.99) * s, "{:.1f}" if p == 2 else "{:.0f}")
@@ -1285,7 +1301,7 @@ def fig_search_plans():
 
 # ------------------------------------------------------------ chapter 3 (bis)
 
-def linkage_angle(delta_l, L=1.2, K=0.6, arm=0.15):
+def linkage_angle(delta_l, L, K, arm):
     """Right wheel angle of a steering trapezoid whose arms point at the middle
     of the rear axle, when the left wheel is turned by delta_l (radians): the
     tie rod keeps its length (a four-bar linkage). K: distance between the
@@ -1303,7 +1319,8 @@ def linkage_angle(delta_l, L=1.2, K=0.6, arm=0.15):
 
 def fig_linkage():
     """Top view of a steering trapezoid, straight and in a left turn."""
-    L, T, K, arm = 1.2, 0.8, 0.6, 0.15
+    from course_numbers import LINK_ARM, LINK_K
+    L, T, K, arm = M.wheelbase, M.track, LINK_K, LINK_ARM
     kl, kr = np.array([L, K / 2]), np.array([L, -K / 2])
     bl, br = math.atan2(-K / 2, -L), math.atan2(K / 2, -L)
     hub = (T - K) / 2                       # kingpin to wheel centre
@@ -1697,7 +1714,6 @@ def numbers_lawn():
     N = 400
     counts = [disc((i + 0.5) / N, (j + 0.5) / N, 0.0) for i in range(N) for j in range(N)]
     put("discmin", min(counts), "{:d}")
-    put("discmean", math.pi * r * r, "{:.1f}")
     # the two discs of the deck (centres c apart, across the heading phi)
     c = (M.blade_lateral[0] - M.blade_lateral[1]) / 2 / h
 
@@ -1717,7 +1733,14 @@ def numbers_lawn():
     put("deckothermax", max(other), "{:d}")
 
 
+def numbers_defaults():
+    """The numbers of the worked examples, from the default mower."""
+    import course_numbers
+    course_numbers.compute(M, put)
+
+
 FIGURES = {
+    "defaults": [numbers_defaults],
     "ch2-5": [fig_lawns, fig_raster, fig_turning_circle, fig_effective_width, fig_next_pass,
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
               fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room,

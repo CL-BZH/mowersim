@@ -21,11 +21,12 @@ turn for little grass.
 
 To measure the difference, the code draws random convex cells (four to
 seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
-surrounds each with a border of \SI{2.02}{\metre} (the depth of two headland
+surrounds each with a border of \SI{\cnum{learnborder}}{\metre} (the depth of
+two headland
 passes, so that the turns have the room they would have inside a lawn),
 picks a candidate direction, and plans the cell with the planner of
 Chapter~\ref{ch:swaths}: the lateral order of the passes, the first pass
-driven forward from its start, a margin of \SI{5}{\centi\metre} (cells
+driven forward from its start, a margin of \SI{\cnum{mgcm}}{\centi\metre} (cells
 where a turn cannot be planned are drawn again;
 Figure~\ref{fig:randomcells}). The random draws start from fixed seeds, so
 the numbers below can be reproduced.
@@ -34,7 +35,8 @@ the numbers below can be reproduced.
   \centering
   \includegraphics[width=\textwidth]{figures/random_cells}
   \caption{Four of the random convex cells (green) with their border of
-    \SI{2.02}{\metre} (grey) and their swaths (blue) in a candidate
+    \SI{\cnum{learnborder}}{\metre} (grey) and their swaths (blue) in a
+    candidate
     direction; above each, some of the features used below.}
   \label{fig:randomcells}
 \end{figure}
@@ -137,7 +139,8 @@ the test cells (\SI{\cnum{lrnmodmax}}{\percent} at most), against
 what the estimate misses. It keeps the estimate almost unchanged,
 \SI{\cnum{lrnw1}}{\second} per pass and \SI{\cnum{lrnw2}}{\second} per
 metre of pass ($\beta_1$ and $\beta_2$, against
-\SI{\cnum{lrnturn}}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per
+\SI{\cnum{lrnturn}}{\second} per turn and $1/\cnum{mvmow} =
+\SI{\cnum{permetre}}{\second}$ per
 metre in the estimate), and adds about \SI{\cnum{lrnw3}}{\second} per metre
 that the ends of the passes jump from one pass to the next ($\beta_3$), and
 \SI{\cnum{lrnwcell}}{\second} per cell (its constant $\beta_0 =

@@ -212,25 +212,27 @@ tractor-style ride-on mower:
   \toprule
   symbol & meaning & default \\
   \midrule
-  $L$ & wheelbase (rear axle to front axle) & \SI{1.20}{\metre} \\
-  $T$ & track (distance between left and right wheels) & \SI{0.80}{\metre} \\
+  $L$ & wheelbase (rear axle to front axle) & \SI{\cnum{mL}}{\metre} \\
+  $T$ & track (distance between left and right wheels) &
+    \SI{\cnum{mT}}{\metre} \\
   $\delta_{\max}$ & largest steering angle (virtual front wheel) &
-    \SI{40}{\degree} \\
+    \SI{\cnum{mdmax}}{\degree} \\
   $d$ & deck offset (rear axle to the centre of the deck) &
-    \SI{0.55}{\metre} \\
-  $r$ & radius of the circle swept by a blade tip & \SI{0.25}{\metre} \\
+    \SI{\cnum{md}}{\metre} \\
+  $r$ & radius of the circle swept by a blade tip & \SI{\cnum{mr}}{\metre}
+    \\
   $y_1, y_2$ & lateral positions of the blade centres &
-    $\pm\SI{0.235}{\metre}$ \\
+    $\pm\SI{\cnum{my}}{\metre}$ \\
   $c$ & distance between the blade centres, $y_1 - y_2$ &
-    \SI{0.47}{\metre} \\
-  $w$ & cutting width, $y_1 - y_2 + 2r$ & \SI{0.97}{\metre} \\
+    \SI{\cnum{mc}}{\metre} \\
+  $w$ & cutting width, $y_1 - y_2 + 2r$ & \SI{\cnum{mw}}{\metre} \\
   $L_{\mathrm{rear}}$ & overhang of the body behind the rear axle &
-    \SI{0.45}{\metre} \\
+    \SI{\cnum{mrear}}{\metre} \\
   $L_{\mathrm{front}}$ & overhang of the body ahead of the front axle &
-    \SI{0.35}{\metre} \\
-  $W_{\mathrm{body}}$ & width of the body & \SI{0.95}{\metre} \\
+    \SI{\cnum{mfront}}{\metre} \\
+  $W_{\mathrm{body}}$ & width of the body & \SI{\cnum{mbody}}{\metre} \\
   $m_{\mathrm{deck}}$ & margin of the deck housing beyond the blade circles
-    & \SI{0.03}{\metre} \\
+    & \SI{\cnum{mdeck}}{\metre} \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -254,7 +256,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 
 \begin{figure}[H]
   \centering
-  \def\L{1.2}\def\T{0.8}\def\d{30}
+  \def\L{\cnum{mLone}}\def\T{\cnum{mTone}}\def\d{30}
   \pgfmathsetmacro{\R}{\L/tan(\d)}
   \pgfmathsetmacro{\dl}{atan(\L/(\R-\T/2))}
   \pgfmathsetmacro{\dr}{atan(\L/(\R+\T/2))}
@@ -546,7 +548,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
     % a left turn of radius R = 2 about C, track T = 0.8; the arrows have
     % the lengths 0.8 (R - T/2) / R, 0.8 and 0.8 (R + T/2) / R
-    \def\R{2.0}\def\T{0.8}
+    \def\R{2.0}\def\T{\cnum{mTone}}
     \coordinate (C) at (0,0);
     % the rear axle, on the radius below C, the mower heading to the right
     \draw[black!50] (0,-\R-\T/2) -- (0,-\R+\T/2);
@@ -609,7 +611,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \begin{minipage}[c]{0.47\textwidth}
     \centering
     \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
-      \def\L{1.2}\def\R{2.078}
+      \def\L{\cnum{mLone}}\def\R{\cnum{Rthirty}}
       \coordinate (P) at (0,0);
       \coordinate (F) at (\L,0);
       \coordinate (C) at (0,\R);
@@ -759,7 +761,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
-    \def\L{1.2}
+    \def\L{\cnum{mLone}}
     % the line of the rear axle, extended to the left
     \draw[black!35] (-5.0,0) -- (1.7,0);
     \node[black!50, anchor=south east] at (1.7,0.02) {rear axle line};
@@ -803,8 +805,8 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.8, >=Stealth, font=\small]
-    \def\L{1.2}
-    \def\T{0.8}
+    \def\L{\cnum{mLone}}
+    \def\T{\cnum{mTone}}
     \pgfmathsetmacro{\R}{\L/tan(40)}
     \coordinate (P) at (0,0);
     \coordinate (C) at (0,\R);
@@ -897,7 +899,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     \end{scope}
   \end{tikzpicture}
   \caption{Left: the bicycle model of Figure~\ref{fig:bicycle} at full
-    lock ($\delta = 40°$). The rear
+    lock ($\delta = \cnum{mdmax}°$). The rear
     wheel rolls along the body, so the centre of rotation $C$ is on the line
     of the rear axle; the front wheel rolls along its own direction, so $C$
     is also on the perpendicular to it through $F$. The angle at $C$ between
@@ -910,8 +912,8 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     the end of the rear axle on its side form a right
     triangle with legs $R \mp T/2$ and $L$; its angle at $C$ equals the
     steering angle of the wheel, so $\tan\delta_\ell = L/(R - T/2)$ and
-    $\tan\delta_r = L/(R + T/2)$: here $\delta_\ell = 49.4°$ and
-    $\delta_r = 33.3°$ (Example~\ref{ex:fulllock}).}
+    $\tan\delta_r = L/(R + T/2)$: here $\delta_\ell = \cnum{fldl}°$ and
+    $\delta_r = \cnum{fldr}°$ (Example~\ref{ex:fulllock}).}
   \label{fig:icr}
 \end{figure}
 
@@ -1013,23 +1015,26 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 \end{proof}
 
 \begin{example}{Full lock}{fulllock}
-  With $L = \SI{1.20}{\metre}$ and $\delta_{\max} = 40°$, the
-  \emph{minimum turning radius} of $P$ is
+  With $L = \SI{\cnum{mL}}{\metre}$ and $\delta_{\max} = \cnum{mdmax}°$,
+  the \emph{minimum turning radius} of $P$ is
   \[
-    \Rmin = \frac{L}{\tan\delta_{\max}} = \frac{1.20}{\tan 40°}
-    = \frac{1.20}{0.8391} = \SI{1.430}{\metre},
-    \qquad \kmax = \frac1{\Rmin} = \SI{0.6992}{\per\metre}.
+    \Rmin = \frac{L}{\tan\delta_{\max}} = \frac{\cnum{mL}}{\tan \cnum{mdmax}°}
+    = \frac{\cnum{mL}}{\cnum{flTan}} = \SI{\cnum{flR}}{\metre},
+    \qquad \kmax = \frac1{\Rmin} = \SI{\cnum{flk}}{\per\metre}.
   \]
-  With $T = \SI{0.80}{\metre}$, the real front wheels are then at
+  With $T = \SI{\cnum{mT}}{\metre}$, the real front wheels are then at
   \[
-    \delta_\ell = \arctan\frac{1.20}{1.430 - 0.40} = 49.4°,
+    \delta_\ell = \arctan\frac{\cnum{mL}}{\cnum{flR} - \cnum{mThalf}}
+      = \cnum{fldl}°,
     \qquad
-    \delta_r = \arctan\frac{1.20}{1.430 + 0.40} = 33.3°
+    \delta_r = \arctan\frac{\cnum{mL}}{\cnum{flR} + \cnum{mThalf}}
+      = \cnum{fldr}°
   \]
   (Figure~\ref{fig:icr}, right), taking the pivots at the wheel centres;
-  with pivots \SI{0.60}{\metre} apart (the kingpins of
-  Figure~\ref{fig:linkage}), they would be $46.7°$ and $34.7°$. The bicycle
-  model's $40°$ lies between the two.
+  with pivots \SI{\cnum{lkK}}{\metre} apart (the kingpins of
+  Figure~\ref{fig:linkage}), they would be $\cnum{flKdl}°$ and
+  $\cnum{flKdr}°$. The bicycle model's $\cnum{mdmax}°$ lies between the
+  two.
 \end{example}
 
 The front wheels are therefore not parallel in a turn, and a steering is
@@ -1047,10 +1052,12 @@ slightly instead of sliding.
 
 A classic rule for the trapezoid, with the tie rod behind the front axle, is
 to aim both steering arms at the middle of the rear axle
-(Figure~\ref{fig:linkage}). With kingpins \SI{0.60}{\metre} apart and arms
-of \SI{15}{\centi\metre}, the linkage then gives the outer wheel $9.5°$,
-$18.1°$, $25.6°$ and $31.8°$ when the inner wheel is at $10°$, $20°$, $30°$
-and $40°$, against $9.2°$, $17.1°$, $24.1°$ and $30.6°$ for exact Ackermann
+(Figure~\ref{fig:linkage}). With kingpins \SI{\cnum{lkK}}{\metre} apart and
+arms of \SI{\cnum{lkarm}}{\centi\metre}, the linkage then gives the outer
+wheel $\cnum{lkout10}°$, $\cnum{lkout20}°$, $\cnum{lkout30}°$ and
+$\cnum{lkout40}°$ when the inner wheel is at $10°$, $20°$, $30°$ and $40°$,
+against $\cnum{lkack10}°$, $\cnum{lkack20}°$, $\cnum{lkack30}°$ and
+$\cnum{lkack40}°$ for exact Ackermann
 steering (the angles turn about the kingpins, so $T$ in
 Proposition~\ref{prop:cotmean} is then the distance between them). When the
 tie rod is in front of the axle, the arms point forwards and outwards
@@ -1063,15 +1070,16 @@ more.
   \centering
   \includegraphics[width=\textwidth]{figures/linkage}
   \caption{A steering trapezoid seen from above, to scale (wheelbase
-    \SI{1.20}{\metre}, kingpins \SI{0.60}{\metre} apart, arms of
-    \SI{15}{\centi\metre}). Each front wheel turns about its kingpin (black
+    \SI{\cnum{mL}}{\metre}, kingpins \SI{\cnum{lkK}}{\metre} apart, arms of
+    \SI{\cnum{lkarm}}{\centi\metre}). Each front wheel turns about its kingpin
+    (black
     dot); the steering arms (blue) turn with the wheels, and the tie rod
     (red) joins their ends. Left: driving straight, the arms aim at the
     middle $P$ of the rear axle (dashed), so the arms, the tie rod and the
     axle form a trapezoid. Right: turning left with the inner wheel at
-    $30°$, the trapezoid deforms and the outer wheel turns only $25.6°$;
-    the green dashed outline is the outer wheel at the exact Ackermann
-    angle, $24.1°$.}
+    $30°$, the trapezoid deforms and the outer wheel turns only
+    $\cnum{lkout30}°$; the green dashed outline is the outer wheel at the
+    exact Ackermann angle, $\cnum{lkack30}°$.}
   \label{fig:linkage}
 \end{figure}
 
@@ -1090,11 +1098,13 @@ more.
   $R/L$, and their difference is $T/L$.
 \end{proof}
 
-With the values of Example~\ref{ex:fulllock} ($T = \SI{0.80}{\metre}$), the
-mean is $(\cot 49.4° + \cot 33.3°)/2 = (0.857 + 1.522)/2 = 1.190$ and
-$\arctan(1/1.190) = 40.0°$: the mean is $R/L = 1.430/1.20 = 1.192$, which does
-not depend on the track. The track appears only in the difference,
-$1.522 - 0.857 = 0.665$, against $T/L = 0.80/1.20 = 0.667$ (the small
+With the values of Example~\ref{ex:fulllock} ($T = \SI{\cnum{mT}}{\metre}$),
+the mean is $(\cot \cnum{fldl}° + \cot \cnum{fldr}°)/2 = (\cnum{cmcl} +
+\cnum{cmcr})/2 = \cnum{cmmean}$ and $\arctan(1/\cnum{cmmean}) =
+\cnum{cmdelta}°$: the mean is $R/L = \cnum{flR}/\cnum{mL} = \cnum{cmRL}$,
+which does not depend on the track. The track appears only in the
+difference, $\cnum{cmcr} - \cnum{cmcl} = \cnum{cmdiff}$, against $T/L =
+\cnum{mT}/\cnum{mL} = \cnum{cmTL}$ (the small
 differences come from rounding the angles). On the machine,
 a sensor measures the angle of one wheel (or of the steering column, which
 sets both); for exact Ackermann steering, the second relation gives the
@@ -1104,16 +1114,19 @@ that the planner and the controller use.
 A real steering linkage, such as the trapezoid of Figure~\ref{fig:linkage},
 only approximates Ackermann steering: its two wheels do not quite satisfy
 the second relation. In the example above, with kingpins
-\SI{0.60}{\metre} apart, the inner wheel at $30°$ puts the outer one at
-$25.6°$, not $24.1°$, so that $\cot 25.6° - \cot 30° = 2.087 - 1.732 =
-0.355$ instead of $T/L = 0.60/1.20 = 0.500$. The two wheels then turn about
+\SI{\cnum{lkK}}{\metre} apart, the inner wheel at $30°$ puts the outer one
+at $\cnum{lkout30}°$, not $\cnum{lkack30}°$, so that $\cot \cnum{lkout30}° -
+\cot 30° = \cnum{lkcout} - \cnum{lkc30} = \cnum{lkcdiff}$ instead of $T/L =
+\cnum{lkK}/\cnum{mL} = \cnum{lkKL}$. The two wheels then turn about
 slightly different centres, and the angle $\delta$ of the bicycle model is
 no longer defined exactly. Two estimates are natural. Measuring both wheel
-angles and taking the mean of their cotangents gives $\cot\delta = (1.732
-+ 2.087)/2 = 1.910$, so $\delta = 27.6°$, between the two centres. Measuring
-the inner wheel alone and using both relations as if the steering were
-exact gives $\cot\delta = \cot 30° + T/(2L) = 1.732 + 0.250 = 1.982$, so
-$\delta = 26.8°$. The surest is to calibrate: drive a circle at a given
+angles and taking the mean of their cotangents gives $\cot\delta =
+(\cnum{lkc30} + \cnum{lkcout})/2 = \cnum{lkmean}$, so $\delta =
+\cnum{lkmeandelta}°$, between the two centres. Measuring the inner wheel
+alone and using both relations as if the steering were exact gives
+$\cot\delta = \cot 30° + T/(2L) = \cnum{lkc30} + \cnum{lkhalfKL} =
+\cnum{lkexact}$, so $\delta = \cnum{lkexactdelta}°$. The surest is to
+calibrate: drive a circle at a given
 setting of the steering, measure its radius $R$ (Appendix~\ref{ch:appendix}),
 and set $\delta = \arctan(L/R)$.
 
@@ -1138,11 +1151,11 @@ can be computed exactly.
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.4, >=Stealth, font=\small]
-    \def\R{1.4301}\def\t{40.06}
+    \def\R{\cnum{flRfour}}\def\t{\cnum{omdegtwo}}
     \coordinate (C) at (0,\R);
     \coordinate (P0) at (0,0);
-    \coordinate (P1) at (0.920,0.336);
-    \coordinate (P2) at (-0.920,0.336);
+    \coordinate (P1) at (\cnum{omx},\cnum{omy});
+    \coordinate (P2) at (-\cnum{omx},\cnum{omy});
     \draw[->] (-1.4,0) -- (1.5,0) node[below] {$x$};
     \draw[->] (0,-0.25) -- (0,1.75) node[left] {$y$};
     \draw[black!25] (C) ++(-150:\R) arc[start angle=-150, end angle=-30,
@@ -1162,14 +1175,14 @@ can be computed exactly.
     \draw[->, very thick, blue!70!black] (P0) -- ++(0:0.45)
       node[below] {$\theta_0 = 0$};
     \draw[->, very thick, blue!70!black] (P1) -- ++(\t:0.45)
-      node[right] {$\theta = 40.1°$};
+      node[right] {$\theta = \cnum{omdeg}°$};
     \draw[->, very thick, blue!70!black] (P2) -- ++(-\t:0.45);
-    \node[blue!70!black, left] at (P2) {$\theta = -40.1°$};
+    \node[blue!70!black, left] at (P2) {$\theta = -\cnum{omdeg}°$};
     % offsets of P1
-    \draw[densely dashed, red!70!black] (P1) -- (0.920,0)
-      node[below] {$0.920$};
-    \draw[densely dashed, red!70!black] (P1) -- (0,0.336)
-      node[left] {$0.336$};
+    \draw[densely dashed, red!70!black] (P1) -- (\cnum{omx},0)
+      node[below] {$\cnum{omx}$};
+    \draw[densely dashed, red!70!black] (P1) -- (0,\cnum{omy})
+      node[left] {$\cnum{omy}$};
     \fill (C) circle (0.025) node[above right] {$C$};
     \fill (P0) circle (0.025) node[below left] {$P_0$};
     \fill (P1) circle (0.025) node[above=1pt] {$P(1)$};
@@ -1177,14 +1190,15 @@ can be computed exactly.
   \end{tikzpicture}
   \caption{Motion at constant curvature, drawn for Example~\ref{ex:onemetre}:
     from $P_0 = (0, 0)$ with $\theta_0 = 0$, at full lock to the left
-    ($\kappa = \SI{0.6992}{\per\metre}$). $P$ stays on the circle of radius
+    ($\kappa = \SI{\cnum{flk}}{\per\metre}$). $P$ stays on the circle of radius
     $1/\kappa$ about $C = P_0 + \bn_0/\kappa$, where $\bn_0 = (-\sin\theta_0,
     \cos\theta_0)$ is the unit vector to the left at the start, here
-    $C = (0, 1.43)$; driving the
+    $C = (0, \cnum{flRtwo})$; driving the
     distance $s$ turns the heading, and the radius $CP$, by $\kappa s$.
-    Forward one metre (green), $P$ reaches $(0.920, 0.336)$ with
-    $\theta = 40.1°$; in reverse one metre (orange, dashed), it reaches
-    $(-0.920, 0.336)$ with $\theta = -40.1°$. In general
+    Forward one metre (green), $P$ reaches $(\cnum{omx}, \cnum{omy})$ with
+    $\theta = \cnum{omdeg}°$; in reverse one metre (orange, dashed), it
+    reaches $(-\cnum{omx}, \cnum{omy})$ with $\theta = -\cnum{omdeg}°$. In
+    general
     $P(s) = C + \frac1\kappa(\sin\theta(s), -\cos\theta(s))$; subtracting
     the same expression at $s = 0$ gives the formulas of
     Proposition~\ref{prop:arc}.}
@@ -1213,18 +1227,20 @@ can be computed exactly.
 \end{proof}
 
 \begin{example}{One metre at full lock}{onemetre}
-  From $(0, 0, 0)$, one metre forward at $\kappa = \SI{0.6992}{\per\metre}$
-  (full lock to the left) gives
+  From $(0, 0, 0)$, one metre forward at $\kappa =
+  \SI{\cnum{flk}}{\per\metre}$ (full lock to the left) gives
   \begin{align*}
-    \theta &= \kappa s = 0.6992 \times 1 = \SI{0.6992}{\radian}
-      \;(40.1°\text{, close to } \delta_{\max} \text{ by coincidence}), \\
-    x &= \frac{\sin\theta - \sin 0}{\kappa} = \frac{0.6436}{0.6992}
-      = \SI{0.920}{\metre}, \qquad
-    y = -\frac{\cos\theta - \cos 0}{\kappa} = \frac{1 - 0.7653}{0.6992}
-      = \SI{0.336}{\metre}.
+    \theta &= \kappa s = \cnum{flk} \times 1 = \SI{\cnum{flk}}{\radian}
+      \;(\cnum{omdeg}°), \\
+    x &= \frac{\sin\theta - \sin 0}{\kappa} = \frac{\cnum{omsin}}{\cnum{flk}}
+      = \SI{\cnum{omx}}{\metre}, \qquad
+    y = -\frac{\cos\theta - \cos 0}{\kappa} = \frac{1 -
+    \cnum{omcos}}{\cnum{flk}}
+      = \SI{\cnum{omy}}{\metre}.
   \end{align*}
   One metre in reverse with the same steering ($s = -1$) gives
-  $\theta = -0.6992$ ($-40.1°$), $x = -0.920$, $y = 0.336$: backing up with
+  $\theta = -\cnum{flk}$ ($-\cnum{omdeg}°$), $x = -\cnum{omx}$, $y =
+  \cnum{omy}$: backing up with
   the wheels turned left, the mower goes back towards the left while its
   nose swings to the right.
 \end{example}
@@ -1259,7 +1275,7 @@ $P$: each point of the mower moves on its own circle around $C$
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
-    \def\R{1.4301}\def\d{0.55}\def\y{0.235}\def\r{0.25}
+    \def\R{\cnum{flRfour}}\def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
     \coordinate (C) at (0,\R);
     % the annulus swept by the blades, between rho_in and rho_out
     \fill[green!15, even odd rule] (C) ++(-125:2.0036)
@@ -1323,8 +1339,9 @@ $P$: each point of the mower moves on its own circle around $C$
   ahead of the rear axle by more than their radius, $d > r$: $C$ is on the
   line of the rear axle, $a = 0$ in the coordinates $(a, b)$ of the mower
   frame, and the centre of a blade at $a = d$, so
-  $\rho_i \ge d > r$. For the default mower, $d = \SI{0.55}{\metre}$ and
-  $r = \SI{0.25}{\metre}$. The union of overlapping annuli is the annulus
+  $\rho_i \ge d > r$. For the default mower, $d = \SI{\cnum{md}}{\metre}$
+  and $r = \SI{\cnum{mr}}{\metre}$. The union of overlapping annuli is the
+  annulus
   from the smallest inner radius to the largest outer one.
 \end{proof}
 
@@ -1335,24 +1352,26 @@ axle by more than the blade radius ($d > r$) cannot: its centre of rotation
 is on the line of the rear axle, so $\rho_i \ge d > r$.
 
 \begin{example}{The uncut circle at full lock}{uncut}
-  With $R = \SI{1.4301}{\metre}$, $d = \SI{0.55}{\metre}$, blade centres at
-  $y = \pm\SI{0.235}{\metre}$ and $r = \SI{0.25}{\metre}$:
+  With $R = \SI{\cnum{flRfour}}{\metre}$, $d = \SI{\cnum{md}}{\metre}$,
+  blade centres at $y = \pm\SI{\cnum{my}}{\metre}$ and $r =
+  \SI{\cnum{mr}}{\metre}$:
   \begin{align*}
-    \rho_1 &= \sqrt{0.55^2 + (1.4301 - 0.235)^2}
-      = \sqrt{0.3025 + 1.4283} = \SI{1.3156}{\metre}
+    \rho_1 &= \sqrt{\cnum{md}^2 + (\cnum{flRfour} - \cnum{my})^2}
+      = \sqrt{\cnum{ucdsq} + \cnum{ucAone}} = \SI{\cnum{rhoone}}{\metre}
       \quad\text{(inner blade)}, \\
-    \rho_2 &= \sqrt{0.55^2 + (1.4301 + 0.235)^2}
-      = \sqrt{0.3025 + 2.7726} = \SI{1.7536}{\metre}
+    \rho_2 &= \sqrt{\cnum{md}^2 + (\cnum{flRfour} + \cnum{my})^2}
+      = \sqrt{\cnum{ucdsq} + \cnum{ucAtwo}} = \SI{\cnum{rhotwo}}{\metre}
       \quad\text{(outer blade)},
   \end{align*}
-  so $\rho_{\mathrm{in}} = 1.3156 - 0.25 = \SI{1.0656}{\metre}$ and
-  $\rho_{\mathrm{out}} = 1.7536 + 0.25 = \SI{2.0036}{\metre}$. Driving a full
-  circle at full lock leaves an uncut disc of radius \SI{1.07}{\metre} in the
+  so $\rho_{\mathrm{in}} = \cnum{rhoone} - \cnum{mr} =
+  \SI{\cnum{rhoin}}{\metre}$ and $\rho_{\mathrm{out}} = \cnum{rhotwo} +
+  \cnum{mr} = \SI{\cnum{rhoout}}{\metre}$. Driving a full circle at full
+  lock leaves an uncut disc of radius \SI{\cnum{rhointwo}}{\metre} in the
   middle, and cuts the annulus of area
   \[
     \pi\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)
-    = \pi\,(2.0036^2 - 1.0656^2) = \pi \times 2.8789
-    = \SI{9.04}{\metre\squared}.
+    = \pi\,(\cnum{rhoout}^2 - \cnum{rhoin}^2) = \pi \times \cnum{ucdiff}
+    = \SI{\cnum{ucarea}}{\metre\squared}.
   \]
   The simulator measures \SI{\cnum{annulussim}}{\metre\squared}
   (Figure~\ref{fig:turningcircle}).
@@ -1369,11 +1388,12 @@ is on the line of the rear axle, so $\rho_i \ge d > r$.
     three positions, and the area its blades cut, measured by the simulator
     (green: cut, red: not cut). $C$ is the centre of rotation. The middle
     $P$ of the rear axle follows the solid circle of radius
-    $R = \SI{1.43}{\metre}$; the cut area is the annulus between
-    $\rho_{\mathrm{in}} = \SI{1.07}{\metre}$ (dashed) and
-    $\rho_{\mathrm{out}} = \SI{2.00}{\metre}$ (dotted): beyond
-    $R + w/2 = \SI{1.92}{\metre}$ on the outside, and beyond
-    $R - w/2 = \SI{0.95}{\metre}$ on the inside, because the deck is ahead
+    $R = \SI{\cnum{flRtwo}}{\metre}$; the cut area is the annulus between
+    $\rho_{\mathrm{in}} = \SI{\cnum{rhointwo}}{\metre}$ (dashed) and
+    $\rho_{\mathrm{out}} = \SI{\cnum{rhoouttwo}}{\metre}$ (dotted): beyond
+    $R + w/2 = \SI{\cnum{tcout}}{\metre}$ on the outside, and beyond
+    $R - w/2 = \SI{\cnum{tcin}}{\metre}$ on the inside, because the deck is
+    ahead
     of the rear axle.}
   \label{fig:turningcircle}
   \end{minipage}
@@ -1394,7 +1414,7 @@ The blades cut only inside their two discs, but it is simpler, and it will
 turn out to be necessary, to follow a slightly larger shape: the
 \emph{deck hull} $K$, the convex hull of the blade discs, which is the two
 discs and the two notches between them (Figure~\ref{fig:hull}, a). For two
-blades whose centres are $c = y_1 - y_2$ apart (\SI{0.47}{\metre} for the
+blades whose centres are $c = y_1 - y_2$ apart (\SI{\cnum{mc}}{\metre} for the
 default mower), it is a rectangle
 $c \times 2r$ with a half-disc of radius $r$ at each end, of area
 $a_K = 2cr + \pi r^2$. Since $K$ contains the blade discs, whatever the
@@ -1404,7 +1424,7 @@ explained at the end of the section.
 
 \begin{figure}[H]
   \centering
-  \def\d{0.55}\def\y{0.235}\def\r{0.25}
+  \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
   % the deck hull: a rectangle c x 2r with two half-discs
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
@@ -1441,7 +1461,7 @@ explained at the end of the section.
       baseline=(base)]
     % a left turn about C = (0, 1) (R = 1 m), in the mower frame: the mower
     % heads to the right and C is on its left, above
-    \def\R{1.0}\def\rr{1.1907}
+    \def\R{1.0}\def\rr{\cnum{hullrho}}
     \coordinate (base) at (0,-0.75);
     \coordinate (C) at (0,\R);
     \def\scene{%
@@ -1456,13 +1476,15 @@ explained at the end of the section.
         \draw[line width=2pt, red!75!black] (0,\R) ++(-85:\rr)
           arc[start angle=-85, end angle=-40, radius=\rr];
       \end{scope}
-      % the two arcs under the discs, by their angles about C (computed for
-      % R = 1 m, rho = 1.1907 m), drawn without clipping so that arc 1,
+      % the two arcs under the discs, by their angles about C (computed by
+      % tools/course_numbers.py), drawn without clipping so that arc 1,
       % within 1.5 mm of the edge of the inner disc, keeps its full width
-      \draw[line width=2pt, blue!70!black] (0,\R) ++(-55.76:\rr)
-        arc[start angle=-55.76, end angle=-52.81, radius=\rr];
-      \draw[line width=2pt, blue!70!black] (0,\R) ++(-74.63:\rr)
-        arc[start angle=-74.63, end angle=-57.36, radius=\rr];}
+      \draw[line width=2pt, blue!70!black] (0,\R) ++(\cnum{hullaones}:\rr)
+        arc[start angle=\cnum{hullaones}, end angle=\cnum{hullaonee},
+        radius=\rr];
+      \draw[line width=2pt, blue!70!black] (0,\R) ++(\cnum{hullatwos}:\rr)
+        arc[start angle=\cnum{hullatwos}, end angle=\cnum{hullatwoe},
+        radius=\rr];}
     % the whole deck
     \scene
     \draw[->, thick] (C) ++(-43:\rr) arc[start angle=-43, end angle=-50,
@@ -1508,9 +1530,10 @@ explained at the end of the section.
     is the middle of the rear axle (thick), on the line of the rear axle
     (dotted). The box on the right enlarges the front notch 9 times. The
     circle of radius
-    $\rho = \SI{1.19}{\metre}$ crosses the discs in two arcs (blue): the
-    grass, moving backwards as seen from the mower (arrow), crosses the
-    front notch (red), meets arc~1, then a gap of \SI{3.3}{\centi\metre},
+    $\rho = \SI{\cnum{hullrhotwo}}{\metre}$ crosses the discs in two arcs
+    (blue): the grass, moving backwards as seen from the mower (arrow),
+    crosses the front notch (red), meets arc~1, then a gap of
+    \SI{\cnum{hullgap}}{\centi\metre},
     still in the notch (red), then arc~2, and last a short piece of the
     back notch. The hull meets the circle in a single arc (blue and red). At
     full
@@ -1543,7 +1566,8 @@ has not been over before.
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
-    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.43}\def\a{14}
+    \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
+    \def\R{\cnum{flRtwo}}\def\a{14}
     \def\rr{1.48}
     \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
       radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
@@ -1718,20 +1742,24 @@ from the shape of the deck.
   This is~(ii).
 \end{proof}
 
-For the default deck, $y_1 = -y_2 = \SI{0.235}{\metre}$ and
-$\Rmin = \SI{1.43}{\metre}$, so the proposition applies at every curvature
+For the default deck, $y_1 = -y_2 = \SI{\cnum{my}}{\metre}$ and
+$\Rmin = \SI{\cnum{flRtwo}}{\metre}$, so the proposition applies at every
+curvature
 $|\kappa| \le \kmax$, left and right; the tests of the code check it on
 circles about $C$ for a range of radii. The area of the hull is
-$a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2 = 0.235 + 0.196 =
-\SI{0.431}{\metre\squared}$; Chapter~\ref{ch:measuring} uses it.
+$a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
+\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$;
+Chapter~\ref{ch:measuring} uses it.
 
 \begin{example}{Effective width at full lock}{weffnum}
   With the radii of Example~\ref{ex:uncut}:
   \[
-    \weff(\kmax) = \frac{2.0036^2 - 1.0656^2}{2 \times 1.4301}
-    = \frac{4.0144 - 1.1355}{2.8602} = \SI{1.0065}{\metre},
+    \weff(\kmax) = \frac{\cnum{rhoout}^2 - \cnum{rhoin}^2}{2 \times
+      \cnum{flRfour}}
+    = \frac{\cnum{weoutsq} - \cnum{weinsq}}{\cnum{wetwoR}} =
+      \SI{\cnum{weff}}{\metre},
   \]
-  which is more than the cutting width $w = \SI{0.97}{\metre}$
+  which is more than the cutting width $w = \SI{\cnum{mw}}{\metre}$
   (Figure~\ref{fig:weff}).
 \end{example}
 
@@ -1740,8 +1768,9 @@ $a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2 = 0.235 + 0.196 =
   \includegraphics[width=0.55\textwidth]{figures/effective_width}
   \caption{Area swept by the blades per metre driven by the middle of the
     rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{0.97}{\metre}$ (straight) to \SI{1.0065}{\metre} at
-    full lock ($\kmax = \SI{0.699}{\per\metre}$): in a turn, the deck is
+    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
+    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
+    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
     ahead of the rear axle, so the middle of the band it sweeps is farther
     from $C$ than $P$ is, and moves faster.}
   \label{fig:weff}
@@ -1843,14 +1872,14 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \begin{tikzpicture}[>=Stealth, font=\small]
     % (a) the deck at full lock to the left, 3 cm per metre
     \begin{scope}[scale=3]
-      \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\R{1.4301}
+      \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\R{\cnum{flRfour}}
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[densely dotted] (0,-0.35) -- (0,\R+0.08);
       \draw[thick] (0,-0.1) -- (0,0.1);
       \fill (0,0) circle (0.012) node[left] {$P$};
       \fill (0,\R) circle (0.012) node[left] {$C$};
-      \draw[blue!70!black] (0,\R) -- (0.65452,0.0079);
+      \draw[blue!70!black] (0,\R) -- (\cnum{gGx},\cnum{gGy});
       \draw[black!50] (0,\R) ++(-73:1.56559)
         arc[start angle=-73, end angle=-59, radius=1.56559];
       \fill (\d,\y) circle (0.012) node[above left] {$U_1$};
@@ -1925,13 +1954,14 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     the circle about $C$ through $G$. (b) The small red box of (a),
     enlarged 40 times. $I$ is the front corner of the notch, where the
     edges of the two discs cross; the darker green is their overlap. $G$
-    is \SI{2}{\centi\metre} in front of $I$, on the edge of the inner disc,
-    outside the outer disc. The circles about $C$ through $I$ (dashed) and
-    through $G$ (dotted) are \SI{0.7}{\milli\metre} apart. Each circle
+    is \SI{\cnum{gGI}}{\centi\metre} in front of $I$, on the edge of the
+    inner disc, outside the outer disc. The circles about $C$ through $I$
+    (dashed) and through $G$ (dotted) are \SI{\cnum{gband}}{\milli\metre}
+    apart. Each circle
     between them leaves the outer disc, crosses the notch, and meets the
     inner disc again near $G$: the gaps are the thin sliver (red) between
-    the two discs and the dotted circle, \SI{2}{\centi\metre} long and at
-    most \SI{0.7}{\milli\metre} wide.}
+    the two discs and the dotted circle, \SI{\cnum{glong}}{\centi\metre}
+    long and at most \SI{\cnum{gband}}{\milli\metre} wide.}
   \label{fig:gappoints}
 \end{figure}
 
@@ -1954,7 +1984,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
-    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\s{0.0853}
+    \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\s{\cnum{gsigma}}
     % (a) true scale, 1.9 cm per metre
     \begin{scope}[scale=1.9]
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -1962,13 +1992,13 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       \draw[densely dotted] (0,-0.35) -- (0,3.1);
       \draw[thick] (0,-0.1) -- (0,0.1);
       \fill (0,0) circle (0.017) node[left] {$P$};
-      \draw[dashed] (0,1.7504) -- (\d+\s,0);
-      \draw[fill=white] (0,1.7504) circle (0.025);
-      \node[left] at (0,1.7504) {$R^* = \SI{1.75}{\metre}$};
-      \draw[red!70!black] (0,1.4301) -- (0.65452,0.0079);
-      \fill[red!70!black] (0,1.4301) circle (0.02);
-      \node[left, red!70!black] at (0,1.4301) {$C$, full lock};
-      \draw[violet] (0,3.0) -- (0.5988,-0.0102);
+      \draw[dashed] (0,\cnum{Rstar}) -- (\d+\s,0);
+      \draw[fill=white] (0,\cnum{Rstar}) circle (0.025);
+      \node[left] at (0,\cnum{Rstar}) {$R^* = \SI{\cnum{Rstartwo}}{\metre}$};
+      \draw[red!70!black] (0,\cnum{flRfour}) -- (\cnum{gGx},\cnum{gGy});
+      \fill[red!70!black] (0,\cnum{flRfour}) circle (0.02);
+      \node[left, red!70!black] at (0,\cnum{flRfour}) {$C$, full lock};
+      \draw[violet] (0,3.0) -- (\cnum{gGxthree},\cnum{gGythree});
       \fill[violet] (0,3.0) circle (0.02);
       \node[left, violet] at (0,3.0) {$C$, $R = \SI{3}{\metre}$};
       \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
@@ -2003,11 +2033,12 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         \fill (\d,0) circle (0.003) node[below left] {$H$};
         \fill (\d+\s,0) circle (0.003);
         \draw (\d+\s,0) -- (0.72,-0.025) node[right] {$I$};
-        \fill[red!70!black] (0.65452,0.0079) circle (0.004);
-        \draw[red!70!black] (0.65452,0.0079) -- (0.69,0.07)
+        \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
+        \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
           node[above, inner sep=1pt] {$G$};
-        \fill[violet] (0.5988,-0.0102) circle (0.004);
-        \draw[violet] (0.5988,-0.0102) -- (0.52,-0.03) node[left] {$G$};
+        \fill[violet] (\cnum{gGxthree},\cnum{gGythree}) circle (0.004);
+        \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.52,-0.03)
+        node[left] {$G$};
         \node at (0.66,0.255) {inner disc};
         \node at (0.53,-0.085) {outer disc};
         \node at (0.605,-0.125) {(b)};
@@ -2017,8 +2048,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \caption{Where $G$ is, as $C$ moves along the line of the rear axle.
     (a) The line through $I$ and $U_1$ (dashed) meets the line of the rear
-    axle at $R^* = y + d\,y/\sigma = \SI{1.75}{\metre}$ from $P$. At full lock
-    ($R = \SI{1.43}{\metre}$, red) $C$ is below $R^*$; in a gentle turn
+    axle at $R^* = y + d\,y/\sigma = \SI{\cnum{Rstartwo}}{\metre}$ from $P$.
+    At full lock
+    ($R = \SI{\cnum{flRtwo}}{\metre}$, red) $C$ is below $R^*$; in a gentle turn
     ($R = \SI{3}{\metre}$, violet) it is above. Each coloured line goes
     from $C$ through $U_1$ to $G$. (b) The red box of (a), enlarged. The
     right triangle $U_1 H I$, with $H = (d, 0)$, has the sides $y$, $r$ and
@@ -2507,7 +2539,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \begin{minipage}[c]{0.45\textwidth}
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small, scale=18]
-    \def\d{0.55}\def\y{0.235}\def\r{0.25}\def\s{0.0853}
+    \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\s{\cnum{gsigma}}
     \begin{scope}
       \clip (0.44,-0.10) rectangle (0.74,0.27);
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -2544,11 +2576,12 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (\d+\s,0) circle (0.003);
     \fill (\d-\s,0) circle (0.003) node[below left=-1pt] {$I'$};
     \draw (\d+\s,0) -- (0.70,-0.035) node[right] {$I$};
-    \fill[red!70!black] (0.65452,0.0079) circle (0.004);
-    \draw[red!70!black] (0.65452,0.0079) -- (0.69,0.07)
+    \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
+    \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
       node[above, inner sep=1pt] {$G$};
-    \fill[violet] (0.5988,-0.0102) circle (0.004);
-    \draw[violet] (0.5988,-0.0102) -- (0.54,-0.055) node[left] {$G$};
+    \fill[violet] (\cnum{gGxthree},\cnum{gGythree}) circle (0.004);
+    \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.54,-0.055)
+    node[left] {$G$};
     \node at (0.66,0.255) {inner disc};
     \node at (0.66,-0.085) {outer disc};
   \end{tikzpicture}
@@ -2560,7 +2593,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     $r$ and $\sigma = \sqrt{r^2 - y^2}$, so $I = (d + \sigma, 0)$. Seen from
     $U_1$,
     $G$ lies in the direction away from $C$. At full lock
-    ($R = \SI{1.43}{\metre}$, red) this direction is at the angle $\beta$
+    ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
+    $\beta$
     below the horizontal (dotted), smaller than the angle $\alpha$ of the
     dashed line from $U_1$ through $I$, and $G$ falls in front of $I$, off
     the blue arc, outside the outer disc. In a gentle turn
@@ -2681,40 +2715,43 @@ inner disc exactly when
 \]
 (both sides of the first inequality are positive, and $\sigma^2 = r^2 -
 y^2$). The back notch thus gives gaps only when $R < d\,y/\sigma - y$,
-which for the default deck is \SI{1.28}{\metre}, less than $\Rmin$, so
+which for the default deck is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$, so
 never on this mower.
 
 \begin{example}{The gaps at full lock}{gapsnum}
-  With $d = \SI{0.55}{\metre}$, $y = \SI{0.235}{\metre}$ and
-  $r = \SI{0.25}{\metre}$:
+  With $d = \SI{\cnum{md}}{\metre}$, $y = \SI{\cnum{my}}{\metre}$ and
+  $r = \SI{\cnum{mr}}{\metre}$:
   \[
-    \sigma = \sqrt{0.25^2 - 0.235^2} = \sqrt{0.0625 - 0.055225}
-      = \sqrt{0.007275} = \SI{0.0853}{\metre},
+    \sigma = \sqrt{\cnum{mr}^2 - \cnum{my}^2} = \sqrt{\cnum{gr2} -
+      \cnum{gy2}} = \sqrt{\cnum{gs2}} = \SI{\cnum{gsigma}}{\metre},
   \]
   \[
-    R^* = 0.235 + \frac{0.55 \times 0.235}{0.0853}
-        = 0.235 + 1.515 = \SI{1.750}{\metre}.
+    R^* = \cnum{my} + \frac{\cnum{md} \times \cnum{my}}{\cnum{gsigma}}
+        = \cnum{my} + \cnum{gdy} = \SI{\cnum{Rstar}}{\metre}.
   \]
-  In a gentler turn, $R > \SI{1.75}{\metre}$, no circle has a gap. At full
-  lock, $R = \SI{1.4301}{\metre} < R^*$, $d + \sigma = \SI{0.6353}{\metre}$, and
+  In a gentler turn, $R > \SI{\cnum{Rstartwo}}{\metre}$, no circle has a
+  gap. At full lock, $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \sigma =
+  \SI{\cnum{gds}}{\metre}$, and
   \[
-    |CI| = \sqrt{0.6353^2 + 1.4301^2} = \sqrt{0.4036 + 2.0452}
-      = \SI{1.5649}{\metre},
+    |CI| = \sqrt{\cnum{gds}^2 + \cnum{flRfour}^2} = \sqrt{\cnum{gdssq} +
+      \cnum{gRsq}} = \SI{\cnum{gCI}}{\metre},
   \]
   \[
-    |CG| = \rho_1 + r = 1.3156 + 0.25 = \SI{1.5656}{\metre}
+    |CG| = \rho_1 + r = \cnum{rhoone} + \cnum{mr} = \SI{\cnum{gCG}}{\metre}
   \]
   (Example~\ref{ex:uncut}): only the circles in a band
-  \SI{0.7}{\milli\metre} wide have a gap. The longest gap, on the circle
-  through $G$, is \SI{2.0}{\centi\metre} long, and the gaps together hold
-  about \SI{4.7}{\milli\metre\squared} of grass (Figure~\ref{fig:gappoints}, b).
+  \SI{\cnum{gband}}{\milli\metre} wide have a gap. The longest gap, on the
+  circle through $G$, is \SI{\cnum{glong}}{\centi\metre} long, and the gaps
+  together hold about \SI{\cnum{garea}}{\milli\metre\squared} of grass
+  (Figure~\ref{fig:gappoints}, b).
 \end{example}
 
 The excess would thus be a few square millimetres at the start of a turn:
 following the discs would give practically the same numbers. But
 Theorem~\ref{thm:lowerbound} is a bound for every trajectory, and with the
 hull it holds exactly, at the price of a slightly larger area under the deck,
-$a_K = \SI{0.431}{\metre\squared}$ against \SI{0.389}{\metre\squared} for
+$a_K = \SI{\cnum{hlaK}}{\metre\squared}$ against
+\SI{\cnum{discunion}}{\metre\squared} for
 the union of the two discs.
 
 \begin{incode}

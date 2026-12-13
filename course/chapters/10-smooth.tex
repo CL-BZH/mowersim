@@ -11,8 +11,9 @@ it, and what it costs.
 \section{The steering rate}
 
 Let the steering turn at most at the rate $\dot\delta_{\max}$. The
-default is $\dot\delta_{\max} = 40°$ per second, from straight to full lock
-in one second; it is
+default is $\dot\delta_{\max} = \cnum{msteerrate}°$ per second, so that it
+turns from straight to full lock ($\cnum{mdmax}°$) in
+\SI{\cnum{locktime}}{\second}; it is
 set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
 
 \begin{proposition}{Rate of change of the curvature}{sharpness}
@@ -37,21 +38,25 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
 
 The bound is exact for a straight steering and cautious near full lock,
 where the same change of steering changes the curvature more (by
-$1/\cos^2 40° = 1.70$ times).
+$1/\cos^2 \cnum{mdmax}° = \cnum{cossq}$ times at full lock).
 
 \begin{example}{From straight to full lock}{fullramp}
-  In arcs the mower drives at $v = \SI{0.7}{\metre\per\second}$, and
-  $\dot\delta_{\max} = 40° = \SI{0.698}{\radian}$ per second, so
+  In arcs the mower drives at $v = \SI{\cnum{mvturn}}{\metre\per\second}$,
+  and $\dot\delta_{\max} = \cnum{msteerrate}° = \SI{\cnum{raterad}}{\radian}$
+  per second, so
   \[
-    \mu = \frac{0.698}{1.20 \times 0.7} = \SI{0.831}{\per\metre\squared},
+    \mu = \frac{\cnum{raterad}}{\cnum{mL} \times \cnum{mvturn}} =
+      \SI{\cnum{mu}}{\per\metre\squared},
     \qquad
-    \ell_c = \frac{\kmax}{\mu} = \frac{0.699}{0.831} = \SI{0.841}{\metre},
+    \ell_c = \frac{\kmax}{\mu} = \frac{\cnum{flkthree}}{\cnum{mu}} =
+      \SI{\cnum{lc}}{\metre},
   \]
   where $\ell_c$ is the distance driven while the curvature grows from $0$
-  to $\kmax$ (in \SI{1.20}{\second}, not \SI{1}{\second}: on a ramp the
-  steering turns at $\dot\delta_{\max}\cos^2\delta$, slower than its limit
-  near full lock). In reverse, at
-  \SI{0.6}{\metre\per\second}, $\mu = \SI{0.970}{\per\metre\squared}$.
+  to $\kmax$ (in \SI{\cnum{ramptime}}{\second}, not
+  \SI{\cnum{locktime}}{\second}: on a ramp the steering
+  turns at $\dot\delta_{\max}\cos^2\delta$, slower than its limit near full
+  lock). In reverse, at \SI{\cnum{mvrev}}{\metre\per\second}, $\mu =
+  \SI{\cnum{murev}}{\per\metre\squared}$.
 \end{example}
 
 \begin{definition}{Clothoid}{clothoid}
@@ -82,11 +87,13 @@ smoothed again.
   \centering
   \includegraphics[width=\textwidth]{figures/ramp}
   \caption{The ramp of Example~\ref{ex:fullramp}, from straight to full lock
-    at \SI{0.7}{\metre\per\second}. (a) Its curvature grows linearly with the
+    at \SI{\cnum{mvturn}}{\metre\per\second}. (a) Its curvature grows linearly
+    with the
     distance (blue); the code replaces it by twelve arcs of constant
     curvature (orange). (b) Its path, which bends more and more, against
     the arc at full lock from the same start (dashed): at its end the
-    heading has turned by $\theta_c = 16.9°$, half of what the arc turns
+    heading has turned by $\theta_c = \cnum{thcdeg}°$, half of what the arc
+    turns
     over the same distance.}
   \label{fig:ramp}
 \end{figure}
@@ -96,8 +103,9 @@ standing: during the stop the steering can turn by
 $t_{\mathrm{shift}}\,\dot\delta_{\max}$. When this is at least
 $2\delta_{\max}$, from full lock on one side to full lock on the other, the
 curvature may still jump at a change of direction. For the default mower,
-$\SI{2}{\second} \times \SI{40}{\degree\per\second} = 80° = 2\delta_{\max}$,
-just enough; the code allows the jump at every stop.
+$\SI{\cnum{mtshift}}{\second} \times \SI{\cnum{msteerrate}}{\degree\per\second}
+= \cnum{stopturn}°$, at least $2\delta_{\max} = \cnum{twodmax}°$, so the
+code allows the jump at every stop.
 
 \section{A turn with ramps}
 
@@ -127,8 +135,8 @@ simplest case is the U-turn at full lock.
     blue: the arc at full lock about $M$) against the half-turn at full lock
     (dashed), from the green arrow, drawn to scale for the default mower
     (Example~\ref{ex:ccnumbers}). The ramps shift the arc: its centre $M$
-    is \SI{0.42}{\metre} further along $x$, and the turn is
-    \SI{2.90}{\metre} wide instead of \SI{2.86}{\metre}.}
+    is \SI{\cnum{Mxtwo}}{\metre} further along $x$, and the turn is
+    \SI{\cnum{uwidth}}{\metre} wide instead of \SI{\cnum{twoR}}{\metre}.}
   \label{fig:ccuturn}
 \end{figure}
 
@@ -153,17 +161,19 @@ simplest case is the U-turn at full lock.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
-  With $\ell_c = 0.841$ and $\mu = 0.831$, numerical integration gives
-  $x_c = 0.834$, $y_c = 0.082$ and $\theta_c = 0.294$ ($16.9°$), so
+  With $\ell_c = \cnum{lc}$ and $\mu = \cnum{mu}$, numerical integration
+  gives $x_c = \cnum{xc}$, $y_c = \cnum{yc}$ and $\theta_c = \cnum{thc}$
+  ($\cnum{thcdeg}°$), so
   \[
-    M = (0.834 - 1.430 \sin 0.294,\; 0.082 + 1.430 \cos 0.294) =
-    (0.419,\; 1.451).
+    M = (\cnum{xc} - \cnum{flR} \sin \cnum{thc},\; \cnum{yc} + \cnum{flR}
+      \cos \cnum{thc}) = (\cnum{Mx},\; \cnum{My}).
   \]
-  The U-turn is $2M_y = \SI{2.90}{\metre}$ wide instead of $2R =
-  \SI{2.86}{\metre}$, it goes \SI{0.42}{\metre} further, and it is
-  $2 \times 0.841 + 1.430\,(\pi - 0.588) = \SI{5.33}{\metre}$ long instead
-  of $\pi R = \SI{4.49}{\metre}$: \SI{1.2}{\second} more at
-  \SI{0.7}{\metre\per\second}.
+  The U-turn is $2M_y = \SI{\cnum{uwidth}}{\metre}$ wide instead of $2R =
+  \SI{\cnum{twoR}}{\metre}$, it goes \SI{\cnum{Mxtwo}}{\metre} further, and
+  it is $2 \times \cnum{lc} + \cnum{flR}\,(\pi - \cnum{twothc}) =
+  \SI{\cnum{ulen}}{\metre}$ long instead of $\pi R =
+  \SI{\cnum{uhalf}}{\metre}$: \SI{\cnum{uextra}}{\second} more at
+  \SI{\cnum{mvturn}}{\metre\per\second}.
 \end{example}
 
 Fraichard and Scheuer~\cite{fraichard2004reeds} build on this observation
@@ -263,7 +273,8 @@ $\ell_c$ to the path, driven at the speed of arcs.
     steering turns during the stop (black triangles in the top panels). Left:
     the three-point turn into the next
     pass. Right: the forward turn four passes over, whose first arc shrinks to
-    two ramps with \SI{4}{\centi\metre} at full lock between them.}
+    two ramps with \SI{\cnum{clfulllock}}{\centi\metre} at full lock between
+    them.}
   \label{fig:clothoid}
 \end{figure}
 
@@ -301,12 +312,15 @@ Proposition~\ref{prop:headlandcount}.
   For the default mower, $a_{\mathrm{turn}} = \SI{\cnum{smahead3p}}{\metre}$
   for the three-point turn and \SI{\cnum{smaheadfwd}}{\metre} for the
   forward turns, and
-  $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 = \SI{1.90}{\metre}$, so
+  $(d + r) + c_1 + w/2 = \cnum{dr} + \cnum{cone} + \cnum{mwhalf} =
+  \SI{\cnum{hpfixed}}{\metre}$, so
   \[
-    n = 1 + \Bigl\lceil \frac{\cnum{smahead3p} + 0.05 - 1.90}{0.92}
+    n = 1 + \Bigl\lceil \frac{\cnum{smahead3p} + \cnum{mgm} -
+      \cnum{hpfixed}}{\cnum{lambda}}
       \Bigr\rceil = \cnum{smhl3p}
     \quad\text{and}\quad
-    n = 1 + \Bigl\lceil \frac{\cnum{smaheadfwd} + 0.05 - 1.90}{0.92}
+    n = 1 + \Bigl\lceil \frac{\cnum{smaheadfwd} + \cnum{mgm} -
+      \cnum{hpfixed}}{\cnum{lambda}}
       \Bigr\rceil = \cnum{smhlfwd}
   \]
   headland passes, one more than without ramps in both cases.

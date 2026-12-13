@@ -242,7 +242,8 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     on one of five arcs, of curvature $-\kmax$, $-\kmax/2$, $0$, $\kmax/2$
     and $\kmax$: ten moves, each checked for collision. A move costs its
     driving time (at the speed of Chapter~\ref{ch:measuring} for its kind),
-    plus $t_{\mathrm{shift}} = \SI{2}{\second}$ if it changes the direction
+    plus $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$ if it changes the
+    direction
     of travel.
   \item[Cells.]
     \leavevmode\\
@@ -292,7 +293,8 @@ uses
 \]
 where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path
 from $p$ to the goal $q$, $\ell_{\mathrm{grid}}$ the grid distance of the
-previous section, and $v_{\max} = \SI{1.2}{\metre\per\second}$ the highest
+previous section, and $v_{\max} = \SI{\cnum{mvmow}}{\metre\per\second}$ the
+highest
 speed.
 
 \begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}{heuristic}
@@ -478,7 +480,8 @@ arcs, these take \SI{\cnum{bdgardenarcsstops}}{\minute} out of
     minutes: straight with the blades on (the passes and the straight parts
     of the headland), arcs with the blades on (turns, corners, the curved
     parts of the headland), reverse (always with the blades off), forward
-    transfers with the blades off, and the stops of \SI{2}{\second} at each
+    transfers with the blades off, and the stops of
+    \SI{\cnum{mtshift}}{\second} at each
     change of direction. Black: the lower bound.}
   \label{fig:breakdown}
 \end{figure}

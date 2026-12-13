@@ -74,8 +74,9 @@ turns reverse with the blades off unless asked otherwise.
 \section{What has been cut}
 
 \begin{definition}{Cut area}{cut}
-  The \emph{cut region} of a trajectory is the union of the blade circles
-  (discs of radius $r$ around the blade centres) at all the poses where the
+  The \emph{blade discs} are the discs of radius $r$ around the blade
+  centres, bounded by the blade circles. The \emph{cut region} of a
+  trajectory is the union of the blade discs at all the poses where the
   blades are engaged. A point of the lawn is \emph{cut twice} if it is cut,
   then left (no blade over it), then cut again.
 \end{definition}
@@ -85,25 +86,27 @@ Section~\ref{sec:raster}, made of square cells of side $h$
 (Definition~\ref{def:raster}; $h = \SI{5}{\centi\metre}$ by default). It
 computes the pose at a sequence of points along the trajectory, the
 \emph{samples}, spaced $\Delta s$ apart, and at each sample marks every cell
-whose centre lies inside a blade circle. The spacing must be small enough
+whose centre lies inside a blade disc. The spacing must be small enough
 for the blades not to jump over cells between two samples.
 
 \begin{proposition}{Sampling step}{step}
   Let the trajectory be drivable: its arcs have radii $R \ge \Rmin$, the
   minimum turning radius of the mower (Example~\ref{ex:fulllock}), and its
   straight segments are the limit $R = \infty$. Let $\rho_{\mathrm{tip}}$
-  be the largest distance from $P$ to a point of the blade circles. If the
+  be the largest distance from $P$ to a point of the blade discs. If the
   middle of the rear axle drives at most
   \[
     \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
   \]
   between two samples, then:
   \begin{enumerate}
-    \item between two samples, no point of the blade circles moves more
+    \item between two samples, no point of the blade discs moves more
       than $h/2$;
-    \item at any moment, the blade circles are at most $h/4$ from where
-      they are at the nearest sample: a point $X$ under a blade at that
-      moment is within $h/4$ of a blade circle at the nearest sample.
+    \item at any moment, every point of the blade discs is at most $h/4$
+      from where it is at the nearest sample. Hence a point $X$ under a
+      blade at that moment is at most $r + h/4$ from the centre of that
+      blade at the nearest sample: it is inside the blade disc there, or
+      outside it by at most $h/4$.
   \end{enumerate}
   This only matters at the edge of the cut region: a cell centre well
   inside it is under a blade at the samples too. At the edge, sampling can
@@ -155,7 +158,7 @@ stamped too, and the bound holds up to the end of every mowing run.
 \end{figure}
 
 \begin{proof}
-  \emph{Speed of a blade point.} Let $Q$ be a point of a blade circle, and
+  \emph{Speed of a blade point.} Let $Q$ be a point of a blade disc, and
   let the mower drive on an arc of radius $R$ about $C$, with $P$ at the
   speed $|v|$. By Proposition~\ref{prop:icr}, $Q$ moves at the speed
   $|\omega|\,|Q - C|$, and so does $P$: $|v| = |\omega|\,|P - C| =
@@ -195,12 +198,18 @@ stamped too, and the bound holds up to the end of every mowing run.
   $\Delta s$ from the first sample to the second, so it drives at most
   $\Delta s/2$ between $t$ and one of them, the nearest
   (Figure~\ref{fig:nearestsample}). By the same bound, every point of the
-  blade circles moves at most
+  blade discs moves at most
   $\frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\frac{\Delta s}2 = \frac h4$
   between $t$ and that sample. If $X$ is under a blade at the moment $t$, it
   is at most the blade radius $r$ from the centre $B$ of that blade; at the
   nearest sample the centre is at $B'$, with $|B' - B| \le h/4$, so
-  $|X - B'| \le r + h/4$: $X$ is within $h/4$ of the blade circle there.
+  \[
+    |X - B'| \le |X - B| + |B - B'| \le r + \frac h4 .
+  \]
+  If $|X - B'| \le r$, $X$ is inside the blade disc at the sample (a point
+  near the axis of the blade, for instance); otherwise its distance to that
+  disc is $|X - B'| - r \le h/4$. Only a point near the edge of the disc at
+  the moment $t$ can be outside the disc at the sample.
 \end{proof}
 
 \begin{figure}[H]
@@ -238,8 +247,10 @@ stamped too, and the bound holds up to the end of every mowing run.
     $\Delta s$ apart along the path of $P$; any moment $t$ between them is
     at most $\Delta s/2$ from one of them. Bottom: a blade at the moment $t$
     (red, centre $B$) and at that sample (blue dashed, centre $B'$): every
-    point of the blade has moved at most $h/4$, so a point $X$ under the
-    blade at $t$ is within $h/4$ of the blade at the sample (dotted).
+    point of the blade disc has moved at most $h/4$, so a point $X$ under
+    the blade at $t$ is at most $r + h/4$ from $B'$: inside the blade disc
+    at the sample, or outside it by at most $h/4$ (dotted), as here, near
+    the edge.
     Distances enlarged for clarity.}
   \label{fig:nearestsample}
   \end{minipage}
@@ -329,7 +340,7 @@ point.
 Besides the sampling of Proposition~\ref{prop:step} and the rule for
 counting passes, two errors remain: the raster
 (Theorem~\ref{thm:rastererror}), and the
-decision ``centre inside a blade circle'' for the cells on the edge of the
+decision ``centre inside a blade disc'' for the cells on the edge of the
 cut band. Both are of the order of $h$ times the length of the edges, and
 mostly cancel when the edges cross the grid at an angle
 (Figure~\ref{fig:raster}). The tests of the code check the simulator against

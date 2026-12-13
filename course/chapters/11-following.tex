@@ -17,9 +17,10 @@ The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
     \leavevmode\\
     Every \SI{0.1}{\second}, a new estimate of the pose arrives: the true
     pose plus Gaussian errors, of standard deviation $\sigma_p$ on each
-    coordinate and $\sigma_\theta$ on the heading. Satellite positioning
-    with corrections (RTK) gives about \SI{2}{\centi\metre}; without
-    corrections, a metre or more. In between, the estimate is carried
+    coordinate and $\sigma_\theta$ on the heading. The values used below
+    are assumptions of the simulation: about \SI{2}{\centi\metre} for
+    satellite positioning with corrections (RTK), a metre or more without
+    corrections. In between, the estimate is carried
     forward by the motion the mower knows it has made (odometry).
   \item[Control.]
     \leavevmode\\
@@ -28,8 +29,8 @@ The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
   \item[Steering.]
     \leavevmode\\
     The steering turns towards that angle at most at the rate
-    $\dot\delta_{\max}$
-    (Chapter~\ref{ch:smooth}).
+    $\dot\delta_{\max}$ (Chapter~\ref{ch:smooth}), and never beyond
+    $\delta_{\max}$: a curvature larger than $\kmax$ is not driven.
   \item[Motion.]
     \leavevmode\\
     The mower drives $v\,\Delta t$ on the arc of its current curvature,
@@ -39,6 +40,11 @@ The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
 The path is driven piece by piece between its changes of direction: at
 the end of a piece, the mower stops, waits $t_{\mathrm{shift}}$ and turns
 the steering towards the start of the next piece while standing. The
+\emph{closest point} of the path is the sample of the path (every
+\SI{2}{\centi\metre}) closest to the \emph{estimated} pose, searched
+forward only, over the next \SI{4}{\metre} from the previous one; a piece
+ends when the estimated pose passes its end, within its last
+\SI{0.5}{\metre}. The
 executed motion is again a list of short arcs, measured as any plan
 (Figure~\ref{fig:loop}).
 
@@ -71,19 +77,55 @@ executed motion is again a list of short arcs, measured as any plan
 
 \section{Feedback with feedforward}
 
-Let $s$ be the distance along the path, $e_y$ the signed distance from the
-rear axle to the closest point of the path (positive to the left of the
-direction of travel), and $e_\theta$ the heading of the mower minus that of
-the path there. For a mower close to the path, to first order in the
-errors (the distance driven and the distance $s$ along the path then
-agree), driving a distance $ds$ changes them by
-\[
-  \frac{de_y}{ds} \approx \sin e_\theta \approx e_\theta, \qquad
-  \frac{de_\theta}{ds} \approx \kappa - \kappa_{\mathrm{ref}},
-\]
-where $\kappa$ is the curvature the mower drives and
-$\kappa_{\mathrm{ref}}$ that of the path (both counted along the direction
-of travel; Figure~\ref{fig:errors}).
+Let $e_y$ be the signed distance from the rear axle to the closest point
+of the path (positive to the left of the direction of travel), and
+$e_\theta$ the heading of the mower minus that of the path there; let
+$\kappa$ be the curvature the mower drives and $\kappa_{\mathrm{ref}}$
+that of the path at the closest point (both counted along the direction of
+travel; Figure~\ref{fig:errors}).
+
+\begin{proposition}{How the errors change}{errordyn}
+  Let the mower drive forward a distance $s$ near a path, with $|e_y| <
+  1/|\kappa_{\mathrm{ref}}|$, and let $\sigma$ be the distance along the
+  path of the closest point. Then
+  \[
+    \frac{de_y}{ds} = \sin e_\theta, \qquad
+    \frac{d\sigma}{ds} = \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
+    \qquad
+    \frac{de_\theta}{ds} = \kappa - \kappa_{\mathrm{ref}}\,
+      \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
+  \]
+  so that, to first order in the errors, $d\sigma/ds \approx 1$ (the
+  distance driven and the distance along the path agree), $de_y/ds
+  \approx e_\theta$ and $de_\theta/ds \approx \kappa - \kappa_{\mathrm{ref}}$.
+\end{proposition}
+
+\begin{proof}
+  Write $Q(\sigma)$ for the point of the path at the distance $\sigma$
+  along it, $\bm t(\sigma)$ for its unit tangent and $\bn(\sigma) =
+  J\bm t(\sigma)$ for its unit normal to the left. At the closest point
+  the vector $P - Q$ is perpendicular to the path, so $P = Q(\sigma) +
+  e_y\,\bn(\sigma)$; near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
+  the closest point is unique and moves smoothly. Along the path,
+  $dQ/d\sigma = \bm t$ and $d\bn/d\sigma = -\kappa_{\mathrm{ref}}\,\bm t$ (the
+  normal turns with the tangent). Differentiating in the distance $s$ that
+  $P$ drives, whose derivative $dP/ds$ is the unit vector $\bu$ of the
+  heading,
+  \[
+    \bu = \frac{d\sigma}{ds}\,\bm t + \frac{de_y}{ds}\,\bn
+      - e_y\,\kappa_{\mathrm{ref}}\,\frac{d\sigma}{ds}\,\bm t
+    = \frac{d\sigma}{ds}\bigl(1 - \kappa_{\mathrm{ref}}\,e_y\bigr)\,\bm t
+      + \frac{de_y}{ds}\,\bn .
+  \]
+  The heading makes the angle $e_\theta$ with $\bm t$, so $\bu \cdot \bm t =
+  \cos e_\theta$ and $\bu \cdot \bn = \sin e_\theta$, which give the first
+  two formulas. The heading of the path changes at the rate
+  $\kappa_{\mathrm{ref}}$ per unit of $\sigma$ and that of the mower at the
+  rate $\kappa$ per unit of $s$, so $de_\theta/ds = \kappa -
+  \kappa_{\mathrm{ref}}\,d\sigma/ds$. To first order in $e_y$ and
+  $e_\theta$, $\cos e_\theta \approx 1$, $\sin e_\theta \approx e_\theta$
+  and $1 - \kappa_{\mathrm{ref}}\,e_y \approx 1$.
+\end{proof}
 
 \begin{figure}[H]
   \centering
@@ -113,41 +155,44 @@ of travel; Figure~\ref{fig:errors}).
 \begin{proposition}{A critically damped correction}{feedback}
   The control
   \[
-    \kappa = \kappa_{\mathrm{ref}} - \frac{e_y}{\ell^2}
-      - \frac{2 \sin e_\theta}{\ell}
+    \kappa = \kappa_{\mathrm{ref}} - \frac{e_y}{\ell_s^2}
+      - \frac{2 \sin e_\theta}{\ell_s}
   \]
-  gives, for small errors, $e_y(s) = \bigl(e_0 + (e_0/\ell +
+  gives, for small errors, if the mower drives the commanded curvature
+  (the steering fast enough and not at full lock) from an exact estimate of
+  its pose, $e_y(s) = \bigl(e_0 + (e_0/\ell_s +
   e_{\theta,0})\,s\bigr)
-  e^{-s/\ell}$, where $e_0 = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are the
+  e^{-s/\ell_s}$, where $e_0 = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are the
   errors at
   $s = 0$ ($e_{\theta,0}$ is also the slope $de_y/ds$ there): the error dies
-  out over a few times the distance $\ell$, crossing
-  zero at most once, and not at all when $e_0$ and $e_0/\ell + e_{\theta,0}$
-  have
-  the same sign (in particular for a mower that starts parallel to the
-  path).
+  out over a few times the distance $\ell_s$, crossing
+  zero at most once, and not at all when $e_0$ and $e_0/\ell_s + e_{\theta,0}$
+  have the same sign or when $e_0/\ell_s + e_{\theta,0} = 0$ (in particular
+  for a mower that starts parallel to the path).
 \end{proposition}
 
 \begin{proof}
-  Differentiating $de_y/ds \approx e_\theta$ and substituting the control,
+  By Proposition~\ref{prop:errordyn}, to first order, $de_y/ds \approx
+  e_\theta \approx \sin e_\theta$ and $de_\theta/ds \approx \kappa -
+  \kappa_{\mathrm{ref}}$. Differentiating the first and substituting the
+  control (with $\sin e_\theta \approx de_y/ds$),
   \[
     \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
-    = -\frac{e_y}{\ell^2} - \frac{2}{\ell}\frac{de_y}{ds}.
+    = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
   \]
-  The characteristic equation $r^2 + 2r/\ell + 1/\ell^2 = 0$ has the double
-  root $r = -1/\ell$, so $e_y = (A + Bs)e^{-s/\ell}$; the initial
-  conditions give $A = e_0$ and $B - A/\ell = e_{\theta,0}$. The factor
-  $e_0 + (e_0/\ell + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
-  once
-  for $s > 0$, and not at all when $e_0$ and $e_0/\ell + e_{\theta,0}$ have the
-  same
-  sign (Figure~\ref{fig:damped}).
+  The characteristic equation $r^2 + 2r/\ell_s + 1/\ell_s^2 = 0$ has the double
+  root $r = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$; the initial
+  conditions give $A = e_0$ and $B - A/\ell_s = e_{\theta,0}$. The factor
+  $e_0 + (e_0/\ell_s + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
+  once for $s > 0$; it does not vanish when $e_0$ and $e_0/\ell_s +
+  e_{\theta,0}$ have the same sign, nor when $e_0/\ell_s + e_{\theta,0} = 0$
+  and the factor is the constant $e_0$ (Figure~\ref{fig:damped}).
 \end{proof}
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.2cm, y=4cm, >=Stealth, font=\small]
-    \draw[->] (0,0) -- (8.2,0) node[right] {$s/\ell$};
+    \draw[->] (0,0) -- (8.2,0) node[right] {$s/\ell_s$};
     \draw[->] (0,-0.25) -- (0,0.4) node[left] {$e_y$ (m)};
     \foreach \x in {1,...,8} \draw (\x,0.01) -- (\x,-0.01) node[below]
       {\footnotesize\x};
@@ -160,23 +205,23 @@ of travel; Figure~\ref{fig:errors}).
     \node[blue!70!black, right] at (3.5,0.34) {parallel start: $e_{\theta,0} =
     0$};
     \node[orange!80!black, right] at (3.5,0.24)
-      {$e_{\theta,0} = -e_0/\ell$: a pure exponential};
+      {$e_{\theta,0} = -e_0/\ell_s$: a pure exponential};
     \node[red!70!black, right] at (3.5,-0.16)
-      {$e_{\theta,0} = -2e_0/\ell$: one crossing};
+      {$e_{\theta,0} = -2e_0/\ell_s$: one crossing};
   \end{tikzpicture}
   \caption{The error under the control of Proposition~\ref{prop:feedback},
-    from \SI{0.3}{\metre} to the left of the path ($\ell = 1$), for three
+    from \SI{0.3}{\metre} to the left of the path ($\ell_s = 1$), for three
     initial slopes: it crosses zero at most once and dies out within a
-    few~$\ell$.}
+    few~$\ell_s$.}
   \label{fig:damped}
 \end{figure}
 
 The term $\kappa_{\mathrm{ref}}$ (\emph{feedforward}) steers the curvature
 of the path before any error appears; the two others (\emph{feedback})
-correct the errors. The distance $\ell$ sets how firmly: a short $\ell$
+correct the errors. The distance $\ell_s$ sets how firmly: a short $\ell_s$
 corrects fast but asks the steering for quick changes that its rate limit
 cannot follow, and amplifies the noise of the estimate; the code uses
-$\ell = \SI{1}{\metre}$. The same law holds in reverse: the curvature of the
+$\ell_s = \SI{1}{\metre}$. The same law holds in reverse: the curvature of the
 path of the rear axle is set by the steering in the same way whichever way
 the mower drives, so only the direction of travel changes.
 
@@ -187,8 +232,9 @@ aims at a goal point on the path ahead of the mower and drives the arc that
 reaches it. Coulter takes the goal point at the lookahead distance $L_d$
 from the vehicle, searching forward from the closest point of the path;
 the code here takes it $L_d$ further along the path than the closest
-point, with $L_d = \SI{0.8}{\metre}$ in arcs, growing in proportion to the
-speed (\SI{1.37}{\metre} on straight lines).
+point, with $L_d = L_0 \max(v/v_{\mathrm{turn}}, 1)$ and $L_0 =
+\SI{0.8}{\metre}$: \SI{0.8}{\metre} in arcs and in reverse, and
+$0.8 \times 1.2/0.7 = \SI{1.37}{\metre}$ on forward straight lines.
 
 \begin{proposition}{The arc through the goal point}{purepursuit}
   If the goal point is at the distance $D$ from the rear axle and at the
@@ -197,7 +243,7 @@ speed (\SI{1.37}{\metre} on straight lines).
   $\kappa = 2 y_g / D^2$ (Figure~\ref{fig:purepursuit}).
 \end{proposition}
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     \def\R{2.5}
@@ -227,8 +273,12 @@ speed (\SI{1.37}{\metre} on straight lines).
 \end{figure}
 
 \begin{proof}
-  The centre of the arc is on the lateral axis, at $(0, 1/\kappa)$ in the
-  frame of the mower. The goal $(x_g, y_g)$ is on the circle:
+  The goal point is ahead, $x_g > 0$. If $y_g = 0$, the path through it
+  along the direction of travel is the straight line, $\kappa = 0 =
+  2y_g/D^2$. Otherwise the arc is tangent to the direction of travel at
+  $P$, so its centre is on the perpendicular to that direction at $P$, the
+  lateral axis, at $(0, 1/\kappa)$ in the frame of the mower. The goal
+  $(x_g, y_g)$ is on the circle:
   $x_g^2 + (y_g - 1/\kappa)^2 = 1/\kappa^2$, that is $x_g^2 + y_g^2 =
   2 y_g/\kappa$. Since $x_g^2 + y_g^2 = D^2$, this gives
   $D^2 = 2y_g/\kappa$, that is $\kappa = 2y_g/D^2$.
@@ -245,7 +295,9 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
   \caption{The two controllers on a straight line, a forward turn with
     ramps four passes over, and a straight line, starting
     \SI{0.3}{\metre} to the right of the path, with an exact estimate of
-    the pose. Left: the paths. Right: the distance to the path. Feedback
+    the pose. Left: the paths, with the entry of the turn enlarged in the
+    inset, where pure pursuit runs inside the turn. Right: the distance to
+    the path. Feedback
     with feedforward converges as in Proposition~\ref{prop:feedback} and
     stays within \SI{2}{\centi\metre} through the turn; pure pursuit
     converges faster here, but cuts the turn by up to
@@ -297,11 +349,15 @@ in 6.30 to \SI{6.51}{\minute}.
     \leavevmode\\
     the feedback controller stays within \SI{3.3}{\centi\metre} of the
     path: the path with ramps is one the steering can follow. Pure pursuit
-    strays by up to \SI{55}{\centi\metre}, in the short pieces of the
-    manoeuvres, where the goal point runs past the end of the piece. (With
-    \SI{2}{\centi\metre} of noise it strays less, by chance: the noise
-    happens to break the largest excursions at the ends of the short
-    pieces.)
+    strays by up to \SI{55}{\centi\metre}. At the end of a short reverse
+    piece of a manoeuvre its goal point runs past the end of the piece,
+    and the mower leaves the piece with a heading error ($12°$ in the worst
+    case); the next piece starts with arcs at full lock, where the steering
+    is saturated and cannot correct it, and the error grows there, about
+    \SI{4}{\metre} into the piece. Within the short pieces themselves, pure
+    pursuit stays within \SI{10}{\centi\metre}. The largest deviations of
+    the feedback controller with errors are on the same arcs at full
+    lock.
   \item[With satellite positioning with corrections]
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
@@ -313,9 +369,10 @@ in 6.30 to \SI{6.51}{\minute}.
     the largest deviations reach \SI{32}{\centi\metre}
     (\SI{70}{\centi\metre} with errors of \SI{10}{\centi\metre}), and the
     outline crosses the border, by up to \SI{5}{\centi\metre}
-    (\SI{13}{\centi\metre} with errors of \SI{10}{\centi\metre}): the margin
-    must then grow to about twice the error, which means a wider uncut strip
-    along the border.
+    (\SI{13}{\centi\metre} with errors of \SI{10}{\centi\metre}): in these
+    runs the outline came about twice the error closer to the border than
+    the margin allows, so the margin must grow accordingly, which means a
+    wider uncut strip along the border.
 \end{description}
 
 The coverage hardly changes, and even grows a little: the wandering passes
@@ -329,11 +386,12 @@ passes; a simple model estimates them.
   where the errors move them apart by more than the overlap $o$, which
   happens along a fraction
   \[
-    p = \Phi\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
+    p = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
   \]
-  of their length, where $\Phi$ is the standard normal distribution
-  function. To keep this fraction below $p_{\max}$, the overlap must be at
-  least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi(-z) = p_{\max}$
+  of their length, where $\Phi_{\mathcal N}$ is the standard normal
+  distribution function. To keep this fraction below $p_{\max}$, the overlap
+  must be at least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi_{\mathcal N}(-z)
+  = p_{\max}$
   (Figure~\ref{fig:gapmodel}).
 \end{proposition}
 
@@ -344,7 +402,7 @@ passes; a simple model estimates them.
     \fill[green!35, opacity=0.8] (0,1.6) rectangle (4.85,2.1);
     \fill[green!55, opacity=0.8] (4.6,1.6) rectangle (9.45,2.1);
     \node[left] at (0,1.85) {planned};
-    \draw[<->] (4.6,2.3) -- (4.85,2.3) node[above] {$o$};
+    \draw[<->] (4.6,2.3) -- (4.85,2.3) node[above=3pt] {$o$};
     \draw[<->] (0,2.55) -- (4.85,2.55) node[midway, above] {$w$};
     % executed: errors move them apart by more than o
     \fill[green!35, opacity=0.8] (-0.3,0) rectangle (4.55,0.5);
@@ -371,24 +429,30 @@ passes; a simple model estimates them.
   distance between them stays below $w$, that is as long as their errors
   move them apart by less than $o$. The difference of two independent
   normal errors is normal with standard deviation $\sqrt 2\,\sigma_e$, and
-  it exceeds $o$ with the probability $\Phi(-o/(\sqrt 2\,\sigma_e))$.
+  it exceeds $o$ with the probability $\Phi_{\mathcal N}(-o/(\sqrt
+  2\,\sigma_e))$.
 \end{proof}
 
 \begin{example}{The overlap the errors need}{overlap}
-  Taking for $\sigma_e$ the rms distance of the table (an upper estimate,
-  since it includes the turns): with $\sigma_e = \SI{2.2}{\centi\metre}$
-  (corrected positioning) and $o = \SI{5}{\centi\metre}$,
-  $p = \Phi(-5/(1.414 \times 2.2)) = \Phi(-1.61) = \SI{5}{\percent}$ of
-  the length has a gap, mostly of a centimetre or two. With
-  $\sigma_e = \SI{5.6}{\centi\metre}$, $p = \Phi(-0.63) =
-  \SI{26}{\percent}$. To bring the fraction down to \SI{1}{\percent}
+  The band is cut by the deck, $d$ ahead of the rear axle, so its lateral
+  error is $e_y + d\sin e_\theta$, not $e_y$. Taking for $\sigma_e$ the rms
+  distance of the table, measured at the rear axle over the whole path
+  (on the straight passes alone, the simulation gives about
+  \SI{2.1}{\centi\metre} and \SI{3.6}{\centi\metre} at the deck for the
+  two levels below, so these values are a rough guide): with $\sigma_e =
+  \SI{2.2}{\centi\metre}$ (corrected positioning) and $o =
+  \SI{5}{\centi\metre}$, $p = \Phi_{\mathcal N}(-5/(1.414 \times 2.2)) =
+  \Phi_{\mathcal N}(-1.61) = \SI{5}{\percent}$ of the length has a gap,
+  mostly of a centimetre or two. With $\sigma_e = \SI{5.6}{\centi\metre}$,
+  $p = \Phi_{\mathcal N}(-0.63) = \SI{26}{\percent}$. To bring the fraction
+  down to \SI{1}{\percent}
   ($z = 2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
   3.3\,\sigma_e$: \SI{7.2}{\centi\metre} with corrected positioning,
   \SI{18}{\centi\metre} with errors of \SI{5}{\centi\metre}.
 \end{example}
 
 Errors at successive points of a pass are not independent (the controller
-smooths them over about $\ell$), so the gaps come in streaks rather than
+smooths them over about $\ell_s$), so the gaps come in streaks rather than
 scattered points, but their total length follows the same fraction.
 Figure~\ref{fig:following} shows one of the runs with errors of
 \SI{5}{\centi\metre}.
@@ -399,9 +463,10 @@ Figure~\ref{fig:following} shows one of the runs with errors of
   \caption{The plan of the rectangle with ramps, driven by the feedback
     controller with localisation errors of \SI{5}{\centi\metre} and $1°$.
     Left: the executed path (blue forward, red reverse, grey blades off).
-    Right: the grass cut (green once, orange twice, red missed). The passes
-    wander by a few centimetres; near the border the outline crosses it in a
-    few places.}
+    Right: the grass cut (green once, orange twice, red missed). The title
+    gives the coverage and the number of collision samples, where the
+    outline crosses the border; the passes wander by a few centimetres, too
+    little to be seen at this scale.}
   \label{fig:following}
 \end{figure}
 

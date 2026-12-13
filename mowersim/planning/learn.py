@@ -136,7 +136,10 @@ def choose_direction(poly, mower: Mower, how: str, model: Model | None = None,
     if how == "model":
         return min(good, key=lambda t: float(model.predict(features(poly, t, mower))[0]))
     times = [(cell_time(poly, t, mower, checker=checker), t) for t in good]
-    return min((x for x in times if x[0] is not None), key=lambda x: x[0])[1]
+    ok = [x for x in times if x[0] is not None]
+    if not ok:                               # no direction could be planned: estimate
+        return choose_direction(poly, mower, "estimate")
+    return min(ok, key=lambda x: x[0])[1]
 
 
 def region_cells(region) -> list:

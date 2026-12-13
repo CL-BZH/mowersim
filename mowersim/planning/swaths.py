@@ -27,7 +27,7 @@ from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
 from ..mower import Mower
 from ..paths import path_time
-from .common import Checker, Connection, connect, polygons, unit
+from .common import Checker, Connection, connect, lateral_half_width, polygons, unit
 
 
 @dataclass
@@ -185,7 +185,8 @@ def candidate_directions(region, step_deg: float = 15.0) -> list[float]:
 
 
 def estimate_time(region, theta: float, mower: Mower, overlap: float, turn_time: float) -> float:
-    """Quick estimate: pass lengths at mowing speed plus one turn per pass."""
+    """Quick estimate: pass lengths at mowing speed plus one turn between each pass
+    and the next (N - 1 turns)."""
     sw = swaths(region, theta, mower, overlap)
     length = sum(float(np.linalg.norm(x.b - x.a)) for x in sw)
     return length / mower.v_mow + turn_time * max(len(sw) - 1, 0)
@@ -255,6 +256,7 @@ def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pos
     variants = [variant] if variant is not None else [
         (rev, ff) for rev in (False, True) for ff in (True, False)]
     best = None
+    no_path = 0                            # 1 if no path to the first pass was found
     for rev, first_forward in variants:
         order = base[::-1] if rev else base
         p0, _, h0, _, _ = _pass_poses(sw[order[0]], theta, first_forward, d)
@@ -265,11 +267,13 @@ def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pos
         rev, first_forward = variants[0]
         order = base[::-1] if rev else base
         p0, _, h0, _, _ = _pass_poses(sw[order[0]], theta, first_forward, d)
-        path = hybrid_astar(start, Pose(*p0, h0), mower, checker) or []
-        best = (Connection(path, 0.0), order, first_forward)
+        path = hybrid_astar(start, Pose(*p0, h0), mower, checker)
+        no_path = int(path is None)
+        best = (Connection(path or [], 0.0), order, first_forward)
     conn, order, first_forward = best
     traj = Trajectory(start).extend(conn.segments)
-    backed = failures = 0
+    backed = 0
+    failures = no_path
     prev = None                            # (end pose, length) of the previous pass
     for rank, j in enumerate(order):
         forward = (rank % 2 == 0) == first_forward
@@ -311,7 +315,7 @@ def plan_simple(lawn: Lawn, mower: Mower, pattern: str = "adjacent", theta: floa
             ahead = max(turn_ahead(mower, j * s), turn_ahead(mower, (j + 1) * s))
         else:
             ahead = turn_ahead(mower, s)
-        c1 = 0.515 + margin + 0.05
+        c1 = lateral_half_width(mower) + margin + 0.05   # slack of 5 cm, as usual
         headland_passes = headland_passes_needed(mower, ahead, c1, s, margin)
     hl = plan_headland(lawn, mower, passes=headland_passes, overlap=overlap, margin=margin,
                        checker=checker)

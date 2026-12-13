@@ -17,6 +17,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
+from shapely.geometry import Point  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -46,12 +48,26 @@ def fig_lawns():
     lawns = example_lawns()
     fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6),
                              gridspec_kw={"width_ratios": [20, 24, 34]})
+    # where the zoom on the start pose goes, in axes fractions (an empty part of the lawn)
+    insets = {"rectangle": [0.45, 0.45, 0.5, 0.5], "l_shape": [0.54, 0.56, 0.44, 0.38],
+              "garden": [0.62, 0.52, 0.34, 0.4]}
     for ax, name in zip(axes, ("rectangle", "l_shape", "garden")):
         lawn = lawns[name]
         draw_lawn(ax, lawn)
         draw_mower(ax, M, lawn.start)
         ax.set_title(f"{name}: {lawn.area:.0f} m²")
         ax.tick_params(labelsize=7)
+        # zoom on the mower at its start pose, so that its parts can be seen
+        x, y, _ = lawn.start
+        z = ax.inset_axes(insets[name])
+        draw_lawn(z, lawn)
+        draw_mower(z, M, lawn.start)
+        z.set_xlim(x - 0.9, x + 2.1)
+        z.set_ylim(y - 1.0, y + 1.0)
+        z.set_aspect("equal")
+        z.set_xticks([])
+        z.set_yticks([])
+        ax.indicate_inset_zoom(z, edgecolor="#455a64")
     save(fig, "lawns.pdf")
 
 
@@ -91,9 +107,12 @@ def fig_raster():
             ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color="black", lw=1)
         ax.set_xlim(0, 3.2)
         ax.set_ylim(-1, 1.6)
-        band = M.cutting_width * 2.0
+        # exact area: a rectangle of width w and length 2 m, plus the union of the
+        # blade discs (back halves at the start, front halves at the end)
+        discs = unary_union([Point(c).buffer(M.blade_radius, 256) for c in M.blade_centres])
+        band = M.cutting_width * 2.0 + discs.area
         ax.set_title(f"{tag} band at {deg}°, {res * 100:.0f} cm cells\n"
-                     f"cut {result.cut_area:.2f} m², exact {band + 0.389:.2f} m²",
+                     f"cut {result.cut_area:.2f} m², exact {band:.2f} m²",
                      fontsize=8)
         ax.tick_params(labelsize=7)
     save(fig, "raster.pdf")
@@ -312,8 +331,8 @@ def fig_swing():
     ax.axvline(max(xs), color="#c62828", lw=1)
     ax.annotate("", xy=(max(xs), 1.6), xytext=(1.5 + R + h, 1.6),
                 arrowprops=dict(arrowstyle="<->", color="#c62828"))
-    ax.text((max(xs) + 1.5 + R + h) / 2, 1.7, f"{max(xs) - (1.5 + R + h):.2f} m",
-            color="#c62828", ha="center", fontsize=8)
+    ax.text(max(xs) + 0.05, 1.6, f"{max(xs) - (1.5 + R + h):.2f} m",
+            color="#c62828", ha="left", va="center", fontsize=8)
     draw_mower(ax, M, advance(advance(start, 0, 1.5), M.max_curvature, R * 0.6),
                curvature=M.max_curvature, alpha=0.9)
     ax.set_aspect("equal")
@@ -332,7 +351,7 @@ def fig_corner():
     c1 = 0.615
     V = np.array([20 - c1, c1])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
-    cases = ((0.0, M.min_radius, 2 * M.min_radius, "no shift: δ = 0, ρ = 1.43 m"),
+    cases = ((0.0, M.min_radius, 2 * M.min_radius, "no shift: Δy = 0, ρ = 1.43 m"),
              None)
     # the solution the planner finds
     from mowersim.planning.headland import Vertex, solve_corner, solve_corner_shift
@@ -341,7 +360,7 @@ def fig_corner():
     how = "shift then turn"
     if not solve_corner_shift(vx, 0.0, math.pi / 2, *rooms, M, ck):
         solve_corner(vx, 0.0, math.pi / 2, *rooms, M, ck, False)
-        how = f"manoeuvre with reverse, b = {vx.t_in:.1f} m"
+        how = f"manoeuvre with reverse, $g_b$ = {vx.t_in:.1f} m"
     found = vx
     for ax, case in zip(axes, (cases[0], "found")):
         draw_lawn(ax, lawn)
@@ -777,7 +796,7 @@ def fig_clothoid():
                    f"{path_time(raw, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s "
                    f"→ {path_time(smo, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s",
                    mowers=False)
-        ax.legend(fontsize=7, loc="lower left")
+        ax.legend(fontsize=7, loc="lower right")
         ax = axes[1, col]
         for segs, style, label in ((raw, dict(color="0.55", ls="--"), "arcs and lines"),
                                    (smo, dict(color="#1565c0"), "with ramps")):
@@ -869,15 +888,24 @@ def fig_controllers():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1.1, 1]})
     sm = ref.sample(0.02)
     axes[0].plot(sm.x, sm.y, color="0.4", lw=2.5, alpha=0.4, label="path")
-    for ctrl, color, label in (("feedback", "#1565c0", "feedback (ℓ = 1 m)"),
+    zoom = axes[0].inset_axes([0.47, 0.3, 0.4, 0.33])  # the entry of the turn, enlarged
+    zoom.plot(sm.x, sm.y, color="0.4", lw=2.5, alpha=0.4)
+    for ctrl, color, label in (("feedback", "#1565c0", "feedback ($\\ell_s$ = 1 m)"),
                                ("pure_pursuit", "#ef6c00", "pure pursuit (0.8 m)")):
         run = follow(ref, M, Follower(controller=ctrl), start=Pose(0.0, -0.3, 0.0))
         ex = run.trajectory.sample(0.02)
         axes[0].plot(ex.x, ex.y, color=color, lw=1.2, label=label)
+        zoom.plot(ex.x, ex.y, color=color, lw=1.2)
         travelled = np.cumsum([0.0] + [sg.length for sg in run.trajectory.segments])
         dist = travelled[:len(run.errors)]
         axes[1].plot(dist, run.errors * 100, color=color, lw=1.2, label=label)
     axes[0].set_aspect("equal")
+    zoom.set_xlim(6.0, 7.6)
+    zoom.set_ylim(-0.05, 0.75)
+    zoom.set_aspect("equal")
+    zoom.set_xticks([])
+    zoom.set_yticks([])
+    axes[0].indicate_inset_zoom(zoom, edgecolor="0.4")
     axes[0].legend(fontsize=7, loc="center left", bbox_to_anchor=(0.0, 0.5))
     axes[0].set_title("from 0.3 m to the right of the path")
     axes[1].set_xlabel("distance driven (m)")
@@ -981,19 +1009,19 @@ def fig_learning():
         print(f"{name}: extra {100 * extra.mean():.2f}% on average, worst {100 * extra.max():.1f}%,"
               f" best direction in {(extra < 1e-9).sum()} of {len(r)} cells", flush=True)
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0))
-    lim = (y[te].min() * 0.95, y[te].max() * 1.05)
-    axes[0].plot(lim, lim, color="k", lw=0.7)
-    axes[0].plot(y[te], e[te], "o", ms=3, color="#ef6c00", label="estimate")
-    axes[0].plot(y[te], pred, "s", ms=3, color="#1565c0", label="learned model")
+    # relative error of each prediction: errors of a few percent are visible
+    axes[0].axhline(0, color="k", lw=0.7)
+    axes[0].plot(y[te], 100 * (e[te] - y[te]) / y[te], "o", ms=3, color="#ef6c00",
+                 label="estimate")
+    axes[0].plot(y[te], 100 * (pred - y[te]) / y[te], "s", ms=3, color="#1565c0",
+                 label="learned model")
     axes[0].set_xlabel("planned time (s)")
-    axes[0].set_ylabel("predicted time (s)")
+    axes[0].set_ylabel("(predicted − planned) / planned (%)")
     axes[0].set_title("100 test cells")
     axes[0].legend(fontsize=7)
     bins = np.linspace(0, max(1e-3, 100 * ((est - best) / best).max()) + 0.5, 16)
-    axes[1].hist(100 * (est - best) / best, bins=bins, color="#ef6c00", alpha=0.7,
-                 label="estimate")
-    axes[1].hist(100 * (mod - best) / best, bins=bins, color="#1565c0", alpha=0.7,
-                 label="learned model")
+    axes[1].hist([100 * (est - best) / best, 100 * (mod - best) / best], bins=bins,
+                 color=["#ef6c00", "#1565c0"], label=["estimate", "learned model"])
     axes[1].set_xlabel("extra time over the best direction (%)")
     axes[1].set_ylabel("cells")
     axes[1].set_title(f"choosing the direction of {len(r)} cells")

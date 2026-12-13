@@ -159,13 +159,16 @@ def cell_time(poly, theta: float, mower: Mower, overlap: float, turn: float) -> 
 
 
 def best_cell_direction(poly, mower: Mower, overlap: float = 0.05,
-                        pattern: str = "adjacent") -> float:
+                        pattern: str = "adjacent", sweep: float | None = None) -> float:
     """Among the candidate directions in which the cell is monotone, the one with
-    the smallest estimated time (chapter 7)."""
+    the smallest estimated time (chapter 7). If there is none, the direction of the
+    sweep that made the cell (in which it is monotone by construction)."""
     s = mower.cutting_width - overlap
     j = 1 if pattern == "adjacent" else min_forward_jump(mower, s)
     turn = turn_time(mower, j * s)
     good = [t for t in candidate_directions(poly) if is_monotone(poly, t)]
+    if not good and sweep is not None:
+        return sweep
     return min(good, key=lambda t: estimate_time(poly, t, mower, overlap, turn))
 
 
@@ -190,7 +193,7 @@ def best_decomposition(region, mower: Mower, overlap: float = 0.05, pattern: str
         cells = decompose(region, theta, min_area)
         if own_directions:
             for c in cells:
-                c.theta = best_cell_direction(c.polygon, mower, overlap, pattern)
+                c.theta = best_cell_direction(c.polygon, mower, overlap, pattern, c.theta)
         t = decomposition_time(cells, mower, overlap, turn, per_cell)
         if t < best_t:
             best, best_t = cells, t

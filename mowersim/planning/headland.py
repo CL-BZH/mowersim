@@ -9,14 +9,18 @@ built in three steps (course, chapter 6):
 2. at each vertex where the polyline bends gently, a circular *fillet* of
    radius rho = min(l_prev, l_next) / (2 tan(phi / 2)), as long as rho is at
    least the minimum turning radius: a curved border becomes a chain of arcs;
-3. every other vertex is a *corner*: the mower stops following the ring at a
-   distance b before it and joins the ring again at b after it with the
-   fastest Reeds-Shepp manoeuvre that keeps the whole mower on the lawn; b
-   grows from 0 until such a manoeuvre exists.
+3. every other vertex is a *corner*: the planner first tries to shift inwards with
+   an S-curve, turn with an arc and shift back (solve_corner_shift); otherwise
+   the mower stops following the ring at a distance g_b before it and joins the
+   ring again at g_b after it with the fastest Reeds-Shepp manoeuvre that keeps
+   the whole mower on the lawn; g_b grows from 0 until such a manoeuvre exists. A
+   corner where nothing fits cuts the ring.
 
-The clearance c_1 of the first ring is the half-width of the mower, plus a
-safety margin, plus the *swing-out* of the front corner in the tightest left
-fillet (a car's front corner swings outwards in a turn).
+Before that, the vertices near left bends are pushed inwards by the *swing-out*
+of the front corner (push_tight_bends: a car's front corner swings outwards in a
+turn). The clearance c_1 of the first ring is the half-width of the mower, plus
+a safety margin, plus a slack chosen to balance the strip left along the border
+against the corners that fail (plan_headland; course, section 6.2).
 """
 from __future__ import annotations
 

@@ -46,6 +46,17 @@ class Mower:
         object.__setattr__(self, "blade_lateral", tuple(self.blade_lateral))
         if not 0 < self.max_steer_deg < 90:
             raise ValueError("max_steer_deg must be between 0 and 90 degrees")
+        # the geometry of the course (chapter 3, deck hull) assumes these three
+        ys = sorted(self.blade_lateral)
+        if self.deck_offset <= self.blade_radius:
+            raise ValueError("the deck must be ahead of the rear axle by more than the "
+                             "blade radius (deck_offset > blade_radius)")
+        if any(b - a >= 2 * self.blade_radius for a, b in zip(ys, ys[1:])):
+            raise ValueError("neighbouring blade circles must overlap "
+                             "(blade centres less than 2 * blade_radius apart)")
+        if self.min_radius < max(abs(y) for y in ys):
+            raise ValueError("the minimum turning radius must be at least the lateral "
+                             "offset of every blade centre")
 
     # ------------------------------------------------------------- derived
     @property

@@ -56,21 +56,29 @@ $1/\cos^2 40° = 1.70$ times).
 
 \begin{definition}{Clothoid}{clothoid}
   A \emph{clothoid} (or Euler spiral) is a path whose curvature changes
-  linearly with the distance: $\kappa(s) = \kappa_0 + \mu s$. Its
-  heading is $\theta(s) = \theta_0 + \kappa_0 s + \mu s^2/2$ and its
-  points are
-  \[
-    x(s) = x_0 + \int_0^s \cos\theta(u)\,du, \qquad
-    y(s) = y_0 + \int_0^s \sin\theta(u)\,du,
-  \]
-  the Fresnel integrals, which have no closed form.
+  linearly with the distance: $\kappa(s) = \kappa_0 + \nu s$, with a
+  constant $\nu$ (in a ramp, $\nu = \pm\mu$).
 \end{definition}
+
+Since $d\theta/ds = \kappa$ (Theorem~\ref{thm:bicycle}), the heading of a
+clothoid is $\theta(s) = \theta_0 + \kappa_0 s + \nu s^2/2$ and its points
+are
+\[
+  x(s) = x_0 + \int_0^s \cos\theta(u)\,du, \qquad
+  y(s) = y_0 + \int_0^s \sin\theta(u)\,du,
+\]
+the Fresnel integrals, which have no closed form.
 
 The code represents a clothoid from $\kappa_0$ to $\kappa_1$ by twelve
 short arcs, each with the curvature of the clothoid at its middle; the end
 of the ramp of Example~\ref{ex:fullramp} is then within
 \SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
 segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
+(In the final plans with ramps, Section~\ref{sec:smoothplans}, the code
+smooths the whole path once more after building its turns with ramps, so
+the steps between the twelve arcs of a ramp are themselves rounded off
+into shorter pieces; the curvature still changes at most at the rate
+$\mu$, and the times do not change.)
 
 \begin{figure}[H]
   \centering
@@ -86,9 +94,12 @@ segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
 \end{figure}
 
 Where the mower stops to change direction, it can turn the steering while
-standing: in the $t_{\mathrm{shift}} = \SI{2}{\second}$ of the stop, the
-steering turns by up to $80°$, from full lock on one side to full lock on
-the other. At a change of direction the curvature may still jump.
+standing: during the stop the steering can turn by
+$t_{\mathrm{shift}}\,\dot\delta_{\max}$. When this is at least
+$2\delta_{\max}$, from full lock on one side to full lock on the other, the
+curvature may still jump at a change of direction. For the default mower,
+$\SI{2}{\second} \times \SI{40}{\degree\per\second} = 80° = 2\delta_{\max}$,
+just enough; the code allows the jump at every stop.
 
 \section{A turn with ramps}
 
@@ -96,17 +107,19 @@ Replacing the jumps of curvature by ramps changes where a turn goes. The
 simplest case is the U-turn at full lock.
 
 \begin{proposition}{U-turn with ramps}{ccuturn}
-  Let a ramp of length $\ell_c = \kmax/\mu$ start at the origin with
-  heading $0$ and end at $(x_c, y_c)$ with heading $\theta_c = \kmax
-  \ell_c/2 \le \pi/2$. The path made of this ramp, an arc of radius $R =
-  1/\kmax$ and the mirror image of the ramp turns the heading by $\pi$, ends at
-  $(0, 2M_y)$ and reaches $x = M_x + R$, where
+  Let a ramp from curvature $0$ to $\kmax$ (a left turn), of length $\ell_c
+  = \kmax/\mu$, start at the origin with heading $0$ and end at $(x_c,
+  y_c)$ with heading $\theta_c = \kmax \ell_c/2 \le \pi/2$. Follow it by
+  the arc of radius $\Rmin = 1/\kmax$ that turns the heading from
+  $\theta_c$ to $\pi - \theta_c$, then by the mirror image of the ramp in
+  the line $y = M_y$, driven from its end to its start, where
   \[
-    M = (M_x, M_y) = (x_c - R\sin\theta_c,\; y_c +
-    R\cos\theta_c)
+    M = (M_x, M_y) = (x_c - \Rmin\sin\theta_c,\; y_c +
+    \Rmin\cos\theta_c)
   \]
-  is the centre of the arc. Its length is $2\ell_c + R(\pi - 2\theta_c)$
-  (Figure~\ref{fig:ccuturn}).
+  is the centre of the arc. This path has a continuous curvature, turns the
+  heading by $\pi$, ends at $(0, 2M_y)$ and reaches $x = M_x + \Rmin$. Its
+  length is $2\ell_c + \Rmin(\pi - 2\theta_c)$ (Figure~\ref{fig:ccuturn}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -123,16 +136,22 @@ simplest case is the U-turn at full lock.
 
 \begin{proof}
   At the end of the ramp the curvature is $\kmax$, so the arc that follows
-  has its centre at the distance $R$ to the left of the heading $\theta_c$:
-  $M = (x_c, y_c) + R(-\sin\theta_c, \cos\theta_c)$. The whole path is
-  symmetric about the line $y = M_y$: the arc runs from the heading
-  $\theta_c$ to $\pi - \theta_c$, symmetric about the horizontal line
-  through its centre, and the second ramp is the first driven backwards in
-  the mirror; so it ends at the mirror image of the
-  origin, $(0, 2M_y)$, with the mirror heading $\pi$. The two ramps
-  turn the heading by $\theta_c$ each, the arc by the rest, $\pi -
-  2\theta_c$, on a length $R(\pi - 2\theta_c)$. The point of the arc
-  furthest along $x$ is at $M_x + R$.
+  has its centre at the distance $\Rmin$ to the left of the heading
+  $\theta_c$: $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. The
+  arc runs from the heading $\theta_c$ to $\pi - \theta_c$, so it is
+  symmetric about the horizontal line through its centre, $y = M_y$, and it
+  ends at the mirror image of $(x_c, y_c)$, where the second ramp starts. A
+  reflection reverses the sign of the curvature, and driving a path from its
+  end to its start reverses it again; so along the second ramp the
+  curvature falls from $\kmax$ to $0$ at the rate $\mu$, and it matches the
+  arc where they meet: the curvature is continuous. The second ramp ends at
+  the mirror image of the origin, $(0, 2M_y)$, with the mirror heading
+  $\pi$. The two ramps turn the heading by $\theta_c$ each, the arc by the
+  rest, $\pi - 2\theta_c \ge 0$, on a length $\Rmin(\pi - 2\theta_c)$.
+  Since $\theta_c \le \pi/2$, the arc contains the point where the heading
+  is $\pi/2$, which is the point of the arc furthest along $x$, at $M_x +
+  \Rmin$; the ramps, whose headings stay between $0$ and $\theta_c$ and
+  between $\pi - \theta_c$ and $\pi$, do not go further.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
@@ -151,7 +170,8 @@ simplest case is the U-turn at full lock.
 
 Fraichard and Scheuer~\cite{fraichard2004reeds} build on this observation
 the continuous-curvature analogues of the Reeds--Shepp paths, with the
-circles of radius $R$ replaced by circles of radius $|M|$ (their paths are
+circles of radius $\Rmin$ replaced by circles of radius $|OM|$, the
+distance from the start $O$ of the ramp to $M$ (their paths are
 not the shortest, but tend to the Reeds--Shepp paths as the bound on the
 rate of curvature grows); Sabelhaus
 and others~\cite{sabelhaus2013using} use continuous-curvature paths for the
@@ -189,13 +209,18 @@ while keeping it anchored where it matters.
     stuck. The ramps are therefore grown in five stages, from a fifth of
     their length to the full length, each stage starting from the solution
     of the previous one: at length zero the original run is the solution,
-    and each stage is a small change.
+    and each stage is a small change. A run that fails is tried again with
+    twenty stages.
   \item[Other words.]
     \leavevmode\\
     If the adjustment fails, or the smoothed run leaves the lawn, the other
     Reeds--Shepp words between the same poses are tried, fastest first (also
     starting a little earlier and ending a little later on the two lines;
-    Figure~\ref{fig:anchors}).
+    Figure~\ref{fig:anchors}). This is done for turns and transfers only:
+    runs of at most six segments, or with the blades off, and at most
+    \SI{15}{\metre} long. A longer run that still fails is cut again at its
+    straight segments of at least \SI{0.3}{\metre} and smoothed part by
+    part.
 \end{description}
 
 \begin{figure}[H]
@@ -234,26 +259,30 @@ $\ell_c$ to the path, driven at the speed of arcs.
   \centering
   \includegraphics[width=\textwidth]{figures/clothoid}
   \caption{Turns from the end of a pass (green) to the start of another
-    pass, driven the other way (purple), as arcs and lines (dashed grey) and
+    pass, driven the other way (violet), as arcs and lines (dashed grey) and
     with ramps (blue forward, red reverse). Bottom: the curvature along each
     path; the vertical dotted lines are the changes of direction, where the
-    steering turns during the stop. Left: the three-point turn into the next
+    steering turns during the stop (black triangles in the top panels). Left:
+    the three-point turn into the next
     pass. Right: the forward turn four passes over, whose first arc shrinks to
     two ramps with \SI{4}{\centi\metre} at full lock between them.}
   \label{fig:clothoid}
 \end{figure}
 
 \section{Planning with smooth turns}
+\label{sec:smoothplans}
 
 Smoothing a plan after the fact is not enough: the turns with ramps need
 more room (Example~\ref{ex:ccnumbers}), and the order of the passes was
 chosen with the times of the turns without ramps. With the option
-\code{smooth}, the planner uses turns with ramps everywhere a turn is
-chosen: in the times $T(j)$ of the order of the passes
-(Chapter~\ref{ch:swaths}), in the room $a_{\mathrm{turn}}$ that sets the
-number of headland passes (Proposition~\ref{prop:headlandcount}), and in
-the turns between passes; the rest of the path (the headland, the
-transfers) is smoothed at the end.
+\code{smooth}, the planner uses turns with ramps in the times $T(j)$ of the
+order of the passes (Chapter~\ref{ch:swaths}), in the room
+$a_{\mathrm{turn}}$ that sets the number of headland passes
+(Proposition~\ref{prop:headlandcount}), in the turns between passes and in
+the direct transfers (among the eight fastest Reeds--Shepp words). The cuts
+of the decomposition and the directions of the cells are still chosen with
+the times of turns without ramps, and the rest of the path (the headland,
+the paths found by Hybrid A*) is smoothed at the end.
 
 \begin{figure}[H]
   \centering
@@ -289,7 +318,10 @@ Figure~\ref{fig:smoothplans} and the table below show the complete plans.
   \centering
   \includegraphics[width=0.85\textwidth]{figures/smooth_plans}
   \caption{The complete planner with turns and paths that the steering can
-    follow (curvature ramps everywhere), on the three example lawns. Left:
+    follow (curvature ramps everywhere on the rectangle and the L-shape; on
+    the garden, seven stretches of the headland are kept as planned, and
+    the lateral order of the passes is now the faster), on the three example
+    lawns. Left:
     the path of the rear axle (blue forward, red reverse, grey blades off).
     Right: the grass cut (green once, orange twice, red missed).}
   \label{fig:smoothplans}

@@ -15,7 +15,8 @@ chapters are judged by these measures, computed by the same function.
   the rear axle, a direction $\sigma_i \in \{+1, -1\}$ (forward or
   reverse), and whether the blades are engaged, $m_i \in \{\text{on},
   \text{off}\}$. The signed length of Chapter~\ref{ch:paths} is
-  $\sigma_i \ell_i$. It is \emph{drivable} if $|\kappa_i| \le \kmax$ for all
+  $\sigma_i \ell_i$. The trajectory is \emph{drivable} if $|\kappa_i| \le
+  \kmax$ for all
   $i$ (Figure~\ref{fig:trajectory}).
 \end{definition}
 
@@ -108,6 +109,13 @@ for the blades not to jump over cells between two samples.
   inside it is under a blade at the samples too. At the edge, sampling can
   miss a band at most $h/4$ wide, a quarter of a cell.
 \end{proposition}
+
+One exception in the code: a sample at the junction of two segments
+belongs to the second, so at the end of a run of mowing segments, where the
+next segment has the blades off, the pose where the blades stop is not
+stamped. Over the last step of each mowing run the nearest mowing sample can
+then be up to $\Delta s$ away, and the band missed there is at most $h/2$
+wide instead of $h/4$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
@@ -288,10 +296,12 @@ $r = \SI{0.25}{\metre}$, $m_{\mathrm{deck}} = \SI{0.03}{\metre}$ and
 $g_0 = \SI{0.1}{\metre}$, so $g = 0.56 + 0.1 = \SI{0.66}{\metre}$.
 
 The rule misses one case. When the mower reverses straight back over a strip
-it has just cut, a cell at a distance $x$ from the point where it turned
-back is cut again after about $2x$ of driving. If $2x < g$, the gap is too
-short and the two passes count as one: for the default mower, over the last
-$g/2 \approx \SI{0.33}{\metre}$ before the turning point.
+it has just cut, a cell at a distance $x_{\mathrm{b}}$ behind the rear edge
+of the blade circles at the moment the mower stops is cut again after about
+$2x_{\mathrm{b}}$ of driving. If $2x_{\mathrm{b}} < g$, the gap is too short
+and the two passes count as one: for the default mower, over the
+$g/2 \approx \SI{0.33}{\metre}$ behind the blade circles at the turning
+point.
 
 \begin{figure}[H]
   \centering
@@ -311,7 +321,7 @@ $g/2 \approx \SI{0.33}{\metre}$ before the turning point.
   \end{tikzpicture}
   \caption{Counting the passes over one cell. Each tick is a distance along
     the trajectory at which the cell was under a blade (one per sampling
-    step while the cell stays under the deck). Close ticks are the
+    step while the cell stays under a blade). Close ticks are the
     same pass of the deck; a gap longer than $g$, the length of the deck
     housing plus a margin ($g = \SI{0.66}{\metre}$ for the default mower),
     starts a new pass. This cell was cut twice.}
@@ -319,7 +329,9 @@ $g/2 \approx \SI{0.33}{\metre}$ before the turning point.
 \end{figure}
 
 \paragraph{Accuracy.}
-Two errors remain: the raster (Theorem~\ref{thm:rastererror}), and the
+Besides the sampling of Proposition~\ref{prop:step} and the rule for
+counting passes, two errors remain: the raster
+(Theorem~\ref{thm:rastererror}), and the
 decision ``centre inside a blade circle'' for the cells on the edge of the
 cut band. Both are of the order of $h$ times the length of the edges, and
 mostly cancel when the edges cross the grid at an angle
@@ -338,12 +350,16 @@ Example~\ref{ex:uncut}) within 1\%, and a straight pass at 17° within 0.5\%.
 \end{definition}
 
 The simulator places points every $h$ along the outlines of the body and of
-the deck housing, moves them to each sample pose (Definition~\ref{def:pose}),
-and checks that they all fall on lawn cells. An obstacle smaller than $h$
-could slip between two points; for lawns this is not a limitation, since a
-tree trunk or a post is much larger than \SI{5}{\centi\metre}. A real robot
-also needs a safety margin for its localisation error; a later chapter will
-add it (Figure~\ref{fig:collision}).
+the deck housing, moves them to the sample poses (Definition~\ref{def:pose}),
+and checks that they all fall on lawn cells (Figure~\ref{fig:collision}). To
+save time it does so at every second sample only, that is every $2\Delta s$
+of driving of $P$ (\SI{3.1}{\centi\metre} for the default mower); a corner
+of the body, farther from $C$ than $P$, moves up to about
+\SI{7}{\centi\metre} meanwhile at full lock, so a brief collision smaller
+than that can be missed. An obstacle smaller than $h$ could also slip
+between two points; for lawns this is not a limitation, since a tree trunk
+or a post is much larger than \SI{5}{\centi\metre}. A real robot also needs
+a safety margin for its localisation error; a later chapter will add it.
 
 \begin{figure}[H]
   \centering
@@ -390,18 +406,24 @@ add it (Figure~\ref{fig:collision}).
 
 \section{How short can a complete path be?}
 
-On the grid, a path that visits $N$ cells needs at least $N - 1$ moves. The
-continuous analogue bounds the length of any path that cuts the whole lawn.
+A robot that moves from cell to cell on a grid, one cell per move, needs at
+least $N - 1$ moves to visit $N$ cells. The continuous analogue bounds the
+length of any path that cuts the whole lawn.
 
 \begin{theorem}{Lower bound on the mowing length}{lowerbound}
-  Let $a_K$ be the area of the deck hull (the convex hull of the blade
-  discs, Proposition~\ref{prop:weff}), and
+  Suppose that at every curvature $|\kappa| \le \kmax$, left and right,
+  every circle about the centre of rotation meets the deck hull $K$ (the
+  convex hull of the blade discs, Figure~\ref{fig:hull}) in a single arc or
+  not at all (Proposition~\ref{prop:hullarc} gives this when $d > r$, the
+  blade circles overlap and $\Rmin \ge \max_i |y_i|$, as for the default
+  mower). Let $a_K$ be the area of $K$, and
   \[
     w_{\max} = \max_{|\kappa| \le \kmax} \weff(\kappa)
   \]
   the largest area swept per metre (Proposition~\ref{prop:weff}). A
-  drivable trajectory whose blades are engaged $n$ times and travel a
-  distance $\ell_{\mathrm{mow}}$ while engaged cuts an area of at most
+  drivable trajectory whose blades are engaged $n$ times, and whose
+  reference point $P$ drives a distance $\ell_{\mathrm{mow}}$ while they
+  are engaged, cuts an area of at most
   \[
     n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} .
   \]
@@ -451,9 +473,13 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
   (less if part of it was already covered or is off the lawn). While they
   stay engaged and $P$ advances by $ds$ on a segment of curvature $\kappa$,
   the area swept grows by at most $\weff(\kappa)\,ds \le w_{\max}\,ds$
-  (Proposition~\ref{prop:weff}, whose proof holds forward and in reverse,
-  since only the end of each arc that moves changes). At a cusp the mower stops
-  and cuts nothing new. Adding over the $n$ engagements and over the segments
+  (Proposition~\ref{prop:weff}). Its proof holds in reverse too: the arc of
+  $K$ on each circle about $C$ then slides the other way, and the new piece,
+  still of length $\rho\,d\theta$, is at its other end. The bound is on
+  what $K$ covers in each step beyond where it was just before, so it adds
+  up over segments of different curvatures and directions. At a cusp the
+  mower stops and cuts nothing new. Adding over the $n$ engagements and over
+  the segments
   gives the first inequality. If the whole lawn is cut, $A \le n\,a_K +
   w_{\max}\,\ell_{\mathrm{mow}}$, which is the second.
 \end{proof}
@@ -465,7 +491,8 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
   ($a_K = 2 \times 0.47 \times 0.25 + \pi \times 0.25^2
   = \SI{0.431}{\metre\squared}$, Chapter~\ref{ch:mower}), $w_{\max} =
   \weff(\kmax) = \SI{1.0065}{\metre}$ (Example~\ref{ex:weffnum}; $\weff$ grows
-  with $|\kappa|$, Figure~\ref{fig:weff}) and the blades engaged once:
+  with $|\kappa|$, Proposition~\ref{prop:weffgrows}) and the blades engaged
+  once:
   \[
     \ell_{\mathrm{mow}} \ge \frac{240 - 0.431}{1.0065}
     = \SI{238.0}{\metre}.
@@ -493,7 +520,9 @@ continuous analogue bounds the length of any path that cuts the whole lawn.
 \begin{inwords}
   The bound says: the blades cannot cut more than about one metre of width
   per metre driven, so a lawn of \SI{240}{\metre\squared} needs at least
-  \SI{238}{\metre} of mowing. It is a guaranteed minimum, not a target: no
+  \SI{238}{\metre} of mowing if the blades are engaged once (each further
+  engagement lowers the bound by $a_K/w_{\max} \approx \SI{0.43}{\metre}$).
+  It is a guaranteed minimum, not a target: no
   real path reaches it, because the turns at the ends of the passes overlap
   and the border needs extra care. The efficiency says how much of the
   mowing distance did useful work.
@@ -511,8 +540,9 @@ causes.
 
 To exercise the simulator, the code has a deliberately naive trajectory
 (\code{mowersim/demo.py}, not a planner): parallel passes along the length of
-the lawn, \SI{0.92}{\metre} apart (the cutting width minus \SI{5}{\centi
-\metre} of overlap), joined by the fastest Reeds--Shepp turn of
+the lawn, $w - o = 0.97 - 0.05 = \SI{0.92}{\metre}$ apart (the cutting
+width $w$ minus an overlap $o = \SI{5}{\centi\metre}$), joined by the fastest
+Reeds--Shepp turn of
 Section~\ref{sec:nextpass}, blades off in reverse. It comes in two
 versions:
 
@@ -525,11 +555,14 @@ versions:
     \leavevmode\\
     The passes stop early enough for the whole turn, mower included, to stay
     on the lawn. The code computes this room by driving the turn and
-    measuring how far the footprint goes beyond the end of the pass
-    (Figure~\ref{fig:turnroom})
-    (\SI{2.46}{\metre} ahead of the rear axle, against \SI{1.55}{\metre} for
-    the mower standing still), and how far it bulges sideways beyond the next
-    pass (\SI{1.64}{\metre}).
+    measuring, on Figure~\ref{fig:turnroom}, how far the footprint goes
+    beyond the end of the pass: \SI{2.46}{\metre} ahead of the rear axle,
+    against $L + L_{\mathrm{front}} = \SI{1.55}{\metre}$ for the mower
+    standing still. It also measures how far the footprint bulges sideways
+    beyond the next pass (\SI{1.64}{\metre}), and how far below the pass it
+    leaves (\SI{0.61}{\metre}), which, with the margin of
+    \SI{5}{\centi\metre}, sets the first pass \SI{0.66}{\metre} above the
+    bottom edge.
 \end{description}
 
 \begin{figure}[H]
@@ -546,31 +579,33 @@ versions:
   \label{fig:turnroom}
 \end{figure}
 
-\begin{figure}[!t]
+
+Figure~\ref{fig:demo} shows both versions, and the table below gives their
+measures.
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/demo}
   \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
     lawn, with the default mower. Left: the path of the middle of the rear
     axle (blue forward, red reverse) and the mower at its start. Right: the
     cut grass (green: once, orange: twice or more, red: missed). Top: the
-    passes run to the edge, and the turns drive the mower off the lawn.
-    Bottom: the passes leave room for the turns; the mower stays on the lawn,
-    but strips at both ends and along the top are not cut.}
+    passes run to the edge, and the turns drive the mower off the lawn; a
+    strip along the top is not reached. Bottom: the passes leave room for
+    the turns; the mower stays on the lawn, but strips at both ends, along
+    the top and (thinner) along the bottom are not cut.}
   \label{fig:demo}
 \end{figure}
-
-Figure~\ref{fig:demo} shows both versions, and the table below gives their
-measures.
 
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
   \toprule
   & passes to the edge & room for the turns \\
   \midrule
-  coverage & 90.4\% & 77.1\% \\
+  coverage & 90.3\% & 77.1\% \\
   missed area & \SI{23.2}{\metre\squared} & \SI{54.9}{\metre\squared} \\
   area cut twice & \SI{17.0}{\metre\squared} & \SI{14.6}{\metre\squared} \\
-  collision samples & 1205 & 0 \\
+  collision samples (every second sample) & 1205 & 0 \\
   length (of which reverse) & \SI{251.0}{\metre} (\SI{10.9}{\metre}) &
     \SI{209.8}{\metre} (\SI{9.9}{\metre}) \\
   time & \SI{4.75}{\minute} & \SI{4.07}{\minute} \\

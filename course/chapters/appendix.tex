@@ -9,7 +9,10 @@
   symbol & meaning & where \\
   \midrule
   $\Omega$, $A$ & the lawn and its area & Chapter~\ref{ch:lawn} \\
+  $A_s$ & signed area of a polygon & Proposition~\ref{prop:shoelace} \\
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
+  $A_{\mathrm{raster}}$ & area of the lawn measured on the raster &
+    Theorem~\ref{thm:rastererror} \\
   $P$ & middle of the rear axle, the reference point & Chapter~\ref{ch:mower}
     \\
   $q = (x, y, \theta)$ & pose: position of $P$ and heading &
@@ -22,8 +25,9 @@
     Theorem~\ref{thm:bicycle} \\
   $J$ & rotation by $+90°$ & Theorem~\ref{thm:bicycle} \\
   $L$, $T$ & wheelbase, track & Figure~\ref{fig:mower} \\
-  $\delta$, $\delta_{\max}$ & steering angle, its maximum &
-    Theorem~\ref{thm:bicycle} \\
+  $s$ & signed distance travelled by $P$ & Theorem~\ref{thm:bicycle} \\
+  $\delta$ & steering angle & Theorem~\ref{thm:bicycle} \\
+  $\delta_{\max}$ & largest steering angle & Section~\ref{sec:deck} \\
   $\kappa = \tan\delta / L$ & curvature of the path of $P$ &
     Theorem~\ref{thm:bicycle} \\
   $\kmax$, $\Rmin = 1/\kmax$ & largest curvature, minimum turning radius &
@@ -31,32 +35,39 @@
   $C$ & instantaneous centre of rotation & Proposition~\ref{prop:icr} \\
   $d$, $r$, $w$ & deck offset, blade radius, cutting width &
     Figure~\ref{fig:mower} \\
+  $y_1$, $y_2$, $c$ & lateral positions of the blade centres, distance
+    between them & Section~\ref{sec:deck} \\
+  $L_{\mathrm{rear}}$, $L_{\mathrm{front}}$, $W_{\mathrm{body}}$,
+    $m_{\mathrm{deck}}$ & overhangs and width of the body, margin of the
+    deck housing & Section~\ref{sec:deck} \\
   $\rho_{\mathrm{in}}$, $\rho_{\mathrm{out}}$ & radii of the annulus swept in
     a turn & Proposition~\ref{prop:blades} \\
   $\weff(\kappa)$ & area swept per metre driven & Proposition~\ref{prop:weff}
     \\
+  $K$, $a_K$ & deck hull, its area & Figure~\ref{fig:hull} \\
+  $w_{\max}$ & largest $\weff(\kappa)$ for $|\kappa| \le \kmax$ &
+    Theorem~\ref{thm:lowerbound} \\
   $L$, $R$, $S$ (letters) & left arc, right arc, straight line &
     Chapter~\ref{ch:paths} \\
   $\ell_{\mathrm{mow}}$ & distance driven with the blades engaged &
     Theorem~\ref{thm:lowerbound} \\
   $\eta$ & efficiency & Definition~\ref{def:efficiency} \\
-  $c_k$, $s$, $o$, $m$ & clearance of headland pass $k$, spacing, overlap,
-    margin & Chapter~\ref{ch:headlands} \\
+  $c_k$, $\lambda$, $o$, $m$ & clearance of headland pass $k$, spacing,
+    overlap, margin & Chapter~\ref{ch:headlands} \\
   $b_{\max}$ & half-width of the mower & Chapter~\ref{ch:headlands} \\
-  $a_K$ & area of the deck hull & Proposition~\ref{prop:weff} \\
   $a_{\mathrm{turn}}$ & reach of a turn beyond the rear axle &
-    Section~\ref{sec:shift} \\
+    Section~\ref{sec:howmany} \\
   $T(j)$ & time of a turn over $j$ passes & Definition~\ref{def:passorder}
     \\
   $W(\theta)$ & width of a region across $\theta$ &
     Theorem~\ref{thm:minwidth} \\
-  $\dot\delta_{\max}$, $\sigma$ & steering rate, largest rate of change
+  $\dot\delta_{\max}$, $\mu$ & steering rate, largest rate of change
     of $\kappa$ & Proposition~\ref{prop:sharpness} \\
   $\ell_c$ & length of a ramp from $0$ to $\kmax$ &
     Example~\ref{ex:fullramp} \\
   $T_{\mathrm{tr}}(p, q)$, $t(i, a)$ & time of a transfer, of a cell
     mowed in a way & Definition~\ref{def:cellorder} \\
-  $e_y$, $e_\theta$, $\ell$ & lateral and heading errors, settling distance
+  $e_y$, $e_\theta$, $\ell_s$ & lateral and heading errors, settling distance
     & Proposition~\ref{prop:feedback} \\
   $L_d$ & lookahead distance of pure pursuit & Chapter~\ref{ch:following}
     \\
@@ -65,6 +76,13 @@
   \bottomrule
 \end{tabular}
 \end{center}
+
+A few letters have a local meaning in one chapter, stated where they
+appear: in Chapter~\ref{ch:lawn}, $P$, $P_0, \dots, P_k$ are polygons, $q$
+is a point of the plane and $\ell$ the length of the boundary; in
+Chapters~\ref{ch:paths} and~\ref{ch:swaths}, $L$, $R$ and $S$ are also the
+letters of the words; in Chapter~\ref{ch:swaths}, $T(j)$ is a turn
+time.
 
 \section{Running the code}
 
@@ -86,8 +104,9 @@ python tools/course_figures.py                # redraw the figures
 \end{verbatim}
 
 The dimensions and speeds of the mower are in \code{mower.json}; to use
-another file, put \code{-{}-mower my\_mower.json} before the command:
-\code{python -m mowersim -{}-mower my\_mower.json plan ...}. To use another
+another file, add \code{-{}-mower my\_mower.json} before or after the
+command: \code{python -m mowersim -{}-mower my\_mower.json plan ...}. To use
+another
 machine, measure:
 
 \begin{description}
@@ -99,7 +118,14 @@ machine, measure:
   \item[The deck.]
     \leavevmode\\
     The distance $d$ from the rear axle to the centre of the deck, the
-    cutting width, and the number and position of the blades.
+    radius $r$ of the blades and the lateral position of each blade centre
+    (the cutting width follows), and how far the deck housing extends
+    beyond the blade circles.
+  \item[The body.]
+    \leavevmode\\
+    The wheelbase $L$, the track $T$, the overhangs of the body behind the
+    rear axle and ahead of the front axle, and its width; the diameter and
+    width of the wheels (for the drawings).
   \item[The speeds.]
     \leavevmode\\
     Forward on straight lines and in turns, in reverse, and the time to stop,

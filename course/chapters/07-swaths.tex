@@ -65,8 +65,9 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
         \fill[blue!70!black] (\x+0.11,\q) circle (0.045);
       }
       \draw[densely dashed] (-0.2,0) -- (1.5,0) (-0.2,3.2) -- (1.5,3.2);
-      \draw[<->] (1.4,-0.1) -- (1.4,0) node[right] {$o$};
-      \draw[<->] (1.6,-0.4) -- (1.6,0.4) node[midway, right] {$w$};
+      \draw[<->] (1.4,-0.1) -- (1.4,0);
+      \draw (1.4,-0.05) -- (1.75,-0.25) node[right] {$o$};
+      \draw[<->] (1.6,-0.1) -- (1.6,0.7) node[midway, right] {$w$};
       \draw[<->] (-0.35,0.3) -- (-0.35,1.0) node[midway, left] {$\lambda$};
       \draw[<->] (-0.65,0) -- (-0.65,3.2) node[midway, left] {$W$};
     \end{scope}
@@ -119,7 +120,8 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 Along its length, a swath stops a distance $r$ (the radius of a blade)
 before the edge of the interior: the front of the blades then reaches the
-edge. This is what Proposition~\ref{prop:headlandcount} assumed when it
+edge on the axes of the blades (Section~\ref{sec:howmany}). This is what
+Proposition~\ref{prop:headlandcount} assumed when it
 counted the headland passes, up to the overlap $o$: since the interior
 reaches $o$ into the cut of the last ring, the condition actually needed is
 $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
@@ -134,7 +136,8 @@ The deck is ahead of the rear axle. At the end of a pass the deck's centre
 is on the line where the swaths stop, and the rear axle is $d$ behind it,
 inside the interior. The next pass, driven the other way, starts with its
 deck's centre on the same line, so its rear axle is $d$ behind that line,
-outside the interior (Figure~\ref{fig:shift}).
+on the side of the headland: $d - r$ beyond the edge of the interior
+(\SI{0.30}{\metre} for the default mower; Figure~\ref{fig:shift}).
 
 \begin{inwords}
   Between the end of a pass and the start of the next, the rear axle must
@@ -155,9 +158,10 @@ the end of the pass, the room that the headland must leave.
   \centering
   \includegraphics[width=\textwidth]{figures/shift}
   \caption{The end of a pass (start, green arrow: the rear axle) and the
-    start of the next one driven the other way (goal, purple arrow), with
-    the mower drawn at both poses: the decks are on the same line (green,
-    the edge of the region to mow, where the swaths stop), so the rear axles
+    start of the next one driven the other way (goal, violet arrow), with
+    the mower drawn at both poses: the decks are on the same line (green:
+    the line where the swaths stop, $r$ inside the edge of the interior),
+    so the rear axles
     are $2d$ apart. The path of the rear axle is blue forward and red
     reverse; black triangles mark the changes of direction. The red dashed
     line is the farthest point reached by the mower's outline. Left: to the
@@ -213,7 +217,7 @@ called the \emph{jump}.
     \draw[densely dotted] (0,0) -- (0,4.2) (1.1,3.68) -- (1.1,4.2);
     \draw[<->] (-2.4,0) -- (-2.4,3.68) node[midway, left] {$\Delta$};
     \node[green!40!black, below] at (-1.4,0) {end of a pass};
-    \node[violet, above] at (-1.4,3.68) {start of the pass $j$ over};
+    \node[violet, above] at (-1.4,3.68) {start of the pass four over};
   \end{tikzpicture}
   \caption{The forward turn $L^+S^+L^+$ over a jump $\Delta$, drawn for
     Example~\ref{ex:fourover} ($\Delta = \SI{3.68}{\metre}$, four passes
@@ -229,9 +233,15 @@ called the \emph{jump}.
   $C_1 = (0, R)$. Arriving at $(2d, \Delta)$ with heading $\pi$ while
   turning left, it goes round the centre
   $C_2 = (2d, \Delta) + R(0, -1) = (2d, \Delta - R)$, since the centre is on the
-  left of the heading. A straight line touching two circles of the same radius,
-  both driven counter-clockwise, is parallel to $C_2 - C_1 = (2d, \Delta - 2R)$
-  and as long as it: its length is $\sqrt{(2d)^2 + (\Delta - 2R)^2}$. Its
+  left of the heading ($C_1 \ne C_2$, since $d > 0$). On the straight line
+  between the two arcs the heading is constant, $\beta$ say, and at the
+  point where the mower leaves an arc driven counter-clockwise, or joins
+  one, the centre of that arc is at the distance $R$ to its left, in the
+  direction $(-\sin\beta, \cos\beta)$. The two ends of the line are
+  therefore $C_1 + R(\sin\beta, -\cos\beta)$ and $C_2 + R(\sin\beta,
+  -\cos\beta)$: the line is the segment $C_1C_2$ moved by the same vector,
+  so it is parallel to $C_2 - C_1 = (2d, \Delta - 2R)$ and as long as it:
+  its length is $\sqrt{(2d)^2 + (\Delta - 2R)^2}$. Its
   heading $\beta = \operatorname{atan2}(\Delta - 2R, 2d)$ is in $[0, \pi/2)$
   when $\Delta \ge 2R$. The first arc turns the heading from $0$ to $\beta$, the
   second from $\beta$ to $\pi$: together they turn by $\pi$ and their length is
@@ -294,7 +304,7 @@ every pass once, and its cost is the sum of the times of its turns.
   $\{0, \dots, N - 1\}$: the pass driven $k$-th is the pass $i_k$ (passes
   numbered by lateral position). Its cost is
   \[
-    C = \sum_{k=1}^{N-1} T\bigl(|i_{k+1} - i_k|\bigr).
+    J = \sum_{k=1}^{N-1} T\bigl(|i_{k+1} - i_k|\bigr).
   \]
 \end{definition}
 
@@ -304,7 +314,10 @@ with an unusual distance ($T$ does not increase with the jump). It was posed for
 field operations by Bochtis and Vougioukas~\cite{bochtis2008minimising}, who
 report that the optimal sequences reduce the non-working distance by
 up to half, depending on the operation. For a few dozen
-passes a local search finds very good orders. The code starts from the lateral
+passes a local search finds good orders: for the default mower, it finds the
+optimal order for every number of passes up to $14$, checked against an
+exact computation by dynamic programming over the subsets of passes. The
+code starts from the lateral
 order and from interleaved blocks ($i, i + k, i + 1, i + k + 1, \dots$ for $k =
 2, \dots, 7$), and improves each of them while one of two moves lowers the
 cost:
@@ -448,8 +461,9 @@ Proposition~\ref{prop:passcount}. The direction that makes the interior
 narrowest is therefore a good choice.
 
 \begin{theorem}{Minimum width}{minwidth}
-  The smallest width $\min_\theta W(\theta)$ of a polygon is reached at
-  the direction of an edge of its convex hull (Figure~\ref{fig:minwidth}).
+  The smallest width $\min_\theta W(\theta)$ of a polygon with non-empty
+  interior is reached at the direction of an edge of its convex hull
+  (Figure~\ref{fig:minwidth}).
 \end{theorem}
 
 \begin{figure}[H]
@@ -483,8 +497,11 @@ narrowest is therefore a good choice.
 \end{figure}
 
 \begin{proof}
-  The width only depends on the extreme values of $p \cdot \bn(\theta)$, which
-  are reached at vertices of the convex hull. Over
+  The width only depends on the extreme values of $p \cdot \bn(\theta)$ over
+  the polygon. These are reached at vertices of the convex hull: every point
+  of the hull is an average of its vertices with non-negative weights, so
+  $p \cdot \bn(\theta)$ there is the same average of its values at the
+  vertices, at most their largest and at least their smallest. Over
   an interval of directions where the same vertex $v_a$ gives the largest
   value and the same vertex $v_b$ the smallest,
   \[
@@ -494,14 +511,21 @@ narrowest is therefore a good choice.
   where $\gamma$ is the direction for which $\bn(\gamma)$ points along
   $v_a - v_b$ (the cosine of the angle between two unit vectors
   $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
-  positive on the interval, so $\theta -
+  positive on the interval (the polygon has a non-empty interior, so its
+  width is positive in every direction), so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its
-  ends. The ends are the directions where $v_a$ or $v_b$ changes, that is,
-  where $\bn(\theta)$ is perpendicular to an edge of the hull: $\theta$ is
-  then the direction of that edge. There are finitely many such intervals,
-  they cover all directions, and $W$ is continuous, so its smallest value
-  over all directions is reached at an end of one of them.
+  ends. The ends are the directions where $v_a$ or $v_b$ changes. Where the
+  largest value passes from a vertex $v$ to a vertex $v'$, both give it, so
+  $v \cdot \bn(\theta) = v' \cdot \bn(\theta)$: $\bn(\theta)$ is
+  perpendicular to $v' - v$, and all the hull lies on one side of the line
+  through $v$ and $v'$ along $\bu(\theta)$, so $[v, v']$ is an edge of the
+  hull and $\theta$ is its direction (the same for the smallest value).
+  There are finitely many such intervals and they cover all directions.
+  $W$ is continuous, as the difference between the largest and the smallest
+  of finitely many continuous functions $\theta \mapsto v \cdot
+  \bn(\theta)$, so its smallest value over all directions is reached at an
+  end of one of the intervals.
 \end{proof}
 
 Houle and Toussaint~\cite{houle1988computing} use this property to compute
@@ -509,7 +533,8 @@ the width of a set of points; for a convex polygon, the computation takes
 time linear in its number of vertices.
 
 The planner estimates the time for the directions of the edges of the
-convex hull, and for every multiple of $15°$ (the ceiling in the number of
+convex hull longer than \SI{0.5}{\metre}, and for every multiple of $15°$ (the
+ceiling in the number of
 passes and the lengths of the passes make the estimate differ a little from
 the width), and keeps the fastest. Figure~\ref{fig:direction} shows the
 estimate for the interiors of the rectangle and the L-shape: the passes run
@@ -562,7 +587,8 @@ obstacle (Hybrid A*, Section~\ref{sec:hybrid}; Figure~\ref{fig:shorten}).
     \node[left] at (0,0) {previous pass};
     \node[left] at (0,1.84) {next pass};
   \end{tikzpicture}
-  \caption{When no turn fits near an oblique border (green), the planner
+  \caption{When no turn fits near an oblique edge of the interior (green;
+    the headland and the border are beyond it), the planner
     stops the previous pass $g_p$ early and starts the next one $g_n$ late
     (dotted: the parts given up), and joins them with a turn (orange) that
     fits; the blades stay on along its forward legs.}
@@ -621,8 +647,9 @@ passes.
 
 \begin{inwords}
   Parallel passes cost one turn each, so they run across the smallest width
-  of the interior. A car-like mower cannot turn forward into the next pass,
-  only into a pass three or more widths away; driving the passes in an order
+  of the interior. A car-like mower cannot turn forward into the next pass
+  without a loop; a simple forward turn needs a pass three or more widths
+  away; driving the passes in an order
   that jumps over a few of them turns three-point turns into forward turns,
   at the cost of a wider headland. Both choices assume that the passes are
   regular; lawns whose passes are not, like the L-shape, are cut into

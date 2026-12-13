@@ -12,7 +12,7 @@ each of which is mowed by its own passes, in its own direction.
 \section{Monotone regions}
 
 \begin{definition}{Monotone region}{monotone}
-  A region is \emph{monotone} in the direction $\theta$ if every line
+  A closed region is \emph{monotone} in the direction $\theta$ if every line
   parallel to $\theta$ meets it in at most one segment
   (Figure~\ref{fig:monotone}).
 \end{definition}
@@ -82,6 +82,9 @@ coverage.
     each is the only neighbour of the other across the line between them;
     otherwise, start a new cell.
 \end{description}
+Two pieces, or a cell and a piece, are \emph{neighbours} across a line if
+their sides on that line share a segment of positive length (pieces that
+share only a point are not).
 
 \begin{proposition}{Pieces are trapezoids}{trapezoids}
   Each piece of a strip between two consecutive vertex lines is a trapezoid
@@ -98,7 +101,6 @@ coverage.
     \draw[dashed, red!70!black] (-0.6,0) -- (8.6,0) (-0.6,2) -- (8.6,2);
     \draw[thick, green!40!black] (0.5,0) -- (0.2,2) (2.0,0) -- (2.6,2)
       (4.0,0) -- (6.3,2) -- (7.5,0);
-    \draw[thick, green!40!black] (6.3,2) -- (6.6,2.6) (6.3,2) -- (5.8,2.6);
     \fill[red!70!black] (6.3,2) circle (0.06);
     \node[right] at (8.6,0) {vertex line};
     \node[right] at (8.6,2) {next vertex line};
@@ -128,28 +130,33 @@ coverage.
 \end{proof}
 
 \begin{proposition}{Merging keeps monotone cells}{merge}
-  Let $A$ be a monotone cell whose top is on the line $y = y_c$ and $B$ a
-  monotone piece whose bottom is on the same line. If $A$ and $B$ touch
-  along that line, then $A \cup B$ is monotone.
+  Let $A$ be a monotone cell contained in the half-plane $y \le
+  y_{\mathrm{cut}}$, with its top on the line $y = y_{\mathrm{cut}}$, and
+  $B$ a monotone piece contained in $y \ge y_{\mathrm{cut}}$, with its bottom
+  on that line. If $A$ and $B$ are neighbours across that line, then $A
+  \cup B$ is monotone.
 \end{proposition}
 
 \begin{proof}
-  A horizontal line below $y_c$ meets $A \cup B$ only in $A$, and one above
-  $y_c$ only in $B$: one segment at most, since both are monotone. On the line
-  $y = y_c$, the top of $A$ and the bottom of $B$ are single segments (the
-  closures of monotone regions) that overlap, since $A$ and $B$ touch along
-  this line; their union is one segment.
+  A horizontal line below $y_{\mathrm{cut}}$ meets $A \cup B$ only in $A$,
+  and one above $y_{\mathrm{cut}}$ only in $B$: one segment at most, since
+  both are monotone. On the line $y = y_{\mathrm{cut}}$, the top of $A$ and
+  the bottom of $B$ are single segments (both are monotone) that overlap,
+  since $A$ and $B$ are neighbours across this line; their union is one
+  segment.
 \end{proof}
 
 The merge asks for more, that each be the only neighbour of the other:
 where a cell has two pieces above it, joining it to one of them would be an
 arbitrary choice, and the passes of the cell would end at the other. A
 merge fails exactly where a piece has two neighbours across the line: at a
-vertex from which the cut line extends into the region on both sides (the
-two edges at that vertex are on the same side of the line, and the region
-is on the other). Such a vertex is a \emph{critical point} of the sweep:
-there the number of pieces on a horizontal line changes from one to two or
-from two to one. Every other cut line disappears in the merge. In
+vertex, or at an edge of the border lying on the line, from which the cut
+line extends into the region on both sides (the edges that leave it are on
+one side of the line, and the region covers the other side near it). Such
+a place is a \emph{critical point} of the sweep: there the number of
+pieces on a horizontal line changes by one. With the one-to-one rule alone,
+every other cut line disappears in the merge (the next section adds a
+second rule). In
 Figure~\ref{fig:decomposition}, the eight pieces of the rectangle with a
 pond become four cells, and the cuts that remain go through the lowest
 and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
@@ -163,11 +170,11 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
       \draw[dashed, red!70!black] (-0.8,1.5) -- (5.0,1.5);
       \node at (2,0.7) {$A$};
       \node at (2,2.2) {$B$};
-      \node[right] at (5.0,1.5) {$y = y_c$};
+      \node[right] at (5.0,1.5) {$y = y_{\mathrm{cut}}$};
       \node at (2,-0.6) {(a) a merge};
     \end{scope}
     \begin{scope}[xshift=8cm]
-      \fill[green!20] (0,0) rectangle (5,3);
+      \fill[green!20] (0,0) rectangle (5,4);
       \fill[blue!20] (2.5,1.4) -- (3.6,2.3) -- (2.5,3.4) -- (1.4,2.3) -- cycle;
       \draw[thick, green!40!black] (2.5,1.4) -- (3.6,2.3) (2.5,1.4)
         -- (1.4,2.3);
@@ -181,7 +188,8 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
     \end{scope}
   \end{tikzpicture}
   \caption{(a) A monotone cell $A$ and a monotone piece $B$ that touch along
-    the line $y = y_c$, each the only neighbour of the other: their union is
+    the line $y = y_{\mathrm{cut}}$, each the only neighbour of the other:
+    their union is
     monotone, and the cut between them disappears. (b) At the lowest vertex
     of a hole (red), both edges go up and the region is on both sides: the
     piece below has two neighbours above, the merge stops, and the cut
@@ -216,10 +224,12 @@ passes. The planner therefore adds a rule to the merge.
 \begin{definition}{End jump}{endjump}
   Across a cut line, the \emph{end jump} between a cell $A$ below and a
   piece $B$ above is the larger of the distances between the left ends and
-  between the right ends of the top side of $A$ and the bottom side of $B$.
-  The planner merges $A$ and $B$ only if the end jump is at most
-  \SI{1}{\metre} (Figure~\ref{fig:endjump}).
+  between the right ends of the top side of $A$ and the bottom side of $B$
+  (Figure~\ref{fig:endjump}).
 \end{definition}
+
+The planner merges $A$ and $B$ only if their end jump is at most
+$j_{\max}$, \SI{1}{\metre} by default.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -250,9 +260,12 @@ passes. The planner therefore adds a rule to the merge.
   \end{minipage}
 \end{figure}
 
-The two sides are on the same line, so their ends differ only where an
-edge of the border lies on that line: the end jump is the length of that
-edge. On a curved border such edges are short or absent and the cells still
+The two sides are on the same line, and the part of one side that the
+other does not cover has the region on one side only (above it or below
+it, not both), so it is border. Their ends therefore differ only where the
+border lies along that line: the end jump is the length of border on the
+line at the left end or at the right end, whichever is larger. On a curved
+border such edges are short or absent and the cells still
 merge; where the border has a long edge parallel to the passes, as at the
 inner corner of the L-shape, a new cell starts. The L-shape
 splits into its two arms.
@@ -270,15 +283,17 @@ convex hull and every $15°$), and for each of them:
 \begin{description}
   \item[Decomposes.]
     \leavevmode\\
-    It cuts and merges as above, then merges cells smaller than $4w^2$
-    (\SI{3.8}{\metre\squared}) into the neighbour it shares the longest
-    boundary with, when the union is still monotone in that neighbour's
-    direction.
+    It cuts and merges as above, then merges each cell smaller than $4w^2$
+    (\SI{3.8}{\metre\squared}) into a neighbour: the one with the longest
+    shared boundary for which the union is a single polygon and is still
+    monotone in the direction of the sweep (tested on lines
+    \SI{0.2}{\metre} apart).
   \item[Chooses a direction per cell.]
     \leavevmode\\
     Among the candidate directions of the cell in which it is monotone, the
     one with the smallest estimated time (the estimate of
-    Figure~\ref{fig:direction}).
+    Figure~\ref{fig:direction}); if there is none, the direction of the
+    sweep, in which the cell is monotone by construction.
   \item[Estimates the time.]
     \leavevmode\\
     The sum of the estimates of the cells, plus \SI{30}{\second} per cell
@@ -306,11 +321,15 @@ garden it finds four cells (Figure~\ref{fig:gardencells}).
 \section{Mowing cell by cell}
 
 The planner of this chapter mows the headland, then the cells one after
-the other, each time the cell whose first or last swath has an end closest
-to the mower. Each cell is mowed by the passes of Chapter~\ref{ch:swaths},
-starting with the fastest of the four ways in, and the mower drives to the
-next cell with the blades off. The order of the cells is greedy here;
-Chapter~\ref{ch:order} improves it.
+the other, each time the cell whose two outermost swaths (the first and
+the last by lateral position) have an end closest to the mower; with the
+order with jumps, the cell is then entered elsewhere, at an end of the
+first or the last pass of its order. Each cell is
+mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
+entry the mower reaches fastest, and the mower drives to the next cell
+with the blades off. The order of the cells is greedy here;
+Chapter~\ref{ch:order} chooses it by an exact method (which, on these
+lawns, changes little).
 
 A pass may now end on a cut, inside the lawn, rather than on the headland.
 The turn there runs over the neighbouring cell, which is lawn: the

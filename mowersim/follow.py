@@ -1,4 +1,5 @@
-"""Driving a planned path: a simulated mower that follows it with pure pursuit.
+"""Driving a planned path: a simulated mower that follows it with a feedback
+controller (or pure pursuit).
 
 The real mower does not drive the plan exactly. It knows its pose only from a
 localisation system (satellite positioning with corrections, odometry), with

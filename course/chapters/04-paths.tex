@@ -34,7 +34,7 @@ it can only drive forward, then when it can also reverse?
   lengths are in the ratio $R$ (Figure~\ref{fig:normalise}).
 \end{proposition}
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
     % (a) in the lawn's frame, R = 1.5
@@ -95,15 +95,17 @@ it can only drive forward, then when it can also reverse?
       origin;
     \item the rotation by $-\theta_0$, of matrix
       \[
-        Q = \begin{pmatrix} \cos(-\theta_0) & -\sin(-\theta_0) \\
+        \mathrm{Rot}_{-\theta_0} = \begin{pmatrix} \cos(-\theta_0) &
+        -\sin(-\theta_0) \\
                             \sin(-\theta_0) & \cos(-\theta_0) \end{pmatrix}
           = \begin{pmatrix} \cos\theta_0 & \sin\theta_0 \\
                             -\sin\theta_0 & \cos\theta_0 \end{pmatrix} ;
       \]
     \item the scaling by $1/R$, of matrix
-      $S = \begin{pmatrix} 1/R & 0 \\ 0 & 1/R \end{pmatrix}$.
+      $\Lambda = \begin{pmatrix} 1/R & 0 \\ 0 & 1/R \end{pmatrix}$.
   \end{itemize}
-  So a point $p$ goes to $\Phi(p) = S\,Q\,(p - p_0)$. In homogeneous
+  So a point $p$ goes to $\Phi(p) = \Lambda\,\mathrm{Rot}_{-\theta_0}\,(p -
+  p_0)$. In homogeneous
   coordinates, where the translation is a matrix too, this is the product
   \[
     \begin{pmatrix} \hat x \\ \hat y \\ 1 \end{pmatrix}
@@ -123,7 +125,7 @@ it can only drive forward, then when it can also reverse?
   \emph{Headings.} The heading $\theta$ is the direction of the unit
   vector $u(\theta) = (\cos\theta, \sin\theta)^{\mathsf T}$, and
   \[
-    Q\,u(\theta)
+    \mathrm{Rot}_{-\theta_0}\,u(\theta)
     = \begin{pmatrix} \cos\theta_0\cos\theta + \sin\theta_0\sin\theta \\
                       -\sin\theta_0\cos\theta + \cos\theta_0\sin\theta
       \end{pmatrix}
@@ -148,12 +150,15 @@ it can only drive forward, then when it can also reverse?
     \frac{d\theta}{dt} = v\,\kappa ,
   \]
   and the length of the path is $\ell = \int |v|\,dt$. The image of the
-  path is $r(t) = \Phi\bigl(p(t)\bigr) = \frac1R\,Q\,\bigl(p(t) -
-  p_0\bigr)$, followed at the same times. Differentiating ($Q$, $p_0$ and
+  path is $r(t) = \Phi\bigl(p(t)\bigr) =
+  \frac1R\,\mathrm{Rot}_{-\theta_0}\,\bigl(p(t) -
+  p_0\bigr)$, followed at the same times. Differentiating
+  ($\mathrm{Rot}_{-\theta_0}$, $p_0$ and
   $R$ are constants),
   \[
-    \frac{dr}{dt} = \frac1R\,Q\,\frac{dp}{dt}
-    = \frac{v}{R}\,Q\,u(\theta) = \frac{v}{R}\,u(\theta - \theta_0) .
+    \frac{dr}{dt} = \frac1R\,\mathrm{Rot}_{-\theta_0}\,\frac{dp}{dt}
+    = \frac{v}{R}\,\mathrm{Rot}_{-\theta_0}\,u(\theta) = \frac{v}{R}\,u(\theta
+    - \theta_0) .
   \]
   This is the bicycle model again, with the heading
   $\tilde\theta = \theta - \theta_0$ and the signed speed
@@ -171,16 +176,19 @@ it can only drive forward, then when it can also reverse?
   \end{itemize}
 
   \emph{One to one.} $\Phi$ can be undone:
-  $p = p_0 + R\,Q^{\mathsf T}\,\Phi(p)$, since $Q^{\mathsf T}Q = I$
-  ($Q^{\mathsf T}$ is the rotation by $+\theta_0$). The same computation
-  with $Q^{\mathsf T}$ and $R$ in place of $Q$ and $1/R$ takes the paths
+  $p = p_0 + R\,\mathrm{Rot}_{-\theta_0}^{\mathsf T}\,\Phi(p)$, since
+  $\mathrm{Rot}_{-\theta_0}^{\mathsf T}\mathrm{Rot}_{-\theta_0} = I$
+  ($\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ is the rotation by $+\theta_0$). The
+  same computation
+  with $\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ and $R$ in place of
+  $\mathrm{Rot}_{-\theta_0}$ and $1/R$ takes the paths
   back, hence the one-to-one correspondence.
 \end{proof}
 
 From now on the start is $(0, 0, 0)$, the turning radius is $1$, and the
 goal $(\hat x, \hat y, \varphi)$ is simply written $(x, y, \varphi)$: the
 curvature is bounded by $|\kappa| \le 1$, and an arc of curvature $\pm 1$
-and length $t$ turns the heading by $t$ radians.
+and length $\ell$ turns the heading by $\ell$ radians.
 
 The shortest paths will turn out to be made of three kinds of pieces only
 (Figure~\ref{fig:letters}):
@@ -434,15 +442,15 @@ to the goal, and the straight line is a common tangent of these circles
 
 \begin{example}{$LSL$ to $(4, 1.5, 60°)$}{lslnum}
   With $\varphi = 60°$: $c_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) = (4 -
-  0.8660,\; 1.5 + 0.5) = (3.1340, 2.0)$, so $c_1 - c_0 = (3.1340, 1.0)$ and
+  0.86603,\; 1.5 + 0.5) = (3.13397, 2.0)$, so $c_1 - c_0 = (3.13397, 1.0)$ and
   \begin{align*}
-    \ell_2 &= \sqrt{3.1340^2 + 1.0^2} = 3.2897, \qquad
-    \alpha = \atantwo(1.0, 3.1340) = \SI{0.3089}{\radian}\;(17.7°), \\
+    \ell_2 &= \sqrt{3.13397^2 + 1.0^2} = 3.2896, \qquad
+    \alpha = \atantwo(1.0, 3.13397) = \SI{0.3089}{\radian}\;(17.7°), \\
     \ell_1 &= \alpha = 0.3089, \qquad
     \ell_3 = \varphi - \alpha = 1.0472 - 0.3089
       = \SI{0.7383}{\radian}\;(42.3°),
   \end{align*}
-  a total length of $0.3089 + 3.2897 + 0.7383 = 4.3369$ times the turning
+  a total length of $0.3089 + 3.2896 + 0.7383 = 4.3368$ times the turning
   radius (Figure~\ref{fig:lsl}).
 \end{example}
 
@@ -472,11 +480,11 @@ both families with the geometric arguments behind them.
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
 goals.
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.76\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
-    arrow) to six other poses (purple arrows), for the default mower
+    arrow) to six other poses (violet arrows), for the default mower
     (turning radius \SI{1.43}{\metre}, axes in metres). Blue: forward, red:
     reverse; black triangles: cusps. The word above each panel gives each
     segment's letter and direction ($+$ forward, $-$ reverse).}
@@ -536,9 +544,12 @@ solutions:
 
   \emph{Time flip.} The new word has the same letters, so the same
   $\kappa$, and the opposite signed lengths: it is driven with the speed
-  $\tilde v = -v$ (same gear changes, opposite directions). The guess is
-  the mirror image in the $y$ axis,
-  $(\tilde x, \tilde y, \tilde\theta) = (-x, y, -\theta)$. It starts at
+  $\tilde v = -v$ (same gear changes, opposite directions). The guess
+  mirrors the positions in the $y$ axis and takes the heading
+  $\tilde\theta = -\theta$: $(\tilde x, \tilde y, \tilde\theta) = (-x, y,
+  -\theta)$. (The mirror image of the heading $\theta$ in the $y$ axis is
+  $\pi - \theta$; the heading $-\theta$ is that direction turned by a half
+  turn, since the mirrored mower drives in the opposite gear.) It starts at
   $(0, 0, 0)$, and, using $\cos(-\theta) = \cos\theta$ and
   $\sin(-\theta) = -\sin\theta$,
   \begin{align*}
@@ -621,7 +632,12 @@ them apart.
 \begin{itemize}
   \item \emph{The word formulas}: Proposition~\ref{prop:lsl} and the eleven
     other base formulas, with the symmetries. From the goal, they compute
-    the lengths of a word. A word with its lengths \emph{is} a path: a list
+    the lengths of a word. (In the Reeds--Shepp list the code keeps the
+    $LSL$ formula only when $0 \le \alpha \le \pi$, without taking $\alpha$
+    modulo $2\pi$ as Proposition~\ref{prop:lsl} does: with reverse allowed,
+    a first arc longer than a half turn is never part of a shortest path.
+    Example~\ref{ex:lslnum} uses the Dubins form.) A word with its lengths
+    \emph{is} a path: a list
     of segments, each a letter (L, R or S) and a signed length.
   \item \emph{The arc formulas} of Proposition~\ref{prop:arc}. From a pose
     and one segment, they compute the pose at the end of the segment.
@@ -683,9 +699,10 @@ The repository comes with automated tests (\code{tests/test\_mowersim.py},
 run with \code{pytest}), small programs that call the planner on chosen
 inputs and fail if a result is wrong. They are run whenever the code is
 changed, not when the planner is used. For the path words, they draw
-thousands of random pairs of poses (positions in a
-$\SI{10}{\metre} \times \SI{10}{\metre}$ square, any headings), ask the
-planner for the path between them, and check five things.
+hundreds to thousands of random pairs of poses (from 200 to 3000
+depending on the test; positions in a square of side 10 turning radii, any
+headings), ask the planner for the path between them, and check five
+things.
 \begin{enumerate}
   \item \emph{The returned path ends at the goal, computed without the arc
     formulas.} This covers the second weak point. The test takes the path
@@ -729,9 +746,10 @@ each in a different way.
 \label{sec:nextpass}
 
 Every back-and-forth pattern meets the same manoeuvre: at the end of a pass
-heading east, go to the start of the next pass, one cutting width over
-(minus a small overlap), heading west. For the default mower this is the goal
-$(0, \SI{0.92}{\metre}, 180°)$ from $(0, 0, 0)$, with
+heading east, go to the start of the next pass, one cutting width $w$ over
+minus a small overlap $o$ between neighbouring bands, heading west: the goal
+$(0, w - o, 180°)$ from $(0, 0, 0)$. For the default mower, with $o =
+\SI{5}{\centi\metre}$, $w - o = 0.97 - 0.05 = \SI{0.92}{\metre}$, with
 $\Rmin = \SI{1.4301}{\metre}$; in normalised coordinates,
 $(0,\; 0.92 / 1.4301,\; \pi) = (0, 0.6433, \pi)$.
 
@@ -750,7 +768,7 @@ make a three-point turn $L^+R^-L^+$ instead, only \SI{4.49}{\metre} long
   \centering
   \includegraphics[width=0.85\textwidth]{figures/next_pass}
   \caption{Going from the end of a pass (green arrow, heading east) to the
-    start of the next one, \SI{0.92}{\metre} to the left (purple arrow,
+    start of the next one, \SI{0.92}{\metre} to the left (violet arrow,
     heading west), for the default mower. Left: the shortest forward-only
     path, a bulb turn $RLR$ of \SI{9.35}{\metre}. Right: the shortest path
     with reverse, a three-point turn $L^+R^-L^+$ of \SI{4.49}{\metre}; the
@@ -767,7 +785,10 @@ estimates the time of a path with a simple model:
 \begin{definition}{Time of a path}{time}
   With $v_{\mathrm{mow}}$ the forward speed on straight lines,
   $v_{\mathrm{turn}}$ the forward speed on arcs, $v_{\mathrm{rev}}$ the
-  reverse speed and $t_{\mathrm{shift}}$ the time lost at each cusp,
+  reverse speed, $t_{\mathrm{shift}}$ the time lost at each cusp,
+  $n_{\mathrm{cusps}}$ the number of cusps of the path, and $\ell_i \ge 0$
+  the distance driven on its segment $i$ (the absolute value of its signed
+  length, in metres),
   \[
     t = \sum_{\text{straight, forward}} \frac{\ell_i}{v_{\mathrm{mow}}}
       + \sum_{\text{arc, forward}} \frac{\ell_i}{v_{\mathrm{turn}}}
@@ -844,5 +865,5 @@ candidates), but it is the right choice among them.
   \code{shortest}, \code{fastest} and \code{path\_time}
   (Definition~\ref{def:time}). \code{python -m mowersim path 0 0.92 180
   -{}-compare} prints the lengths and times of
-  Example~\ref{ex:threepoint}.
+  Example~\ref{ex:threepoint}, rounded.
 \end{incode}

@@ -12,7 +12,8 @@ course leaves open.
 \section{How good is the estimate?}
 
 The estimate of Chapter~\ref{ch:swaths} counts the length of the passes at
-mowing speed and one standard turn per pass. A planned cell differs in
+mowing speed and one standard turn between each pass and the next ($N -
+1$ turns for $N$ passes). A planned cell differs in
 three ways: the ends of the passes are oblique, so the turns join passes
 whose ends are not side by side; a turn that does not fit is replaced by a
 slower one, or the passes are shortened; and short passes cost a whole
@@ -23,8 +24,11 @@ seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
 surrounds each with a border of \SI{2.02}{\metre} (the depth of two headland
 passes, so that the turns have the room they would have inside a lawn),
 picks a candidate direction, and plans the cell with the planner of
-Chapter~\ref{ch:swaths} (cells where a turn cannot be planned are drawn
-again; Figure~\ref{fig:randomcells}).
+Chapter~\ref{ch:swaths}: the lateral order of the passes, the first pass
+driven forward from its start, a margin of \SI{5}{\centi\metre} (cells
+where a turn cannot be planned are drawn again;
+Figure~\ref{fig:randomcells}). The random draws start from fixed seeds, so
+the numbers below can be reproduced.
 
 \begin{figure}[H]
   \centering
@@ -37,11 +41,14 @@ again; Figure~\ref{fig:randomcells}).
 
 On the 100 cells kept for testing in the next section, the estimate is
 \SI{2.7}{\percent} off the planned time on average, and up to \SI{13}{\percent};
-it is almost always too low (it ignores the slower turns at oblique ends and the
-passes shortened to make a turn fit). What matters for the planner, however, is
+it is too low in all 100 cells (it ignores the slower turns at oblique ends and
+the passes shortened to make a turn fit). What matters for the planner,
+however, is
 not the time itself but which direction it picks. For 60 random cells, the code
-plans every candidate direction in which the cell is monotone, and compares the
-best with the one the estimate picks: the estimate picks the best direction for
+plans every candidate direction in which the cell is monotone (directions
+whose plan fails are left out, and cells with fewer than two directions
+that can be planned are drawn again), and compares the best with the one
+the estimate picks: the estimate picks the best direction for
 48 cells, and on average costs \SI{0.50}{\percent} more than the best
 (\SI{8.6}{\percent} in the worst cell). An estimate can be off by several
 percent and still rank the options well, because its errors are similar for
@@ -62,7 +69,12 @@ direction of each cell of the L-shape and of the garden (with the lawn's
 own border, and the lateral order of the passes) picks the directions the
 estimate had picked, $0°$ and $90°$ for the two cells of the L-shape, $0°$
 and $12°$ for the cells of the garden, and the plans are the same
-(\SI{9.02}{\minute} and \SI{16.32}{\minute}). Their cells are close to
+(\SI{9.02}{\minute} and \SI{16.32}{\minute}). (Search ranks the directions
+with the lateral order whatever the order of the plan. With the order with
+jumps, it picks $180°$ instead of $0°$ for the first cell of the L-shape:
+the same direction driven the other way, which the code lists twice, as
+$0°$ and $179.996°$, and which wins by a fraction of a second.) Their cells
+are close to
 rectangles, where the estimate is at its best; the random cells above,
 with their oblique sides, are where it errs.
 
@@ -78,27 +90,29 @@ spacing (how oblique the ends are). The estimate itself is not one of them:
 it is a combination of $f_1$ and $f_2$, and with it the weights could not be
 read one by one. The model is linear,
 \[
-  \hat t = \omega_0 + \sum_{i=1}^{5} \omega_i f_i ,
+  \hat t = \beta_0 + \sum_{i=1}^{5} \beta_i f_i ,
 \]
-fitted by least squares (with a little ridge regularisation, after scaling
-each feature) on 400 planned examples and tested on 100 others
+fitted by least squares (with a little ridge regularisation, applied to
+all the weights including $\beta_0$, after dividing each feature by its
+largest absolute value) on 400 planned examples and tested on 100 others
 (Figure~\ref{fig:features}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
+    % the left ends keep a constant offset from the oblique side
     \fill[green!15] (0.2,0) -- (8,0) -- (8,4.4) -- (6.6,4.4) -- cycle;
     \draw[green!40!black, thick] (0.2,0) -- (8,0) -- (8,4.4) -- (6.6,4.4)
       -- cycle;
-    \foreach \y/\x in {0.4/0.84, 1.3/2.3, 2.2/3.73, 3.1/5.17, 4.0/6.6} {
+    \foreach \y/\x in {0.4/0.84, 1.3/2.15, 2.2/3.46, 3.1/4.77, 4.0/6.08} {
       \draw[very thick, blue!70!black] (\x,\y) -- (7.7,\y);
     }
-    \draw[very thick, orange!80!black] (6.6,4.0) -- (7.7,4.0);
-    \foreach \ya/\xa/\yb/\xb in {0.4/0.84/1.3/2.3, 1.3/2.3/2.2/3.73,
-        2.2/3.73/3.1/5.17, 3.1/5.17/4.0/6.6}
+    \draw[very thick, orange!80!black] (6.08,4.0) -- (7.7,4.0);
+    \foreach \ya/\xa/\yb/\xb in {0.4/0.84/1.3/2.15, 1.3/2.15/2.2/3.46,
+        2.2/3.46/3.1/4.77, 3.1/4.77/4.0/6.08}
       \draw[<->, red!70!black, thick] (\xa,\yb-0.22) -- (\xb,\yb-0.22);
     \node[red!70!black, left] at (2.6,1.75) {end jumps};
-    \node[orange!80!black, above] at (7.15,4.0) {short};
+    \node[orange!80!black, above] at (6.9,4.0) {short};
     \draw[<->] (0.84,-0.35) -- (7.7,-0.35) node[midway, below]
       {length of a pass};
   \end{tikzpicture}
@@ -116,13 +130,15 @@ The learned model is off by \SI{1.45}{\percent} on average on the test
 cells (\SI{7.4}{\percent} at most), against \SI{2.7}{\percent} for the
 estimate alone. Its weights say what the estimate misses. It keeps the
 estimate almost unchanged, \SI{10.7}{\second} per pass and
-\SI{0.82}{\second} per metre of pass ($\omega_1$ and $\omega_2$, against
+\SI{0.82}{\second} per metre of pass ($\beta_1$ and $\beta_2$, against
 \SI{10.69}{\second} per turn and $1/1.2 = \SI{0.83}{\second}$ per metre
 in the estimate), and adds about \SI{0.15}{\second} per metre that the ends
-of the passes jump from one pass to the next ($\omega_3$), and \SI{2}{\second}
-per cell (its constant $\omega_0 = \SI{-8.6}{\second}$, against
+of the passes jump from one pass to the next ($\beta_3$), and \SI{2}{\second}
+per cell (its constant $\beta_0 = \SI{-8.6}{\second}$, against
 \SI{-10.69}{\second} for the estimate, which counts one turn fewer than
-passes). Used to
+passes). The two other weights are negligible ($\beta_4 =
+\SI{-0.16}{\second}$ per short pass, $\beta_5 = \SI{0.07}{\second}$): once
+the jumps are counted, the short passes and the obliqueness add nothing. Used to
 choose the directions of the same 60 cells, it picks the best direction for
 53 cells instead of 48, and costs \SI{0.33}{\percent} more than the best on
 average instead of \SI{0.50}{\percent}; the worst cell is the same, at
@@ -132,12 +148,13 @@ average instead of \SI{0.50}{\percent}; the worst cell is the same, at
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/learning}
-  \caption{Left: the time predicted by the estimate (orange) and by the
-    learned model (blue) against the planned time, for 100 random cells not
-    used to fit the model; the black line is a perfect prediction. Right:
-    for 60 other random cells, the extra time of the direction chosen by the
-    estimate and by the model, compared with the best direction found by
-    planning them all; most choices are the best (0\,\%).}
+  \caption{Left: the relative error of the time predicted by the estimate
+    (orange) and by the learned model (blue), against the planned time, for
+    100 random cells not used to fit the model; the black line is a perfect
+    prediction. Right: for 60 other random cells, the extra time of the
+    direction chosen by the estimate (orange) and by the model (blue),
+    compared with the best direction found by planning them all; most
+    choices are the best (0\,\%).}
   \label{fig:learning}
 \end{figure}
 
@@ -202,6 +219,7 @@ checks.
   \code{regret\_study}; \code{plan(..., directions="search")} in
   \code{mowersim/planning/planner.py}. From the command line:
   \begin{verbatim}
-python -m mowersim plan lawns/garden.json --directions search
+python -m mowersim plan lawns/garden.json --directions search \
+    --pattern adjacent
   \end{verbatim}
 \end{incode}

@@ -7,7 +7,8 @@
     python -m mowersim evaluate lawns/rectangle.json traj.json
     python -m mowersim plan lawns/rectangle.json --pattern skip --png plan.png
 
-Every command accepts ``--mower config.json`` to use your own dimensions.
+Every command accepts ``--mower config.json``, before or after the command, to use
+your own dimensions.
 """
 from __future__ import annotations
 
@@ -129,6 +130,10 @@ def cmd_plan(a):
               f"distance to the plan {run.errors.max():.3f} m")
         traj = run.trajectory
     res = evaluate(lawn, m, traj, res=a.res)
+    if a.follow is not None:
+        # evaluate() times the driven path with the speeds of a plan (arcs at v_turn), but
+        # the driven "straight" passes have tiny curvatures: use the simulated time
+        res.time = run.time
     dirs = ", ".join(f"{math.degrees(c.theta):.0f}" for c in info["cells"])
     print(f"order of the passes: {info['pattern']}; {info['headland_passes']} headland passes; "
           f"{len(info['cells'])} cells (directions {dirs} deg); {info['passes']} passes")
@@ -196,6 +201,9 @@ def main(argv=None):
     s.add_argument("--png")
     s.add_argument("--gif")
     s.set_defaults(func=cmd_plan)
+    for s in sub.choices.values():   # --mower also after the command (does not override)
+        s.add_argument("--mower", default=argparse.SUPPRESS,
+                       help="JSON file with the mower's dimensions and speeds")
     a = ap.parse_args(argv)
     if getattr(a, "png", None):
         matplotlib.use("Agg")

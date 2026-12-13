@@ -57,16 +57,19 @@ other way from the one before.
     passes forwards or backwards, and the first pass up or down. Each way
     has its entry (green dot), where its first pass starts, and its exit
     (violet dot), where its last pass ends; with an even number of passes,
-    both are at the same end of the passes.}
+    both are at the same end of the passes. Drawn for the lateral order;
+    with jumps, the first and the last pass of the order are not the
+    outermost ones.}
   \label{fig:ways}
 \end{figure}
 
-The four ways mow the same passes, but their entries and exits differ: two
-corners of the cell for the entries, two for the exits. On a rectangular
+The four ways mow the same passes, but their entries and exits differ: the
+entries are the two ends of the first pass of the order and the two ends of
+the last one, and so are the exits. On a rectangular
 cell they also take the same time (the same turns, in mirror image); on a
 cell with oblique ends they do not, because the turns move to the other end
 of the passes, where the border makes them longer or shorter: on the cells
-of the garden the four ways differ by a few seconds, up to about ten. The
+of the garden the four ways differ by 1 to 14 seconds. The
 planner therefore plans each way of each cell from its entry and records its
 time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
 next.
@@ -81,7 +84,7 @@ next.
   pose $q$, $t(i, a)$ the time of cell $i$ mowed in the way $a$, and $p_0$
   the pose at the end of the headland, its cost is
   \[
-    C = T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i_1, a_1)\bigr)
+    J = T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i_1, a_1)\bigr)
       + \sum_{j=1}^{n-1} T_{\mathrm{tr}}\bigl(\mathrm{exit}(i_j, a_j),
         \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
       + \sum_{j=1}^{n} t(i_j, a_j).
@@ -152,8 +155,10 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 
 \begin{example}{The garden}{gardendp}
   With $n = 4$ cells and $k = 4$ ways, the table has at most $2^4 \times 4
-  \times 4 = 256$ entries and the recursion makes $2^4 \times (4 \times
-  4)^2 = 4096$ steps. It needs the times of $4 \times 4 = 16$ transfers
+  \times 4 = 256$ entries and the recursion makes at most $2^4 \times (4
+  \times 4)^2 = 4096$ steps (768, counting only the sets $S$ that contain
+  the cell $i$ and not the cell $j$). It needs the times of $4 \times 4 = 16$
+  transfers
   from the headland and $4 \times 3 \times 4^2 = 192$ between cells, and
   the times of the $4 \times 4 = 16$ ways. Up to about ten cells the
   recursion stays below a second; the transfer times it needs,
@@ -170,8 +175,12 @@ before any path
 is planned. The planner first tries the fastest Reeds--Shepp path from $p$
 to $q$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
 there is one, its time is $T_{\mathrm{tr}}(p, q)$. Otherwise it estimates
-$T_{\mathrm{tr}}(p, q)$ by the larger of two times, each one optimistic (the
-second up to a few percent, Proposition~\ref{prop:heuristic}):
+$T_{\mathrm{tr}}(p, q)$ by the larger of two times, each meant as
+optimistic. The first is the time of the fastest of the Reeds--Shepp words,
+which the mower is not expected to beat by much (not proved here: the
+fastest word is not a time-optimal path). The second can exceed the length
+of the shortest path through the same grid cells by up to about
+\SI{8}{\percent} (Figure~\ref{fig:gridfactor}).
 
 \begin{description}
   \item[The free time.]
@@ -205,8 +214,8 @@ second up to a few percent, Proposition~\ref{prop:heuristic}):
   \caption{The two optimistic estimates of a transfer time. The free time
     follows the fastest Reeds--Shepp path (blue, dashed), which may cross a
     hole; the grid time follows the shortest path on the grid (orange),
-    which goes around the hole but turns on the spot. Each is shorter than
-    the path the mower can drive; the planner takes the larger.}
+    which goes around the hole but turns on the spot. Neither accounts for
+    both the holes and the turning radius; the planner takes the larger.}
   \label{fig:twoestimates}
 \end{figure}
 
@@ -239,7 +248,8 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     The poses reached are exact, not rounded to a grid, but only the best
     one is kept in each cell of a grid over $(x, y, \theta)$ of
     \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$: a pose that reaches a
-    cell already reached at a lower cost is dropped. This keeps the search
+    cell already reached at a lower or equal cost is not added. This keeps the
+    search
     finite (Figure~\ref{fig:hamoves}).
 \end{description}
 
@@ -284,17 +294,33 @@ from $p$ to the goal $q$, $\ell_{\mathrm{grid}}$ the grid distance of the
 previous section, and $v_{\max} = \SI{1.2}{\metre\per\second}$ the highest
 speed.
 
-\begin{proposition}{The heuristic is nearly a lower bound}{heuristic}
-  Every collision-free path from $p$ to $q$ takes at least
-  $\ell_{\mathrm{RS}}(p, q)/v_{\max}$, and at least
-  $\ell_{\mathrm{grid}}(p, q)\cos(\pi/8)/v_{\max}$ up to the size of a grid
-  cell (Figure~\ref{fig:gridfactor}).
+\begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}{heuristic}
+  Every drivable path from $p$ to $q$ takes at least
+  $\ell_{\mathrm{RS}}(p, q)/v_{\max}$.
 \end{proposition}
+
+\begin{proof}
+  A path that the mower can drive is a path of curvature at most $\kmax$,
+  forward or in reverse, so it is at least as long as the shortest such
+  path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths});
+  driving a length $\ell$ takes at least $\ell / v_{\max}$.
+\end{proof}
+
+The grid part is only nearly a lower bound. A path of the point $P$ through
+free cells of the grid could be replaced by a polygonal line through the
+same cells, and a path on an 8-connected grid is at most $1/\cos(\pi/8)
+\approx 1.082$ times longer than a straight segment it follows (the worst
+case is a direction halfway between a side step and a diagonal step,
+Figure~\ref{fig:gridfactor}). So, as a rule of thumb that we do not prove,
+the grid distance exceeds the length of a path through the same cells by
+at most about \SI{8}{\percent}, plus the rounding of the vertices and of
+the end points to their cells. (The collision checker tests points of the
+footprint, not $P$ itself, so even ``$P$ stays in free cells'' holds only up
+to a few centimetres.)
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small]
-    \draw[step=1, black!15] (-0.2,-0.2) grid (3.2,1.7);
     \draw[very thick, blue!70!black] (0,0) -- (3,1.2426);
     \draw[very thick, orange!80!black] (0,0) -- (1.2426,1.2426)
       -- (3,1.2426);
@@ -309,45 +335,32 @@ speed.
     \node[orange!80!black, above] at (2.1,1.25) {grid: $1.082$};
   \end{tikzpicture}
   \caption{The worst direction for an 8-connected grid, halfway between a
-    side step and a diagonal step ($22.5°$): the shortest grid path (orange,
-    a diagonal then straight steps) is $1/\cos(22.5°) = 1.082$ times longer
-    than the straight segment (blue).}
+    side step and a diagonal step ($22.5°$), drawn schematically (without
+    the grid): the shortest grid path (orange, diagonal steps then straight
+    steps) is $1/\cos(22.5°) = 1.082$ times longer than the straight segment
+    (blue); the labels are lengths relative to the straight segment.}
   \label{fig:gridfactor}
 \end{figure}
 
-\begin{proof}
-  A path that the mower can drive is a path of curvature at most $\kmax$,
-  forward or in reverse, so it is at least as long as the shortest such
-  path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths});
-  driving a length $\ell$ takes at least $\ell / v_{\max}$. The point $P$
-  stays in free cells of the grid. Its path through them can be replaced by
-  a polygonal line through the same cells that is no longer, up to one cell
-  per vertex; and a path on an 8-connected grid is at most
-  $1/\cos(\pi/8)$ times longer (about $1.082$) than a straight segment it
-  follows
-  (the worst case is a direction halfway between a side and a diagonal
-  step). So the grid distance overestimates the length of any path through
-  the same cells by at most this factor, plus the rounding of the end
-  points to their cells. (This is a sketch: the cells added at the vertices
-  of the polygonal line are not counted precisely.)
-\end{proof}
-
-A heuristic that never overestimates makes A* return an optimal path. This
+A heuristic that never overestimates makes A* return an optimal path
+(Hart, Nilsson and Raphael~\cite{hart1968formal}). This
 one may overestimate a little, and the cells drop poses that a finer
 search would have kept, so Hybrid A* gives a good path rather than the
 best one; it is also not guaranteed to find one, within its budget of 6000
-expansions, when one exists. One more device makes it fast in open
-spaces: every ten expansions it tries to finish with a direct
-collision-free Reeds--Shepp path to the goal, which succeeds as soon as the
-goal is in sight (Figure~\ref{fig:hybrid}).
+expansions, when one exists. It ends in one way only: every ten
+expansions it tries to finish with a direct collision-free Reeds--Shepp
+path to the goal, and stops when one exists, which happens as soon as the
+goal is in sight; this also makes it fast in open spaces
+(Figure~\ref{fig:hybrid}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/hybrid}
   \caption{Hybrid A* on a \SI{16}{\metre} by \SI{10}{\metre} lawn with a
-    wall (brown), from the green pose (heading north) to the purple one
-    (heading south). Left: the grid distance to the goal, the part of the
-    heuristic that knows about the wall. Right: the poses expanded (brown
+    wall (brown), from the green pose (heading north) to the violet one
+    (heading south): dots in the left panel, arrows in the right one. Left:
+    the grid distance to the goal, the part of the
+    heuristic that knows about the wall. Right: the poses expanded (light brown
     dots), fanning out along the arcs, and the path found (blue): the
     search reaches the top of the wall, from where a direct Reeds--Shepp
     path to the goal is free.}
@@ -408,7 +421,7 @@ table below their numbers.
 
 The lower bound is the time to drive the bound $\ell_{\mathrm{mow}}$ of
 Theorem~\ref{thm:lowerbound} at mowing speed, with no turn, for the whole
-lawn (the plans cut about \SI{92}{\percent} of it).
+lawn (the plans cut 91 to \SI{92}{\percent} of it).
 Figure~\ref{fig:breakdown} shows where the time goes.
 
 The order of the cells changes little, and the estimates of the transfers
@@ -426,8 +439,9 @@ optimal order is estimated \SI{4.7}{\second} faster and comes out
 \SI{1}{\second} slower, within the error of the estimates.
 
 Driving forward with the blades off, between the rings and the cells, is
-only 2 to \SI{4}{\percent} of the time; the reverse legs of the turns and
-corners, also with the blades off, take 9 to \SI{12}{\percent}. Most of the
+only 2 to \SI{4}{\percent} of the time; the reverse legs of the turns,
+corners and transfers, also with the blades off, take 9 to
+\SI{12}{\percent}. Most of the
 time beyond the lower bound is spent in arcs and stopping to change
 direction: on the garden, whose curved border makes the headland rings arcs
 and whose oblique cells make the turns long, these take

@@ -19,7 +19,7 @@ This repository has two parts that go together:
   the code does, with drawings of the mower seen from above, its turns and
   the area its blades sweep.
 
-On the three example lawns the planner mows 91–92% of the grass with no
+On the three example lawns the planner mows 90.5–92.3% of the grass with no
 collision: the 20 m × 12 m rectangle in 5.7 minutes, the L-shaped lawn in
 8.4 minutes, the garden with a tree and a flower bed in 15.8 minutes. What is
 left uncut is mostly a 13 cm strip along the border, out of reach of the
@@ -79,7 +79,8 @@ the steering), `--directions estimate|search`, `--follow SIGMA` (drive the plan
 with a simulated controller and SIGMA metres of localisation noise),
 `--save traj.json`, `--png`, `--gif`.
 
-Every command accepts `--mower my_mower.json`. The default mower
+Every command accepts `--mower my_mower.json`, before or after the command
+name. The default mower
 (`mower.json`) is a typical tractor-style ride-on: 1.20 m wheelbase, 40°
 maximum steering angle (1.43 m minimum turning radius), two blades cutting
 0.97 m. To simulate another machine, measure its turning radius, the position

@@ -45,9 +45,9 @@ between two samples, then no point of the blade discs (fixed on the
 mower) moves more than $h/2$ between two samples. Moreover, if a blade
 covers a point $X$ of the lawn at some moment $t$, then at the sample
 nearest to $t$ either the same blade still covers $X$, or $X$ lies outside
-its disc by at most $h/4$. So the union of the blade discs at the samples
-misses at most a band $h/4$ wide at the edge of the region the blades
-really sweep.
+its disc by at most $h/4$. So the grass that the simulator misses (swept
+only between samples) lies within $h/4$ of the grass it marks: a band at
+most a quarter of a cell wide along the edge of the marked region.
 \end{essthm}
 
 \begin{essproof}[2]{A point turns faster than $P$ by $|Q-C|/R$}{prop:step}

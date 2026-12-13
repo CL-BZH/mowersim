@@ -109,12 +109,43 @@ for the blades not to jump over cells between two samples.
       $t$, either the same blade still covers $X$, or $X$ lies outside
       that blade's disc by at most $h/4$.
   \end{enumerate}
-  The simulator only sees the blades at the samples. Claim 2 says what it
-  can miss: the grass that the blades really sweep and the union of the
-  blade discs at the samples differ at most by a band $h/4$ wide (a
-  quarter of a cell) along the edge of the swept region; a cell centre
-  well inside that region is covered at the samples too.
 \end{proposition}
+
+The simulator looks at the blades only at the samples: grass that a
+blade covers only between two samples is missed (Figure~\ref{fig:missed}).
+By claim~2 such grass is at most $h/4$ outside the blade disc at the
+nearest sample. So all the missed grass lies in a band at most $h/4$
+wide, a quarter of a cell, along the edge of the marked region.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.75, font=\small]
+    \fill[red!55] (0,1) -- (4.8,1) arc (90:-90:1) -- (0,-1) arc (270:90:1)
+      -- cycle;
+    \foreach \x in {0,1.6,3.2,4.8}
+      \fill[green!35] (\x,0) circle (1);
+    \foreach \x in {0,1.6,3.2,4.8} {
+      \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+      \fill[blue!70!black] (\x,0) circle (0.035);
+    }
+    \draw[->, thick] (-0.3,-1.45) -- (5.1,-1.45)
+      node[right] {direction of travel};
+    \fill (2.4,0.9) circle (0.04);
+    \draw[<-] (2.42,0.94) -- (2.9,1.55) node[above] {$X$, missed};
+    \draw[|<->|] (0,-1.75) -- node[below] {$\leq h/2$} (1.6,-1.75);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+  \caption{A blade disc driven to the right, seen at four successive
+    samples (dashed circles; the step, at most $h/2$ by claim~1, is
+    exaggerated). Green: under the blade at a sample, so marked. Red:
+    swept between two samples only, so missed, such as $X$. By claim~2
+    every red point is within $h/4$ of a dashed circle.}
+  \label{fig:missed}
+  \end{minipage}
+\end{figure}
 
 A sample at the junction of two segments is stamped with the blades if
 either segment has them engaged, so the pose where the blades stop is

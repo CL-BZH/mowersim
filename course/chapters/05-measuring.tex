@@ -59,7 +59,8 @@ One simplification must be kept in mind: at the junction of two segments the
 curvature jumps, which would require the steering wheel to turn
 instantaneously. A real mower turns its wheels at a finite rate, so a
 trajectory to be driven must later be smoothed (with clothoids, arcs whose
-curvature varies linearly); this will be the subject of a later chapter.
+curvature varies linearly); this is the subject of
+Chapter~\ref{ch:smooth}.
 The effect on coverage is small when the steering is fast compared with the
 driving speed.
 
@@ -87,8 +88,11 @@ whose centre lies inside a blade circle. The spacing must be small enough
 for the blades not to jump over cells between two samples.
 
 \begin{proposition}{Sampling step}{step}
-  Let $\rho_{\mathrm{tip}}$ be the largest distance from $P$ to a point of the
-  blade circles. If the middle of the rear axle advances by at most
+  Let the trajectory be drivable: its arcs have radii $R \ge \Rmin$, the
+  minimum turning radius of the mower (Example~\ref{ex:fulllock}), and its
+  straight segments are the limit $R = \infty$. Let $\rho_{\mathrm{tip}}$
+  be the largest distance from $P$ to a point of the blade circles. If the
+  middle of the rear axle advances by at most
   \[
     \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
   \]
@@ -149,9 +153,14 @@ for the blades not to jump over cells between two samples.
 \end{proof}
 
 \begin{example}{The default sampling step}{stepnum}
-  The farthest blade point is the tip of a blade, at
-  $\rho_{\mathrm{tip}} = \sqrt{d^2 + y_1^2} + r = \sqrt{0.55^2 + 0.235^2} + 0.25
-  = 0.598 + 0.25 = \SI{0.848}{\metre}$ from $P$. With $h = \SI{0.05}{\metre}$
+  A blade circle has its centre at $(d, \pm y_1)$ from $P$ and the radius
+  $r$, the radius of a blade (Section~\ref{sec:deck}); its farthest point
+  from $P$ is on the line from $P$ through its centre, at
+  $\rho_{\mathrm{tip}} = \sqrt{d^2 + y_1^2} + r$. For the default mower,
+  $d = \SI{0.55}{\metre}$, $y_1 = \SI{0.235}{\metre}$ and
+  $r = \SI{0.25}{\metre}$:
+  $\rho_{\mathrm{tip}} = \sqrt{0.55^2 + 0.235^2} + 0.25 = 0.598 + 0.25 =
+  \SI{0.848}{\metre}$. With $h = \SI{0.05}{\metre}$
   and $\Rmin = \SI{1.430}{\metre}$:
   \[
     \Delta s = \frac{0.05}{2} \times \frac{1.430}{1.430 + 0.848}
@@ -166,21 +175,31 @@ left, then cut again; the simulator needs a rule to decide when a cell has
 been ``left''. Call \emph{distance along the trajectory} the total length
 driven since its start, forward and reverse alike (unlike the signed
 distance $s$, it never decreases). For each cell, the simulator lists the
-distances at which the cell was under a blade at a sample. While the deck
-passes over the cell, these come one per sample, $\Delta s$ apart, and they
-cannot last longer than it takes the deck to pass: the deck housing is
-$2(r + \SI{0.03}{\metre}) = \SI{0.56}{\metre}$ long in the direction of
-travel. So a gap of more than $\SI{0.56}{\metre} + \SI{0.1}{\metre} =
-\SI{0.66}{\metre}$ between two successive distances means that the deck
-left the cell and came back: a new pass starts there
-(Figure~\ref{fig:passes}). The \emph{area cut twice} is the area of the
-cells cut in two passes or more.
+distances at which the cell was under a blade at a sample. All the cuts of
+one pass happen while the deck housing is over the cell. The housing
+extends a margin $m$ beyond the blade circles, so it is $2(r + m)$ long in
+the direction of travel, and driving straight it stays over a cell while the
+mower drives $2(r + m)$: two successive cuts of the same pass are less than
+$2(r + m)$ apart. A larger gap means that the housing left the cell and came
+back, that is, a new pass. The code starts a new pass when the gap exceeds
+\[
+  g = 2(r + m) + g_0 ,
+\]
+where the extra $g_0$ is a safety margin. It absorbs the sampling step, and
+the turns: on the inner side of a turn the deck moves slower than $P$
+(Proposition~\ref{prop:icr}), so it stays over a cell for a little more
+than $2(r + m)$ of driving. The value of $g_0$ is a choice, not a
+consequence of the geometry, and in tight turns the rule can still misjudge
+a few cells. The \emph{area cut twice} is the area of the cells cut in two
+passes or more (Figure~\ref{fig:passes}). For the default mower,
+$r = \SI{0.25}{\metre}$, $m = \SI{0.03}{\metre}$ and
+$g_0 = \SI{0.1}{\metre}$, so $g = 0.56 + 0.1 = \SI{0.66}{\metre}$.
 
 The rule misses one case. When the mower reverses straight back over a strip
-it has just cut, a cell at less than about \SI{0.3}{\metre} from the point
-where it turned back is reached again after less than about
-$2 \times \SI{0.3}{\metre}$ of driving: the gap is too short, and the two
-passes count as one.
+it has just cut, a cell at a distance $x$ from the point where it turned
+back is cut again after about $2x$ of driving. If $2x < g$, the gap is too
+short and the two passes count as one: for the default mower, over the last
+$g/2 \approx \SI{0.33}{\metre}$ before the turning point.
 
 \begin{figure}[H]
   \centering
@@ -196,13 +215,14 @@ passes count as one.
     \draw[decorate, decoration={brace, amplitude=4pt}] (9.0,0.3) --
       node[above=4pt] {second pass} (10.4,0.3);
     \draw[<->] (3.0,-0.45) -- (9.0,-0.45)
-      node[midway, below] {gap longer than \SI{0.66}{\metre}: a new pass};
+      node[midway, below] {gap longer than $g$: a new pass};
   \end{tikzpicture}
   \caption{Counting the passes over one cell. Each tick is a distance along
     the trajectory at which the cell was under a blade (one per sampling
     step while the cell stays under the deck). Close ticks are the
-    same pass of the deck; a gap longer than the length of the deck plus a
-    margin (\SI{0.66}{\metre}) starts a new pass. This cell was cut twice.}
+    same pass of the deck; a gap longer than $g$, the length of the deck
+    housing plus a margin ($g = \SI{0.66}{\metre}$ for the default mower),
+    starts a new pass. This cell was cut twice.}
   \label{fig:passes}
 \end{figure}
 

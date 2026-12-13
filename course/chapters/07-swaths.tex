@@ -302,6 +302,7 @@ $a_{\mathrm{turn}} = \SI{\cnum{afwdtwo}}{\metre}$ instead of
 \end{figure}
 
 \section{The order of the passes}
+\label{sec:passorder}
 
 Driving the passes in their lateral order, $0, 1, 2, \dots$, every turn is
 a three-point turn. Any other order is allowed: as long as every pass is
@@ -321,7 +322,9 @@ every pass once, and its cost is the sum of the times of its turns.
 
 This is a travelling salesman problem without return to the start (a
 shortest path through all the points), on points that lie on a line but
-with an unusual distance ($T$ does not increase with the jump). It was posed for
+with an unusual distance: $T$ is not an increasing function of the jump
+(it is largest for the next pass, smallest three or four passes over). It was
+posed for
 field operations by Bochtis and Vougioukas~\cite{bochtis2008minimising}, who
 report that the optimal sequences reduce the non-working distance by
 up to half, depending on the operation. For a few dozen
@@ -384,7 +387,7 @@ cost:
   \]
   with jumps $\cnum{ninejumps}$: \cnum{nineforward}, for
   \[
-    C = \cnum{nineexpr} = \SI{\cnum{ninecost}}{\second}.
+    J = \cnum{nineexpr} = \SI{\cnum{ninecost}}{\second}.
   \]
   Enumerating all $9!$ orders \cnum{ninebrute} (Figure~\ref{fig:ninepasses}).
 \end{example}
@@ -463,6 +466,7 @@ computes both (the patterns \code{adjacent} and \code{skip}) and the
 results below compare them.
 
 \section{The direction of the passes}
+\label{sec:direction}
 
 The time to mow the interior is roughly the length of the passes at mowing
 speed plus one turn between consecutive passes. The total length of the passes

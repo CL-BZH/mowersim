@@ -9,6 +9,7 @@ simulates that loop and measures what it does to the result: how far the
 mower strays, what it leaves uncut, and when it touches the border.
 
 \section{The loop}
+\label{sec:loop}
 
 The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
 
@@ -180,8 +181,8 @@ travel; Figure~\ref{fig:errors}).
     \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
     = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
   \]
-  The characteristic equation $r^2 + 2r/\ell_s + 1/\ell_s^2 = 0$ has the double
-  root $r = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$; the initial
+  The characteristic equation $X^2 + 2X/\ell_s + 1/\ell_s^2 = 0$ has the
+  double root $X = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$; the initial
   conditions give $A = e_0$ and $B - A/\ell_s = e_{\theta,0}$. The factor
   $e_0 + (e_0/\ell_s + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
   once for $s > 0$; it does not vanish when $e_0$ and $e_0/\ell_s +
@@ -307,6 +308,7 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
 \end{figure}
 
 \section{Errors and their effects}
+\label{sec:errors}
 
 The plan of the rectangle with ramps (Chapter~\ref{ch:smooth}) was driven
 by both controllers with four levels of localisation error, three times each

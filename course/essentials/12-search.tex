@@ -1,0 +1,86 @@
+% Essentials of Chapter 12: Search and learning
+\esschapter{ch:search}{Search and learning}{The quick estimate of a
+cell's time (passes at mowing speed plus one turn per pass) is good
+enough for most choices. Planning every option is the surest improvement
+where it is affordable; a small linear model learned from planned
+examples sits between the two. Learning fits the few discrete choices,
+not the geometry, which has exact answers.}
+
+\begin{essdef}[2]{The estimate and its blind spots}{sec:estimate}
+The estimate of a cell of $N$ passes of total length
+$\ell_{\mathrm{passes}}$ is $\hat t=\ell_{\mathrm{passes}}/v_{\mathrm{mow}}
++(N-1)\,T(1)$: the passes at the mowing speed plus $N-1$ standard
+turns. A planned cell differs in three ways:
+the ends of the passes are oblique, so the turns join ends that are not
+side by side; a turn that does not fit is replaced by a slower one or the
+passes are shortened; short passes cost a whole turn for little grass.
+\end{essdef}
+
+\begin{essthm}[2]{How good the estimate is}{sec:estimate}
+On \cnum{lrntest} random test cells the estimate is \cnum{lrnestmean}\%
+off the planned time on average, up to \cnum{lrnestmax}\%, and too low
+for \cnum{lrnestlow} of them. Yet it picks the best direction for
+\cnum{rgestbest} of
+\cnum{lrncells} cells, and costs \cnum{rgestmean}\% more than the best on
+average (\cnum{rgestworst}\% at worst): an estimate can be off by several
+percent and still rank the options well, because its errors are similar
+for all the directions of a cell.
+\end{essthm}
+
+\begin{essmethod}[2]{Search: plan instead of estimating}{sec:search}
+\begin{steps}
+  \item For each cell, plan its passes in every candidate direction and
+        keep the fastest.
+  \item Use the estimates only to prune when too many choices are made
+        together (decomposition, directions and order of the cells).
+\end{steps}
+On the example lawns \cnum{srchverdict}: their cells are close to
+rectangles, where the estimate is at its best.
+\end{essmethod}
+
+\begin{essmethod}[2]{Learning a better estimate}{sec:learning}
+\begin{steps}
+  \item Draw random convex cells with a border of the depth of two rings,
+        plan each in a candidate direction, and record the time.
+  \item Compute simple features of the swaths: $f_1$ the number of
+        passes, $f_2$ their total length, $f_3$ the sum of the jumps of
+        their ends from one pass to the next, $f_4$ the number of passes
+        shorter than \SI{2}{\metre}, $f_5$ the average jump per pass
+        relative to the spacing.
+  \item Fit $\hat t=\beta_0+\sum_i\beta_if_i$ by least squares with a
+        little ridge regularisation, on 400 examples; test on 100 others.
+\end{steps}
+The model is off by \cnum{lrnmodmean}\% on average, against
+\cnum{lrnestmean}\% for the estimate. Its weights say what the estimate
+misses: about $\SI{\cnum{lrnw3}}{\second}$ per metre that the ends of the
+passes jump, and a constant per cell; once the jumps are counted, short
+passes and obliqueness add nothing. Used to choose the directions, it
+picks the best one for \cnum{rgmodbest} cells instead of \cnum{rgestbest},
+at \cnum{rgmodmean}\% above the best on average instead of
+\cnum{rgestmean}\%.
+\end{essmethod}
+
+\essfig[0.9\linewidth]{figures/learning}{Left: relative error of the
+estimate (orange) and of the learned model (blue) on test cells. Right:
+the extra time of the directions each one picks, against the best
+(course, Figure~\bk{fig:learning}).}
+
+\begin{esspitfall}
+\begin{tight}
+  \item A model that learns the whole path would have to rediscover the
+        geometry, and would give no guarantee that the mower stays on the
+        lawn: learning proposes, the planner checks.
+  \item Including the estimate itself as a feature would make the
+        weights impossible to read one by one: it is a combination of
+        $f_1$ and $f_2$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Compute the features of a trapezoidal cell by hand, and predict
+        where the estimate errs (trains: the blind spots).
+  \item Refit the model without $f_3$ and compare the errors (trains:
+        reading the weights).
+\end{tight}
+\end{essexercises}

@@ -1259,10 +1259,11 @@ $P$: each point of the mower moves on its own circle around $C$
   In a left turn of radius $R$ ($C = (0, R)$ in the mower frame), the point
   $(a, b)$ of the mower moves on the circle of centre $C$ and radius
   $\rho = \sqrt{a^2 + (R - b)^2}$, at $\rho/R$ times the speed of $P$. A
-  blade whose centre is at $(d, y_i)$ sweeps the annulus between the radii
-  $\rho_i - r$ and $\rho_i + r$ in a full turn, where $\rho_i = \sqrt{d^2 + (R -
-  y_i)^2}$ (here $\rho_i \ge d > r$: the centre of rotation is never under
-  a blade). If these annuli overlap, the blades together sweep the annulus
+  blade whose centre is at $(d, y_i)$, with $d > r$, sweeps the annulus
+  between the radii $\rho_i - r$ and $\rho_i + r$ in a full turn, where
+  $\rho_i = \sqrt{d^2 + (R - y_i)^2}$ (since $\rho_i \ge d > r$, the centre
+  of rotation is never under a blade). If these annuli overlap, the blades
+  together sweep the annulus
   between
   \[
     \rho_{\mathrm{in}} = \min_i \rho_i - r

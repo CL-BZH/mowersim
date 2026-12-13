@@ -1,0 +1,214 @@
+% Essentials of Chapter 7: Swaths and turns
+\esschapter{ch:swaths}{Swaths and turns}{The interior left by the
+headland is mowed by parallel passes $\lambda$ apart, run across its
+smallest width, which is reached along an edge of its convex hull. Each
+turn goes from the end of a pass to the start of another with a shift of
+$2d$; a pass three or more widths away takes a fast forward turn, so
+driving the passes in an order that jumps over a few of them saves
+time.}
+
+\esssection{Placing the passes}
+
+\begin{essdef}[3]{Swath}{def:swath}
+For a direction $\theta$, with $\bu=(\cos\theta,\sin\theta)$ and
+$\bn=(-\sin\theta,\cos\theta)$, a \emph{swath} is the segment followed by
+the centre of the deck during a pass: a piece of a line
+$\{p:p\cdot\bn=q\}$ inside the interior, where $q$ is its \emph{lateral
+position}. The rear axle follows the same line, $d$ behind the deck's
+centre. The \emph{interior} is the lawn offset by $c_n+w/2-o$, with $c_n$
+the clearance of the last of the $n$ headland rings and $o$ the overlap
+between neighbouring passes; its width across $\theta$ is
+$W=q_{\max}-q_{\min}$, the spread of $p\cdot\bn$ over it.
+\end{essdef}
+
+\begin{essthm}[3]{Number of passes}{prop:passcount}
+Let the interior be crossed at most once by every line along $\theta$,
+let $q_{\min}$, $q_{\max}$ be the extreme values of $p\cdot\bn$ over it,
+and $W=q_{\max}-q_{\min}$. With the cutting width $w$, the overlap $o$
+and the spacing $\lambda=w-o$, if $W\ge w-2o$ the interior needs
+\[
+  N=1+\Bigl\lceil\frac{W-w+2o}{\lambda}\Bigr\rceil
+\]
+passes, at the lateral positions $q_{\min}+w/2-o+i\lambda$ for
+$i=0,\dots,N-2$, and $q_{\max}-w/2+o$ for the last one.
+\esswords{the first and last bands reach $o$ beyond the edge of the
+interior, which itself lies $o$ inside the cut of the last ring: they
+overlap the headland by $2o$. The other passes are $\lambda$ apart, and
+the last one is moved back to fit. Along its length a swath stops $r$
+before the edge of the interior, so that the front of the blades reaches
+the edge.}
+\end{essthm}
+
+\begin{essex}[2]{The interior of the rectangle}{ex:rectinterior}
+With two headland rings the rectangle's interior is
+$\SI{\cnum{riL}}{\metre}$ by $\SI{\cnum{riW}}{\metre}$; along the long side,
+$W=\SI{\cnum{riW}}{\metre}$ and
+$N=1+\lceil\cnum{riq}\rceil=\cnum{riN}$ passes.
+\end{essex}
+
+\esssection{Turns at the ends of the passes}
+
+\begin{essdef}[3]{The turn between two passes}{sec:shift}
+At the end of a pass, the deck's centre is on the line where the swaths
+stop and the rear axle $d$ behind it. The next pass, driven the other
+way, starts with its deck on the same line, so its rear axle is $2d$
+farther out. In the frame of the end of a pass, every turn goes from
+$(0,0,0)$ to $(2d,\Delta,\pi)$, $\Delta$ the lateral distance to the next
+pass ($2d=\SI{\cnum{twod}}{\metre}$ for the default mower). The outline
+reaches $a_{\mathrm{turn}}$ beyond the rear axle during the turn; for
+the three-point turn to the next pass, $a_{\mathrm{turn}}=
+\SI{\cnum{aturntwo}}{\metre}$ and the turn takes
+$T(1)=\SI{\cnum{Tone}}{\second}$.
+\end{essdef}
+
+\essfig[0.85\linewidth]{figures/shift}{The ends of two passes driven in
+opposite directions: the decks on the same line, the rear axles $2d$
+apart. Left: to the next pass, a three-point turn; right: four passes
+over, a forward turn (course, Figure~\bk{fig:shift}).}
+
+\begin{essthm}[2]{Forward turn over a jump}{prop:forwardturn}
+Let $d$ be the distance from the rear axle to the centre of the deck and
+$\Delta$ the \emph{jump}, the lateral distance between two passes. For
+$\Delta\ge2R$, the path that turns left at radius $R$, goes straight and
+turns left again at radius $R$ ($L^+S^+L^+$) from $(0,0,0)$
+to $(2d,\Delta,\pi)$ has length
+\[
+  \ell=\pi R+\sqrt{(2d)^2+(\Delta-2R)^2},
+\]
+of which $\pi R$ on arcs. For $\Delta$ a little below $2R$ (three passes
+over, $\Delta=\SI{\cnum{jumpthree}}{\metre}<2\Rmin=\SI{\cnum{twoR}}{\metre}$)
+the shortest forward turn starts with a short right arc instead
+($R^+S^+L^+$).
+\esswords{two half-turns at radius $R$ joined by a straight line, which
+the shift $2d$ slants.}
+\end{essthm}
+
+\begin{essex}[2]{Four passes over}{ex:fourover}
+With $R=\Rmin$ and $\Delta=4\lambda=\SI{\cnum{jumpfour}}{\metre}$, the
+forward turn is $\SI{\cnum{folen}}{\metre}$ long and takes
+$\SI{\cnum{fot}}{\second}$, against $\SI{\cnum{Tone}}{\second}$ for the
+three-point turn to the next pass.
+\end{essex}
+
+\essfig[0.85\linewidth]{figures/turn_times}{Left: time of the fastest
+turn over a jump of $j$ passes, forward only (orange) and with reverse
+(blue); reverse wins for the near passes, and from three passes over the
+two coincide. Right: how far the outline reaches beyond the rear axle,
+which sets the depth of the headland (course,
+Figure~\bk{fig:turntimes}).}
+
+\esssection{The order and the direction of the passes}
+
+\begin{essdef}[3]{Pass order}{def:passorder}
+For $N$ passes numbered by lateral position and the turn time $T(j)$
+over a jump of $j$ passes, a \emph{pass order} is a permutation
+$(i_1,\dots,i_N)$ of $\{0,\dots,N-1\}$, the pass driven $k$-th being
+$i_k$, each pass driven the other way from the one before. Its cost is
+$J=\sum_{k=1}^{N-1}T(|i_{k+1}-i_k|)$: a travelling salesman problem
+without return, on points on a line, but with an unusual cost: $T$ is
+not an increasing function of the jump (for the default mower it is
+largest for the next pass, smallest three or four passes over, and grows
+by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond).
+\end{essdef}
+
+\begin{essmethod}[2]{Local search for the pass order}{sec:passorder}
+\begin{steps}
+  \item Start from the lateral order and from interleaved blocks
+        $i,i+k,i+1,i+k+1,\dots$ for $k=2,\dots,7$.
+  \item Improve each while a move lowers $J$: \emph{reversal} (2-opt),
+        driving a stretch backwards; \emph{move} (or-opt), taking out a
+        run of one to three passes and putting it back elsewhere, in
+        either direction.
+  \item Keep the best order found.
+\end{steps}
+For the default mower this finds the optimum for every $N\le14$
+(checked by dynamic programming over subsets).
+\end{essmethod}
+
+\begin{essex}[2]{Nine passes}{ex:ninepasses}
+With $T(1)=\cnum{Tone}$, $T(2)=\cnum{Ttwo}$, $T(3)=\cnum{Tthree}$,
+$T(4)=\cnum{Tfour}$ and $T(5)=\cnum{Tfive}$ (in seconds), the lateral order
+of nine passes costs $\SI{\cnum{ninelateral}}{\second}$; the order
+$\cnum{nineorder}$, with jumps $\cnum{ninejumps}$ (all forward turns),
+costs $\SI{\cnum{ninecost}}{\second}$. The forward turns reach
+farther ($a_{\mathrm{turn}}=\SI{\cnum{afwd}}{\metre}$), so the headland
+needs $\cnum{hpnthree}$ rings instead of two (course,
+Example~\bk{ex:jumpheadland}). On the rectangle the whole plan takes
+$\SI{\cnum{patrectangleskiptime}}{\minute}$ against
+$\SI{\cnum{patrectangleadjacenttime}}{\minute}$ in lateral order
+(\cnum{patsaving}\% less).
+\end{essex}
+
+\begin{essthm}[3]{Minimum width}{thm:minwidth}
+Let $W(\theta)$ be the width of a polygon across $\theta$, the spread of
+$p\cdot\bn(\theta)$ over it. The smallest width $\min_\theta W(\theta)$ of
+a polygon with non-empty interior is reached at the direction of an edge
+of its convex hull.
+\esswords{parallel passes cost one turn each, so they run across the
+smallest width; only the directions of the hull's edges need to be
+tried.}
+\end{essthm}
+
+\begin{essproof}[3]{The width is concave between two changes of vertex}
+  {thm:minwidth}
+The extreme values of $p\cdot\bn(\theta)$ are reached at vertices of the
+convex hull. On an interval of directions where the same vertices $v_a$
+(largest) and $v_b$ (smallest) give them,
+$W(\theta)=(v_a-v_b)\cdot\bn(\theta)=|v_a-v_b|\cos(\theta-\gamma)$, where
+$\gamma$ is the direction for which $\bn(\gamma)$ points along $v_a-v_b$;
+this is positive, hence with $\theta-\gamma\in(-\pi/2,\pi/2)$, where the
+cosine is concave: the minimum on the interval is at an end. At an end,
+two vertices give the same extreme value, so the supporting line lies
+along the edge joining them.
+\end{essproof}
+
+\essfig[0.8\linewidth]{figures/direction}{Estimated time to mow the
+interior (length of the passes at $v_{\mathrm{mow}}$ plus $T(1)$ per
+turn) against the direction of the passes; the planner tries the
+directions of the hull's edges longer than \SI{0.5}{\metre} and every
+$15°$, and the minima are at the directions of edges (course,
+Figure~\bk{fig:direction}).}
+
+\begin{essmethod}[1]{When a turn does not fit}{sec:noturn}
+\begin{steps}
+  \item Try the Reeds--Shepp paths from the end of the pass to the start
+        of the next, fastest first; keep the first that the collision
+        checker accepts.
+  \item Otherwise stop the previous pass $g_p$ early and start the next
+        $g_n$ late, for $(g_p,g_n)$ on a grid of \SI{0.25}{\metre} in
+        increasing $g_p+g_n$, blades on along the forward legs.
+  \item Otherwise search a path around the obstacle with Hybrid A*.
+\end{steps}
+\end{essmethod}
+
+\essfig[0.9\linewidth]{figures/patterns}{Complete plans: headland rings,
+then the interior, with the passes numbered in the order driven (course,
+Figure~\bk{fig:patterns}).}
+
+\begin{esspitfall}
+\begin{tight}
+  \item A turn between passes is not $(0,0,0)\to(0,\Delta,\pi)$: the deck
+        is ahead of the axle, so the axles are $2d$ apart.
+  \item The next pass ($\Delta=\lambda<2\Rmin$) is the hardest to reach;
+        jumping over passes is faster but needs a deeper headland.
+  \item The best direction for the passes is not the longest edge of the
+        lawn but an edge of the convex hull of the interior, judged by
+        the time of the passes and turns.
+  \item The order with jumps assumes that all passes end on the same
+        line; on the L-shape, where they do not, it does not pay.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Place the passes of a rectangular interior and count them
+        (trains: Proposition~\bk{prop:passcount}).
+  \item Compute the time of a forward turn over $j$ passes and find from
+        which $j$ it beats the three-point turn (trains:
+        Proposition~\bk{prop:forwardturn}).
+  \item Find by hand a good order for six passes with a given $T(j)$
+        (trains: Definition~\bk{def:passorder}, the local search).
+  \item Compute the width of a convex polygon along each of its edges
+        (trains: Theorem~\bk{thm:minwidth}).
+\end{tight}
+\end{essexercises}

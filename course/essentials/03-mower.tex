@@ -1,0 +1,300 @@
+% Essentials of Chapter 3: The mower
+\esschapter{ch:mower}{The mower}{The pose of a car-like mower is the
+position of the middle $P$ of its rear axle and its heading. Rolling
+without slipping makes $P$ move along the mower and turn at the
+curvature $\tan\delta/L$: the mower turns about a centre on the line of
+its rear axle, drives exact circles at constant steering, and its deck,
+ahead of the axle, sweeps a little more than its width per metre in a
+turn.}
+
+\esssection{Pose and motion}
+
+\begin{essdef}[3]{Mower frame and pose}{def:pose}
+The \emph{mower frame} has its origin at the middle $P$ of the rear axle,
+its $x$ axis forward and its $y$ axis to the left. The \emph{pose} is
+$q=(x,y,\theta)$: the position of $P$ in the lawn's frame and the
+\emph{heading} $\theta$, the angle from the lawn's $x$ axis to the
+mower's. With $\bu=(\cos\theta,\sin\theta)$ and
+$\bn=(-\sin\theta,\cos\theta)$, the point with mower coordinates $(a,b)$
+is, in the lawn's frame, at $(x,y)+a\,\bu+b\,\bn$.
+\end{essdef}
+
+\begin{essdef}[3]{Dimensions and footprint}{sec:deck}
+The mower is described by its wheelbase $L$ (rear axle to front axle),
+its track $T$ (between the left and right wheels), its largest steering
+angle $\delta_{\max}$, the deck offset $d$ (rear axle to the centre of
+the deck), the blade radius $r$, the lateral positions $y_1$, $y_2$ of
+the blade centres, $c=y_1-y_2$ apart, and the cutting width
+$w=y_1-y_2+2r$. The \emph{footprint}, which must stay on the lawn, is the
+body (from $L_{\mathrm{rear}}$ behind the rear axle to $L_{\mathrm{front}}$
+ahead of the front axle, $W_{\mathrm{body}}$ wide) together with the deck
+housing (the rectangle a margin $m_{\mathrm{deck}}$ beyond the blade
+circles). Defaults: $T=\SI{\cnum{mT}}{\metre}$,
+$L_{\mathrm{rear}}=\SI{\cnum{mrear}}{\metre}$,
+$L_{\mathrm{front}}=\SI{\cnum{mfront}}{\metre}$,
+$W_{\mathrm{body}}=\SI{\cnum{mbody}}{\metre}$,
+$m_{\mathrm{deck}}=\SI{\cnum{mdeck}}{\metre}$, and those of the running
+setting.
+\end{essdef}
+
+\esstikz{\begin{tikzpicture}[scale=2.1, >=Stealth, font=\small]
+  % body and deck, mower heading right; R = 1.43, L = 1.2
+  \draw[black!40, fill=black!4] (-0.45,-0.475) rectangle (1.55,0.475);
+  \fill[green!20] (0.55,0.235) circle (0.25) (0.55,-0.235) circle (0.25);
+  \draw[green!40!black] (0.55,0.235) circle (0.25)
+    (0.55,-0.235) circle (0.25);
+  \draw[very thick] (0,-0.4) -- (0,0.4);
+  \draw[very thick] (1.2,-0.4) -- (1.2,0.4);
+  \draw[line width=2.5pt] (-0.12,0.4) -- (0.12,0.4) (-0.12,-0.4) -- (0.12,-0.4);
+  \draw[line width=2.5pt, blue!70!black] (1.2,0) ++(220:0.13) -- ++(40:0.26);
+  \draw[blue!70!black, thin] (1.2,0) -- ++(0.5,0);
+  \fill (0,0) circle (0.03) node[below left] {$P$};
+  \fill (1.2,0) circle (0.03) node[below right=1pt] {$F$};
+    \draw[->, thick] (0,0) -- (0.3,0);
+  \node[below] at (0.2,0) {$\bu$};
+  \draw[->, thick] (0,0) -- (0,0.3);
+  \node[left] at (0,0.25) {$\bn$};
+  \draw[densely dashed, red!70!black] (0,0.4) -- (0,1.43);
+  \draw[densely dashed, red!70!black] (1.2,0) -- (0,1.43);
+  \fill[red!70!black] (0,1.43) circle (0.03) node[left] {$C$};
+  \node[red!70!black, left] at (0,0.95) {$R$};
+  \draw[|<->|] (0,-0.62) -- node[below] {$L$} (1.2,-0.62);
+  \draw[|<->|] (0,-1.0) -- node[below] {$d$} (0.55,-1.0);
+  \fill (0.55,0.235) circle (0.02) (0.55,-0.235) circle (0.02);
+  \node[green!30!black, font=\scriptsize] at (0.55,-0.6) {blade discs, radius
+  $r$};
+  \draw[blue!70!black] (1.2,0) ++(0:0.36) arc (0:40:0.36);
+  \node[blue!70!black] at ($(1.2,0)+(20:0.48)$) {$\delta$};
+\end{tikzpicture}}{The mower from above, heading right (default
+dimensions, at full lock to the left). $P$: middle of the rear axle; $F$:
+middle of the front axle, where the virtual front wheel of the bicycle
+model steers by $\delta$; two blade discs of radius $r$ centred $d$ ahead
+of $P$. The perpendiculars to the rear wheels and to the front wheel meet
+at the centre of rotation $C$, on the line of the rear axle, at
+$R=|PC|=1/|\kappa|$ from $P$.}
+
+\begin{essthm}[3]{Kinematic bicycle model}{thm:bicycle}
+Let $v$ be the signed speed of $P$ (negative in reverse), $L$ the
+wheelbase and $\delta$ the steering angle of the virtual front wheel
+(the two front wheels replaced by one at the middle of the front axle).
+If no wheel slips sideways,
+\[
+  \dot x=v\cos\theta,\qquad\dot y=v\sin\theta,\qquad
+  \dot\theta=v\,\frac{\tan\delta}{L}.
+\]
+With the signed distance $s(t)=\int_0^tv\,d\tau$, while the mower moves
+the heading turns at the rate $\kappa=d\theta/ds=\tan\delta/L$, the
+\emph{curvature} of the path of $P$.
+\esswords{$P$ moves straight ahead like the back of a bicycle; how fast
+its path bends depends only on the steering angle and the wheelbase, not
+on the speed.}
+\end{essthm}
+
+\begin{essthm}[2]{Velocity of a point of the mower}{thm:bicycle}
+For a rigid body turning at the rate $\omega=\dot\theta$, every point $Q$
+moves at $\bv_Q=\bv_P+\omega J(Q-P)$, where $J$ is the rotation by
+$+90^\circ$: the velocity of $P$, plus a turn about $P$.
+\end{essthm}
+
+\begin{essproof}[3]{Rigid body, then one constraint per wheel}{thm:bicycle}
+For a rigid body turning at $\omega=\dot\theta$, every point $Q$ moves at
+$\bv_Q=\bv_P+\omega J(Q-P)$, $J$ the rotation by $+90°$ (differentiate
+$Q=P+a\bu+b\bn$ with $\dot\bu=\omega\bn$, $\dot\bn=-\omega\bu$). The rear
+wheels at $P\pm\frac T2\bn$ point along $\bu$, and turning only adds to
+their velocity a part along $\bu$, so the sideways part of $\bv_P$ must
+vanish: $\bv_P=v\bu$. The front point $F=P+L\bu$ moves at $v\bu+\omega
+L\bn$, which must point along the front wheel, at $\delta$ from $\bu$:
+$\tan\delta=\omega L/v$.
+\end{essproof}
+
+\esssection{Turning}
+
+\begin{essthm}[3]{Instantaneous centre of rotation}{prop:icr}
+In the setting of the bicycle model, if $\kappa\ne0$ the mower turns
+about the point $C=P+\frac1\kappa\bn$, on the line of the rear axle, at
+the distance $R=1/|\kappa|$ from $P$ (on the left if $\kappa>0$). Every
+point $Q$ of the mower moves perpendicular to $Q-C$, at the speed
+$|\omega|\,|Q-C|$.
+\end{essthm}
+
+\begin{essthm}[2]{Ackermann steering}{prop:ackermann}
+For the two front wheels, at lateral positions $\pm T/2$ ($T$ the
+track), to roll without slipping about the same centre $C$ in a left
+turn of radius $R>T/2$, their angles must be
+$\tan\delta_\ell=L/(R-T/2)$ (inner wheel) and $\tan\delta_r=L/(R+T/2)$
+(outer wheel), while the virtual wheel has $\tan\delta=L/R$. Moreover
+$\cot\delta=\frac12(\cot\delta_\ell+\cot\delta_r)$ and
+$\cot\delta_r-\cot\delta_\ell=T/L$ (course, Proposition~\bk{prop:cotmean}).
+\esswords{the inner wheel turns more than the outer one; the bicycle
+angle is the one whose cotangent is the mean of theirs.}
+\end{essthm}
+
+\begin{essex}[3]{Full lock}{ex:fulllock}
+With $L=\SI{\cnum{mL}}{\metre}$ and $\delta_{\max}=\cnum{mdmax}°$, the
+\emph{minimum turning radius} of $P$ is
+$\Rmin=L/\tan\delta_{\max}=\SI{\cnum{flR}}{\metre}$ and the largest
+curvature $\kmax=1/\Rmin=\SI{\cnum{flk}}{\per\metre}$. The real front
+wheels (track $\SI{\cnum{mT}}{\metre}$, pivots at the wheel centres) are
+then at $\cnum{fldl}°$ (inner) and $\cnum{fldr}°$ (outer).
+\end{essex}
+
+\begin{essthm}[3]{Motion at constant curvature}{prop:arc}
+Starting from the pose $(x_0,y_0,\theta_0)$ and driving a signed
+distance $s$ at constant curvature $\kappa\ne0$,
+\[
+  \theta(s)=\theta_0+\kappa s,\qquad
+  x(s)=x_0+\frac{\sin\theta(s)-\sin\theta_0}{\kappa},\qquad
+  y(s)=y_0-\frac{\cos\theta(s)-\cos\theta_0}{\kappa};
+\]
+for $\kappa=0$, $\theta=\theta_0$, $x=x_0+s\cos\theta_0$,
+$y=y_0+s\sin\theta_0$. The formulas are exact: the simulator moves the
+mower by whole arcs, without numerical integration.
+\end{essthm}
+
+\begin{essex}[2]{One metre at full lock}{ex:onemetre}
+From $(0,0,0)$, one metre forward at $\kappa=\SI{\cnum{flk}}{\per\metre}$
+gives $\theta=\SI{\cnum{flk}}{\radian}$ ($\cnum{omdeg}°$),
+$x=\SI{\cnum{omx}}{\metre}$, $y=\SI{\cnum{omy}}{\metre}$. One metre in
+reverse with the same steering gives $\theta=-\cnum{omdeg}°$,
+$x=-\cnum{omx}$, $y=\cnum{omy}$: backing up with the wheels turned left,
+the mower goes back towards the left while its nose swings right.
+\end{essex}
+
+\esssection{What the blades sweep}
+
+\begin{essthm}[2]{Circles of the blades}{prop:blades}
+In a left turn of radius $R$ (so $C=(0,R)$ in the mower frame), the
+point $(a,b)$ of the mower moves on the circle about $C$ of radius
+$\rho=\sqrt{a^2+(R-b)^2}$, at $\rho/R$ times the speed of $P$. A blade of
+radius $r$ centred at $(d,y_i)$, $d>r$, sweeps in a full turn the
+annulus between $\rho_i-r$ and $\rho_i+r$, $\rho_i=\sqrt{d^2+(R-y_i)^2}$.
+If the annuli of the blades overlap, together they sweep the annulus
+between $\rho_{\mathrm{in}}=\min_i\rho_i-r$ and
+$\rho_{\mathrm{out}}=\max_i\rho_i+r$.
+\end{essthm}
+
+\begin{essex}[2]{The uncut circle at full lock}{ex:uncut}
+For the default mower at full lock to the left,
+$\rho_1=\SI{\cnum{rhoone}}{\metre}$ (inner blade),
+$\rho_2=\SI{\cnum{rhotwo}}{\metre}$ (outer blade), so
+$\rho_{\mathrm{in}}=\SI{\cnum{rhoin}}{\metre}$ and
+$\rho_{\mathrm{out}}=\SI{\cnum{rhoout}}{\metre}$: a full circle leaves an
+uncut disc of radius $\SI{\cnum{rhointwo}}{\metre}$ and cuts an annulus of
+$\SI{\cnum{ucarea}}{\metre\squared}$.
+\end{essex}
+
+\essfig[0.42\linewidth]{figures/turning_circle}{A full circle at full
+lock to the left, as measured by the simulator: the uncut disc in the
+middle, and the annulus cut by the blades (course,
+Figure~\bk{fig:turningcircle}).}
+
+\begin{essdef}[2]{Deck hull}{fig:hull}
+The \emph{deck hull} $K$ is the convex hull of the blade discs. For two
+overlapping discs of radius $r$ whose centres $U_1$, $U_2$ are $c$ apart
+it is the set of points within $r$ of the segment $[U_2,U_1]$: a
+$c\times2r$ rectangle with a half-disc at each end, of area
+$a_K=2cr+\pi r^2$ ($\SI{\cnum{hlaK}}{\metre\squared}$ for the default
+mower). It contains everything the blades cut.
+\end{essdef}
+
+\begin{essthm}[3]{Area swept per metre}{prop:weff}
+Let the mower drive on an arc of curvature $\kappa\ne0$ ($R=1/|\kappa|$,
+centre $C$), and suppose that every circle about $C$ meets $K$ in a
+single arc or not at all. While $P$ travels $ds$, the area that $K$
+covers for the first time is at most $\weff(\kappa)\,ds$, with
+\[
+  \weff(\kappa)=\frac{\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2}{2R},
+\]
+$\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ the smallest and largest
+distances from $C$ to $K$; equality holds when $K$ has not been over that
+area before. Straight ahead, $\weff(0)=w$.
+\esswords{in a turn the outer blades travel farther than $P$ and the
+inner ones less; the deck is ahead of the axle, so on balance a metre of
+turning sweeps slightly more than the width.}
+\end{essthm}
+
+\begin{essproof}[3]{Each circle about $C$ advances by $\rho\,d\theta$}
+  {prop:weff}
+While the heading turns by $d\theta$, $P$ travels $ds=R\,d\theta$ and
+the whole mower turns by $d\theta$ about $C$. On the circle of radius
+$\rho$ the single arc of $K$ slides by $\rho\,d\theta$, so the new points
+lie in a piece of that length. Integrating,
+$\int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}\rho\,d\theta\,d\rho=
+\frac12(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)\,d\theta$, and
+$d\theta=ds/R$.
+\end{essproof}
+
+\begin{essthm}[2]{What the blades cut, cumulatively}{prop:weff}
+Since the blades lie in $K$, all the grass they cut from the moment they
+are engaged lies in what $K$ has covered since then: at most $a_K$ at the
+start, plus $\weff\,ds$ for each piece $ds$ of the drive. (At a given
+instant the discs alone can cut slightly more than $\weff\,ds$, by
+reaching grass that $K$ has already been over.)
+\end{essthm}
+
+\begin{essthm}[1]{The deck hull seen from the centre of rotation}{prop:hullarc}
+Let $K$ be the deck hull (the convex hull of the blade discs), with blade
+centres $U_i=(d,y_i)$, $y_2<y_1$, $d>r$ and neighbouring blade circles
+overlapping. In a left turn of radius $R\ge y_1$ about $C=(0,R)$, write
+$\rho_i=|CU_i|$. Then the smallest and largest distances from $C$ to $K$
+are those of the blade discs, $\rho_{\mathrm{in}}=\rho_1-r$ and
+$\rho_{\mathrm{out}}=\rho_2+r$; and
+every circle about $C$ meets $K$ in a single arc, a single point or not at
+all. (A right turn of radius $R\ge-y_2$ is the mirror image.) So
+Proposition~\bk{prop:weff} applies to the default mower.
+\end{essthm}
+
+\begin{essthm}[2]{The effective width grows with the curvature}{prop:weffgrows}
+For two blades at $(d,\pm y)$ with $0<y<r<d$ and $|\kappa|\le1/y$
+($\weff$ as in Proposition~\bk{prop:weff}, $\Rmin=1/\kmax$),
+$\weff(\kappa)$ depends only on $|\kappa|$ and does not decrease as
+$|\kappa|$ grows. If $\Rmin\ge y$, its largest value for
+$|\kappa|\le\kmax$ is $\weff(\kmax)$.
+\end{essthm}
+
+\begin{essex}[2]{Effective width at full lock}{ex:weffnum}
+With the radii of the uncut circle,
+$\weff(\kmax)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2\Rmin)
+=\SI{\cnum{weff}}{\metre}$, a little more than the cutting width
+$w=\SI{\cnum{mw}}{\metre}$.
+\end{essex}
+
+\begin{essthm}[0]{Which circles have a gap}{prop:discgaps}
+With blades at $(d,\pm y)$, $0<y<r<d$, a left turn about $C=(0,R)$,
+$R>y$, and $\sigma=\sqrt{r^2-y^2}$, some circles about $C$ cross the two
+discs in two separate arcs (a gap in the front notch between the discs)
+exactly when $R<R^*=y+dy/\sigma$. For the default mower
+$R^*=\SI{\cnum{Rstar}}{\metre}$, above $\Rmin$, but the circles with a gap
+form a band only $\SI{\cnum{gband}}{\milli\metre}$ wide at full lock
+(course, Example~\bk{ex:gapsnum}): the discs themselves can cut a hair more
+than $K$
+predicts, which is why the bound of Proposition~\bk{prop:weff} is stated
+for $K$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The reference point is the middle of the \emph{rear} axle: it is
+        the only point that moves along the mower. The deck, the front
+        and the corners do not follow its path.
+  \item $\Rmin$ is the turning radius of $P$, not of the outer front
+        corner or of the blades.
+  \item The curvature is $\tan\delta/L$, not $\delta/L$; the virtual
+        wheel's angle lies between those of the two real front wheels.
+  \item In reverse with the wheels turned left, the nose swings to the
+        right.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item From the wheelbase and the largest steering angle of a machine,
+        compute $\Rmin$, $\kmax$ and the angles of the two front wheels
+        (trains: bicycle model, Ackermann).
+  \item Drive a pose forward and backward along an arc with the exact
+        formulas, and check the result against a drawing (trains:
+        Proposition~\bk{prop:arc}).
+  \item Compute the uncut disc and $\weff(\kmax)$ of a given deck
+        (trains: Propositions~\bk{prop:blades} and~\bk{prop:weff}).
+\end{tight}
+\end{essexercises}

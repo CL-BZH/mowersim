@@ -125,7 +125,15 @@ python tools/course_figures.py          # all figures drawn by the code (slow)
 python tools/course_figures.py ch9      # or one group: defaults, ch2-5, ch6 ... ch12
 python tools/check_numbers.py           # every number the text quotes is computed
 cd course && latexmk -pdf main.tex
+latexmk -pdf essentials.tex             # the Essentials volume (after main.tex)
 ```
+
+The Essentials volume, [`course/essentials.pdf`](course/essentials.pdf),
+gathers chapter by chapter what to retain from the course (definitions,
+results, methods, the ideas of the proofs worth knowing, classic examples,
+pitfalls and typical exercises), each item with zero to three stars and a
+pointer to the course, with figures where a picture helps to remember. It
+reads its numbers and pages from `main.aux`, so build the course first.
 
 The numbers that the course quotes are not typed: `tools/course_figures.py`
 writes them, with the figures, to `course/figures/numbers-<group>.tex`, and

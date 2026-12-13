@@ -530,8 +530,9 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
 - 1)\lambda + w/2$ from the border.
 
 \begin{proposition}{Number of headland passes}{headlandcount}
-  The cut of the headland passes reaches the front of the blades at the end
-  of the main passes, $a_{\mathrm{turn}} + m - (d + r)$ from the border, if
+  Along a straight border perpendicular to the main passes, the cut of the
+  headland passes reaches the front of the blades at the end of the main
+  passes, $a_{\mathrm{turn}} + m - (d + r)$ from the border, if
   their number $n$ satisfies
   \[
     c_1 + (n - 1)\,\lambda + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d + r),
@@ -541,7 +542,11 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
     n = \max\Bigl(1,\; 1 + \Bigl\lceil \frac{a_{\mathrm{turn}} + m - (d + r)
       - c_1 - w/2}{\lambda} \Bigr\rceil\Bigr)
   \]
-  (Figure~\ref{fig:depth}).
+  (Figure~\ref{fig:depth}). Since the main passes overlap the cut of the
+  last ring by $o$, the condition that the interior actually needs is the
+  slightly stronger
+  $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$,
+  checked for the default mower in Chapter~\ref{ch:swaths}.
 \end{proposition}
 
 \begin{proof}
@@ -603,11 +608,12 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
   \]
 \end{example}
 
-This count assumes that the border is perpendicular to the passes. Where it
-is oblique, the turn needs more room, and Chapter~\ref{ch:swaths} shortens
+Where the border is oblique, the turn needs more room, and
+Chapter~\ref{ch:swaths} shortens
 the passes until every turn is collision-free.
 
 \section{Joining the passes}
+\label{sec:joining}
 
 The planner drives the rings one after the other, outermost first. From the
 end of one ring it tries several entry points on the next (closest first),

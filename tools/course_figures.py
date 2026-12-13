@@ -533,7 +533,7 @@ def fig_turn_times():
     axes[1].plot(j, ah, "s-", color="#1565c0", ms=3.5, label="with reverse (Reeds–Shepp)")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$: reach beyond the axle (m)")
     for ax in axes:
-        ax.set_xlabel(f"jump (passes of s = {s:.2f} m)")
+        ax.set_xlabel(f"jump (passes, $\\lambda$ = {s:.2f} m)")
         ax.set_xticks(j)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)
@@ -773,6 +773,7 @@ def fig_hybrid():
         ax.set_aspect("equal")
         ax.tick_params(labelsize=7)
     fig.tight_layout()
+    fig.subplots_adjust(wspace=0.35)
     save(fig, "hybrid.pdf")
 
 
@@ -984,7 +985,7 @@ def fig_smooth_turns():
     axes[0].set_ylabel("time of the fastest turn (s)")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$ (m)")
     for ax in axes:
-        ax.set_xlabel(f"jump (passes of s = {sp:.2f} m)")
+        ax.set_xlabel(f"jump (passes, $\\lambda$ = {sp:.2f} m)")
         ax.set_xticks(j)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)

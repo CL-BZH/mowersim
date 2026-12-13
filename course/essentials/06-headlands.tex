@@ -1,0 +1,217 @@
+% Essentials of Chapter 6: Headlands
+\esschapter{ch:headlands}{Headlands}{The headland is mowed by rings that
+follow the boundary at increasing clearances. The first clearance must
+leave room for the swing-out of the mower's front corner in turns;
+curved borders are followed with fillets, sharp corners with an S-curve
+and a turn or a manoeuvre with reverse; and enough rings are driven for
+the turns at the ends of the main passes to stay on the lawn.}
+
+\esssection{Offsets and clearances}
+
+\begin{essdef}[3]{Offset region}{def:offset}
+The \emph{offset} of the lawn $\Omega$ by a distance $c\ge0$ is the set
+of points at distance at least $c$ from the outside of $\Omega$ (beyond
+the border, or in a hole):
+\[
+  \Omega_c=\{p\in\Omega:\operatorname{dist}(p,\R^2\setminus\Omega)\ge c\}.
+\]
+In mathematical morphology, it is the \emph{erosion} of $\Omega$ by the
+disc of radius $c$.
+\end{essdef}
+
+\begin{essdef}[3]{Headland rings}{fig:clearance}
+The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
+$c_k=c_1+(k-1)\lambda$, where $\lambda=w-o$ is the spacing between
+passes, the cutting width $w$ less a small overlap $o$
+($\lambda=\SI{\cnum{lambda}}{\metre}$ for the default mower). Each ring is
+walked with the lawn on its left; the first clearance is
+$c_1=b_{\max}+m+\varepsilon$, with $b_{\max}$ the half-width of the mower
+at its widest, the deck housing ($\SI{\cnum{bmax}}{\metre}$), $m$ a safety
+margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
+by the planner in steps of \SI{5}{\centi\metre}, minimising
+$\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
+the length of the boundary, $F$ the corners without a collision-free path,
+counted \SI{4}{\metre\squared} each, $\ell_{\mathrm{trim}}$ the length
+trimmed off the rings). On the example lawns
+$\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
+$c_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
+$c_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
+blades.
+\end{essdef}
+
+\essfig[0.85\linewidth]{figures/offsets}{The garden offset by
+\SI{0.6}{\metre}, \SI{1.8}{\metre} and \SI{3}{\metre} (blue: the boundary
+of $\Omega_c$): at \SI{1.8}{\metre} the flower bed's ring has merged with
+the border's; at \SI{3}{\metre} the region is about to split in two
+(course, Figure~\bk{fig:offsets}).}
+
+\begin{essthm}[3]{Swing-out}{prop:swingout}
+On a left arc of radius $R$, every point $(a,b)$ of the mower (mower
+frame) stays at the distance $\sqrt{a^2+(R-b)^2}$ from the centre of
+rotation $C=(0,R)$. The right side of the mower, at $b=-b_{\max}$ when
+it drives straight, is at $R+b_{\max}$ from $C$. The \emph{swing-out} is
+\[
+  e(R)=\max_{(a,b)\in\text{outline}}\sqrt{a^2+(R-b)^2}-(R+b_{\max}).
+\]
+For a point $(a_f,-b_f)$, $a_f>0$, $b_f\ge0$, such as the front right
+corner of the body, the excess is
+$\sqrt{a_f^2+(R+b_f)^2}-(R+b_{\max})$; on an arc that turns by at least
+$\psi^*=\arctan\bigl(a_f/(R+b_f)\bigr)$ and ends parallel to a line on
+its right, the point is farthest across that line when the heading still
+has $\psi^*$ to turn.
+\esswords{a car's front corner swings out in a turn: following a fence
+round a bend, or steering back parallel to a wall, needs more clearance
+than driving straight along it.}
+\end{essthm}
+
+\begin{essex}[2]{Swing-out of the default mower}{ex:swingnum}
+The front right corner of the body, at $(\cnum{af},-\cnum{bf})$ (in
+metres, mower frame), gives the maximum; with
+$b_{\max}=\SI{\cnum{bmax}}{\metre}$, at full lock
+$e=\SI{\cnum{swe}}{\metre}$, reached $\psi^*=\cnum{swpsi}°$ before the end
+of the turn. On wider arcs it shrinks.
+\end{essex}
+
+\essfig[0.45\linewidth]{figures/swing}{A quarter turn at full lock after a
+straight start: the front corner of the mower swings out beyond the line
+of its right side (course, Figure~\bk{fig:swing}).}
+
+\esssection{Bends and corners}
+
+\begin{essthm}[2]{Fillet}{prop:fillet}
+At a vertex where the path turns by the angle $\varphi$, an arc of
+radius $\rho$ tangent to both edges starts and ends at the distance
+$t=\rho\tan(|\varphi|/2)$ from the vertex. Allotting to each vertex half
+of each adjacent edge, so that the arcs of consecutive vertices cannot
+overlap, the largest radius allowed is
+\[
+  \rho_{\max}=\frac{\min(\ell_{\mathrm{prev}},\ell_{\mathrm{next}})}
+  {2\tan(|\varphi|/2)},
+\]
+$\ell_{\mathrm{prev}}$, $\ell_{\mathrm{next}}$ the lengths of the edges
+before and after the vertex.
+\end{essthm}
+
+\begin{essdef}[2]{Bend and corner}{prop:fillet}
+A vertex of a ring is a \emph{bend} if it turns by at most $20°$ and
+$\rho_{\max}\ge\Rmin$; it is then followed by its arc of radius
+$\rho_{\max}$. Otherwise it is a \emph{corner}. Before the rings are
+built, every vertex near a left bend is pushed inwards by what the
+swing-out of the bend's arc needs, $e(\rho_{\max})+\SI{5}{\centi\metre}$,
+less the extra clearance $(k-1)\lambda$ that the $k$-th ring already has.
+\end{essdef}
+
+\begin{essthm}[2]{S-curve}{prop:scurve}
+Two arcs of radius $R_s$, the first turning left by $\alpha$ and the
+second right by $\alpha$, shift the mower sideways by
+$\Delta y=2R_s(1-\cos\alpha)$ and forward by $2R_s\sin\alpha$, with the
+same final heading. For a shift $0\le\Delta y\le2R_s$,
+$\alpha=\arccos\bigl(1-\Delta y/(2R_s)\bigr)\in[0,\pi/2]$.
+\end{essthm}
+
+\esstikz{\begin{tikzpicture}[scale=2, >=Stealth, font=\small]
+  % Rs = 1, alpha = 40
+  \draw[densely dashed, black!50] (0,1) -- (0,0) (0,1) --
+  ({sin(40)},{1-cos(40)});
+  \fill (0,1) circle (0.025);
+  \node[left] at (0,0.5) {$R_s$};
+  \draw[black!60] (0,0.75) arc (-90:-50:0.25);
+  \node at ($(0,1)+(-70:0.36)$) {$\alpha$};
+  \draw[very thick, blue!70!black] (0,0) arc (-90:-50:1)
+    arc (130:90:1);
+  \draw[densely dashed, black!40] (-1,0) -- (0,0) ({2*sin(40)},{2*(1-cos(40))})
+    -- ++(1,0);
+  \draw[->, very thick, green!50!black] (-0.6,0) -- (0,0);
+  \draw[->, very thick, violet] ({2*sin(40)},{2*(1-cos(40))}) -- ++(0.6,0);
+  \draw[|<->|] ({2*sin(40)+1.2},0) -- node[right] {$\Delta y$}
+    ({2*sin(40)+1.2},{2*(1-cos(40))});
+  \draw[|<->|] (0,-0.3) -- node[below] {$2R_s\sin\alpha$} ({2*sin(40)},-0.3);
+\end{tikzpicture}}{An S-curve of two opposite arcs of radius $R_s$ (drawn
+for $\alpha=40°$) shifts the mower sideways by $\Delta y$ without
+changing its heading.}
+
+\begin{essmethod}[2]{A corner of a ring}{sec:corners}
+\begin{steps}
+  \item \emph{Shift and turn}: move inwards by $\Delta y$ with an
+        S-curve, turn with an arc of radius $\rho\ge\Rmin$ tangent to
+        the two shifted edges, and shift back. Try $\Delta y$ from $0$
+        upwards, then a few radii $\rho$ and $R_s$ (a wider S-curve swings
+        out less); keep the first path that keeps the whole mower on the
+        lawn.
+  \item Otherwise, a \emph{manoeuvre with reverse}: stop a distance $g_b$
+        before the corner and join the outgoing edge $g_b$ after it with
+        the fastest Reeds--Shepp path that stays on the lawn, increasing
+        $g_b$ until one fits.
+  \item Otherwise, cut the ring there and leave the patch uncut.
+\end{steps}
+\end{essmethod}
+
+\essfig[0.85\linewidth]{figures/corner}{The bottom-right corner of the
+rectangle on the first ring. Left: a plain arc at full lock swings the
+front corner out of the lawn (red). Right: what the planner does, a
+manoeuvre with a reverse leg started \SI{2}{\metre} before the corner
+(course, Figure~\bk{fig:corner}).}
+
+\esssection{How many rings}
+
+\begin{essthm}[3]{Number of headland passes}{prop:headlandcount}
+Let the border be straight and perpendicular to the main passes; let
+$c_1$ be the clearance of the first ring, $\lambda=w-o$ the spacing of
+the rings, $m$ the safety margin, $d$ the distance from the rear axle to
+the blade centres and $r$ the blade radius. A main pass must end with its
+rear axle at $a_{\mathrm{turn}}+m$ from the border, where
+$a_{\mathrm{turn}}$ is how far the turn at its end reaches beyond the
+rear axle; its blades cut up to $d+r$ ahead of the axle. The $k$-th ring
+cuts up to $c_1+(k-1)\lambda+w/2$ from the border. The rings reach the
+front of the blades at the end of the main passes if their number $n$
+satisfies $c_1+(n-1)\lambda+w/2\ge a_{\mathrm{turn}}+m-(d+r)$, that is,
+for the smallest such $n$,
+\[
+  n=\max\Bigl(1,\;1+\Bigl\lceil\frac{a_{\mathrm{turn}}+m-(d+r)-c_1-w/2}
+  {\lambda}\Bigr\rceil\Bigr).
+\]
+Since the main passes overlap the last ring by $o$, the condition the
+interior actually needs is $c_1+(n-1)\lambda+w/2-o\ge a_{\mathrm{turn}}+m-
+(d+r)$; it holds in the examples ($\cnum{condtwo}\ge\cnum{condtwoneed}$
+with two rings). Where the border is oblique the turn needs more room,
+and the passes are shortened until every turn fits.
+\end{essthm}
+
+\begin{essex}[2]{Two passes}{ex:twopasses}
+With $a_{\mathrm{turn}}=\cnum{aturn}$ (the fastest three-point turn),
+$m=\cnum{mgm}$, $d+r=\cnum{dr}$, $c_1=\cnum{cone}$, $w/2=\cnum{mwhalf}$
+and $\lambda=\cnum{lambda}$ (all in metres):
+$n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
+\end{essex}
+
+\essfig[0.95\linewidth]{figures/headlands}{Two headland passes on the
+three example lawns: path of the rear axle (blue forward, red dashed
+reverse, grey blades off) and grass cut. The rings are joined outermost
+first, by the fastest collision-free Reeds--Shepp connection with the
+blades off (Hybrid A* otherwise); they cut \cnum{hlrectanglecut}\%,
+\cnum{hll_shapecut}\% and \cnum{hlgardencut}\% of the three lawns (course,
+Figure~\bk{fig:headlands}).}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The outermost ring cannot run at $b_{\max}+m$ from the border:
+        the swing-out of the front corner in bends and while steering back
+        parallel to the border needs more.
+  \item A larger slack $\varepsilon$ is not free: it leaves a strip of
+        about $\varepsilon$ times the boundary length uncut.
+  \item The number of rings depends on the turn used at the ends of the
+        main passes: forward turns reach farther and need more rings.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Compute the swing-out of a given outline at a given radius, and
+        where in the turn it is reached (trains:
+        Proposition~\bk{prop:swingout}).
+  \item Classify the vertices of a polygon into bends and corners
+        (trains: Proposition~\bk{prop:fillet}).
+  \item Compute the number of rings for another turn or another mower
+        (trains: Proposition~\bk{prop:headlandcount}).
+\end{tight}
+\end{essexercises}

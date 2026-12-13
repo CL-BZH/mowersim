@@ -170,6 +170,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{example}
 
 \section{The time of a transfer}
+\label{sec:transfer}
 
 Solving the problem needs $T_{\mathrm{tr}}(p, q)$ for every pair of ways,
 before any path
@@ -297,7 +298,8 @@ previous section, and $v_{\max} = \SI{\cnum{mvmow}}{\metre\per\second}$ the
 highest
 speed.
 
-\begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}{heuristic}
+\begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}%
+  {heuristic}
   Every drivable path from $p$ to $q$ takes at least
   $\ell_{\mathrm{RS}}(p, q)/v_{\max}$.
 \end{proposition}
@@ -371,6 +373,7 @@ goal is in sight; this also makes it fast in open spaces
 \end{figure}
 
 \section{The complete planner}
+\label{sec:planner}
 
 The planner has the same steps as the open-source library
 Fields2Cover~\cite{mier2023fields2cover}, written for agricultural vehicles:

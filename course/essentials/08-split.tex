@@ -1,0 +1,148 @@
+% Essentials of Chapter 8: Splitting complex lawns
+\esschapter{ch:split}{Splitting complex lawns}{A region that lines
+parallel to the passes cross more than once cannot be mowed by one set of
+back-and-forth passes. The boustrophedon decomposition cuts it at its
+vertices into trapezoids and merges them back into monotone cells; the
+planner also keeps the ends of the passes in line, and mows each cell in
+its own best direction.}
+
+\begin{essdef}[3]{Monotone region}{def:monotone}
+A closed region is \emph{monotone} in the direction $\theta$ if every
+line parallel to $\theta$ meets it in at most one segment. A monotone
+region is covered by single-segment swaths along $\theta$, driven one
+after the other, each turn joining two passes at the same side. A convex
+region is monotone in every direction; a region with a hole is monotone
+in none.
+\end{essdef}
+
+\esstikz{\begin{tikzpicture}[scale=0.9, font=\small]
+  \fill[green!15] (0,0) -- (3,0.3) -- (3.4,2) -- (1.5,2.6) -- (0.2,1.8)
+    -- cycle;
+  \draw[green!40!black, thick] (0,0) -- (3,0.3) -- (3.4,2) -- (1.5,2.6)
+    -- (0.2,1.8) -- cycle;
+  \draw[densely dashed] (-0.3,1.2) -- (3.8,1.2);
+  \draw[very thick, blue!70!black] (0.13,1.2) -- (3.22,1.2);
+  \node at (1.7,-0.4) {(a) monotone};
+  \begin{scope}[xshift=5cm]
+  \fill[green!15] (0,0) rectangle (3.4,2.6);
+  \draw[green!40!black, thick] (0,0) rectangle (3.4,2.6);
+  \fill[white] (1.3,0.8) rectangle (2.1,1.6);
+  \draw[brown!70!black, thick, fill=brown!30] (1.3,0.8) rectangle
+    (2.1,1.6);
+  \draw[densely dashed] (-0.3,1.2) -- (3.7,1.2);
+  \draw[very thick, blue!70!black] (0,1.2) -- (1.3,1.2) (2.1,1.2) --
+    (3.4,1.2);
+  \node at (1.7,-0.4) {(b) not monotone};
+  \end{scope}
+\end{tikzpicture}}{(a) Every horizontal line meets the region in one
+segment (thick). (b) Around a hole, a horizontal line meets it in two
+segments: one set of horizontal passes cannot be driven one after the
+other.}
+
+\esssection{The boustrophedon decomposition}
+
+\begin{essmethod}[3]{Boustrophedon decomposition (Choset and Pignon)}%
+  {sec:boustrophedon}
+In the frame where $\theta$ is the $x$ axis (``horizontal''):
+\begin{steps}
+  \item \emph{Cut} the polygon with holes by the horizontal line through
+        each vertex; between two consecutive lines it falls into pieces.
+  \item \emph{Merge}, going up from strip to strip: add a piece to the
+        cell below it when each is the only neighbour of the other across
+        the line between them (sharing a segment of positive length);
+        otherwise start a new cell.
+\end{steps}
+The cuts that remain go through the \emph{critical points}: the places
+where a piece has two neighbours across a cut line, a vertex (or a border
+edge on the line) from which the line extends into the region on both
+sides, such as the lowest and highest vertices of a hole. There the
+number of pieces on a horizontal line changes by one.
+\end{essmethod}
+
+\begin{essthm}[2]{Pieces are trapezoids}{prop:trapezoids}
+Each piece of a strip between two consecutive vertex lines is a
+trapezoid with two horizontal sides (a triangle when its two other sides
+meet at a vertex on one of the lines); it is convex, hence monotone.
+\esswords{no vertex lies strictly inside a strip, so every edge that
+enters it crosses it from one line to the other.}
+\end{essthm}
+
+\begin{essthm}[2]{Merging keeps monotone cells}{prop:merge}
+Let $A$ be a monotone cell contained in the half-plane
+$y\le y_{\mathrm{cut}}$, with its top on the line $y=y_{\mathrm{cut}}$,
+and $B$ a monotone piece in $y\ge y_{\mathrm{cut}}$ with its bottom on
+that line. If $A$ and $B$ are neighbours across the line, then
+$A\cup B$ is monotone.
+\end{essthm}
+
+\essfig[0.85\linewidth]{figures/decomposition}{Top: a region with a pond
+cut at its vertices into eight trapezoids, merged into four monotone
+cells; the cuts left go through the critical points (red). Bottom: the
+L-shape (course, Figure~\bk{fig:decomposition}).}
+
+\esssection{Practical rules}
+
+\begin{essdef}[2]{End jump}{def:endjump}
+Across a cut line, the \emph{end jump} between a cell $A$ below and a
+piece $B$ above is the larger of the distances between the left ends and
+between the right ends of the top side of $A$ and the bottom side of
+$B$. The planner merges $A$ and $B$ only if the end jump is at most
+$j_{\max}$ (\SI{1}{\metre} by default), so that the passes of a cell end
+in line.
+\esswords{the end jump is the length of border lying on the cut line; a
+long border edge parallel to the passes, as at the inner corner of the
+L-shape, starts a new cell.}
+\end{essdef}
+
+\begin{essmethod}[2]{Choosing the cuts and the directions}{sec:cuts}
+For each candidate direction of the sweep (the edges of the convex hull,
+and every $15°$):
+\begin{steps}
+  \item decompose as above, and merge each cell smaller than $4w^2$ into
+        a neighbour with which it forms a single monotone polygon;
+  \item give each cell the candidate direction in which it is monotone
+        and whose estimated time is smallest (the sweep direction if
+        none);
+  \item estimate the total: the cells' estimates plus \SI{30}{\second}
+        per cell for reaching it.
+\end{steps}
+Keep the decomposition with the smallest estimate.
+\end{essmethod}
+
+\begin{essmethod}[2]{Mowing cell by cell}{sec:cellbycell}
+\begin{steps}
+  \item Mow the headland first.
+  \item Then, each time, mow the cell whose outermost swaths have an end
+        closest to the mower, joined by a transfer with the blades off.
+\end{steps}
+A turn at a cut runs over the neighbouring cell, which is allowed. On the
+L-shape, two cells of $\SI{\cnum{decvert}}{\metre\squared}$ and
+$\SI{\cnum{dechoriz}}{\metre\squared}$, each in its own direction, save
+$\SI{\cnum{cpsavingadjacent}}{\minute}$ to
+$\SI{\cnum{cpsavingskip}}{\minute}$.
+\end{essmethod}
+
+\essfig[0.9\linewidth]{figures/garden_cells}{The interior of the garden
+cut into four cells, mowed in the sweep direction (left) or each in its
+own best direction (right) (course, Figure~\bk{fig:gardencells}).}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Monotone is not convex: an L-shape is monotone for horizontal
+        lines, but its passes would end in two places, which the end-jump
+        rule prevents.
+  \item Pieces that share only a point are not neighbours.
+  \item Splitting has a price: each cell costs a transfer, which the
+        estimate counts.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Decompose a rectangle with a rectangular hole, then with a
+        triangular hole, for horizontal and vertical passes (trains: the
+        cut and the merge, critical points).
+  \item Compute the end jumps of the L-shape for both directions
+        (trains: Definition~\bk{def:endjump}).
+\end{tight}
+\end{essexercises}

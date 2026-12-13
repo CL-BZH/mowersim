@@ -1,0 +1,203 @@
+% Essentials of Chapter 5: Measuring a path
+\esschapter{ch:measuring}{Measuring a path}{A trajectory is a list of
+arcs and lines, each forward or in reverse, blades on or off. The
+simulator samples it finely enough to miss at most a quarter of a cell,
+records what the blades cut and where the footprint leaves the lawn, and
+compares the mowing distance with a lower bound: the deck cannot sweep
+more than $w_{\max}$ square metres per metre.}
+
+\esssection{Trajectories and what they cut}
+
+\begin{essdef}[3]{Trajectory}{def:trajectory}
+A \emph{trajectory} is a start pose $q_0$ and a sequence of segments
+$(\kappa_i,\ell_i,\sigma_i,m_i)$, $i=1,\dots,k$: a constant curvature
+$\kappa_i$, a length $\ell_i\ge0$ driven by the middle $P$ of the rear
+axle, a direction $\sigma_i\in\{+1,-1\}$ (forward or reverse) and whether
+the blades are engaged, $m_i\in\{\text{on},\text{off}\}$. Its signed
+lengths are $\sigma_i\ell_i$. It is \emph{drivable} if
+$|\kappa_i|\le\kmax$ for all $i$.
+\end{essdef}
+
+\begin{essdef}[3]{Cut area}{def:cut}
+The \emph{blade discs} are the discs of radius $r$ around the blade
+centres. The \emph{cut region} of a trajectory is the union of the blade
+discs at all the poses where the blades are engaged. A point is
+\emph{cut twice} if it is cut, then left (no blade over it), then cut
+again. On the raster, a cell is cut when its centre is in the cut
+region; two successive times under a blade belong to the same pass unless
+the mower has driven more than $g=2(r+m_{\mathrm{deck}})+g_0$ between
+them: the length of the deck housing ($m_{\mathrm{deck}}$ is its margin
+beyond the blade circles) plus a safety margin $g_0$
+($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses
+with the blades off (many ride-on mowers stop the blades in reverse):
+that is the flag $m_i$.
+\end{essdef}
+
+\begin{essthm}[2]{Sampling step}{prop:step}
+Let the trajectory be drivable (arcs of radius $R\ge\Rmin$, lines as
+$R=\infty$), $h$ the side of the raster cells, and $\rho_{\mathrm{tip}}$
+the largest distance from $P$ to a point of the blade discs. If $P$
+drives at most
+\[
+  \Delta s=\frac h2\,\frac{\Rmin}{\Rmin+\rho_{\mathrm{tip}}}
+\]
+between two samples, then no point of the blade discs moves more than
+$h/2$ between two samples, and at any moment every point of the blade
+discs is within $h/4$ of where it is at the nearest sample. So sampling
+misses at most a band $h/4$ wide at the edge of the cut region.
+\end{essthm}
+
+\begin{essproof}[2]{A point turns faster than $P$ by $|Q-C|/R$}{prop:step}
+On an arc of radius $R$ about $C$, a point $Q$ moves at $|Q-C|/R$ times
+the speed of $P$, and $|Q-C|\le R+\rho_{\mathrm{tip}}$, so it travels at
+most $(1+\rho_{\mathrm{tip}}/R)\,\Delta s\le(1+\rho_{\mathrm{tip}}/\Rmin)
+\,\Delta s=h/2$. Any moment is within half a step of a sample, hence
+within $h/4$.
+\end{essproof}
+
+\begin{essex}[1]{The default sampling step}{ex:stepnum}
+For the default mower, $\rho_{\mathrm{tip}}=\sqrt{d^2+y_1^2}+r=
+\SI{\cnum{sttip}}{\metre}$, and with $h=\SI{\cnum{hm}}{\metre}$,
+$\Delta s=\SI{\cnum{stds}}{\metre}$: about \cnum{stper} samples per
+metre.
+\end{essex}
+
+\begin{essdef}[3]{Collision, feasible trajectory}{def:collision}
+The \emph{footprint} of the mower is the union of its body (a rectangle
+around the axles) and its deck housing (the rectangle around the two
+blade circles, a margin $m_{\mathrm{deck}}$ beyond them). A sample of a
+trajectory is a \emph{collision} if part of the
+footprint is off the lawn: outside the border or over a hole. A
+trajectory is \emph{feasible} if it is drivable and has no collision.
+\end{essdef}
+
+\esssection{How short can a complete path be?}
+
+\begin{essthm}[3]{Lower bound on the mowing length}{thm:lowerbound}
+Let $K$ be the deck hull (the convex hull of the blade discs), $a_K$ its
+area, and suppose that at every curvature $|\kappa|\le\kmax$, left and
+right, every circle about the centre of rotation meets $K$ in a single
+arc or not at all (true when $d>r$, the blade circles overlap and
+$\Rmin\ge\max_i|y_i|$, as for the default mower). Let
+$\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$ be the
+largest area that $K$ can newly cover per metre driven by $P$ at the
+curvature $\kappa$ ($R=1/|\kappa|$; $\rho_{\mathrm{in}}$, $\rho_{\mathrm{out}}$
+the smallest and largest distances from the centre of rotation to $K$;
+$\weff(0)=w$), and $w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
+trajectory
+whose blades are engaged $n$ times, and whose point $P$ drives
+$\ell_{\mathrm{mow}}$ with them engaged, cuts at most
+$n\,a_K+w_{\max}\,\ell_{\mathrm{mow}}$. So cutting a whole lawn of area
+$A$ needs
+\[
+  \ell_{\mathrm{mow}}\ge\frac{A-n\,a_K}{w_{\max}}.
+\]
+\esswords{the blades cannot cut much more than one width per metre
+driven; each further engagement lowers the bound by
+$a_K/w_{\max}\approx\SI{\cnum{lbengage}}{\metre}$.}
+\end{essthm}
+
+\begin{essproof}[3]{Follow the area swept by the hull}{thm:lowerbound}
+$K$ contains all the blades cut. At each engagement it covers at most
+$a_K$ at once; then, on each piece $ds$ of curvature $\kappa$, it covers
+at most $\weff(\kappa)\,ds\le w_{\max}\,ds$ for the first time
+(Proposition~\bk{prop:weff}, which also holds in reverse, the arc of $K$
+on each circle sliding the other way). These bounds are on what $K$ adds
+beyond where it just was, so they add up over segments and engagements.
+\end{essproof}
+
+\esstikz{\begin{tikzpicture}[scale=1.4, >=Stealth, font=\small]
+  \def\l{3.5}
+  \fill[green!20] (-0.25,0.235) arc (180:90:0.25) -- (\l,0.485)
+    arc (90:0:0.25) -- (\l+0.25,-0.235) arc (0:-90:0.25) -- (0,-0.485)
+    arc (270:180:0.25) -- cycle;
+  \fill[orange!30] (0.25,-0.235) -- (0.25,0.235) arc (0:180:0.25) --
+    (-0.25,-0.235) arc (180:360:0.25) -- cycle;
+  \draw[orange!70!black, densely dashed] (0.25,-0.235) -- (0.25,0.235)
+    arc (0:180:0.25) -- (-0.25,-0.235) arc (180:360:0.25) -- cycle;
+  \draw[thick] (\l+0.25,-0.235) -- (\l+0.25,0.235) arc (0:180:0.25) --
+    (\l-0.25,-0.235) arc (180:360:0.25) -- cycle;
+  \draw[|<->|] (0,-0.75) -- node[below] {$\ell$} (\l,-0.75);
+  \draw[|<->|] (\l+0.55,-0.485) -- node[right] {$w$} (\l+0.55,0.485);
+  \node at ({\l/2},0) {$w\,\ell$};
+  \node[orange!60!black] at (0,0) {$a_K$};
+\end{tikzpicture}}{The deck hull driven straight by $\ell$: it covers
+$a_K$ at the start (dashed), then a band of its width $w$ per metre
+(green): exactly $a_K+w\ell$. In a turn, $w$ becomes $\weff(\kappa)\le
+w_{\max}$.}
+
+\begin{essex}[2]{The rectangle}{ex:boundrect}
+For the $\SI{20}{\metre}\times\SI{12}{\metre}$ lawn
+($A=\SI{\cnum{rectA}}{\metre\squared}$), $a_K=\SI{\cnum{hlaK}}{\metre
+\squared}$, $w_{\max}=\weff(\kmax)=\SI{\cnum{weff}}{\metre}$ and one
+engagement: $\ell_{\mathrm{mow}}\ge\SI{\cnum{lbound}}{\metre}$. Driving
+only straight ($w_{\max}=w$) would give $\SI{\cnum{lboundw}}{\metre}$:
+the turns, which sweep a little faster, lower the guaranteed minimum.
+\end{essex}
+
+\begin{essdef}[3]{Efficiency}{def:efficiency}
+With $a_K$ the area of the deck hull (the convex hull of the blade
+discs), $w_{\max}$ the largest area it can sweep per metre driven
+($\weff(\kmax)$ for the default mower), $A_{\mathrm{cut}}$ the area a
+trajectory cuts at least once, $n$
+the number of engagements of its blades and $\ell_{\mathrm{mow}}$ the
+distance driven with them engaged, its \emph{efficiency} is
+\[
+  \eta=\frac{(A_{\mathrm{cut}}-n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}}
+  \;\le\;1,
+\]
+the shortest mowing distance that could cut $A_{\mathrm{cut}}$, divided
+by the distance actually mowed.
+\end{essdef}
+
+\begin{essdef}[2]{The measures of a plan}{sec:experiment}
+Every plan is judged by the same measures: coverage (the fraction of the
+lawn's raster cut), missed area, area cut twice, collision samples,
+length (and its reverse part), time (Definition~\bk{def:time}) and
+efficiency $\eta$. Time is what matters to the owner of the lawn; the
+area cut twice and the length are its main causes.
+\end{essdef}
+
+\begin{essex}[2]{Back and forth on a rectangle}{fig:demo}
+Parallel passes $w-o=\SI{\cnum{sp}}{\metre}$ apart joined by the fastest
+Reeds--Shepp turn, whose footprint reaches $\SI{\cnum{turnahead}}{\metre}$
+ahead of the rear axle (against $\SI{\cnum{standing}}{\metre}$ standing): run
+to the edge, they drive off the lawn at
+every turn (\cnum{demoedgecoll} collision samples); stopped early enough
+for the turns, they stay on it but leave \cnum{demoroommissed}~m$^2$
+uncut (coverage \cnum{demoroomcut}\%). A real pattern needs a
+\emph{headland}, a band along the border where the mower can turn, itself
+mowed by passes that follow the border.
+\end{essex}
+
+\essfig[0.9\linewidth]{figures/demo}{Back and forth on the rectangle,
+passes to the edge and with room for the turns: path (blue forward, red
+reverse) and grass cut (green once, orange twice or more, red missed)
+(course, Figure~\bk{fig:demo}).}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The bound uses $w_{\max}=\weff(\kmax)$, not $w$: a turn sweeps
+        slightly more than the width per metre.
+  \item The bound counts the distance driven with the blades
+        \emph{engaged}; transfers with the blades off are not in
+        $\ell_{\mathrm{mow}}$.
+  \item A trajectory can be drivable and still not feasible: the body
+        must stay on the lawn at every sample, corners included. The
+        test checks points of the outline every $h$ at every sample; a
+        corner moves up to about $\SI{\cnum{stcorner}}{\centi\metre}$
+        between samples.
+  \item At a junction of two segments the curvature jumps; a real
+        steering cannot follow it (Chapter~\bk{ch:smooth}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Compute the sampling step for another mower or another raster
+        (trains: Proposition~\bk{prop:step}).
+  \item Compute the lower bound and the efficiency of a given plan from
+        its measures (trains: Theorem~\bk{thm:lowerbound},
+        Definition~\bk{def:efficiency}).
+\end{tight}
+\end{essexercises}

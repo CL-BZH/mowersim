@@ -1,0 +1,211 @@
+% Essentials of Chapter 4: Shortest paths
+\esschapter{ch:paths}{Shortest paths}{Between two poses, the shortest
+path of a car with a bounded curvature is made of full-lock arcs and
+straight lines: one of six words of three letters when it drives forward
+only (Dubins), one of 48 words of at most five letters when it may
+reverse (Reeds and Shepp). Normalising the poses and two symmetries
+reduce the formulas to a few; time, not length, decides between paths.}
+
+\esssection{The problem}
+
+\begin{essdef}[3]{Drivable path}{def:feasible}
+A \emph{drivable path} from the pose $q_0$ to the pose $q_1$ is a path
+of the middle $P$ of the rear axle that starts at $q_0$, ends at $q_1$,
+and satisfies the bicycle model with $|\kappa|\le\kmax=1/\Rmin$ at every
+point. Its \emph{length} counts forward and reverse distances alike. A
+point where the direction of travel changes is a \emph{cusp}.
+\end{essdef}
+
+\begin{essthm}[3]{Normalisation}{prop:normalise}
+For poses $q_0=(x_0,y_0,\theta_0)$, $q_g=(x_g,y_g,\theta_g)$ and a
+turning radius $R$, let
+\[
+  \hat x=\frac{\cos\theta_0\,\Delta x+\sin\theta_0\,\Delta y}{R},\quad
+  \hat y=\frac{-\sin\theta_0\,\Delta x+\cos\theta_0\,\Delta y}{R},\quad
+  \varphi=\theta_g-\theta_0\pmod{2\pi},
+\]
+with $\Delta x=x_g-x_0$, $\Delta y=y_g-y_0$. The drivable paths from
+$q_0$ to $q_g$ with curvature at most $1/R$ correspond one to one to the
+drivable paths from $(0,0,0)$ to $(\hat x,\hat y,\varphi)$ with curvature
+at most $1$, and their lengths are in the ratio $R$.
+\esswords{translate the start to the origin, rotate it to face east, and
+measure lengths in turning radii.}
+\end{essthm}
+
+\begin{essdef}[3]{Letters and words}{fig:letters}
+In the normalised problem, $L$ is an arc at full lock to the left
+(curvature $+1$), $R$ an arc to the right (curvature $-1$), $S$ a
+straight line; a superscript $+$ or $-$ marks forward or reverse, ``$|$''
+a cusp. A \emph{word} is a sequence of letters with their lengths; on a
+circle of radius $1$, the length of an arc is the angle it turns, in
+radians.
+\end{essdef}
+
+\esssection{Forward only: Dubins}
+
+\begin{essthm}[3]{Dubins, 1957}{thm:dubins}
+In the normalised problem (curvature at most $1$ in absolute value,
+lengths in turning radii; $L$, $R$: arcs at full lock to the left and to
+the right, $S$: a straight line, $C$: an arc on either side), between any
+two poses a shortest drivable path that only drives forward exists, and it is
+one of the six words
+\[
+  LSL,\quad RSR,\quad LSR,\quad RSL\quad(\text{type }CSC),\qquad
+  RLR,\quad LRL\quad(\text{type }CCC),
+\]
+with arcs of length less than $2\pi$, a straight line of length $\ge0$
+(a length may be zero), and, in a $CCC$ word, a middle arc longer than
+$\pi$. Along a shortest path the curvature takes only the values
+$+1$, $-1$, $0$ and changes at most twice.
+\end{essthm}
+
+\essfig[0.9\linewidth]{figures/dubins_words}{The Dubins words from
+$(0,0,0)$ to $(4,1.5,60°)$, normalised (turning radius $1$), with their
+lengths; $RLR$ has no solution for this goal, which is too far. Dashed:
+the left and right circles of the start and of the goal (course,
+Figure~\bk{fig:dubinswords}).}
+
+\begin{essthm}[2]{The word $LSL$}{prop:lsl}
+Let $c_0=(0,1)$ be the centre of the left circle of the start
+$(0,0,0)$, $c_1=(x-\sin\varphi,\;y+\cos\varphi)$ that of the left circle
+of the goal $(x,y,\varphi)$, and $\alpha$ the direction of $c_1-c_0$.
+Then $L^+S^+L^+$ with the lengths
+\[
+  \ell_1=\alpha\bmod2\pi,\qquad\ell_2=|c_1-c_0|,\qquad
+  \ell_3=(\varphi-\alpha)\bmod2\pi
+\]
+drives from $(0,0,0)$ to $(x,y,\varphi)$.
+\esswords{the straight line is the outer common tangent of the two left
+circles; each arc turns the heading to the direction of that tangent, or
+from it to the final heading.}
+\end{essthm}
+
+\esstikz{\begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+  % normalised: c0=(0,1), c1=(3.134,2), alpha=17.7 deg
+  \draw[densely dashed, black!40] (0,1) circle (1) (3.134,2) circle (1);
+  \fill (0,1) circle (0.04) node[left] {$c_0$};
+  \fill (3.134,2) circle (0.04) node[right] {$c_1$};
+  \draw[very thick, blue!70!black] (0,0) arc (-90:{-90+17.7}:1);
+  \draw[very thick, blue!70!black] ({sin(17.7)},{1-cos(17.7)}) --
+    ({3.134+sin(17.7)},{2-cos(17.7)});
+  \draw[very thick, blue!70!black] ({3.134+sin(17.7)},{2-cos(17.7)})
+    arc ({-90+17.7}:-30:1);
+  \draw[->, very thick, green!50!black] (-0.6,0) -- (0,0);
+  \draw[->, very thick, violet] ($(4,1.5)+(240:0.6)$) -- (4,1.5);
+  \draw[densely dotted] (0,1) -- (3.134,2);
+  \node[blue!70!black] at (1.9,0.25) {$\ell_2$};
+  \node[blue!70!black] at (0.35,-0.25) {$\ell_1$};
+  \node[blue!70!black] at (4.25,0.85) {$\ell_3$};
+\end{tikzpicture}}{$LSL$ to $(4,1.5,60°)$: a short left arc $\ell_1$
+(green arrow: the start), the common tangent $\ell_2$, parallel to
+$c_1-c_0$ (dotted), and a left arc $\ell_3$ to the goal (violet arrow).}
+
+\begin{essex}[2]{$LSL$ to $(4,1.5,60°)$}{ex:lslnum}
+$c_1=(3.13397,2.0)$, so $\ell_2=3.2896$, $\alpha=\SI{0.3089}{\radian}$
+($17.7°$), $\ell_1=0.3089$, $\ell_3=1.0472-0.3089=0.7383$: a total of
+$4.3368$ turning radii.
+\end{essex}
+
+\esssection{With reverse: Reeds and Shepp}
+
+\begin{essthm}[3]{Reeds and Shepp, 1990}{thm:reedsshepp}
+In the normalised problem, if the vehicle may also reverse, a shortest
+drivable path between two poses is one of 48 words of at most five segments,
+with at most two
+cusps, in nine families ($C$: an arc on either side; $C_u$: two arcs of
+the same length $u$; $C_{\pi/2}$: a quarter turn):
+\[
+  C|C|C,\ CC|C,\ C|CC,\ CSC,\ CC_u|C_uC,\ C|C_uC_u|C,\
+  C|C_{\pi/2}SC,\ CSC_{\pi/2}|C,\ C|C_{\pi/2}SC_{\pi/2}|C.
+\]
+\end{essthm}
+
+\begin{essthm}[2]{Time flip and reflection}{prop:symmetries}
+If a word with letters $X_1\dots X_k$ and signed lengths
+$s_1,\dots,s_k$ drives from $(0,0,0)$ to $(x,y,\varphi)$, then the same
+letters with the lengths $-s_1,\dots,-s_k$ (\emph{time flip}) drive to
+$(-x,y,-\varphi)$, and the lengths $s_1,\dots,s_k$ with every $L$ and $R$
+exchanged (\emph{reflection}) drive to $(x,-y,-\varphi)$.
+\esswords{a formula for one word gives three others; the 48 words need
+only a handful of formulas.}
+\end{essthm}
+
+\begin{essex}[1]{$RSR$ from the formula of $LSL$}{ex:rsrfromlsl}
+To find the $RSR$ path to $(4,1.5,60°)$, apply the $LSL$ formula to the
+reflected goal $(4,-1.5,-60°)$: $\ell_1=5.8932$, $\ell_2=5.2610$,
+$\ell_3=5.6260$, a total of $16.78$.
+\end{essex}
+
+\esssection{The mowing case}
+
+\begin{essdef}[3]{Time of a path}{def:time}
+With $v_{\mathrm{mow}}$ the forward speed on straight lines,
+$v_{\mathrm{turn}}$ on arcs, $v_{\mathrm{rev}}$ in reverse, and
+$t_{\mathrm{shift}}$ the time lost at each of the $n_{\mathrm{cusps}}$
+cusps, a path whose segment $i$ has length $\ell_i\ge0$ takes
+\[
+  t=\sum_{\text{straight, fwd}}\frac{\ell_i}{v_{\mathrm{mow}}}+
+  \sum_{\text{arc, fwd}}\frac{\ell_i}{v_{\mathrm{turn}}}+
+  \sum_{\text{reverse}}\frac{\ell_i}{v_{\mathrm{rev}}}+
+  n_{\mathrm{cusps}}t_{\mathrm{shift}}.
+\]
+For the default mower, $v_{\mathrm{mow}}=\SI{\cnum{mvmow}}{\metre\per\second}$,
+$v_{\mathrm{turn}}=\SI{\cnum{mvturn}}{\metre\per\second}$,
+$v_{\mathrm{rev}}=\SI{\cnum{mvrev}}{\metre\per\second}$ and
+$t_{\mathrm{shift}}=\SI{\cnum{mtshift}}{\second}$.
+\end{essdef}
+
+\begin{essex}[3]{Bulb turn or three-point turn?}{ex:threepoint}
+To turn from the end of a pass, $(0,0,0)$, into the next pass,
+$(0,\,w-o,\,180°)$ with $w-o=\SI{\cnum{sp}}{\metre}$, the shortest forward
+path is the bulb turn $R^+L^+R^+$ ($\SI{\cnum{bulblen}}{\metre}$ of arcs,
+$\SI{\cnum{bulbtime}}{\second}$). The three-point turn $L^+R^-L^+$,
+$\SI{\cnum{rslen}}{\metre}$ long with \cnum{tpcusps} cusps, takes
+$\SI{\cnum{tptime}}{\second}$: faster, and the
+rear axle goes only $\SI{\cnum{reachrs}}{\metre}$ beyond the end of the
+pass, against $\SI{\cnum{reachdubins}}{\metre}$.
+\esswords{for a car-like mower the closest next strip is the hardest to
+reach, being nearer than $2\Rmin$; reverse turns a long loop into a
+short three-point turn, and is worth its stops.}
+\end{essex}
+
+\essfig[0.85\linewidth]{figures/next_pass}{Turning into the next pass:
+the bulb turn, forward only (left), and the three-point turn with
+reverse (right; blue forward, red reverse) (course,
+Figure~\bk{fig:nextpass}).}
+
+\begin{essmethod}[3]{From two poses to a path}{sec:reedsshepp}
+\begin{steps}
+  \item Normalise the two poses.
+  \item Compute the candidate words: the six Dubins words, or the
+        Reeds--Shepp words from a dozen base formulas and the two
+        symmetries.
+  \item Drive each candidate with the exact arc formulas, and keep those
+        that end at the goal.
+  \item Return the shortest, or, among the candidates, the one of least
+        time; the latter is the best candidate, not a time-optimal path.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Reduce the angles of the arcs modulo $2\pi$: an arc of
+        $-0.39$ radian is driven as one of $5.89$ in a forward word.
+  \item Several Reeds--Shepp words can have the same shortest length
+        (\cnum{rsties} for the turn into the next pass) but different times:
+        choose by Definition~\bk{def:time}, not by length.
+  \item Normalise before using the formulas, and multiply the lengths
+        by $R$ afterwards.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Compute $LSL$, then $RSR$ by reflection, to a given goal, and
+        draw them (trains: normalisation, the formula, the symmetries).
+  \item Compare the times of the bulb turn and of the three-point turn
+        for other speeds and stop times (trains: Definition~\bk{def:time}).
+  \item Check a candidate path by driving its arcs with the exact
+        formulas of Chapter~\bk{ch:mower} (trains: verification).
+\end{tight}
+\end{essexercises}

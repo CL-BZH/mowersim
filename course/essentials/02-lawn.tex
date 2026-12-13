@@ -1,0 +1,180 @@
+% Essentials of Chapter 2: The lawn
+\esschapter{ch:lawn}{The lawn}{A lawn is a polygon with polygonal
+holes. Its area comes from the shoelace formula, a point is on it when a
+ray from the point crosses its edges an odd number of times, and the
+simulator measures everything on a raster of small square cells, whose
+error grows like the perimeter times the cell size.}
+
+\esssection{Polygons with holes}
+
+\begin{essdef}[3]{Lawn}{def:lawn}
+A \emph{lawn} is the region $\Omega=\operatorname{int}(P_0)\setminus
+(\overline{P_1}\cup\dots\cup\overline{P_k})$, where $P_0$ (the
+\emph{border}) and $P_1,\dots,P_k$ (the \emph{holes}: trees, flower beds,
+buildings) are simple polygons, the closed regions $\overline{P_i}$ of the
+holes lie in the inside $\operatorname{int}(P_0)$ of the border and are
+pairwise disjoint. A polygon is given by its vertices
+$p_i=(x_i,y_i)$, $i=1,\dots,n$, joined in order and closed
+($p_{n+1}=p_1$). The mower must cut all of $\Omega$, and its body must
+stay in $\Omega$.
+\end{essdef}
+
+\begin{essdef}[2]{Orientation}{fig:orientation}
+A polygon is \emph{counter-clockwise} when the region it encloses is on
+the left as one walks along its edges, \emph{clockwise} otherwise. The
+code stores the border counter-clockwise and the holes clockwise: the
+lawn is then always on the left of the direction of walking, and its
+area is the sum of the signed areas, $A=A_s(P_0)+A_s(P_1)+\dots+A_s(P_k)$
+(shoelace formula below).
+\end{essdef}
+
+\essfig[0.95\linewidth]{figures/lawns}{The three example lawns of the
+code, in metres: a rectangle, an L-shape and a garden with two holes
+(brown), with the mower at its start pose (course,
+Figure~\bk{fig:lawns}).}
+
+\esssection{Area and inside}
+
+\begin{essthm}[3]{Shoelace formula}{prop:shoelace}
+The \emph{signed area} of a simple polygon with vertices
+$p_1,\dots,p_n$ ($p_{n+1}=p_1$) is
+\[
+  A_s=\frac12\sum_{i=1}^n\bigl(x_iy_{i+1}-x_{i+1}y_i\bigr).
+\]
+It equals the area enclosed if the polygon is counter-clockwise, and
+minus that area if it is clockwise. The area of a lawn is the area of
+its border minus those of its holes.
+\esswords{each edge adds the signed area of the triangle it forms with
+the origin; what is left is the inside, wherever the origin is.}
+\end{essthm}
+
+\begin{essproof}[2]{Green's theorem, edge by edge}{prop:shoelace}
+The area of a region $D$ bounded by a counter-clockwise simple closed
+curve is $\frac12\oint_{\partial D}(x\,dy-y\,dx)$ (Green's theorem). On
+the edge $p(t)=p_i+t(p_{i+1}-p_i)$, $t\in[0,1]$, one has $dx=\Delta x\,dt$
+and $dy=\Delta y\,dt$, and the integrand is constant:
+$x\,\Delta y-y\,\Delta x=x_iy_{i+1}-x_{i+1}y_i$. Adding the edges gives
+the formula; walking clockwise changes the sign of every term.
+\end{essproof}
+
+\begin{essex}[2]{The L-shaped lawn}{ex:lshape}
+The L-shape with vertices $(0,0)$, $(24,0)$, $(24,9)$, $(11,9)$,
+$(11,20)$, $(0,20)$ (metres, counter-clockwise) has the terms $0$, $216$,
+$117$, $121$, $220$, $0$, whose sum is $674$: its area is
+$\SI{337}{\metre\squared}$, the $24\times9$ rectangle plus the $11\times11$
+square above it.
+\end{essex}
+
+\begin{essthm}[3]{Crossing rule}{prop:crossing}
+Let $P$ be a simple polygon and $q$ a point not on $P$. Take a ray
+(half-line) from $q$ that passes through no vertex of $P$. Then $q$ is
+inside $P$ if and only if the ray crosses the edges of $P$ an odd number
+of times. A point is on the lawn if it is inside the border and neither
+inside nor on a hole.
+\end{essthm}
+
+\begin{essproof}[2]{Each crossing switches sides}{prop:crossing}
+By the Jordan curve theorem (Jordan, 1887; first proof accepted as
+rigorous, Veblen, 1905), a simple closed curve cuts the plane into
+exactly two regions, a bounded inside and an unbounded outside, and is
+the boundary of both; so the two sides of an edge lie in different
+regions. The ray
+avoids the vertices, so it meets each edge at most once, passing from one
+side to the other. Far away the ray is outside. Walking along it from
+$q$, the region switches at each crossing: it ends outside after an odd
+number of switches exactly when it started inside.
+\end{essproof}
+
+\esstikz{\begin{tikzpicture}[scale=0.8, >=Stealth, font=\small]
+  \draw[thick, green!40!black, fill=green!10]
+    (0,0) -- (4,0) -- (4,2.5) -- (2.3,1.2) -- (1.2,2.8) -- (0,2) -- cycle;
+  \fill (1,0.8) circle (0.05) node[below left] {$q_1$};
+  \draw[->, blue!70!black] (1,0.8) -- (6,0.8);
+  \foreach \x in {4} \draw[red!70!black] (\x,0.8) circle (0.08);
+  \fill (2.3,2.2) circle (0.05) node[left] {$q_2$};
+  \draw[->, blue!70!black] (2.3,2.2) -- (6,2.2);
+  \draw[red!70!black] (3.608,2.2) circle (0.08);
+  \draw[red!70!black] (4,2.2) circle (0.08);
+\end{tikzpicture}}{The crossing rule: the ray from $q_1$ (inside) crosses
+the edges once (circle), the ray from $q_2$ (outside, in the notch)
+twice.}
+
+\esssection{The raster}
+
+\begin{essdef}[3]{Raster}{def:raster}
+A \emph{raster} of resolution $h$ is a grid of square cells of side $h$.
+A cell is a \emph{lawn cell} if its centre is in $\Omega$. The
+\emph{raster area} $A_{\mathrm{raster}}$ is $h^2$ times the number of
+lawn cells. The simulator records on the same raster what has been cut
+(default $h=\SI{\cnum{hcm}}{\centi\metre}$).
+\end{essdef}
+
+\begin{essthm}[1]{Overlap of two discs}{prop:lens}
+Two discs of radius $r$ whose centres are $c<2r$ apart overlap on a lens
+of area
+\[
+  2r^2\arccos\frac{c}{2r}-\frac c2\sqrt{4r^2-c^2}.
+\]
+\esswords{the chord through the two crossing points cuts the lens into
+two equal circular segments, each a sector of angle $2\arccos(c/2r)$
+minus a triangle.}
+\end{essthm}
+
+\begin{essthm}[2]{Error of the raster area}{thm:rastererror}
+Let $A$ be the area of $\Omega$, and let its boundary (border and holes)
+be made of $n$ segments of total length $\ell$. Then
+\[
+  \bigl|A_{\mathrm{raster}}-A\bigr|\le2\sqrt2\,h\,\ell+2\pi\,n\,h^2.
+\]
+\esswords{only the cells cut by the boundary can be misclassified, so the
+error grows like the perimeter times the cell size; halving $h$ roughly
+halves the bound.}
+\end{essthm}
+
+\begin{essproof}[2]{Count the cells that meet the boundary}{thm:rastererror}
+A cell that does not meet the boundary is wholly inside or wholly outside
+$\Omega$, and is counted correctly; each of the others contributes an
+error between $-h^2$ and $h^2$. These cells lie within
+$\varepsilon=\sqrt2\,h$ (their diameter) of the boundary, so their total
+area is at most the area of that neighbourhood. Around a segment of
+length $\ell_i$ the neighbourhood is a stadium of area
+$2\varepsilon\ell_i+\pi\varepsilon^2$; adding over the $n$ segments gives
+$2\sqrt2\,h\,\ell+2\pi nh^2$.
+\end{essproof}
+
+\begin{essex}[1]{The garden}{ex:gardenraster}
+The garden has $n=\cnum{gardensegments}$ boundary segments of total
+length $\ell=\SI{\cnum{gardenperimeter}}{\metre}$. With
+$h=\SI{\cnum{hm}}{\metre}$ the bound is about
+$\SI{\cnum{gardenbound}}{\metre\squared}$, \cnum{gardenboundpct}\% of the
+area $\SI{\cnum{gardenarea}}{\metre\squared}$, while the actual error is
+only $\SI{\cnum{gardenrastererr}}{\metre\squared}$: the errors of the
+cells cut by a border that crosses the grid at every angle cancel.
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item A cell counts as covered by a blade when its \emph{centre} is in
+        the blade disc: a blade disc, of radius $r=5h$, covers
+        $\pi r^2/h^2\approx\cnum{disccells}$ cells on average, but between
+        \cnum{discmin} and \cnum{disccentre} depending on where its centre
+        falls on the grid (about \cnum{deckcells} for the whole deck).
+  \item A border that runs along the grid does not enjoy the cancellation
+        of errors: measure the lawn and the cut grass on the same raster,
+        so that the coverage ratio is not biased.
+  \item The shoelace formula gives a \emph{signed} area: a hole given
+        counter-clockwise would be added instead of removed.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item Compute the area of a polygon with a hole by the shoelace formula,
+        with the hole clockwise (trains: signs and orientation).
+  \item Decide by the crossing rule whether a point is on a lawn, choosing
+        a ray that avoids the vertices (trains: the rule and its
+        hypothesis).
+  \item Bound the raster error of a rectangle for a given $h$ and compare
+        it with the actual error (trains: Theorem~\bk{thm:rastererror}).
+\end{tight}
+\end{essexercises}

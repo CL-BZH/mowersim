@@ -266,16 +266,23 @@ transfers) is smoothed at the end.
   \label{fig:smoothturns}
 \end{figure}
 
-The turns with ramps need more room: $a_{\mathrm{turn}} = \SI{3.05}{\metre}$
-for the three-point turn and \SI{3.98}{\metre} for the forward turns, so by
-Proposition~\ref{prop:headlandcount}
-\[
-  n = 1 + \Bigl\lceil \frac{3.051 + 0.05 - 1.90}{0.92} \Bigr\rceil = 3
-  \quad\text{and}\quad
-  n = 1 + \Bigl\lceil \frac{3.975 + 0.05 - 1.90}{0.92} \Bigr\rceil = 4
-\]
-headland passes (with $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 =
-\SI{1.90}{\metre}$), one more than without ramps in both cases.
+The turns with ramps need more room: their reach $a_{\mathrm{turn}}$ is
+larger, and so may be the number of headland passes of
+Proposition~\ref{prop:headlandcount}.
+
+\begin{example}{Headland passes with ramps}{rampheadland}
+  For the default mower, $a_{\mathrm{turn}} = \SI{3.051}{\metre}$ for the
+  three-point turn and \SI{3.975}{\metre} for the forward turns, and
+  $(d + r) + c_1 + w/2 = 0.80 + 0.615 + 0.485 = \SI{1.90}{\metre}$, so
+  \[
+    n = 1 + \Bigl\lceil \frac{3.051 + 0.05 - 1.90}{0.92} \Bigr\rceil = 3
+    \quad\text{and}\quad
+    n = 1 + \Bigl\lceil \frac{3.975 + 0.05 - 1.90}{0.92} \Bigr\rceil = 4
+  \]
+  headland passes, one more than without ramps in both cases.
+\end{example}
+
+
 Figure~\ref{fig:smoothplans} and the table below show the complete plans.
 
 \begin{figure}[!t]

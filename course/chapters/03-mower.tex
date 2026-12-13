@@ -1282,9 +1282,10 @@ $P$: each point of the mower moves on its own circle around $C$
   distance $R$, moves at $|\omega| R$. A disc of radius $r$ whose centre stays
   at distance $\rho_i$ from $C$ covers, as it goes round, exactly the points at
   distance between $\rho_i - r$ and $\rho_i + r$ from $C$, provided $C$ is
-  not inside the disc ($\rho_i \ge r$). This always holds here: $\rho_i \ge
-  d = \SI{0.55}{\metre}$, and also $\rho_i \ge |R - y_i| \ge \Rmin - |y_i|
-  = 1.430 - 0.235 = \SI{1.195}{\metre}$, both larger than
+  not inside the disc ($\rho_i \ge r$). This holds as soon as the blades are
+  ahead of the rear axle by more than their radius, $d > r$: $C$ is on the
+  line of the rear axle, $x = 0$, and the centre of a blade at $x = d$, so
+  $\rho_i \ge d > r$. For the default mower, $d = \SI{0.55}{\metre}$ and
   $r = \SI{0.25}{\metre}$. The union of overlapping annuli is the annulus
   from the smallest inner radius to the largest outer one.
 \end{proof}

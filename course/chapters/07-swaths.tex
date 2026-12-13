@@ -122,10 +122,10 @@ before the edge of the interior: the front of the blades then reaches the
 edge. This is what Proposition~\ref{prop:headlandcount} assumed when it
 counted the headland passes, up to the overlap $o$: since the interior
 reaches $o$ into the cut of the last ring, the condition actually needed is
-$c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. Both
-examples of this chapter satisfy it ($0.615 + 0.92 + 0.485 - 0.05 = 1.97
-\ge 2.617 + 0.05 - 0.80 = 1.867$ with two rings, and $2.89 \ge 2.806$ with
-three).
+$c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
+the default mower, both examples of this chapter satisfy it: with two
+rings, $0.615 + 0.92 + 0.485 - 0.05 = 1.97 \ge 2.617 + 0.05 - 0.80 =
+1.867$, and with three, $2.89 \ge 2.806$.
 
 \section{Where a pass ends and the next begins}
 \label{sec:shift}
@@ -416,13 +416,21 @@ with jumps $3, 4, 3, 3, 5, 2, 3, 3, 3$: as here, mostly jumps of three
 rows or more, far enough for a turn without a loop, in an order that looks
 strange to a driver while being the fastest.
 
-The gain has a price: the headland must leave room for the forward turns.
-With $a_{\mathrm{turn}} = 3.556$ in Proposition~\ref{prop:headlandcount},
-\[
-  n = 1 + \Bigl\lceil \frac{3.556 + 0.05 - 0.80 - 0.615 - 0.485}{0.92}
-    \Bigr\rceil = 1 + \lceil 1.854 \rceil = 3
-\]
-headland passes instead of two. The third ring cuts a band that the passes
+The gain has a price: the headland must leave room for the forward turns,
+which reach farther, $a_{\mathrm{turn}}$ being larger in
+Proposition~\ref{prop:headlandcount}.
+
+\begin{example}{Headland passes for the forward turns}{jumpheadland}
+  For the default mower, $a_{\mathrm{turn}} = \SI{3.556}{\metre}$, and
+  Proposition~\ref{prop:headlandcount} gives
+  \[
+    n = 1 + \Bigl\lceil \frac{3.556 + 0.05 - 0.80 - 0.615 - 0.485}{0.92}
+      \Bigr\rceil = 1 + \lceil 1.854 \rceil = 3
+  \]
+  headland passes instead of two.
+\end{example}
+
+ The third ring cuts a band that the passes
 would otherwise have cut, so the total length mowed hardly changes, but the
 ring has corners, and it leaves fewer and shorter passes.
 Whether the order with jumps pays off depends on the lawn: the planner
@@ -572,7 +580,7 @@ Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
 shows it on the rectangle with both orders and on the L-shape with the
 lateral order; the table below gives the four combinations.
 
-\begin{figure}[H]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=0.8\textwidth]{figures/patterns}
   \caption{Complete plans: headland passes, then the interior (numbers: the

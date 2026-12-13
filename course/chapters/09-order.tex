@@ -287,7 +287,7 @@ speed.
 \begin{proposition}{The heuristic is nearly a lower bound}{heuristic}
   Every collision-free path from $p$ to $q$ takes at least
   $\ell_{\mathrm{RS}}(p, q)/v_{\max}$, and at least
-  $\ell_{\mathrm{grid}}(p, q)/(1.082\, v_{\max})$ up to the size of a grid
+  $\ell_{\mathrm{grid}}(p, q)\cos(\pi/8)/v_{\max}$ up to the size of a grid
   cell (Figure~\ref{fig:gridfactor}).
 \end{proposition}
 
@@ -323,7 +323,8 @@ speed.
   stays in free cells of the grid. Its path through them can be replaced by
   a polygonal line through the same cells that is no longer, up to one cell
   per vertex; and a path on an 8-connected grid is at most
-  $1/\cos(22.5°) = 1.082$ times longer than a straight segment it follows
+  $1/\cos(\pi/8)$ times longer (about $1.082$) than a straight segment it
+  follows
   (the worst case is a direction halfway between a side and a diagonal
   step). So the grid distance overestimates the length of any path through
   the same cells by at most this factor, plus the rounding of the end

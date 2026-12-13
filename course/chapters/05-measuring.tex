@@ -92,20 +92,27 @@ for the blades not to jump over cells between two samples.
   minimum turning radius of the mower (Example~\ref{ex:fulllock}), and its
   straight segments are the limit $R = \infty$. Let $\rho_{\mathrm{tip}}$
   be the largest distance from $P$ to a point of the blade circles. If the
-  middle of the rear axle advances by at most
+  middle of the rear axle drives at most
   \[
     \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
   \]
-  between two samples, no point of a blade circle moves more than $h/2$
-  between them. A cell centre covered by a blade at some moment is then
-  within $h/4$ of a blade circle at the nearest sample: sampling moves the
-  edge of the cut region by at most a quarter of a cell
-  (Figure~\ref{fig:samplestep}).
+  between two samples, then:
+  \begin{enumerate}
+    \item between two samples, no point of the blade circles moves more
+      than $h/2$;
+    \item at any moment, the blade circles are at most $h/4$ from where
+      they are at the nearest sample: a point $X$ under a blade at that
+      moment is within $h/4$ of a blade circle at the nearest sample.
+  \end{enumerate}
+  This only matters at the edge of the cut region: a cell centre well
+  inside it is under a blade at the samples too. At the edge, sampling can
+  miss a band at most $h/4$ wide, a quarter of a cell.
 \end{proposition}
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     \def\R{1.43}
     \coordinate (P) at (0,0);
     \coordinate (C) at (0,\R);
@@ -130,6 +137,8 @@ for the blades not to jump over cells between two samples.
     \fill (C) circle (0.02) node[above] {$C$};
     \fill[red!70!black] (Q) circle (0.02) node[below] {$Q$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
   \caption{The sampling step, at full lock to the left. While $P$ (blue)
     advances by $\Delta s$, every point of the mower turns by the same angle
     about $C$, so a point $Q$ (red) moves by $|Q - C|/R$ times
@@ -137,20 +146,99 @@ for the blades not to jump over cells between two samples.
     tip, is at $\rho_{\mathrm{tip}}$ from $P$ (dotted circle), and so at most
     $R + \rho_{\mathrm{tip}}$ from $C$.}
   \label{fig:samplestep}
+  \end{minipage}
 \end{figure}
 
 \begin{proof}
-  On an arc of radius $R \ge \Rmin$, a point $Q$ of the mower moves at
-  $|Q - C| / R$ times the speed of $P$ (Proposition~\ref{prop:icr}), and by
-  the triangle inequality $|Q - C| \le |C - P| + |P - Q| \le R +
-  \rho_{\mathrm{tip}}$. Its speed ratio is therefore at most $(R +
-  \rho_{\mathrm{tip}})/R \le (\Rmin + \rho_{\mathrm{tip}})/\Rmin$, since this
-  decreases with $R$. Straight ahead the ratio is 1. While $P$ advances by
-  $\Delta s$, $Q$ moves by at most $\Delta s\,(\Rmin +
-  \rho_{\mathrm{tip}})/\Rmin = h/2$. The nearest sample to any moment is at most
-  $\Delta s/2$ away along the path, so a point of a blade circle is then at most
-  $h/4$ from where it was.
+  \emph{Speed of a blade point.} Let $Q$ be a point of a blade circle, and
+  let the mower drive on an arc of radius $R$ about $C$, with $P$ at the
+  speed $|v|$. By Proposition~\ref{prop:icr}, $Q$ moves at the speed
+  $|\omega|\,|Q - C|$, and so does $P$: $|v| = |\omega|\,|P - C| =
+  |\omega|\,R$. Hence $|\omega| = |v|/R$, and the speed of $Q$ is
+  \[
+    |v_Q| = \frac{|Q - C|}{R}\,|v| .
+  \]
+
+  \emph{Bound on $|Q - C|$.} By the triangle inequality,
+  $|Q - C| \le |Q - P| + |P - C|$. Here $|P - C| = R$, and
+  $|Q - P| \le \rho_{\mathrm{tip}}$ by the definition of
+  $\rho_{\mathrm{tip}}$ (with equality only for the farthest point). So
+  $|Q - C| \le R + \rho_{\mathrm{tip}}$, and
+  \[
+    |v_Q| \le \frac{R + \rho_{\mathrm{tip}}}{R}\,|v|
+    = \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{R}\Bigr)|v|
+    \le \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{\Rmin}\Bigr)|v| ,
+  \]
+  the last step because $R \ge \Rmin$ gives
+  $\rho_{\mathrm{tip}}/R \le \rho_{\mathrm{tip}}/\Rmin$. On a straight
+  segment every point moves like $P$, $|v_Q| = |v|$, which satisfies the
+  same bound.
+
+  \emph{Distance moved between two samples.} Between two samples $P$
+  drives the distance $\Delta s = \int |v|\,dt$. The distance $Q$ moves is
+  at most the length of its path, $\int |v_Q|\,dt$, so at most
+  \[
+    \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{\Rmin}\Bigr) \int |v|\,dt
+    = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\Delta s
+    = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac h2\,
+      \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
+    = \frac h2 ,
+  \]
+  which is the first claim.
+
+  \emph{Nearest sample.} Take a moment $t$ between two samples. $P$ drives
+  $\Delta s$ from the first sample to the second, so it drives at most
+  $\Delta s/2$ between $t$ and one of them, the nearest
+  (Figure~\ref{fig:nearestsample}). By the same bound, every point of the
+  blade circles moves at most
+  $\frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\frac{\Delta s}2 = \frac h4$
+  between $t$ and that sample. If $X$ is under a blade at the moment $t$, it
+  is at most the blade radius $r$ from the centre $B$ of that blade; at the
+  nearest sample the centre is at $B'$, with $|B' - B| \le h/4$, so
+  $|X - B'| \le r + h/4$: $X$ is within $h/4$ of the blade circle there.
 \end{proof}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.55\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    % path of P with the samples
+    \draw[->, blue!70!black] (0,2.6) -- (5.4,2.6) node[right] {$P$};
+    \foreach \x/\n in {0.4/k, 4.6/{k+1}}
+      \draw[blue!70!black, thick] (\x,2.45) -- (\x,2.75)
+        node[above] {$t_{\n}$};
+    \draw[red!70!black, thick] (1.6,2.45) -- (1.6,2.75) node[above] {$t$};
+    \draw[decorate, decoration={brace, mirror, amplitude=3pt}]
+      (0.4,2.35) -- node[below=3pt, font=\footnotesize]
+      {$\le \Delta s/2$} (1.6,2.35);
+    \draw[decorate, decoration={brace, amplitude=3pt}]
+      (0.4,3.15) -- node[above=3pt, font=\footnotesize] {$\Delta s$}
+      (4.6,3.15);
+    % the blade at time t (solid) and at the nearest sample (dashed)
+    \coordinate (B) at (2.9,0.6);
+    \coordinate (B') at (2.55,0.6);
+    \draw[red!70!black, thick] (B) circle (1.0);
+    \draw[blue!70!black, dashed, thick] (B') circle (1.0);
+    \fill[red!70!black] (B) circle (0.04) node[below right=-1pt] {$B$};
+    \fill[blue!70!black] (B') circle (0.04) node[below left=-1pt] {$B'$};
+    \draw[<->, thin] (B') -- (B);
+    \node[above, font=\footnotesize] at (2.72,0.62) {$\le\! \frac h4$};
+    \coordinate (X) at ($(B)+(0:0.93)$);
+    \fill (X) circle (0.04) node[right] {$X$};
+    \draw[dotted, thick] ($(B')+(0:1.0)$) -- (X);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\textwidth}
+  \caption{The nearest sample. Top: the samples $t_k$ and $t_{k+1}$ are
+    $\Delta s$ apart along the path of $P$; any moment $t$ between them is
+    at most $\Delta s/2$ from one of them. Bottom: a blade at the moment $t$
+    (red, centre $B$) and at that sample (blue dashed, centre $B'$): every
+    point of the blade has moved at most $h/4$, so a point $X$ under the
+    blade at $t$ is within $h/4$ of the blade at the sample (dotted).
+    Distances enlarged for clarity.}
+  \label{fig:nearestsample}
+  \end{minipage}
+\end{figure}
 
 \begin{example}{The default sampling step}{stepnum}
   A blade circle has its centre at $(d, \pm y_1)$ from $P$ and the radius
@@ -177,22 +265,26 @@ driven since its start, forward and reverse alike (unlike the signed
 distance $s$, it never decreases). For each cell, the simulator lists the
 distances at which the cell was under a blade at a sample. All the cuts of
 one pass happen while the deck housing is over the cell. The housing
-extends a margin $m$ beyond the blade circles, so it is $2(r + m)$ long in
+extends a margin $m_{\mathrm{deck}}$ beyond the blade circles, so it is $2(r +
+m_{\mathrm{deck}})$ long in
 the direction of travel, and driving straight it stays over a cell while the
-mower drives $2(r + m)$: two successive cuts of the same pass are less than
-$2(r + m)$ apart. A larger gap means that the housing left the cell and came
+mower drives $2(r + m_{\mathrm{deck}})$: two successive cuts of the same pass
+are less than
+$2(r + m_{\mathrm{deck}})$ apart. A larger gap means that the housing left the
+cell and came
 back, that is, a new pass. The code starts a new pass when the gap exceeds
 \[
-  g = 2(r + m) + g_0 ,
+  g = 2(r + m_{\mathrm{deck}}) + g_0 ,
 \]
 where the extra $g_0$ is a safety margin. It absorbs the sampling step, and
 the turns: on the inner side of a turn the deck moves slower than $P$
 (Proposition~\ref{prop:icr}), so it stays over a cell for a little more
-than $2(r + m)$ of driving. The value of $g_0$ is a choice, not a
+than $2(r + m_{\mathrm{deck}})$ of driving. The value of $g_0$ is a choice, not
+a
 consequence of the geometry, and in tight turns the rule can still misjudge
 a few cells. The \emph{area cut twice} is the area of the cells cut in two
 passes or more (Figure~\ref{fig:passes}). For the default mower,
-$r = \SI{0.25}{\metre}$, $m = \SI{0.03}{\metre}$ and
+$r = \SI{0.25}{\metre}$, $m_{\mathrm{deck}} = \SI{0.03}{\metre}$ and
 $g_0 = \SI{0.1}{\metre}$, so $g = 0.56 + 0.1 = \SI{0.66}{\metre}$.
 
 The rule misses one case. When the mower reverses straight back over a strip

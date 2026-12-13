@@ -82,8 +82,9 @@ The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
 \[
   c_k = c_1 + (k - 1)\,\lambda,
 \]
-where $\lambda$ is the spacing between passes (the cutting width minus a small
-overlap, $\lambda = 0.97 - 0.05 = \SI{0.92}{\metre}$). Each boundary curve is
+where $\lambda = w - o$ is the spacing between passes, the cutting width
+$w$ minus a small overlap $o$ (for the default mower,
+$\lambda = 0.97 - 0.05 = \SI{0.92}{\metre}$). Each boundary curve is
 walked with the lawn on its left: counter-clockwise along the border,
 clockwise around a hole. What remains is to choose $c_1$, and to turn these
 curves into paths the mower can drive.
@@ -92,8 +93,9 @@ curves into paths the mower can drive.
 
 Driving straight along the border, the middle of the rear axle must stay at
 least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
-(\SI{0.515}{\metre}, the deck housing) and $m$ a safety margin
-(\SI{5}{\centi\metre}). In a turn, the mower needs more room.
+(that of the deck housing, its widest part) and $m$ a safety margin; for the
+default mower, $b_{\max} = \SI{0.515}{\metre}$ and
+$m = \SI{5}{\centi\metre}$. In a turn, the mower needs more room.
 
 \begin{proposition}{Swing-out}{swingout}
   On a left arc of radius $R$, every point of the mower turns about the

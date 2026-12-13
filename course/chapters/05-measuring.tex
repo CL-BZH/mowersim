@@ -102,17 +102,18 @@ for the blades not to jump over cells between two samples.
   \]
   between two samples, then:
   \begin{enumerate}
-    \item between two samples, no point of the blade discs moves more
-      than $h/2$;
-    \item at any moment, every point of the blade discs is at most $h/4$
-      from where it is at the nearest sample. Hence a point $X$ under a
-      blade at that moment is at most $r + h/4$ from the centre of that
-      blade at the nearest sample: it is inside the blade disc there, or
-      outside it by at most $h/4$.
+    \item between two samples, no point of the blade discs (a point fixed
+      on the mower, which moves with it) moves more than $h/2$;
+    \item let $X$ be a point of the lawn that a blade covers at some
+      moment $t$, possibly between two samples. At the sample nearest to
+      $t$, either the same blade still covers $X$, or $X$ lies outside
+      that blade's disc by at most $h/4$.
   \end{enumerate}
-  This only matters at the edge of the cut region: a cell centre well
-  inside it is under a blade at the samples too. At the edge, sampling can
-  miss a band at most $h/4$ wide, a quarter of a cell.
+  The simulator only sees the blades at the samples. Claim 2 says what it
+  can miss: the grass that the blades really sweep and the union of the
+  blade discs at the samples differ at most by a band $h/4$ wide (a
+  quarter of a cell) along the edge of the swept region; a cell centre
+  well inside that region is covered at the samples too.
 \end{proposition}
 
 A sample at the junction of two segments is stamped with the blades if
@@ -202,9 +203,10 @@ stamped too, and the bound holds up to the end of every mowing run.
   (Figure~\ref{fig:nearestsample}). By the same bound, every point of the
   blade discs moves at most
   $\frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\frac{\Delta s}2 = \frac h4$
-  between $t$ and that sample. If $X$ is under a blade at the moment $t$, it
-  is at most the blade radius $r$ from the centre $B$ of that blade; at the
-  nearest sample the centre is at $B'$, with $|B' - B| \le h/4$, so
+  between $t$ and that sample; in particular the centre of the blade, at
+  $B$ at the moment $t$, is at some $B'$ at that sample, with
+  $|B' - B| \le h/4$. If the blade covers $X$ at the moment $t$, $X$ is at
+  most the blade radius $r$ from $B$, so
   \[
     |X - B'| \le |X - B| + |B - B'| \le r + \frac h4 .
   \]
@@ -249,7 +251,7 @@ stamped too, and the bound holds up to the end of every mowing run.
     $\Delta s$ apart along the path of $P$; any moment $t$ between them is
     at most $\Delta s/2$ from one of them. Bottom: a blade at the moment $t$
     (red, centre $B$) and at that sample (blue dashed, centre $B'$): every
-    point of the blade disc has moved at most $h/4$, so a point $X$ under
+    point of the blade disc has moved at most $h/4$, so a point $X$ covered by
     the blade at $t$ is at most $r + h/4$ from $B'$: inside the blade disc
     at the sample, or outside it by at most $h/4$ (dotted), as here, near
     the edge.

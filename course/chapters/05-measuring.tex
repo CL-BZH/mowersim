@@ -873,16 +873,37 @@ is known before any path is planned.
   already cover, divided by the distance actually mowed.
 \end{definition}
 
+Note that $A_{\mathrm{cut}}$ is the area the trajectory actually cuts, not
+the area $A$ of the lawn: $\eta$ measures only how well the driving is
+used, and how much of the lawn is cut is measured by the coverage. A plan
+that cuts half the lawn without overlap can have $\eta$ close to $1$ and
+still be useless; the two measures are read together.
+
 By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
 w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$; and $\eta \ge 0$. Only
 the area that $K$ covers \emph{for the first time} at an engagement is
 credited: engaging the blades over grass already covered, or engaging and
 disengaging them without moving, earns nothing and costs nothing, since
-$\ell_{\mathrm{mow}}$ does not change. The $\max$ is needed because $K$
-also contains the notches between the blade discs, which the blades do not
-cut: a trajectory that cuts little apart from its engagements can have
-$A_{\mathrm{cut}} < \sum_i k_i$, and then no metre of its driving did
-useful work, $\eta = 0$. The simulator computes the $k_i$ on the raster:
+$\ell_{\mathrm{mow}}$ does not change.
+
+The $\max$ is needed because $K$ also contains the two notches between the
+blade discs (Figure~\ref{fig:hull}), which the blades do not cut where
+they stand. Let $a_B$ be the area of the union of the blade discs, so that
+the notches have the area $a_K - a_B$ ($a_B = \SI{\cnum{hlaB}}{\metre
+\squared}$ and $a_K - a_B = \SI{\cnum{hlnotch}}{\metre\squared}$ for the
+default mower). Engaged over new grass, the blades cut $a_B$ at once but
+are credited $k_i = a_K$. Driving straight on by $\ell$, they cut
+$a_B + w\,\ell$ in all, while $K$ sweeps $a_K + w\,\ell$: the notch behind
+the blades at the start and the one in front of them at the end are never
+cut. So the run adds $w\,\ell - (a_K - a_B)$ to $A_{\mathrm{cut}} - \sum_i
+k_i$, which is negative only if $\ell < (a_K - a_B)/w$, about
+\SI{\cnum{hlnotchlen}}{\centi\metre} for the default mower.
+$A_{\mathrm{cut}} < \sum_i k_i$ thus needs a trajectory that repeats
+\emph{engage the blades over new grass, drive a few centimetres or not at
+all, disengage them, move on}: none of its driving did useful work, and
+$\eta = 0$.
+
+The simulator computes the $k_i$ on the raster:
 at each engagement, the lawn cells whose centres are in $K$ and were in
 $K$ at no earlier sample with the blades engaged.
 In the first experiment below (Section~\ref{sec:experiment}), for

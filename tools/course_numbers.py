@@ -168,6 +168,13 @@ def blade_annulus(M, put):
     put("hlA", 2 * c * r, "{:.3f}")
     put("hlB", math.pi * r * r, "{:.3f}")
     put("hlaK", rnd(2 * c * r, 3) + rnd(math.pi * r * r, 3), "{:.3f}")
+    # the union of the two blade discs (two discs minus their lens) and the notches
+    lens = 2 * r * r * math.acos(c / (2 * r)) - (c / 2) * math.sqrt(4 * r * r - c * c)
+    aB = 2 * math.pi * r * r - lens
+    put("hlaB", aB, "{:.3f}")
+    put("hlnotch", rnd(2 * c * r, 3) + rnd(math.pi * r * r, 3) - rnd(aB, 3), "{:.3f}")
+    put("hlnotchlen", 100 * (rnd(2 * c * r, 3) + rnd(math.pi * r * r, 3) - rnd(aB, 3))
+        / rnd(w, 2), "{:.1f}")
     # Example 3.16
     put("weoutsq", sout, "{:.4f}")
     put("weinsq", sin, "{:.4f}")

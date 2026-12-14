@@ -509,18 +509,29 @@ Example~\ref{ex:uncut}) within 1\%, and a straight pass at 17° within 0.5\%.
 The simulator places points every $h$ along the outlines of the body and of
 the deck housing, moves them to the sample poses (Definition~\ref{def:pose}),
 and checks that they all fall on lawn cells (Figure~\ref{fig:collision}).
-It does so at every sample; between two samples, a corner of the body,
-farther from $C$ than $P$, moves by up to about
-\SI{\cnum{stcorner}}{\centi\metre} at
-full lock, less than a cell. An obstacle smaller than $h$ could slip
+It does so at every sample. Between two samples the outline moves a
+little. Let $\rho_{\mathrm{body}}$ be the largest distance from $P$ to a
+point of the footprint (a corner of the body). The proof of
+Proposition~\ref{prop:step}, with $\rho_{\mathrm{body}}$ in place of
+$\rho_{\mathrm{tip}}$, shows that between two samples a point of the
+footprint moves at most
+\[
+  \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin}\,\Delta s
+  = \frac h2\,\frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}},
+\]
+the most at full lock. This is less than a cell, $h$, as long as
+$\rho_{\mathrm{body}} < \Rmin + 2\rho_{\mathrm{tip}}$: the body is not much
+longer than the turning radius. For the default mower, it is about
+\SI{\cnum{stcorner}}{\centi\metre}. An obstacle smaller than $h$ could slip
 between two points; for lawns this is not a limitation, since a tree trunk
 or a post is much larger than \SI{\cnum{hcm}}{\centi\metre}. A real robot also
 needs
 a safety margin for its localisation error; a later chapter will add it.
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
   \centering
-  \begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     % lawn edge (hole: a flower bed on the right)
     \fill[green!15] (-0.7,-0.75) rectangle (1.75,0.75);
     \fill[brown!35] (1.4,-0.2) rectangle (1.75,0.75);
@@ -553,6 +564,8 @@ a safety margin for its localisation error; a later chapter will add it.
     }
     \fill (0,0) circle (0.02) node[below] {$P$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
   \caption{The collision test. Points along the outlines of the body and
     of the deck housing (here every \SI{10}{\centi\metre} for clarity; the
     code uses $h = \SI{\cnum{hcm}}{\centi\metre}$) are placed at each sample
@@ -560,6 +573,7 @@ a safety margin for its localisation error; a later chapter will add it.
     sample is a collision if one of them is off the lawn (red: over the
     flower bed).}
   \label{fig:collision}
+  \end{minipage}
 \end{figure}
 
 \section{How short can a complete path be?}

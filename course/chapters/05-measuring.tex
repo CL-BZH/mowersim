@@ -169,6 +169,61 @@ the blades stop, and the grass in between would be missed. With this pose
 marked, the bound of Proposition~\ref{prop:step} holds up to the very end
 of every mowing run, as it does from its start.
 
+Marking this pose does not mark grass that is not cut. Up to the moment
+the blades stop, they turn over their whole discs, so the discs at that
+pose are cut, like those at any other pose where the blades are engaged
+(Definition~\ref{def:cut}). What the mark adds is only the grass between
+the last sample before the stop and the stop itself
+(Figure~\ref{fig:stoppose}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85, font=\small, >=Stealth]
+    % (a) the stop pose is not marked: the strip swept after the last
+    % sample is missed
+    \begin{scope}
+        \fill[red!55] (1.2,1) -- (2.0,1) arc (90:-90:1) -- (1.2,-1)
+          -- cycle;
+        \foreach \x in {0,1.2} \fill[green!35] (\x,0) circle (1);
+        \foreach \x in {0,1.2}
+          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
+        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
+        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
+        \foreach \x in {0,1.2}
+          \fill[blue!70!black] (\x,0) circle (0.045);
+        \fill[red!70!black] (2.0,0) circle (0.06);
+        \node[red!70!black, below] at (2.0,-0.05) {stop};
+        \node[black!60, above, font=\footnotesize] at (3.0,0) {off};
+        \node[font=\normalsize] at (1.0,-1.45) {(a)};
+    \end{scope}
+    % (b) the stop pose is marked
+    \begin{scope}[xshift=6.4cm]
+        \foreach \x in {0,1.2,2.0} \fill[green!35] (\x,0) circle (1);
+        \foreach \x in {0,1.2}
+          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
+        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
+        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
+        \foreach \x in {0,1.2}
+          \fill[blue!70!black] (\x,0) circle (0.045);
+        \fill[red!70!black] (2.0,0) circle (0.06);
+        \node[red!70!black, below] at (2.0,-0.05) {stop};
+        \node[black!60, above, font=\footnotesize] at (3.0,0) {off};
+        \node[font=\normalsize] at (1.0,-1.45) {(b)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The end of a mowing run, for one blade driven to the right
+    (steps exaggerated). Blue line: the path of the blade centre with the
+    blades engaged, sampled at the blue dots; dotted: after the stop, blades
+    off. (a) If the pose where the blades stop (red dot) were not marked,
+    the last marked disc would be that of the last sample, and the grass
+    swept between it and the stop (red) would be missed. (b) The simulator
+    marks the disc at the stop too: it is cut, since the blade turns over
+    it until that moment. The same holds at the start of a run.}
+  \label{fig:stoppose}
+\end{figure}
+
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering

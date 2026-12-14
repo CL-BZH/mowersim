@@ -339,9 +339,9 @@ def measuring(M, put):
     put("stcorner", 100 * sample_step(M, h) * (M.min_radius + far) / M.min_radius, "{:.0f}")
     # counting passes
     put("gzero", GAP0, "{:.1f}")
-    put("gdeck", 2 * (r + M.deck_margin))
-    put("ggap", 2 * (r + M.deck_margin) + GAP0)
-    put("ghalf", (2 * (r + M.deck_margin) + GAP0) / 2)
+    put("gdisc", 2 * r)
+    put("ggap", 2 * r + GAP0)
+    put("ghalf", (2 * r + GAP0) / 2)
     # Example 5.9: the lower bound on the rectangle
     lawn = example_lawns()["rectangle"]
     from shapely.geometry import Polygon

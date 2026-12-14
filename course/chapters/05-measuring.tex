@@ -166,6 +166,16 @@ wide, a quarter of a cell, along the edge of the marked region.
   bounds it. Such a centre is within $h/4$ of a blade disc at a sample, so
   the wrongly unmarked cells lie along the edge of the marked region, and
   the blades never jump over a cell in the middle of their swath.
+
+  \medskip
+  This is what the proposition is for: it chooses the simulator's
+  sampling step. The error it leaves, a band at most $h/4$ wide along the
+  edges, is smaller than the error of the raster itself, of the order of
+  $h$ along the same edges (see \emph{Accuracy} below), so sampling more
+  finely would cost time without making the measure more accurate. And
+  $\Delta s$ is the largest step with this guarantee, so the measure is
+  as fast as it can be: about \cnum{stper} samples per metre for the
+  default mower (Example~\ref{ex:stepnum}).
 \end{inwords}
 
 \paragraph{Where the blades start and stop.} The simulator samples each
@@ -420,30 +430,26 @@ left, then cut again; the simulator needs a rule to decide when a cell has
 been ``left''. Call \emph{distance along the trajectory} the total length
 driven since its start, forward and reverse alike (unlike the signed
 distance $s$, it never decreases). For each cell, the simulator lists the
-distances at which the cell was under a blade at a sample. All the cuts of
-one pass happen while the deck housing is over the cell. The housing
-extends a margin $m_{\mathrm{deck}}$ beyond the blade circles, so it is $2(r +
-m_{\mathrm{deck}})$ long in
-the direction of travel, and driving straight it stays over a cell while the
-mower drives $2(r + m_{\mathrm{deck}})$: two successive cuts of the same pass
-are less than
-$2(r + m_{\mathrm{deck}})$ apart. A larger gap means that the housing left the
-cell and came
-back, that is, a new pass. The code starts a new pass when the gap exceeds
+distances at which the cell was under a blade at a sample. A cell is cut
+only while its centre is inside a blade disc, and a blade disc is $2r$ long
+in the direction of travel. Driving straight, the blades therefore stay
+over a cell while the mower drives at most $2r$, so two successive cuts of
+the same pass are at most $2r$ apart. A larger gap means that the blades
+left the cell and came back, that is, a new pass. The code starts a new
+pass when the gap exceeds
 \[
-  g = 2(r + m_{\mathrm{deck}}) + g_0 ,
+  g = 2r + g_0 ,
 \]
 where the extra $g_0$ is a safety margin. It absorbs the sampling step, and
-the turns: on the inner side of a turn the deck moves slower than $P$
-(Proposition~\ref{prop:icr}), so it stays over a cell for a little more
-than $2(r + m_{\mathrm{deck}})$ of driving. The value of $g_0$ is a choice, not
+the turns: on the inner side of a turn the blades move slower than $P$
+(Proposition~\ref{prop:icr}), so a blade stays over a cell for a
+little more than $2r$ of driving. The value of $g_0$ is a choice, not
 a
 consequence of the geometry, and in tight turns the rule can still misjudge
 a few cells. The \emph{area cut twice} is the area of the cells cut in two
 passes or more (Figure~\ref{fig:passes}). For the default mower,
-$r = \SI{\cnum{mr}}{\metre}$, $m_{\mathrm{deck}} = \SI{\cnum{mdeck}}{\metre}$
-and $g_0 = \SI{\cnum{gzero}}{\metre}$, so $g = \cnum{gdeck} + \cnum{gzero} =
-\SI{\cnum{ggap}}{\metre}$.
+$r = \SI{\cnum{mr}}{\metre}$ and $g_0 = \SI{\cnum{gzero}}{\metre}$, so
+$g = \cnum{gdisc} + \cnum{gzero} = \SI{\cnum{ggap}}{\metre}$.
 
 The rule misses one case. When the mower reverses straight back over a strip
 it has just cut, a cell at a distance $x_{\mathrm{b}}$ behind the rear edge
@@ -472,8 +478,8 @@ point.
   \caption{Counting the passes over one cell. Each tick is a distance along
     the trajectory at which the cell was under a blade (one per sampling
     step while the cell stays under a blade). Close ticks are the
-    same pass of the deck; a gap longer than $g$, the length of the deck
-    housing plus a margin ($g = \SI{\cnum{ggap}}{\metre}$ for the default
+    same pass of the blades; a gap longer than $g$, the length $2r$ of a
+    blade disc plus a margin ($g = \SI{\cnum{ggap}}{\metre}$ for the default
     mower),
     starts a new pass. This cell was cut twice.}
   \label{fig:passes}

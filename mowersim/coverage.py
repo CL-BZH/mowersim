@@ -11,8 +11,8 @@ engaged, every cell whose centre lies inside a blade circle is cut.
 
 A cell cut, then left, then cut again counts as a second *pass*: the samples
 where it is cut are grouped into passes, a new pass starting when more than
-``gap`` metres of driving separate two cuts (by default the deck length plus a
-margin, so one pass of the deck over a cell counts once).
+``gap`` metres of driving separate two cuts (by default the length of a blade
+disc, 2 r, plus a margin, so one pass of the blades over a cell counts once).
 """
 from __future__ import annotations
 
@@ -191,7 +191,7 @@ def cut_cells(samples: Samples, mower: Mower, raster: Raster, gap: float | None 
     if len(on) == 0:
         return passes.reshape(ny, nx)
     if gap is None:
-        gap = 2 * (mower.blade_radius + mower.deck_margin) + 0.1
+        gap = 2 * mower.blade_radius + 0.1
     r = mower.blade_radius
     # stencil: offsets of the cells that may intersect a blade circle
     k = int(math.ceil(r / res)) + 1

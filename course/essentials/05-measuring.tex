@@ -25,9 +25,8 @@ discs at all the poses where the blades are engaged. A point is
 \emph{cut twice} if it is cut, then left (no blade over it), then cut
 again. On the raster, a cell is cut when its centre is in the cut
 region; two successive times under a blade belong to the same pass unless
-the mower has driven more than $g=2(r+m_{\mathrm{deck}})+g_0$ between
-them: the length of the deck housing ($m_{\mathrm{deck}}$ is its margin
-beyond the blade circles) plus a safety margin $g_0$
+the mower has driven more than $g=2r+g_0$ between them: the length
+$2r$ of a blade disc in the direction of travel plus a safety margin $g_0$
 ($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses
 with the blades off (many ride-on mowers stop the blades in reverse):
 that is the flag $m_i$.

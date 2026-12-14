@@ -1538,22 +1538,28 @@ def fig_turn_room():
     ax.axhline(spacing, color="#6a1b9a", lw=0.8, ls="--")
     ax.text(-3.4, 0.05, "pass", color="#2e7d32", fontsize=8)
     ax.text(-3.4, spacing + 0.05, "next pass", color="#6a1b9a", fontsize=8)
-    for x, lab, yy in ((0.0, "end of the pass\n(rear axle)", -1.0),
+    # the three vertical lines, labelled below the x axis with arrows
+    for x, lab, tx in ((0.0, "end of the pass\n(rear axle)", -1.3),
                        (front_reach(M), f"front of the mower\nstanding: {front_reach(M):.2f} m",
-                        -1.45),
-                       (ahead, f"farthest in the turn:\n{ahead:.2f} m", -1.9)):
+                        1.1),
+                       (ahead, f"farthest in the turn:\n{ahead:.2f} m", 3.3)):
         ax.axvline(x, color="k", lw=0.7, ls=":")
-        ax.text(x + 0.04, yy, lab, fontsize=7, va="bottom")
+        ax.annotate(lab, xy=(x, 0.0), xycoords=("data", "axes fraction"),
+                    xytext=(tx, -0.24), textcoords=("data", "axes fraction"),
+                    fontsize=7, ha="center", va="top", annotation_clip=False,
+                    arrowprops=dict(arrowstyle="->", lw=0.7, color="k",
+                                    shrinkA=1, shrinkB=0))
     ax.axhline(spacing + above, color="#c62828", lw=0.7, ls=":")
-    ax.annotate("", xy=(-2.6, spacing + above), xytext=(-2.6, spacing),
+    ax.annotate("", xy=(-2.3, spacing + above), xytext=(-2.3, spacing),
                 arrowprops=dict(arrowstyle="<->", color="#c62828", lw=0.9))
-    ax.text(-2.55, spacing + above / 2, f"{above:.2f} m beyond\nthe next pass", fontsize=7,
+    ax.text(-2.25, spacing + above / 2, f"{above:.2f} m beyond\nthe next pass", fontsize=7,
             color="#c62828", va="center")
     ax.set_aspect("equal")
     ax.set_xlim(-3.5, 4.2)
-    ax.set_ylim(-2.0, spacing + above + 0.3)
+    ax.set_ylim(-1.0, spacing + above + 0.3)
     ax.tick_params(labelsize=7)
     fig.tight_layout()
+    fig.subplots_adjust(bottom=0.27)
     save(fig, "turn_room.pdf")
 
 

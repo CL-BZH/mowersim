@@ -39,6 +39,31 @@ blades go in a turn, and how much grass they cut per metre.
     \draw[|<->|] (0,-0.86) -- node[below] {$d$, deck offset} (0.55,-0.86);
     \draw[densely dotted] (0,-0.48) -- (0,-0.9);
     \draw[densely dotted] (1.2,-0.48) -- (1.2,-0.7);
+    % overhangs of the body
+    \draw[|<->|] (-0.45,-0.66) -- node[below] {$L_{\mathrm{rear}}$}
+      (0,-0.66);
+    \draw[|<->|] (1.2,-0.66) -- node[below] {$L_{\mathrm{front}}$}
+      (1.55,-0.66);
+    \draw[densely dotted] (-0.45,-0.48) -- (-0.45,-0.7);
+    \draw[densely dotted] (1.55,-0.48) -- (1.55,-0.7);
+    % width of the body
+    \draw[|<->|] (1.47,-0.475) -- (1.47,0.475);
+    \node[left] at (1.47,0.12) {$W_{\mathrm{body}}$};
+    % the deck margin, enlarged 5 times around Z = (0.55,-0.5)
+    \draw[black!60] (0.55,-0.5) circle (0.045);
+    \draw[black!60] (0.595,-0.505) -- (1.95,-0.55);
+    \begin{scope}
+      \clip (2.15,-0.55) circle (0.2);
+      \begin{scope}[shift={(2.15,-0.55)}, scale=5, shift={(-0.55,0.5)}]
+        \draw[fill=black!20, draw=black!60] (0.27,-0.515)
+          rectangle (0.83,0.515);
+        \draw[fill=white, draw=black!70] (0.55,-0.235) circle (0.25);
+        \draw[<-] (0.56,-0.515) -- (0.56,-0.545);
+        \draw[<-] (0.56,-0.485) -- (0.56,-0.455);
+      \end{scope}
+    \end{scope}
+    \draw[black!60] (2.15,-0.55) circle (0.2);
+    \node[below] at (2.15,-0.75) {$m_{\mathrm{deck}}$};
     \draw[densely dotted] (0.55,-0.52) -- (0.55,-0.9);
     % track
     \draw[|<->|] (-0.65,-0.4) -- node[left] {$T$, track} (-0.65,0.4);
@@ -49,14 +74,18 @@ blades go in a turn, and how much grass they cut per metre.
     \draw[densely dotted] (0.55,-0.485) -- (1.85,-0.485);
     \draw[|<->|] (1.8,-0.485) -- node[right] {$w$, cutting width}
       (1.8,0.485);
-    \node[orange!50!black] at (1.38,0) {body};
+    \node[orange!50!black] at (1.0,0.2) {body};
     \node[black!70] at (0.55,0.6) {deck};
   \end{tikzpicture}
   \caption{The mower seen from above, to scale (default dimensions). The
     reference point $P$ is the middle of the rear axle; the mower frame has
     its $x$ axis forward and its $y$ axis to the left. The deck, between the
     axles, holds two blades; each blade tip sweeps a circle of radius $r$,
-    and together the two circles cut a band of width $w$.}
+    and together the two circles cut a band of width $w$. The body, of width
+    $W_{\mathrm{body}}$, overhangs the rear axle by $L_{\mathrm{rear}}$ and
+    the front axle by $L_{\mathrm{front}}$. The deck housing reaches
+    $m_{\mathrm{deck}}$ beyond the blade circles (the circle on the right
+    enlarges the bottom of the deck 5 times).}
   \label{fig:mower}
 \end{figure}
 

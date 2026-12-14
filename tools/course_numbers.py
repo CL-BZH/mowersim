@@ -370,6 +370,15 @@ def measuring(M, put):
     put("lboundzero", (A - aK) / wmax, "{:.0f}")
     put("lboundw", (A - aK) / M.cutting_width, "{:.1f}")
     put("lbengage", aK / wmax, "{:.2f}")
+    # Section 5.4: one straight pass along the rectangle, blades engaged once
+    c = 2 * y
+    lens = 2 * r * r * math.acos(c / (2 * r)) - (c / 2) * math.sqrt(4 * r * r - c * c)
+    aB = rnd(2 * math.pi * r * r - lens, 3)
+    w, lp = rnd(M.cutting_width, 2), 20.0
+    put("onepassl", lp, "{:.0f}")
+    put("onepasscut", aB + w * lp, "{:.1f}")
+    put("onepasscov", 100 * (aB + w * lp) / A, "{:.1f}")
+    put("onepasseta", (w * lp - (aK - aB)) / (wmax * lp), "{:.2f}")
 
 
 SLACK = 0.05          # the usual slack of c_1 (m), planning.planner.plan

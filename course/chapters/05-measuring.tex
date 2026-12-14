@@ -79,7 +79,10 @@ turns reverse with the blades off unless asked otherwise.
   centres, bounded by the blade circles. The \emph{cut region} of a
   trajectory is the union of the blade discs at all the poses where the
   blades are engaged. A point of the lawn is \emph{cut twice} if it is cut,
-  then left (no blade over it), then cut again.
+  then left (no blade over it), then cut again. The \emph{cut area}
+  $A_{\mathrm{cut}}$ is the area of the part of the lawn in the cut region,
+  and the \emph{coverage} is $A_{\mathrm{cut}}/A$, where $A$ is the area of
+  the lawn: the fraction of the lawn that is cut.
 \end{definition}
 
 The simulator computes the cut region on the raster of
@@ -88,8 +91,12 @@ Section~\ref{sec:raster}, made of square cells of side $h$
 It
 computes the pose at a sequence of points along the trajectory, the
 \emph{samples}, spaced $\Delta s$ apart, and at each sample marks every cell
-whose centre lies inside a blade disc. The spacing must be small enough
-for the blades not to jump over cells between two samples.
+whose centre lies inside a blade disc. It then measures the areas by
+counting cells: $A_{\mathrm{cut}}$ is the number of lawn cells (cells whose
+centre is in the lawn, Definition~\ref{def:raster}) marked at least once,
+each counted once however often it is cut, times the area $h^2$ of a cell;
+$A$ is the number of lawn cells times $h^2$. The spacing of the samples must
+be small enough for the blades not to jump over cells between two samples.
 
 \begin{proposition}{Sampling step}{step}
   Let the trajectory be drivable: its arcs have radii $R \ge \Rmin$, the
@@ -860,8 +867,9 @@ is known before any path is planned.
 \end{example}
 
 \begin{definition}{Efficiency}{efficiency}
-  Let $A_{\mathrm{cut}}$ be the area of the lawn that a trajectory cuts (at
-  least once), $k_1, \dots, k_n$ the areas that the deck hull $K$ covers
+  Let $A_{\mathrm{cut}}$ be the cut area of a trajectory
+  (Definition~\ref{def:cut}), $k_1, \dots, k_n$ the areas that the deck hull
+  $K$ covers
   for the first time at the $n$ engagements of its blades
   (Theorem~\ref{thm:lowerbound}), and $\ell_{\mathrm{mow}} > 0$ the
   distance it drives with them engaged. Its \emph{efficiency} is
@@ -872,12 +880,6 @@ is known before any path is planned.
   the shortest mowing distance that could cut what the engagements did not
   already cover, divided by the distance actually mowed.
 \end{definition}
-
-Note that $A_{\mathrm{cut}}$ is the area the trajectory actually cuts, not
-the area $A$ of the lawn: $\eta$ measures only how well the driving is
-used, and how much of the lawn is cut is measured by the coverage. A plan
-that cuts half the lawn without overlap can have $\eta$ close to $1$ and
-still be useless; the two measures are read together.
 
 By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
 w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$; and $\eta \ge 0$. Only
@@ -902,6 +904,21 @@ $A_{\mathrm{cut}} < \sum_i k_i$ thus needs a trajectory that repeats
 \emph{engage the blades over new grass, drive a few centimetres or not at
 all, disengage them, move on}: none of its driving did useful work, and
 $\eta = 0$.
+
+The efficiency uses the cut area $A_{\mathrm{cut}}$, not the area $A$ of
+the lawn, so it says nothing about how much of the lawn is cut: it only
+compares the distance driven with the area that this distance cut. A plan
+is judged on both its coverage $A_{\mathrm{cut}}/A$
+(Definition~\ref{def:cut}) and its efficiency $\eta$, because each one alone
+can be good for a useless
+plan. One straight pass of \SI{\cnum{onepassl}}{\metre} along the middle of
+the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn, with the blades engaged
+once, cuts $a_B + w\,\ell = \SI{\cnum{onepasscut}}{\metre\squared}$:
+its coverage is only \cnum{onepasscov}\,\%, but its efficiency is $\eta =
+(w\,\ell - (a_K - a_B))/(w_{\max}\,\ell) =
+\cnum{onepasseta}$, since nothing it drives is wasted. The other way round,
+a plan that drives over the whole lawn three times has a coverage of
+100\,\% but an efficiency below $1/3$.
 
 The simulator computes the $k_i$ on the raster:
 at each engagement, the lawn cells whose centres are in $K$ and were in

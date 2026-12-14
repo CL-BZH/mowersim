@@ -39,15 +39,18 @@ Shapely, whose \code{buffer(-c)}
 computes $\Omega_c$, and replaces the arcs by sharp corners (``mitred
 joins''): a corner then stays a single vertex, which the planner treats once.
 The mitred region lies in $\Omega_c$, so its clearance is still at least
-$c$: near a reflex corner, $\Omega$ is the union of two half-planes $H_1$,
-$H_2$, each bounded by the line of one of the two edges; the mitred region
-there is the union of the half-planes $(H_1)_c$, $(H_2)_c$ bounded by the
-two offset lines, which meet at the mitred corner (at $c/\sin(\gamma/2) \ge
-c$ from the reflex corner, where $\gamma < \pi$ is the angle of the
-outside of $\Omega$ at that corner);
-and an open disc of radius $c$ that fits in $H_1$ or in $H_2$ fits in
-$\Omega$. (For a very sharp reflex corner Shapely cuts the mitred corner
-off, which only removes points.)
+$c$. Near a reflex corner, $\Omega$ is the union of the two half-planes
+$H_1$ and $H_2$ bounded by the lines of the two edges that meet there, each
+on the lawn's side of its line. An open disc that fits in $H_1$ or in $H_2$
+fits in $\Omega$, so the points at distance at least $c$ from the outside
+of $H_1$, or from the outside of $H_2$, are in $\Omega_c$: near the corner,
+$(H_1)_c \cup (H_2)_c \subset \Omega_c$. The region $(H_1)_c \cup (H_2)_c$
+is bounded by the two offset lines, which meet at a sharp corner, the
+mitred corner: it is the mitred region. (The mitred corner is on the
+bisector of the corner, at the distance $c/\sin(\gamma/2) \ge c$ from it,
+where $\gamma < \pi$ is the angle of the outside of $\Omega$ at the corner;
+for a very sharp reflex corner Shapely cuts the mitred corner off, which
+only removes points.)
 As $c$ grows, the holes grow, and the region can pinch and split
 (Figure~\ref{fig:offsets}).
 
@@ -112,32 +115,49 @@ curves into paths the mower can drive.
 \label{sec:border}
 
 Driving straight along the border, the middle of the rear axle must stay at
-least $b_{\max} + m$ from it, where $b_{\max}$ is the half-width of the mower
-(that of the deck housing, its widest part) and $m$ a safety margin; for the
-default mower, $b_{\max} = \SI{\cnum{bmax}}{\metre}$ and
-$m = \SI{\cnum{mgcm}}{\centi\metre}$. In a turn, the mower needs more room.
+least $b_{\max} + m$ from it, where $m$ is a safety margin and $b_{\max}$ the
+half-width of the mower: the largest $|b|$ over the points $(a, b)$ of its
+outline, in the mower frame. For the default mower the widest part is the
+deck housing, so $b_{\max} = w/2 + m_{\mathrm{deck}} =
+\SI{\cnum{bmax}}{\metre}$, and $m = \SI{\cnum{mgcm}}{\centi\metre}$. In a
+turn, the mower needs more room.
 
-\begin{proposition}{Swing-out}{swingout}
+\begin{definition}{Swing-out}{swingout}
   On a left arc of radius $R$, every point of the mower turns about the
   centre of rotation $C = (0, R)$ (mower frame, $x$ forward, $y$ to the
-  left). A point $(a, b)$ of the mower stays at the distance
-  $\sqrt{a^2 + (R - b)^2}$ from $C$. The right side of the mower runs, when
-  it drives straight, along the line $b = -b_{\max}$ of the mower frame,
-  whose distance from $C$ is $R + b_{\max}$ (the circle of that radius
-  about $C$ touches the line at $(0, -b_{\max})$). The \emph{swing-out}, how
-  much farther from $C$ than that line the outline reaches, is
+  left; Proposition~\ref{prop:icr}). The vector from $C$ to a point
+  $(a, b)$ of the mower is $(a, b - R)$, so the point stays at the distance
+  $\sqrt{a^2 + (R - b)^2}$ from $C$. When the mower drives straight, its
+  right side runs along the line $b = -b_{\max}$ of the mower frame, at the
+  distance $R + b_{\max}$ from $C$ (reached at the foot $(0, -b_{\max})$).
+  The \emph{swing-out} is how much farther from $C$ than that line the
+  outline reaches:
   \[
     e(R) = \max_{(a, b) \in \text{outline}} \sqrt{a^2 + (R - b)^2}
       \;-\; (R + b_{\max}).
   \]
-  For a point $(a_f, -b_f)$ with $a_f > 0$, $b_f \ge 0$, such as the front
-  right corner of the body ($a_f = L + L_{\mathrm{front}}$, $b_f =
-  W_{\mathrm{body}}/2$), the excess is $\sqrt{a_f^2 + (R + b_f)^2} - (R +
-  b_{\max})$, and the point is ahead of the foot $(0, -b_{\max})$, seen from
-  $C$, by the angle $\psi^* = \arctan\bigl(a_f / (R + b_f)\bigr)$: on an arc
-  that turns by at least $\psi^*$ and ends with the mower parallel to a
-  line on its right, the point is farthest across that line when the
-  heading still has $\psi^*$ to turn (Figure~\ref{fig:swinggeom}).
+\end{definition}
+
+The swing-out matters when the mower ends a turn parallel to a line on its
+right that it must not cross, such as the border: a point ahead of the rear
+axle crosses that line during the turn, by up to its excess over
+$R + b_{\max}$. The next proposition says by how much and when.
+
+\begin{proposition}{Where the swing-out happens}{swingwhen}
+  A left arc of radius $R$ ends with the mower heading along a line $\ell$
+  on its right, its right side on $\ell$, at the distance $R + b_{\max}$
+  from $C$. Let $(a_f, -b_f)$, with $a_f > 0$ and $b_f \ge 0$, be a point
+  of the mower, such as the front right corner of the body
+  ($a_f = L + L_{\mathrm{front}}$, $b_f = W_{\mathrm{body}}/2$), and let
+  \[
+    \rho_f = \sqrt{a_f^2 + (R + b_f)^2}, \qquad
+    \psi^* = \arctan\frac{a_f}{R + b_f} .
+  \]
+  When the mower still has to turn by $u$, the point is
+  $\rho_f\cos(u - \psi^*) - (R + b_{\max})$ beyond $\ell$. If the arc turns
+  by at least $\psi^*$, the point therefore crosses $\ell$ by up to
+  $\rho_f - (R + b_{\max})$, when the heading still has $\psi^*$ to turn
+  (Figure~\ref{fig:swinggeom}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -181,24 +201,33 @@ $m = \SI{\cnum{mgcm}}{\centi\metre}$. In a turn, the mower needs more room.
 \end{figure}
 
 \begin{proof}
-  By Proposition~\ref{prop:icr}, every point of the mower moves on a circle
-  about $C$, and by Pythagoras the point $(a, b)$ is at the distance
-  $\sqrt{a^2 + (R - b)^2}$ from $C = (0, R)$; the line $b = -b_{\max}$ is
-  at the distance $R + b_{\max}$ from $C$, reached at its point
-  $(0, -b_{\max})$. During the turn each point keeps its distance to $C$
-  while its direction from $C$ rotates with the mower, so in any fixed direction
-  it reaches out to that distance, when the vector from $C$ to the point
-  points that way. Hence the excess $e(R)$.
-
-  For the front corner $(a_f, -b_f)$, the vector from $C$ is
-  $(a_f, -(R + b_f))$; it is ahead of the direction $(0, -1)$ of the foot
-  $(0, -b_{\max})$ by the angle $\arctan\bigl(a_f/(R + b_f)\bigr)$, in the
-  sense of the turn. Both turn with the mower, so the corner points in a
-  given direction of the plane $\psi^*$ of turn before the foot does. If
-  the arc ends with the mower parallel to a line on its right, the corner
-  pointed straight at that line $\psi^*$ before the end (the arc turns by
-  at least $\psi^*$), at the distance $\sqrt{a_f^2 + (R + b_f)^2}$ from $C$,
-  while the right side ends on the line at $R + b_{\max}$.
+  Take the frame of the end of the arc: $P$ at the origin, heading along
+  the $x$ axis, so that $C = (0, R)$ and $\ell$ is the line $y = -b_{\max}$.
+  When the mower still has to turn by $u$, its heading is $-u$: it is the
+  final mower rotated about $C$ by $-u$. A point whose vector from $C$ is
+  $v = (v_x, v_y)$ at the end then has the vector from $C$
+  \[
+    \operatorname{Rot}(-u)\,v = \bigl(v_x\cos u + v_y\sin u,\;
+      -v_x\sin u + v_y\cos u\bigr).
+  \]
+  For our point, $v = (a_f, -b_f - R)$, so its height is
+  \[
+    y = R - a_f\sin u - (R + b_f)\cos u .
+  \]
+  Since $a_f = \rho_f\sin\psi^*$ and $R + b_f = \rho_f\cos\psi^*$ (the right
+  triangle with legs $a_f$ and $R + b_f$ and hypotenuse $\rho_f$,
+  Figure~\ref{fig:swinggeom}),
+  \[
+    a_f\sin u + (R + b_f)\cos u
+    = \rho_f(\sin\psi^*\sin u + \cos\psi^*\cos u)
+    = \rho_f\cos(u - \psi^*) ,
+  \]
+  and the point is beyond $\ell$, below the line $y = -b_{\max}$, by
+  \[
+    -b_{\max} - y = \rho_f\cos(u - \psi^*) - (R + b_{\max}) .
+  \]
+  This is largest, $\rho_f - (R + b_{\max})$, at $u = \psi^*$, a value that
+  $u$ goes through if the arc turns by at least $\psi^*$.
 \end{proof}
 
 \begin{figure}[H]
@@ -216,19 +245,22 @@ $m = \SI{\cnum{mgcm}}{\centi\metre}$. In a turn, the mower needs more room.
 \end{figure}
 
 \begin{example}{Swing-out of the default mower}{swingnum}
-  The front corner of the body is at $(a_f, -b_f) = (L + L_{\mathrm{front}},
-  -W_{\mathrm{body}}/2) = (\cnum{af}, -\cnum{bf})$, and $b_{\max} =
-  \cnum{bmax}$. It gives the maximum of the definition at full lock: the
-  other far points of the outline, the front corners of the deck housing
-  at $(\cnum{deckfx}, -\cnum{bmax})$, are at $\sqrt{\cnum{deckfx}^2 +
-  \cnum{swRb}^2} = \cnum{swdeck}$ from $C$, less than the
-  $\cnum{swrootthree}$ below. At full lock ($R = \SI{\cnum{flRtwo}}{\metre}$):
-  \begin{align*}
-    e &= \sqrt{\cnum{af}^2 + (\cnum{flRtwo} + \cnum{bf})^2} - (\cnum{flRtwo}
-      + \cnum{bmax}) \\
-      &= \sqrt{\cnum{swafsq} + \cnum{swbsq}} - \cnum{swRb} = \cnum{swroot} -
-      \cnum{swRb} = \SI{\cnum{swe}}{\metre},
-  \end{align*}
+  At full lock, $R = \SI{\cnum{flRtwo}}{\metre}$, and $b_{\max} =
+  \cnum{bmax}$. The front right corner of the body is at $(a_f, -b_f) =
+  (L + L_{\mathrm{front}}, -W_{\mathrm{body}}/2) = (\cnum{af}, -\cnum{bf})$,
+  at the distance
+  \[
+    \rho_f = \sqrt{\cnum{af}^2 + (\cnum{flRtwo} + \cnum{bf})^2}
+    = \sqrt{\cnum{swafsq} + \cnum{swbsq}} = \cnum{swroot}
+  \]
+  from $C$. It is the point of the outline farthest from $C$: the front
+  right corner of the deck housing, at $(\cnum{deckfx}, -\cnum{bmax})$, is
+  at $\sqrt{\cnum{deckfx}^2 + \cnum{swRb}^2} = \cnum{swdeck}$, and the
+  rear corners, with $|a| = L_{\mathrm{rear}} < a_f$, are nearer still. So
+  \[
+    e = \cnum{swroot} - (\cnum{flRtwo} + \cnum{bmax})
+      = \cnum{swroot} - \cnum{swRb} = \SI{\cnum{swe}}{\metre},
+  \]
   reached $\psi^* = \arctan(\cnum{af}/\cnum{swRbf}) = \cnum{swpsi}°$ before
   the end of the turn (at the heading $\cnum{swheading}°$ in the quarter
   turn of Figure~\ref{fig:swing}). On wider arcs the swing-out shrinks:
@@ -279,9 +311,7 @@ the push of the next section.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[x=7.5cm, y=1cm, >=Stealth, font=\small,
-      spy using outlines={rectangle, magnification=4, width=3.4cm,
-        height=3.4cm, connect spies, black!60}]
+  \begin{tikzpicture}[x=7.5cm, y=1cm, >=Stealth, font=\small]
     \fill[pattern=north east lines, pattern color=black!40] (-0.12,0) rectangle
       (0,2.2);
     \draw[thick] (0,0) -- (0,2.2);
@@ -289,21 +319,34 @@ the push of the next section.
     \fill[red!30] (0,0) rectangle (\cnum{conestrip},0.5);
     \fill[green!40] (\cnum{conestrip},0) rectangle (\cnum{conefar},0.5);
     \node at (0.62,0.25) {cut by the first headland pass, width $w$};
-    % the mower's half width, the margin and the slack
+    % the mower's half width, from its right side to P
     \draw[thick, blue!70!black] (\cnum{cone},0.6) -- (\cnum{cone},2.2);
     \node[above, blue!70!black] at (\cnum{cone},2.2) {$P$ on the first pass};
     \draw[<->] (\cnum{cone},1.9) -- (\cnum{mgslack},1.9) node[midway, above]
     {$b_{\max}$};
-    \draw[<->] (\cnum{mgslack},1.4) -- (\cnum{mgm},1.4) node[right=6pt]
-    {$\varepsilon$};
-    \draw[<->] (\cnum{mgm},1.0) -- (0,1.0) node[right=10pt] {$m$};
     \draw[densely dotted] (\cnum{mgslack},0.6) -- (\cnum{mgslack},2.0)
-    (\cnum{mgm},0.6) -- (\cnum{mgm},1.5);
+      (\cnum{mgm},0.6) -- (\cnum{mgm},1.6);
     \draw[<->] (0,-0.35) -- (\cnum{cone},-0.35) node[midway, below] {$c_1$};
     \draw[<->] (0,0.75) -- (\cnum{conestrip},0.75);
     \node[red!70!black, right] at (0.14,0.75) {$c_1 - w/2$: not cut};
-    % zoom on the margin and the slack, next to the border
-    \spy on (0.055,1.2) in node at (1.45,1.1);
+    % the box enlarged on the right
+    \draw[black!60] (-0.01,1.0) rectangle (0.12,1.75);
+    \draw[black!60] (0.12,1.375) -- (1.19,1.375);
+    % the first 12 cm, enlarged 4 times across the border
+    \begin{scope}[shift={(1.25,0)}, xscale=4]
+      \fill[pattern=north east lines, pattern color=black!40] (-0.015,0)
+        rectangle (0,2.2);
+      \draw[thick] (0,0) -- (0,2.2);
+      \fill[red!30] (0,0) rectangle (0.12,0.5);
+      \draw[densely dotted] (\cnum{mgm},0.5) -- (\cnum{mgm},1.9)
+        (\cnum{mgslack},0.5) -- (\cnum{mgslack},2.2);
+      \draw[<->] (0,0.9) -- node[below] {$m$} (\cnum{mgm},0.9);
+      \draw[<->] (\cnum{mgm},1.5) -- node[below] {$\varepsilon$}
+        (\cnum{mgslack},1.5);
+      \node[above, font=\footnotesize, align=center] at (\cnum{mgslack},2.2)
+        {side of\\ the mower};
+      \draw[black!60] (-0.015,0) rectangle (0.12,2.2);
+    \end{scope}
   \end{tikzpicture}
   \caption{Cross-section of the first headland pass, at right angles to the
     border (to scale, in the direction across the border only). The middle of
@@ -311,8 +354,9 @@ the push of the next section.
     so that the side of the mower stays $m + \varepsilon$ from it. The
     blades cut a band of width $w$ centred on the pass; the strip of width
     $c_1 - w/2$ next to the border (red) is out of their reach. Right: the
-    first \SI{12}{\centi\metre} next to the border enlarged 4 times, with the
-    margin $m$ and the slack $\varepsilon$.}
+    first \SI{12}{\centi\metre} next to the border (the small box) enlarged
+    4 times across the border, with the margin $m$ and the slack
+    $\varepsilon$ between the border and the side of the mower.}
   \label{fig:clearance}
 \end{figure}
 
@@ -392,8 +436,11 @@ The planner gives each vertex of the offset polygon the radius
 $\rho_{\max}$: on a finely sampled curve, consecutive arcs then meet and
 reproduce the curve. A vertex is a \emph{bend}, followed by its arc, if it
 turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
-\emph{corner}. On a bend that turns left, the swing-out of
-Proposition~\ref{prop:swingout} needs room. Each left bend has a shortfall:
+\emph{corner}. The rings are walked with the lawn on their left, so the
+border is on the right of the mower; on a bend that turns left, its front
+right corner swings out towards the border
+(Proposition~\ref{prop:swingwhen}) and needs room. Each left bend has a
+shortfall:
 the swing-out $e(\rho_{\max})$ of its arc, plus \SI{5}{\centi\metre}, less
 the extra clearance $(k - 1)\lambda$ that the $k$-th ring already has (on
 the first ring, the whole swing-out plus \SI{5}{\centi\metre}). The planner
@@ -655,7 +702,7 @@ cut by the two rings, and their time.
 
 \begin{incode}
   \code{mowersim/planning/headland.py}: \code{swing\_out}
-  (Proposition~\ref{prop:swingout}), \code{classify} (bends and corners,
+  (Definition~\ref{def:swingout}), \code{classify} (bends and corners,
   Proposition~\ref{prop:fillet}), \code{push\_tight\_bends},
   \code{shift\_arcs} (Proposition~\ref{prop:scurve}), \code{corner\_path},
   \code{solve\_corner\_shift}, \code{solve\_corner}, \code{build\_ring},

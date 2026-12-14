@@ -45,7 +45,7 @@ of $\Omega_c$): at \SI{1.8}{\metre} the flower bed's ring has merged with
 the border's; at \SI{3}{\metre} the region is about to split in two
 (course, Figure~\bk{fig:offsets}).}
 
-\begin{essthm}[3]{Swing-out}{prop:swingout}
+\begin{essthm}[3]{Swing-out}{prop:swingwhen}
 On a left arc of radius $R$, every point $(a,b)$ of the mower (mower
 frame) stays at the distance $\sqrt{a^2+(R-b)^2}$ from the centre of
 rotation $C=(0,R)$. The right side of the mower, at $b=-b_{\max}$ when
@@ -54,11 +54,13 @@ it drives straight, is at $R+b_{\max}$ from $C$. The \emph{swing-out} is
   e(R)=\max_{(a,b)\in\text{outline}}\sqrt{a^2+(R-b)^2}-(R+b_{\max}).
 \]
 For a point $(a_f,-b_f)$, $a_f>0$, $b_f\ge0$, such as the front right
-corner of the body, the excess is
-$\sqrt{a_f^2+(R+b_f)^2}-(R+b_{\max})$; on an arc that turns by at least
-$\psi^*=\arctan\bigl(a_f/(R+b_f)\bigr)$ and ends parallel to a line on
-its right, the point is farthest across that line when the heading still
-has $\psi^*$ to turn.
+corner of the body, let $\rho_f=\sqrt{a_f^2+(R+b_f)^2}$ and
+$\psi^*=\arctan\bigl(a_f/(R+b_f)\bigr)$. On an arc that ends with the
+mower parallel to a line on its right, its right side on that line, the
+point is $\rho_f\cos(u-\psi^*)-(R+b_{\max})$ beyond the line when the
+heading still has $u$ to turn: farthest, by $\rho_f-(R+b_{\max})$, at
+$u=\psi^*$ (course, Definition~\bk{def:swingout} and
+Proposition~\bk{prop:swingwhen}).
 \esswords{a car's front corner swings out in a turn: following a fence
 round a bend, or steering back parallel to a wall, needs more clearance
 than driving straight along it.}
@@ -208,7 +210,8 @@ Figure~\bk{fig:headlands}).}
 \begin{tight}
   \item Compute the swing-out of a given outline at a given radius, and
         where in the turn it is reached (trains:
-        Proposition~\bk{prop:swingout}).
+        Definition~\bk{def:swingout} and
+        Proposition~\bk{prop:swingwhen}).
   \item Classify the vertices of a polygon into bends and corners
         (trains: Proposition~\bk{prop:fillet}).
   \item Compute the number of rings for another turn or another mower

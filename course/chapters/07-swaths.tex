@@ -5,10 +5,12 @@ Once the headland is mowed (Chapter~\ref{ch:headlands}), the region left
 inside it, the \emph{interior}, is mowed by parallel straight passes. With
 $n$ headland rings, the last at the clearance $c_n = c_1 + (n - 1)\lambda$, the
 interior is the lawn offset (Definition~\ref{def:offset}) by
-$c_n + w/2 - o$, where $o = \SI{\cnum{ocm}}{\centi\metre}$ is the overlap kept
-between neighbouring passes ($\lambda = w - o$): what the rings leave, plus
-a band of width $o$ that the last ring has already cut, so that the passes
-overlap the headland. This
+$c_n + w/2 - o$, where $o$ is the overlap kept between neighbouring passes
+($\lambda = w - o$; $o = \SI{\cnum{ocm}}{\centi\metre}$ for the default
+mower). The last ring cuts up to $c_n + w/2$ from the border, so the
+interior is what the rings leave plus a band of width $o$ that the last
+ring has already cut: the passes overlap the headland as they overlap
+each other. This
 chapter places these passes, studies the turn from the end of one to the
 start of another, chooses the order in which they are driven and the
 direction they run in, and puts everything together into a first complete
@@ -29,9 +31,11 @@ such pieces.
 Let $q_{\min}$ and $q_{\max}$ be the smallest and the largest value of
 $p \cdot \bn$ over the interior: $W = q_{\max} - q_{\min}$ is its
 \emph{width} across the direction $\theta$. The first pass is placed with
-its deck's centre at $q_{\min} + w/2 - o$; it cuts from $q_{\min} - o$, and
-so overlaps the headland by $2o$ sideways (the band $o$ of the interior,
-and $o$ more). Likewise the last one is at $q_{\max} - w/2 + o$, and the
+its deck's centre at $q_{\min} + w/2 - o$, so it cuts the band from
+$q_{\min} - o$ to $q_{\min} + w - o$. It reaches $o$ beyond the edge of
+the interior, and the band of width $o$ inside that edge was already cut
+by the last ring: the first pass overlaps the cut of the headland by
+$2o$. Likewise the last one is at $q_{\max} - w/2 + o$, and the
 passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 \begin{figure}[H]
@@ -458,7 +462,7 @@ Proposition~\ref{prop:headlandcount}.
   headland passes instead of two.
 \end{example}
 
- The third ring cuts a band that the passes
+The third ring cuts a band that the passes
 would otherwise have cut, so the total length mowed hardly changes, but the
 ring has corners, and it leaves fewer and shorter passes.
 Whether the order with jumps pays off depends on the lawn: the planner
@@ -662,10 +666,12 @@ lateral order; the table below gives the four combinations.
 \end{tabular}
 \end{center}
 
-On the rectangle the order with jumps saves half a minute,
-\cnum{patsaving}\%, with
-fewer than half as many changes of direction. One of its six turns, the
-outermost, does not fit forward near the border: the planner takes the next
+On the rectangle the order with jumps saves \cnum{patsaving}\% of the
+time (\SI{\cnum{patrectangleskiptime}}{\minute} against
+\SI{\cnum{patrectangleadjacenttime}}{\minute}), with
+\cnum{patrectangleskipchanges} changes of direction instead of
+\cnum{patrectangleadjacentchanges}. One of its turns, the outermost, does not
+fit forward near the border: the planner takes the next
 fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape it
 does not: the cost $T(j)$ assumes that every pass ends on the same line, but
 here the passes of the two arms end in different places, and the jumps send the

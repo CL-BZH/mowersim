@@ -301,7 +301,8 @@ the last sample before the stop and the stop itself
   \]
   which is the first claim.
 
-  \emph{Nearest sample.} Take a moment $t$ between two samples. $P$ drives
+  \emph{Nearest sample.} Take a moment $t$ between two samples, at the
+  moments $t_k$ and $t_{k+1}$. $P$ drives
   $\Delta s$ from the first sample to the second, so it drives at most
   $\Delta s/2$ between $t$ and one of them, the nearest
   (Figure~\ref{fig:nearestsample}). Between $t$ and that sample, a point
@@ -322,7 +323,8 @@ the last sample before the stop and the stop itself
   \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}$ by the choice of $\Delta s$.
   This is the computation of the previous step with $\Delta s/2$ in place
   of $\Delta s$. In particular the centre of the blade, at
-  $B$ at the moment $t$, is at some $B'$ at that sample, with
+  $B$ at the moment $t$, is at some $B'$ at that sample ($t_k$ or
+  $t_{k+1}$, whichever is nearer to $t$), with
   $|B' - B| \le h/4$. If the blade covers $X$ at the moment $t$, $X$ is at
   most the blade radius $r$ from $B$, so
   \[
@@ -357,6 +359,9 @@ the last sample before the stop and the stop itself
     \draw[blue!70!black, dashed, thick] (B') circle (1.0);
     \fill[red!70!black] (B) circle (0.04) node[below right=-1pt] {$B$};
     \fill[blue!70!black] (B') circle (0.04) node[below left=-1pt] {$B'$};
+    \node[blue!70!black, font=\footnotesize] at (1.15,1.25)
+      {at $t_k$};
+    \node[red!70!black, font=\footnotesize] at (4.25,1.25) {at $t$};
     \draw[<->, thin] (B') -- (B);
     \node[above, font=\footnotesize] at (2.72,0.62) {$\le\! \frac h4$};
     \coordinate (X) at ($(B)+(0:0.93)$);
@@ -368,7 +373,9 @@ the last sample before the stop and the stop itself
   \caption{The nearest sample. Top: the samples $t_k$ and $t_{k+1}$ are
     $\Delta s$ apart along the path of $P$; any moment $t$ between them is
     at most $\Delta s/2$ from one of them. Bottom: a blade at the moment $t$
-    (red, centre $B$) and at that sample (blue dashed, centre $B'$): every
+    (red, centre $B$) and at the nearest sample, here $t_k$ (blue dashed,
+    centre $B'$; were $t$ nearer to $t_{k+1}$, $B'$ would be the centre at
+    $t_{k+1}$): every
     point of the blade disc has moved at most $h/4$, so a point $X$ covered by
     the blade at $t$ is at most $r + h/4$ from $B'$: inside the blade disc
     at the sample, or outside it by at most $h/4$ (dotted), as here, near

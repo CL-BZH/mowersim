@@ -157,6 +157,17 @@ wide, a quarter of a cell, along the edge of the marked region.
   \end{minipage}
 \end{figure}
 
+\begin{inwords}
+  Sampling can only err in one direction. A cell is marked only if a
+  blade covers its centre at a sample, so sampling never marks a cell
+  whose centre was not cut. It can leave unmarked a cell whose centre a
+  blade covered only between two samples (red in
+  Figure~\ref{fig:missed}). The proposition does not rule this out: it
+  bounds it. Such a centre is within $h/4$ of a blade disc at a sample, so
+  the wrongly unmarked cells lie along the edge of the marked region, and
+  the blades never jump over a cell in the middle of their swath.
+\end{inwords}
+
 \paragraph{Where the blades start and stop.} The simulator samples each
 segment of the trajectory separately: every $\Delta s$ or less, and always
 at the start of the segment, so the pose where two segments meet is a

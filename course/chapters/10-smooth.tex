@@ -20,20 +20,23 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
   Driving at the speed $v$, a path whose curvature changes with the distance
   $s$ at most at the rate
   \[
-    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \mu = \frac{\dot\delta_{\max}}{L\, v}
+    \Bigl|\frac{d\kappa}{ds}\Bigr| \le \mu = \frac{\dot\delta_{\max}}{L\, |v|}
   \]
   asks the steering to turn at most at the rate $\dot\delta_{\max}$.
 \end{proposition}
 
 \begin{proof}
-  With $\kappa = \tan\delta / L$ (Theorem~\ref{thm:bicycle}), $d\kappa/d\delta
-  = 1/(L\cos^2\delta)$, and $ds = v\,dt$, so
+  With $\kappa = \tan\delta / L$ (Theorem~\ref{thm:bicycle}),
+  $d\kappa/d\delta = 1/(L\cos^2\delta)$, so $d\delta/d\kappa =
+  L\cos^2\delta$; and $ds/dt = v$. By the chain rule,
   \[
-    \frac{d\delta}{dt} = L \cos^2\!\delta \; v\, \frac{d\kappa}{ds},
-    \qquad
-    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, v\, \mu = \dot\delta_{\max},
+    \frac{d\delta}{dt} = \frac{d\delta}{d\kappa}\,\frac{d\kappa}{ds}\,
+      \frac{ds}{dt} = L \cos^2\!\delta \; \frac{d\kappa}{ds}\; v,
+    \qquad\text{so}\qquad
+    \Bigl|\frac{d\delta}{dt}\Bigr| \le L\, |v|\, \mu = \dot\delta_{\max},
   \]
-  since $\cos^2\delta \le 1$.
+  since $\cos^2\delta \le 1$ and $|d\kappa/ds| \le \mu$ (in reverse, $v < 0$
+  and $\mu$ is computed with $|v|$).
 \end{proof}
 
 The bound is exact for a straight steering and cautious near full lock,
@@ -260,9 +263,10 @@ while keeping it anchored where it matters.
 
 Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
 ramps takes longer than the original in every case computed here
-(Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading
-by as much as $\ell_c/2$ at full lock, so each pair of ramps adds about
-$\ell_c$ to the path, driven at the speed of arcs.
+(Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading by
+$\theta_c = \kmax\ell_c/2$, as much as an arc at full lock does in
+$\ell_c/2$. So each ramp adds about $\ell_c/2$ to the path, and each pair
+of ramps about $\ell_c$, driven at the speed of arcs.
 
 \begin{figure}[H]
   \centering
@@ -324,7 +328,9 @@ Proposition~\ref{prop:headlandcount}.
       \cnum{hpfixed}}{\cnum{lambda}}
       \Bigr\rceil = \cnum{smhlfwd}
   \]
-  headland passes, one more than without ramps in both cases.
+  headland passes, one more than without ramps in both cases
+  (\cnum{hpn} and \cnum{hpnthree}, Examples~\ref{ex:twopasses}
+  and~\ref{ex:jumpheadland}).
 \end{example}
 
 
@@ -384,7 +390,8 @@ lags behind the plan, and the next chapter measures what that costs.
   of curvature of arcs and lines. Replacing each change by a ramp, a
   clothoid, makes every turn a little wider, longer and slower. Planning
   with these turns from the start keeps the mower on the lawn; the price
-  is paid in the turns, about a second and a half each.
+  is paid in the turns, \cnum{smturn3p} to \SI{\cnum{smturnfwd}}{\second}
+  each for the default mower.
 \end{inwords}
 
 \begin{incode}

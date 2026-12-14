@@ -87,43 +87,44 @@ travel; Figure~\ref{fig:errors}).
 
 \begin{proposition}{How the errors change}{errordyn}
   Let the mower drive forward a distance $s$ near a path, with $|e_y| <
-  1/|\kappa_{\mathrm{ref}}|$, and let $\sigma$ be the distance along the
+  1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along the
   path of the closest point. Then
   \[
     \frac{de_y}{ds} = \sin e_\theta, \qquad
-    \frac{d\sigma}{ds} = \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
+    \frac{d\tau}{ds} = \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
     \qquad
     \frac{de_\theta}{ds} = \kappa - \kappa_{\mathrm{ref}}\,
       \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
   \]
-  so that, to first order in the errors, $d\sigma/ds \approx 1$ (the
+  so that, to first order in the errors, $d\tau/ds \approx 1$ (the
   distance driven and the distance along the path agree), $de_y/ds
   \approx e_\theta$ and $de_\theta/ds \approx \kappa - \kappa_{\mathrm{ref}}$.
 \end{proposition}
 
 \begin{proof}
-  Write $Q(\sigma)$ for the point of the path at the distance $\sigma$
-  along it, $\bm t(\sigma)$ for its unit tangent and $\bn(\sigma) =
-  J\bm t(\sigma)$ for its unit normal to the left. At the closest point
-  the vector $P - Q$ is perpendicular to the path, so $P = Q(\sigma) +
-  e_y\,\bn(\sigma)$; near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
+  Write $Q(\tau)$ for the point of the path at the distance $\tau$
+  along it, $\bm t(\tau)$ for its unit tangent and $\bn(\tau) =
+  J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by a
+  quarter turn to the left, $J(x, y) = (-y, x)$). At the closest point
+  the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
+  e_y\,\bn(\tau)$; near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
   the closest point is unique and moves smoothly. Along the path,
-  $dQ/d\sigma = \bm t$ and $d\bn/d\sigma = -\kappa_{\mathrm{ref}}\,\bm t$ (the
+  $dQ/d\tau = \bm t$ and $d\bn/d\tau = -\kappa_{\mathrm{ref}}\,\bm t$ (the
   normal turns with the tangent). Differentiating in the distance $s$ that
   $P$ drives, whose derivative $dP/ds$ is the unit vector $\bu$ of the
   heading,
   \[
-    \bu = \frac{d\sigma}{ds}\,\bm t + \frac{de_y}{ds}\,\bn
-      - e_y\,\kappa_{\mathrm{ref}}\,\frac{d\sigma}{ds}\,\bm t
-    = \frac{d\sigma}{ds}\bigl(1 - \kappa_{\mathrm{ref}}\,e_y\bigr)\,\bm t
+    \bu = \frac{d\tau}{ds}\,\bm t + \frac{de_y}{ds}\,\bn
+      - e_y\,\kappa_{\mathrm{ref}}\,\frac{d\tau}{ds}\,\bm t
+    = \frac{d\tau}{ds}\bigl(1 - \kappa_{\mathrm{ref}}\,e_y\bigr)\,\bm t
       + \frac{de_y}{ds}\,\bn .
   \]
   The heading makes the angle $e_\theta$ with $\bm t$, so $\bu \cdot \bm t =
   \cos e_\theta$ and $\bu \cdot \bn = \sin e_\theta$, which give the first
   two formulas. The heading of the path changes at the rate
-  $\kappa_{\mathrm{ref}}$ per unit of $\sigma$ and that of the mower at the
+  $\kappa_{\mathrm{ref}}$ per unit of $\tau$ and that of the mower at the
   rate $\kappa$ per unit of $s$, so $de_\theta/ds = \kappa -
-  \kappa_{\mathrm{ref}}\,d\sigma/ds$. To first order in $e_y$ and
+  \kappa_{\mathrm{ref}}\,d\tau/ds$. To first order in $e_y$ and
   $e_\theta$, $\cos e_\theta \approx 1$, $\sin e_\theta \approx e_\theta$
   and $1 - \kappa_{\mathrm{ref}}\,e_y \approx 1$.
 \end{proof}
@@ -379,10 +380,12 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     \SI{10}{\centi\metre}), and the smallest clearance of the outline is
     \SI{\cnum{folfb5clearv}}{\centi\metre}
     (\SI{\cnum{folfb10clearv}}{\centi\metre} with errors of
-    \SI{10}{\centi\metre}; negative: across the border): in these runs the
-    outline came about twice the error closer to the border than the margin
-    allows, so the margin must grow accordingly, which means a
-    wider uncut strip along the border.
+    \SI{10}{\centi\metre}; negative: across the border). The plan keeps the
+    outline $m = \SI{\cnum{mgcm}}{\centi\metre}$ from the border, so in
+    these runs it came $\cnum{mgcm} - (\cnum{folfb5clearv})$ and
+    $\cnum{mgcm} - (\cnum{folfb10clearv})$ centimetres closer than
+    planned: about twice $\sigma_p$. The margin must grow accordingly,
+    which means a wider uncut strip along the border.
 \end{description}
 
 The coverage hardly changes, and even grows a little: the wandering passes

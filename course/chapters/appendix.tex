@@ -14,7 +14,7 @@
   \endhead
   \bottomrule
   \endlastfoot
-  $\Omega$, $A$ & the lawn and its area & Chapter~\ref{ch:lawn} \\
+  $\Omega$, $A$ & the lawn and its (exact) area & Chapter~\ref{ch:lawn} \\
   $A_s$ & signed area of a polygon & Proposition~\ref{prop:shoelace} \\
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
   $A_{\mathrm{raster}}$ & area of the lawn measured on the raster &
@@ -53,6 +53,17 @@
   $K$, $a_K$ & deck hull, its area & Figure~\ref{fig:hull} \\
   $w_{\max}$ & largest $\weff(\kappa)$ for $|\kappa| \le \kmax$ &
     Theorem~\ref{thm:lowerbound} \\
+  $a_B$ & area of the union of the blade discs &
+    Definition~\ref{def:efficiency} \\
+  $\Delta s$ & spacing of the samples & Proposition~\ref{prop:step} \\
+  $A_{\mathrm{cut}}$ & cut area, counted in cells & Definition~\ref{def:cut}
+    \\
+  $A_{\mathrm{cut}}/A_{\mathrm{raster}}$ & coverage & Definition~\ref{def:cut}
+    \\
+  $g$ & driving distance that separates two passes over a cell &
+    Section~\ref{sec:cut} \\
+  $k_i$ & area that $K$ covers for the first time at the $i$-th engagement
+    & Theorem~\ref{thm:lowerbound} \\
   $L$, $R$, $S$ (letters) & left arc, right arc, straight line &
     Chapter~\ref{ch:paths} \\
   $\ell_{\mathrm{mow}}$ & distance driven with the blades engaged &
@@ -61,6 +72,8 @@
   $c_k$, $\lambda$, $o$, $m$ & clearance of headland pass $k$, spacing,
     overlap, margin & Chapter~\ref{ch:headlands} \\
   $b_{\max}$ & half-width of the mower & Chapter~\ref{ch:headlands} \\
+  $e(R)$ & swing-out on an arc of radius $R$ & Definition~\ref{def:swingout}
+    \\
   $a_{\mathrm{turn}}$ & reach of a turn beyond the rear axle &
     Section~\ref{sec:howmany} \\
   $T(j)$ & time of a turn over $j$ passes & Definition~\ref{def:passorder}
@@ -86,7 +99,8 @@ appear: in Chapter~\ref{ch:lawn}, $P$, $P_0, \dots, P_k$ are polygons, $q$
 is a point of the plane and $\ell$ the length of the boundary; in
 Chapters~\ref{ch:paths} and~\ref{ch:swaths}, $L$, $R$ and $S$ are also the
 letters of the words; in Chapter~\ref{ch:swaths}, $T(j)$ is a turn
-time.
+time; in Chapter~\ref{ch:following}, $\tau$ is the distance along the path
+of its closest point to the mower.
 
 \section{Running the code}
 

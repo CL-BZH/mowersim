@@ -614,7 +614,8 @@ length of any path that cuts the whole lawn.
   convex hull of the blade discs, Figure~\ref{fig:hull}) in a single arc or
   not at all (Proposition~\ref{prop:hullarc} gives this when $d > r$, the
   blade circles overlap and $\Rmin \ge \max_i |y_i|$, as for the default
-  mower). Let $a_K$ be the area of $K$, and
+  mower). Let $a_K$ be the area of $K$ (Figure~\ref{fig:sweptproof}~a),
+  and
   \[
     w_{\max} = \max_{|\kappa| \le \kmax} \weff(\kappa)
   \]
@@ -680,7 +681,28 @@ length of any path that cuts the whole lawn.
     end angle=0, radius=0.25] -- (0.25,-0.235) arc[start angle=0,
     end angle=-180, radius=0.25] -- cycle}
   \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
-    % (a) one run: straight, then a left arc of radius 1.43 (P), deck
+    % (a) the deck hull: a rectangle c x 2r and two half-discs of radius r
+    \begin{scope}[shift={(-2.55,0.85)}, scale=2.4]
+      \fill[blue!20] (-0.25,-0.235) rectangle (0.25,0.235);
+      \fill[orange!45] (-0.25,0.235) arc[start angle=180, end angle=0,
+        radius=0.25] -- cycle;
+      \fill[orange!45] (0.25,-0.235) arc[start angle=0, end angle=-180,
+        radius=0.25] -- cycle;
+      \draw[densely dashed, black!45] (0,0.235) circle (0.25)
+        (0,-0.235) circle (0.25);
+      \draw[thick] \hull;
+      \fill (0,0.235) circle (0.015) (0,-0.235) circle (0.015);
+      \draw[<->] (-0.36,-0.235) -- node[left] {$c$} (-0.36,0.235);
+      \draw[densely dotted] (-0.36,0.235) -- (0,0.235)
+        (-0.36,-0.235) -- (0,-0.235);
+      \draw[<->] (-0.25,-0.56) -- node[below] {$2r$} (0.25,-0.56);
+      \draw (0,-0.235) -- node[below left=-2pt, pos=0.6,
+        font=\footnotesize] {$r$} ++(-50:0.25);
+      \node[font=\footnotesize, fill=blue!20, inner sep=1pt] at (0.1,0)
+        {$2cr$};
+      \node at (-0.3,0.72) {(a)};
+    \end{scope}
+    % (b) one run: straight, then a left arc of radius 1.43 (P), deck
     % centre 0.55 ahead of P
     \foreach \x in {0,0.05,...,2.0}
       \fill[green!30] [shift={(\x+0.55,0)}] \hull;
@@ -699,8 +721,8 @@ length of any path that cuts the whole lawn.
     \node[font=\footnotesize, align=left, anchor=west] at (3.95,0.6)
       {$\le \weff(\kappa)$\\ per metre};
     \node[font=\footnotesize, anchor=west] at (3.95,1.98) {$K(T)$};
-    \node at (1.2,2.3) {(a)};
-    % (b) one step, straight ahead, enlarged
+    \node at (1.2,2.3) {(b)};
+    % (c) one step, straight ahead, enlarged
     \begin{scope}[shift={(8.6,0.8)}, scale=1.6]
       \fill[green!30] (-1.3,-0.485) rectangle (0,0.485);
       \fill[green!30] \hull;
@@ -723,14 +745,18 @@ length of any path that cuts the whole lawn.
       \node[font=\footnotesize, anchor=north] at (-0.12,-0.6) {$K(t)$};
       \draw[thin] (0.62,-0.3) -- (0.75,-0.45)
         node[font=\footnotesize, anchor=north west] {$K(t{+}dt)$};
-      \node at (-1.15,1.0) {(b)};
+      \node at (-1.15,1.0) {(c)};
     \end{scope}
   \end{tikzpicture}
-  \caption{The proof of Theorem~\ref{thm:lowerbound}. (a) One run of the
+  \caption{The proof of Theorem~\ref{thm:lowerbound}. (a) The deck hull
+    $K$ of two blade discs of radius $r$ (dashed) whose centres are $c$
+    apart: a rectangle $c \times 2r$ (blue, area $2cr$) and two half-discs
+    of radius $r$ (orange, together $\pi r^2$), so $a_K = 2cr + \pi r^2$.
+    (b) One run of the
     blades: at the engagement $K$ covers $a_K$ (orange); then $S$ (green),
     the region $K$ has covered, grows by at most $w$ per metre straight
     ahead and $\weff(\kappa)$ per metre on an arc; dashed: $K$ at the end
-    $T$. (b) One step, enlarged: $K$ moves from $K(t)$ (dashed) to
+    $T$. (c) One step, enlarged: $K$ moves from $K(t)$ (dashed) to
     $K(t + dt)$ (solid). $S(t)$ contains $K(t)$, so $S$ can only gain
     points of the red crescent, outside $K(t)$, of area $w\,|ds|$ straight
     ahead ($\weff(\kappa)\,|ds|$ on an arc). Where the crescent is over an
@@ -809,8 +835,9 @@ is known before any path is planned.
   For the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn ($A =
   \SI{\cnum{rectA}}{\metre\squared}$), with two blade discs of radius
   \SI{\cnum{mr}}{\metre} whose centres are \SI{\cnum{mc}}{\metre} apart
-  ($a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2
-  = \SI{\cnum{hlaK}}{\metre\squared}$, Chapter~\ref{ch:mower}), $w_{\max} =
+  ($a_K = 2cr + \pi r^2 = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times
+  \cnum{mr}^2 = \SI{\cnum{hlaK}}{\metre\squared}$,
+  Figure~\ref{fig:sweptproof}~a), $w_{\max} =
   \weff(\kmax) = \SI{\cnum{weff}}{\metre}$ (Example~\ref{ex:weffnum}; $\weff$
   grows
   with $|\kappa|$, Proposition~\ref{prop:weffgrows}) and the blades engaged

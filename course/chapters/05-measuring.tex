@@ -783,6 +783,28 @@ length of any path that cuts the whole lawn.
   subtracting $n\,a_K$ and dividing by $w_{\max} > 0$ gives the second.
 \end{proof}
 
+\paragraph{Why $w_{\max}$ and not $w$.} The maximum that defines
+$w_{\max}$ includes the straight line, $\kappa = 0$, so
+$w_{\max} \ge \weff(0) = w$: $w_{\max}$ is never smaller than the cutting
+width. It is larger: for a deck with two blades as in
+Proposition~\ref{prop:weffgrows}, $\weff$ grows with $|\kappa|$, so
+$w_{\max} = \weff(\kmax) \ge w$. A turn sweeps more area per metre driven
+by $P$ than a straight line, because the deck is ahead of the rear axle:
+the middle of the band it sweeps is farther from $C$ than $P$ is, and moves
+faster than $P$ (Figure~\ref{fig:weff}). So the bound cannot use $w$: a
+trajectory that turns at full lock sweeps up to $\weff(\kmax)\,|ds| >
+w\,|ds|$ per step, and $n\,a_K + w\,\ell_{\mathrm{mow}}$ would be smaller
+than the area it cuts.
+
+A trajectory that drives straight part of the time sweeps only $w$ per
+metre there. The proof gives the sharper bound
+\[
+  |S(T)| \le n\,a_K + \int \weff(\kappa)\,|ds| ,
+\]
+with the curvature $\kappa$ of each step, but it depends on the
+trajectory. With $w_{\max}$ the bound is the same for every trajectory, and
+is known before any path is planned.
+
 \begin{example}{The rectangle}{boundrect}
   For the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn ($A =
   \SI{\cnum{rectA}}{\metre\squared}$), with two blade discs of radius

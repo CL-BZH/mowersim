@@ -509,24 +509,6 @@ Example~\ref{ex:uncut}) within 1\%, and a straight pass at 17° within 0.5\%.
 The simulator places points every $h$ along the outlines of the body and of
 the deck housing, moves them to the sample poses (Definition~\ref{def:pose}),
 and checks that they all fall on lawn cells (Figure~\ref{fig:collision}).
-It does so at every sample. Between two samples the outline moves a
-little. Let $\rho_{\mathrm{body}}$ be the largest distance from $P$ to a
-point of the footprint (a corner of the body). The proof of
-Proposition~\ref{prop:step}, with $\rho_{\mathrm{body}}$ in place of
-$\rho_{\mathrm{tip}}$, shows that between two samples a point of the
-footprint moves at most
-\[
-  \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin}\,\Delta s
-  = \frac h2\,\frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}},
-\]
-the most at full lock. This is less than a cell, $h$, as long as
-$\rho_{\mathrm{body}} < \Rmin + 2\rho_{\mathrm{tip}}$: the body is not much
-longer than the turning radius. For the default mower, it is about
-\SI{\cnum{stcorner}}{\centi\metre}. An obstacle smaller than $h$ could slip
-between two points; for lawns this is not a limitation, since a tree trunk
-or a post is much larger than \SI{\cnum{hcm}}{\centi\metre}. A real robot also
-needs
-a safety margin for its localisation error; a later chapter will add it.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
@@ -575,6 +557,46 @@ a safety margin for its localisation error; a later chapter will add it.
   \label{fig:collision}
   \end{minipage}
 \end{figure}
+
+It does so at every sample. Between two samples the outline moves. Let
+$\rho_{\mathrm{body}}$ be the largest distance from $P$ to a point of the
+footprint. The proof of Proposition~\ref{prop:step}, with
+$\rho_{\mathrm{body}}$ in place of $\rho_{\mathrm{tip}}$, shows that
+between two samples a point of the footprint moves at most
+\[
+  \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin}\,\Delta s
+  = \frac h2\,\frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}}
+\]
+(the value of $\Delta s$ substituted), the most at full lock. This is less
+than the side $h$ of a cell when
+\[
+  \frac h2\,\frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}}
+  < h
+  \iff \Rmin + \rho_{\mathrm{body}} < 2(\Rmin + \rho_{\mathrm{tip}})
+  \iff \rho_{\mathrm{body}} < \Rmin + 2\rho_{\mathrm{tip}} .
+\]
+For the default mower, the farthest points of the footprint are the front
+corners of the body (the deck housing is nearer to $P$), at
+$L + L_{\mathrm{front}} = \SI{\cnum{stfront}}{\metre}$ ahead of $P$ and
+$W_{\mathrm{body}}/2 = \SI{\cnum{stbodyhalf}}{\metre}$ to the side
+(Section~\ref{sec:deck}), so
+$\rho_{\mathrm{body}} = \sqrt{\cnum{stfront}^2 + \cnum{stbodyhalf}^2} =
+\SI{\cnum{stbody}}{\metre}$, well below
+$\Rmin + 2\rho_{\mathrm{tip}} = \cnum{flR} + 2 \times \cnum{sttip} =
+\SI{\cnum{sttwotip}}{\metre}$ (Example~\ref{ex:stepnum}). A point of the
+footprint then moves at most
+\[
+  \frac{\cnum{hm}}2 \times \frac{\cnum{flR} + \cnum{stbody}}{\cnum{flR} +
+  \cnum{sttip}}
+  = \cnum{sthalf} \times \frac{\cnum{stbodysum}}{\cnum{sttipsum}}
+  = \SI{\cnum{stcornerm}}{\metre}
+\]
+between two samples, less than a cell. An obstacle smaller than $h$ could slip
+between two points; for lawns this is not a limitation, since a tree trunk
+or a post is much larger than \SI{\cnum{hcm}}{\centi\metre}. A real robot also
+needs
+a safety margin for its localisation error; a later chapter will add it.
+
 
 \section{How short can a complete path be?}
 

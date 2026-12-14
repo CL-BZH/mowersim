@@ -335,8 +335,18 @@ def measuring(M, put):
     put("stds", rnd(h / 2, 3) * ratio, "{:.4f}")
     put("stper", 1 / sample_step(M, h), "{:.0f}")
     # a corner of the footprint between two samples, at full lock
+    front, half = M.wheelbase + M.front_overhang, M.body_width / 2
     far = max(math.hypot(x, yy) for x, yy in M.body_outline())
-    put("stcorner", 100 * sample_step(M, h) * (M.min_radius + far) / M.min_radius, "{:.0f}")
+    assert abs(far - math.hypot(front, half)) < 1e-9          # a front corner
+    assert max(math.hypot(x, yy) for x, yy in M.deck_outline()) < far
+    put("stfront", front)
+    put("stbodyhalf", half, "{:.3f}")
+    far = rnd(far, 3)
+    put("stbody", far, "{:.3f}")
+    put("stbodysum", R3 + far, "{:.3f}")
+    put("sttipsum", R3 + tip, "{:.3f}")
+    put("sttwotip", R3 + 2 * tip, "{:.3f}")
+    put("stcornerm", rnd(h / 2, 3) * (R3 + far) / (R3 + tip), "{:.3f}")
     # counting passes
     put("gzero", GAP0, "{:.1f}")
     put("gdisc", 2 * r)

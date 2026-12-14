@@ -20,11 +20,13 @@ $|\kappa_i|\le\kmax$ for all $i$.
 
 \begin{essdef}[3]{Cut area}{def:cut}
 The \emph{blade discs} are the discs of radius $r$ around the blade
-centres. The \emph{cut region} of a trajectory is the union of the blade
-discs at all the poses where the blades are engaged. A point is
-\emph{cut twice} if it is cut, then left (no blade over it), then cut
-again. On the raster, a cell is cut when its centre is in the cut
-region; two successive times under a blade belong to the same pass unless
+centres. A point of the lawn is \emph{cut} if it lies in a blade disc at
+some moment when the blades are engaged, and \emph{cut twice} if it is
+cut, then left (no blade disc over it), then cut again. On the raster, a
+lawn cell is cut when its centre is cut; the \emph{cut area}
+$A_{\mathrm{cut}}$ is the number of cut lawn cells times $h^2$, and the
+\emph{coverage} is $A_{\mathrm{cut}}/A$, with $A$ the number of lawn cells
+times $h^2$. Two successive times under a blade belong to the same pass unless
 the mower has driven more than $g=2r+g_0$ between them: the length
 $2r$ of a blade disc in the direction of travel plus a safety margin $g_0$
 ($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses

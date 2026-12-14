@@ -76,28 +76,26 @@ turns reverse with the blades off unless asked otherwise.
 
 \begin{definition}{Cut area}{cut}
   The \emph{blade discs} are the discs of radius $r$ around the blade
-  centres, bounded by the blade circles. The \emph{cut region} of a
-  trajectory is the union of the blade discs at all the poses where the
-  blades are engaged. A point of the lawn is \emph{cut twice} if it is cut,
-  then left (no blade over it), then cut again. The \emph{cut area}
-  $A_{\mathrm{cut}}$ is the area of the part of the lawn in the cut region,
-  and the \emph{coverage} is $A_{\mathrm{cut}}/A$, where $A$ is the area of
-  the lawn: the fraction of the lawn that is cut, a number between $0$ and
-  $1$, usually given as a percentage.
+  centres (two for the default mower), bounded by the blade circles. A point of
+  the lawn is \emph{cut}
+  if it lies in a blade disc at some moment when the blades are engaged,
+  and \emph{cut twice} if it is cut, then left (no blade disc over it),
+  then cut again. On the raster (Definition~\ref{def:raster}, cells of side
+  $h$), a lawn cell, a cell whose centre is in the lawn, is cut if its
+  centre is cut. The \emph{cut area} $A_{\mathrm{cut}}$ is the number of
+  cut lawn cells, each counted once however often it is cut, times the
+  area $h^2$ of a cell; the area of the lawn $A$ is the number of lawn
+  cells times $h^2$. The \emph{coverage} is $A_{\mathrm{cut}}/A$: the
+  fraction of the lawn that is cut, a number between $0$ and $1$, usually
+  given as a percentage.
 \end{definition}
 
-The simulator computes the cut region on the raster of
-Section~\ref{sec:raster}, made of square cells of side $h$
-(Definition~\ref{def:raster}; $h = \SI{\cnum{hcm}}{\centi\metre}$ by default).
-It
-computes the pose at a sequence of points along the trajectory, the
-\emph{samples}, spaced $\Delta s$ apart, and at each sample marks every cell
-whose centre lies inside a blade disc. It then measures the areas by
-counting cells: $A_{\mathrm{cut}}$ is the number of lawn cells (cells whose
-centre is in the lawn, Definition~\ref{def:raster}) marked at least once,
-each counted once however often it is cut, times the area $h^2$ of a cell;
-$A$ is the number of lawn cells times $h^2$. The spacing of the samples must
-be small enough for the blades not to jump over cells between two samples.
+The simulator cannot follow the blades continuously. It computes the pose
+at a sequence of points along the trajectory, the \emph{samples}, spaced
+$\Delta s$ apart, and at each sample marks every cell whose centre lies
+inside a blade disc ($h = \SI{\cnum{hcm}}{\centi\metre}$ by default). The
+spacing must be small enough for the blades not to jump over cells
+between two samples.
 
 \begin{proposition}{Sampling step}{step}
   Let the trajectory be drivable: its arcs have radii $R \ge \Rmin$, the
@@ -883,7 +881,9 @@ is known before any path is planned.
 \end{definition}
 
 By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
-w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$; and $\eta \ge 0$. Only
+w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$, up to the error of the
+raster (the theorem bounds the area of the points cut, $A_{\mathrm{cut}}$
+counts cells); and $\eta \ge 0$. Only
 the area that $K$ covers \emph{for the first time} at an engagement is
 credited: engaging the blades over grass already covered, or engaging and
 disengaging them without moving, earns nothing and costs nothing, since

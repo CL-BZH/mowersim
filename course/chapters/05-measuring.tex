@@ -612,9 +612,9 @@ length of any path that cuts the whole lawn.
   Suppose that at every curvature $|\kappa| \le \kmax$, left and right,
   every circle about the centre of rotation meets the deck hull $K$ (the
   convex hull of the blade discs, Figure~\ref{fig:sweptproof}~a) in a
-  single arc or not at all (Proposition~\ref{prop:hullarc} gives this when $d > r$, the
-  blade circles overlap and $\Rmin \ge \max_i |y_i|$, as for the default
-  mower). Let $a_K$ be the area of $K$, and
+  single arc or not at all (Proposition~\ref{prop:hullarc} gives this
+  when $d > r$, the blade circles overlap and $\Rmin \ge \max_i |y_i|$, as
+  for the default mower). Let $a_K$ be the area of $K$, and
   \[
     w_{\max} = \max_{|\kappa| \le \kmax} \weff(\kappa)
   \]
@@ -623,8 +623,11 @@ length of any path that cuts the whole lawn.
   reference point $P$ drives a distance $\ell_{\mathrm{mow}}$ while they
   are engaged, cuts an area of at most
   \[
-    n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} .
+    \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
+    \;\le\; n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
+  where $k_i \le a_K$ is the area of the lawn that $K$ covers at the $i$-th
+  engagement and had not covered before with the blades engaged.
   Consequently, a trajectory that cuts the whole lawn, of area $A$, satisfies
   \[
     \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_K}{w_{\max}}
@@ -660,7 +663,8 @@ length of any path that cuts the whole lawn.
     its width $w$ (green). The area swept is exactly $a_K + w\,\ell$. In a
     turn, $w$ becomes $\weff(\kappa) \le w_{\max}$
     (Proposition~\ref{prop:weff}), which gives the bound of
-    Theorem~\ref{thm:lowerbound}, one $a_K$ per engagement of the blades.}
+    Theorem~\ref{thm:lowerbound}, at most one $a_K$ per engagement of the
+    blades.}
   \label{fig:sweptstraight}
   \end{minipage}
 \end{figure}
@@ -765,10 +769,11 @@ length of any path that cuts the whole lawn.
 \end{figure}
 
 
-  \emph{Each engagement.} When the blades are engaged at the moment $t$,
-  $S$ gains the points of $K(t)$ that it did not have yet, an area at most
-  $|K(t)| = a_K$ (less if part of it was covered before or is off the
-  lawn).
+  \emph{Each engagement.} When the blades are engaged for the $i$-th time,
+  at the moment $t$, $S$ gains the points of the lawn in $K(t)$ that it did
+  not have yet: by definition, an area $k_i$. It is at most
+  $|K(t)| = a_K$, and less if part of $K(t)$ was covered before or is off
+  the lawn.
 
   \emph{Each step with the blades engaged.} Let $P$ drive from the moment
   $t$ to $t + dt$ on a segment of curvature $\kappa$, travelling the
@@ -800,10 +805,12 @@ length of any path that cuts the whole lawn.
   parts of the trajectory with the blades engaged, along which
   $\int |ds| = \ell_{\mathrm{mow}}$, the area at the end $T$ satisfies
   \[
-    |S(T)| \le n\,a_K + \int w_{\max}\,|ds|
-    = n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} .
+    |S(T)| \le \sum_{i=1}^{n} k_i + \int w_{\max}\,|ds|
+    = \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
+    \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
-  The area cut lies in $S(T)$, which gives the first inequality. If the
+  the last step because each $k_i \le a_K$. The area cut lies in $S(T)$,
+  which gives the first inequality. If the
   whole lawn is cut, $A \le |S(T)| \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}}$;
   subtracting $n\,a_K$ and dividing by $w_{\max} > 0$ gives the second.
 \end{proof}
@@ -824,7 +831,7 @@ than the area it cuts.
 A trajectory that drives straight part of the time sweeps only $w$ per
 metre there. The proof gives the sharper bound
 \[
-  |S(T)| \le n\,a_K + \int \weff(\kappa)\,|ds| ,
+  |S(T)| \le \sum_{i=1}^{n} k_i + \int \weff(\kappa)\,|ds| ,
 \]
 with the curvature $\kappa$ of each step, but it depends on the
 trajectory. With $w_{\max}$ the bound is the same for every trajectory, and
@@ -854,24 +861,46 @@ is known before any path is planned.
 
 \begin{definition}{Efficiency}{efficiency}
   Let $A_{\mathrm{cut}}$ be the area of the lawn that a trajectory cuts (at
-  least once), $n$ the number of times its blades are engaged and
-  $\ell_{\mathrm{mow}}$ the distance it drives with them engaged. Its
-  \emph{efficiency} is
+  least once), $k_1, \dots, k_n$ the areas that the deck hull $K$ covers
+  for the first time at the $n$ engagements of its blades
+  (Theorem~\ref{thm:lowerbound}), and $\ell_{\mathrm{mow}} > 0$ the
+  distance it drives with them engaged. Its \emph{efficiency} is
   \[
-    \eta = \frac{(A_{\mathrm{cut}} - n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}}:
+    \eta = \frac{\max\bigl(A_{\mathrm{cut}} - \sum_i k_i,\; 0\bigr)
+      / w_{\max}}{\ell_{\mathrm{mow}}}:
   \]
-  the shortest mowing distance that could cut the area $A_{\mathrm{cut}}$
-  (Theorem~\ref{thm:lowerbound}), divided by the distance actually
-  mowed. By Theorem~\ref{thm:lowerbound},
-  $\eta \le 1$.
+  the shortest mowing distance that could cut what the engagements did not
+  already cover, divided by the distance actually mowed.
 \end{definition}
+
+By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
+w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$; and $\eta \ge 0$. Only
+the area that $K$ covers \emph{for the first time} at an engagement is
+credited: engaging the blades over grass already covered, or engaging and
+disengaging them without moving, earns nothing and costs nothing, since
+$\ell_{\mathrm{mow}}$ does not change. The $\max$ is needed because $K$
+also contains the notches between the blade discs, which the blades do not
+cut: a trajectory that cuts little apart from its engagements can have
+$A_{\mathrm{cut}} < \sum_i k_i$, and then no metre of its driving did
+useful work, $\eta = 0$. The simulator computes the $k_i$ on the raster:
+at each engagement, the lawn cells whose centres are in $K$ and were in
+$K$ at no earlier sample with the blades engaged.
+In the first experiment below (Section~\ref{sec:experiment}), for
+instance, the blades are engaged \cnum{demoroomeng} times: once at the
+start, and again in each turn after its reverse part, which is driven with
+the blades off. But
+$\sum_i k_i = \SI{\cnum{demoroomkA}}{\metre\squared}$, about one $a_K$:
+when the blades are engaged again, $K$ is over grass it covered just before
+the reverse. With $n\,a_K$ the efficiency would have been lowered for
+engagements that cut nothing new.
 
 \begin{inwords}
   The bound says: the blades cannot cut more than about one metre of width
   per metre driven, so a lawn of \SI{\cnum{rectA}}{\metre\squared} needs at
   least \SI{\cnum{lboundzero}}{\metre} of mowing if the blades are engaged
-  once (each further engagement lowers the bound by $a_K/w_{\max} \approx
-  \SI{\cnum{lbengage}}{\metre}$).
+  once (each further engagement lowers the bound by at most
+  $a_K/w_{\max} \approx \SI{\cnum{lbengage}}{\metre}$, and not at all if
+  $K$ is over grass it has already covered).
   It is a guaranteed minimum, not a target: no
   real path reaches it, because the turns at the ends of the passes overlap
   and the border needs extra care. The efficiency says how much of the
@@ -938,20 +967,6 @@ versions:
 Figure~\ref{fig:demo} shows both versions, and the table below gives their
 measures.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/demo}
-  \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
-    lawn, with the default mower. Left: the path of the middle of the rear
-    axle (blue forward, red reverse) and the mower at its start. Right: the
-    cut grass (green: once, orange: twice or more, red: missed). Top: the
-    passes run to the edge, and the turns drive the mower off the lawn; a
-    strip along the top is not reached. Bottom: the passes leave room for
-    the turns; the mower stays on the lawn, but strips at both ends, along
-    the top and (thinner) along the bottom are not cut.}
-  \label{fig:demo}
-\end{figure}
-
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
   \toprule
@@ -972,6 +987,20 @@ measures.
   \bottomrule
 \end{tabular}
 \end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/demo}
+  \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
+    lawn, with the default mower. Left: the path of the middle of the rear
+    axle (blue forward, red reverse) and the mower at its start. Right: the
+    cut grass (green: once, orange: twice or more, red: missed). Top: the
+    passes run to the edge, and the turns drive the mower off the lawn; a
+    strip along the top is not reached. Bottom: the passes leave room for
+    the turns; the mower stays on the lawn, but strips at both ends, along
+    the top and (thinner) along the bottom are not cut.}
+  \label{fig:demo}
+\end{figure}
 
 Neither version is acceptable. Running the passes to the edge cuts most of
 the lawn but drives off it at every turn: on a real lawn, into the flower bed

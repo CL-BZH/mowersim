@@ -91,20 +91,24 @@ $\weff(0)=w$), and $w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
 trajectory
 whose blades are engaged $n$ times, and whose point $P$ drives
 $\ell_{\mathrm{mow}}$ with them engaged, cuts at most
-$n\,a_K+w_{\max}\,\ell_{\mathrm{mow}}$. So cutting a whole lawn of area
+$\sum_{i=1}^n k_i+w_{\max}\,\ell_{\mathrm{mow}}\le
+n\,a_K+w_{\max}\,\ell_{\mathrm{mow}}$, where $k_i\le a_K$ is the area of
+the lawn that $K$ covers at the $i$-th engagement and had not covered
+before. So cutting a whole lawn of area
 $A$ needs
 \[
   \ell_{\mathrm{mow}}\ge\frac{A-n\,a_K}{w_{\max}}.
 \]
 \esswords{the blades cannot cut much more than one width per metre
-driven; each further engagement lowers the bound by
+driven; each further engagement lowers the bound by at most
 $a_K/w_{\max}\approx\SI{\cnum{lbengage}}{\metre}$.}
 \end{essthm}
 
 \begin{essproof}[3]{Follow the area swept by the hull}{thm:lowerbound}
-$K$ contains all the blades cut. At each engagement it covers at most
-$a_K$ at once; then, on each piece $ds$ of curvature $\kappa$, it covers
-at most $\weff(\kappa)\,ds\le w_{\max}\,ds$ for the first time
+$K$ contains all the blades cut. At the $i$-th engagement it covers at
+once an area $k_i\le a_K$ that it had not covered before; then, on each
+piece $ds$ of curvature $\kappa$, it covers at most
+$\weff(\kappa)\,ds\le w_{\max}\,ds$ for the first time
 (Proposition~\bk{prop:weff}, which also holds in reverse, the arc of $K$
 on each circle sliding the other way). These bounds are on what $K$ adds
 beyond where it just was, so they add up over segments and engagements.
@@ -143,15 +147,18 @@ the turns, which sweep a little faster, lower the guaranteed minimum.
 With $a_K$ the area of the deck hull (the convex hull of the blade
 discs), $w_{\max}$ the largest area it can sweep per metre driven
 ($\weff(\kmax)$ for the default mower), $A_{\mathrm{cut}}$ the area a
-trajectory cuts at least once, $n$
-the number of engagements of its blades and $\ell_{\mathrm{mow}}$ the
-distance driven with them engaged, its \emph{efficiency} is
+trajectory cuts at least once, $k_1,\dots,k_n$
+the areas that $K$ covers for the first time at the engagements of its
+blades and $\ell_{\mathrm{mow}}>0$ the distance driven with them engaged,
+its \emph{efficiency} is
 \[
-  \eta=\frac{(A_{\mathrm{cut}}-n\,a_K)/w_{\max}}{\ell_{\mathrm{mow}}}
-  \;\le\;1,
+  \eta=\frac{\max\bigl(A_{\mathrm{cut}}-\sum_i k_i,\,0\bigr)/w_{\max}}
+  {\ell_{\mathrm{mow}}}\in[0,1],
 \]
-the shortest mowing distance that could cut $A_{\mathrm{cut}}$, divided
-by the distance actually mowed.
+the shortest mowing distance that could cut what the engagements did not
+already cover, divided by the distance actually mowed. An engagement over
+grass already covered, or without moving, earns nothing and costs
+nothing.
 \end{essdef}
 
 \begin{essdef}[2]{The measures of a plan}{sec:experiment}

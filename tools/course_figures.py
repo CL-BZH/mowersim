@@ -304,6 +304,8 @@ def fig_demo():
         put(k + "rev", res.length_reverse, "{:.1f}")
         put(k + "time", res.time / 60, "{:.2f}")
         put(k + "eta", res.efficiency, "{:.3f}")
+        put(k + "eng", res.engagements, "{:d}")
+        put(k + "kA", res.engagement_area, "{:.2f}")
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_mower(axes[row, 0], M, traj.start)

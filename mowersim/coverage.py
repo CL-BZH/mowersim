@@ -149,8 +149,11 @@ class Result:
     def coverage(self) -> float:
         return self.cut_area / self.lawn_area if self.lawn_area else 1.0
 
-    efficiency: float = 0.0     # minimum mowing length to cut the area actually cut (with
-                                # its engagements) / actual mowing length; at most 1
+    engagement_area: float = 0.0   # sum of the areas k_i that the deck hull covers for
+                                   # the first time at the engagements of the blades
+    efficiency: float = 0.0     # (cut_area - engagement_area) / w_max / mowing length: the
+                                # shortest mowing length that could cut the rest, over the
+                                # actual one; between 0 and 1
 
     @property
     def feasible(self) -> bool:
@@ -226,6 +229,61 @@ def cut_cells(samples: Samples, mower: Mower, raster: Raster, gap: float | None 
     return passes.reshape(ny, nx)
 
 
+def engagement_areas(samples: Samples, mower: Mower, raster: Raster) -> list[float]:
+    """Area k_i of the lawn that the deck hull K covers at the i-th engagement of the
+    blades and that K had not covered before with the blades engaged (at most a_K).
+
+    K is the convex hull of the blade discs: the points within ``blade_radius`` of the
+    segment joining the outermost blade centres (all at x = deck_offset). An engagement
+    is a sample with the blades engaged after one without (or the first sample)."""
+    res, r = raster.res, mower.blade_radius
+    ny, nx = raster.shape
+    d = mower.deck_offset
+    y_lo, y_hi = min(mower.blade_lateral), max(mower.blade_lateral)
+    reach = math.hypot(d, max(abs(y_lo), abs(y_hi))) + r     # farthest point of K from P
+    mow = samples.mow
+    on = np.flatnonzero(mow)
+    starts = [j for j in on if j == 0 or not mow[j - 1]]
+
+    def in_hull(px, py, x, y, th):
+        """(cells, samples) mask: cell centres (px, py) inside K at the poses (x, y, th)."""
+        dx, dy = px[:, None] - x[None, :], py[:, None] - y[None, :]
+        c, s_ = np.cos(th)[None, :], np.sin(th)[None, :]
+        a = c * dx + s_ * dy                      # mower frame: forward
+        b = -s_ * dx + c * dy                     # mower frame: left
+        bb = np.clip(b, y_lo, y_hi)               # nearest point of the centre segment
+        return (a - d) ** 2 + (b - bb) ** 2 <= r * r
+
+    k = int(math.ceil(reach / res)) + 1
+    areas = []
+    for j in starts:
+        # the lawn cells under K at the engagement
+        row0 = int(math.floor((samples.y[j] - raster.y0) / res))
+        col0 = int(math.floor((samples.x[j] - raster.x0) / res))
+        rows, cols = np.mgrid[row0 - k:row0 + k + 1, col0 - k:col0 + k + 1]
+        rows, cols = rows.ravel(), cols.ravel()
+        ok = (rows >= 0) & (rows < ny) & (cols >= 0) & (cols < nx)
+        rows, cols = rows[ok], cols[ok]
+        ok = raster.mask[rows, cols]
+        rows, cols = rows[ok], cols[ok]
+        px = raster.x0 + (cols + 0.5) * res
+        py = raster.y0 + (rows + 0.5) * res
+        here = in_hull(px, py, samples.x[j:j + 1], samples.y[j:j + 1],
+                       samples.theta[j:j + 1])[:, 0]
+        px, py = px[here], py[here]
+        # the engaged samples before it whose hull can reach these cells
+        before = on[on < j]
+        near = before[np.hypot(samples.x[before] - samples.x[j],
+                               samples.y[before] - samples.y[j]) <= 2 * reach + 2 * res]
+        new = np.ones(len(px), dtype=bool)
+        for i in range(0, len(near), 2000):
+            idx = near[i:i + 2000]
+            new &= ~in_hull(px, py, samples.x[idx], samples.y[idx],
+                            samples.theta[idx]).any(axis=1)
+        areas.append(float(new.sum()) * res * res)
+    return areas
+
+
 def collisions(samples: Samples, mower: Mower, raster: Raster, every: int = 1):
     """Samples where a point of the body or deck outline is off the lawn."""
     pts = mower.footprint_points(spacing=raster.res)
@@ -254,6 +312,7 @@ def evaluate(lawn: Lawn, mower: Mower, traj: Trajectory, res: float = 0.05,
                       if sg.mow and (i == 0 or not segs[i - 1].mow))
     traj_mow_length = sum(sg.length for sg in segs if sg.mow)
     cut_area = float(cut.sum() * cell_area)
+    k_new = engagement_areas(samples, mower, raster)
     t = path_time(segs, mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift)
     return Result(
         lawn_area=float(lawn_cells.sum() * cell_area),
@@ -268,7 +327,8 @@ def evaluate(lawn: Lawn, mower: Mower, traj: Trajectory, res: float = 0.05,
         time=t,
         lower_bound=length_lower_bound(lawn, mower),
         engagements=engagements,
-        efficiency=(length_lower_bound(lawn, mower, engagements, cut_area)
+        engagement_area=sum(k_new),
+        efficiency=(max(cut_area - sum(k_new), 0.0) / max_effective_width(mower)
                     / traj_mow_length if traj_mow_length else 0.0),
         collisions=len(bad),
         first_collision=(float(samples.x[bad[0]]), float(samples.y[bad[0]])) if bad else None,

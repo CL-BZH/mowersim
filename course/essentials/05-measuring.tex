@@ -196,8 +196,11 @@ reverse) and grass cut (green once, orange twice or more, red missed)
   \item A trajectory can be drivable and still not feasible: the body
         must stay on the lawn at every sample, corners included. The
         test checks points of the outline every $h$ at every sample; a
-        corner moves up to about $\SI{\cnum{stcorner}}{\centi\metre}$
-        between samples.
+        point of the footprint moves at most
+        $\frac h2\,\frac{\Rmin+\rho_{\mathrm{body}}}{\Rmin+\rho_{\mathrm{tip}}}$
+        between samples ($\rho_{\mathrm{body}}$ the largest distance
+        from $P$ to the footprint), \SI{\cnum{stcornerm}}{\metre} for
+        the default mower.
   \item At a junction of two segments the curvature jumps; a real
         steering cannot follow it (Chapter~\bk{ch:smooth}).
 \end{tight}

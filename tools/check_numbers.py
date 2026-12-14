@@ -1,6 +1,7 @@
 """Check that every ``\\cnum{key}`` of the course has a computed value.
 
-``python tools/check_numbers.py`` lists the keys that the chapters use but
+``python tools/check_numbers.py`` lists the keys that the chapters (of the course
+and of the Essentials) use but
 that no ``course/figures/numbers-*.tex`` defines (run
 ``tools/course_figures.py`` first), and the keys defined but never used.
 """
@@ -15,7 +16,8 @@ COURSE = Path(__file__).resolve().parent.parent / "course"
 
 def main() -> int:
     used = set()
-    for tex in sorted((COURSE / "chapters").glob("*.tex")):
+    for tex in sorted([*(COURSE / "chapters").glob("*.tex"),
+                       *(COURSE / "essentials").glob("*.tex")]):
         used |= set(re.findall(r"\\cnum\{([^}]*)\}", tex.read_text()))
     values: dict[str, str] = {}
     status = 0

@@ -304,10 +304,24 @@ the last sample before the stop and the stop itself
   \emph{Nearest sample.} Take a moment $t$ between two samples. $P$ drives
   $\Delta s$ from the first sample to the second, so it drives at most
   $\Delta s/2$ between $t$ and one of them, the nearest
-  (Figure~\ref{fig:nearestsample}). By the same bound, every point of the
-  blade discs moves at most
-  $\frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\frac{\Delta s}2 = \frac h4$
-  between $t$ and that sample; in particular the centre of the blade, at
+  (Figure~\ref{fig:nearestsample}). Between $t$ and that sample, a point
+  $Q$ of the blade discs moves at most the length of its path,
+  $\int |v_Q|\,dt$, the integral now running from $t$ to the sample. The
+  speed bound $|v_Q| \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,|v|$ of
+  the first step holds at every moment, so
+  \[
+    \int |v_Q|\,dt
+    \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \int |v|\,dt
+    \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac{\Delta s}2
+    = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac h4\,
+      \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
+    = \frac h4 ,
+  \]
+  since $\int |v|\,dt$ is the distance $P$ drives from $t$ to the sample,
+  at most $\Delta s/2$, and $\Delta s/2 = \frac h4
+  \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}$ by the choice of $\Delta s$.
+  This is the computation of the previous step with $\Delta s/2$ in place
+  of $\Delta s$. In particular the centre of the blade, at
   $B$ at the moment $t$, is at some $B'$ at that sample, with
   $|B' - B| \le h/4$. If the blade covers $X$ at the moment $t$, $X$ is at
   most the blade radius $r$ from $B$, so

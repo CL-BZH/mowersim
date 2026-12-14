@@ -595,7 +595,11 @@ between two samples, less than a cell. An obstacle smaller than $h$ could slip
 between two points; for lawns this is not a limitation, since a tree trunk
 or a post is much larger than \SI{\cnum{hcm}}{\centi\metre}. A real robot also
 needs
-a safety margin for its localisation error; a later chapter will add it.
+a safety margin for its localisation error: the planner keeps the mower a
+margin $m$ away from the border (Section~\ref{sec:border}), and
+Section~\ref{sec:errors} measures how close to the border the mower
+comes for several sizes of the localisation error, which tells how large
+$m$ must be.
 
 
 \section{How short can a complete path be?}

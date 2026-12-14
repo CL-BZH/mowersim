@@ -1275,61 +1275,101 @@ $P$: each point of the mower moves on its own circle around $C$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.1, >=Stealth, font=\small]
     \def\R{\cnum{flRfour}}\def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
-    \coordinate (C) at (0,\R);
-    % the annulus swept by the blades, between rho_in and rho_out
-    \fill[green!15, even odd rule] (C) ++(-125:2.0036)
-      arc[start angle=-125, end angle=-15, radius=2.0036]
-      -- ($(C)+(-15:1.0656)$)
-      arc[start angle=-15, end angle=-125, radius=1.0656] -- cycle;
-    \draw[green!45!black, dashed] (C) ++(-125:1.0656)
-      arc[start angle=-125, end angle=-15, radius=1.0656];
-    \draw[green!45!black, densely dotted, thick] (C) ++(-125:2.0036)
-      arc[start angle=-125, end angle=-15, radius=2.0036];
-    % circles of the blade centres
-    \draw[blue!60!black, thin] (C) ++(-125:1.3156)
-      arc[start angle=-125, end angle=-15, radius=1.3156];
-    \draw[blue!60!black, thin] (C) ++(-125:1.7536)
-      arc[start angle=-125, end angle=-15, radius=1.7536];
-    % rear axle line, P, the deck
-    \draw[black!40] (0,-0.62) -- (0,\R+0.1);
-    \draw[thick] (0,-0.1) -- (0,0.1);
-    \fill (0,0) circle (0.02) node[left] {$P$};
-    \foreach \yy in {\y,-\y} {
-      \fill[white, opacity=0.6] (\d,\yy) circle (\r);
-      \draw[black!70] (\d,\yy) circle (\r);
-      \fill (\d,\yy) circle (0.018);
-    }
-    % the right triangle for rho_1
-    \draw[red!70!black] (C) -- (\d,\y) node[pos=0.6, right] {$\rho_1$};
-    \draw[red!70!black, densely dashed] (C) -- (\d,\R) -- (\d,\y);
-    \node[above, red!70!black] at (\d/2,\R) {$d$};
-    \node[right, red!70!black] at (\d,{(\R+\y)/2+0.15}) {$R - y_1$};
-    \draw[blue!60!black] (C) -- (\d,-\y);
-    \node[blue!60!black, left] at ($(C)!0.78!(\d,-\y)$) {$\rho_2$};
-    \fill (C) circle (0.025) node[left] {$C$};
-    \node[left] at (0,\R/2) {$R$};
-    % labels of the radii
-    \node[green!40!black, fill=white, inner sep=1pt] at ($(C)+(-118:1.0656)$)
-      {$\rho_{\mathrm{in}}$};
-    \node[green!40!black, fill=white, inner sep=1pt] at ($(C)+(-118:2.0036)$)
-      {$\rho_{\mathrm{out}}$};
+    \def\L{\cnum{mL}}\def\T{\cnum{mT}}
+    % what both drawings share: the annulus, the circles of the blade
+    % centres, the rear axle line, P, C and the blade discs
+    \def\base{%
+      \coordinate (C) at (0,\R);
+      \fill[green!15, even odd rule] (C) ++(-125:2.0036)
+        arc[start angle=-125, end angle=-15, radius=2.0036]
+        -- ($(C)+(-15:1.0656)$)
+        arc[start angle=-15, end angle=-125, radius=1.0656] -- cycle;
+      \draw[green!45!black, dashed] (C) ++(-125:1.0656)
+        arc[start angle=-125, end angle=-15, radius=1.0656];
+      \draw[green!45!black, densely dotted, thick] (C) ++(-125:2.0036)
+        arc[start angle=-125, end angle=-15, radius=2.0036];
+      \draw[blue!60!black, thin] (C) ++(-125:1.3156)
+        arc[start angle=-125, end angle=-15, radius=1.3156];
+      \draw[blue!60!black, thin] (C) ++(-125:1.7536)
+        arc[start angle=-125, end angle=-15, radius=1.7536];
+      \draw[black!40] (0,-0.62) -- (0,\R+0.1);
+      \foreach \yy in {\y,-\y} {
+        \fill[white, opacity=0.6] (\d,\yy) circle (\r);
+        \draw[black!70] (\d,\yy) circle (\r);
+        \fill (\d,\yy) circle (0.018);
+      }
+      \fill (C) circle (0.025) node[left] {$C$};
+      \node[green!40!black, fill=white, inner sep=1pt]
+        at ($(C)+(-118:1.0656)$) {$\rho_{\mathrm{in}}$};
+      \node[green!40!black, fill=white, inner sep=1pt]
+        at ($(C)+(-118:2.0036)$) {$\rho_{\mathrm{out}}$};}
+    % left: the turn with the axles and the wheels
+    \begin{scope}
+      \base
+      \draw[black!45] (-\cnum{mrear},-\cnum{mbody}/2)
+        rectangle (\L+\cnum{mfront},\cnum{mbody}/2);
+      \draw[thick] (0,-\T/2) -- (0,\T/2) (\L,-\T/2) -- (\L,\T/2);
+      \draw[thick] (0,0) -- (\L,0);
+      \foreach \yy in {\T/2,-\T/2}
+        \draw[fill=black!80] (-0.18,\yy-0.05) rectangle (0.18,\yy+0.05);
+      \pgfmathsetmacro{\dl}{atan(\L/(\R-\T/2))}
+      \pgfmathsetmacro{\dr}{atan(\L/(\R+\T/2))}
+      \draw[dashed] (C) -- (\L,\T/2) (C) -- (\L,-\T/2);
+      \begin{scope}[shift={(\L,\T/2)}, rotate=\dl]
+        \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
+      \end{scope}
+      \begin{scope}[shift={(\L,-\T/2)}, rotate=\dr]
+        \draw[fill=black!80] (-0.18,-0.05) rectangle (0.18,0.05);
+      \end{scope}
+      \draw[densely dotted] (\L,\T/2) -- ++(0.36,0)
+        (\L,-\T/2) -- ++(0.36,0);
+      \draw (\L,\T/2) ++(0.3,0) arc[start angle=0, end angle=\dl,
+        radius=0.3];
+      \draw (\L,-\T/2) ++(0.3,0) arc[start angle=0, end angle=\dr,
+        radius=0.3];
+      \node[font=\footnotesize] at ($(\L,\T/2)+(\dl/2:0.44)$)
+        {$\delta_\ell$};
+      \node[font=\footnotesize] at ($(\L,-\T/2)+(\dr/2:0.44)$)
+        {$\delta_r$};
+      \fill (0,0) circle (0.02) node[below left] {$P$};
+      \node at (-1.0,\R) {(a)};
+    \end{scope}
+    % right: the distances from C to the blade centres
+    \begin{scope}[xshift=3.45cm]
+      \base
+      \draw[thick] (0,-0.1) -- (0,0.1);
+      \fill (0,0) circle (0.02) node[left] {$P$};
+      \draw[red!70!black] (C) -- (\d,\y) node[pos=0.6, right] {$\rho_1$};
+      \draw[red!70!black, densely dashed] (C) -- (\d,\R) -- (\d,\y);
+      \node[above, red!70!black] at (\d/2,\R) {$d$};
+      \node[right, red!70!black] at (\d,{(\R+\y)/2+0.15}) {$R - y_1$};
+      \draw[blue!60!black] (C) -- (\d,-\y);
+      \node[blue!60!black, left] at ($(C)!0.78!(\d,-\y)$) {$\rho_2$};
+      \node[left] at (0,\R/2) {$R$};
+      \node at (-1.0,\R) {(b)};
+    \end{scope}
   \end{tikzpicture}
-  \caption{The circles of the blades at full lock to the left, to scale.
-    The mower is drawn at one moment of the turn, heading to the right, in
-    its own frame: $C$ is on the line of the rear axle (grey), straight
-    above $P$, and both blade centres are at $a = d$, so the segment that
-    joins them is parallel to the rear axle and to $CP$. It stays so during
-    the whole turn, since the mower turns as a rigid body about $C$ and $C$
-    stays on the line of its rear axle. The
+  \caption{The circles of the blades at full lock to the left, to scale,
+    with the mower at one moment of the turn, heading to the right, in its
+    own frame. $C$ is on the line of the rear axle (grey), straight above
+    $P$, and both blade centres are at $a = d$, so the segment that joins
+    them is parallel to the rear axle and to $CP$. It stays so during the
+    whole turn, since the mower turns as a rigid body about $C$ and $C$
+    stays on the line of its rear axle. (a) The mower in the turn: the
+    outline of the body (grey), the rear axle and its wheels, and the front
+    axle with the two front wheels, each perpendicular to its own line to
+    $C$ (dashed): the inner wheel turns by $\delta_\ell = \cnum{fldl}°$, the
+    outer one by $\delta_r = \cnum{fldr}°$ (Figure~\ref{fig:icr}). (b) The
     blade centres, at $(d, \pm y_1)$ in the mower frame, stay at the
     distances $\rho_1$ (inner blade) and $\rho_2$ (outer blade) from $C$
     and move on the blue circles; $\rho_1$ is the hypotenuse of the right
     triangle with legs $d$ and $R - y_1$ (red). Each blade disc sweeps the
     annulus $\rho_i \pm r$ about $C$; the two annuli overlap, and together
     the blades sweep the annulus (green) between $\rho_{\mathrm{in}} =
-    \rho_1 - r$ (dashed) and $\rho_{\mathrm{out}} = \rho_2 + r$ (dotted).}
+    \rho_1 - r$ (dashed) and $\rho_{\mathrm{out}} = \rho_2 + r$
+    (dotted).}
   \label{fig:bladecircles}
 \end{figure}
 

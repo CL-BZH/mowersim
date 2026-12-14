@@ -149,15 +149,21 @@ share only a point are not).
 
 The merge asks for more, that each be the only neighbour of the other:
 where a cell has two pieces above it, joining it to one of them would be an
-arbitrary choice, and the passes of the cell would end at the other. A
-merge fails exactly where a piece has two neighbours across the line: at a
-vertex, or at an edge of the border lying on the line, from which the cut
-line extends into the region on both sides (the edges that leave it are on
-one side of the line, and the region covers the other side near it). Such
-a place is a \emph{critical point} of the sweep: there the number of
-pieces on a horizontal line changes by one. With the one-to-one rule alone,
-every other cut line disappears in the merge (the next section adds a
-second rule). In
+arbitrary choice, and the passes of the cell would end at the other.
+
+When does a piece below a line have two neighbours above it? Along the
+line, its top side is one segment. Two pieces above touch it only if, at
+some point of that segment, the region above the line stops while the
+region below goes on: the boundary touches the line there from above. This
+happens at a vertex on the line whose two edges both go up, such as the
+lowest vertex of a hole (Figure~\ref{fig:criticalpoint}, b), or along an
+edge of the boundary lying on the line, with the region below it. The same
+holds upside down for a piece above with two neighbours below. Such a place
+is a \emph{critical point} of the sweep: there the number of segments in
+which a horizontal line meets the region changes. At every other vertex
+line, each piece has one neighbour across the line and is its only
+neighbour, so with the one-to-one rule alone all the other cut lines
+disappear in the merge (the next section adds a second rule). In
 Figure~\ref{fig:decomposition}, the eight pieces of the rectangle with a
 pond become four cells, and the cuts that remain go through the lowest
 and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).

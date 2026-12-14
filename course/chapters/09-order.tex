@@ -161,10 +161,11 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   the cell $i$ and not the cell $j$). It needs the times of $4 \times 4 = 16$
   transfers
   from the headland and $4 \times 3 \times 4^2 = 192$ between cells, and
-  the times of the $4 \times 4 = 16$ ways. Up to about ten cells the
-  recursion stays below a second; the transfer times it needs,
-  $4n + 16\,n(n-1)$ of them at a few hundredths of a second each, then take
-  longer than the recursion. Beyond, a greedy
+  the times of the $4 \times 4 = 16$ ways. In general the recursion needs
+  $k n$ transfer times from the headland and $k^2 n (n - 1)$ between cells.
+  Up to about ten cells the recursion stays below a second; the transfer
+  times, $4n + 16\,n(n-1)$ of them for $k = 4$ at a few hundredths of a
+  second each, then take longer than the recursion. Beyond, a greedy
   order improved by local moves, as for the passes in
   Chapter~\ref{ch:swaths}, would replace it.
 \end{example}
@@ -430,9 +431,11 @@ table below their numbers.
 \end{tabular}
 \end{center}
 
-The lower bound is the time to drive the bound $\ell_{\mathrm{mow}}$ of
-Theorem~\ref{thm:lowerbound} at mowing speed, with no turn, for the whole
-lawn (the plans cut only part of it, as the table shows).
+The lower bound is the time to drive the bound on $\ell_{\mathrm{mow}}$ of
+Theorem~\ref{thm:lowerbound}, $(A - a_K)/w_{\max}$ (the whole lawn, the
+blades engaged once), at mowing speed, with no turn. It is a bound for a
+plan that cuts the whole lawn; the plans cut only part of it, as the table
+shows, so for them it is only a reference.
 Figure~\ref{fig:breakdown} shows where the time goes.
 
 The order of the cells changes little, and the estimates of the transfers

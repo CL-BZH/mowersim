@@ -119,30 +119,40 @@ wide, a quarter of a cell, along the edge of the marked region.
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[c]{0.5\textwidth}
+  \begin{minipage}[c]{0.44\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.75, font=\small]
-    \fill[red!55] (0,1) -- (4.8,1) arc (90:-90:1) -- (0,-1) arc (270:90:1)
+  \begin{tikzpicture}[scale=1.2, font=\small, >=Stealth]
+    \def\d{1.6}
+    % swept between the two samples (band), then under the blade at a sample
+    \fill[red!55] (0,1) -- (\d,1) arc (90:-90:1) -- (0,-1) arc (270:90:1)
       -- cycle;
-    \foreach \x in {0,1.6,3.2,4.8}
-      \fill[green!35] (\x,0) circle (1);
-    \foreach \x in {0,1.6,3.2,4.8} {
-      \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+    \foreach \x in {0,\d} \fill[green!35] (\x,0) circle (1);
+    \foreach \x in {0,\d} {
+      \draw[blue!70!black, densely dashed, thick] (\x,0) circle (1);
       \fill[blue!70!black] (\x,0) circle (0.035);
     }
-    \draw[->, thick] (-0.3,-1.45) -- (5.1,-1.45)
-      node[right] {direction of travel};
-    \fill (2.4,0.9) circle (0.04);
-    \draw[<-] (2.42,0.94) -- (2.9,1.55) node[above] {$X$, missed};
-    \draw[|<->|] (0,-1.75) -- node[below] {$\leq h/2$} (1.6,-1.75);
+    \node[blue!70!black, below] at (0,0) {$t_k$};
+    \node[blue!70!black, below] at (\d,0) {$t_{k+1}$};
+    % a missed point X and its distance to the nearest disc
+    \coordinate (X) at (0.8,0.95);
+    \fill (X) circle (0.04);
+    \draw[<-] (0.86,0.98) -- (1.75,1.3) node[right] {$X$, missed};
+    \draw[thick] ($(0,0)!1/1.2531!(X)$) -- (X);
+    \draw[<-] ($(0,0)!1.12/1.2531!(X)$) -- (-0.2,1.3)
+      node[left] {$\le h/4$};
+    \draw[->, thick] (\d+1.15,0) -- (\d+1.9,0) node[above left=1pt and -2pt]
+      {travel};
+    \draw[|<->|] (0,-1.18) -- node[below] {$\le h/2$} (\d,-1.18);
   \end{tikzpicture}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.47\textwidth}
-  \caption{A blade disc driven to the right, seen at four successive
-    samples (dashed circles; the step, at most $h/2$ by claim~1, is
-    exaggerated). Green: under the blade at a sample, so marked. Red:
-    swept between two samples only, so missed, such as $X$. By claim~2
-    every red point is within $h/4$ of a dashed circle.}
+  \begin{minipage}[c]{0.54\textwidth}
+  \caption{A blade disc driven to the right, seen at two successive samples
+    $t_k$ and $t_{k+1}$ (dashed circles; the step, at most $h/2$ by
+    claim~1, is exaggerated). Green: under the blade at a sample, so
+    marked. Red: swept between the two samples only, so missed; with the
+    two blades, the notch between them loses grass in the same way. A
+    missed point such as $X$ is within $h/4$ of a dashed circle
+    (claim~2).}
   \label{fig:missed}
   \end{minipage}
 \end{figure}

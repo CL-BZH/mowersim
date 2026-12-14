@@ -981,7 +981,11 @@ versions:
   \item[Passes to the edge.]
     \leavevmode\\
     The passes run until the front of the mower reaches the border (less a
-    margin of \SI{\cnum{mgcm}}{\centi\metre}).
+    margin of \SI{\cnum{mgcm}}{\centi\metre}). The mower stays on the
+    lawn along the passes, but not in the turns: a turn takes the footprint
+    farther ahead than the mower standing at the end of the pass, and also
+    beyond the next pass (Figure~\ref{fig:turnroom}), so at every turn part
+    of the mower leaves the lawn.
   \item[Room for the turns.]
     \leavevmode\\
     The passes stop early enough for the whole turn, mower included, to stay

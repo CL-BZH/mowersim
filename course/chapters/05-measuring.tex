@@ -157,9 +157,17 @@ wide, a quarter of a cell, along the edge of the marked region.
   \end{minipage}
 \end{figure}
 
-A sample at the junction of two segments is stamped with the blades if
-either segment has them engaged, so the pose where the blades stop is
-stamped too, and the bound holds up to the end of every mowing run.
+\paragraph{Where the blades start and stop.} The simulator samples each
+segment of the trajectory separately: every $\Delta s$ or less, and always
+at the start of the segment, so the pose where two segments meet is a
+sample. When the blades are engaged on one of the two segments and not on
+the other (the flags $m_i$ of Definition~\ref{def:trajectory}), this pose
+is where the blades start or stop. The simulator marks the cells under the
+blades at this pose in both cases. If it did not, at the end of a mowing
+run the last sample marked could be up to $\Delta s$ before the pose where
+the blades stop, and the grass in between would be missed. With this pose
+marked, the bound of Proposition~\ref{prop:step} holds up to the very end
+of every mowing run, as it does from its start.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}

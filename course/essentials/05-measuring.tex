@@ -25,8 +25,9 @@ some moment when the blades are engaged, and \emph{cut twice} if it is
 cut, then left (no blade disc over it), then cut again. On the raster, a
 lawn cell is cut when its centre is cut; the \emph{cut area}
 $A_{\mathrm{cut}}$ is the number of cut lawn cells times $h^2$, and the
-\emph{coverage} is $A_{\mathrm{cut}}/A$, with $A$ the number of lawn cells
-times $h^2$. Two successive times under a blade belong to the same pass unless
+\emph{coverage} is $A_{\mathrm{cut}}/A_{\mathrm{raster}}$, with
+$A_{\mathrm{raster}}$ the number of lawn cells times $h^2$. Two successive
+times under a blade belong to the same pass unless
 the mower has driven more than $g=2r+g_0$ between them: the length
 $2r$ of a blade disc in the direction of travel plus a safety margin $g_0$
 ($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses
@@ -92,12 +93,11 @@ the smallest and largest distances from the centre of rotation to $K$;
 $\weff(0)=w$), and $w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
 trajectory
 whose blades are engaged $n$ times, and whose point $P$ drives
-$\ell_{\mathrm{mow}}$ with them engaged, cuts at most
-$\sum_{i=1}^n k_i+w_{\max}\,\ell_{\mathrm{mow}}\le
+$\ell_{\mathrm{mow}}$ with them engaged, cuts a set of points of area at
+most $\sum_{i=1}^n k_i+w_{\max}\,\ell_{\mathrm{mow}}\le
 n\,a_K+w_{\max}\,\ell_{\mathrm{mow}}$, where $k_i\le a_K$ is the area of
 the lawn that $K$ covers at the $i$-th engagement and had not covered
-before. So cutting a whole lawn of area
-$A$ needs
+before. So cutting every point of a lawn of (exact) area $A$ needs
 \[
   \ell_{\mathrm{mow}}\ge\frac{A-n\,a_K}{w_{\max}}.
 \]

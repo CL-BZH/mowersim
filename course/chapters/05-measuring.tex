@@ -84,9 +84,11 @@ turns reverse with the blades off unless asked otherwise.
   $h$), a lawn cell, a cell whose centre is in the lawn, is cut if its
   centre is cut. The \emph{cut area} $A_{\mathrm{cut}}$ is the number of
   cut lawn cells, each counted once however often it is cut, times the
-  area $h^2$ of a cell; the area of the lawn $A$ is the number of lawn
-  cells times $h^2$. The \emph{coverage} is $A_{\mathrm{cut}}/A$: the
-  fraction of the lawn that is cut, a number between $0$ and $1$, usually
+  area $h^2$ of a cell. The \emph{coverage} is
+  $A_{\mathrm{cut}}/A_{\mathrm{raster}}$, where $A_{\mathrm{raster}}$ is the
+  raster area of the lawn, the number of lawn cells times $h^2$
+  (Definition~\ref{def:raster}): the fraction of the lawn that is cut, a number
+  between $0$ and $1$, usually
   given as a percentage.
 \end{definition}
 
@@ -627,14 +629,17 @@ length of any path that cuts the whole lawn.
   the largest area swept per metre (Proposition~\ref{prop:weff}). A
   drivable trajectory whose blades are engaged $n$ times, and whose
   reference point $P$ drives a distance $\ell_{\mathrm{mow}}$ while they
-  are engaged, cuts an area of at most
+  are engaged, cuts a set of points (Definition~\ref{def:cut}) of area at
+  most
   \[
     \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
     \;\le\; n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
   where $k_i \le a_K$ is the area of the lawn that $K$ covers at the $i$-th
   engagement and had not covered before with the blades engaged.
-  Consequently, a trajectory that cuts the whole lawn, of area $A$, satisfies
+  Consequently, a trajectory that cuts every point of the lawn $\Omega$,
+  of area $A$ (the exact area, as in Theorem~\ref{thm:rastererror}),
+  satisfies
   \[
     \ell_{\mathrm{mow}} \;\ge\; \frac{A - n\,a_K}{w_{\max}}
   \]
@@ -882,8 +887,10 @@ is known before any path is planned.
 
 By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
 w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$, up to the error of the
-raster (the theorem bounds the area of the points cut, $A_{\mathrm{cut}}$
-counts cells); and $\eta \ge 0$. Only
+raster: the theorem bounds the exact area of the set of points cut, while
+$A_{\mathrm{cut}}$ counts the cut cells (Definition~\ref{def:cut}), and
+the two differ as $A_{\mathrm{raster}}$ and $A$ do in
+Theorem~\ref{thm:rastererror}. And $\eta \ge 0$. Only
 the area that $K$ covers \emph{for the first time} at an engagement is
 credited: engaging the blades over grass already covered, or engaging and
 disengaging them without moving, earns nothing and costs nothing, since
@@ -909,7 +916,7 @@ $\eta = 0$.
 The efficiency uses the cut area $A_{\mathrm{cut}}$, not the area $A$ of
 the lawn, so it says nothing about how much of the lawn is cut: it only
 compares the distance driven with the area that this distance cut. A plan
-is judged on both its coverage $A_{\mathrm{cut}}/A$
+is judged on both its coverage $A_{\mathrm{cut}}/A_{\mathrm{raster}}$
 (Definition~\ref{def:cut}) and its efficiency $\eta$, because each one alone
 can be good for a useless
 plan. One straight pass of \SI{\cnum{onepassl}}{\metre} along the middle of

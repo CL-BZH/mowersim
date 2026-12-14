@@ -965,8 +965,12 @@ causes.
 \label{sec:experiment}
 
 To exercise the simulator, the code has a deliberately naive trajectory
-(\code{mowersim/demo.py}, not a planner): parallel passes along the length of
-the lawn, $w - o = \cnum{mw} - \cnum{om} = \SI{\cnum{sp}}{\metre}$ apart (the
+(\code{mowersim/demo.py}, not a planner), run here with the default mower
+(Section~\ref{sec:deck}) on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
+rectangle, with cells of side $h = \SI{\cnum{hcm}}{\centi\metre}$: all the
+numbers of this section are for that case. The trajectory is made of
+parallel passes along the length of the lawn, $w - o = \cnum{mw} - \cnum{om} =
+\SI{\cnum{sp}}{\metre}$ apart (the
 cutting width $w$ minus an overlap $o = \SI{\cnum{ocm}}{\centi\metre}$),
 joined by the fastest
 Reeds--Shepp turn of

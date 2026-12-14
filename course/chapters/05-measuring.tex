@@ -666,20 +666,121 @@ length of any path that cuts the whole lawn.
 \end{figure}
 
 \begin{proof}
-  Follow the area swept by the deck hull $K$, which contains everything the
-  blades cut. When the blades are engaged, $K$ covers at once an area $a_K$
-  (less if part of it was already covered or is off the lawn). While they
-  stay engaged and $P$ advances by $ds$ on a segment of curvature $\kappa$,
-  the area swept grows by at most $\weff(\kappa)\,ds \le w_{\max}\,ds$
-  (Proposition~\ref{prop:weff}). Its proof holds in reverse too: the arc of
-  $K$ on each circle about $C$ then slides the other way, and the new piece,
-  still of length $\rho\,d\theta$, is at its other end. The bound is on
-  what $K$ covers in each step beyond where it was just before, so it adds
-  up over segments of different curvatures and directions. At a cusp the
-  mower stops and cuts nothing new. Adding over the $n$ engagements and over
-  the segments
-  gives the first inequality. If the whole lawn is cut, $A \le n\,a_K +
-  w_{\max}\,\ell_{\mathrm{mow}}$, which is the second.
+  The proof follows the region that the deck hull $K$ covers, step by step
+  (Figure~\ref{fig:sweptproof}). Write $K(t)$ for the position of $K$ at
+  the moment $t$, and $S(t)$ for the set of the points of the lawn that
+  $K$ has covered, up to the moment $t$, while the blades were engaged.
+  The blade discs lie in $K$, so everything the blades cut up to the
+  moment $t$ lies in $S(t)$. Write $|S(t)|$ for its area. It starts at
+  $0$, and it changes only while the blades are engaged.
+
+\begin{figure}[H]
+  \centering
+  \def\hull{(-0.25,-0.235) -- (-0.25,0.235) arc[start angle=180,
+    end angle=0, radius=0.25] -- (0.25,-0.235) arc[start angle=0,
+    end angle=-180, radius=0.25] -- cycle}
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    % (a) one run: straight, then a left arc of radius 1.43 (P), deck
+    % centre 0.55 ahead of P
+    \foreach \x in {0,0.05,...,2.0}
+      \fill[green!30] [shift={(\x+0.55,0)}] \hull;
+    \foreach \a in {0,2,...,90}
+      \fill[green!30] [shift={({2+1.43*sin(\a)},{1.43-1.43*cos(\a)})},
+        rotate=\a, shift={(0.55,0)}] \hull;
+    \fill[orange!60] [shift={(0.55,0)}] \hull;
+    \draw[thick, dashed] [shift={(3.43,1.43)}, rotate=90,
+      shift={(0.55,0)}] \hull;
+    \draw[blue!70!black, thick] (0,0) -- (2,0) arc[start angle=-90,
+      end angle=0, radius=1.43];
+    \draw[->, blue!70!black, thick] (3.43,1.3) -- (3.43,1.45);
+    \fill[blue!70!black] (0,0) circle (0.04) node[left] {$P$};
+    \node[font=\footnotesize] at (0.55,0.25) {$a_K$};
+    \node[font=\footnotesize] at (1.5,-0.75) {$\le w$ per metre};
+    \node[font=\footnotesize, align=left, anchor=west] at (3.95,0.6)
+      {$\le \weff(\kappa)$\\ per metre};
+    \node[font=\footnotesize, anchor=west] at (3.95,1.98) {$K(T)$};
+    \node at (1.2,2.3) {(a)};
+    % (b) one step, straight ahead, enlarged
+    \begin{scope}[shift={(8.6,0.8)}, scale=1.6]
+      \fill[green!30] (-1.3,-0.485) rectangle (0,0.485);
+      \fill[green!30] \hull;
+      \fill[green!30] (-1.3,0.3) rectangle (1.1,0.8);
+      \node[font=\footnotesize, anchor=west] at (-1.3,0.62)
+        {an earlier pass};
+      \node[font=\footnotesize] at (-1.0,-0.2) {$S(t)$};
+      \begin{scope}
+        \clip[shift={(0.3,0)}] \hull;
+        \fill[red!55, even odd rule] (-2,-2) rectangle (2,2) \hull;
+        \fill[green!50!black] (-1.3,0.3) rectangle (1.1,0.8);
+        \fill[green!30] \hull;
+      \end{scope}
+      \draw[thick, dashed] \hull;
+      \draw[thick] [shift={(0.3,0)}] \hull;
+      \fill[blue!70!black] (-0.55,0) circle (0.025) node[below] {$P$};
+      \draw[->, blue!70!black] (-0.55,0) -- node[above] {$|ds|$}
+        (-0.25,0);
+      \draw[thin] (-0.12,-0.62) -- (-0.12,-0.4);
+      \node[font=\footnotesize, anchor=north] at (-0.12,-0.6) {$K(t)$};
+      \draw[thin] (0.62,-0.3) -- (0.75,-0.45)
+        node[font=\footnotesize, anchor=north west] {$K(t{+}dt)$};
+      \node at (-1.15,1.0) {(b)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The proof of Theorem~\ref{thm:lowerbound}. (a) One run of the
+    blades: at the engagement $K$ covers $a_K$ (orange); then $S$ (green),
+    the region $K$ has covered, grows by at most $w$ per metre straight
+    ahead and $\weff(\kappa)$ per metre on an arc; dashed: $K$ at the end
+    $T$. (b) One step, enlarged: $K$ moves from $K(t)$ (dashed) to
+    $K(t + dt)$ (solid). $S(t)$ contains $K(t)$, so $S$ can only gain
+    points of the red crescent, outside $K(t)$, of area $w\,|ds|$ straight
+    ahead ($\weff(\kappa)\,|ds|$ on an arc). Where the crescent is over an
+    earlier pass (dark green), it is already in $S(t)$ and adds nothing:
+    hence ``at most''.}
+  \label{fig:sweptproof}
+\end{figure}
+
+
+  \emph{Each engagement.} When the blades are engaged at the moment $t$,
+  $S$ gains the points of $K(t)$ that it did not have yet, an area at most
+  $|K(t)| = a_K$ (less if part of it was covered before or is off the
+  lawn).
+
+  \emph{Each step with the blades engaged.} Let $P$ drive from the moment
+  $t$ to $t + dt$ on a segment of curvature $\kappa$, travelling the
+  distance $|ds|$. The points that $S$ gains are those that $K$ covers
+  during the step and that are not already in $S(t)$. Since $K(t)$ is
+  contained in $S(t)$ (the blades are engaged at the moment $t$), these
+  points are among those that $K$ covers during the step and that are not
+  in $K(t)$:
+  \[
+    |S(t + dt)| - |S(t)|
+    \le \text{area covered by $K$ during the step, outside $K(t)$} .
+  \]
+  Forward, Proposition~\ref{prop:weff} bounds the right-hand side by
+  $\weff(\kappa)\,|ds|$: on each circle about the centre of rotation $C$
+  the arc of $K$ slides by $\rho\,d\theta$, and the new piece is in front
+  of it. In reverse, the arc slides the other way and the new piece, of the
+  same length $\rho\,|d\theta|$, is at its other end, so the same
+  computation gives the same bound. Straight ahead, the bound is
+  $w\,|ds| = \weff(0)\,|ds|$. The trajectory is drivable, so
+  $|\kappa| \le \kmax$, and by the definition of $w_{\max}$,
+  \[
+    |S(t + dt)| - |S(t)| \le \weff(\kappa)\,|ds| \le w_{\max}\,|ds| .
+  \]
+  At a cusp the mower stops ($ds = 0$) and $S$ gains nothing.
+
+  \emph{Adding up.} The bound of each step uses only $K(t) \subset S(t)$,
+  whatever the curvature and the direction of the step before, so the
+  steps add up. Summing over the $n$ engagements and integrating over the
+  parts of the trajectory with the blades engaged, along which
+  $\int |ds| = \ell_{\mathrm{mow}}$, the area at the end $T$ satisfies
+  \[
+    |S(T)| \le n\,a_K + \int w_{\max}\,|ds|
+    = n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} .
+  \]
+  The area cut lies in $S(T)$, which gives the first inequality. If the
+  whole lawn is cut, $A \le |S(T)| \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}}$;
+  subtracting $n\,a_K$ and dividing by $w_{\max} > 0$ gives the second.
 \end{proof}
 
 \begin{example}{The rectangle}{boundrect}

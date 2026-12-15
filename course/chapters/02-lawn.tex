@@ -309,23 +309,38 @@ the area to mow is simply the sum of all signed areas:
 \end{figure}
 
 \begin{proof}
-  By the Jordan curve theorem (stated below), the curve $P$ separates the
-  plane into two regions, the inside (bounded) and the outside (unbounded),
-  and is the boundary of both. Near a point of an edge that is not a vertex,
-  a small disc is cut by the edge into two half-discs, each in one region
-  (it does not meet the curve elsewhere); since every point of the curve can
-  be approached from both regions, the two half-discs are in different
-  regions: the two sides of an edge lie in different regions. The ray
-  passes through no vertex, so it cannot run along an edge (it would reach
-  the ends of that edge, which are vertices): it meets each of the $n$ edges
-  in at most one point, where it passes from one side of the edge to the
-  other. So it meets the curve finitely many times. Walk along the ray
-  from $q$ outwards. Each time it crosses an edge (and not at a vertex), it
-  passes from one region to the other; between two crossings it stays in the
-  same region. Far enough, the ray is outside $P$, since $P$ is bounded. So it
-  ends outside after an even number of switches if it started outside, and
-  after an odd number if it started inside: $q$ is inside if and only if the
-  number of crossings is odd.
+  Parametrise the ray as $r(\tau) = q + \tau\,\bm e$, $\tau \ge 0$, with
+  $|\bm e| = 1$. By the Jordan curve theorem (stated below), $\R^2
+  \setminus P$ has two connected components, the inside $I$ (bounded) and
+  the outside $E$ (unbounded), and $P$ is the boundary of each.
+
+  \emph{The crossings are finitely many and transversal.} The ray passes
+  through no vertex, so it cannot contain a whole edge (it would contain
+  its two ends); hence it meets each of the $n$ edges in at most one point,
+  not a vertex. Let $0 < \tau_1 < \dots < \tau_k$ be the parameters of
+  these points (none is $0$, since $q \notin P$).
+
+  \emph{Each crossing switches the component.} Let $X = r(\tau_j)$, on the
+  edge $e$ and not a vertex. A small enough open disc $B$ about $X$ meets
+  $P$ only in $e$, and $e$ cuts it into two open half-discs $B^+$ and $B^-$,
+  each connected and disjoint from $P$, hence each in one component. They
+  are in different components: otherwise $B \setminus e$ would lie in one
+  component, say $I$, and the points of $e \cap B$ would not be in the
+  boundary of $E$, contradicting the Jordan curve theorem. The ray is not
+  along $e$, so for small $\epsilon > 0$, $r(\tau_j - \epsilon)$ and
+  $r(\tau_j + \epsilon)$ are in different half-discs.
+
+  \emph{Between crossings, no change.} On each interval $(\tau_j,
+  \tau_{j+1})$, and on $[0, \tau_1)$ and $(\tau_k, \infty)$, the ray does
+  not meet $P$; an interval is connected, so its image lies in one
+  component. $P$ is bounded: it lies in a disc $D$ of radius $\rho$ about
+  $q$. The set $\R^2 \setminus D$ is connected, unbounded and disjoint from
+  $P$, so it lies in $E$; for $\tau > \rho$, $r(\tau) \notin D$, so
+  $r(\tau) \in E$.
+
+  Hence the component of $r(\tau)$ changes exactly $k$ times as $\tau$ goes
+  from $0$ to $\infty$, ending in $E$: $q \in E$ if $k$ is even and $q \in
+  I$ if $k$ is odd.
 \end{proof}
 
 A point is on the lawn if it is inside the border, and neither inside nor

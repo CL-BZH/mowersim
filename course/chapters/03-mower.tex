@@ -1711,7 +1711,8 @@ not only on average.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
+  \begin{tabular}{@{}c@{\hspace{0.8cm}}c@{}}
+  \begin{tikzpicture}[scale=4, >=Stealth, font=\small, baseline=(Pb)]
     \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
     \def\R{\cnum{flRtwo}}\def\a{14}
     \def\rr{1.48}
@@ -1742,8 +1743,21 @@ not only on average.
         arc[start angle=-75, end angle=-30, radius=\rr];
     \end{scope}
     \draw[densely dotted] (C) -- node[right] {$\rho$} ++(-60:\rr);
+    % the new arc has the length rho d theta
+    \draw[black!60, thin] ($(C)+(-50:\rr)$) -- ($(C)+(-37:1.74)$)
+      node[right, green!50!black, inner sep=1pt] {$\rho\,d\theta$};
     \fill (C) circle (0.02) node[above] {$C$};
-    \draw[densely dotted] (C) -- (0,0) (C) -- ++(-90+\a:\R);
+    \draw[densely dotted] (C) -- node[left, pos=0.3] {$R$} (0,0)
+      (C) -- ++(-90+\a:\R);
+    % the circles of radii rho_in and rho_out, which K touches
+    \pgfmathsetmacro{\rin}{sqrt(\d*\d+(\R-\y)*(\R-\y))-\r}
+    \pgfmathsetmacro{\rout}{sqrt(\d*\d+(\R+\y)*(\R+\y))+\r}
+    \draw[black!60, densely dotted] (C) ++(-96:\rin)
+      node[left, inner sep=1pt] {$\rho_{\mathrm{in}}$}
+      arc[start angle=-96, end angle=-50, radius=\rin];
+    \draw[black!60, densely dotted] (C) ++(-82:\rout)
+      arc[start angle=-82, end angle=-50, radius=\rout]
+      node[right, inner sep=1pt] {$\rho_{\mathrm{out}}$};
     \draw[->] ($(C)+(-90:0.8)$) arc[start angle=-90, end angle=-90+\a,
       radius=0.8];
     \node[left] at ($(C)+(-91:0.82)$) {$d\theta$};
@@ -1751,16 +1765,59 @@ not only on average.
     \fill[rotate around={\a:(C)}] (0,0) circle (0.015);
     \draw[thick] (0,-0.1) -- (0,0.1);
     \fill (0,0) circle (0.015) node[left] {$P$};
+    \coordinate (Pb) at (0,-0.75);
   \end{tikzpicture}
-  \caption{The deck hull $K$ before (dashed,
-    grey) and after (solid) the mower turns by a small angle $d\theta$
-    about $C$, drawn with $d\theta = 14°$. On a circle of radius $\rho$
-    about $C$, the arc under the deck (blue) slides forward by
-    $\rho\,d\theta$: only the piece in front of it (dark green) comes under
-    the deck for the first time. All these pieces together form the region
-    covered for the first time (light green), of area
+  &
+  \begin{tikzpicture}[scale=4, >=Stealth, font=\small, baseline=(Sb)]
+    % deck hull of the default mower in the frame (xi, eta), d = 0
+    \def\y{\cnum{my}}\def\r{\cnum{mr}}\def\ds{0.2}\def\e{0.33}
+    \def\hull{(-\r,-\y) -- (-\r,\y) arc[start angle=180, end angle=0,
+      radius=\r] -- (\r,-\y) arc[start angle=0, end angle=-180,
+      radius=\r] -- cycle}
+    % before (grey), after (solid), first-time region (light green)
+    \fill[black!15] \hull;
+    \begin{scope}
+      \clip[xshift=\ds cm] \hull;
+      \fill[green!35, xshift=\ds cm] \hull;
+      \fill[black!15] \hull;
+    \end{scope}
+    \draw[dashed] \hull;
+    \draw[thick, xshift=\ds cm] \hull;
+    % one line eta = const: in K before (blue), new piece (dark green)
+    \pgfmathsetmacro{\xo}{sqrt(\r*\r-(\e-\y)*(\e-\y))}
+    \draw[black!50] (-0.45,\e) -- (0.75,\e);
+    \draw[line width=2pt, blue!70!black] (-\xo,\e) -- (\xo,\e);
+    \draw[line width=2pt, green!50!black] (\xo,\e) -- (\xo+\ds,\e);
+    \draw[black!50, densely dotted] (\xo,\e) -- (\xo,0.58)
+      (\xo+\ds,\e) -- (\xo+\ds,0.58);
+    \draw[<->, green!50!black] (\xo,0.56) -- node[above] {$|ds|$}
+      (\xo+\ds,0.56);
+    \node[below left, inner sep=1pt] at (-\xo-0.02,\e) {$\xi_0$};
+    \node[below right, inner sep=1pt] at (\xo+0.015,\e) {$\xi_1$};
+    % width across the direction of travel
+    \draw[<->] (0.62,{-\y-\r}) -- node[right] {$w$} (0.62,{\y+\r});
+    \draw[densely dotted] (0.5,{-\y-\r}) -- (0.66,{-\y-\r})
+      (0.5,{\y+\r}) -- (0.66,{\y+\r});
+    \coordinate (Sb) at (0,-0.75);
+    % axes of the frame
+    \draw[->] (-0.6,-0.62) -- (-0.25,-0.62) node[right] {$\xi$};
+    \draw[->] (-0.6,-0.62) -- (-0.6,-0.3) node[above] {$\eta$};
+  \end{tikzpicture}
+  \\ (a) & (b)
+  \end{tabular}
+  \caption{(a) In a turn by $d\theta$ about $C$ (drawn with $d\theta =
+    14°$): the deck hull $K$ before (dashed, grey) and after (solid). On the
+    circle of radius $\rho$, the arc under the deck (blue) slides forward by
+    $\rho\,d\theta$, and only the piece in front of it (dark green), of length
+    $\rho\,d\theta$, is new.
+    All these pieces form the new region (light green), between the circles
+    of radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ (dotted), of area
     $\frac12(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)\,d\theta$, while
-    $P$, the middle of the rear axle (black), travels $R\,d\theta$.}
+    $P$ travels $R\,d\theta$. (b) Straight ahead, $K$ advances by $|ds|$
+    along $\xi$: a line $\eta = \text{const}$ meets $K$ in $[\xi_0, \xi_1]$
+    (blue) and gains the piece of length $|ds|$ (dark green). These lines
+    fill a band of width $w$, so the new region has area at most
+    $w\,|ds|$. Both drawn for the default deck.}
   \label{fig:sliding}
 \end{figure}
 
@@ -1831,9 +1888,8 @@ not only on average.
   on the line are those with $\xi_1 < \xi \le \xi_1 + ds$ ($\xi_0 + ds \le
   \xi < \xi_0$ in reverse), of length $|ds|$, so the new area is at most
   $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
-  $w\,|ds|$.
+  $w\,|ds|$ (Figure~\ref{fig:sliding}, b).
 \end{proof}
-
 The proposition bounds what $K$ covers, not what the blades cut at each
 instant. Since the blades lie in $K$, all the grass they cut from the
 moment they are engaged lies in the area that $K$ has covered since then:
@@ -1946,6 +2002,19 @@ from the shape of the deck.
   This is~(ii).
 \end{proof}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figures/effective_width}
+  \caption{Area swept by the blades per metre driven by the middle of the
+    rear axle, as a function of the curvature, for the default mower. It
+    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
+    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
+    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
+    ahead of the rear axle, so the middle of the band it sweeps is farther
+    from $C$ than $P$ is, and moves faster.}
+  \label{fig:weff}
+\end{figure}
+
 For the default deck, $y_1 = -y_2 = \SI{\cnum{my}}{\metre}$ and
 $\Rmin = \SI{\cnum{flRtwo}}{\metre}$, so the proposition applies at every
 curvature
@@ -1966,19 +2035,6 @@ Chapter~\ref{ch:measuring} uses it.
   which is more than the cutting width $w = \SI{\cnum{mw}}{\metre}$
   (Figure~\ref{fig:weff}).
 \end{example}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{figures/effective_width}
-  \caption{Area swept by the blades per metre driven by the middle of the
-    rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
-    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
-    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
-    ahead of the rear axle, so the middle of the band it sweeps is farther
-    from $C$ than $P$ is, and moves faster.}
-  \label{fig:weff}
-\end{figure}
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
   For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and
@@ -2164,20 +2220,15 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[red!75!black] (b1) -- (5.4-1.8,-0.6+2.4) (b2) -- (5.4-1.8,-0.6-1.8);
   \end{tikzpicture}
   \caption{The points of Proposition~\ref{prop:discgaps}, at full lock to the
-    left. (a) The centres $U_1$ and $U_2$ of the inner and outer blades, and the
-    point $G$ of the inner disc farthest from $C$, at the distance
-    $\rho_1 + r$ on the line from $C$ through $U_1$ (blue); the grey arc is
-    the circle about $C$ through $G$. (b) The small red box of (a),
-    enlarged 40 times. $I$ is the front corner of the notch, where the
-    edges of the two discs cross; the darker green is their overlap. $G$
-    is \SI{\cnum{gGI}}{\centi\metre} in front of $I$, on the edge of the
-    inner disc, outside the outer disc. The circles about $C$ through $I$
-    (dashed) and through $G$ (dotted) are \SI{\cnum{gband}}{\milli\metre}
-    apart. Each circle
-    between them leaves the outer disc, crosses the notch, and meets the
-    inner disc again near $G$: the gaps are the thin sliver (red) between
-    the two discs and the dotted circle, \SI{\cnum{glong}}{\centi\metre}
-    long and at most \SI{\cnum{gband}}{\milli\metre} wide.}
+    left. (a) $U_1$, $U_2$, and $G$ on the line from $C$ through $U_1$
+    (blue), at the distance $\rho_1 + r$; the grey arc is the circle about
+    $C$ through $G$. (b) The small red box of (a), enlarged 40 times; the
+    darker green is the overlap of the discs. $G$ is
+    \SI{\cnum{gGI}}{\centi\metre} in front of $I$, outside the outer disc.
+    The circles about $C$ through $I$ (dashed) and $G$ (dotted) are
+    \SI{\cnum{gband}}{\milli\metre} apart; each circle between them has a
+    gap, in the thin red sliver, \SI{\cnum{glong}}{\centi\metre} long and
+    at most \SI{\cnum{gband}}{\milli\metre} wide.}
   \label{fig:gappoints}
 \end{figure}
 
@@ -2442,8 +2493,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   front notch (Figure~\ref{fig:gapbands}).
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.4, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
     \coordinate (C) at (-3.500,1.500);
     \begin{scope}
       \clip (-3.8,-1.95) rectangle (1.7,2.05);
@@ -2496,17 +2548,18 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[black!60, very thin] (0.75,-0.9) -- (1.35,-1.0)
       node[right, font=\footnotesize, inner sep=1.5pt, text=black] {outer disc};
   \end{tikzpicture}
-  \caption{The circles about $C$ that have a gap, drawn schematically with
-    discs that overlap more than the blades do, and $C$ up and to the left,
-    as in a left turn. The distances from $C$ to
-    the overlap (darker green) fill the interval $[m, M]$ (grey band): $m$
-    and $M$ are reached at the two black dots. The circles that meet both
-    discs go from $\rho_2 - r$, which touches the outer disc at its point
-    nearest to $C$, to $\rho_1 + r$, which touches the inner disc at its
-    point $G$ farthest from $C$ (blue dots). Those that meet both discs but
-    not the overlap (red bands) pass it on the side of $C$, through the back
-    notch, or on the far side, through the front notch.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{The circles about $C$ with a gap, drawn schematically, with
+    discs that overlap more than the blades do and $C$ up and to the left,
+    as in a left turn. The distances from $C$ to the overlap (darker green)
+    fill $[m, M]$ (grey band), reached at the two black dots. The circles
+    that meet both discs go from $\rho_2 - r$ to $\rho_1 + r$ (blue dots,
+    the second at $G$). Those that meet both discs but not the overlap (red
+    bands) pass on the side of $C$, through the back notch, or on the far
+    side, through the front notch.}
   \label{fig:gapbands}
+  \end{minipage}
 \end{figure}
 
   To find $M$, we look for the point of the overlap farthest from $C$, in

@@ -1419,13 +1419,19 @@ $P$: each point of the mower moves on its own circle around $C$
   $|\bv_Q| = |\omega|\,\rho$. Since $|\bv_P| = |\omega| R$, the ratio of
   the speeds is $\rho/R$.
 
-  \emph{One blade.} By the first part, the blade centre $U_i$ stays at the
-  constant distance $\rho_i$ from $C$; its disc is $D(U_i) = \{X : |X -
-  U_i| \le r\}$. In a full turn, the heading changes by $2\pi$ and the
+  \emph{One blade.} From here on we work on the lawn, where $C$ is fixed:
+  $X$ denotes a point of the plane of the lawn, fixed on the lawn (not
+  carried by the mower). By the first part, the blade centre $U_i$ stays
+  at the constant distance $\rho_i$ from $C$. When $U_i$ is at a given
+  position, the blade covers its disc $D(U_i) = \{X : |X - U_i| \le
+  r\}$. In a full turn, the heading changes by $2\pi$ and the
   mower turns by $2\pi$ about $C$, $U_i$ with it. The polar angle of $U_i$
   about $C$ thus runs through an interval of length $2\pi$, so $U_i$ takes
-  every position on the circle $\{Y : |Y - C| = \rho_i\}$. Let
-  $A_i = \{X : \rho_i - r \le |X - C| \le \rho_i + r\}$.
+  every position on the circle $\{Y : |Y - C| = \rho_i\}$. Let $A_i = \{X :
+  \rho_i - r \le |X - C| \le \rho_i + r\}$. The blade
+  sweeps the points $X$ of the lawn that are in $D(U_i)$ for at least one
+  position of $U_i$ during the turn; we show that these are exactly the
+  points of $A_i$.
   \begin{itemize}
     \item If $X \in D(U_i)$ for some position of $U_i$, then by the
       triangle inequality $|X - C| \le |X - U_i| + |U_i - C| \le r +

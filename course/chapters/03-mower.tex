@@ -1805,18 +1805,17 @@ not only on average.
   \end{tikzpicture}
   \\ (a) & (b)
   \end{tabular*}
-  \caption{(a) In a turn by $d\theta$ about $C$ (drawn with $d\theta =
-    14°$): the deck hull $K$ before (dashed, grey) and after (solid). On the
-    circle of radius $\rho$, the arc under the deck (blue) slides forward by
-    $\rho\,d\theta$, and only the piece in front of it (dark green), of length
-    $\rho\,d\theta$, is new.
-    All these pieces form the new region (light green), between the circles
-    of radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ (dotted), of area
-    $\frac12(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)\,d\theta$, while
-    $P$ travels $R\,d\theta$. (b) Straight ahead, $K$ advances by $|ds|$
-    along $\xi$: a line $\eta = \text{const}$ meets $K$ in $[\xi_0, \xi_1]$
-    (blue) and gains the piece of length $|ds|$ (dark green). These lines
-    fill a band of width $w$, so the new region has area at most
+  \caption{(a) A turn by $d\theta$ about $C$ (drawn with $d\theta = 14°$):
+    $K$ before (dashed, grey) and after (solid). On the circle of radius
+    $\rho$, the arc under the deck (blue) slides by $\rho\,d\theta$; only
+    the piece in front of it (dark green), of length $\rho\,d\theta$, is
+    new. These pieces form the new region (light green), between the
+    circles of radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$
+    (dotted), of area $\frac12(\rho_{\mathrm{out}}^2 -
+    \rho_{\mathrm{in}}^2)\,d\theta$, while $P$ travels $R\,d\theta$.
+    (b) Straight ahead, $K$ advances by $|ds|$: on a line $\eta =
+    \text{const}$, the new piece (dark green) is at most $|ds|$ long, and
+    the new region (light green), across the width $w$, has area at most
     $w\,|ds|$. Both drawn for the default deck.}
   \label{fig:sliding}
 \end{figure}
@@ -1884,9 +1883,14 @@ not only on average.
   these lines meet $K$ for $\eta$ in an interval of length $w$: the blade
   discs, and so $K$, reach from $\min_i y_i - r$ to $\max_i y_i + r$
   across the direction of travel, and this is the cutting width $w$. When $K$
-  advances by $ds$, the new points
-  on the line are those with $\xi_1 < \xi \le \xi_1 + ds$ ($\xi_0 + ds \le
-  \xi < \xi_0$ in reverse), of length $|ds|$, so the new area is at most
+  advances by $ds > 0$, the segment becomes $[\xi_0 + ds, \xi_1 +
+  ds]$, so the new points on the line are those of $[\xi_0 + ds, \xi_1 +
+  ds]$ not in $[\xi_0, \xi_1]$: they lie in $\{\xi_1 < \xi \le \xi_1 +
+  ds\}$, of length $ds$. (They fill it when $\xi_1 - \xi_0 \ge ds$; near
+  the top and the bottom of $K$, where the segment is shorter than $ds$,
+  they are the whole new segment, shorter than $ds$.) In reverse they lie
+  in $\{\xi_0 + ds \le \xi < \xi_0\}$, of length $|ds|$. So the new area is
+  at most
   $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
   $w\,|ds|$ (Figure~\ref{fig:sliding}, b).
 \end{proof}

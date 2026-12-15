@@ -39,8 +39,8 @@ it can only drive forward, then when it can also reverse?
   \begin{tikzpicture}[>=Stealth, font=\small]
     % (a) in the lawn's frame, R = 1.5
     \begin{scope}[scale=0.72]
-      \draw[->, black!50] (-0.3,0) -- (5.0,0) node[below] {$x$};
-      \draw[->, black!50] (0,-0.3) -- (0,4.2) node[left] {$y$};
+      \draw[->, black!50] (-0.3,0) -- (5.0,0) node[below] {$\ax{x}$};
+      \draw[->, black!50] (0,-0.3) -- (0,4.2) node[left] {$\ax{y}$};
       \draw[black!30, dashed] ($(1,0.5)+(120:1.5)$) circle (1.5);
       \draw[->, very thick, green!50!black] (1,0.5) -- ++(30:0.9);
       \fill[green!50!black] (1,0.5) circle (0.06) node[below] {$q_0$};
@@ -186,7 +186,7 @@ it can only drive forward, then when it can also reverse?
 \end{proof}
 
 From now on, poses are written in the \emph{start frame} $\mathcal{S}$:
-fixed on the lawn, with its origin at the start position of $P$ and its $x$
+fixed on the lawn, with its origin at the start position of $P$ and its $\ax{x}$
 axis along the start heading. Until Section~\ref{sec:nextpass}, lengths are
 also measured in units of $R$. So the start is $(0, 0, 0)_{\mathcal{S}}$,
 the turning radius is $1$, and the goal is $(\hat x, \hat y,
@@ -487,7 +487,7 @@ both families with the geometric arguments behind them.
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
 goals.
 
-\begin{figure}[H]
+\begin{figure}[t]
   \centering
   \includegraphics[width=0.76\textwidth]{figures/rs_examples}
   \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
@@ -522,9 +522,9 @@ solutions:
   \begin{minipage}[c]{0.42\textwidth}
   \caption{The two symmetries on the word $L^+S^+L^+$ (blue), normalised. The
     time flip (red) drives the same letters backwards: the path is the mirror
-    image in the $y$ axis, and the goal $(x, y, \varphi)$ becomes
+    image in the $\ax{y}$ axis, and the goal $(x, y, \varphi)$ becomes
     $(-x, y, -\varphi)$. The reflection (green) swaps L and R: the mirror
-    image in the $x$ axis, with the goal $(x, -y, -\varphi)$. Both together
+    image in the $\ax{x}$ axis, with the goal $(x, -y, -\varphi)$. Both together
     (violet) give $(-x, -y, \varphi)$. Dashed: driven in reverse.}
   \label{fig:symmetries}
   \end{minipage}
@@ -553,9 +553,9 @@ solutions:
   \emph{Time flip.} The new word has the same letters, so the same
   $\kappa$, and the opposite signed lengths: it is driven with the speed
   $\tilde v = -v$ (same gear changes, opposite directions). The guess
-  mirrors the positions in the $y$ axis and takes the heading
+  mirrors the positions in the $\ax{y}$ axis and takes the heading
   $\tilde\theta = -\theta$: $(\tilde x, \tilde y, \tilde\theta) = (-x, y,
-  -\theta)$. (The mirror image of the heading $\theta$ in the $y$ axis is
+  -\theta)$. (The mirror image of the heading $\theta$ in the $\ax{y}$ axis is
   $\pi - \theta$; the heading $-\theta$ is that direction turned by a half
   turn, since the mirrored mower drives in the opposite gear.) It starts at
   $(0, 0, 0)$, and, using $\cos(-\theta) = \cos\theta$ and
@@ -574,7 +574,7 @@ solutions:
 
   \emph{Reflection.} The new word has the same signed lengths, so the
   same $v$, and L and R swapped, so the curvature $\tilde\kappa = -\kappa$
-  (S stays S). The guess is the mirror image in the $x$ axis,
+  (S stays S). The guess is the mirror image in the $\ax{x}$ axis,
   $(\tilde x, \tilde y, \tilde\theta) = (x, -y, -\theta)$. It starts at
   $(0, 0, 0)$, and
   \begin{align*}

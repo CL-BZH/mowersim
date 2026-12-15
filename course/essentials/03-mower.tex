@@ -10,13 +10,16 @@ turn.}
 \esssection{Pose and motion}
 
 \begin{essdef}[3]{Mower frame and pose}{def:pose}
-The \emph{mower frame} has its origin at the middle $P$ of the rear axle,
-its $x$ axis forward and its $y$ axis to the left. The \emph{pose} is
-$q=(x,y,\theta)$: the position of $P$ in the lawn's frame and the
-\emph{heading} $\theta$, the angle from the lawn's $x$ axis to the
-mower's. With $\bu=(\cos\theta,\sin\theta)$ and
-$\bn=(-\sin\theta,\cos\theta)$, the point with mower coordinates $(a,b)$
-is, in the lawn's frame, at $(x,y)+a\,\bu+b\,\bn$.
+The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn, with axes
+$\ax{x}$ and $\ax{y}$. The \emph{mower frame} $\mathcal{M}$ has its origin
+at the middle $P$ of the rear axle, its $\ax{a}$ axis forward and its
+$\ax{b}$ axis to the left (axes in sans serif, coordinates in italics).
+The \emph{pose} is $q=(x,y,\theta)$: the coordinates of $P$ in
+$\mathcal{L}$ and the \emph{heading} $\theta$, the angle from the
+$\ax{x}$ axis to the $\ax{a}$ axis. With $\bu=(\cos\theta,\sin\theta)$
+and $\bn=(-\sin\theta,\cos\theta)$, the point $(a,b)_{\mathcal{M}}$ is
+$P+a\,\bu+b\,\bn=(x+a\cos\theta-b\sin\theta,\,
+y+a\sin\theta+b\cos\theta)_{\mathcal{L}}$.
 \end{essdef}
 
 \begin{essdef}[3]{Dimensions and footprint}{sec:deck}
@@ -61,8 +64,8 @@ setting.
   \draw[|<->|] (0,-0.62) -- node[below] {$L$} (1.2,-0.62);
   \draw[|<->|] (0,-1.0) -- node[below] {$d$} (0.55,-1.0);
   \fill (0.55,0.235) circle (0.02) (0.55,-0.235) circle (0.02);
-  \node[green!30!black, font=\scriptsize] at (0.55,-0.6) {blade discs, radius
-  $r$};
+  \draw[green!30!black, very thin] (0.675,-0.452) -- (1.0,-0.95)
+    node[right, font=\scriptsize, inner sep=1.5pt] {blade discs, radius $r$};
   \draw[blue!70!black] (1.2,0) ++(0:0.36) arc (0:40:0.36);
   \node[blue!70!black] at ($(1.2,0)+(20:0.48)$) {$\delta$};
 \end{tikzpicture}}{The mower from above, heading right (default

@@ -68,8 +68,9 @@ entries are the two ends of the first pass of the order and the two ends of
 the last one, and so are the exits. On a rectangular
 cell they also take the same time (the same turns, in mirror image); on a
 cell with oblique ends they do not, because the turns move to the other end
-of the passes, where the border makes them longer or shorter: on the cells
-of the garden the four ways differ by \cnum{waysmin} to \cnum{waysmax}
+of the passes, where the border makes them longer or shorter: for the default
+mower on the cells of the garden, the four ways differ by \cnum{waysmin} to
+\cnum{waysmax}
 seconds. The
 planner therefore plans each way of each cell from its entry and records its
 time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
@@ -261,7 +262,8 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     on one of five arcs, of curvature $-\kmax$, $-\kmax/2$, $0$, $\kmax/2$
     and $\kmax$: ten moves, each checked for collision. A move costs its
     driving time (at the speed of Chapter~\ref{ch:measuring} for its kind),
-    plus $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$ if it changes the
+    plus $t_{\mathrm{shift}}$ ($\SI{\cnum{mtshift}}{\second}$ for the default
+mower) if it changes the
     direction
     of travel.
   \item[Cells.]
@@ -312,9 +314,8 @@ uses
 \]
 where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path
 from $p$ to the goal $q$, $\ell_{\mathrm{grid}}$ the grid distance of the
-previous section, and $v_{\max} = \SI{\cnum{mvmow}}{\metre\per\second}$ the
-highest
-speed.
+previous section, and $v_{\max}$ the highest speed
+(\SI{\cnum{mvmow}}{\metre\per\second} for the default mower).
 
 \begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}%
   {heuristic}

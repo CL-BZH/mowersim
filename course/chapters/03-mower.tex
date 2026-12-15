@@ -1081,8 +1081,10 @@ slightly instead of sliding.
 
 A classic rule for the trapezoid, with the tie rod behind the front axle, is
 to aim both steering arms at the middle of the rear axle
-(Figure~\ref{fig:linkage}). With kingpins \SI{\cnum{lkK}}{\metre} apart and
-arms of \SI{\cnum{lkarm}}{\centi\metre}, the linkage then gives the outer
+(Figure~\ref{fig:linkage}). For example, with the wheelbase $L$ of the default
+mower, kingpins
+\SI{\cnum{lkK}}{\metre} apart and arms of \SI{\cnum{lkarm}}{\centi\metre}, the
+linkage then gives the outer
 wheel $\cnum{lkout10}°$, $\cnum{lkout20}°$, $\cnum{lkout30}°$ and
 $\cnum{lkout40}°$ when the inner wheel is at $10°$, $20°$, $30°$ and $40°$,
 against $\cnum{lkack10}°$, $\cnum{lkack20}°$, $\cnum{lkack30}°$ and
@@ -1127,7 +1129,8 @@ more.
   $R/L$, and their difference is $T/L$.
 \end{proof}
 
-With the values of Example~\ref{ex:fulllock} ($T = \SI{\cnum{mT}}{\metre}$),
+With the values of the default mower at full lock
+(Example~\ref{ex:fulllock}; $T = \SI{\cnum{mT}}{\metre}$),
 the mean is $(\cot \cnum{fldl}° + \cot \cnum{fldr}°)/2 = (\cnum{cmcl} +
 \cnum{cmcr})/2 = \cnum{cmmean}$ and $\arctan(1/\cnum{cmmean}) =
 \cnum{cmdelta}°$: the mean is $R/L = \cnum{flR}/\cnum{mL} = \cnum{cmRL}$,
@@ -2950,8 +2953,9 @@ never on this mower.
 The excess would thus be a few square millimetres at the start of a turn:
 following the discs would give practically the same numbers. But
 Theorem~\ref{thm:lowerbound} is a bound for every trajectory, and with the
-hull it holds exactly, at the price of a slightly larger area under the deck,
-$a_K = \SI{\cnum{hlaK}}{\metre\squared}$ against
+hull it holds exactly, at the price of a slightly larger area under the deck;
+for the default
+mower, $a_K = \SI{\cnum{hlaK}}{\metre\squared}$ against
 \SI{\cnum{discunion}}{\metre\squared} for
 the union of the two discs.
 

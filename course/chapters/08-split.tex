@@ -312,7 +312,8 @@ convex hull and every $15°$), and for each of them:
   \item[Decomposes.]
     \leavevmode\\
     It cuts and merges as above, then merges each cell smaller than $4w^2$
-    (\SI{\cnum{mincell}}{\metre\squared}) into a neighbour: the one with the
+    (\SI{\cnum{mincell}}{\metre\squared} for the default mower) into a
+    neighbour: the one with the
     longest
     shared boundary for which the union is a single polygon and is still
     monotone in the direction of the sweep (tested on lines
@@ -329,7 +330,8 @@ convex hull and every $15°$), and for each of them:
     for reaching it.
 \end{description}
 
-It keeps the decomposition with the smallest estimate. On the L-shape, it
+It keeps the decomposition with the smallest estimate. For the default
+mower, on the L-shape, it
 cuts vertically: the upper arm and the part of the lower arm below it make
 one cell of \SI{\cnum{decvert}}{\metre\squared}, mowed with vertical
 passes, and the rest of the lower arm a cell of

@@ -157,12 +157,14 @@ on the side of the headland: $d - r$ beyond the edge of the interior
   move a distance $2d$ further out, towards the border. Every turn at the
   end of a pass is a turn from the pose $(0, 0, 0)$ to the pose $(2d,
   \Delta, \pi)$, where $\Delta$ is the lateral distance to the next pass
-  (with $d = \SI{\cnum{md}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$).
+  (for the default mower, $d = \SI{\cnum{md}}{\metre}$ and $2d =
+  \SI{\cnum{twod}}{\metre}$).
 \end{inwords}
 
 The turns of Chapter~\ref{ch:paths} went from $(0, 0, 0)$ to $(0, \Delta,
-\pi)$. The shift makes the three-point turn to the next pass a little
-slower ($\SI{\cnum{Tone}}{\second}$ against $\SI{\cnum{tptime}}{\second}$
+\pi)$. For the default mower, the shift makes the three-point turn to the next
+pass a little slower ($\SI{\cnum{Tone}}{\second}$ against
+$\SI{\cnum{tptime}}{\second}$
 in Example~\ref{ex:threepoint}), and the mower reaches further: its outline
 goes up to $a_{\mathrm{turn}} = \SI{\cnum{aturntwo}}{\metre}$ beyond the rear
 axle at
@@ -187,8 +189,9 @@ the end of the pass, the room that the headland must leave.
 
 \section{Turning over a jump}
 
-Since $\lambda = \SI{\cnum{lambda}}{\metre}$ is much less than $2\Rmin =
-\SI{\cnum{twoR}}{\metre}$, the mower cannot turn forward into the next pass
+For the default mower, $\lambda = \SI{\cnum{lambda}}{\metre}$ is much less
+than $2\Rmin =
+\SI{\cnum{twoR}}{\metre}$, so the mower cannot turn forward into the next pass
 without
 a loop (Section~\ref{sec:nextpass}). It can, however, turn forward into a
 pass further away; the lateral distance $\Delta$ between the two passes is
@@ -273,7 +276,7 @@ called the \emph{jump}.
 When $\Delta < 2R$, the angle $\beta$ is negative and the first arc would
 have to turn by $2\pi + \beta$, a loop. For $\Delta$ a little below $2R$ the
 shortest forward path starts with a short right turn instead ($R^+S^+L^+$):
-this is what happens three passes over, $\Delta =
+for the default mower, this is what happens three passes over, $\Delta =
 \SI{\cnum{jumpthree}}{\metre}$, where it costs
 \SI{\cnum{threeright}}{\metre} of right turn.
 
@@ -295,8 +298,9 @@ this is what happens three passes over, $\Delta =
   pass.
 \end{example}
 
-Figure~\ref{fig:turntimes} shows the time of the fastest turn and the room
-it needs for jumps of one to ten passes. The fastest turns over one and two
+Figure~\ref{fig:turntimes} shows, for the default mower, the time of the
+fastest turn and the room it needs for jumps of one to ten passes. The fastest
+turns over one and two
 passes have reverse legs; from three passes on they are forward turns, which
 are fastest at three or four passes over and then grow by about
 \SI{\cnum{Tslope}}{\second} per pass. The forward turns need more room:

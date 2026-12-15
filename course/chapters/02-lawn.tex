@@ -492,7 +492,8 @@ near it, only lawn cells count.)
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{figures/disc_cells}
-  \caption{The disc of one blade (radius \SI{\cnum{rcm}}{\centi\metre}, blue)
+  \caption{The disc of one blade of the default mower (radius
+  \SI{\cnum{rcm}}{\centi\metre}, blue)
     on the raster of \SI{\cnum{hcm}}{\centi\metre} cells; a cell counts as
     covered (green)
     when its centre (dot) is in the disc. Left: the disc centred on a cell
@@ -527,8 +528,9 @@ near it, only lawn cells count.)
   \label{fig:segcount}
 \end{figure}
 
-The deck has two blades, with their axes $c = \SI{\cnum{mc}}{\metre}$ apart
-(Chapter~\ref{ch:mower}).
+The deck has two blades, with their axes a distance $c$ apart
+(Chapter~\ref{ch:mower}; $c = \SI{\cnum{mc}}{\metre}$ for the default
+mower).
 Since $c < 2r$, their discs overlap, on the lens-shaped region of
 Figure~\ref{fig:lens}.
 
@@ -569,7 +571,8 @@ Figure~\ref{fig:lens}.
     \draw[<->] (0,-0.25) -- (\d/2,-0.25);
   \end{tikzpicture}
   \caption{The overlap of two discs of radius $r$ whose centres $O_1$ and
-    $O_2$ are $c$ apart (drawn with $c = 1.2\,r$; for the two blades,
+    $O_2$ are $c$ apart (drawn with $c = 1.2\,r$; for the blades of the default
+    mower,
     $c = \cnum{lcr}\,r$ and the lens is much thinner). The circles cross at $I$
     and $I'$; the chord $II'$ meets $O_1O_2$ at its midpoint $M$ and cuts
     the lens (green) into two equal circular segments. The segment on the
@@ -622,8 +625,9 @@ Figure~\ref{fig:lens}.
 \end{proof}
 
 
-For the blades, $r = \SI{\cnum{mr}}{\metre}$ and $c =
-\SI{\cnum{mc}}{\metre}$, so $c/(2r) = \cnum{lratio}$, $2r^2 =
+For the default mower, the blades have the radius $r =
+\SI{\cnum{mr}}{\metre}$ and their centres are $c = \SI{\cnum{mc}}{\metre}$
+apart, so $c/(2r) = \cnum{lratio}$, $2r^2 =
 \cnum{ltworsq}$, $c/2 = \cnum{lchalf}$ and $4r^2 - c^2 = \cnum{lq}$:
 \[
   \begin{aligned}
@@ -642,7 +646,8 @@ make the two discs, so its exact area is
 \[
   2w + 2\pi r^2 - \cnum{lens} = \cnum{bandtwow} + \cnum{bandpir} -
   \cnum{lens} \approx \SI{\cnum{bandarea}}{\metre\squared}.
-\] The whole deck covers
+\]
+The whole deck of the default mower covers
 $2 \times \cnum{disccells} - \cnum{lenscells} \approx \cnum{deckcells}$
 cells at once (between
 \cnum{deckalignedmin} and \cnum{deckalignedmax} when the deck is aligned with

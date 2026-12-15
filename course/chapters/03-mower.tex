@@ -1373,14 +1373,16 @@ $P$: each point of the mower moves on its own circle around $C$
       \base
       \draw[thick] (0,-0.1) -- (0,0.1);
       \fill (0,0) circle (0.02) node[left] {$P$};
-      \draw[red!70!black] (C) -- (\d,\y) node[pos=0.6, right] {$\rho_1$};
+      \draw[red!70!black] (C) -- (\d,\y) node[pos=0.45, right] {$\rho_1$};
       \draw[red!70!black, densely dashed] (C) -- (\d,\R) -- (\d,\y);
       \node[above, red!70!black] at (\d/2,\R) {$d$};
-      \node[right, red!70!black] at (\d,{(\R+\y)/2+0.15}) {$R - y_1$};
+      \node[right, red!70!black] at (\d,\R-0.13) {$R - y_1$};
       \draw[blue!60!black] (C) -- (\d,-\y);
-      \node[font=\footnotesize, right] at (\d+0.03,\y-0.08) {$U_1$};
-      \node[font=\footnotesize, right] at (\d+0.03,-\y-0.08) {$U_2$};
-      \node[blue!60!black, left] at ($(C)!0.78!(\d,-\y)$) {$\rho_2$};
+      \draw[black!50, thin] (\d,\y) -- (\d+\r+0.02,\y)
+        node[right, black, inner sep=1pt, font=\footnotesize] {$U_1$};
+      \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y)
+        node[right, black, inner sep=1pt, font=\footnotesize] {$U_2$};
+      \node[blue!60!black, left] at ($(C)!0.5!(\d,-\y)$) {$\rho_2$};
       \node[left] at (0,\R/2) {$R$};
       \node at (-1.0,\R) {(b)};
     \end{scope}

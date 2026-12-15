@@ -90,6 +90,48 @@ blades go in a turn, and how much grass they cut per metre.
   \label{fig:mower}
 \end{figure}
 
+The body is the rectangle that runs from $L_{\mathrm{rear}}$ behind the
+rear axle to $L_{\mathrm{front}}$ ahead of the front axle and is
+$W_{\mathrm{body}}$ wide; the deck housing is the rectangle around the two
+blade circles, $m_{\mathrm{deck}}$ beyond them on every side. Together they
+are the \emph{footprint} of the mower, the part that must stay on the lawn
+(Figure~\ref{fig:mower}). The two blade circles overlap (their centres are a
+distance $c < 2r$
+apart), so they cut a band without a gap between them.
+
+The dimensions are parameters; the default values describe a typical
+tractor-style ride-on mower:
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+  \toprule
+  symbol & meaning & default \\
+  \midrule
+  $L$ & wheelbase (rear axle to front axle) & \SI{\cnum{mL}}{\metre} \\
+  $T$ & track (distance between left and right wheels) &
+    \SI{\cnum{mT}}{\metre} \\
+  $\delta_{\max}$ & largest steering angle (virtual front wheel) &
+    \SI{\cnum{mdmax}}{\degree} \\
+  $d$ & deck offset (rear axle to the centre of the deck) &
+    \SI{\cnum{md}}{\metre} \\
+  $r$ & radius of the circle swept by a blade tip & \SI{\cnum{mr}}{\metre}
+    \\
+  $y_1, y_2$ & lateral positions of the blade centres &
+    $\pm\SI{\cnum{my}}{\metre}$ \\
+  $c$ & distance between the blade centres, $y_1 - y_2$ &
+    \SI{\cnum{mc}}{\metre} \\
+  $w$ & cutting width, $y_1 - y_2 + 2r$ & \SI{\cnum{mw}}{\metre} \\
+  $L_{\mathrm{rear}}$ & overhang of the body behind the rear axle &
+    \SI{\cnum{mrear}}{\metre} \\
+  $L_{\mathrm{front}}$ & overhang of the body ahead of the front axle &
+    \SI{\cnum{mfront}}{\metre} \\
+  $W_{\mathrm{body}}$ & width of the body & \SI{\cnum{mbody}}{\metre} \\
+  $m_{\mathrm{deck}}$ & margin of the deck housing beyond the blade circles
+    & \SI{\cnum{mdeck}}{\metre} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
 \begin{definition}{Mower frame and pose}{pose}
   The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn, with its
   $\ax{x}$ and $\ax{y}$ axes. The \emph{mower frame} $\mathcal{M}$ is carried
@@ -118,7 +160,7 @@ blades go in a turn, and how much grass they cut per metre.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small, baseline=(base)]
+  \begin{tikzpicture}[scale=0.8, >=Stealth, font=\small, baseline=(base)]
     \coordinate (base) at (0,-1.0);
     % a corner of the lawn
     \fill[green!12] (-0.6,-0.45) -- (7.4,-0.45) -- (7.4,4.6) -- (-0.6,4.6)
@@ -170,7 +212,7 @@ blades go in a turn, and how much grass they cut per metre.
     \draw[->, black!60] (0,0) -- (P);
     \node at (3.4,-1.0) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small, baseline=(base)]
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small, baseline=(base)]
     % the same geometry, without the mower: theta = 30 deg, a = 3, b = 1.6
     \coordinate (base) at (0,-1.38);
     \coordinate (P) at (0,0);
@@ -226,17 +268,19 @@ blades go in a turn, and how much grass they cut per metre.
     point with coordinates $(a, b)$ in the mower frame (red) lies at $a$
     along the forward vector $\bu$ and $b$ along the left vector $\bn$ from $P$;
     its position in the lawn's frame is that of $P$ plus $a\,\bu + b\,\bn$.
-    (b) The same geometry without the mower. The step $a\,\bu$ is the
-    hypotenuse of a right triangle with angle $\theta$ at $P$: it moves by
-    $a\cos\theta$ along the lawn's $\ax{x}$ axis and $a\sin\theta$ along its
-    $\ax{y}$ axis. The step $b\,\bn$, perpendicular to it, makes the angle
-    $\theta$ with the vertical: it moves by $b\cos\theta$ up and
-    $b\sin\theta$ to the left. Adding the steps gives the offsets
-    $a\cos\theta - b\sin\theta$ and $a\sin\theta + b\cos\theta$ of the
-    point from $P$, the two coordinates in the formula of
-    Definition~\ref{def:pose}.}
+    (b) The same geometry without the mower: the steps $a\,\bu$ and
+    $b\,\bn$ from $P$ and their offsets along the two axes.}
   \label{fig:pose}
 \end{figure}
+
+The formula of Definition~\ref{def:pose} can be read on
+Figure~\ref{fig:pose}~(b). The step $a\,\bu$ is the hypotenuse of a right
+triangle with angle $\theta$ at $P$: it moves by $a\cos\theta$ along the
+$\ax{x}$ axis and by $a\sin\theta$ along the $\ax{y}$ axis. The step
+$b\,\bn$, perpendicular to it, makes the angle $\theta$ with the vertical:
+it moves by $b\cos\theta$ up and by $b\sin\theta$ to the left. Adding the
+steps gives the offsets $a\cos\theta - b\sin\theta$ and $a\sin\theta +
+b\cos\theta$ of the point from $P$, the two coordinates in the formula.
 
 The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and $\bn =
 (-\sin\theta, \cos\theta)$ (to the left) of Definition~\ref{def:pose} are
@@ -245,50 +289,7 @@ Vectors are written in bold: $\bu$, $\bn$, and the velocities $\bv_P$,
 $\bv_Q$ of points of the mower, while the speed $v$ and the angular rate
 $\omega$ are numbers. Points of the mower are written in capitals ($P$, $Q$,
 $C$); the
-difference $Q - P$ of two points is the vector from $P$ to $Q$. The
-dimensions are parameters; Table~\ref{tab:dims} lists them, with the
-default values, which describe a typical tractor-style ride-on mower.
-
-\begin{table}[tbp]
-\centering
-\caption{The dimensions of the mower and their default values.}
-\label{tab:dims}
-\begin{tabular}{@{}llr@{}}
-  \toprule
-  symbol & meaning & default \\
-  \midrule
-  $L$ & wheelbase (rear axle to front axle) & \SI{\cnum{mL}}{\metre} \\
-  $T$ & track (distance between left and right wheels) &
-    \SI{\cnum{mT}}{\metre} \\
-  $\delta_{\max}$ & largest steering angle (virtual front wheel) &
-    \SI{\cnum{mdmax}}{\degree} \\
-  $d$ & deck offset (rear axle to the centre of the deck) &
-    \SI{\cnum{md}}{\metre} \\
-  $r$ & radius of the circle swept by a blade tip & \SI{\cnum{mr}}{\metre}
-    \\
-  $y_1, y_2$ & lateral positions of the blade centres &
-    $\pm\SI{\cnum{my}}{\metre}$ \\
-  $c$ & distance between the blade centres, $y_1 - y_2$ &
-    \SI{\cnum{mc}}{\metre} \\
-  $w$ & cutting width, $y_1 - y_2 + 2r$ & \SI{\cnum{mw}}{\metre} \\
-  $L_{\mathrm{rear}}$ & overhang of the body behind the rear axle &
-    \SI{\cnum{mrear}}{\metre} \\
-  $L_{\mathrm{front}}$ & overhang of the body ahead of the front axle &
-    \SI{\cnum{mfront}}{\metre} \\
-  $W_{\mathrm{body}}$ & width of the body & \SI{\cnum{mbody}}{\metre} \\
-  $m_{\mathrm{deck}}$ & margin of the deck housing beyond the blade circles
-    & \SI{\cnum{mdeck}}{\metre} \\
-  \bottomrule
-\end{tabular}
-\end{table}
-
-The body is the rectangle that runs from $L_{\mathrm{rear}}$ behind the
-rear axle to $L_{\mathrm{front}}$ ahead of the front axle and is
-$W_{\mathrm{body}}$ wide; the deck housing is the rectangle around the two
-blade circles, $m_{\mathrm{deck}}$ beyond them on every side. Together they
-are the \emph{footprint} of the mower, the part that must stay on the lawn
-(Figure~\ref{fig:mower}). The two blade circles overlap ($c < 2r$), so they
-cut a band without a gap between them.
+difference $Q - P$ of two points is the vector from $P$ to $Q$.
 
 \section{Rolling without slipping}
 

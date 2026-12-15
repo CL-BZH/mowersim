@@ -65,23 +65,30 @@ radius $c$ about $p$ (Figure~\ref{fig:offsetdisc}).
 \end{proposition}
 
 \begin{proof}
-  Write $X = \R^2 \setminus \Omega$ for the outside. Both directions rest
-  on one fact: a point $q$ is in the disc $B(p, c)$ exactly when
-  $|p - q| < c$.
+  Write $X = \R^2 \setminus \Omega$ for the outside of $\Omega$. Two facts
+  are used:
+  \begin{itemize}
+    \item $q \in B(p, c)$ if and only if $|p - q| < c$ (the definition of
+      the disc);
+    \item $\operatorname{dist}(p, X) \le |p - q|$ for every $q \in X$, since
+      $\operatorname{dist}(p, X) = \inf_{x \in X} |p - x|$ and an infimum is
+      at most each of the numbers it is taken over.
+  \end{itemize}
 
-  \emph{If $p \in \Omega_c$, the disc lies in $\Omega$.} Take any point $q$
-  outside, $q \in X$. The distance to the outside is at most the distance
-  to each of its points, so $|p - q| \ge \operatorname{dist}(p, X) \ge c$.
-  Hence $q$ is not in $B(p, c)$. No point outside is in the disc: the disc
-  lies in $\Omega$ (Figure~\ref{fig:offsetdisc}, a).
+  \emph{If $p \in \Omega_c$, then $B(p, c) \subset \Omega$.} Let $q \in X$.
+  By the second fact and the definition of $\Omega_c$,
+  $|p - q| \ge \operatorname{dist}(p, X) \ge c$, so $q \notin B(p, c)$ by
+  the first. No point of $X$ is in $B(p, c)$, that is
+  $B(p, c) \subset \Omega$ (Figure~\ref{fig:offsetdisc}, a).
 
-  \emph{If the disc lies in $\Omega$, then $p \in \Omega_c$.} Take any
-  point $q$ outside. It is not in the disc, so $|p - q| \ge c$. Thus $c$ is
-  at most every distance from $p$ to a point outside: $c$ is a lower bound
-  of these distances. Their greatest lower bound, $\operatorname{dist}(p,
-  X)$, is therefore at least $c$, and $p \in \Omega_c$. Figure
-  \ref{fig:offsetdisc}~(b) shows the opposite case: a point $q$ outside
-  within $c$ of $p$ puts the distance below $c$ and pokes out of the disc.
+  \emph{If $B(p, c) \subset \Omega$, then $p \in \Omega_c$.} Let $q \in X$.
+  Then $q \notin B(p, c)$, so $|p - q| \ge c$ by the first fact. This holds
+  for every $q \in X$, so $c$ is a lower bound of the set
+  $\{|p - x| : x \in X\}$. The infimum of a set is its greatest lower bound,
+  so $\operatorname{dist}(p, X) \ge c$, that is $p \in \Omega_c$.
+  (Figure~\ref{fig:offsetdisc}, b, shows what goes wrong otherwise: a point
+  $q \in X$ with $|p - q| < c$ is in the disc, and the disc does not lie in
+  $\Omega$.)
 \end{proof}
 
 When $\Omega$ is a polygon with holes, the distance from a point of

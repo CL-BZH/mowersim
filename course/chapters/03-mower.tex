@@ -1720,13 +1720,12 @@ not only on average.
       radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
       radius=\r] -- cycle}
     \coordinate (C) at (0,\R);
-    % the deck before (grey) and after turning by d theta about C
+    % the deck before (grey) and after turning by d theta about C; the
+    % region it sweeps on the way (light green): all the positions between
+    \foreach \t in {0,0.25,...,14} {
+      \fill[green!35, rotate around={\t:(C)}] \hull;
+    }
     \fill[black!15] \hull;
-    \begin{scope}
-      \clip[rotate around={\a:(C)}] \hull;
-      \fill[green!35, rotate around={\a:(C)}] \hull;
-      \fill[black!15] \hull;
-    \end{scope}
     \draw[dashed] \hull;
     \draw[thick, rotate around={\a:(C)}] \hull;
     % one circle about C, and its pieces
@@ -1774,13 +1773,12 @@ not only on average.
     \def\hull{(-\r,-\y) -- (-\r,\y) arc[start angle=180, end angle=0,
       radius=\r] -- (\r,-\y) arc[start angle=0, end angle=-180,
       radius=\r] -- cycle}
-    % before (grey), after (solid), first-time region (light green)
+    % before (grey), after (solid); the region swept on the way (light
+    % green): all the positions between
+    \foreach \t in {0,0.005,...,0.2} {
+      \fill[green!35, xshift=\t cm] \hull;
+    }
     \fill[black!15] \hull;
-    \begin{scope}
-      \clip[xshift=\ds cm] \hull;
-      \fill[green!35, xshift=\ds cm] \hull;
-      \fill[black!15] \hull;
-    \end{scope}
     \draw[dashed] \hull;
     \draw[thick, xshift=\ds cm] \hull;
     % one line eta = const: in K before (blue), new piece (dark green)
@@ -1809,14 +1807,14 @@ not only on average.
     $K$ before (dashed, grey) and after (solid). On the circle of radius
     $\rho$, the arc under the deck (blue) slides by $\rho\,d\theta$; only
     the piece in front of it (dark green), of length $\rho\,d\theta$, is
-    new. These pieces form the new region (light green), between the
-    circles of radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$
-    (dotted), of area $\frac12(\rho_{\mathrm{out}}^2 -
+    new. These pieces form the region swept for the first time (light
+    green), between the circles of radii $\rho_{\mathrm{in}}$ and
+    $\rho_{\mathrm{out}}$ (dotted), of area $\frac12(\rho_{\mathrm{out}}^2 -
     \rho_{\mathrm{in}}^2)\,d\theta$, while $P$ travels $R\,d\theta$.
     (b) Straight ahead, $K$ advances by $|ds|$: on a line $\eta =
-    \text{const}$, the new piece (dark green) is at most $|ds|$ long, and
-    the new region (light green), across the width $w$, has area at most
-    $w\,|ds|$. Both drawn for the default deck.}
+    \text{const}$, the new piece (dark green) has the length $|ds|$, so
+    the new region (light green), across the width $w$, has the area
+    $w\,|ds|$. Both for the default deck.}
   \label{fig:sliding}
 \end{figure}
 
@@ -1880,17 +1878,15 @@ not only on average.
   Straight ahead ($\kappa = 0$), take coordinates $(\xi, \eta)$ with $\xi$
   along the direction of travel. $K$ is convex, so each line $\eta =
   \text{const}$ meets it in one segment $\{\xi_0 \le \xi \le \xi_1\}$, and
-  these lines meet $K$ for $\eta$ in an interval of length $w$: the blade
-  discs, and so $K$, reach from $\min_i y_i - r$ to $\max_i y_i + r$
-  across the direction of travel, and this is the cutting width $w$. When $K$
-  advances by $ds > 0$, the segment becomes $[\xi_0 + ds, \xi_1 +
-  ds]$, so the new points on the line are those of $[\xi_0 + ds, \xi_1 +
-  ds]$ not in $[\xi_0, \xi_1]$: they lie in $\{\xi_1 < \xi \le \xi_1 +
-  ds\}$, of length $ds$. (They fill it when $\xi_1 - \xi_0 \ge ds$; near
-  the top and the bottom of $K$, where the segment is shorter than $ds$,
-  they are the whole new segment, shorter than $ds$.) In reverse they lie
-  in $\{\xi_0 + ds \le \xi < \xi_0\}$, of length $|ds|$. So the new area is
-  at most
+  these lines meet $K$ for $\eta$ in an interval of length $w$, the
+  cutting width: $K$ reaches from $\min_i y_i - r$ to $\max_i y_i + r$
+  across the direction of travel. While $K$
+  advances by $ds > 0$, the segment slides through the positions
+  $[\xi_0 + t, \xi_1 + t]$, $0 \le t \le ds$, which together cover $[\xi_0,
+  \xi_1 + ds]$. The points of the line not
+  in the initial segment that $K$ covers are thus those of $\{\xi_1 < \xi \le
+  \xi_1 + ds\}$, of length $ds$; in reverse, those of $\{\xi_0 + ds \le \xi
+  < \xi_0\}$, of length $|ds|$. So the new area is at most
   $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
   $w\,|ds|$ (Figure~\ref{fig:sliding}, b).
 \end{proof}

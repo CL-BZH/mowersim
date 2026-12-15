@@ -2270,8 +2270,48 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   and $U_i$ seen from $C$, so that $\cos(\psi - \psi_i) = \cos\vartheta$.
   Since $\cos$ decreases on $[0, \pi]$, $|X - U_i|$ grows with
   $\vartheta$. So the points of $\Gamma$ in the disc, $|X - U_i| \le r$,
-  are those with $\vartheta$ at most some bound: a single arc centred on
-  the direction of $U_i$, or none. The part of $\Gamma$ under the blades is the
+    are those with $\vartheta$ at most some bound: a single arc centred on
+  the direction of $U_i$, or none (Figure~\ref{fig:cosines}).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.36\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.75, >=Stealth, font=\footnotesize]
+    % schematic: rho = 4, rho_i = 3.4, r = 1, U_i at 0 deg, X at -38 deg
+    \coordinate (C) at (0,0);
+    \coordinate (U) at (3.4,0);
+    \coordinate (X) at (-38:4);
+    \fill[green!25] (U) circle (1);
+    \draw[green!40!black] (U) circle (1);
+    \draw[black!50] (-47:4) arc[start angle=-47, end angle=22, radius=4];
+    \draw[line width=2pt, blue!70!black] (-12.46:4)
+      arc[start angle=-12.46, end angle=12.46, radius=4];
+    \draw (C) -- (X) node[pos=0.3, below left, inner sep=1pt] {$\rho$};
+    \draw (C) -- (U) node[pos=0.45, above, inner sep=2pt] {$\rho_i$};
+    \draw[red!70!black, thick] (X) -- (U)
+      node[pos=0.55, left, inner sep=2pt] {$|X - U_i|$};
+    \draw (C) ++(-38:0.9) arc[start angle=-38, end angle=0, radius=0.9];
+    \node at (-19:1.25) {$\vartheta$};
+    \fill (C) circle (0.06) node[left] {$C$};
+    \fill (U) circle (0.06) node[above right, inner sep=1pt] {$U_i$};
+    \fill (X) circle (0.06) node[below, inner sep=2pt] {$X$};
+    \node[black!60, right] at (21:4) {$\Gamma$};
+    \node[green!40!black, above left, inner sep=1pt] at ($(U)+(135:1)$)
+      {$D(U_i)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.6\textwidth}
+  \caption{The triangle $CXU_i$ (schematic): $X$ on the circle $\Gamma$
+    of radius $\rho$ about $C$ (grey), $U_i$ at the distance $\rho_i$ from
+    $C$, and the angle $\vartheta$ at $C$. The larger $\vartheta$, the
+    larger $|X - U_i|$ (red), so the points of $\Gamma$ in the disc
+    $D(U_i)$ (green) form one arc (blue) centred on the direction of
+    $U_i$.}
+  \label{fig:cosines}
+  \end{minipage}
+\end{figure}
+
+  The part of $\Gamma$ under the blades is the
   union of the two arcs, one per disc. Two arcs that share a point form
   one arc, and two arcs that share none are two separate pieces. They
   share a point exactly when $\Gamma$ meets the overlap of the two discs.

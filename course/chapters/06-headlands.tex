@@ -177,9 +177,9 @@ up to their intersection, the \emph{mitred corner}.
   $p \cdot \bn_2 \ge c$ is the same.
 
   The outside near the corner is $\{x : x \cdot \bn_1 < 0,\ x \cdot \bn_2 <
-  0\}$, a wedge of angle $\gamma$, whose edges are perpendicular to $\bn_1$
-  and $\bn_2$; so the angle between $\bn_1$ and $\bn_2$ is $\pi - \gamma$,
-  and each makes the angle $(\pi - \gamma)/2$ with $\bb$:
+  0\}$, a wedge of angle $\gamma$ whose edges are perpendicular to $\bn_1$ and
+  $\bn_2$. Hence the angle between $\bn_1$ and $\bn_2$ is $\pi - \gamma$.
+  The bisector $\bb$ makes half of that angle with each of them:
   \[
     \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\frac{\pi - \gamma}{2}
     = \sin\frac{\gamma}{2} .
@@ -586,7 +586,7 @@ follow circular arcs tangent to its edges.
   a right turn is its mirror image). Let $J$ be the rotation by $+\pi/2$. An
   arc of radius $\rho$ turning left, tangent to the first edge at
   $T_1 = -t_1\bu_1$, has its centre at $O = T_1 + \rho J\bu_1$; if it is
-  also tangent to the second edge at $T_2 = t_2\bu_2$, then $O = T_2 +
+  also tangent to the second edge at $T_2 = t_2\bu_2$, then also $O = T_2 +
   \rho J\bu_2$. Equating the two expressions of $O$,
   \[
     -t_1\bu_1 - t_2\bu_2 = \rho J(\bu_2 - \bu_1).
@@ -698,8 +698,8 @@ $\alpha$, moves the mower sideways without changing its heading:
 \begin{proof}
   By Proposition~\ref{prop:arc} with $\theta_0 = 0$, the first arc ends at
   $\bigl(R_s\sin\alpha,\; R_s(1 - \cos\alpha)\bigr)$ with heading $\alpha$.
-  The second arc, of curvature $-1/R_s$, starts at heading $\alpha$ and ends
-  at heading $0$; by the same proposition it moves by
+  The second arc, of curvature $-1/R_s$, starts at heading $\alpha$ and ends at
+  heading $0$. By the same proposition, it moves by
   $\bigl(-R_s(\sin 0 - \sin\alpha),\; R_s(\cos 0 - \cos\alpha)\bigr) =
   \bigl(R_s\sin\alpha,\; R_s(1 - \cos\alpha)\bigr)$. Adding both gives the
   result.
@@ -790,8 +790,9 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
   1)\lambda + w/2$, which gives the inequality. Writing $D =
   a_{\mathrm{turn}} + m - (d + r) - c_1 - w/2$, it reads $n - 1 \ge
   D/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
-  D/\lambda \rceil$ when $D > 0$; when $D \le 0$, every $n \ge 1$ satisfies
-  it, and there is at least one headland pass. Both cases are the formula.
+  D/\lambda \rceil$ when $D > 0$. When $D \le 0$, every $n \ge
+  1$ satisfies it, and there is at least one headland pass. Both cases are the
+  formula.
 \end{proof}
 
 Chapter~\ref{ch:swaths} places the main passes in an interior that

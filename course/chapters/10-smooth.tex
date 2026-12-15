@@ -27,8 +27,8 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
 
 \begin{proof}
   With $\kappa = \tan\delta / L$ (Theorem~\ref{thm:bicycle}),
-  $d\kappa/d\delta = 1/(L\cos^2\delta)$, so $d\delta/d\kappa =
-  L\cos^2\delta$; and $ds/dt = v$. By the chain rule,
+  $d\kappa/d\delta = 1/(L\cos^2\delta)$, so $d\delta/d\kappa = L\cos^2\delta$.
+  Also, $ds/dt = v$. By the chain rule,
   \[
     \frac{d\delta}{dt} = \frac{d\delta}{d\kappa}\,\frac{d\kappa}{ds}\,
       \frac{ds}{dt} = L \cos^2\!\delta \; \frac{d\kappa}{ds}\; v,
@@ -153,7 +153,7 @@ simplest case is the U-turn at full lock.
   $\kmax$, so the arc has its centre $\Rmin$ to the left of the heading:
   $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. A point of a left
   arc of centre $M$ with heading $\theta$ is $M + \Rmin(\sin\theta,
-  -\cos\theta)$; for $\theta = \theta_c$ this is $(x_c, y_c)$, and for
+  -\cos\theta)$. For $\theta = \theta_c$ this is $(x_c, y_c)$, and for
   $\theta = \pi - \theta_c$ it is $M + \Rmin(\sin\theta_c, \cos\theta_c) =
   (x_c,\, 2M_y - y_c)$. The arc turns by $\pi - 2\theta_c \ge 0$, on the
   length $\Rmin(\pi - 2\theta_c)$.
@@ -171,8 +171,9 @@ simplest case is the U-turn at full lock.
   \theta_1'(\ell_c - u) = \mu(\ell_c - u)$, which falls from $\kmax$ to $0$.
   At $u = 0$, $\gamma_3(0) = \sigma_M(x_c, y_c)$ and $\theta_3(0) = \pi -
   \theta_c$: the end point and heading of the arc, and the curvature
-  $\kmax$ of the arc, so position, heading and curvature are continuous
-  there; they are continuous at the start of the arc for the same reason.
+  $\kmax$ of the arc, so position, heading and curvature are continuous there.
+  At the start of
+  the arc they are continuous for the same reason.
   At $u = \ell_c$, $\gamma_3 = \sigma_M(0, 0) = (0, 2M_y)$ and $\theta_3 =
   \pi - 0 = \pi$.
 
@@ -180,8 +181,10 @@ simplest case is the U-turn at full lock.
   $\theta \in [\theta_c, \pi - \theta_c] \ni \pi/2$, largest, $M_x + \Rmin$,
   at $\theta = \pi/2$. On the first ramp $x' = \cos\theta_1 \ge 0$
   ($0 \le \theta_1 \le \theta_c \le \pi/2$), so $x \le x_c = M_x +
-  \Rmin\sin\theta_c \le M_x + \Rmin$; $\gamma_3$ has the same $x$
-  coordinates. The length is $\ell_c + \Rmin(\pi - 2\theta_c) + \ell_c$.
+  \Rmin\sin\theta_c \le M_x + \Rmin$. The points of $\gamma_3$ have the same
+  $x$ coordinates as
+  those of the first ramp. The length is $\ell_c + \Rmin(\pi - 2\theta_c) +
+  \ell_c$.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}

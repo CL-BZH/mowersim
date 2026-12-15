@@ -107,7 +107,7 @@ travel; Figure~\ref{fig:errors}).
   J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by a
   quarter turn to the left, $J(x, y) = (-y, x)$). At the closest point
   the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
-  e_y\,\bn(\tau)$; near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
+  e_y\,\bn(\tau)$. Near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
   the closest point is unique and moves smoothly. Along the path,
   $dQ/d\tau = \bm t$ and $d\bn/d\tau = -\kappa_{\mathrm{ref}}\,\bm t$ (the
   normal turns with the tangent). Differentiating in the distance $s$ that
@@ -183,10 +183,10 @@ travel; Figure~\ref{fig:errors}).
     = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
   \]
   The characteristic equation $X^2 + 2X/\ell_s + 1/\ell_s^2 = 0$ has the
-  double root $X = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$; the initial
+  double root $X = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$. The initial
   conditions give $A = e_0$ and $B - A/\ell_s = e_{\theta,0}$. The factor
   $e_0 + (e_0/\ell_s + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
-  once for $s > 0$; it does not vanish when $e_0$ and $e_0/\ell_s +
+  once for $s > 0$. It does not vanish when $e_0$ and $e_0/\ell_s +
   e_{\theta,0}$ have the same sign, nor when $e_0/\ell_s + e_{\theta,0} = 0$
   and the factor is the constant $e_0$ (Figure~\ref{fig:damped}).
 \end{proof}

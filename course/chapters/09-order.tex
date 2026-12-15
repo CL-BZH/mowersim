@@ -150,7 +150,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   \begin{itemize}
     \item ($\ge$) Let $\sigma$ be an order of $S \cup \{j\}$ ending with
       $(j, b)$, and $\sigma'$ the order of $S$ obtained by removing its last
-      cell; $\sigma'$ ends with some $(i, a)$, $i \in S$. Then
+      cell. Then $\sigma'$ ends with some $(i, a)$, $i \in S$. Then
       \[
         J(\sigma) = J(\sigma') + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
         \mathrm{entry}(j, b)\bigr) + t(j, b)
@@ -159,8 +159,9 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
       which is at least the right-hand side of the recursion.
     \item ($\le$) For any $i \in S$ and way $a$, appending $(j, b)$ to an
       order of $S$ of cost $D(S, i, a)$ gives an order of $S \cup \{j\}$
-      ending with $(j, b)$ of cost $D(S, i, a) + T_{\mathrm{tr}}(\dots) +
-      t(j, b)$; so $D(S \cup \{j\}, j, b)$ is at most the minimum of these.
+      ending with $(j, b)$ of cost $D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j,
+      b)$. Hence
+      $D(S \cup \{j\}, j, b)$ is at most the minimum of these.
   \end{itemize}
   Every order of all the cells ends with some $(i, a)$, so the best one
   costs $\min_{i,a} D(\{1, \dots, n\}, i, a)$. There are $2^n$ sets $S$,
@@ -322,8 +323,9 @@ speed.
 \begin{proof}
   A path that the mower can drive is a path of curvature at most $\kmax$,
   forward or in reverse, so it is at least as long as the shortest such
-  path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths});
-  driving a length $\ell$ takes at least $\ell / v_{\max}$.
+  path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths}).
+  Driving a length $\ell$
+  at a speed at most $v_{\max}$ takes at least $\ell / v_{\max}$.
 \end{proof}
 
 The grid part is only nearly a lower bound. A path of the point $P$ through

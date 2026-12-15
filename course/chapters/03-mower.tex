@@ -1407,8 +1407,9 @@ $P$: each point of the mower moves on its own circle around $C$
   (0, R)$ and the point $Q = (a, b)$ are both fixed, so $\rho = |Q - C| =
   \sqrt{a^2 + (b - R)^2}$ is constant. While $\kappa$ is constant, $C$ is
   fixed on the lawn too (Proposition~\ref{prop:icr}), so $Q$ stays on the
-  circle of centre $C$ and radius $\rho$, with speed $|\bv_Q| =
-  |\omega|\,\rho$; since $|\bv_P| = |\omega| R$, the ratio is $\rho/R$.
+  circle of centre $C$ and radius $\rho$, with speed
+  $|\bv_Q| = |\omega|\,\rho$. Since $|\bv_P| = |\omega| R$, the ratio of
+  the speeds is $\rho/R$.
 
   \emph{One blade.} Let $U$ be the blade centre, at the constant distance
   $\rho_i$ from $C$, and $D(U) = \{X : |X - U| \le r\}$ its disc. In a full
@@ -1805,8 +1806,9 @@ from the shape of the deck.
   $y_2$, and the half-circle about $U_2$ on the side $b \le y_2$.
   \begin{itemize}
     \item On the back side, the distance is $\sqrt{(d - r)^2 + (R - b)^2}$
-      at the point $(d - r, b)$; it decreases as $b$ goes up from $y_2$ to
-      $y_1$, since $b \le y_1 \le R$. On the front side, it is
+      at the point $(d - r, b)$. Since $b \le y_1 \le R$, the term $(R - b)^2$
+      decreases as $b$ goes up, so the distance decreases from $b = y_2$ to
+      $b = y_1$. On the front side, it is
       $\sqrt{(d + r)^2 + (R - b)^2}$ and increases as $b$ goes down from
       $y_1$ to $y_2$.
     \item On a circle of centre $U$ and radius $r$, the point at the angle
@@ -1847,9 +1849,10 @@ from the shape of the deck.
   the half-line and $\rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 +
   r$. This is~(i). A circle of radius $\rho$ strictly between them meets the
   boundary of $K$ in exactly two points, one on each of the two monotone
-  pieces. The points of the circle that are in $K$ form a closed set whose
-  ends lie on the boundary of $K$; it is not the whole circle, since $K$ is
-  convex and does not contain the centre $C$. So it is one of the two arcs
+  pieces. The points of the circle that are in $K$ form a closed set whose ends
+  lie on the boundary of $K$. This set is not the whole circle: since $K$
+  is convex, it would then contain the centre $C$, which it does not. So it is
+  one of the two arcs
   between the two points: a single arc. For $\rho = \rho_1 - r$ or
   $\rho_2 + r$, the only point is $N_{\mathrm{in}}$ or $N_{\mathrm{out}}$.
   This is~(ii).
@@ -1916,9 +1919,12 @@ Chapter~\ref{ch:measuring} uses it.
   \]
   This formula also gives $\weff(0) = 2y + 2r = w$, and it is even in $u$
   (changing $u$ into $-u$ exchanges the two roots). Each root is the length
-  of the vector $(du, 1 \mp yu)$, which depends on $u$ in an affine way;
-  the length of an affine function of $u$ is a convex function of $u$
-  (triangle inequality), so $\weff$ is convex. A convex even function is
+  of the vector $(du, 1 \mp yu)$, which depends on $u$ in an affine way. The
+  norm of an affine function of
+  $u$ is a convex function of $u$, by the triangle inequality: $|a + b(\lambda
+  u + (1 - \lambda) u')| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$ for
+  $\lambda \in [0, 1]$. A sum of convex functions is convex, so $\weff$ is
+  convex. A convex even function is
   smallest at $0$ and does not decrease on $[0, \infty)$: for $0 \le u <
   u'$, $u$ lies between $-u'$ and $u'$, so $\weff(u) \le \max(\weff(-u'),
   \weff(u')) = \weff(u')$.
@@ -2793,7 +2799,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   since $y$ is already the lateral offset of the blades. The line through
   $U_1 = (d, y)$ and $I = (d + \sigma, 0)$ has the slope
   $(0 - y)/\bigl((d + \sigma) - d\bigr) = -y/\sigma$, so its equation is
-  $\eta = -\frac{y}{\sigma}\xi + \eta_0$; it goes through $I$, so
+  $\eta = -\frac{y}{\sigma}\xi + \eta_0$. Since it goes through $I$,
   \[
     0 = -\frac{y}{\sigma}(d + \sigma) + \eta_0
     \quad\Longrightarrow\quad

@@ -314,32 +314,43 @@ the area to mow is simply the sum of all signed areas:
   \setminus P$ has two connected components, the inside $I$ (bounded) and
   the outside $E$ (unbounded), and $P$ is the boundary of each.
 
-  \emph{The crossings are finitely many and transversal.} The ray passes
-  through no vertex, so it cannot contain a whole edge (it would contain
-  its two ends); hence it meets each of the $n$ edges in at most one point,
-  not a vertex. Let $0 < \tau_1 < \dots < \tau_k$ be the parameters of
-  these points (none is $0$, since $q \notin P$).
+  \emph{Step 1: the crossings are finitely many.} If the ray contained a
+  whole edge, it would contain the two ends of that edge, which are
+  vertices. The ray passes through no vertex, so it contains no whole edge.
+  A line that does not contain a segment meets it in at most one point.
+  Hence the ray meets each of the $n$ edges in at most one point, which is
+  not a vertex. Let $\tau_1 < \dots < \tau_k$ be the parameters of these
+  points. Since $q \notin P$, $\tau_1 > 0$.
 
-  \emph{Each crossing switches the component.} Let $X = r(\tau_j)$, on the
-  edge $e$ and not a vertex. A small enough open disc $B$ about $X$ meets
-  $P$ only in $e$, and $e$ cuts it into two open half-discs $B^+$ and $B^-$,
-  each connected and disjoint from $P$, hence each in one component. They
-  are in different components: otherwise $B \setminus e$ would lie in one
-  component, say $I$, and the points of $e \cap B$ would not be in the
-  boundary of $E$, contradicting the Jordan curve theorem. The ray is not
-  along $e$, so for small $\epsilon > 0$, $r(\tau_j - \epsilon)$ and
-  $r(\tau_j + \epsilon)$ are in different half-discs.
+  \emph{Step 2: at each crossing, the component changes.} Let $X =
+  r(\tau_j)$, a point of an edge $e$ that is not a vertex. Take an open
+  disc $B$ about $X$ small enough to meet $P$ only in $e$. The segment $e$
+  cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc is
+  connected and disjoint from $P$, so each lies in one component. They lie
+  in different components: if both lay in $I$, then $B \setminus e \subset
+  I$, so no point of $e \cap B$ would be a limit of points of $E$,
+  contradicting that $P$ is the boundary of $E$ (and similarly with $I$
+  and $E$ exchanged). The ray is not along $e$, so for small $\epsilon >
+  0$ the points $r(\tau_j - \epsilon)$ and $r(\tau_j + \epsilon)$ are in
+  different half-discs, hence in different components.
 
-  \emph{Between crossings, no change.} On each interval $(\tau_j,
-  \tau_{j+1})$, and on $[0, \tau_1)$ and $(\tau_k, \infty)$, the ray does
-  not meet $P$; an interval is connected, so its image lies in one
-  component. $P$ is bounded: it lies in a disc $D$ of radius $\rho$ about
-  $q$. The set $\R^2 \setminus D$ is connected, unbounded and disjoint from
-  $P$, so it lies in $E$; for $\tau > \rho$, $r(\tau) \notin D$, so
-  $r(\tau) \in E$.
+  \emph{Step 3: between crossings, the component does not change.} Let
+  $J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
+  $(\tau_k, \infty)$. By the definition of the $\tau_j$, $r(J) \cap P =
+  \emptyset$. Since $J$ is connected and $r$ is continuous, $r(J)$ is
+  connected. A connected subset of $\R^2 \setminus P$ lies in one
+  component. Hence $r(J)$ lies in $I$ or in $E$.
 
-  Hence the component of $r(\tau)$ changes exactly $k$ times as $\tau$ goes
-  from $0$ to $\infty$, ending in $E$: $q \in E$ if $k$ is even and $q \in
+  \emph{Step 4: far out, the ray is outside.} Since $P$ is bounded, it lies
+  in a closed disc $D$ of radius $\rho$ about $q$. The set $\R^2 \setminus
+  D$ is connected, unbounded and disjoint from $P$. Since it is connected,
+  it lies in one component, and since it is unbounded, that component is
+  $E$. For $\tau > \rho$, $|r(\tau) - q| = \tau > \rho$, so $r(\tau) \notin
+  D$, and therefore $r(\tau) \in E$.
+
+  \emph{Conclusion.} By Steps 2 and 3, as $\tau$ goes from $0$ to
+  $\infty$, the component of $r(\tau)$ changes exactly $k$ times, and by
+  Step 4 it ends in $E$. Hence $q = r(0) \in E$ if $k$ is even, and $q \in
   I$ if $k$ is odd.
 \end{proof}
 
@@ -556,9 +567,11 @@ Figure~\ref{fig:lens}.
     MI = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
   \]
   The triangles $O_1MI$ and $O_1MI'$ are mirror images in the line
-  $O_1O_2$, so the angle of $O_1MI'$ at $O_1$ is $\alpha$ too, and the
-  sector has angle $2\alpha$; its area is the fraction
-  $2\alpha/(2\pi)$ of the disc: $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
+  $O_1O_2$, so the angle of $O_1MI'$ at $O_1$ is $\alpha$ too, and the sector
+  has
+  angle $2\alpha$. A sector of angle $2\alpha$ is the fraction
+  $2\alpha/(2\pi)$ of the disc, so its area is
+  $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
   The triangle has base $II' = 2\,MI$ and height $O_1M = c/2$, so its area
   is
   \[
@@ -649,7 +662,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   \]
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.1]
+  \begin{tikzpicture}[scale=0.85]
     \def\e{0.9}
     % (a) one segment
     \begin{scope}

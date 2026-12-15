@@ -65,23 +65,23 @@ radius $c$ about $p$ (Figure~\ref{fig:offsetdisc}).
 \end{proposition}
 
 \begin{proof}
-  We show the equivalent statement: $\operatorname{dist}(p, \R^2 \setminus
-  \Omega) < c$ if and only if $B(p, c)$ does not lie in $\Omega$.
+  Write $X = \R^2 \setminus \Omega$ for the outside. Both directions rest
+  on one fact: a point $q$ is in the disc $B(p, c)$ exactly when
+  $|p - q| < c$.
 
-  \emph{If the disc does not lie in $\Omega$,} some point $q$ of $B(p, c)$
-  is outside $\Omega$. The distance to the outside is at most the distance
-  to any point outside, in particular to $q$, and $|p - q| < c$ because $q$
-  is in the disc:
-  \[
-    \operatorname{dist}(p, \R^2 \setminus \Omega) \le |p - q| < c .
-  \]
+  \emph{If $p \in \Omega_c$, the disc lies in $\Omega$.} Take any point $q$
+  outside, $q \in X$. The distance to the outside is at most the distance
+  to each of its points, so $|p - q| \ge \operatorname{dist}(p, X) \ge c$.
+  Hence $q$ is not in $B(p, c)$. No point outside is in the disc: the disc
+  lies in $\Omega$ (Figure~\ref{fig:offsetdisc}, a).
 
-  \emph{If $\operatorname{dist}(p, \R^2 \setminus \Omega) = \delta < c$,}
-  then $c$ is larger than the greatest lower bound $\delta$ of the
-  distances from $p$ to the points outside, so $c$ is not a lower bound of
-  them: some point $q$ outside $\Omega$ has $|p - q| < c$. This $q$ is in
-  $B(p, c)$ and not in $\Omega$, so the disc does not lie in $\Omega$
-  (Figure~\ref{fig:offsetdisc}, b).
+  \emph{If the disc lies in $\Omega$, then $p \in \Omega_c$.} Take any
+  point $q$ outside. It is not in the disc, so $|p - q| \ge c$. Thus $c$ is
+  at most every distance from $p$ to a point outside: $c$ is a lower bound
+  of these distances. Their greatest lower bound, $\operatorname{dist}(p,
+  X)$, is therefore at least $c$, and $p \in \Omega_c$. Figure
+  \ref{fig:offsetdisc}~(b) shows the opposite case: a point $q$ outside
+  within $c$ of $p$ puts the distance below $c$ and pokes out of the disc.
 \end{proof}
 
 When $\Omega$ is a polygon with holes, the distance from a point of
@@ -811,7 +811,7 @@ Figure~\ref{fig:headlands}).
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figures/headlands}
+  \includegraphics[width=0.82\textwidth]{figures/headlands}
   \caption{Two headland passes on the three example lawns (left: the path of
     the rear axle, blue forward, red dashed reverse, grey with the blades
     off; right: the grass cut, green once, orange twice, red not yet). The

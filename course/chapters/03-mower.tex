@@ -1894,10 +1894,10 @@ The proposition bounds what $K$ covers, not what the blades cut at each
 instant. Since the blades lie in $K$, all the grass they cut from the
 moment they are engaged lies in the area that $K$ has covered since then:
 at most $a_K$ at the start, plus $\weff\,ds$ for each piece $ds$ of the
-drive. That cumulative bound is the one Chapter~\ref{ch:measuring} uses;
-per instant, the discs alone can cut more than $\weff\,ds$, by reaching
-grass that $K$ has already been over (the end of this section shows
-this).
+drive. That cumulative bound is the one Chapter~\ref{ch:measuring} uses. Per
+instant, the discs can cut more than $\weff\,ds$: $K$ also covers the
+notches between them, where the blades do not cut, and a disc may cut that
+grass a moment later, but it was counted when $K$ first covered it.
 
 The hypothesis of Proposition~\ref{prop:weff}, and the radii of $K$, follow
 from the shape of the deck.
@@ -1975,11 +1975,11 @@ from the shape of the deck.
   $\rho_1 - r < \rho < \rho_2 + r$.
   \begin{itemize}
     \item \emph{$\Gamma$ meets the boundary of $K$ in exactly two points
-      $Y_1$, $Y_2$.} Along each of the two pieces of the boundary between
-      $N_{\mathrm{in}}$ and $N_{\mathrm{out}}$, the distance to $C$ is
-      continuous and strictly monotone from $\rho_1 - r$ to $\rho_2 + r$;
-      by the intermediate value theorem it takes the value $\rho$ exactly
-      once on each piece.
+      $Y_1$, $Y_2$.} On each of the two pieces of the boundary between
+      $N_{\mathrm{in}}$ and
+      $N_{\mathrm{out}}$, the distance to $C$ is continuous and strictly
+      monotone from $\rho_1 - r$ to $\rho_2 + r$, so it takes the value
+      $\rho$ exactly once (intermediate value theorem).
     \item \emph{Each of the two open arcs of $\Gamma$ between $Y_1$ and
       $Y_2$ lies entirely in $K$ or entirely outside it.} Such an arc is
       connected and contains no point of the boundary of $K$, so it cannot
@@ -2008,8 +2008,8 @@ curvature
 $|\kappa| \le \kmax$, left and right; the tests of the code check it on
 circles about $C$ for a range of radii. The area of the hull is
 $a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
-\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$;
-Chapter~\ref{ch:measuring} uses it.
+\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$
+(used in Chapter~\ref{ch:measuring}).
 
 \begin{example}{Effective width at full lock}{weffnum}
   With the radii of Example~\ref{ex:uncut}:
@@ -2092,8 +2092,9 @@ Chapter~\ref{ch:measuring} uses it.
   would cancel exactly. But the deck is ahead of the axle, so all its points
   are a little farther from the centre of rotation and travel a little
   farther: a metre of turning cuts slightly more grass than a metre in a
-  straight line. This is used in Chapter~\ref{ch:measuring}
-  to bound how short a complete mowing path can be.
+  straight line. Chapter~\ref{ch:measuring} uses this to bound how short a
+  mowing path
+  can be.
 \end{inwords}
 
 \paragraph{Why the hull, and not the discs?}

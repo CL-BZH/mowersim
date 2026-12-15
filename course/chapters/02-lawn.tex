@@ -361,10 +361,24 @@ the area to mow is simply the sum of all signed areas:
   $E$. For $\tau > \rho$, $|r(\tau) - q| = \tau > \rho$, so $r(\tau) \notin
   D$, and therefore $r(\tau) \in E$.
 
-  \emph{Conclusion.} By Steps 2 and 3, as $\tau$ goes from $0$ to
-  $\infty$, the component of $r(\tau)$ changes exactly $k$ times, and by
-  Step 4 it ends in $E$. Hence $q = r(0) \in E$ if $k$ is even, and $q \in
-  I$ if $k$ is odd.
+  \emph{Conclusion.} Write $J_0 = [0, \tau_1)$, $J_j = (\tau_j,
+  \tau_{j+1})$ for $1 \le j < k$, and $J_k = (\tau_k, \infty)$ (if $k = 0$,
+  $J_0 = [0, \infty)$). By Step 3, $r(J_j)$ lies in one component; call it
+  $c_j \in \{I, E\}$. For $1 \le j \le k$ and small $\epsilon > 0$, the
+  point $r(\tau_j - \epsilon)$ is in $r(J_{j-1})$ and $r(\tau_j +
+  \epsilon)$ in $r(J_j)$, and by Step 2 they are in different components:
+  $c_j \ne c_{j-1}$. There are only two components, so $c_j$ is the other
+  one than $c_{j-1}$, and by induction on $j$,
+  \[
+    c_j = c_0 \ \text{if $j$ is even}, \qquad
+    c_j \ne c_0 \ \text{if $j$ is odd}.
+  \]
+  By Step 4, $r(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
+  $J_k$, so $c_k = E$. Finally $q = r(0) \in r(J_0)$, so $q \in c_0$:
+  \begin{itemize}
+    \item if $k$ is even, $c_0 = c_k = E$, and $q$ is outside;
+    \item if $k$ is odd, $c_0 \ne c_k = E$, so $c_0 = I$, and $q$ is inside.
+  \end{itemize}
 \end{proof}
 
 A point is on the lawn if it is inside the border, and neither inside nor

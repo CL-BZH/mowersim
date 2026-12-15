@@ -144,23 +144,44 @@ simplest case is the U-turn at full lock.
 \end{figure}
 
 \begin{proof}
-  At the end of the ramp the curvature is $\kmax$, so the arc that follows
-  has its centre at the distance $\Rmin$ to the left of the heading
-  $\theta_c$: $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. The
-  arc runs from the heading $\theta_c$ to $\pi - \theta_c$, so it is
-  symmetric about the horizontal line through its centre, $y = M_y$, and it
-  ends at the mirror image of $(x_c, y_c)$, where the second ramp starts. A
-  reflection reverses the sign of the curvature, and driving a path from its
-  end to its start reverses it again; so along the second ramp the
-  curvature falls from $\kmax$ to $0$ at the rate $\mu$, and it matches the
-  arc where they meet: the curvature is continuous. The second ramp ends at
-  the mirror image of the origin, $(0, 2M_y)$, with the mirror heading
-  $\pi$. The two ramps turn the heading by $\theta_c$ each, the arc by the
-  rest, $\pi - 2\theta_c \ge 0$, on a length $\Rmin(\pi - 2\theta_c)$.
-  Since $\theta_c \le \pi/2$, the arc contains the point where the heading
-  is $\pi/2$, which is the point of the arc furthest along $x$, at $M_x +
-  \Rmin$; the ramps, whose headings stay between $0$ and $\theta_c$ and
-  between $\pi - \theta_c$ and $\pi$, do not go further.
+  Parametrise by the distance $s$ and write $\gamma_1(s)$, $s \in [0,
+  \ell_c]$, for the ramp: $\kappa_1(s) = \mu s$, so its heading is
+  $\theta_1(s) = \int_0^s \mu\tau\,d\tau = \mu s^2/2$ and $\theta_1(\ell_c)
+  = \mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
+
+  \emph{The arc.} At $\gamma_1(\ell_c) = (x_c, y_c)$ the curvature is
+  $\kmax$, so the arc has its centre $\Rmin$ to the left of the heading:
+  $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. A point of a left
+  arc of centre $M$ with heading $\theta$ is $M + \Rmin(\sin\theta,
+  -\cos\theta)$; for $\theta = \theta_c$ this is $(x_c, y_c)$, and for
+  $\theta = \pi - \theta_c$ it is $M + \Rmin(\sin\theta_c, \cos\theta_c) =
+  (x_c,\, 2M_y - y_c)$. The arc turns by $\pi - 2\theta_c \ge 0$, on the
+  length $\Rmin(\pi - 2\theta_c)$.
+
+  \emph{The second ramp.} Let $\sigma_M(x, y) = (x, 2M_y - y)$ be the
+  reflection in $y = M_y$, and $\gamma_3(u) = \sigma_M\bigl(\gamma_1(\ell_c
+  - u)\bigr)$, $u \in [0, \ell_c]$. Its tangent is
+  \[
+    \gamma_3'(u) = \sigma_M\bigl(-\gamma_1'(\ell_c - u)\bigr)
+    = \bigl(-\cos\theta_1(\ell_c - u),\ \sin\theta_1(\ell_c - u)\bigr)
+    = \bigl(\cos\theta_3(u), \sin\theta_3(u)\bigr)
+  \]
+  with $\theta_3(u) = \pi - \theta_1(\ell_c - u)$, a unit vector: $u$ is the
+  distance along $\gamma_3$. Its curvature is $\theta_3'(u) =
+  \theta_1'(\ell_c - u) = \mu(\ell_c - u)$, which falls from $\kmax$ to $0$.
+  At $u = 0$, $\gamma_3(0) = \sigma_M(x_c, y_c)$ and $\theta_3(0) = \pi -
+  \theta_c$: the end point and heading of the arc, and the curvature
+  $\kmax$ of the arc, so position, heading and curvature are continuous
+  there; they are continuous at the start of the arc for the same reason.
+  At $u = \ell_c$, $\gamma_3 = \sigma_M(0, 0) = (0, 2M_y)$ and $\theta_3 =
+  \pi - 0 = \pi$.
+
+  \emph{Reach and length.} On the arc, $x = M_x + \Rmin\sin\theta$ for
+  $\theta \in [\theta_c, \pi - \theta_c] \ni \pi/2$, largest, $M_x + \Rmin$,
+  at $\theta = \pi/2$. On the first ramp $x' = \cos\theta_1 \ge 0$
+  ($0 \le \theta_1 \le \theta_c \le \pi/2$), so $x \le x_c = M_x +
+  \Rmin\sin\theta_c \le M_x + \Rmin$; $\gamma_3$ has the same $x$
+  coordinates. The length is $\ell_c + \Rmin(\pi - 2\theta_c) + \ell_c$.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
@@ -338,7 +359,7 @@ Figure~\ref{fig:smoothplans} and the table below show the complete plans.
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/smooth_plans}
+  \includegraphics[width=0.8\textwidth]{figures/smooth_plans}
   \caption{The complete planner with turns and paths that the steering can
     follow (curvature ramps everywhere, except, on the garden,
     \cnum{smgardenkeptparts} stretches of the headland kept as planned), on

@@ -1403,22 +1403,35 @@ $P$: each point of the mower moves on its own circle around $C$
 \end{figure}
 
 \begin{proof}
-  The distance from $(a, b)$ to $C = (0, R)$ is $\sqrt{a^2 + (b - R)^2}$.
-  While $\kappa$ is constant, $C$ does not move
-  (Proposition~\ref{prop:icr}), and the distance from $(a, b)$ to $C$, two
-  points fixed in the mower frame, does not change: the point moves on the
-  circle of that radius about $C$, at speed $|\omega|\rho$, while $P$, at
-  distance $R$, moves at $|\omega| R$. A disc of radius $r$ whose centre stays
-  at distance $\rho_i$ from $C$ covers, as it goes round, exactly the points at
-  distance between $\rho_i - r$ and $\rho_i + r$ from $C$, provided $C$ is
-  not inside the disc ($\rho_i \ge r$). This holds as soon as the blades are
-  ahead of the rear axle by more than their radius, $d > r$: $C$ is on the
-  line of the rear axle, $a = 0$ in the coordinates $(a, b)$ of the mower
-  frame, and the centre of a blade at $a = d$, so
-  $\rho_i \ge d > r$. For the default mower, $d = \SI{\cnum{md}}{\metre}$
-  and $r = \SI{\cnum{mr}}{\metre}$. The union of overlapping annuli is the
-  annulus
-  from the smallest inner radius to the largest outer one.
+  \emph{Each point moves on a circle about $C$.} In the mower frame, $C =
+  (0, R)$ and the point $Q = (a, b)$ are both fixed, so $\rho = |Q - C| =
+  \sqrt{a^2 + (b - R)^2}$ is constant. While $\kappa$ is constant, $C$ is
+  fixed on the lawn too (Proposition~\ref{prop:icr}), so $Q$ stays on the
+  circle of centre $C$ and radius $\rho$, with speed $|\bv_Q| =
+  |\omega|\,\rho$; since $|\bv_P| = |\omega| R$, the ratio is $\rho/R$.
+
+  \emph{One blade.} Let $U$ be the blade centre, at the constant distance
+  $\rho_i$ from $C$, and $D(U) = \{X : |X - U| \le r\}$ its disc. In a full
+  turn, $U$ takes every position on the circle $\{|U - C| = \rho_i\}$. Let
+  $A_i = \{X : \rho_i - r \le |X - C| \le \rho_i + r\}$.
+  \begin{itemize}
+    \item If $X \in D(U)$ for some such $U$, then by the triangle inequality
+      $|X - C| \le |X - U| + |U - C| \le r + \rho_i$ and $|X - C| \ge
+      |U - C| - |X - U| \ge \rho_i - r$: $X \in A_i$.
+    \item Conversely, let $X \in A_i$. Then $X \ne C$, since $\rho_i - r >
+      0$ ($\rho_i = \sqrt{d^2 + (R - y_i)^2} \ge d > r$). Take $U = C +
+      \rho_i (X - C)/|X - C|$, on the circle and on the half-line from $C$
+      through $X$. Then $|X - U| = \bigl||X - C| - \rho_i\bigr| \le r$, so
+      $X \in D(U)$.
+  \end{itemize}
+  So the blade sweeps exactly $A_i$, and $C \notin A_i$: the centre of
+  rotation is never under a blade.
+
+  \emph{All the blades.} The union of the annuli $A_i$ is the set of $X$
+  with $|X - C|$ in the union of the intervals $[\rho_i - r, \rho_i + r]$.
+  If these intervals overlap, their union is the interval
+  $[\min_i \rho_i - r, \max_i \rho_i + r] = [\rho_{\mathrm{in}},
+  \rho_{\mathrm{out}}]$.
 \end{proof}
 
 Only a machine that could turn about a point under one of its blades would
@@ -1698,8 +1711,8 @@ has not been over before.
   Let the mower drive on an arc of curvature $\kappa \neq 0$
   ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that every circle
   about $C$ meets the deck hull $K$ in a single arc (or not at all). While
-  $P$ travels a distance $ds$, the area that $K$ covers for the first time
-  is at most $\weff(\kappa)\,ds$, where
+  $P$ travels a distance $|ds|$, forward or in reverse, the area that $K$
+  covers for the first time is at most $\weff(\kappa)\,|ds|$, where
   \[
     \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
       - \rho_{\mathrm{in}}^2}{2R}
@@ -1711,25 +1724,47 @@ has not been over before.
 \end{proposition}
 
 \begin{proof}
-  While the heading turns by $d\theta$, $P$ travels $ds = R\,d\theta$ and
-  every point of the mower turns by $d\theta$ about $C$. A circle of radius
-  $\rho$ about $C$ meets $K$ only if $\rho_{\mathrm{in}} \le \rho \le
-  \rho_{\mathrm{out}}$, and then in a single arc. That arc turns by
-  $d\theta$ along the circle, so the points of the circle that $K$ covers
-  for the first time lie in the piece of length $\rho\,d\theta$ in front of
-  it (Figure~\ref{fig:sliding}). Adding the pieces over all the circles,
-  the area $K$ covers for the first time is at most
+  Take $\kappa > 0$ (a right turn is the mirror image) and polar
+  coordinates $(\rho, \psi)$ about $C$, in which the area element is
+  $\rho\,d\rho\,d\psi$. While the heading turns by $d\theta$ ($d\theta >
+  0$ driving forward, $d\theta < 0$ in reverse), $P$ travels the distance
+  $|ds| = R\,|d\theta|$, and the mower, $K$ with it, turns by $d\theta$
+  about $C$ (Proposition~\ref{prop:icr}): a point at $(\rho, \psi)$ goes to
+  $(\rho, \psi + d\theta)$.
+
+  Fix $\rho$. If $\rho < \rho_{\mathrm{in}}$ or $\rho >
+  \rho_{\mathrm{out}}$, the circle of radius $\rho$ does not meet $K$.
+  Otherwise, by hypothesis, it meets $K$ in one arc, $\{\psi_0 \le \psi \le
+  \psi_1\}$ say, and after the rotation in $\{\psi_0 + d\theta \le \psi \le
+  \psi_1 + d\theta\}$. The points of this circle that $K$ covers during the
+  rotation and that are not in the initial arc form the interval
+  $I(\rho) = \{\psi_1 < \psi \le \psi_1 + d\theta\}$ if $d\theta > 0$, and
+  $I(\rho) = \{\psi_0 + d\theta \le \psi < \psi_0\}$ if $d\theta < 0$: in
+  both cases an angular interval of length $|d\theta|$.
+
+  The set of points covered for the first time is therefore contained in
+  $\{(\rho, \psi) : \rho_{\mathrm{in}} \le \rho \le \rho_{\mathrm{out}},\
+  \psi \in I(\rho)\}$, of area
   \[
-    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
+    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}
+      \int_{I(\rho)} \rho\,d\psi\,d\rho
+    = \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,|d\theta|\,d\rho
     = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
-      d\theta
-    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, ds ,
+      |d\theta|
+    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, |ds| ,
   \]
-  with equality when $K$ has not yet been over any of these pieces.
-  Straight ahead, the
-  lines in the direction of travel play the part of the circles: each meets
-  $K$, a convex set of width $w$ across that direction, in a single
-  segment, which advances by $ds$, and the new area is at most $w\,ds$.
+  with equality when none of these points was covered before
+  (Figure~\ref{fig:sliding}).
+
+  Straight ahead ($\kappa = 0$), take coordinates $(\xi, \eta)$ with $\xi$
+  along the direction of travel. $K$ is convex, so each line $\eta =
+  \text{const}$ meets it in one segment $\{\xi_0 \le \xi \le \xi_1\}$, and
+  these lines meet $K$ for $\eta$ in an interval of length $w$, its width
+  across the direction of travel. When $K$ advances by $ds$, the new points
+  on the line are those with $\xi_1 < \xi \le \xi_1 + ds$ ($\xi_0 + ds \le
+  \xi < \xi_0$ in reverse), of length $|ds|$, so the new area is at most
+  $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
+  $w\,|ds|$.
 \end{proof}
 
 The proposition bounds what $K$ covers, not what the blades cut at each
@@ -1804,11 +1839,13 @@ from the shape of the deck.
   $N_{\mathrm{in}}$ to
   $N_{\mathrm{out}}$ (inner half-circle, front side, outer half-circle). Its
   smallest
-  value is $\rho_1 - r$ and its largest $\rho_2 + r$, and every point of
-  $K$ is at a distance between these (a point of $K$ inside the boundary is
-  on a segment between two points of the boundary along a ray from $C$,
-  or $C$ would be in $K$, which it is not since $|CU_i| \ge d > r$); this
-  is~(i). A circle of radius $\rho$ strictly between them meets the
+  value is $\rho_1 - r$ and its largest $\rho_2 + r$ on the boundary. For
+  a point $X$ of $K$ inside it, the half-line from $C$ through $X$ meets
+  the convex compact set $K$ in a segment $[X^-, X^+]$ with $X^\pm$ on the
+  boundary, and $C \notin K$ (every point of $K$ is within $r$ of a blade
+  centre, and $|CU_i| \ge d > r$), so $X$ lies between $X^-$ and $X^+$ on
+  the half-line and $\rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 +
+  r$. This is~(i). A circle of radius $\rho$ strictly between them meets the
   boundary of $K$ in exactly two points, one on each of the two monotone
   pieces. The points of the circle that are in $K$ form a closed set whose
   ends lie on the boundary of $K$; it is not the whole circle, since $K$ is

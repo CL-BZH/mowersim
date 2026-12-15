@@ -438,12 +438,31 @@ passes; a simple model estimates them.
 \end{figure}
 
 \begin{proof}
-  The two passes are $\lambda = w - o$ apart, and their cuts meet as long as the
-  distance between them stays below $w$, that is as long as their errors
-  move them apart by less than $o$. The difference of two independent
-  normal errors is normal with standard deviation $\sqrt 2\,\sigma_e$, and
-  it exceeds $o$ with the probability $\Phi_{\mathcal N}(-o/(\sqrt
-  2\,\sigma_e))$.
+  Measure lateral positions across the passes, and let the two passes be
+  planned at $q$ and $q + \lambda$, with $\lambda = w - o$. Driven with
+  the lateral errors $e_1$ and $e_2$, they cut the bands
+  \[
+    \bigl[q + e_1 - \tfrac w2,\ q + e_1 + \tfrac w2\bigr]
+    \quad\text{and}\quad
+    \bigl[q + \lambda + e_2 - \tfrac w2,\ q + \lambda + e_2 + \tfrac w2\bigr].
+  \]
+  A gap opens between them if and only if the second band starts after the
+  first ends:
+  \[
+    q + \lambda + e_2 - \tfrac w2 > q + e_1 + \tfrac w2
+    \iff e_2 - e_1 > w - \lambda = o .
+  \]
+  If $e_1, e_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then $e_2 -
+  e_1 \sim \mathcal N(0, 2\sigma_e^2)$, so $Z = (e_2 - e_1)/(\sqrt2\,
+  \sigma_e)$ is standard normal and
+  \[
+    p = \Pr(e_2 - e_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
+    = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
+  \]
+  by the symmetry of the standard normal distribution. Since
+  $\Phi_{\mathcal N}$ is increasing, $p \le p_{\max} = \Phi_{\mathcal
+  N}(-z)$ if and only if $o/(\sqrt2\,\sigma_e) \ge z$, that is $o \ge
+  \sqrt2\,\sigma_e z$.
 \end{proof}
 
 \begin{example}{The overlap the errors need}{overlap}
@@ -477,7 +496,7 @@ Figure~\ref{fig:following} shows one of the runs with errors of
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/following}
+  \includegraphics[width=0.84\textwidth]{figures/following}
   \caption{The plan of the rectangle with ramps, driven by the feedback
     controller with localisation errors of \SI{5}{\centi\metre} and $1°$.
     Left: the executed path (blue forward, red reverse, grey blades off).

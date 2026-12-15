@@ -139,30 +139,60 @@ The code uses the geometry library Shapely, whose \code{buffer(-c)}
 computes $\Omega_c$, and replaces each such arc by the sharp corner where the
 two offset segments, extended, meet (a ``mitred join''): a corner then stays
 a single vertex, which the planner treats once. This adds to $\Omega_c$ the
-small region between the arc and the sharp corner. Its points still have a
-clearance of at least $c$ (Figure~\ref{fig:mitre}):
-\begin{itemize}
-  \item Near the reflex corner, $\Omega$ is the union of two half-planes:
-    $H_1$, on the lawn's side of the line of the first edge, and $H_2$, on
-    the lawn's side of the line of the second.
-  \item The offset of a half-plane by $c$ is the half-plane shifted by $c$
-    into it: $(H_1)_c$ is bounded by the offset line of the first edge,
-    $(H_2)_c$ by that of the second. Their union is the region bounded by
-    the two offset lines up to the point where they meet: the mitred
-    region.
-  \item A point of $(H_1)_c$ is the centre of an open disc of radius $c$
-    that fits in $H_1$ (Proposition~\ref{prop:offsetdisc} applied to
-    $H_1$), hence in $\Omega$, so the point is in $\Omega_c$
-    (Proposition~\ref{prop:offsetdisc} again); the same holds for
-    $(H_2)_c$. So the mitred region lies in $\Omega_c$, as long as the
-    discs stay in the part of $\Omega$ near the corner.
-\end{itemize}
-The two offset lines are at the distance $c$ from the edge lines, so they
-meet on the bisector of the corner, at the distance $c/\sin(\gamma/2) \ge
-c$ from it, where $\gamma < \pi$ is the angle of the outside at the corner
-(the right triangle with the hypotenuse along the bisector, the side $c$
-and the angle $\gamma/2$). For a very sharp reflex corner this distance is
-large, and Shapely cuts the mitred corner off, which only removes points.
+small region between the arc and the sharp corner. The next proposition
+shows that its points still have a clearance of at least $c$
+(Figure~\ref{fig:mitre}).
+
+Put the reflex corner at the origin. Let $\bn_1$ and $\bn_2$ be the unit
+normals of the two edges that meet there, pointing into the lawn, and
+\[
+  H_i = \{\, x \in \R^2 : x \cdot \bn_i \ge 0 \,\}, \qquad i = 1, 2,
+\]
+the half-plane on the lawn's side of the line of edge $i$. Let $U$ be an
+open disc about the corner, small enough that it meets no other edge; then
+$\Omega \cap U = (H_1 \cup H_2) \cap U$. The \emph{mitred region} is
+\[
+  M = \{\, x : x \cdot \bn_1 \ge c \,\} \cup \{\, x : x \cdot \bn_2 \ge c
+    \,\},
+\]
+bounded by the two offset lines $x \cdot \bn_1 = c$ and $x \cdot \bn_2 = c$
+up to their intersection, the \emph{mitred corner}.
+
+\begin{proposition}{Mitred joins keep the clearance}{mitre}
+  Let $\gamma \in (0, \pi)$ be the angle of the outside of $\Omega$ at the
+  corner. Every $p \in M$ with $B(p, c) \subset U$ is in $\Omega_c$. The
+  mitred corner is $m = d_m\,\bb$, where $\bb = (\bn_1 + \bn_2)/|\bn_1 +
+  \bn_2|$ is the unit vector of the bisector and $d_m = c/\sin(\gamma/2)$.
+\end{proposition}
+
+\begin{proof}
+  Let $p \in M$, say $p \cdot \bn_1 \ge c$, with $B(p, c) \subset U$. For
+  $q \in B(p, c)$, by the Cauchy--Schwarz inequality,
+  \[
+    q \cdot \bn_1 = p \cdot \bn_1 + (q - p) \cdot \bn_1
+    \ge c - |q - p| > 0 ,
+  \]
+  so $q \in H_1$. Hence $B(p, c) \subset H_1 \cap U \subset \Omega$, and
+  $p \in \Omega_c$ by Proposition~\ref{prop:offsetdisc}. The case
+  $p \cdot \bn_2 \ge c$ is the same.
+
+  The outside near the corner is $\{x : x \cdot \bn_1 < 0,\ x \cdot \bn_2 <
+  0\}$, a wedge of angle $\gamma$, whose edges are perpendicular to $\bn_1$
+  and $\bn_2$; so the angle between $\bn_1$ and $\bn_2$ is $\pi - \gamma$,
+  and each makes the angle $(\pi - \gamma)/2$ with $\bb$:
+  \[
+    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\frac{\pi - \gamma}{2}
+    = \sin\frac{\gamma}{2} .
+  \]
+  For $\tau \ge 0$, the point $\tau\bb$ satisfies $\tau\bb \cdot \bn_i =
+  \tau\sin(\gamma/2)$, which equals $c$ for both $i$ when $\tau =
+  c/\sin(\gamma/2)$. Two non-parallel
+  lines meet in one point, so this point is the mitred corner.
+\end{proof}
+
+Since $\sin(\gamma/2) \le 1$, $d_m \ge c$. For a very sharp reflex corner
+($\gamma$ small) $d_m$ is large, and Shapely cuts the mitred corner off,
+which only removes points from $M$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
@@ -550,23 +580,38 @@ follow circular arcs tangent to its edges.
 \end{figure}
 
 \begin{proof}
-  The centre of an arc tangent to both edges lies on the bisector of the
-  angle between them, at the distance $\rho$ from each edge. At each
-  tangent point the radius is perpendicular to the edge, so the radii to
-  the two tangent points make the same angle as the two edges' directions,
-  $|\varphi|$, the angle the arc turns by. The two right triangles
-  centre--tangent point--vertex have the same hypotenuse (centre to
-  vertex) and a side of the same length $\rho$, so they are congruent, and
-  the bisector splits the angle $|\varphi|$ at the centre into two halves.
-  In each triangle, the side next to the angle $|\varphi|/2$ at the centre
-  is the radius $\rho$, and the side opposite is the distance $t$ from the
-  tangent point to the vertex, so $\tan(|\varphi|/2) = t/\rho$, that is
-  $t = \rho\tan(|\varphi|/2)$. If each vertex
-  uses at most half of each adjacent edge, $t \le \ell/2$ for the two
-  vertices of an edge of length $\ell$, the two arcs on that edge use at
-  most $\ell/2 + \ell/2 = \ell$ of it and cannot overlap; $t =
-  \rho\tan(|\varphi|/2) \le \min(\ell_{\mathrm{prev}},
-  \ell_{\mathrm{next}})/2$ is the bound on $\rho$ of the statement.
+  Put the vertex $V$ at the origin, and let $\bu_1$ and $\bu_2$ be the unit
+  directions of the edges before and after it, with $\bu_2 =
+  \operatorname{Rot}(\varphi)\,\bu_1$ and $0 < \varphi < \pi$ (a left turn;
+  a right turn is its mirror image). Let $J$ be the rotation by $+\pi/2$. An
+  arc of radius $\rho$ turning left, tangent to the first edge at
+  $T_1 = -t_1\bu_1$, has its centre at $O = T_1 + \rho J\bu_1$; if it is
+  also tangent to the second edge at $T_2 = t_2\bu_2$, then $O = T_2 +
+  \rho J\bu_2$. Equating the two expressions of $O$,
+  \[
+    -t_1\bu_1 - t_2\bu_2 = \rho J(\bu_2 - \bu_1).
+    \tag{$*$}
+  \]
+  Let $k = \bu_1 \cdot \bu_2 = \cos\varphi < 1$. Taking the dot product of
+  $(*)$ with $\bu_1 - \bu_2$, the right-hand side vanishes ($Jv \cdot v = 0$
+  for every $v$), and
+  \[
+    -t_1(1 - k) - t_2(k - 1) = 0, \qquad\text{so}\qquad t_1 = t_2 =: t .
+  \]
+  Then $(*)$ reads $-t(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Taking
+  norms, with $|\bu_1 + \bu_2|^2 = 2 + 2k = 4\cos^2(\varphi/2)$,
+  $|\bu_2 - \bu_1|^2 = 2 - 2k = 4\sin^2(\varphi/2)$ and $|Jv| = |v|$,
+  \[
+    2t\cos\frac{\varphi}{2} = 2\rho\sin\frac{\varphi}{2},
+    \qquad\text{so}\qquad t = \rho\tan\frac{\varphi}{2}
+  \]
+  ($\cos(\varphi/2) > 0$ since $0 < \varphi < \pi$).
+
+  The arcs at the two ends of an edge of length $\ell$ use lengths $t$ and
+  $t'$ of it, and they do not overlap if $t + t' \le \ell$, which holds
+  when $t \le \ell/2$ and $t' \le \ell/2$. At a vertex this requires
+  $\rho\tan(|\varphi|/2) \le \min(\ell_{\mathrm{prev}},
+  \ell_{\mathrm{next}})/2$, that is $\rho \le \rho_{\max}$.
 \end{proof}
 
 The planner gives each vertex of the offset polygon the radius
@@ -818,7 +863,7 @@ Figure~\ref{fig:headlands}).
 
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=0.82\textwidth]{figures/headlands}
+  \includegraphics[width=0.8\textwidth]{figures/headlands}
   \caption{Two headland passes on the three example lawns (left: the path of
     the rear axle, blue forward, red dashed reverse, grey with the blades
     off; right: the grass cut, green once, orange twice, red not yet). The

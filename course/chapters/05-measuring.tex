@@ -331,9 +331,13 @@ the last sample before the stop and the stop itself
   which is the first claim.
 
   \emph{Nearest sample.} Take a moment $t$ between two samples, at the
-  moments $t_k$ and $t_{k+1}$. $P$ drives
-  $\Delta s$ from the first sample to the second, so it drives at most
-  $\Delta s/2$ between $t$ and one of them, the nearest
+  moments $t_k$ and $t_{k+1}$, and let
+  \[
+    a = \int_{t_k}^{t} |v|\,dt, \qquad b = \int_{t}^{t_{k+1}} |v|\,dt
+  \]
+  be the distances $P$ drives from $t_k$ to $t$ and from $t$ to
+  $t_{k+1}$. Then $a + b \le \Delta s$, so $\min(a, b) \le \Delta s/2$:
+  $P$ drives at most $\Delta s/2$ between $t$ and the nearer sample
   (Figure~\ref{fig:nearestsample}). Between $t$ and that sample, a point
   $Q$ of the blade discs moves at most the length of its path,
   $\int |v_Q|\,dt$, the integral now running from $t$ to the sample. The
@@ -797,13 +801,9 @@ length of any path that cuts the whole lawn.
     |S(t + dt)| - |S(t)|
     \le \text{area covered by $K$ during the step, outside $K(t)$} .
   \]
-  Forward, Proposition~\ref{prop:weff} bounds the right-hand side by
-  $\weff(\kappa)\,|ds|$: on each circle about the centre of rotation $C$
-  the arc of $K$ slides by $\rho\,d\theta$, and the new piece is in front
-  of it. In reverse, the arc slides the other way and the new piece, of the
-  same length $\rho\,|d\theta|$, is at its other end, so the same
-  computation gives the same bound. Straight ahead, the bound is
-  $w\,|ds| = \weff(0)\,|ds|$. The trajectory is drivable, so
+  Proposition~\ref{prop:weff}, which holds forward and in reverse, bounds
+  the right-hand side by $\weff(\kappa)\,|ds|$, with $\weff(0) = w$
+  straight ahead. The trajectory is drivable, so
   $|\kappa| \le \kmax$, and by the definition of $w_{\max}$,
   \[
     |S(t + dt)| - |S(t)| \le \weff(\kappa)\,|ds| \le w_{\max}\,|ds| .
@@ -1004,7 +1004,7 @@ versions:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\textwidth]{figures/turn_room}
+  \includegraphics[width=0.85\textwidth]{figures/turn_room}
   \caption{The room needed by the turn into the next pass (the fastest
     Reeds--Shepp turn, $L^+R^-L^+$). Grey: the points of the footprint at
     every sample of the turn; outlines: the mower at the end of the pass
@@ -1044,7 +1044,7 @@ measures.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/demo}
+  \includegraphics[width=0.84\textwidth]{figures/demo}
   \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
     lawn, with the default mower. Left: the path of the middle of the rear
     axle (blue forward, red reverse) and the mower at its start. Right: the

@@ -145,13 +145,27 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{proposition}
 
 \begin{proof}
-  An order that mows the cells of $S \cup \{j\}$ and ends with $(j, b)$
-  is an order of the cells of $S$, ending with some $(i, a)$, followed by
-  the transfer to $(j, b)$ and the cell $j$ mowed in the way $b$; its cost
-  is the cost of the first part plus those of the transfer and of the
-  cell. The best one therefore uses a best order of $S$ ending
-  with $(i, a)$, for the best choice of $(i, a)$. There are $2^n$ sets, $n
-  k$ ends and $n k$ next steps for each, hence the count.
+  For a single cell, the only order mows $i$ in the way $a$ after the
+  transfer from $p_0$, which gives $D(\{i\}, i, a)$. Let $j \notin S$.
+  \begin{itemize}
+    \item ($\ge$) Let $\sigma$ be an order of $S \cup \{j\}$ ending with
+      $(j, b)$, and $\sigma'$ the order of $S$ obtained by removing its last
+      cell; $\sigma'$ ends with some $(i, a)$, $i \in S$. Then
+      \[
+        J(\sigma) = J(\sigma') + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
+        \mathrm{entry}(j, b)\bigr) + t(j, b)
+        \ge D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j, b) ,
+      \]
+      which is at least the right-hand side of the recursion.
+    \item ($\le$) For any $i \in S$ and way $a$, appending $(j, b)$ to an
+      order of $S$ of cost $D(S, i, a)$ gives an order of $S \cup \{j\}$
+      ending with $(j, b)$ of cost $D(S, i, a) + T_{\mathrm{tr}}(\dots) +
+      t(j, b)$; so $D(S \cup \{j\}, j, b)$ is at most the minimum of these.
+  \end{itemize}
+  Every order of all the cells ends with some $(i, a)$, so the best one
+  costs $\min_{i,a} D(\{1, \dots, n\}, i, a)$. There are $2^n$ sets $S$,
+  $n k$ last steps $(j, b)$, and the minimum runs over $n k$ pairs $(i, a)$,
+  hence $O(2^n n^2 k^2)$ operations.
 \end{proof}
 
 \begin{example}{The garden}{gardendp}
@@ -481,7 +495,7 @@ arcs, these take \SI{\cnum{bdgardenarcsstops}}{\minute} out of
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/breakdown}
+  \includegraphics[width=0.94\textwidth]{figures/breakdown}
   \caption{Where the time goes in the plans of Figure~\ref{fig:final}, in
     minutes: straight with the blades on (the passes and the straight parts
     of the headland), arcs with the blades on (turns, corners, the curved

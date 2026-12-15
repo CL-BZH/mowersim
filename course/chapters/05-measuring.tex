@@ -902,6 +902,9 @@ is known before any path is planned.
   already cover, divided by the distance actually mowed.
 \end{definition}
 
+% this page: spread the paragraphs, the box below starts the next page
+\vspace{0pt plus 1fill}
+
 By Theorem~\ref{thm:lowerbound}, $A_{\mathrm{cut}} - \sum_i k_i \le
 w_{\max}\,\ell_{\mathrm{mow}}$, so $\eta \le 1$, up to the error of the
 raster: the theorem bounds the exact area of the set of points cut, while
@@ -912,6 +915,8 @@ the area that $K$ covers \emph{for the first time} at an engagement is
 credited: engaging the blades over grass already covered, or engaging and
 disengaging them without moving, earns nothing and costs nothing, since
 $\ell_{\mathrm{mow}}$ does not change.
+
+\vspace{0pt plus 1fill}
 
 The $\max$ is needed because $K$ also contains the two notches between the
 blade discs (Figure~\ref{fig:hull}), which the blades do not cut where
@@ -930,6 +935,8 @@ $A_{\mathrm{cut}} < \sum_i k_i$ thus needs a trajectory that repeats
 all, disengage them, move on}: none of its driving did useful work, and
 $\eta = 0$.
 
+\vspace{0pt plus 1fill}
+
 The efficiency uses the cut area $A_{\mathrm{cut}}$, not the area $A$ of
 the lawn, so it says nothing about how much of the lawn is cut: it only
 compares the distance driven with the area that this distance cut. A plan
@@ -945,6 +952,8 @@ its coverage is only \cnum{onepasscov}\,\%, but its efficiency is $\eta =
 a plan that drives over the whole lawn three times has a coverage of
 100\,\% but an efficiency below $1/3$.
 
+\vspace{0pt plus 1fill}
+
 The simulator computes the $k_i$ on the raster:
 at each engagement, the lawn cells whose centres are in $K$ and were in
 $K$ at no earlier sample with the blades engaged.
@@ -956,6 +965,9 @@ $\sum_i k_i = \SI{\cnum{demoroomkA}}{\metre\squared}$, about one $a_K$:
 when the blades are engaged again, $K$ is over grass it covered just before
 the reverse. With $n\,a_K$ the efficiency would have been lowered for
 engagements that cut nothing new.
+
+\vspace{0pt plus 1fill}
+\newpage
 
 \begin{inwords}
   The bound says: the blades cannot cut more than about one metre of width

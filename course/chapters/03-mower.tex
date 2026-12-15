@@ -2073,12 +2073,13 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       \draw[blue!70!black] (0,\R) -- (\cnum{gGx},\cnum{gGy});
       \draw[black!50] (0,\R) ++(-73:1.56559)
         arc[start angle=-73, end angle=-59, radius=1.56559];
-      \fill (\d,\y) circle (0.012) node[above left] {$U_1$};
-      \fill (\d,-\y) circle (0.012) node[below left] {$U_2$};
+      \fill (\d,\y) circle (0.012) node[left, inner sep=1.5pt] {$U_1$};
+      \fill (\d,-\y) circle (0.012) node[left, inner sep=1.5pt] {$U_2$};
       \draw[red!75!black, thick] (0.6203,-0.015) rectangle (0.6703,0.02);
       \coordinate (b1) at (0.6703,0.02);
       \coordinate (b2) at (0.6703,-0.015);
-      \node[blue!70!black] at (0.42,0.75) {$\rho_1 + r$};
+      \path (0,\R) -- (\cnum{gGx},\cnum{gGy})
+        node[pos=0.45, right, blue!70!black] {$\rho_1 + r$};
       \node at (0.45,-0.68) {(a)};
     \end{scope}
     % (b) zoom on the corner I: 1.2 cm per real centimetre, origin at I

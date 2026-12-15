@@ -119,17 +119,17 @@ share only a point are not).
 \end{figure}
 
 \begin{proof}
-  Let the two vertex lines be $y = y_0$ and $y = y_1$, $y_0 < y_1$, and
-  $S = \{(x, y) : y_0 < y < y_1\}$ the open strip. No vertex lies in $S$,
-  so an edge that meets $S$ has one end with $y \le y_0$ and the other with $y
-  \ge y_1$. On $[y_0, y_1]$ it is therefore the graph $x = x_e(y)$ of an affine
+  Let the two vertex lines be $y = y_-$ and $y = y_+$, $y_- < y_+$, and
+  $S = \{(x, y) : y_- < y < y_+\}$ the open strip. No vertex lies in $S$,
+  so an edge that meets $S$ has one end with $y \le y_-$ and the other with $y
+  \ge y_+$. On $[y_-, y_+]$ it is therefore the graph $x = x_e(y)$ of an affine
   function. Let $e_1, \dots, e_m$ be these edges. The boundary does not
-  cross itself, so for $y \in (y_0, y_1)$ the numbers $x_{e_1}(y), \dots,
+  cross itself, so for $y \in (y_-, y_+)$ the numbers $x_{e_1}(y), \dots,
   x_{e_m}(y)$ are distinct. Each is continuous in $y$, and two of them could
   change
   order only by being equal at some $y$; so they keep the same order for
   all $y$, say $x_{e_1}(y) < \dots < x_{e_m}(y)$. On the
-  horizontal line at the height $y \in (y_0, y_1)$, the crossing rule
+  horizontal line at the height $y \in (y_-, y_+)$, the crossing rule
   (Proposition~\ref{prop:crossing}) says that a point is inside the
   polygon if and only if it has an odd number of these crossings on its right.
   A point of the line to the left of all the crossings has all $m$ of
@@ -139,12 +139,12 @@ share only a point are not).
   $\bigl(x_{e_{2j-1}}(y), x_{e_{2j}}(y)\bigr)$, $j = 1, \dots, m/2$. Piece
   $j$ is therefore
   \[
-    \bigl\{ (x, y) : y_0 \le y \le y_1,\
+    \bigl\{ (x, y) : y_- \le y \le y_+,\
       x_{e_{2j-1}}(y) \le x \le x_{e_{2j}}(y) \bigr\},
   \]
   bounded by two segments and two horizontal sides: a trapezoid, or a
-  triangle if $x_{e_{2j-1}} = x_{e_{2j}}$ at $y_0$ or $y_1$. It is the
-  intersection of the four half-planes $y \ge y_0$, $y \le y_1$, $x \ge
+  triangle if $x_{e_{2j-1}} = x_{e_{2j}}$ at $y_-$ or $y_+$. It is the
+  intersection of the four half-planes $y \ge y_-$, $y \le y_+$, $x \ge
   x_{e_{2j-1}}(y)$, $x \le x_{e_{2j}}(y)$ (the last two are half-planes
   because $x_e$ is affine), so it is convex, and a convex set meets every
   line in one segment at most.

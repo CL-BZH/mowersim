@@ -11,8 +11,8 @@ it can only drive forward, then when it can also reverse?
 \section{The problem, and how to simplify it}
 
 \begin{definition}{Drivable path}{feasible}
-  A \emph{drivable path} from the pose $q_0$ to the pose $q_1$ is a path of
-  the middle of the rear axle that starts at $q_0$, ends at $q_1$, and
+  A \emph{drivable path} from the pose $q_0$ to the pose $q_g$ is a path of
+  the middle of the rear axle that starts at $q_0$, ends at $q_g$, and
   satisfies the bicycle model (Theorem~\ref{thm:bicycle}) with
   $|\kappa| \le \kmax = 1/\Rmin$ at every point. Its \emph{length} counts
   forward and reverse distances alike. A point where the direction of travel
@@ -20,15 +20,15 @@ it can only drive forward, then when it can also reverse?
 \end{definition}
 
 \begin{proposition}{Normalisation}{normalise}
-  Let $q_0 = (x_0, y_0, \theta_0)$ and $q_1 = (x_1, y_1, \theta_1)$, and
+  Let $q_0 = (x_0, y_0, \theta_0)$ and $q_g = (x_g, y_g, \theta_g)$, and
   \begin{align*}
-    \hat x &= \frac{\cos\theta_0\,(x_1 - x_0) + \sin\theta_0\,(y_1 - y_0)}{R},
+    \hat x &= \frac{\cos\theta_0\,(x_g - x_0) + \sin\theta_0\,(y_g - y_0)}{R},
     \\
-    \hat y &= \frac{-\sin\theta_0\,(x_1 - x_0) + \cos\theta_0\,(y_1 - y_0)}{R},
+    \hat y &= \frac{-\sin\theta_0\,(x_g - x_0) + \cos\theta_0\,(y_g - y_0)}{R},
     \\
-    \varphi &= \theta_1 - \theta_0 \quad (\text{modulo } 2\pi) .
+    \varphi &= \theta_g - \theta_0 \quad (\text{modulo } 2\pi) .
   \end{align*}
-  The drivable paths from $q_0$ to $q_1$ with curvature at most $1/R$
+  The drivable paths from $q_0$ to $q_g$ with curvature at most $1/R$
   correspond one to one to the drivable paths from $(0, 0, 0)$ to
   $(\hat x, \hat y, \varphi)$ with curvature at most $1$, and their
   lengths are in the ratio $R$ (Figure~\ref{fig:normalise}).
@@ -45,7 +45,7 @@ it can only drive forward, then when it can also reverse?
       \draw[->, very thick, green!50!black] (1,0.5) -- ++(30:0.9);
       \fill[green!50!black] (1,0.5) circle (0.06) node[below] {$q_0$};
       \draw[->, very thick, violet] (3.5,2.2) -- ++(100:0.9);
-      \fill[violet] (3.5,2.2) circle (0.06) node[right] {$q_1$};
+      \fill[violet] (3.5,2.2) circle (0.06) node[right] {$q_g$};
       \draw[densely dotted] (1,0.5) -- (3.5,2.2);
       \node at (2.3,-1.0) {(a) turning radius $R$};
     \end{scope}
@@ -76,19 +76,19 @@ it can only drive forward, then when it can also reverse?
       \node at (1.3,-1.0) {(c) scaled by $1/R$};
     \end{scope}
   \end{tikzpicture}
-  \caption{Normalisation. (a) Two poses $q_0$ (green) and $q_1$ (violet) in
+  \caption{Normalisation. (a) Two poses $q_0$ (green) and $q_g$ (violet) in
     the lawn's frame, and a circle of the turning radius $R$ tangent to
     $q_0$ (dashed). (b) Translating $q_0$ to the origin and rotating by
     $-\theta_0$ keeps lengths and curvatures: $q_0$ becomes $(0, 0, 0)$ and
-    $q_1$ becomes $(R \hat x, R \hat y, \varphi)$, with $\varphi = \theta_1 -
+    $q_g$ becomes $(R \hat x, R \hat y, \varphi)$, with $\varphi = \theta_g -
     \theta_0$. (c) Scaling by $1/R$ makes the turning radius $1$ and the
     goal $(\hat x, \hat y, \varphi)$; every path shrinks in the same ratio.}
   \label{fig:normalise}
 \end{figure}
 
 \begin{proof}
-  Write points as columns, $p = (x, y)^{\mathsf T}$, and $p_0$, $p_1$ for
-  the positions of $q_0$, $q_1$. The map of Figure~\ref{fig:normalise} is
+  Write points as columns, $p = (x, y)^{\mathsf T}$, and $p_0$, $p_g$ for
+  the positions of $q_0$, $q_g$. The map of Figure~\ref{fig:normalise} is
   made of three steps:
   \begin{itemize}
     \item the translation $p \mapsto p - p_0$, which takes $p_0$ to the
@@ -117,7 +117,7 @@ it can only drive forward, then when it can also reverse?
     \end{pmatrix}
     \begin{pmatrix} 1 & 0 & -x_0 \\ 0 & 1 & -y_0 \\ 0 & 0 & 1
     \end{pmatrix}
-    \begin{pmatrix} x_1 \\ y_1 \\ 1 \end{pmatrix} ,
+    \begin{pmatrix} x_g \\ y_g \\ 1 \end{pmatrix} ,
   \]
   and multiplying out gives the formulas for $\hat x$ and $\hat y$ of the
   statement; the same product takes $p_0$ to $(0, 0)$.
@@ -134,8 +134,8 @@ it can only drive forward, then when it can also reverse?
     = u(\theta - \theta_0) .
   \]
   The translation and the scaling do not change directions, so every
-  heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_1$
-  the heading $\varphi = \theta_1 - \theta_0$.
+  heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_g$
+  the heading $\varphi = \theta_g - \theta_0$.
 
   \emph{Lengths and curvatures.} Follow the mower in time along a
   drivable path: $p(t)$ is the position of the middle of the rear axle at
@@ -185,8 +185,14 @@ it can only drive forward, then when it can also reverse?
   back, hence the one-to-one correspondence.
 \end{proof}
 
-From now on the start is $(0, 0, 0)$, the turning radius is $1$, and the
-goal $(\hat x, \hat y, \varphi)$ is simply written $(x, y, \varphi)$: the
+From now on, poses are written in the \emph{start frame} $\mathcal{S}$:
+fixed on the lawn, with its origin at the start position of $P$ and its $x$
+axis along the start heading. Until Section~\ref{sec:nextpass}, lengths are
+also measured in units of $R$. So the start is $(0, 0, 0)_{\mathcal{S}}$,
+the turning radius is $1$, and the goal is $(\hat x, \hat y,
+\varphi)_{\mathcal{S}}$, simply written $(x, y, \varphi)$: without a
+subscript, the poses of this chapter are in $\mathcal{S}$, not in the
+lawn's frame $\mathcal{L}$ (Definition~\ref{def:pose}). Then the
 curvature is bounded by $|\kappa| \le 1$, and an arc of curvature $\pm 1$
 and length $\ell$ turns the heading by $\ell$ radians.
 

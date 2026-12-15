@@ -21,10 +21,18 @@
     Theorem~\ref{thm:rastererror} \\
   $P$ & middle of the rear axle, the reference point & Chapter~\ref{ch:mower}
     \\
-  $q = (x, y, \theta)$ & pose: position of $P$ and heading &
+    $\mathcal{L}$, $(x, y)$ & lawn's frame and its coordinates &
     Definition~\ref{def:pose} \\
+  $\mathcal{M}$, $(a, b)$ & mower frame and its coordinates &
+    Definition~\ref{def:pose} \\
+  $(\cdot)_{\mathcal{L}}$, $(\cdot)_{\mathcal{M}}$ & coordinates in the
+    named frame & Definition~\ref{def:pose} \\
+  $q = (x, y, \theta)$ & pose: position of $P$ in $\mathcal{L}$ and
+    heading & Definition~\ref{def:pose} \\
   $\bu$, $\bn$ & unit vectors forward and to the left &
-    Chapter~\ref{ch:mower} \\
+    Definition~\ref{def:pose} \\
+  $\mathcal{S}$ & start frame of a path: origin at the start of $P$, $x$
+    axis along the start heading & Chapter~\ref{ch:paths} \\
   $v$, $\omega$ & signed speed of $P$, angular rate $\dot\theta$ &
     Theorem~\ref{thm:bicycle} \\
   $\bv_Q$ & velocity (a vector) of a point $Q$ of the mower &
@@ -41,8 +49,9 @@
   $C$ & instantaneous centre of rotation & Proposition~\ref{prop:icr} \\
   $d$, $r$, $w$ & deck offset, blade radius, cutting width &
     Figure~\ref{fig:mower} \\
-  $y_1$, $y_2$, $c$ & lateral positions of the blade centres, distance
-    between them & Section~\ref{sec:deck} \\
+  $y_1$, $y_2$, $c$ & lateral positions of the blade centres
+    ($y_2 = -y_1$ for a symmetric deck), distance between them &
+    Section~\ref{sec:deck} \\
   $L_{\mathrm{rear}}$, $L_{\mathrm{front}}$, $W_{\mathrm{body}}$,
     $m_{\mathrm{deck}}$ & overhangs and width of the body, margin of the
     deck housing & Section~\ref{sec:deck} \\

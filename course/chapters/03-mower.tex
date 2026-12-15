@@ -79,7 +79,7 @@ blades go in a turn, and how much grass they cut per metre.
   \end{tikzpicture}
   \caption{The mower seen from above, to scale (default dimensions). The
     reference point $P$ is the middle of the rear axle; the mower frame has
-    its $x$ axis forward and its $y$ axis to the left. The deck, between the
+    its $a$ axis forward and its $b$ axis to the left. The deck, between the
     axles, holds two blades; each blade tip sweeps a circle of radius $r$,
     and together the two circles cut a band of width $w$. The body, of width
     $W_{\mathrm{body}}$, overhangs the rear axle by $L_{\mathrm{rear}}$ and
@@ -90,19 +90,25 @@ blades go in a turn, and how much grass they cut per metre.
 \end{figure}
 
 \begin{definition}{Mower frame and pose}{pose}
-  The \emph{mower frame} has its origin at the middle $P$ of the rear axle,
-  its $x$ axis pointing forward and its $y$ axis to the left
-  (Figures~\ref{fig:mower} and~\ref{fig:pose}). The \emph{pose} of the
-  mower is
-  $q = (x, y, \theta)$: the position of $P$ in the lawn's frame and the
-  \emph{heading} $\theta$, the angle from the lawn's $x$ axis to the mower's.
-  A point with coordinates $(a, b)$ in the mower frame is, in the lawn's
-  frame, at
+  The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn, with its
+  $x$ and $y$ axes. The \emph{mower frame} $\mathcal{M}$ is carried by the
+  mower: its origin is the middle $P$ of the rear axle, its $a$ axis points
+  forward and its $b$ axis to the left (Figures~\ref{fig:mower}
+  and~\ref{fig:pose}). The \emph{pose} of the mower is $q = (x, y,
+  \theta)$: the coordinates $(x, y)$ of $P$ in $\mathcal{L}$ and the
+  \emph{heading} $\theta$, the angle from the $x$ axis of $\mathcal{L}$ to
+  the $a$ axis of $\mathcal{M}$. Where a point is written in both frames,
+  a subscript names the frame: the point with coordinates $(a,
+  b)_{\mathcal{M}}$ in the mower frame is, in the lawn's frame,
   \[
-    \begin{pmatrix} x \\ y \end{pmatrix}
-    + a \begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}
-    + b \begin{pmatrix} -\sin\theta \\ \cos\theta \end{pmatrix}.
+    (a, b)_{\mathcal{M}}
+    = \bigl(x + a\cos\theta - b\sin\theta,\;
+      y + a\sin\theta + b\cos\theta\bigr)_{\mathcal{L}} ,
   \]
+  that is, the position of $P$ plus $a$ times the forward unit vector
+  $\bu = (\cos\theta, \sin\theta)$ plus $b$ times the left unit vector
+  $\bn = (-\sin\theta, \cos\theta)$. Without a subscript, $(x, y)$ are
+  coordinates in $\mathcal{L}$ and $(a, b)$ coordinates in $\mathcal{M}$.
 \end{definition}
 
 \begin{figure}[H]
@@ -133,9 +139,9 @@ blades go in a turn, and how much grass they cut per metre.
         \draw[fill=white, draw=black!70] (0.55,\py) circle (0.25);
       % mower frame
       \draw[->, very thick, blue!70!black] (0,0) -- (2.9,0)
-        node[above right=-2pt] {$x$, along $\bu$};
+        node[above right=-2pt] {$a$, along $\bu$};
       \draw[->, very thick, blue!70!black] (0,0) -- (0,1.9)
-        node[above] {$y$, along $\bn$};
+        node[above] {$b$, along $\bn$};
       % a point (a, b) of the mower frame
       \coordinate (A) at (2.2,0);
       \coordinate (M) at (2.2,1.15);
@@ -207,10 +213,11 @@ blades go in a turn, and how much grass they cut per metre.
     \node[red!70!black, above left=-1pt] at (M) {$(a, b)$};
     \node at (1.3,-1.38) {(b)};
   \end{tikzpicture}
-  \caption{(a) The lawn's frame (black, origin $O$) and the mower frame
-    (blue, origin $P$, the middle of the rear axle). The pose
-    $(x, y, \theta)$ is the position of $P$ in the lawn's frame and the
-    heading $\theta$, the angle from the lawn's $x$ axis to the mower's. A
+  \caption{(a) The lawn's frame $\mathcal{L}$ (black, origin $O$) and the
+    mower frame $\mathcal{M}$ (blue, origin $P$, the middle of the rear
+    axle). The pose $(x, y, \theta)$ is the position of $P$ in
+    $\mathcal{L}$ and the heading $\theta$, the angle from the $x$ axis of
+    $\mathcal{L}$ to the $a$ axis of $\mathcal{M}$. A
     point with coordinates $(a, b)$ in the mower frame (red) lies at $a$
     along the forward vector $\bu$ and $b$ along the left vector $\bn$ from $P$;
     its position in the lawn's frame is that of $P$ plus $a\,\bu + b\,\bn$.
@@ -226,8 +233,9 @@ blades go in a turn, and how much grass they cut per metre.
   \label{fig:pose}
 \end{figure}
 
-The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and
-$\bn = (-\sin\theta, \cos\theta)$ (to the left) are used throughout.
+The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and $\bn =
+(-\sin\theta, \cos\theta)$ (to the left) of Definition~\ref{def:pose} are
+used throughout.
 Vectors are written in bold: $\bu$, $\bn$, and the velocities $\bv_P$,
 $\bv_Q$ of points of the mower, while the speed $v$ and the angular rate
 $\omega$ are numbers. Points of the mower are written in capitals ($P$, $Q$,
@@ -755,8 +763,9 @@ turn.
   Theorem~\ref{thm:bicycle} holds for every point with fixed coordinates
   $(a, b)$ in the mower frame, even one outside the body of the mower, such
   as $C$: picture the mower frame as a large rigid sheet carried by the
-  mower. The point $C$ has the coordinates $(0, 1/\kappa)$: it is on the
-  $y$ axis of the mower frame, which is the line of the rear axle.
+  mower. The point $C$ has the coordinates $(0, 1/\kappa)$: it is on the $b$
+  axis of the mower frame, which is the line of the rear
+  axle.
 
   \emph{The point $C$ does not move.} By Theorem~\ref{thm:bicycle}, $\bv_P =
   v\,\bu$ and $\omega = \dot\theta = v\kappa$. With $C - P = \bn/\kappa$ and
@@ -1038,7 +1047,8 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
   $(L, T/2)$. By Proposition~\ref{prop:icr}, the wheel's centre moves
   perpendicular to $(L, T/2) - C = (L, T/2 - R)$, that is along
   $J(L, T/2 - R) = (R - T/2, L)$. To roll without slipping, the wheel must
-  point along this velocity, so its angle with the $x$ axis satisfies
+  point along this velocity, so its angle with the $a$ axis (the
+  forward direction of the mower) satisfies
   $\tan\delta_\ell = L/(R - T/2)$. The right wheel, at $(L, -T/2)$, is
   treated the same way with $T/2$ replaced by $-T/2$.
 \end{proof}
@@ -1474,7 +1484,7 @@ is on the line of the rear axle, so $\rho_i \ge d > r$.
 
 \begin{example}{The uncut circle at full lock}{uncut}
   With $R = \SI{\cnum{flRfour}}{\metre}$, $d = \SI{\cnum{md}}{\metre}$,
-  blade centres at $y = \pm\SI{\cnum{my}}{\metre}$ and $r =
+  blade centres at $(d, \pm y_1)$ with $y_1 = \SI{\cnum{my}}{\metre}$ and $r =
   \SI{\cnum{mr}}{\metre}$:
   \begin{align*}
     \rho_1 &= \sqrt{\cnum{md}^2 + (\cnum{flRfour} - \cnum{my})^2}
@@ -1958,35 +1968,35 @@ Chapter~\ref{ch:measuring} uses it.
 \end{figure}
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
-  For a deck with two blades at $(d, \pm y)$, $0 < y < r < d$, and
-  curvatures with $|\kappa| \le 1/y$, $\weff(\kappa)$ depends only on
+  For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and
+  curvatures with $|\kappa| \le 1/y_1$, $\weff(\kappa)$ depends only on
   $|\kappa|$ and does not decrease as $|\kappa|$ grows. In particular, its
   largest value for $|\kappa| \le \kmax$ is $\weff(\kmax)$ when $\Rmin \ge
-  y$.
+  y_1$.
 \end{proposition}
 
 \begin{proof}
   A right turn is the mirror image of a left one, so take $\kappa = u > 0$,
-  $R = 1/u \ge y$. By Proposition~\ref{prop:hullarc},
+  $R = 1/u \ge y_1$. By Proposition~\ref{prop:hullarc},
   $\rho_{\mathrm{in}} = \rho_1 - r$ and $\rho_{\mathrm{out}} = \rho_2 + r$
-  with $\rho_1 = \sqrt{d^2 + (R - y)^2}$ and $\rho_2 = \sqrt{d^2 + (R +
-  y)^2}$, so
+  with $\rho_1 = \sqrt{d^2 + (R - y_1)^2}$ and $\rho_2 = \sqrt{d^2 + (R +
+  y_1)^2}$, so
   \[
     \rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2
     = \rho_2^2 - \rho_1^2 + 2r(\rho_1 + \rho_2)
-    = 4Ry + 2r(\rho_1 + \rho_2),
+    = 4Ry_1 + 2r(\rho_1 + \rho_2),
   \]
-  since $(R + y)^2 - (R - y)^2 = 4Ry$. Dividing by $2R$ and writing
+  since $(R + y_1)^2 - (R - y_1)^2 = 4Ry_1$. Dividing by $2R$ and writing
   $\rho_i/R = \rho_i u$,
   \[
-    \weff(u) = 2y + r\Bigl(\sqrt{d^2u^2 + (1 - yu)^2}
-      + \sqrt{d^2u^2 + (1 + yu)^2}\Bigr).
+    \weff(u) = 2y_1 + r\Bigl(\sqrt{d^2u^2 + (1 - y_1u)^2}
+      + \sqrt{d^2u^2 + (1 + y_1u)^2}\Bigr).
   \]
-  This formula also gives $\weff(0) = 2y + 2r = w$, and it is even in $u$
+  This formula also gives $\weff(0) = 2y_1 + 2r = w$, and it is even in $u$
   (changing $u$ into $-u$ exchanges the two roots). Each root is the length
-  of the vector $(du, 1 \mp yu)$, which depends on $u$ in an affine way, $a +
+  of the vector $(du, 1 \mp y_1u)$, which depends on $u$ in an affine way, $a +
   bu$ with $a = (0, 1)$ and
-  $b = (d, \mp y)$. The norm of an affine function of $u$ is convex: for
+  $b = (d, \mp y_1)$. The norm of an affine function of $u$ is convex: for
   $\lambda \in [0, 1]$,
   \[
     a + b\bigl(\lambda u + (1 - \lambda)u'\bigr)
@@ -1995,8 +2005,9 @@ Chapter~\ref{ch:measuring} uses it.
   so by the triangle inequality $\bigl|a + b(\lambda u + (1 - \lambda)u')
   \bigr| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$. A sum of convex
   functions is convex, so $\weff$ is
-  convex. (All this holds on $[-1/y, 1/y]$, where the formula is valid.) Let $0
-  \le u < u' \le 1/y$. Then $u$ lies between $-u'$ and $u'$, and a convex
+  convex. (All this holds on $[-1/y_1, 1/y_1]$, where the formula is valid.)
+  Let $0
+  \le u < u' \le 1/y_1$. Then $u$ lies between $-u'$ and $u'$, and a convex
   function on a segment is at most the larger of its values at the ends,
   so $\weff(u) \le \max\bigl(\weff(-u'), \weff(u')\bigr) = \weff(u')$, the
   last step because $\weff$ is even.
@@ -2159,9 +2170,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
 \begin{proposition}{Which circles have a gap}{discgaps}
   In the mower frame (Definition~\ref{def:pose}), let the blade centres
-  be $U_1 = (d, y)$ and $U_2 = (d, -y)$, with $0 < y < r < d$, and let the
-  mower turn to the left about $C = (0, R)$, with $R > y$. Let $\sigma =
-  \sqrt{r^2 - y^2}$, so that the front corner of the notch, where the
+  be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
+  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
+  \sqrt{r^2 - y_1^2}$, so that the front corner of the notch, where the
   edges of the two discs cross, is $I = (d + \sigma, 0)$, and let $G$ be
   the point of the inner disc farthest from $C$
   (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
@@ -2170,7 +2181,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
   outer disc exactly when
   \[
-    R \;<\; R^* \;=\; y + \frac{d\,y}{\sigma},
+    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
   \]
   the distance from $P$ at which the line through $I$ and $U_1$ meets the
   line of the rear axle.
@@ -2221,7 +2232,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
           \draw (\d,0.012) -- (\d+0.012,0.012) -- (\d+0.012,0);
         \end{scope}
         \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
-        \node[left] at (\d,0.12) {$y$};
+        \node[left] at (\d,0.12) {$y_1$};
         \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
         \node[right] at (\d+0.045,0.13) {$r$};
         \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
@@ -2243,13 +2254,13 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \caption{Where $G$ is, as $C$ moves along the line of the rear axle.
     (a) The line through $I$ and $U_1$ (dashed) meets the line of the rear
-    axle at $R^* = y + d\,y/\sigma = \SI{\cnum{Rstartwo}}{\metre}$ from $P$.
+    axle at $R^* = y_1 + d\,y_1/\sigma = \SI{\cnum{Rstartwo}}{\metre}$ from $P$.
     At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) $C$ is below $R^*$; in a gentle turn
     ($R = \SI{3}{\metre}$, violet) it is above. Each coloured line goes
     from $C$ through $U_1$ to $G$. (b) The red box of (a), enlarged. The
-    right triangle $U_1 H I$, with $H = (d, 0)$, has the sides $y$, $r$ and
-    $\sigma = \sqrt{r^2 - y^2}$, so $I = (d + \sigma, 0)$. Seen from $U_1$,
+    right triangle $U_1 H I$, with $H = (d, 0)$, has the sides $y_1$, $r$ and
+    $\sigma = \sqrt{r^2 - y_1^2}$, so $I = (d + \sigma, 0)$. Seen from $U_1$,
     $G$ lies
     in the direction away from $C$. At full lock this direction is
     flatter than the dashed line from $U_1$ through $I$, and $G$ falls in
@@ -2822,7 +2833,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       end angle=-65.29, radius=0.10];
     \node[red!70!black] at ($(\d,\y)+(-20:0.115)$) {$\beta$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
-    \node[left] at (\d,0.12) {$y$};
+    \node[left] at (\d,0.12) {$y_1$};
     \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
     \node[right] at (\d+0.045,0.13) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
@@ -2843,8 +2854,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \begin{minipage}[c]{0.52\textwidth}
   \caption{Near the corner $I$, at true scale (the red box of
     Figure~\ref{fig:fslide}, a, enlarged). The blue arc goes from $I'$ to
-    $I$. The right triangle $U_1HI$, with $H = (d, 0)$, has the sides $y$,
-    $r$ and $\sigma = \sqrt{r^2 - y^2}$, so $I = (d + \sigma, 0)$. Seen from
+    $I$. The right triangle $U_1HI$, with $H = (d, 0)$, has the sides $y_1$,
+    $r$ and $\sigma = \sqrt{r^2 - y_1^2}$, so $I = (d + \sigma, 0)$. Seen from
     $U_1$,
     $G$ lies in the direction away from $C$. At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
@@ -2862,38 +2873,38 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   each direction by its angle below the horizontal, forward
   (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\varphi \in
   [0, 90^\circ]$ is
-  $X = U_1 + r(\cos\varphi, -\sin\varphi) = (d + r\cos\varphi, y -
+  $X = U_1 + r(\cos\varphi, -\sin\varphi) = (d + r\cos\varphi, y_1 -
   r\sin\varphi)$. It is in the outer disc when $|X - U_2| \le r$, with
-  $X - U_2 = (r\cos\varphi, 2y - r\sin\varphi)$:
+  $X - U_2 = (r\cos\varphi, 2y_1 - r\sin\varphi)$:
   \[
-    |X - U_2|^2 = r^2\cos^2\varphi + 4y^2 - 4yr\sin\varphi
-      + r^2\sin^2\varphi = r^2 + 4y^2 - 4yr\sin\varphi .
+    |X - U_2|^2 = r^2\cos^2\varphi + 4y_1^2 - 4y_1r\sin\varphi
+      + r^2\sin^2\varphi = r^2 + 4y_1^2 - 4y_1r\sin\varphi .
   \]
-  This is at most $r^2$ exactly when $4y^2 \le 4yr\sin\varphi$, that is,
-  dividing by $4yr > 0$, when $\sin\varphi \ge y/r$. Turning down from
+  This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\varphi$, that is,
+  dividing by $4y_1r > 0$, when $\sin\varphi \ge y_1/r$. Turning down from
   the horizontal (angle $0$, the front point of the circle) to the
   vertical (angle $90^\circ$, its lowest point), $\sin\varphi$ increases,
   so the direction meets first the points outside the outer disc
-  ($\sin\varphi < y/r$), then the corner $I$ ($\sin\varphi = y/r$), then
-  the blue arc ($\sin\varphi > y/r$).
+  ($\sin\varphi < y_1/r$), then the corner $I$ ($\sin\varphi = y_1/r$), then
+  the blue arc ($\sin\varphi > y_1/r$).
   \begin{itemize}
     \item The corner $I$: in the right triangle $U_1HI$, going from $U_1$ to
-      $I$ drops by $y$ over the forward distance $\sigma$, so $I$ is at the
-      angle $\alpha$ with $\tan\alpha = y/\sigma$ (and $\sin\alpha = y/r$,
+      $I$ drops by $y_1$ over the forward distance $\sigma$, so $I$ is at the
+      angle $\alpha$ with $\tan\alpha = y_1/\sigma$ (and $\sin\alpha = y_1/r$,
       the hypotenuse being $r$).
     \item The point $G$ is in the direction of
-      $\overrightarrow{CU_1} = (d, -(R - y))$, which drops by $R - y$ over
+      $\overrightarrow{CU_1} = (d, -(R - y_1))$, which drops by $R - y_1$ over
       the forward distance $d > 0$, so $G$ is at the angle $\beta$ with
-      $\tan\beta = (R - y)/d$, between $0$ and $90^\circ$.
+      $\tan\beta = (R - y_1)/d$, between $0$ and $90^\circ$.
   \end{itemize}
   So $G$ is on the blue arc when $\beta \ge \alpha$, and before $I$, off
   the blue arc and outside the outer disc, when $\beta < \alpha$, that is,
   since $\tan$ increases,
   \[
-    \frac{R - y}{d} < \frac{y}{\sigma}
-    \iff R < y + \frac{d\,y}{\sigma} .
+    \frac{R - y_1}{d} < \frac{y_1}{\sigma}
+    \iff R < y_1 + \frac{d\,y_1}{\sigma} .
   \]
-  The bound $R^* = y + d\,y/\sigma$ has a simple picture
+  The bound $R^* = y_1 + d\,y_1/\sigma$ has a simple picture
   (Figure~\ref{fig:rstar}). The limit case $\beta = \alpha$ is when $C$,
   $U_1$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
   line through $I$ and $U_1$ crosses the line of the rear axle.
@@ -2918,7 +2929,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[red!70!black, thick] (0,2.6) -- (2.743,0.131);
     \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
     \draw (U) -- (2,0) -- (I);
-    \node[left, font=\footnotesize] at (2,0.4) {$y$};
+    \node[left, font=\footnotesize] at (2,0.4) {$y_1$};
     \node[below, font=\footnotesize] at (2.3,0) {$\sigma$};
     \fill (P) circle (0.04) node[below left] {$P$};
     \fill (U) circle (0.04) node[left=1pt] {$U_1$};
@@ -2933,8 +2944,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{minipage}\hfill
   \begin{minipage}[c]{0.55\textwidth}
   \caption{The bound $R^*$, schematically. The line through $I$ and $U_1$
-    (dashed), of slope $-y/\sigma$, crosses the line of the rear axle (dotted)
-    at the height $R^* = y + d\,y/\sigma$ above $P$. With $C$ below $R^*$
+    (dashed), of slope $-y_1/\sigma$, crosses the line of the rear axle (dotted)
+    at the height $R^* = y_1 + d\,y_1/\sigma$ above $P$. With $C$ below $R^*$
     (red), the line from $C$ through $U_1$ is flatter than the dashed line,
     and $G$ falls in front of $I$, outside the outer disc: a gap at the
     front. With $C$ above $R^*$ (violet), it is steeper, and $G$ falls
@@ -2943,22 +2954,23 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{minipage}
 \end{figure}
 
-  Write the coordinates of a point in the mower frame as $(\xi, \eta)$,
-  since $y$ is already the lateral offset of the blades. The line through
-  $U_1 = (d, y)$ and $I = (d + \sigma, 0)$ has the slope
-  $(0 - y)/\bigl((d + \sigma) - d\bigr) = -y/\sigma$, so its equation is
-  $\eta = -\frac{y}{\sigma}\xi + \eta_0$. Since it goes through $I$,
+  Write the coordinates of a point in the mower frame as $(a, b)$
+  (Definition~\ref{def:pose}). The line through
+  $U_1 = (d, y_1)$ and $I = (d + \sigma, 0)$ has the slope
+  $(0 - y_1)/\bigl((d + \sigma) - d\bigr) = -y_1/\sigma$, so its equation is
+  $b = -\frac{y_1}{\sigma}a + b_0$. Since it goes through $I$,
   \[
-    0 = -\frac{y}{\sigma}(d + \sigma) + \eta_0
+    0 = -\frac{y_1}{\sigma}(d + \sigma) + b_0
     \quad\Longrightarrow\quad
-    \eta_0 = \frac{y}{\sigma}(d + \sigma) = y + \frac{d\,y}{\sigma} .
+    b_0 = \frac{y_1}{\sigma}(d + \sigma) = y_1 + \frac{d\,y_1}{\sigma} .
   \]
   So the line through $I$ and $U_1$ is
   \[
-    \eta = -\frac{y}{\sigma}\xi + y + \frac{d\,y}{\sigma} .
+    b = -\frac{y_1}{\sigma}a + y_1 + \frac{d\,y_1}{\sigma} .
   \]
-  It crosses the line of the rear axle, $\xi = 0$, at the height
-  $\eta = y + d\,y/\sigma = R^*$. So $C$ below this crossing ($R < R^*$) gives a
+  It crosses the line of the rear axle, $a = 0$, at the height
+  $b = y_1 + d\,y_1/\sigma = R^*$. So $C$ below this crossing ($R < R^*$) gives
+  a
   gap at the front, and $C$ above it none.
 \end{proof}
 
@@ -2967,26 +2979,26 @@ way, with nearest points in place of farthest ones: by the argument of
 Proposition~\ref{prop:discgaps}, the circles about $C$ have gaps there
 exactly when the point $N_2$ of the outer disc nearest to $C$ lies outside
 the inner disc. That point is $N_2 = U_2 + r\,(C - U_2)/\rho_2$, with $C -
-U_2 = (-d, R + y)$ and $\rho_2 = \sqrt{d^2 + (R + y)^2}$, so its second
-coordinate is $-y + r(R + y)/\rho_2$. The points of the edge of the outer
+U_2 = (-d, R + y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, so its second
+coordinate is $-y_1 + r(R + y_1)/\rho_2$. The points of the edge of the outer
 disc on the side $b \ge 0$ (in the mower frame) of the line through $I'$
 and $I$ are in the
 inner disc (they are at most as far from $U_1$ as from $U_2$, the mirror
 image of $U_1$ in that line), and the others are not; so $N_2$ is in the
 inner disc exactly when
-\[
-  r(R + y) \ge y\,\rho_2
-  \iff r^2(R + y)^2 \ge y^2\bigl(d^2 + (R + y)^2\bigr)
-  \iff \sigma^2 (R + y)^2 \ge y^2 d^2
-  \iff R \ge \frac{d\,y}{\sigma} - y
-\]
+\begin{align*}
+  r(R + y_1) \ge y_1\,\rho_2
+  &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
+  &\iff \sigma^2 (R + y_1)^2 \ge y_1^2 d^2
+  \iff R \ge \frac{d\,y_1}{\sigma} - y_1
+\end{align*}
 (both sides of the first inequality are positive, and $\sigma^2 = r^2 -
-y^2$). The back notch thus gives gaps only when $R < d\,y/\sigma - y$,
+y_1^2$). The back notch thus gives gaps only when $R < d\,y_1/\sigma - y_1$,
 which for the default deck is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$, so
 never on this mower.
 
 \begin{example}{The gaps at full lock}{gapsnum}
-  With $d = \SI{\cnum{md}}{\metre}$, $y = \SI{\cnum{my}}{\metre}$ and
+  With $d = \SI{\cnum{md}}{\metre}$, $y_1 = \SI{\cnum{my}}{\metre}$ and
   $r = \SI{\cnum{mr}}{\metre}$:
   \[
     \sigma = \sqrt{\cnum{mr}^2 - \cnum{my}^2} = \sqrt{\cnum{gr2} -

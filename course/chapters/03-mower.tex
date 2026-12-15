@@ -1291,7 +1291,7 @@ $P$: each point of the mower moves on its own circle around $C$
   In a left turn of radius $R$ ($C = (0, R)$ in the mower frame), the point
   $(a, b)$ of the mower moves on the circle of centre $C$ and radius
   $\rho = \sqrt{a^2 + (R - b)^2}$, at $\rho/R$ times the speed of $P$. A
-  blade whose centre is at $(d, y_i)$, with $d > r$, sweeps the annulus
+  blade whose centre $U_i$ is at $(d, y_i)$, with $d > r$, sweeps the annulus
   between the radii $\rho_i - r$ and $\rho_i + r$ in a full turn, where
   $\rho_i = \sqrt{d^2 + (R - y_i)^2}$ (since $\rho_i \ge d > r$, the centre
   of rotation is never under a blade). If, with the $\rho_i$ in increasing
@@ -1378,6 +1378,8 @@ $P$: each point of the mower moves on its own circle around $C$
       \node[above, red!70!black] at (\d/2,\R) {$d$};
       \node[right, red!70!black] at (\d,{(\R+\y)/2+0.15}) {$R - y_1$};
       \draw[blue!60!black] (C) -- (\d,-\y);
+      \node[font=\footnotesize, right] at (\d+0.03,\y-0.08) {$U_1$};
+      \node[font=\footnotesize, right] at (\d+0.03,-\y-0.08) {$U_2$};
       \node[blue!60!black, left] at ($(C)!0.78!(\d,-\y)$) {$\rho_2$};
       \node[left] at (0,\R/2) {$R$};
       \node at (-1.0,\R) {(b)};
@@ -1394,7 +1396,8 @@ $P$: each point of the mower moves on its own circle around $C$
     axle with the two front wheels, each perpendicular to its own line to
     $C$ (dashed): the inner wheel turns by $\delta_\ell = \cnum{fldl}°$, the
     outer one by $\delta_r = \cnum{fldr}°$ (Figure~\ref{fig:icr}). (b) The
-    blade centres, at $(d, \pm y_1)$ in the mower frame, stay at the
+    blade centres $U_1$ and $U_2$, at $(d, \pm y_1)$ in the
+    mower frame, stay at the
     distances $\rho_1$ (inner blade) and $\rho_2$ (outer blade) from $C$
     and move on the blue circles; $\rho_1$ is the hypotenuse of the right
     triangle with legs $d$ and $R - y_1$ (red). Each blade disc sweeps the
@@ -1414,22 +1417,23 @@ $P$: each point of the mower moves on its own circle around $C$
   $|\bv_Q| = |\omega|\,\rho$. Since $|\bv_P| = |\omega| R$, the ratio of
   the speeds is $\rho/R$.
 
-  \emph{One blade.} Let $U$ be the blade centre, at the constant distance
-  $\rho_i$ from $C$, and $D(U) = \{X : |X - U| \le r\}$ its disc. In a full
-  turn, the heading changes by $2\pi$ and the mower turns by
-  $2\pi$ about $C$, $U$ with it. The polar angle of $U$ about $C$ thus
-  runs through an interval of length $2\pi$, so $U$ takes every position
-  on the circle $\{|U - C| = \rho_i\}$. Let
+  \emph{One blade.} By the first part, the blade centre $U_i$ stays at the
+  constant distance $\rho_i$ from $C$; its disc is $D(U_i) = \{X : |X -
+  U_i| \le r\}$. In a full turn, the heading changes by $2\pi$ and the
+  mower turns by $2\pi$ about $C$, $U_i$ with it. The polar angle of $U_i$
+  about $C$ thus runs through an interval of length $2\pi$, so $U_i$ takes
+  every position on the circle $\{Y : |Y - C| = \rho_i\}$. Let
   $A_i = \{X : \rho_i - r \le |X - C| \le \rho_i + r\}$.
   \begin{itemize}
-    \item If $X \in D(U)$ for some such $U$, then by the triangle inequality
-      $|X - C| \le |X - U| + |U - C| \le r + \rho_i$ and $|X - C| \ge
-      |U - C| - |X - U| \ge \rho_i - r$: $X \in A_i$.
+    \item If $X \in D(U_i)$ for some position of $U_i$, then by the
+      triangle inequality $|X - C| \le |X - U_i| + |U_i - C| \le r +
+      \rho_i$ and $|X - C| \ge |U_i - C| - |X - U_i| \ge \rho_i - r$: $X
+      \in A_i$.
     \item Conversely, let $X \in A_i$. Then $X \ne C$, since $\rho_i - r >
-      0$ ($\rho_i = \sqrt{d^2 + (R - y_i)^2} \ge d > r$). Take $U = C +
-      \rho_i (X - C)/|X - C|$, on the circle and on the half-line from $C$
-      through $X$. Then $|X - U| = \bigl||X - C| - \rho_i\bigr| \le r$, so
-      $X \in D(U)$.
+      0$ ($\rho_i = \sqrt{d^2 + (R - y_i)^2} \ge d > r$). Take the position
+      $U_i = C + \rho_i (X - C)/|X - C|$, on the circle
+      and on the half-line from $C$ through $X$. Then $|X - U_i| =
+      \bigl||X - C| - \rho_i\bigr| \le r$, so $X \in D(U_i)$.
   \end{itemize}
   So the blade sweeps exactly $A_i$, and $C \notin A_i$: the centre of
   rotation is never under a blade.
@@ -2242,17 +2246,21 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \end{figure}
 
 \begin{proof}
-  Let $\Gamma$ be the circle of radius $\rho$ about $C$, and let $U$ be
-  a blade centre, at the distance $\rho_U = |CU|$ from $C$ and at the
-  polar angle $\psi_U$ about $C$. The point of $\Gamma$ at the polar angle
-  $\psi$ is at the distance from $U$ given by the law of cosines,
+  Let $\Gamma$ be the circle of radius $\rho$ about $C$, and let $U_i$ be the
+  centre of one of the two blades, at the distance
+  $\rho_i = |CU_i|$ from $C$ and at the polar angle $\psi_i$ about $C$.
+  The point $X$ of $\Gamma$ at the polar angle $\psi$ is at the distance
+  $|X - U_i|$ from $U_i$ given by the law of cosines in the triangle
+  $CXU_i$,
   \[
-    |X - U|^2 = \rho^2 + \rho_U^2 - 2\rho\rho_U\cos(\psi - \psi_U) .
+    |X - U_i|^2 = \rho^2 + \rho_i^2 - 2\rho\rho_i\cos(\psi - \psi_i) .
   \]
-  This grows with $|\psi - \psi_U|$ on $[0, \pi]$, since $\cos$ decreases
-  there. So the points of $\Gamma$ in the disc, $|X - U| \le r$, are those
-  with $|\psi - \psi_U|$ at most some bound: a single arc centred on the
-  direction of $U$, or none. The part of $\Gamma$ under the blades is the
+  Let $\vartheta \in [0, \pi]$ be the angle between the directions of $X$
+  and $U_i$ seen from $C$, so that $\cos(\psi - \psi_i) = \cos\vartheta$.
+  Since $\cos$ decreases on $[0, \pi]$, $|X - U_i|$ grows with
+  $\vartheta$. So the points of $\Gamma$ in the disc, $|X - U_i| \le r$,
+  are those with $\vartheta$ at most some bound: a single arc centred on
+  the direction of $U_i$, or none. The part of $\Gamma$ under the blades is the
   union of the two arcs, one per disc. Two arcs that share a point form
   one arc, and two arcs that share none are two separate pieces. They
   share a point exactly when $\Gamma$ meets the overlap of the two discs.

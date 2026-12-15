@@ -22,14 +22,68 @@ that the mower can drive without leaving the lawn.
   of radius $c$.
 \end{definition}
 
-The name comes from an equivalent description: a point $p$ of $\Omega$ is
-in $\Omega_c$ if and only if the open disc $B(p, c)$ of radius $c$ about
-$p$ lies in $\Omega$. Indeed, if a point $q$ of $B(p, c)$ is outside
-$\Omega$, then $\operatorname{dist}(p, \R^2 \setminus \Omega) \le |p - q| <
-c$; and if that distance is less than $c$, some point $q$ outside $\Omega$
-has $|p - q| < c$, so $q \in B(p, c)$ and the disc does not lie in
-$\Omega$. So $\Omega_c$ is the set of centres of the open discs of radius
-$c$ that fit in $\Omega$.
+Here $\operatorname{dist}(p, X) = \inf_{x \in X} |p - x|$ is the distance
+from $p$ to a set $X$: the greatest number that is at most every distance
+$|p - x|$ with $x \in X$. The name \emph{erosion} comes from an equivalent
+description, with the open disc $B(p, c) = \{\, q : |p - q| < c \,\}$ of
+radius $c$ about $p$ (Figure~\ref{fig:offsetdisc}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.7, >=Stealth, font=\small]
+    \foreach \sx/\px/\lab in {0/2.2/a, 6.5/1.0/b} {
+      \begin{scope}[xshift=\sx cm]
+        \fill[pattern=north east lines, pattern color=black!40]
+          (-1.2,-1.8) rectangle (0,1.8);
+        \fill[green!12] (0,-1.8) rectangle (4.2,1.8);
+        \draw[thick] (0,-1.8) -- (0,1.8);
+        \node[above] at (-0.6,1.8) {outside};
+        \node[above] at (2.1,1.8) {$\Omega$};
+        \draw[blue!70!black, dashed] (\px,0) circle (1.4);
+        \fill (\px,0) circle (0.05) node[below right] {$p$};
+        \draw[<->, red!70!black] (0,-0.25) -- (\px,-0.25);
+        \node at (2.1,-2.25) {(\lab)};
+      \end{scope}
+    }
+    \node[red!70!black, above] at (1.1,-0.25) {$\operatorname{dist} \ge c$};
+    \draw[blue!70!black] (2.2,0) -- (3.6,0) node[midway, above] {$c$};
+    \node[red!70!black, below] at (7.45,-0.25) {$\operatorname{dist} < c$};
+    \fill[red!70!black] (6.25,0.45) circle (0.05) node[left] {$q$};
+    \draw[densely dashed] (7.5,0) -- (6.25,0.45);
+  \end{tikzpicture}
+  \caption{(a) The distance from $p$ to the outside is at least $c$, and the
+    open disc of radius $c$ about $p$ (dashed) lies in $\Omega$. (b) The
+    distance is less than $c$: the disc reaches beyond the border, and a
+    point $q$ of the disc is outside $\Omega$.}
+  \label{fig:offsetdisc}
+\end{figure}
+
+\begin{proposition}{Offset and discs}{offsetdisc}
+  A point $p$ of $\Omega$ is in $\Omega_c$ if and only if the open disc
+  $B(p, c)$ lies in $\Omega$. So $\Omega_c$ is the set of the centres of the
+  open discs of radius $c$ that fit in $\Omega$.
+\end{proposition}
+
+
+\begin{proof}
+  We show the equivalent statement: $\operatorname{dist}(p, \R^2 \setminus
+  \Omega) < c$ if and only if $B(p, c)$ does not lie in $\Omega$.
+
+  \emph{If the disc does not lie in $\Omega$,} some point $q$ of $B(p, c)$
+  is outside $\Omega$. The distance to the outside is at most the distance
+  to any point outside, in particular to $q$, and $|p - q| < c$ because $q$
+  is in the disc:
+  \[
+    \operatorname{dist}(p, \R^2 \setminus \Omega) \le |p - q| < c .
+  \]
+
+  \emph{If $\operatorname{dist}(p, \R^2 \setminus \Omega) = \delta < c$,}
+  then $c$ is larger than the greatest lower bound $\delta$ of the
+  distances from $p$ to the points outside, so $c$ is not a lower bound of
+  them: some point $q$ outside $\Omega$ has $|p - q| < c$. This $q$ is in
+  $B(p, c)$ and not in $\Omega$, so the disc does not lie in $\Omega$
+  (Figure~\ref{fig:offsetdisc}, b).
+\end{proof}
 
 When $\Omega$ is a polygon with holes, $\Omega_c$ is bounded by segments
 parallel to the edges of $\Omega$ at the distance $c$, and by arcs of radius

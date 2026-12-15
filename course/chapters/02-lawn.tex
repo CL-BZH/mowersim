@@ -328,16 +328,16 @@ the area to mow is simply the sum of all signed areas:
   other edges of $P$. Since $P$ is simple, the edges meet only at their
   common vertices, and $X$ is not a vertex, so $X \notin F$. The set $F$ is
   closed (a finite union of segments), so $\delta = \operatorname{dist}(X,
-  F) > 0$. Let $B$ be the open disc of centre $X$ and radius $\delta' =
-  \min(\delta, \delta_v)$, where $\delta_v > 0$ is the smaller of the distances
-  from $X$ to
-  the two ends of $e$ (so that $B \cap e$ runs across the whole disc). Then $B
-  \cap F = \emptyset$, so
+  F) > 0$. Let $B$ be the open disc of centre $X$ and radius $\delta$.
+  Then $B \cap F = \emptyset$, so
   \[
     B \cap P = B \cap e ,
   \]
-  a diameter of $B$ (the points of $P$ in $B$ are those of $e$, infinitely
-  many, but no others). This diameter cuts $B$ into two open half-discs
+  the points of $P$ in $B$ are those of $e$ (infinitely many), and no
+  others. The two ends of $e$ are vertices shared with the neighbouring
+  edges, so they are in $F$, at a distance at least $\delta$ from $X$: they
+  are not in $B$, and $B \cap e$ is a whole diameter of $B$. This diameter cuts
+  $B$ into two open half-discs
   $B^+$ and $B^-$. Each half-disc is
   connected and disjoint from $P$, so each lies in one component. They lie
   in different components: if both lay in $I$, then $B \setminus e \subset

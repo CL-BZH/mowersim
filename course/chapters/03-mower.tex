@@ -2002,19 +2002,6 @@ from the shape of the deck.
   This is~(ii).
 \end{proof}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{figures/effective_width}
-  \caption{Area swept by the blades per metre driven by the middle of the
-    rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
-    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
-    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
-    ahead of the rear axle, so the middle of the band it sweeps is farther
-    from $C$ than $P$ is, and moves faster.}
-  \label{fig:weff}
-\end{figure}
-
 For the default deck, $y_1 = -y_2 = \SI{\cnum{my}}{\metre}$ and
 $\Rmin = \SI{\cnum{flRtwo}}{\metre}$, so the proposition applies at every
 curvature
@@ -2035,6 +2022,23 @@ Chapter~\ref{ch:measuring} uses it.
   which is more than the cutting width $w = \SI{\cnum{mw}}{\metre}$
   (Figure~\ref{fig:weff}).
 \end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/effective_width}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{Area swept by the blades per metre driven by the middle of the
+    rear axle, as a function of the curvature, for the default mower. It
+    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
+    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
+    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
+    ahead of the rear axle, so the middle of the band it sweeps is farther
+    from $C$ than $P$ is, and moves faster.}
+  \label{fig:weff}
+  \end{minipage}
+\end{figure}
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
   For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and

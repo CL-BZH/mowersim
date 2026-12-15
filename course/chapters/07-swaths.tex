@@ -15,8 +15,8 @@ chapter places these passes, studies the turn from the end of one to the
 start of another, chooses the order in which they are driven and the
 direction they run in, and puts everything together into a first complete
 plan. It deals with interiors that every line in the direction of the
-passes crosses at most once; Chapter~\ref{ch:split} cuts the other ones into
-such pieces.
+passes meets in a single segment (or not at all); Chapter~\ref{ch:split}
+cuts the other ones into such pieces.
 
 \section{The swaths}
 \label{sec:swaths}
@@ -91,7 +91,8 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \end{figure}
 
 \begin{proposition}{Number of passes}{passcount}
-  An interior of width $W \ge w - 2o$ across $\theta$ needs
+  An interior of width $W \ge w - 2o$ across $\theta$ (so that the first
+  position is not beyond the last) needs
   \[
     N = 1 + \Bigl\lceil \frac{W - w + 2o}{\lambda} \Bigr\rceil
   \]
@@ -101,14 +102,14 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 \begin{proof}
   The first and the last positions are
-  $(q_{\max} - w/2 + o) - (q_{\min} + w/2 - o) = W - w + 2o$ apart. With a
-  spacing of at most $\lambda$, at least $(W - w + 2o)/\lambda$ gaps are needed
-  between
-  them, so $\lceil (W - w + 2o)/\lambda \rceil$ gaps and one more pass than
-  gaps.
-  Placing the passes $\lambda$ apart from the first and moving the last one
-  back onto
-  $q_{\max} - w/2 + o$ makes the last gap at most $\lambda$.
+  $(q_{\max} - w/2 + o) - (q_{\min} + w/2 - o) = W - w + 2o$ apart. If $g$
+  gaps, each at most $\lambda$, cover this distance, then $g\lambda \ge W -
+  w + 2o$, so $g \ge (W - w + 2o)/\lambda$; the smallest such integer is
+  $g = \lceil (W - w + 2o)/\lambda \rceil$, and there is one more pass than
+  gaps. These $g$ gaps suffice: placing the passes $\lambda$ apart from the
+  first, the pass number $g$ (counting from $0$) would be at or beyond the
+  last position, and moving it back onto $q_{\max} - w/2 + o$ makes the last
+  gap at most $\lambda$.
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
@@ -116,7 +117,7 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
   \SI{\cnum{ctwo}}{\metre}$) the rectangle is offset by $\cnum{ctwo} +
   \cnum{mwhalf} - \cnum{om} = \SI{\cnum{rioff}}{\metre}$, and its interior
   is $\cnum{rectL} - 2 \times \cnum{rioff} = \SI{\cnum{riL}}{\metre}$ by
-  $\cnum{rectW} - \cnum{rioffx} = \SI{\cnum{riW}}{\metre}$. With passes
+  $\cnum{rectW} - 2 \times \cnum{rioff} = \SI{\cnum{riW}}{\metre}$. With passes
   along the long side ($\theta = 0$), $W = \cnum{riW}$ and
   \[
     N = 1 + \Bigl\lceil \frac{\cnum{riW} - \cnum{mw} + 2 \times
@@ -474,9 +475,11 @@ results below compare them.
 \label{sec:direction}
 
 The time to mow the interior is roughly the length of the passes at mowing
-speed plus one turn between consecutive passes. The total length of the passes
-is close to the area of the interior divided by $\lambda$, whatever the
-direction,
+speed plus one turn between consecutive passes. The passes are $\lambda$
+apart, and each one is about as long as the interior is along its line, so
+the interior is roughly cut into strips of width $\lambda$ centred on them:
+the total length of the passes is close to the area of the interior divided
+by $\lambda$, whatever the direction,
 while the number of turns follows the width $W(\theta)$ through
 Proposition~\ref{prop:passcount}. The direction that makes the interior
 narrowest is therefore a good choice.
@@ -632,8 +635,9 @@ lateral order; the table below gives the four combinations.
   \centering
   \includegraphics[width=0.8\textwidth]{figures/patterns}
   \caption{Complete plans: headland passes, then the interior (numbers: the
-    order of the passes). Top: the rectangle with the lateral order, two
-    headland passes, and nine passes joined by eight three-point turns.
+    order of the passes). Top: the rectangle with the lateral order,
+    \cnum{patrectangleadjacenthl} headland passes, and
+    \cnum{patrectangleadjacentpasses} passes joined by three-point turns.
     Middle: the order with jumps, three headland passes and forward turns,
     except one that does not fit near the border and is driven with a
     reverse leg. Bottom: the
@@ -673,8 +677,9 @@ time (\SI{\cnum{patrectangleskiptime}}{\minute} against
 \cnum{patrectangleskipchanges} changes of direction instead of
 \cnum{patrectangleadjacentchanges}. One of its turns, the outermost, does not
 fit forward near the border: the planner takes the next
-fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape it
-does not: the cost $T(j)$ assumes that every pass ends on the same line, but
+fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape
+the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
+the same line, but
 here the passes of the two arms end in different places, and the jumps send the
 mower from one arm to the other. The uncut \cnum{patuncutmin} to
 \SI{\cnum{patuncutmax}}{\percent} is the strip
@@ -685,8 +690,8 @@ passes.
 \begin{inwords}
   Parallel passes cost one turn each, so they run across the smallest width
   of the interior. A car-like mower cannot turn forward into the next pass
-  without a loop; a simple forward turn needs a pass three or more widths
-  away; driving the passes in an order
+  without a loop; a simple forward turn needs a pass at least $2\Rmin$
+  away (three passes away for the default mower); driving the passes in an order
   that jumps over a few of them turns three-point turns into forward turns,
   at the cost of a wider headland. Both choices assume that the passes are
   regular; lawns whose passes are not, like the L-shape, are cut into

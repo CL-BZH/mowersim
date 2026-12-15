@@ -349,7 +349,8 @@ the area to mow is simply the sum of all signed areas:
 
   \emph{Step 3: between crossings, the component does not change.} Let
   $J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
-  $(\tau_k, \infty)$. By the definition of the $\tau_j$, $r(J) \cap P =
+  $(\tau_k, \infty)$, or $J = [0, \infty)$ if there is no crossing
+  ($k = 0$). By the definition of the $\tau_j$, $r(J) \cap P =
   \emptyset$. Since $J$ is connected and $r$ is continuous, $r(J)$ is
   connected. A connected subset of $\R^2 \setminus P$ lies in one
   component. Hence $r(J)$ lies in $I$ or in $E$.
@@ -361,9 +362,15 @@ the area to mow is simply the sum of all signed areas:
   $E$. For $\tau > \rho$, $|r(\tau) - q| = \tau > \rho$, so $r(\tau) \notin
   D$, and therefore $r(\tau) \in E$.
 
-  \emph{Conclusion.} Write $J_0 = [0, \tau_1)$, $J_j = (\tau_j,
-  \tau_{j+1})$ for $1 \le j < k$, and $J_k = (\tau_k, \infty)$ (if $k = 0$,
-  $J_0 = [0, \infty)$). By Step 3, $r(J_j)$ lies in one component; call it
+  \emph{Conclusion when $k = 0$.} The ray does not meet $P$, so $r([0,
+  \infty))$ lies in one component, by Step 3 with $J = [0, \infty)$. By
+  Step 4 it contains points of $E$, so it lies in $E$. Hence $q = r(0) \in
+  E$: $q$ is outside, and the number of crossings, $0$, is even, as the
+  rule states.
+
+  \emph{Conclusion when $k \ge 1$.} Write $J_0 = [0, \tau_1)$, $J_j =
+  (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $J_k = (\tau_k, \infty)$.
+  By Step 3, $r(J_j)$ lies in one component; call it
   $c_j \in \{I, E\}$. For $1 \le j \le k$ and small $\epsilon > 0$, the
   point $r(\tau_j - \epsilon)$ is in $r(J_{j-1})$ and $r(\tau_j +
   \epsilon)$ in $r(J_j)$, and by Step 2 they are in different components:

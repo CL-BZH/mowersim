@@ -109,7 +109,10 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
   gaps. These $g$ gaps suffice: placing the passes $\lambda$ apart from the
   first, the pass number $g$ (counting from $0$) would be at or beyond the
   last position, and moving it back onto $q_{\max} - w/2 + o$ makes the last
-  gap at most $\lambda$.
+  gap at most
+  $\lambda$. This last gap is positive: by the choice of $g$ as the
+  smallest such integer, $(g - 1)\lambda < W - w + 2o$, so the pass number
+  $g - 1$ is before the last position.
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
@@ -251,13 +254,18 @@ called the \emph{jump}.
   between the two arcs the heading is constant, $\beta$ say, and at the
   point where the mower leaves an arc driven counter-clockwise, or joins
   one, the centre of that arc is at the distance $R$ to its left, in the
-  direction $(-\sin\beta, \cos\beta)$. The two ends of the line are
-  therefore $C_1 + R(\sin\beta, -\cos\beta)$ and $C_2 + R(\sin\beta,
-  -\cos\beta)$: the line is the segment $C_1C_2$ moved by the same vector,
-  so it is parallel to $C_2 - C_1 = (2d, \Delta - 2R)$ and as long as it:
-  its length is $\sqrt{(2d)^2 + (\Delta - 2R)^2}$. Its
-  heading $\beta = \operatorname{atan2}(\Delta - 2R, 2d)$ is in $[0, \pi/2)$
-  when $\Delta \ge 2R$. The first arc turns the heading from $0$ to $\beta$, the
+  direction $(-\sin\beta, \cos\beta)$. The two ends of the line are therefore
+  $T_1 = C_1 + R(\sin\beta,
+  -\cos\beta)$ and $T_2 = C_2 + R(\sin\beta, -\cos\beta)$, so
+  \[
+    T_2 - T_1 = C_2 - C_1 = (2d, \Delta - 2R) .
+  \]
+  The length of the line is thus $|C_2 - C_1| = \sqrt{(2d)^2 + (\Delta -
+  2R)^2}$. The mower drives from $T_1$ to $T_2$ with the heading $\beta$,
+  so $(\cos\beta, \sin\beta)$ is the direction of $T_2 - T_1$:
+  $\beta = \operatorname{atan2}(\Delta - 2R, 2d)$, which is in $[0, \pi/2)$
+  since $2d > 0$ and $\Delta - 2R \ge 0$. The first arc turns the heading from
+  $0$ to $\beta$, the
   second from $\beta$ to $\pi$: together they turn by $\pi$ and their length is
   $\pi R$.
 \end{proof}
@@ -542,10 +550,16 @@ narrowest is therefore a good choice.
   ends. The ends are the directions where $v_a$ or $v_b$ changes. Where the
   largest value passes from a vertex $v$ to a vertex $v'$, both give it, so
   $v \cdot \bn(\theta) = v' \cdot \bn(\theta)$: $\bn(\theta)$ is
-  perpendicular to $v' - v$, and all the hull lies on one side of the line
-  through $v$ and $v'$ along $\bu(\theta)$, so $[v, v']$ is an edge of the
-  hull and $\theta$ is its direction (the same for the smallest value).
-  There are finitely many such intervals and they cover all directions.
+  perpendicular to $v' - v$, and every point $p$ of the hull has $p \cdot
+  \bn(\theta) \le v \cdot
+  \bn(\theta)$, so all the hull lies on one side of the line through $v$
+  and $v'$, along $\bu(\theta)$. Hence $[v, v']$ lies on an edge of the
+  hull, and $\theta$ is the direction of that edge (the same holds for the
+  smallest value). Two vertices $v \ne v'$ tie only where $\bn(\theta)$ is
+  perpendicular to $v' - v$, at two directions in $[0, 2\pi)$, and there
+  are finitely many pairs of vertices. So the vertices giving the largest
+  and the smallest value change only at finitely many directions, which
+  cut $[0, 2\pi)$ into finitely many intervals of the kind above.
   $W$ is continuous, as the difference between the largest and the smallest
   of finitely many continuous functions $\theta \mapsto v \cdot
   \bn(\theta)$, so its smallest value over all directions is reached at an

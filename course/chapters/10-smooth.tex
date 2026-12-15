@@ -160,9 +160,11 @@ simplest case is the U-turn at full lock.
 
   \emph{The second ramp.} Let $\sigma_M(x, y) = (x, 2M_y - y)$ be the
   reflection in $y = M_y$, and $\gamma_3(u) = \sigma_M\bigl(\gamma_1(\ell_c
-  - u)\bigr)$, $u \in [0, \ell_c]$. Its tangent is
+  - u)\bigr)$, $u \in [0, \ell_c]$. The map $\sigma_M$ is affine, with the
+  linear part $L(x, y) = (x, -y)$,
+  so by the chain rule the tangent of $\gamma_3$ is
   \[
-    \gamma_3'(u) = \sigma_M\bigl(-\gamma_1'(\ell_c - u)\bigr)
+    \gamma_3'(u) = L\bigl(-\gamma_1'(\ell_c - u)\bigr)
     = \bigl(-\cos\theta_1(\ell_c - u),\ \sin\theta_1(\ell_c - u)\bigr)
     = \bigl(\cos\theta_3(u), \sin\theta_3(u)\bigr)
   \]
@@ -172,8 +174,9 @@ simplest case is the U-turn at full lock.
   At $u = 0$, $\gamma_3(0) = \sigma_M(x_c, y_c)$ and $\theta_3(0) = \pi -
   \theta_c$: the end point and heading of the arc, and the curvature
   $\kmax$ of the arc, so position, heading and curvature are continuous there.
-  At the start of
-  the arc they are continuous for the same reason.
+  At the start of the arc, the ramp ends at $(x_c, y_c)$ with heading
+  $\theta_c$ and curvature $\mu\ell_c = \kmax$, which are the start point,
+  heading and curvature of the arc.
   At $u = \ell_c$, $\gamma_3 = \sigma_M(0, 0) = (0, 2M_y)$ and $\theta_3 =
   \pi - 0 = \pi$.
 

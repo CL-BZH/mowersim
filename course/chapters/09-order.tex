@@ -156,7 +156,9 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
         \mathrm{entry}(j, b)\bigr) + t(j, b)
         \ge D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j, b) ,
       \]
-      which is at least the right-hand side of the recursion.
+      which is at least the right-hand side of the recursion. This holds for
+      every such $\sigma$, so it holds for the least cost
+      $D(S \cup \{j\}, j, b)$.
     \item ($\le$) For any $i \in S$ and way $a$, appending $(j, b)$ to an
       order of $S$ of cost $D(S, i, a)$ gives an order of $S \cup \{j\}$
       ending with $(j, b)$ of cost $D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j,

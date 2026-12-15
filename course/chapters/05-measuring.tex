@@ -318,12 +318,13 @@ the last sample before the stop and the stop itself
   segment every point moves like $P$, $|v_Q| = |v|$, which satisfies the
   same bound.
 
-  \emph{Distance moved between two samples.} Between two samples $P$
-  drives the distance $\Delta s = \int |v|\,dt$. The distance $Q$ moves is
+  \emph{Distance moved between two samples.} Between two samples $P$ drives the
+  distance $\int |v|\,dt \le
+  \Delta s$. The distance $Q$ moves is
   at most the length of its path, $\int |v_Q|\,dt$, so at most
   \[
     \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{\Rmin}\Bigr) \int |v|\,dt
-    = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\Delta s
+    \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\Delta s
     = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac h2\,
       \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
     = \frac h2 ,
@@ -810,13 +811,28 @@ length of any path that cuts the whole lawn.
   \]
   At a cusp the mower stops ($ds = 0$) and $S$ gains nothing.
 
-  \emph{Adding up.} The bound of each step uses only $K(t) \subset S(t)$,
-  whatever the curvature and the direction of the step before, so the
-  steps add up. Summing over the $n$ engagements and integrating over the
-  parts of the trajectory with the blades engaged, along which
-  $\int |ds| = \ell_{\mathrm{mow}}$, the area at the end $T$ satisfies
+  \emph{Adding up.} Let the $i$-th run of the blades go from the moment
+  $t_i$ (the engagement) to the moment $t_i'$, and let $\ell_i$ be the
+  distance $P$ drives during it, so that $\ell_1 + \dots + \ell_n =
+  \ell_{\mathrm{mow}}$. Cut $[t_i, t_i']$ into steps $t_i = s_0 < s_1 <
+  \dots < s_m = t_i'$, each within one segment of the trajectory and short
+  enough for the bound above, and let $|ds_j|$ be the distance driven from
+  $s_{j-1}$ to $s_j$. The bound of each step uses only $K(s_{j-1}) \subset
+  S(s_{j-1})$, which holds whatever happened before, so for every $j$
   \[
-    |S(T)| \le \sum_{i=1}^{n} k_i + \int w_{\max}\,|ds|
+    |S(s_j)| - |S(s_{j-1})| \le w_{\max}\,|ds_j| .
+  \]
+  Summing over $j$, the left-hand sides telescope:
+  \[
+    |S(t_i')| - |S(t_i)| \le w_{\max} \sum_{j=1}^m |ds_j| = w_{\max}\,
+    \ell_i .
+  \]
+  Between runs $S$ does not change, and at the engagement $t_i$ it grows
+  by $k_i$, so $|S(t_i)| = |S(t_{i-1}')| + k_i$ (with $|S(t_0')| = 0$).
+  Adding these $n$ jumps and $n$ inequalities, the area at the end $T$
+  satisfies
+  \[
+    |S(T)| \le \sum_{i=1}^{n} \bigl(k_i + w_{\max}\,\ell_i\bigr)
     = \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
     \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]

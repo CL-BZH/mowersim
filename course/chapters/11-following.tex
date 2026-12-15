@@ -108,7 +108,9 @@ travel; Figure~\ref{fig:errors}).
   quarter turn to the left, $J(x, y) = (-y, x)$). At the closest point
   the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
   e_y\,\bn(\tau)$. Near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
-  the closest point is unique and moves smoothly. Along the path,
+  the closest point is unique and depends smoothly on $P$; this is a
+  standard fact about smooth curves, which we take for granted here. Along the
+  path,
   $dQ/d\tau = \bm t$ and $d\bn/d\tau = -\kappa_{\mathrm{ref}}\,\bm t$ (the
   normal turns with the tangent). Differentiating in the distance $s$ that
   $P$ drives, whose derivative $dP/ds$ is the unit vector $\bu$ of the
@@ -176,8 +178,10 @@ travel; Figure~\ref{fig:errors}).
 \begin{proof}
   By Proposition~\ref{prop:errordyn}, to first order, $de_y/ds \approx
   e_\theta \approx \sin e_\theta$ and $de_\theta/ds \approx \kappa -
-  \kappa_{\mathrm{ref}}$. Differentiating the first and substituting the
-  control (with $\sin e_\theta \approx de_y/ds$),
+  \kappa_{\mathrm{ref}}$. Differentiating the first, $d^2e_y/ds^2 \approx
+  de_\theta/ds$.
+  Substituting the second and then the control (with $\sin e_\theta
+  \approx de_y/ds$), the linearised error satisfies
   \[
     \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
     = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
@@ -459,7 +463,10 @@ passes; a simple model estimates them.
     p = \Pr(e_2 - e_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
     = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
   \]
-  by the symmetry of the standard normal distribution. Since
+  by the symmetry of the standard normal distribution. This is the
+  probability of a gap at each point along the passes; integrating it
+  along them, the expected length of the gaps is $p$ times the length of
+  the passes. Since
   $\Phi_{\mathcal N}$ is increasing, $p \le p_{\max} = \Phi_{\mathcal
   N}(-z)$ if and only if $o/(\sqrt2\,\sigma_e) \ge z$, that is $o \ge
   \sqrt2\,\sigma_e z$.

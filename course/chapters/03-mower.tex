@@ -1291,9 +1291,9 @@ $P$: each point of the mower moves on its own circle around $C$
   blade whose centre is at $(d, y_i)$, with $d > r$, sweeps the annulus
   between the radii $\rho_i - r$ and $\rho_i + r$ in a full turn, where
   $\rho_i = \sqrt{d^2 + (R - y_i)^2}$ (since $\rho_i \ge d > r$, the centre
-  of rotation is never under a blade). If these annuli overlap, the blades
-  together sweep the annulus
-  between
+  of rotation is never under a blade). If, with the $\rho_i$ in increasing
+  order, neighbouring annuli overlap, that is $\rho_{j+1} - r \le \rho_j +
+  r$ for every $j$, the blades together sweep the annulus between
   \[
     \rho_{\mathrm{in}} = \min_i \rho_i - r
     \quad\text{and}\quad
@@ -1413,7 +1413,10 @@ $P$: each point of the mower moves on its own circle around $C$
 
   \emph{One blade.} Let $U$ be the blade centre, at the constant distance
   $\rho_i$ from $C$, and $D(U) = \{X : |X - U| \le r\}$ its disc. In a full
-  turn, $U$ takes every position on the circle $\{|U - C| = \rho_i\}$. Let
+  turn, the heading changes by $2\pi$ and the mower turns by
+  $2\pi$ about $C$, $U$ with it. The polar angle of $U$ about $C$ thus
+  runs through an interval of length $2\pi$, so $U$ takes every position
+  on the circle $\{|U - C| = \rho_i\}$. Let
   $A_i = \{X : \rho_i - r \le |X - C| \le \rho_i + r\}$.
   \begin{itemize}
     \item If $X \in D(U)$ for some such $U$, then by the triangle inequality
@@ -1430,9 +1433,22 @@ $P$: each point of the mower moves on its own circle around $C$
 
   \emph{All the blades.} The union of the annuli $A_i$ is the set of $X$
   with $|X - C|$ in the union of the intervals $[\rho_i - r, \rho_i + r]$.
-  If these intervals overlap, their union is the interval
-  $[\min_i \rho_i - r, \max_i \rho_i + r] = [\rho_{\mathrm{in}},
-  \rho_{\mathrm{out}}]$.
+  Number the blades so that $\rho_1 \le \dots \le \rho_n$; then
+  $\min_i \rho_i - r = \rho_1 - r = \rho_{\mathrm{in}}$ and $\max_i \rho_i
+  + r = \rho_n + r = \rho_{\mathrm{out}}$. Each interval lies in
+  $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$. Conversely, let $t \in
+  [\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$, and let $j$ be the largest
+  index with $\rho_j - r \le t$ (it exists, since $\rho_1 - r \le t$).
+  \begin{itemize}
+    \item If $j = n$, then $t \le \rho_{\mathrm{out}} = \rho_n + r$, so $t
+      \in [\rho_n - r, \rho_n + r]$.
+    \item If $j < n$, then $t < \rho_{j+1} - r$ by the choice of $j$, and
+      $\rho_{j+1} - r \le \rho_j + r$ by the overlap hypothesis, so $t <
+      \rho_j + r$ and $t \in [\rho_j - r, \rho_j + r]$.
+  \end{itemize}
+  So the union of the intervals is $[\rho_{\mathrm{in}},
+  \rho_{\mathrm{out}}]$, and the union of the annuli is the annulus
+  between these radii.
 \end{proof}
 
 Only a machine that could turn about a point under one of its blades would
@@ -1737,13 +1753,19 @@ has not been over before.
   \rho_{\mathrm{out}}$, the circle of radius $\rho$ does not meet $K$.
   Otherwise, by hypothesis, it meets $K$ in one arc, $\{\psi_0 \le \psi \le
   \psi_1\}$ say, and after the rotation in $\{\psi_0 + d\theta \le \psi \le
-  \psi_1 + d\theta\}$. The points of this circle that $K$ covers during the
-  rotation and that are not in the initial arc form the interval
+  \psi_1 + d\theta\}$. Since the rotation moves each point along its circle,
+  the points of this
+  circle that $K$ covers during the rotation form the arc $\{\psi_0 \le \psi
+  \le \psi_1 + d\theta\}$ if $d\theta > 0$ ($\{\psi_0 + d\theta \le \psi
+  \le \psi_1\}$ if $d\theta < 0$). Those that are not in the initial arc lie
+  in the interval
   $I(\rho) = \{\psi_1 < \psi \le \psi_1 + d\theta\}$ if $d\theta > 0$, and
   $I(\rho) = \{\psi_0 + d\theta \le \psi < \psi_0\}$ if $d\theta < 0$: in
   both cases an angular interval of length $|d\theta|$.
 
-  The set of points covered for the first time is therefore contained in
+  A point that $K$ covers for the first time during the step is not in
+  $K$ at its start; on its circle about $C$, it is therefore in $I(\rho)$.
+  The set of points covered for the first time is thus contained in
   $\{(\rho, \psi) : \rho_{\mathrm{in}} \le \rho \le \rho_{\mathrm{out}},\
   \psi \in I(\rho)\}$, of area
   \[
@@ -1752,16 +1774,20 @@ has not been over before.
     = \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,|d\theta|\,d\rho
     = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
       |d\theta|
-    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, |ds| ,
+    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, |ds|
   \]
-  with equality when none of these points was covered before
-  (Figure~\ref{fig:sliding}).
+  (Figure~\ref{fig:sliding} shows these intervals.) The inclusion is an
+  equality when none of
+  these points was covered before and the step is short enough that
+  $I(\rho)$ does not reach round to the initial arc.
 
   Straight ahead ($\kappa = 0$), take coordinates $(\xi, \eta)$ with $\xi$
   along the direction of travel. $K$ is convex, so each line $\eta =
   \text{const}$ meets it in one segment $\{\xi_0 \le \xi \le \xi_1\}$, and
-  these lines meet $K$ for $\eta$ in an interval of length $w$, its width
-  across the direction of travel. When $K$ advances by $ds$, the new points
+  these lines meet $K$ for $\eta$ in an interval of length $w$: the blade
+  discs, and so $K$, reach from $\min_i y_i - r$ to $\max_i y_i + r$
+  across the direction of travel, and this is the cutting width $w$. When $K$
+  advances by $ds$, the new points
   on the line are those with $\xi_1 < \xi \le \xi_1 + ds$ ($\xi_0 + ds \le
   \xi < \xi_0$ in reverse), of length $|ds|$, so the new area is at most
   $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
@@ -1847,13 +1873,35 @@ from the shape of the deck.
   boundary, and $C \notin K$ (every point of $K$ is within $r$ of a blade
   centre, and $|CU_i| \ge d > r$), so $X$ lies between $X^-$ and $X^+$ on
   the half-line and $\rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 +
-  r$. This is~(i). A circle of radius $\rho$ strictly between them meets the
-  boundary of $K$ in exactly two points, one on each of the two monotone
-  pieces. The points of the circle that are in $K$ form a closed set whose ends
-  lie on the boundary of $K$. This set is not the whole circle: since $K$
-  is convex, it would then contain the centre $C$, which it does not. So it is
-  one of the two arcs
-  between the two points: a single arc. For $\rho = \rho_1 - r$ or
+  r$. This is~(i).
+
+  For (ii), let $\Gamma$ be the circle of radius $\rho$ about $C$, with
+  $\rho_1 - r < \rho < \rho_2 + r$.
+  \begin{itemize}
+    \item \emph{$\Gamma$ meets the boundary of $K$ in exactly two points
+      $Y_1$, $Y_2$.} Along each of the two pieces of the boundary between
+      $N_{\mathrm{in}}$ and $N_{\mathrm{out}}$, the distance to $C$ is
+      continuous and strictly monotone from $\rho_1 - r$ to $\rho_2 + r$;
+      by the intermediate value theorem it takes the value $\rho$ exactly
+      once on each piece.
+    \item \emph{Each of the two open arcs of $\Gamma$ between $Y_1$ and
+      $Y_2$ lies entirely in $K$ or entirely outside it.} Such an arc is
+      connected and contains no point of the boundary of $K$, so it cannot
+      contain both a point of $K$ and a point outside $K$.
+    \item \emph{Not both arcs are in $K$.} Otherwise $\Gamma \subset K$, and
+      since $K$ is convex it would contain the midpoint of two opposite
+      points of $\Gamma$, which is $C$; but $C \notin K$.
+    \item \emph{One arc is in $K$.} The interior of $K$ is connected and
+      contains points as close as we like to $N_{\mathrm{in}}$ and to
+      $N_{\mathrm{out}}$, so the continuous function $X \mapsto |X - C|$
+      takes on it every value strictly between $\rho_1 - r$ and $\rho_2 +
+      r$, in particular $\rho$, at an interior point $Z$. Then $Z \in
+      \Gamma \cap K$ and $Z \ne Y_1, Y_2$ (these are on the boundary), so
+      the open arc containing $Z$ is in $K$.
+  \end{itemize}
+  Hence $\Gamma \cap K$ is one open arc together with its ends $Y_1$,
+  $Y_2$ (which are in $K$, since $K$ is closed): a single arc. For $\rho =
+  \rho_1 - r$ or
   $\rho_2 + r$, the only point is $N_{\mathrm{in}}$ or $N_{\mathrm{out}}$.
   This is~(ii).
 \end{proof}
@@ -1919,15 +1967,22 @@ Chapter~\ref{ch:measuring} uses it.
   \]
   This formula also gives $\weff(0) = 2y + 2r = w$, and it is even in $u$
   (changing $u$ into $-u$ exchanges the two roots). Each root is the length
-  of the vector $(du, 1 \mp yu)$, which depends on $u$ in an affine way. The
-  norm of an affine function of
-  $u$ is a convex function of $u$, by the triangle inequality: $|a + b(\lambda
-  u + (1 - \lambda) u')| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$ for
-  $\lambda \in [0, 1]$. A sum of convex functions is convex, so $\weff$ is
-  convex. A convex even function is
-  smallest at $0$ and does not decrease on $[0, \infty)$: for $0 \le u <
-  u'$, $u$ lies between $-u'$ and $u'$, so $\weff(u) \le \max(\weff(-u'),
-  \weff(u')) = \weff(u')$.
+  of the vector $(du, 1 \mp yu)$, which depends on $u$ in an affine way, $a +
+  bu$ with $a = (0, 1)$ and
+  $b = (d, \mp y)$. The norm of an affine function of $u$ is convex: for
+  $\lambda \in [0, 1]$,
+  \[
+    a + b\bigl(\lambda u + (1 - \lambda)u'\bigr)
+    = \lambda(a + bu) + (1 - \lambda)(a + bu') ,
+  \]
+  so by the triangle inequality $\bigl|a + b(\lambda u + (1 - \lambda)u')
+  \bigr| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$. A sum of convex
+  functions is convex, so $\weff$ is
+  convex. (All this holds on $[-1/y, 1/y]$, where the formula is valid.) Let $0
+  \le u < u' \le 1/y$. Then $u$ lies between $-u'$ and $u'$, and a convex
+  function on a segment is at most the larger of its values at the ends,
+  so $\weff(u) \le \max\bigl(\weff(-u'), \weff(u')\bigr) = \weff(u')$, the
+  last step because $\weff$ is even.
 \end{proof}
 
 \begin{inwords}
@@ -2184,11 +2239,23 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \end{figure}
 
 \begin{proof}
-  Two different circles cross in at most two points, so a circle about $C$
-  meets each blade disc in a single arc, or not at all. The part of the
-  circle under the blades is the union of these two arcs, and it falls
-  apart into two pieces exactly when the circle meets both discs but not
-  their overlap (Figure~\ref{fig:twoarcs}).
+  Let $\Gamma$ be the circle of radius $\rho$ about $C$, and let $U$ be
+  a blade centre, at the distance $\rho_U = |CU|$ from $C$ and at the
+  polar angle $\psi_U$ about $C$. The point of $\Gamma$ at the polar angle
+  $\psi$ is at the distance from $U$ given by the law of cosines,
+  \[
+    |X - U|^2 = \rho^2 + \rho_U^2 - 2\rho\rho_U\cos(\psi - \psi_U) .
+  \]
+  This grows with $|\psi - \psi_U|$ on $[0, \pi]$, since $\cos$ decreases
+  there. So the points of $\Gamma$ in the disc, $|X - U| \le r$, are those
+  with $|\psi - \psi_U|$ at most some bound: a single arc centred on the
+  direction of $U$, or none. The part of $\Gamma$ under the blades is the
+  union of the two arcs, one per disc. Two arcs that share a point form
+  one arc, and two arcs that share none are two separate pieces. They
+  share a point exactly when $\Gamma$ meets the overlap of the two discs.
+  So the part of $\Gamma$ under the blades falls apart into two pieces
+  exactly when $\Gamma$ meets both discs but not their overlap
+  (Figure~\ref{fig:twoarcs}).
 
 \begin{figure}[H]
   \centering
@@ -2275,8 +2342,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   The circle meets the inner disc when $\rho_1 - r \le \rho \le \rho_1 + r$,
   and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with
   $\rho_2 = |CU_2| > \rho_1$: it meets both when
-  $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is in one piece, so the
-  distances from $C$ to its points fill an interval $[m, M]$, and the
+  $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
+  discs, so it is convex, hence in
+  one piece, and closed and bounded. The distance to $C$ is continuous, so
+  on the overlap it takes all the values of an interval $[m, M]$, and the
   circle meets the overlap when $m \le \rho \le M$. The circles with a gap
   are thus those with $\rho_2 - r \le \rho < m$, which pass the overlap on
   the side of $C$, through the back notch, and those with
@@ -2725,14 +2794,27 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   Look at the circle of the inner disc from its centre $U_1$, and measure
   each direction by its angle below the horizontal, forward
-  (Figure~\ref{fig:fzoom}). Turning down from the horizontal (angle $0$,
-  the front point of the circle) to the vertical (angle $90^\circ$, its
-  lowest point), the direction meets first the points of the circle
-  outside the outer disc, then the corner $I$, then the blue arc.
+  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\varphi \in
+  [0, 90^\circ]$ is
+  $X = U_1 + r(\cos\varphi, -\sin\varphi) = (d + r\cos\varphi, y -
+  r\sin\varphi)$. It is in the outer disc when $|X - U_2| \le r$, with
+  $X - U_2 = (r\cos\varphi, 2y - r\sin\varphi)$:
+  \[
+    |X - U_2|^2 = r^2\cos^2\varphi + 4y^2 - 4yr\sin\varphi
+      + r^2\sin^2\varphi = r^2 + 4y^2 - 4yr\sin\varphi .
+  \]
+  This is at most $r^2$ exactly when $4y^2 \le 4yr\sin\varphi$, that is,
+  dividing by $4yr > 0$, when $\sin\varphi \ge y/r$. Turning down from
+  the horizontal (angle $0$, the front point of the circle) to the
+  vertical (angle $90^\circ$, its lowest point), $\sin\varphi$ increases,
+  so the direction meets first the points outside the outer disc
+  ($\sin\varphi < y/r$), then the corner $I$ ($\sin\varphi = y/r$), then
+  the blue arc ($\sin\varphi > y/r$).
   \begin{itemize}
     \item The corner $I$: in the right triangle $U_1HI$, going from $U_1$ to
       $I$ drops by $y$ over the forward distance $\sigma$, so $I$ is at the
-      angle $\alpha$ with $\tan\alpha = y/\sigma$.
+      angle $\alpha$ with $\tan\alpha = y/\sigma$ (and $\sin\alpha = y/r$,
+      the hypotenuse being $r$).
     \item The point $G$ is in the direction of
       $\overrightarrow{CU_1} = (d, -(R - y))$, which drops by $R - y$ over
       the forward distance $d > 0$, so $G$ is at the angle $\beta$ with
@@ -2807,7 +2889,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \]
   So the line through $I$ and $U_1$ is
   \[
-    \eta = -\frac{y}{\sigma}\xi + y + \frac{d\,y}{\sigma}
+    \eta = -\frac{y}{\sigma}\xi + y + \frac{d\,y}{\sigma} .
   \]
   It crosses the line of the rear axle, $\xi = 0$, at the height
   $\eta = y + d\,y/\sigma = R^*$. So $C$ below this crossing ($R < R^*$) gives a

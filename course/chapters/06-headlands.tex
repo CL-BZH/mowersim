@@ -176,12 +176,23 @@ up to their intersection, the \emph{mitred corner}.
   $p \in \Omega_c$ by Proposition~\ref{prop:offsetdisc}. The case
   $p \cdot \bn_2 \ge c$ is the same.
 
-  The outside near the corner is $\{x : x \cdot \bn_1 < 0,\ x \cdot \bn_2 <
-  0\}$, a wedge of angle $\gamma$ whose edges are perpendicular to $\bn_1$ and
-  $\bn_2$. Hence the angle between $\bn_1$ and $\bn_2$ is $\pi - \gamma$.
-  The bisector $\bb$ makes half of that angle with each of them:
+  For the mitred corner, let $2\beta \in (0, \pi)$ be the angle between
+  $\bn_1$ and $\bn_2$, and turn the axes so that the bisector of $\bn_1$
+  and $\bn_2$ is the $x$ axis: $\bn_1 = (\cos\beta, \sin\beta)$, $\bn_2 =
+  (\cos\beta, -\sin\beta)$ and $\bb = (1, 0)$. The outside of $\Omega$
+  near the corner is $\{x : x \cdot \bn_1 < 0,\ x \cdot \bn_2 < 0\}$. For
+  the unit vector $x = (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$,
   \[
-    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\frac{\pi - \gamma}{2}
+    x \cdot \bn_1 = \cos(\psi - \beta), \qquad
+    x \cdot \bn_2 = \cos(\psi + \beta) .
+  \]
+  The first is negative for $\psi \in (\pi/2 + \beta, 3\pi/2 + \beta)$, and
+  the second for $\psi \in (\pi/2 - \beta, 3\pi/2 - \beta)$. Both are
+  negative for $\psi \in (\pi/2 + \beta, 3\pi/2 - \beta)$, an interval of
+  length $\pi - 2\beta$. This is the angle $\gamma$ of the outside, so
+  $\gamma = \pi - 2\beta$, that is, $\beta = (\pi - \gamma)/2$. Then
+  \[
+    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\beta = \cos\frac{\pi - \gamma}{2}
     = \sin\frac{\gamma}{2} .
   \]
   For $\tau \ge 0$, the point $\tau\bb$ satisfies $\tau\bb \cdot \bn_i =
@@ -598,14 +609,26 @@ follow circular arcs tangent to its edges.
   \[
     -t_1(1 - k) - t_2(k - 1) = 0, \qquad\text{so}\qquad t_1 = t_2 =: t .
   \]
-  Then $(*)$ reads $-t(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Taking
-  norms, with $|\bu_1 + \bu_2|^2 = 2 + 2k = 4\cos^2(\varphi/2)$,
-  $|\bu_2 - \bu_1|^2 = 2 - 2k = 4\sin^2(\varphi/2)$ and $|Jv| = |v|$,
+  Then $(*)$ reads $-t(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Turn the
+  axes so that $\bu_1 = (1, 0)$ and $\bu_2 = (\cos\varphi, \sin\varphi)$;
+  then $J(\bu_2 - \bu_1) = (-\sin\varphi, \cos\varphi - 1)$. With $1 +
+  \cos\varphi = 2\cos^2(\varphi/2)$, $1 - \cos\varphi = 2\sin^2(\varphi/2)$
+  and $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, the two sides are
   \[
-    2t\cos\frac{\varphi}{2} = 2\rho\sin\frac{\varphi}{2},
-    \qquad\text{so}\qquad t = \rho\tan\frac{\varphi}{2}
+    -t(\bu_1 + \bu_2) = -2t\cos\tfrac{\varphi}{2}\,
+      \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr), \qquad
+    \rho J(\bu_2 - \bu_1) = -2\rho\sin\tfrac{\varphi}{2}\,
+      \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr) .
   \]
-  ($\cos(\varphi/2) > 0$ since $0 < \varphi < \pi$).
+  They are multiples of the same non-zero vector, so they are equal
+  exactly when $t\cos(\varphi/2) = \rho\sin(\varphi/2)$. Since $0 <
+  \varphi < \pi$, $\cos(\varphi/2) > 0$, and this is
+  \[
+    t = \rho\tan\frac{\varphi}{2} .
+  \]
+  Conversely, with $t_1 = t_2 = t$ given by this formula, $(*)$ holds, so
+  the two expressions of $O$ agree, and the circle of centre $O$ and
+  radius $\rho$ is tangent to both edges.
 
   The arcs at the two ends of an edge of length $\ell$ use lengths $t$ and
   $t'$ of it, and they do not overlap if $t + t' \le \ell$, which holds

@@ -1663,11 +1663,10 @@ explained at the end of the section.
     \end{scope}
     \node at (1.0,-0.75) {(b)};
   \end{tikzpicture}
-  \caption{(a) The deck hull $K$ (dashed): the two blade discs (green) and
-    the two notches (orange) at the front and back of their overlap, a
-    rectangle $c \times 2r$ with a half-disc of radius $r$ at each end, its
-    centre $d$ ahead of the middle $P$ of the rear axle; drawn at the same
-    scale and in the same position as (b).
+  \caption{(a) The deck hull $K$ (dashed): the two blade discs (green)
+    and the two notches (orange) at the front and back of their overlap,
+    its centre $d$ ahead of the middle $P$ of the rear axle (same scale and
+    position as (b)).
     (b) A left turn about $C$ of radius $R = \SI{1}{\metre}$, tighter than
     full lock to make the gap visible, the mower heading to the right; $P$
     is the middle of the rear axle (thick), on the line of the rear axle
@@ -1684,19 +1683,23 @@ explained at the end of the section.
   \label{fig:hull}
 \end{figure}
 
-In a turn of constant curvature, every point of the mower goes round $C$
-(Proposition~\ref{prop:icr}): its distance to $C$ does not change, only its
-direction from $C$. Take a circle of radius $\rho$ about $C$, and the part
-of it that lies in $K$. When the mower turns by a small angle $d\theta$,
+Here is the idea of Proposition~\ref{prop:weff} below. In a turn of constant
+curvature, every
+point of the mower goes round $C$ (Proposition~\ref{prop:icr}): its
+distance to $C$ does not change, only its direction from $C$. Take a circle
+of radius $\rho$ about $C$, and the part of it that lies in $K$. When the mower
+turns by a small angle $d\theta$,
 this part slides along the circle by the length $\rho\,d\theta$, like a
-bead on a ring (Figure~\ref{fig:sliding}). If the part in $K$ is a single
-arc (for the hull and the turns of this mower it is, as checked below), the
+bead on a ring (Figure~\ref{fig:sliding}). If the part in $K$ is a single arc
+(it is, by Proposition~\ref{prop:hullarc}), the
 points of the circle that $K$ covers for the first time form the piece of
 length $\rho\,d\theta$ just in front of the arc; the back of the arc only
 leaves points it has already been over. The
 circles between $\rho$ and $\rho + d\rho$ thus add a thin piece of area
-$\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from
-$\rho_{\mathrm{in}}$ to $\rho_{\mathrm{out}}$, add
+$\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from the smallest
+distance
+$\rho_{\mathrm{in}}$ from $C$ to $K$ to the largest $\rho_{\mathrm{out}}$,
+add
 \[
   \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
   = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,d\theta .

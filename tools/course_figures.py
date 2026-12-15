@@ -171,10 +171,10 @@ def fig_turning_circle():
     ax.set_xlim(-2.6, 2.6)
     ax.set_ylim(-1.1, 4.1)
     ax.set_aspect("equal")
-    ax.legend(loc="lower center", fontsize=7, ncol=1, framealpha=0.9, bbox_to_anchor=(0.5, -0.36))
-    ax.set_title(f"full lock to the left: the blades sweep an annulus\n"
-                 f"measured {res.cut_area:.2f} m², π(ρ_out² − ρ_in²) = "
-                 f"{math.pi * (rho_out ** 2 - rho_in ** 2):.2f} m²")
+    # the legend goes in the empty top-left corner, outside the annulus
+    ax.legend(loc="upper left", fontsize=7, ncol=1, framealpha=0.9,
+              handlelength=2.2, borderpad=0.4)
+    fig.tight_layout(pad=0.2)
     save(fig, "turning_circle.pdf")
 
 

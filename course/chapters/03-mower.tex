@@ -1544,14 +1544,11 @@ is on the line of the rear axle, so $\rho_i \ge d > r$.
 
 How much grass is cut per metre driven? Straight ahead, the blades cut a
 band of width $w$: $w$ square metres per metre. In a turn the answer
-changes. What is needed is more than an average: a bound on the grass newly
-cut over every short stretch of a trajectory, because
-Chapter~\ref{ch:measuring} adds these stretches up. Its lower bound on the
-length of a mowing path (Theorem~\ref{thm:lowerbound}) counts the grass cut
-by a whole trajectory as at most the area under the deck each time the
-blades are engaged, plus, for every metre driven, the largest area that one
-metre can add. This section finds that largest area, by following the
-circles about $C$.
+changes, and an average over a full turn is not enough: the lower bound on
+the length of a mowing path (Theorem~\ref{thm:lowerbound}) adds up the
+grass newly cut over the short stretches of a trajectory, so it needs, for
+every metre driven, the largest area that this metre can add. This section
+finds that largest area, by following the circles about $C$.
 
 The blades cut only inside their two discs, but it is simpler, and it will
 turn out to be necessary, to follow a slightly larger shape: the
@@ -1707,11 +1704,14 @@ add
 Meanwhile $P$, at the distance $R$ from $C$, travels $R\,d\theta$. Per metre
 travelled by $P$, $K$ therefore comes over at most
 $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ square metres that it
-has not been over before.
+has not been over before: the annulus of Proposition~\ref{prop:blades},
+of area $\pi(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)$, over the
+distance $2\pi R$ of a full turn, but now on every short piece of the turn,
+not only on average.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
     \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
     \def\R{\cnum{flRtwo}}\def\a{14}
     \def\rr{1.48}
@@ -1746,7 +1746,7 @@ has not been over before.
     \draw[densely dotted] (C) -- (0,0) (C) -- ++(-90+\a:\R);
     \draw[->] ($(C)+(-90:0.8)$) arc[start angle=-90, end angle=-90+\a,
       radius=0.8];
-    \node[right] at ($(C)+(-86:0.88)$) {$d\theta$};
+    \node[left] at ($(C)+(-91:0.82)$) {$d\theta$};
     \draw[thick, rotate around={\a:(C)}] (0,-0.1) -- (0,0.1);
     \fill[rotate around={\a:(C)}] (0,0) circle (0.015);
     \draw[thick] (0,-0.1) -- (0,0.1);
@@ -1969,7 +1969,7 @@ Chapter~\ref{ch:measuring} uses it.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.55\textwidth]{figures/effective_width}
+  \includegraphics[width=0.5\textwidth]{figures/effective_width}
   \caption{Area swept by the blades per metre driven by the middle of the
     rear axle, as a function of the curvature, for the default mower. It
     grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to

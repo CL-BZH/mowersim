@@ -2171,35 +2171,6 @@ circles about $C$ for a range of radii. The area of the hull is
 $a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
 \cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$.
 
-\begin{example}{Effective width at full lock}{weffnum}
-  With the radii of Example~\ref{ex:uncut}:
-  \[
-    \weff(\kmax) = \frac{\cnum{rhoout}^2 - \cnum{rhoin}^2}{2 \times
-      \cnum{flRfour}}
-    = \frac{\cnum{weoutsq} - \cnum{weinsq}}{\cnum{wetwoR}} =
-      \SI{\cnum{weff}}{\metre},
-  \]
-  which is more than the cutting width $w = \SI{\cnum{mw}}{\metre}$
-  (Figure~\ref{fig:weff}).
-\end{example}
-
-\begin{figure}[H]
-  \begin{minipage}[c]{0.46\textwidth}
-  \centering
-  \includegraphics[width=\textwidth]{figures/effective_width}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.5\textwidth}
-  \caption{Area swept by the blades per metre driven by the middle of the
-    rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
-    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
-    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
-    ahead of the rear axle, so the middle of the band it sweeps is farther
-    from $C$ than $P$ is, and moves faster.}
-  \label{fig:weff}
-  \end{minipage}
-\end{figure}
-
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
   For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and
   curvatures with $|\kappa| \le 1/y_1$, $\weff(\kappa)$ depends only on
@@ -2245,6 +2216,37 @@ $a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
   so $\weff(u) \le \max\bigl(\weff(-u'), \weff(u')\bigr) = \weff(u')$, the
   last step because $\weff$ is even.
 \end{proof}
+
+\begin{example}{Effective width at full lock}{weffnum}
+  By Proposition~\ref{prop:weff}, with the radii of Example~\ref{ex:uncut}
+  (those of $K$, by Proposition~\ref{prop:hullarc}~(i)):
+  \[
+    \weff(\kmax) = \frac{\cnum{rhoout}^2 - \cnum{rhoin}^2}{2 \times
+      \cnum{flRfour}}
+    = \frac{\cnum{weoutsq} - \cnum{weinsq}}{\cnum{wetwoR}} =
+      \SI{\cnum{weff}}{\metre},
+  \]
+  the largest effective width of the default mower
+  (Proposition~\ref{prop:weffgrows}), more than $w = \SI{\cnum{mw}}{\metre}$
+  (Figure~\ref{fig:weff}).
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/effective_width}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{Area swept by the blades per metre driven by the middle of the
+    rear axle, as a function of the curvature, for the default mower. It
+    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
+    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
+    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
+    ahead of the rear axle, so the middle of the band it sweeps is farther
+    from $C$ than $P$ is, and moves faster.}
+  \label{fig:weff}
+  \end{minipage}
+\end{figure}
 
 \begin{inwords}
   In a turn, the blades on the outside travel farther than the rear axle and

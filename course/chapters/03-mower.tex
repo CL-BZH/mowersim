@@ -2181,52 +2181,48 @@ $C$.
 \end{proposition}
 
 \begin{proof}
-  A right turn is the mirror image of a left one, so take $\kappa = u > 0$,
-  $R = 1/u \ge y_1$. By Proposition~\ref{prop:hullarc},
-  $\rho_{\mathrm{in}} = \rho_1 - r$ and $\rho_{\mathrm{out}} = \rho_2 + r$
-  with $\rho_1 = \sqrt{d^2 + (R - y_1)^2}$ and $\rho_2 = \sqrt{d^2 + (R +
-  y_1)^2}$, so
+  \emph{Left turns.} Let $0 < \kappa \le 1/y_1$, so that $R = 1/\kappa \ge
+  y_1$. By Proposition~\ref{prop:hullarc}, $\rho_{\mathrm{in}} = \rho_1 -
+  r$ and $\rho_{\mathrm{out}} = \rho_2 + r$ with $\rho_1 = \sqrt{d^2 + (R -
+  y_1)^2}$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$. Since $\rho_2^2 -
+  \rho_1^2 = (R + y_1)^2 - (R - y_1)^2 = 4Ry_1$, Proposition~\ref{prop:weff}
+  gives
   \[
-    \rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2
-    = \rho_2^2 - \rho_1^2 + 2r(\rho_1 + \rho_2)
-    = 4Ry_1 + 2r(\rho_1 + \rho_2),
-  \]
-  since $(R + y_1)^2 - (R - y_1)^2 = 4Ry_1$. By Proposition~\ref{prop:weff},
-  $\weff(\kappa) = (\rho_{\mathrm{out}}^2 -
-  \rho_{\mathrm{in}}^2)/(2R)$, so with $\kappa = u$,
-  \[
-    \weff(u) = \frac{4Ry_1 + 2r(\rho_1 + \rho_2)}{2R}
+    \weff(\kappa) = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}
+    = \frac{\rho_2^2 - \rho_1^2 + 2r(\rho_1 + \rho_2)}{2R}
     = 2y_1 + r\,\frac{\rho_1 + \rho_2}{R} .
   \]
-  With $1/R = u$,
+  With $1/R = \kappa$, $\rho_1/R = \sqrt{d^2/R^2 + (1 - y_1/R)^2} =
+  \sqrt{d^2\kappa^2 + (1 - y_1\kappa)^2}$, and in the same way $\rho_2/R =
+  \sqrt{d^2\kappa^2 + (1 + y_1\kappa)^2}$. So $\weff(\kappa) = f(\kappa)$,
+  where for $u \in [-1/y_1, 1/y_1]$
   \[
-    \frac{\rho_1}{R} = \sqrt{\frac{d^2}{R^2} + \Bigl(1 - \frac{y_1}{R}
-    \Bigr)^2} = \sqrt{d^2u^2 + (1 - y_1u)^2} ,
-  \]
-  and in the same way $\rho_2/R = \sqrt{d^2u^2 + (1 + y_1u)^2}$, so
-  \[
-    \weff(u) = 2y_1 + r\Bigl(\sqrt{d^2u^2 + (1 - y_1u)^2}
+    f(u) = 2y_1 + r\Bigl(\sqrt{d^2u^2 + (1 - y_1u)^2}
       + \sqrt{d^2u^2 + (1 + y_1u)^2}\Bigr).
   \]
-  This formula also gives $\weff(0) = 2y_1 + 2r = w$, and it is even in $u$
-  (changing $u$ into $-u$ exchanges the two roots). Each root is the length
-  of the vector $(du, 1 \mp y_1u)$, which depends on $u$ in an affine way, $a +
-  bu$ with $a = (0, 1)$ and
-  $b = (d, \mp y_1)$. The norm of an affine function of $u$ is convex: for
-  $\lambda \in [0, 1]$,
-  \[
-    a + b\bigl(\lambda u + (1 - \lambda)u'\bigr)
-    = \lambda(a + bu) + (1 - \lambda)(a + bu') ,
-  \]
-  so by the triangle inequality $\bigl|a + b(\lambda u + (1 - \lambda)u')
-  \bigr| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$. A sum of convex
-  functions is convex, so $\weff$ is
-  convex. (All this holds on $[-1/y_1, 1/y_1]$, where the formula is valid.)
-  Let $0
-  \le u < u' \le 1/y_1$. Then $u$ lies between $-u'$ and $u'$, and a convex
-  function on a segment is at most the larger of its values at the ends,
-  so $\weff(u) \le \max\bigl(\weff(-u'), \weff(u')\bigr) = \weff(u')$, the
-  last step because $\weff$ is even.
+
+  \emph{All curvatures.} Straight ahead, $\weff(0) = w = 2y_1 + 2r = f(0)$
+  (Proposition~\ref{prop:weff}). The function $f$ is even: changing $u$
+  into $-u$ exchanges the two roots. A right turn of curvature $\kappa < 0$
+  is the mirror image, in the $\ax{a}$ axis, of the left turn of curvature
+  $-\kappa$, and the deck is symmetric about that axis, so $\weff(\kappa) =
+  \weff(-\kappa) = f(-\kappa) = f(\kappa)$. Hence $\weff = f$ on $[-1/y_1,
+  1/y_1]$: $\weff(\kappa)$ depends only on $|\kappa|$.
+
+  \emph{$f$ is convex.} Each root in $f(u)$ is the norm of $a + bu$, with
+  $a = (0, 1)$ and $b = (d, \mp y_1)$. For $\lambda \in [0, 1]$, $a +
+  b(\lambda u + (1 - \lambda)u') = \lambda(a + bu) + (1 - \lambda)(a +
+  bu')$, so by the triangle inequality $|a + b(\lambda u + (1 -
+  \lambda)u')| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$: each root is
+  convex, and so is their sum plus a constant, $f$.
+
+  \emph{Growth.} Let $0 \le u < u' \le 1/y_1$. Then $u$ lies between $-u'$
+  and $u'$, and a convex function on a segment is at most the larger of
+  its values at the ends, so $f(u) \le \max(f(-u'), f(u')) = f(u')$, since
+  $f$ is even. So $\weff(\kappa) = f(|\kappa|)$ does not decrease as
+  $|\kappa|$ grows. If $\Rmin \ge y_1$, then $\kmax = 1/\Rmin \le 1/y_1$,
+  every $|\kappa| \le \kmax$ is in the interval, and the largest value is
+  $f(\kmax) = \weff(\kmax)$.
 \end{proof}
 
 \begin{example}{Effective width at full lock}{weffnum}

@@ -44,7 +44,7 @@ where the same change of steering changes the curvature more (at the full lock
 of the default mower, $\cnum{mdmax}°$, by $1/\cos^2
 \cnum{mdmax}° = \cnum{cossq}$ times).
 
-\begin{example}{From straight to full lock}{fullramp}
+\begin{example}[unbreakable]{From straight to full lock}{fullramp}
   In arcs the mower drives at $v = \SI{\cnum{mvturn}}{\metre\per\second}$,
   and $\dot\delta_{\max} = \cnum{msteerrate}° = \SI{\cnum{raterad}}{\radian}$
   per second, so
@@ -162,11 +162,14 @@ simplest case is the U-turn at full lock.
   \emph{The second ramp.} Let $\sigma_M(x, y) = (x, 2M_y - y)$ be the
   reflection in $y = M_y$, and $\gamma_3(u) = \sigma_M\bigl(\gamma_1(\ell_c
   - u)\bigr)$, $u \in [0, \ell_c]$. The map $\sigma_M$ is affine, with the
-  linear part $L(x, y) = (x, -y)$,
-  so by the chain rule the tangent of $\gamma_3$ is
+  linear part $(x, y) \mapsto (x,
+  -y)$. The derivative of $u \mapsto \gamma_1(\ell_c - u)$ is
+  $-\gamma_1'(\ell_c - u) = \bigl(-\cos\theta_1(\ell_c - u),\
+  -\sin\theta_1(\ell_c - u)\bigr)$, so by the chain rule the tangent of
+  $\gamma_3$ is that vector with its second coordinate negated:
   \[
-    \gamma_3'(u) = L\bigl(-\gamma_1'(\ell_c - u)\bigr)
-    = \bigl(-\cos\theta_1(\ell_c - u),\ \sin\theta_1(\ell_c - u)\bigr)
+    \gamma_3'(u) = \bigl(-\cos\theta_1(\ell_c - u),\ \sin\theta_1(\ell_c -
+    u)\bigr)
     = \bigl(\cos\theta_3(u), \sin\theta_3(u)\bigr)
   \]
   with $\theta_3(u) = \pi - \theta_1(\ell_c - u)$, a unit vector: $u$ is the
@@ -301,13 +304,13 @@ of ramps about $\ell_c$, driven at the speed of arcs.
   \includegraphics[width=\textwidth]{figures/clothoid}
   \caption{Turns from the end of a pass (green) to the start of another
     pass, driven the other way (violet), as arcs and lines (dashed grey) and
-    with ramps (blue forward, red reverse). Bottom: the curvature along each
-    path; the vertical dotted lines are the changes of direction, where the
-    steering turns during the stop (black triangles in the top panels). Left:
-    the three-point turn into the next
-    pass. Right: the forward turn four passes over, whose first arc shrinks to
-    two ramps with \SI{\cnum{clfulllock}}{\centi\metre} at full lock between
-    them.}
+    with ramps (blue forward, red reverse). Second and fourth
+    panels: the curvature along each path; the vertical dotted lines are the
+    changes of direction, where the steering turns during the stop (black
+    triangles in the path panels). First two panels: the three-point turn into
+    the next pass. Last two: the forward turn four passes over, whose first arc
+    shrinks to two ramps with \SI{\cnum{clfulllock}}{\centi\metre} at full
+    lock between them.}
   \label{fig:clothoid}
 \end{figure}
 
@@ -361,23 +364,7 @@ Proposition~\ref{prop:headlandcount}.
   and~\ref{ex:jumpheadland}).
 \end{example}
 
-
-Figure~\ref{fig:smoothplans} and the table below show the complete plans.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\textwidth]{figures/smooth_plans}
-  \caption{The complete planner with turns and paths that the steering can
-    follow (curvature ramps everywhere, except, on the garden,
-    \cnum{smgardenkeptparts} stretches of the headland kept as planned), on
-    the three example lawns; the orders of the passes kept are
-    \code{\cnum{smrectanglepattern}}, \code{\cnum{sml_shapepattern}} and
-    \code{\cnum{smgardenpattern}}, with \cnum{smrectanglehl},
-    \cnum{sml_shapehl} and \cnum{smgardenhl} headland passes. Left:
-    the path of the rear axle (blue forward, red reverse, grey blades off).
-    Right: the grass cut (green once, orange twice, red missed).}
-  \label{fig:smoothplans}
-\end{figure}
+The table below and Figure~\ref{fig:smoothplans} show the complete plans.
 
 \begin{center}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -407,11 +394,22 @@ slightly larger gaps where they meet the headland. On the garden they cost
 the arcs of its curved border, at the speed of arcs. The last column counts
 the places where the curvature still changes faster than the steering can
 follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
-nearly all of them lie in the \cnum{smgardenkeptparts} stretches of its curved
-headland, made
-of many short arcs, where the smoothed path either drifted or pushed the
+nearly all of them lie in the \cnum{smgardenkeptparts} stretches of its
+curved headland, made of many short arcs, where the smoothed path either drifted or pushed the
 mower into the margin, and which were kept as planned; there the steering
 lags behind the plan, and the next chapter measures what that costs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/smooth_plans}
+  \caption{The complete planner with ramps on the three example lawns (on
+    the garden, \cnum{smgardenkeptparts} stretches of the headland are kept
+    as planned); each title gives the order of the passes and the number of
+    headland passes. Left: the path of the rear axle (blue forward, red
+    reverse, grey blades off). Right: the grass cut (green once, orange
+    twice, red missed).}
+  \label{fig:smoothplans}
+\end{figure}
 
 \begin{inwords}
   A steering that turns at a limited speed cannot follow the sudden changes

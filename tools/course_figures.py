@@ -918,7 +918,9 @@ def _profile(segs):
 def fig_clothoid():
     from mowersim.planning.swaths import fastest_turn
     d, sp = M.deck_offset, M.cutting_width - 0.05
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.2))
+    fig, axs = plt.subplots(1, 4, figsize=(10.0, 3.0),
+                            gridspec_kw=dict(width_ratios=[1.0, 1.0, 0.85, 1.0]))
+    axes = np.array([[axs[0], axs[2]], [axs[1], axs[3]]])
     for col, jump in enumerate((1, 4)):
         a, b = Pose(0, 0, 0), Pose(2 * d, jump * sp, math.pi)
         raw = fastest_turn(M, jump * sp)
@@ -937,7 +939,11 @@ def fig_clothoid():
                    f"{path_time(raw, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s "
                    f"→ {path_time(smo, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s",
                    mowers=False)
-        ax.legend(fontsize=7, loc="lower right")
+        ax.title.set_fontsize(8)
+        ax.tick_params(labelsize=7)
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(min(lo, -0.3), hi)              # room for the label "start"
+        ax.legend(fontsize=6.5, loc="lower right")
         ax = axes[1, col]
         for segs, style, label in ((raw, dict(color="0.55", ls="--"), "arcs and lines"),
                                    (smo, dict(color="#1565c0"), "with ramps")):
@@ -947,12 +953,15 @@ def fig_clothoid():
             [smo[i].reverse != smo[i + 1].reverse for i in range(len(smo) - 1)]]
         for c in cusp:
             ax.axvline(c, color="k", lw=0.6, ls=":")
-        ax.set_xlabel("distance driven (m)")
-        ax.set_ylabel("curvature (1/m)")
+        ax.set_xlabel("distance driven (m)", fontsize=8)
+        ax.set_ylabel("curvature (1/m)", fontsize=8)
+        ax.set_title(f"curvature, {'next pass' if jump == 1 else 'four passes over'}",
+                     fontsize=8)
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=7)
+        ax.legend(fontsize=6.5, loc="center",
+                  bbox_to_anchor=(0.28, 0.2) if jump == 1 else (0.66, 0.35))
         ax.tick_params(labelsize=7)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=0.8)
     save(fig, "clothoid.pdf")
 
 
@@ -1031,8 +1040,12 @@ def fig_smooth_plans():
         put(f"sm{name}cost", 100 * (t_ramps - t_arcs) / t_arcs, "{:.0f}")
         put(f"sm{name}lost", 100 * (_final(name)[3].coverage - _smooth_plan(name)[3].coverage),
             "{:.1f}")
-    fig, axes = plt.subplots(3, 2, figsize=(7.2, 9.4),
-                             gridspec_kw={"height_ratios": [12, 20, 21]})
+    ratios = []                                     # height / width of each lawn
+    for name in ("rectangle", "l_shape", "garden"):
+        ext = np.ptp(_smooth_plan(name)[0].outer, axis=0)
+        ratios.append(ext[1] / ext[0])
+    fig, axes = plt.subplots(3, 2, figsize=(7.2, 3.6 * sum(ratios) + 1.2),
+                             gridspec_kw={"height_ratios": ratios})
     for row, name in enumerate(("rectangle", "l_shape", "garden")):
         lawn, traj, info, res = _smooth_plan(name)
         d = res.as_dict()

@@ -248,7 +248,7 @@ def fig_ties():
     a, b = Pose(0, 0, 0), Pose(0, spacing, math.pi)
     words = [w for w in candidates(a, b, R) if abs(w.length - candidates(a, b, R)[0].length)
              < 1e-6]
-    fig, axes = plt.subplots(2, 2, figsize=(6.0, 6.4))
+    fig, axes = plt.subplots(1, 4, figsize=(10.0, 3.1))
     for ax, w in zip(axes.flat, words):
         segs = w.segments(R)
         t = path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift)

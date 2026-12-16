@@ -28,9 +28,9 @@ it can only drive forward, then when it can also reverse?
     \\
     \varphi &= \theta_g - \theta_0 \quad (\text{modulo } 2\pi) .
   \end{align*}
-  The drivable paths from $q_0$ to $q_g$ with curvature at most $1/R$
-  correspond one to one to the drivable paths from $(0, 0, 0)$ to
-  $(\hat x, \hat y, \varphi)$ with curvature at most $1$, and their
+  The paths from $q_0$ to $q_g$ that follow the bicycle model with
+  $|\kappa| \le 1/R$ correspond one to one to the paths from $(0, 0, 0)$
+  to $(\hat x, \hat y, \varphi)$ that follow it with $|\kappa| \le 1$, and their
   lengths are in the ratio $R$ (Figure~\ref{fig:normalise}).
 \end{proposition}
 
@@ -57,20 +57,20 @@ it can only drive forward, then when it can also reverse?
       \draw[->, very thick, green!50!black] (0,0) -- (0.9,0);
       \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
       \draw[->, very thick, violet] (3.015,0.222) -- ++(70:0.9);
-      \fill[violet] (3.015,0.222) circle (0.06) node[below]
+      \fill[violet] (3.015,0.222) circle (0.06) node[right=2pt, yshift=2pt]
         {$(R \hat x, R \hat y, \varphi)$};
       \draw[densely dotted] (0,0) -- (3.015,0.222);
       \node at (1.8,-1.0) {(b) rotated by $-\theta_0$};
     \end{scope}
     % (c) scaled by 1/R
-    \begin{scope}[xshift=9.0cm, scale=0.72]
+    \begin{scope}[xshift=9.3cm, scale=0.72]
       \draw[->, black!50] (-0.3,0) -- (3.0,0);
       \draw[->, black!50] (0,-0.3) -- (0,3.4);
       \draw[black!30, dashed] (0,1) circle (1);
       \draw[->, very thick, green!50!black] (0,0) -- (0.6,0);
       \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
       \draw[->, very thick, violet] (2.01,0.148) -- ++(70:0.6);
-      \fill[violet] (2.01,0.148) circle (0.06) node[below]
+      \fill[violet] (2.01,0.148) circle (0.06) node[right=2pt, yshift=2pt]
         {$(\hat x, \hat y, \varphi)$};
       \draw[densely dotted] (0,0) -- (2.01,0.148);
       \node at (1.3,-1.0) {(c) scaled by $1/R$};
@@ -87,11 +87,12 @@ it can only drive forward, then when it can also reverse?
 \end{figure}
 
 \begin{proof}
-  Write points as columns, $p = (x, y)^{\mathsf T}$, and $p_0$, $p_g$ for
-  the positions of $q_0$, $q_g$. The map of Figure~\ref{fig:normalise} is
+  Write points as columns, $X = (x, y)^{\mathsf T}$, and $P_0$, $P_g$ for
+  the positions of $P$ at the poses $q_0$, $q_g$. The map of
+  Figure~\ref{fig:normalise} is
   made of three steps:
   \begin{itemize}
-    \item the translation $p \mapsto p - p_0$, which takes $p_0$ to the
+    \item the translation $X \mapsto X - P_0$, which takes $P_0$ to the
       origin;
     \item the rotation by $-\theta_0$, of matrix
       \[
@@ -104,8 +105,8 @@ it can only drive forward, then when it can also reverse?
     \item the scaling by $1/R$, of matrix
       $\Lambda = \begin{pmatrix} 1/R & 0 \\ 0 & 1/R \end{pmatrix}$.
   \end{itemize}
-  So a point $p$ goes to $\Phi(p) = \Lambda\,\mathrm{Rot}_{-\theta_0}\,(p -
-  p_0)$. In homogeneous
+  So a point $X$ goes to $\Phi(X) = \Lambda\,\mathrm{Rot}_{-\theta_0}\,(X -
+  P_0)$. In homogeneous
   coordinates, where the translation is a matrix too, this is the product
   \[
     \begin{pmatrix} \hat x \\ \hat y \\ 1 \end{pmatrix}
@@ -120,44 +121,45 @@ it can only drive forward, then when it can also reverse?
     \begin{pmatrix} x_g \\ y_g \\ 1 \end{pmatrix} ,
   \]
   and multiplying out gives the formulas for $\hat x$ and $\hat y$ of the
-  statement; the same product takes $p_0$ to $(0, 0)$.
+  statement; the same product takes $P_0$ to $(0, 0)$.
 
   \emph{Headings.} The heading $\theta$ is the direction of the unit
-  vector $u(\theta) = (\cos\theta, \sin\theta)^{\mathsf T}$, and
+  vector $\bu(\theta) = (\cos\theta, \sin\theta)^{\mathsf T}$, and
   \[
-    \mathrm{Rot}_{-\theta_0}\,u(\theta)
+    \mathrm{Rot}_{-\theta_0}\,\bu(\theta)
     = \begin{pmatrix} \cos\theta_0\cos\theta + \sin\theta_0\sin\theta \\
                       -\sin\theta_0\cos\theta + \cos\theta_0\sin\theta
       \end{pmatrix}
     = \begin{pmatrix} \cos(\theta - \theta_0) \\ \sin(\theta - \theta_0)
       \end{pmatrix}
-    = u(\theta - \theta_0) .
+    = \bu(\theta - \theta_0) .
   \]
   The translation and the scaling do not change directions, so every
   heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_g$
   the heading $\varphi = \theta_g - \theta_0$.
 
   \emph{Lengths and curvatures.} Follow the mower in time along a
-  drivable path: $p(t)$ is the position of the middle of the rear axle at
+  drivable path: $P(t)$ is the position of the middle of the rear axle at
   the time $t$, $\theta(t)$ its heading and $v(t)$ its signed speed
   (negative in reverse). The bicycle model (Theorem~\ref{thm:bicycle})
   says, in vector form and with the curvature $\kappa = d\theta/ds$ ($s$
   the signed distance travelled),
   \[
-    \frac{dp}{dt} = \begin{pmatrix} v\cos\theta \\ v\sin\theta
-    \end{pmatrix} = v\,u(\theta) ,
+    \frac{dP}{dt} = \begin{pmatrix} v\cos\theta \\ v\sin\theta
+    \end{pmatrix} = v\,\bu(\theta) ,
     \qquad
     \frac{d\theta}{dt} = v\,\kappa ,
   \]
   and the length of the path is $\ell = \int |v|\,dt$. The image of the
-  path is $r(t) = \Phi\bigl(p(t)\bigr) =
-  \frac1R\,\mathrm{Rot}_{-\theta_0}\,\bigl(p(t) -
-  p_0\bigr)$, followed at the same times. Differentiating
-  ($\mathrm{Rot}_{-\theta_0}$, $p_0$ and
+  path is $\tilde P(t) = \Phi\bigl(P(t)\bigr) =
+  \frac1R\,\mathrm{Rot}_{-\theta_0}\,\bigl(P(t) -
+  P_0\bigr)$, followed at the same times. Differentiating
+  ($\mathrm{Rot}_{-\theta_0}$, $P_0$ and
   $R$ are constants),
   \[
-    \frac{dr}{dt} = \frac1R\,\mathrm{Rot}_{-\theta_0}\,\frac{dp}{dt}
-    = \frac{v}{R}\,\mathrm{Rot}_{-\theta_0}\,u(\theta) = \frac{v}{R}\,u(\theta
+    \frac{d\tilde P}{dt} = \frac1R\,\mathrm{Rot}_{-\theta_0}\,\frac{dP}{dt}
+    = \frac{v}{R}\,\mathrm{Rot}_{-\theta_0}\,\bu(\theta) =
+    \frac{v}{R}\,\bu(\theta
     - \theta_0) .
   \]
   This is the bicycle model again, with the heading
@@ -176,7 +178,7 @@ it can only drive forward, then when it can also reverse?
   \end{itemize}
 
   \emph{One to one.} $\Phi$ can be undone:
-  $p = p_0 + R\,\mathrm{Rot}_{-\theta_0}^{\mathsf T}\,\Phi(p)$, since
+  $X = P_0 + R\,\mathrm{Rot}_{-\theta_0}^{\mathsf T}\,\Phi(X)$, since
   $\mathrm{Rot}_{-\theta_0}^{\mathsf T}\mathrm{Rot}_{-\theta_0} = I$
   ($\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ is the rotation by $+\theta_0$). The
   same computation
@@ -206,9 +208,11 @@ The shortest paths will turn out to be made of three kinds of pieces only
 A path made of such pieces is written as a \emph{word}, the sequence of its
 letters, each with a signed length: positive forward, negative in reverse
 (the change of the signed distance $s$ along the piece). For example
-$L^+ S^+ L^+$ is ``left arc forward, straight line forward, left arc
-forward''. The letter $C$ (for ``circular'') stands for an arc on either
-side, L or R: $CSC$ means any of $LSL$, $LSR$, $RSL$, $RSR$.
+$\pw{L}^+ \pw{S}^+ \pw{L}^+$ is ``left arc forward, straight line forward, left
+arc
+forward''. The letter $\pw{C}$ (for ``circular'') stands for an arc on either
+side, L or R: $\pw{CSC}$ means any of $\pw{LSL}$, $\pw{LSR}$, $\pw{RSL}$,
+$\pw{RSR}$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
@@ -254,8 +258,8 @@ from $(0, 0, 0)$ to $(x, y, \varphi)$, which is the shortest?
 The start and the goal are poses, not points: the straight segment from
 $(0, 0)$ to $(x, y)$ is a drivable path only if both headings, $0$ and
 $\varphi$, point along it. Otherwise the path must turn, and since
-$|d\theta/ds| \le 1$, turning the heading by an angle $a$ takes at least
-the distance $a$; this is why the shortest paths of
+$|d\theta/ds| \le 1$, turning the heading by an angle $\Delta\theta$ takes at
+least the distance $|\Delta\theta|$; this is why the shortest paths of
 Figure~\ref{fig:dubinswords} begin and end with arcs. Nothing says yet that
 the steering should be at full lock or straight: this is what the theorem
 proves.
@@ -264,12 +268,14 @@ proves.
   Between any two poses, a shortest drivable path that only drives forward
   exists, and it is one of the six words
   \[
-    LSL,\quad RSR,\quad LSR,\quad RSL \quad (\text{type } CSC),
-    \qquad RLR,\quad LRL \quad (\text{type } CCC),
+    \pw{LSL},\quad \pw{RSR},\quad \pw{LSR},\quad \pw{RSL} \quad
+    (\text{type } \pw{CSC}),
+    \qquad \pw{RLR},\quad \pw{LRL} \quad (\text{type } \pw{CCC}),
   \]
   with arcs of length less than $2\pi$ and a straight line of length
-  $\ge 0$ (a length may be zero, so $LS$ or $L$ alone are included), and,
-  in a $CCC$ word, a middle arc longer than $\pi$. In other words, along a
+  $\ge 0$ (a length may be zero, so $\pw{LS}$ or $\pw{L}$ alone are included),
+  and,
+  in a $\pw{CCC}$ word, a middle arc longer than $\pi$. In other words, along a
   shortest path the curvature only takes the values $+1$, $-1$ and $0$,
   and changes at most twice.
 \end{theorem}
@@ -279,34 +285,37 @@ beyond this course (LaValle~\cite{lavalle2006planning}, Section~15.3,
 sketches it with optimal control); the theorem turns an optimisation over
 all paths into a choice among six candidates, each given by a closed
 formula. The idea of the
-$CSC$ formulas is plain geometry: the first arc runs on one of the two
+$\pw{CSC}$ formulas is plain geometry: the first arc runs on one of the two
 circles tangent to the start pose, the last on one of the two circles tangent
 to the goal, and the straight line is a common tangent of these circles
 (Figure~\ref{fig:dubinswords}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/dubins_words}
   \caption{The six Dubins words from $(0, 0, 0)$ (green) to $(4, 1.5, 60°)$
     (violet), normalised (turning radius $1$), with their lengths. Dashed:
-    the left and right circles of the start and of the goal. A $CSC$ word
+    the left and right circles of the start and of the goal. A $\pw{CSC}$ word
     runs on one circle of the start, then along a common tangent, then on
-    one circle of the goal: the outer tangents give $LSL$ and $RSR$, the
-    crossing ones $LSR$ and $RSL$. A $CCC$ word replaces the straight line
-    by a third circle tangent to both; here $RLR$ has no solution, the goal
+    one circle of the goal: the outer tangents give $\pw{LSL}$ and $\pw{RSR}$,
+    the
+    crossing ones $\pw{LSR}$ and $\pw{RSL}$. A $\pw{CCC}$ word replaces the
+    straight line
+    by a third circle tangent to both; here $\pw{RLR}$ has no solution, the goal
     being too far for it.}
   \label{fig:dubinswords}
 \end{figure}
 
-\begin{proposition}{The word $LSL$}{lsl}
-  Let $c_0 = (0, 1)$ be the centre of the left circle of the start pose and
-  $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
+\begin{proposition}{The word $\pw{LSL}$}{lsl}
+  Let $C_0 = (0, 1)$ be the centre of the left circle of the start pose and
+  $C_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
   of the goal $(x, y, \varphi)$ (Figure~\ref{fig:lsl}, a), and $\alpha$ the
-  direction of $c_1 - c_0$: $c_1 - c_0 = |c_1 - c_0|\,(\cos\alpha,
-  \sin\alpha)$ (any $\alpha$ if $c_1 = c_0$). Then $L^+ S^+ L^+$ with the
+  direction of $C_1 - C_0$: $C_1 - C_0 = |C_1 - C_0|\,(\cos\alpha,
+  \sin\alpha)$ (any $\alpha$ if $C_1 = C_0$). Then $\pw{L}^+ \pw{S}^+ \pw{L}^+$
+  with the
   lengths
   \[
-    \ell_1 = \alpha \bmod 2\pi, \qquad \ell_2 = |c_1 - c_0|, \qquad
+    \ell_1 = \alpha \bmod 2\pi, \qquad \ell_2 = |C_1 - C_0|, \qquad
     \ell_3 = (\varphi - \alpha) \bmod 2\pi
   \]
   (first arc, straight line, last arc) drives from $(0, 0, 0)$ to
@@ -347,10 +356,10 @@ to the goal, and the straight line is a common tangent of these circles
     \pic[draw, "$\varphi$", angle radius=0.75cm, angle eccentricity=1.25]
       {angle=N--G--C1};
     \fill (G) circle (0.03) node[below right] {$(x, y)$};
-    \fill (C1) circle (0.03) node[above left] {$c_1$};
+    \fill (C1) circle (0.03) node[above left] {$C_1$};
     \node[font=\normalsize] at (-0.1,-0.4) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.4, >=Stealth, font=\small,
       baseline=(bb)]
     \coordinate (bb) at (0,-0.75);
     \node[font=\normalsize] at (2.0,-0.75) {(b)};
@@ -359,8 +368,8 @@ to the goal, and the straight line is a common tangent of these circles
     \coordinate (c1) at (3.134,2);
     \draw[black!40] (c0) circle (1);
     \draw[black!40] (c1) circle (1);
-    \fill (c0) circle (0.04) node[left] {$c_0$};
-    \fill (c1) circle (0.04) node[above right] {$c_1$};
+    \fill (c0) circle (0.04) node[left] {$C_0$};
+    \fill (c1) circle (0.04) node[above right] {$C_1$};
     \draw[densely dotted] (c0) -- (c1) node[pos=0.55, above] {$\ell_2$};
     % tangent points: c - n_alpha
     \coordinate (T0) at ($(c0)+({sin(\a)},{-cos(\a)})$);
@@ -372,7 +381,7 @@ to the goal, and the straight line is a common tangent of these circles
       end angle={-90+60}, radius=1];
     % start and goal poses
     \draw[->, very thick, green!50!black] (0,0) -- (0.7,0);
-    \node[below] at (0,0) {start $(0,0,0)$};
+    \node[below left=1pt] at (0,0) {start $(0,0,0)$};
     \coordinate (G) at (4,1.5);
     \draw[->, very thick, violet] (G) -- ++(60:0.7);
     \node[right] at (G) {goal $(4, 1.5, 60°)$};
@@ -385,7 +394,9 @@ to the goal, and the straight line is a common tangent of these circles
     \draw[dashed] (c1) -- (T1);
     \draw[dashed] (c1) -- (G);
     \pic[draw, angle radius=0.5cm] {angle=T1--c1--G};
-    \node[font=\footnotesize] at ($(c1)+(-51:0.78)$) {$\varphi{-}\alpha$};
+    \draw[black!50] ($(c1)+(-51:0.36)$) -- ($(c1)+(-118:0.6)$)
+      node[left, font=\footnotesize, black, inner sep=1pt]
+      {$\varphi{-}\alpha$};
     % the angle alpha of c1 - c0, and the tangent points
     \coordinate (cx) at ($(c0)+(1.3,0)$);
     \draw[densely dotted] (c0) -- (cx);
@@ -393,9 +404,9 @@ to the goal, and the straight line is a common tangent of these circles
       {angle=cx--c0--c1};
     \fill (T0) circle (0.035);
     \draw[black!50] (T0) -- ++(0.6,-0.22) node[right, font=\footnotesize,
-      black] {$c_0 - \bn_\alpha$};
+      black] {$C_0 - \bn_\alpha$};
     \fill (T1) circle (0.035);
-    \node[below right=-1pt, font=\footnotesize] at (T1) {$c_1 - \bn_\alpha$};
+    \node[below right=-1pt, font=\footnotesize] at (T1) {$C_1 - \bn_\alpha$};
   \end{tikzpicture}
   \caption{(a) The centre of the left circle of the goal $(x, y, \varphi)$.
     It is at the distance $1$ (the turning radius) from $(x, y)$, on the
@@ -403,15 +414,16 @@ to the goal, and the straight line is a common tangent of these circles
     $\bu_\varphi$ turned by $+90°$. Both make the angle $\varphi$,
     $\bu_\varphi$ with the horizontal and $\bn_\varphi$ with the vertical,
     so going from
-    $(x, y)$ to $c_1$ moves by $\sin\varphi$ to the left and $\cos\varphi$
-    up: $c_1 = (x - \sin\varphi,\; y + \cos\varphi)$. Drawn for
+    $(x, y)$ to $C_1$ moves by $\sin\varphi$ to the left and $\cos\varphi$
+    up: $C_1 = (x - \sin\varphi,\; y + \cos\varphi)$. Drawn for
     $\varphi = 60°$.
-    (b) The construction of an $L^+S^+L^+$ path (normalised, turning
+    (b) The construction of an $\pw{L}^+\pw{S}^+\pw{L}^+$ path (normalised,
+    turning
     radius 1) from $(0, 0, 0)$ to $(4, 1.5, 60°)$. The first arc runs on the
-    left circle of the start (centre $c_0$), the last on the left circle of
-    the goal (centre $c_1$), and the straight line, parallel to $c_1 - c_0$,
-    is tangent to both, at the points $c_0 - \bn_\alpha$ and
-    $c_1 - \bn_\alpha$; $\alpha$ is the direction of $c_1 - c_0$. The
+    left circle of the start (centre $C_0$), the last on the left circle of
+    the goal (centre $C_1$), and the straight line, parallel to $C_1 - C_0$,
+    is tangent to both, at the points $C_0 - \bn_\alpha$ and
+    $C_1 - \bn_\alpha$; $\alpha$ is the direction of $C_1 - C_0$. The
     first arc turns the heading from $0$ to $\alpha$, the last from $\alpha$
     to $\varphi$, by $\varphi - \alpha$. Here $\ell_1 = \alpha = 0.309$
     ($17.7°$), $\ell_2 = 3.290$ and $\ell_3 = \varphi - \alpha = 0.738$
@@ -421,34 +433,36 @@ to the goal, and the straight line is a common tangent of these circles
 \end{figure}
 
 \begin{proof}
-  A left arc of radius 1 starting at the pose $(p, \theta)$ runs on the
-  circle of centre $p + \bn = p + (-\sin\theta, \cos\theta)$ (the centre of
-  rotation, Proposition~\ref{prop:icr}). For the start, that is $c_0 = (0,
+  A left arc of radius 1 starting at the pose $(P, \theta)$ runs on the
+  circle of centre $P + \bn = P + (-\sin\theta, \cos\theta)$ (the centre of
+  rotation, Proposition~\ref{prop:icr}). For the start, that is $C_0 = (0,
   1)$. For the goal, the last arc ends at $(x, y)$ with heading $\varphi$, so
-  it runs on the circle of centre $c_1 = (x - \sin\varphi, y + \cos\varphi)$.
+  it runs on the circle of centre $C_1 = (x - \sin\varphi, y + \cos\varphi)$.
 
-  On a left circle, a point and its heading are related by $p = c - \bn$: the
-  car is on the right of the centre as seen in its direction of travel. The
-  straight line leaves the first circle and joins the second with the same
-  heading $\alpha$ (it is a straight line), at the points
-  $c_0 - \bn_\alpha$ and $c_1 - \bn_\alpha$, with $\bn_\alpha = (-\sin\alpha,
-  \cos\alpha)$. The segment between them is $c_1 - c_0$, which must point
-  along $(\cos\alpha, \sin\alpha)$: this is the definition of $\alpha$, and
-  the length of the segment is $\ell_2 = |c_1 - c_0|$. The first arc turns
+  On a left circle of centre $C$, the mower at $P$ with the heading
+  $\theta$ has the centre on its left: $C = P + \bn$, that is $P = C -
+  \bn$. Along the straight line the heading does not change; call it
+  $\alpha$. The line leaves the first circle and joins the second with
+  this heading, so at the points $C_0 - \bn_\alpha$ and $C_1 -
+  \bn_\alpha$, with $\bn_\alpha = (-\sin\alpha, \cos\alpha)$. The vector
+  from the first point to the second is $(C_1 - \bn_\alpha) - (C_0 -
+  \bn_\alpha) = C_1 - C_0$, and it must point along the heading,
+  $(\cos\alpha, \sin\alpha)$: this is the definition of $\alpha$, and
+  the length of the segment is $\ell_2 = |C_1 - C_0|$. The first arc turns
   the heading from $0$ to $\alpha$, an arc of length
   $\ell_1 = \alpha \bmod 2\pi$; the last turns it from $\alpha$ to
   $\varphi$, an arc of length $\ell_3 = (\varphi - \alpha) \bmod 2\pi$.
 
-  Conversely, with these lengths the first arc ends at $c_0 - \bn_\alpha$
-  with heading $\alpha$, the straight line ends at $c_0 - \bn_\alpha +
-  (c_1 - c_0) = c_1 - \bn_\alpha$, a point of the goal's left circle with
+  Conversely, with these lengths the first arc ends at $C_0 - \bn_\alpha$
+  with heading $\alpha$, the straight line ends at $C_0 - \bn_\alpha +
+  (C_1 - C_0) = C_1 - \bn_\alpha$, a point of the goal's left circle with
   the heading of that circle there, and the last arc turns the heading to
-  $\varphi$, which it reaches at $c_1 - \bn_\varphi = (x, y)$.
+  $\varphi$, which it reaches at $C_1 - \bn_\varphi = (x, y)$.
 \end{proof}
 
-\begin{example}{$LSL$ to $(4, 1.5, 60°)$}{lslnum}
-  With $\varphi = 60°$: $c_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) = (4 -
-  0.86603,\; 1.5 + 0.5) = (3.13397, 2.0)$, so $c_1 - c_0 = (3.13397, 1.0)$ and
+\begin{example}{$\pw{LSL}$ to $(4, 1.5, 60°)$}{lslnum}
+  With $\varphi = 60°$: $C_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) = (4 -
+  0.86603,\; 1.5 + 0.5) = (3.13397, 2.0)$, so $C_1 - C_0 = (3.13397, 1.0)$ and
   \begin{align*}
     \ell_2 &= \sqrt{3.13397^2 + 1.0^2} = 3.2896, \qquad
     \alpha = \atantwo(1.0, 3.13397) = \SI{0.3089}{\radian}\;(17.7°), \\
@@ -470,14 +484,16 @@ really reach the goal, and returns the shortest.
 \begin{theorem}{Reeds and Shepp, 1990}{reedsshepp}
   If the vehicle may also reverse, a shortest drivable path between two poses
   is one of 48 words of at most five segments, with at most two cusps.
-  Writing $C$ for an arc on either side (L or R), they form nine families,
+  Writing $\pw{C}$ for an arc on either side (L or R), they form nine families,
   written with ``$|$'' at a cusp:
   \begin{gather*}
-    C|C|C,\qquad CC|C,\qquad C|CC,\qquad CSC,\qquad CC_u|C_uC,\\
-    C|C_uC_u|C,\qquad C|C_{\pi/2}SC,\qquad CSC_{\pi/2}|C,\qquad
-    C|C_{\pi/2}SC_{\pi/2}|C,
+    \pw{C|C|C},\qquad \pw{CC|C},\qquad \pw{C|CC},\qquad \pw{CSC},\qquad
+    \pw{CC}_u\pw{|C}_u\pw{C},\\
+    \pw{C|C}_u\pw{C}_u\pw{|C},\qquad \pw{C|C}_{\pi/2}\pw{SC},\qquad
+    \pw{CSC}_{\pi/2}\pw{|C},\qquad \pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C},
   \end{gather*}
-  where the two arcs written $C_u$ have the same length $u$, and $C_{\pi/2}$
+  where the two arcs written $\pw{C}_u$ have the same length $u$, and
+  $\pw{C}_{\pi/2}$
   is an arc of a quarter turn.
 \end{theorem}
 
@@ -489,13 +505,12 @@ goals.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\textwidth]{figures/rs_examples}
-  \caption{Shortest Reeds--Shepp paths from the pose $(0, 0, 0)$ (green
-    arrow) to six other poses (violet arrows), for the default mower
-    (turning radius \SI{\cnum{flRtwo}}{\metre}, axes in metres). Blue:
-    forward, red:
-    reverse; black triangles: cusps. The word above each panel gives each
-    segment's letter and direction ($+$ forward, $-$ reverse).}
+  \includegraphics[width=0.68\textwidth]{figures/rs_examples}
+  \caption{Shortest Reeds--Shepp paths from $(0, 0, 0)$ (green arrow) to six
+    poses (violet arrows), for the default mower (turning radius
+    \SI{\cnum{flRtwo}}{\metre}, axes in metres). Blue: forward, red:
+    reverse; black triangles: cusps. Above each panel: the word ($+$
+    forward, $-$ reverse) and its length.}
   \label{fig:rsexamples}
 \end{figure}
 
@@ -520,7 +535,8 @@ solutions:
   \includegraphics[width=\textwidth]{figures/symmetries}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.42\textwidth}
-  \caption{The two symmetries on the word $L^+S^+L^+$ (blue), normalised. The
+  \caption{The two symmetries on the word $\pw{L}^+\pw{S}^+\pw{L}^+$ (blue),
+  normalised. The
     time flip (red) drives the same letters backwards: the path is the mirror
     image in the $\ax{y}$ axis, and the goal $(x, y, \varphi)$ becomes
     $(-x, y, -\varphi)$. The reflection (green) swaps L and R: the mirror
@@ -607,30 +623,33 @@ from $W$ by the symmetries, at no cost. To reach $(x, y, \varphi)$:
 \end{itemize}
 One formula, applied to four goals, thus gives four words.
 
-\begin{example}{$RSR$ from the formula of $LSL$}{rsrfromlsl}
-  $RSR$ is the reflection of $LSL$. To find the $RSR$ path to
+\begin{example}{$\pw{RSR}$ from the formula of $\pw{LSL}$}{rsrfromlsl}
+  $\pw{RSR}$ is the reflection of $\pw{LSL}$. To find the $\pw{RSR}$ path to
   $(4, 1.5, 60°)$, apply Proposition~\ref{prop:lsl} to the goal
-  $(4, -1.5, -60°)$: $c_1 = (4 - \sin(-60°),\; -1.5 + \cos(-60°))
-  = (4.8660, -1.0)$, so $c_1 - c_0 = (4.8660, -2.0)$ and
+  $(4, -1.5, -60°)$: $C_1 = (4 - \sin(-60°),\; -1.5 + \cos(-60°))
+  = (4.8660, -1.0)$, so $C_1 - C_0 = (4.8660, -2.0)$ and
   \begin{align*}
     \ell_2 &= \sqrt{4.8660^2 + 2.0^2} = 5.2610, \qquad
     \alpha = \atantwo(-2.0, 4.8660) = \SI{-0.3900}{\radian}\;(-22.3°), \\
     \ell_1 &= \alpha \bmod 2\pi = 5.8932, \qquad
     \ell_3 = (-1.0472 + 0.3900) \bmod 2\pi = 5.6260 .
   \end{align*}
-  This $LSL$ reaches $(4, -1.5, -60°)$, so $RSR$ with the same lengths
-  reaches $(4, 1.5, 60°)$: a total length of $16.78$, the $RSR$ path of
+  This $\pw{LSL}$ reaches $(4, -1.5, -60°)$, so $\pw{RSR}$ with the same lengths
+  reaches $(4, 1.5, 60°)$: a total length of $16.78$, the $\pw{RSR}$ path of
   Figure~\ref{fig:dubinswords}.
 \end{example}
 
 Three families need two base
 formulas, because no symmetry exchanges a word whose first and last arcs
-turn the same way with one where they turn opposite ways: $CSC$ ($LSL$ and
-$LSR$), $C|C_{\pi/2}SC$ ($LRSL$ and $LRSR$) and $CSC_{\pi/2}|C$ ($LSRL$ and
-$LSLR$). The other six need one: twelve base formulas in all, which applied
+turn the same way with one where they turn opposite ways: $\pw{CSC}$
+($\pw{LSL}$ and
+$\pw{LSR}$), $\pw{C|C}_{\pi/2}\pw{SC}$ ($\pw{LRSL}$ and $\pw{LRSR}$) and
+$\pw{CSC}_{\pi/2}\pw{|C}$ ($\pw{LSRL}$ and
+$\pw{LSLR}$). The other six need one: twelve base formulas in all, which applied
 to the four goals give the 48 words. Reeds and Shepp count up to 68 formulas,
-because the equations of the words of five families ($C|C|C$, $C|CC$,
-$CC|C$, $CC_u|C_uC$ and $C|C_{\pi/2}SC_{\pi/2}|C$) have two roots; they
+because the equations of the words of five families ($\pw{C|C|C}$, $\pw{C|CC}$,
+$\pw{CC|C}$, $\pw{CC}_u\pw{|C}_u\pw{C}$ and
+$\pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C}$) have two roots; they
 observed that one formula per word always sufficed, without proving it, and
 the code uses one.
 
@@ -641,7 +660,7 @@ them apart.
   \item \emph{The word formulas}: Proposition~\ref{prop:lsl} and the eleven
     other base formulas, with the symmetries. From the goal, they compute
     the lengths of a word. (In the Reeds--Shepp list the code keeps the
-    $LSL$ formula only when $0 \le \alpha \le \pi$, without taking $\alpha$
+    $\pw{LSL}$ formula only when $0 \le \alpha \le \pi$, without taking $\alpha$
     modulo $2\pi$ as Proposition~\ref{prop:lsl} does: with reverse allowed,
     a first arc longer than a half turn is never part of a shortest path.
     Example~\ref{ex:lslnum} uses the Dubins form.) A word with its lengths
@@ -769,24 +788,23 @@ of the circle ($\SI{\cnum{twoR}}{\metre}$ for the default mower). The next
 pass is
 only $w - o$ to the side, much less than $2\Rmin$. Driving
 forward only, the mower cannot simply turn round: it must first swing away
-from the next pass, then loop back, a ``bulb'' turn $RLR$ of
+from the next pass, then loop back, a ``bulb'' turn $\pw{RLR}$ of
 \SI{\cnum{bulblen}}{\metre} (Figure~\ref{fig:nextpass}, left). With
-reverse, it can make a three-point turn $L^+R^-L^+$ instead, only
+reverse, it can make a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ instead, only
 \SI{\cnum{rslen}}{\metre} long
 (Figure~\ref{fig:nextpass}, right).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/next_pass}
-  \caption{Going from the end of a pass (green arrow, heading east) to the
-    start of the next one, \SI{\cnum{sp}}{\metre} to the left (violet
-    arrow, heading west), for the default mower. Left: the shortest
-    forward-only path, a bulb turn $RLR$ of \SI{\cnum{bulblen}}{\metre}.
-    Right: the shortest path with reverse, a three-point turn $L^+R^-L^+$
-    of \SI{\cnum{rslen}}{\metre}; the
-    mower is drawn at its two cusps (black triangles). Blue: forward, red:
-    reverse. Above each panel: the word, its length and its time with the
-    default speeds of Definition~\ref{def:time}.}
+  \includegraphics[width=0.72\textwidth]{figures/next_pass}
+  \caption{From the end of a pass (green arrow, heading east) to the start
+    of the next one, \SI{\cnum{sp}}{\metre} to the left (violet arrow,
+    heading west), for the default mower. Left: forward only, a bulb turn
+    $\pw{RLR}$ of \SI{\cnum{bulblen}}{\metre}. Right: with reverse, a
+    three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ of
+    \SI{\cnum{rslen}}{\metre}, the mower drawn at its two cusps (black
+    triangles). Blue: forward, red: reverse. Above each panel: the word, its
+    length and its time (Definition~\ref{def:time}).}
   \label{fig:nextpass}
 \end{figure}
 
@@ -815,15 +833,16 @@ $v_{\mathrm{turn}} = \SI{\cnum{mvturn}}{\metre\per\second}$,
 $v_{\mathrm{rev}} = \SI{\cnum{mvrev}}{\metre\per\second}$ and
 $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$.
 
-\begin{example}{Bulb turn or three-point turn?}{threepoint}
-  The bulb turn $R^+L^+R^+$ has arcs of \SI{\cnum{bulbone}}{\metre},
+\begin{example}[unbreakable]{Bulb turn or three-point turn?}{threepoint}
+  The bulb turn $\pw{R}^+\pw{L}^+\pw{R}^+$ has arcs of
+  \SI{\cnum{bulbone}}{\metre},
   \SI{\cnum{bulbtwo}}{\metre} and \SI{\cnum{bulbone}}{\metre}, all forward
   on arcs:
   \[
     t = \frac{\cnum{bulbone} + \cnum{bulbtwo} + \cnum{bulbone}}{\cnum{mvturn}}
     = \frac{\cnum{bulbsum}}{\cnum{mvturn}} = \SI{\cnum{bulbtime}}{\second}.
   \]
-  The three-point turn $L^+R^-L^+$ has two forward arcs of
+  The three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ has two forward arcs of
   \SI{\cnum{tpfwd}}{\metre}, a reverse arc of \SI{\cnum{tprev}}{\metre} and
   \cnum{tpcusps} cusps:
   \[
@@ -845,22 +864,15 @@ length,
 \SI{\cnum{rslen}}{\metre}, but different times (Figure~\ref{fig:ties}).
 
 \begin{figure}[H]
-  \begin{minipage}[c]{0.6\textwidth}
   \centering
   \includegraphics[width=\textwidth]{figures/ties}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.37\textwidth}
-  \caption{The \cnum{rsties} shortest Reeds--Shepp paths for the turn into the
-  next
-    pass, from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$
+  \caption{The \cnum{rsties} shortest Reeds--Shepp paths for the turn into
+    the next pass, from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$
     (Figure~\ref{fig:nextpass}, right): all are \SI{\cnum{rslen}}{\metre}
-    long, but
-    they take
-    different times, because they reverse over different distances. Above
-    each panel: the word, its length and its time with the speeds of
-    Definition~\ref{def:time}.}
+    long, but they take different times, because they reverse over
+    different distances. Above each panel: the word, its length and its
+    time (Definition~\ref{def:time}).}
   \label{fig:ties}
-  \end{minipage}
 \end{figure}
 
  This is why the code has two functions:

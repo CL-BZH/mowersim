@@ -82,11 +82,12 @@ next.
   For $n$ cells with $k$ ways each, an \emph{order} is a sequence of $n$
   pairs $(i_1, a_1), \dots, (i_n, a_n)$ where $i_1, \dots, i_n$ is a
   permutation of the cells and $a_j$ the way cell $i_j$ is mowed. With
-  $T_{\mathrm{tr}}(p, q)$ the time of a transfer from the pose $p$ to the
-  pose $q$, $t(i, a)$ the time of cell $i$ mowed in the way $a$, and $p_0$
+  $T_{\mathrm{tr}}(q_1, q_2)$ the time of a transfer from the pose $q_1$ to the
+  pose $q_2$, $t(i, a)$ the time of cell $i$ mowed in the way $a$, and
+  $q_{\mathrm h}$
   the pose at the end of the headland, its cost is
   \[
-    J = T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i_1, a_1)\bigr)
+    J = T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i_1, a_1)\bigr)
       + \sum_{j=1}^{n-1} T_{\mathrm{tr}}\bigl(\mathrm{exit}(i_j, a_j),
         \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
       + \sum_{j=1}^{n} t(i_j, a_j).
@@ -108,7 +109,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
       \foreach \dx/\dy in {-0.5/0.3, 0.5/0.3, -0.5/-0.3, 0.5/-0.3}
         \fill[black!35] (\x+\dx,\y+\dy) circle (0.09);
     }
-    \fill[green!50!black] (0,0) circle (0.1) node[below] {$p_0$};
+    \fill[green!50!black] (0,0) circle (0.1) node[below] {$q_{\mathrm h}$};
     \coordinate (a1) at (2.0,1.9); \coordinate (b1) at (3.0,2.5);
     \coordinate (a2) at (5.5,0.7); \coordinate (b2) at (6.5,0.1);
     \coordinate (a3) at (8.5,2.1); \coordinate (b3) at (9.5,2.7);
@@ -126,7 +127,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
     way per cell, mows the cell (blue: from the entry, green, to the exit,
     violet, in the time $t(i, a)$) and joins the cells by transfers
     (orange, $T_{\mathrm{tr}}$), starting from the end of the headland
-    $p_0$.}
+    $q_{\mathrm h}$.}
   \label{fig:gtsp}
 \end{figure}
 
@@ -135,7 +136,8 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   cells of the set $S$ and ends with cell $i \in S$ mowed in the way $a$.
   Then
   \begin{align*}
-    D(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(p_0, \mathrm{entry}(i, a)\bigr)
+    D(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i,
+    a)\bigr)
       + t(i, a), \\
     D(S \cup \{j\}, j, b) &= \min_{i \in S,\, a}
       \Bigl[ D(S, i, a) + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
@@ -147,7 +149,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 
 \begin{proof}
   For a single cell, the only order mows $i$ in the way $a$ after the
-  transfer from $p_0$, which gives $D(\{i\}, i, a)$. Let $j \notin S$.
+  transfer from $q_{\mathrm h}$, which gives $D(\{i\}, i, a)$. Let $j \notin S$.
   \begin{itemize}
     \item ($\ge$) Let $\sigma$ be an order of $S \cup \{j\}$ ending with
       $(j, b)$, and $\sigma'$ the order of $S$ obtained by removing its last
@@ -191,12 +193,12 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \section{The time of a transfer}
 \label{sec:transfer}
 
-Solving the problem needs $T_{\mathrm{tr}}(p, q)$ for every pair of ways,
+Solving the problem needs $T_{\mathrm{tr}}(q_1, q_2)$ for every pair of ways,
 before any path
-is planned. The planner first tries the fastest Reeds--Shepp path from $p$
-to $q$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
-there is one, its time is $T_{\mathrm{tr}}(p, q)$. Otherwise it estimates
-$T_{\mathrm{tr}}(p, q)$ by the larger of two times, each meant as
+is planned. The planner first tries the fastest Reeds--Shepp path from $q_1$
+to $q_2$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
+there is one, its time is $T_{\mathrm{tr}}(q_1, q_2)$. Otherwise it estimates
+$T_{\mathrm{tr}}(q_1, q_2)$ by the larger of two times, each meant as
 optimistic. The first is the time of the fastest of the Reeds--Shepp words,
 which the mower is not expected to beat by much (not proved here: the
 fastest word is not a time-optimal path). The second can exceed the length
@@ -210,7 +212,7 @@ of the shortest path through the same grid cells by up to about
     the border.
   \item[The grid time.]
     \leavevmode\\
-    The length of the shortest path from $p$ to $q$ on a grid of
+    The length of the shortest path from $q_1$ to $q_2$ on a grid of
     \SI{25}{\centi\metre} cells over the lawn, at the mowing speed: it goes
     around the holes but turns on the spot (Figure~\ref{fig:twoestimates}).
 \end{description}
@@ -220,7 +222,7 @@ of the shortest path through the same grid cells by up to about
   \begin{tikzpicture}[scale=0.8, >=Stealth, font=\small]
     \fill[green!12] (-0.5,-1.5) rectangle (9.5,3.0);
     \fill[brown!35] (3.5,-0.3) rectangle (5.0,2.3);
-    \node[brown!50!black] at (4.25,1.0) {hole};
+    \node[brown!50!black] at (4.25,0.2) {hole};
     \draw[very thick, blue!70!black, dashed] (0,0.8) .. controls (3,0.9)
       and (6,1.2) .. (8.6,1.0);
     \draw[very thick, orange!80!black] (0,0.8) -- (0.5,0.8) -- (3.0,-0.8)
@@ -229,8 +231,8 @@ of the shortest path through the same grid cells by up to about
     \draw[->, very thick, violet] (8.6,1.0) -- (9.0,1.0);
     \node[blue!70!black, above] at (2.0,1.0) {free: Reeds--Shepp};
     \node[orange!80!black, below] at (4.25,-0.9) {grid: around the hole};
-    \node[left] at (-0.4,0.8) {$p$};
-    \node[right] at (9.0,1.0) {$q$};
+    \node[left] at (-0.4,0.8) {$q_1$};
+    \node[right] at (9.0,1.0) {$q_2$};
   \end{tikzpicture}
   \caption{The two optimistic estimates of a transfer time. The free time
     follows the fastest Reeds--Shepp path (blue, dashed), which may cross a
@@ -240,8 +242,8 @@ of the shortest path through the same grid cells by up to about
   \label{fig:twoestimates}
 \end{figure}
 
-The grid distance is computed once for every goal $q$, by Dijkstra's
-algorithm from $q$ over the cells that touch the lawn (shrunk by the
+The grid distance is computed once for every goal $q_2$, by Dijkstra's
+algorithm from $q_2$ over the cells that touch the lawn (shrunk by the
 margin), whether or not the mower fits there, with steps to the eight
 neighbours of a cell, diagonal steps included. Only then are the
 transfers of the chosen order planned, with the search of the next section
@@ -309,18 +311,20 @@ A* expands first the pose with the smallest $g + H$, where $g$ is the cost
 from the start and $H$ an estimate of the cost to the goal. The planner
 uses
 \[
-  H(p) = \frac{\max\bigl(\ell_{\mathrm{RS}}(p, q),\;
-    \ell_{\mathrm{grid}}(p, q)\bigr)}{v_{\max}},
+  H(q) = \frac{\max\bigl(\ell_{\mathrm{RS}}(q, q_g),\;
+    \ell_{\mathrm{grid}}(q, q_g)\bigr)}{v_{\max}},
 \]
 where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path
-from $p$ to the goal $q$, $\ell_{\mathrm{grid}}$ the grid distance of the
+from the pose $q$ to the goal $q_g$, $\ell_{\mathrm{grid}}$ the grid distance
+of the
 previous section, and $v_{\max}$ the highest speed
 (\SI{\cnum{mvmow}}{\metre\per\second} for the default mower).
 
-\begin{proposition}{The Reeds--Shepp part of the heuristic is a lower bound}%
+\begin{proposition}[unbreakable]{The Reeds--Shepp part of the heuristic is a
+lower bound}%
   {heuristic}
-  Every drivable path from $p$ to $q$ takes at least
-  $\ell_{\mathrm{RS}}(p, q)/v_{\max}$.
+  Every drivable path from the pose $q$ to the pose $q_g$ takes at least
+  $\ell_{\mathrm{RS}}(q, q_g)/v_{\max}$.
 \end{proposition}
 
 \begin{proof}
@@ -353,8 +357,8 @@ to a few centimetres.)
     \coordinate (O) at (0,0);
     \coordinate (X) at (3,0);
     \coordinate (Y) at (3,1.2426);
-    \pic[draw, "$22.5°$", angle radius=1.4cm, angle eccentricity=1.3]
-      {angle=X--O--Y};
+    \pic[draw, angle radius=1.4cm] {angle=X--O--Y};
+    \node[below, font=\footnotesize] at (0.95,0) {$22.5°$};
     \fill (0,0) circle (0.03) (3,1.2426) circle (0.03);
     \node[blue!70!black, below right] at (1.8,0.75) {straight: $1$};
     \node[orange!80!black, above] at (2.1,1.25) {grid: $1.082$};
@@ -418,19 +422,7 @@ that join them.
 Figure~\ref{fig:final} shows the plans on the three example lawns, and the
 table below their numbers.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{figures/final}
-  \caption{The complete planner on the three example lawns. Left: the path
-    of the rear axle (blue forward, red reverse, grey blades off) and the
-    order of the cells (numbers). Right: the grass cut (green once, orange
-    twice, red missed), with the efficiency $\eta$ of
-    Definition~\ref{def:efficiency}. The order of the passes kept, the
-    faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
-    \code{\cnum{finl_shapepattern}} on the L-shape and
-    \code{\cnum{fingardenpattern}} on the garden.}
-  \label{fig:final}
-\end{figure}
+
 
 \begin{center}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -455,7 +447,20 @@ Theorem~\ref{thm:lowerbound}, $(A - a_K)/w_{\max}$ (the whole lawn, the
 blades engaged once), at mowing speed, with no turn. It is a bound for a
 plan that cuts the whole lawn; the plans cut only part of it, as the table
 shows, so for them it is only a reference.
-Figure~\ref{fig:breakdown} shows where the time goes.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/final}
+  \caption{The complete planner on the three example lawns. Left: the path
+    of the rear axle (blue forward, red reverse, grey blades off) and the
+    order of the cells (numbers). Right: the grass cut (green once, orange
+    twice, red missed), with the efficiency $\eta$ of
+    Definition~\ref{def:efficiency}. The order of the passes kept, the
+    faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
+    \code{\cnum{finl_shapepattern}} on the L-shape and
+    \code{\cnum{fingardenpattern}} on the garden.}
+  \label{fig:final}
+\end{figure}
+
 
 The order of the cells changes little, and the estimates of the transfers
 are its weak point. Against a greedy order that takes each time the
@@ -488,7 +493,8 @@ ways of mowing the cells, and since the transfer estimates are optimistic
 whose order is optimal for the estimates is not always the faster: the
 differences stay within the error of the estimates.
 
-Driving forward with the blades off, between the rings and the cells, is
+Figure~\ref{fig:breakdown} shows where the time goes. Driving forward
+with the blades off, between the rings and the cells, is
 only \cnum{bdtransfersmin} to \SI{\cnum{bdtransfersmax}}{\percent} of the
 time; the reverse legs of the turns, corners and transfers, also with the
 blades off, take \cnum{bdreversemin} to \SI{\cnum{bdreversemax}}{\percent}.

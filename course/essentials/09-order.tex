@@ -19,12 +19,13 @@ the end of its last pass.
 \begin{essdef}[3]{Order of the cells}{def:cellorder}
 For $n$ cells with $k$ ways each, an \emph{order} is a sequence
 $(i_1,a_1),\dots,(i_n,a_n)$, $i_1,\dots,i_n$ a permutation of the cells
-and $a_j$ the way cell $i_j$ is mowed. With $T_{\mathrm{tr}}(p,q)$ the
-time of a transfer from pose $p$ to pose $q$, $t(i,a)$ the time of cell
-$i$ in way $a$, and $p_0$ the pose at the end of the headland, its cost
+and $a_j$ the way cell $i_j$ is mowed. With $T_{\mathrm{tr}}(q_1,q_2)$ the
+time of a transfer from pose $q_1$ to pose $q_2$, $t(i,a)$ the time of cell
+$i$ in way $a$, and $q_{\mathrm h}$ the pose at the end of the headland, its
+cost
 is
 \[
-  J=T_{\mathrm{tr}}(p_0,\mathrm{entry}(i_1,a_1))+\sum_{j=1}^{n-1}
+  J=T_{\mathrm{tr}}(q_{\mathrm h},\mathrm{entry}(i_1,a_1))+\sum_{j=1}^{n-1}
   T_{\mathrm{tr}}(\mathrm{exit}(i_j,a_j),\mathrm{entry}(i_{j+1},a_{j+1}))
   +\sum_{j=1}^nt(i_j,a_j).
 \]
@@ -36,7 +37,8 @@ every cell.
 {prop:heldkarp}
 Let $D(S,i,a)$ be the least cost of an order that mows exactly the cells
 of the set $S$ and ends with cell $i\in S$ mowed in way $a$. Then
-$D(\{i\},i,a)=T_{\mathrm{tr}}(p_0,\mathrm{entry}(i,a))+t(i,a)$ and, for
+$D(\{i\},i,a)=T_{\mathrm{tr}}(q_{\mathrm h},\mathrm{entry}(i,a))+t(i,a)$ and,
+for
 $j\notin S$,
 \[
   D(S\cup\{j\},j,b)=\min_{i\in S,\,a}\Bigl[D(S,i,a)+T_{\mathrm{tr}}
@@ -61,12 +63,12 @@ have to replace it.
 \esssection{Transfers}
 
 \begin{essdef}[2]{Estimated transfer time}{sec:transfer}
-If a collision-free Reeds--Shepp path from $p$ to $q$ exists, its time is
-$T_{\mathrm{tr}}(p,q)$. Otherwise the planner takes the larger of two
+If a collision-free Reeds--Shepp path from $q_1$ to $q_2$ exists, its time is
+$T_{\mathrm{tr}}(q_1,q_2)$. Otherwise the planner takes the larger of two
 estimates meant as optimistic: the \emph{free time} of the fastest Reeds--Shepp
 path, which ignores the holes, and the \emph{grid time}, the length of
 the shortest 8-connected path on a grid of \SI{25}{\centi\metre} cells
-over the lawn (Dijkstra from $q$), at the mowing speed, which goes round
+over the lawn (Dijkstra from $q_2$), at the mowing speed, which goes round
 the holes but turns on the spot. Neither is a proved lower bound: the
 fastest word is not a time-optimal path, and the grid length can exceed
 a real path through the same cells by about 8\%.
@@ -82,10 +84,11 @@ a real path through the same cells by about 8\%.
         cell of a $\SI{0.3}{\metre}\times\SI{0.3}{\metre}\times5°$ grid
         over $(x,y,\theta)$.
   \item \emph{A*}: expand the pose with the smallest $g+H$, $g$ the cost
-        so far and $H(p)=\max(\ell_{\mathrm{RS}},\allowbreak
-        \ell_{\mathrm{grid}})/v_{\max}$, where $q$ is the goal,
+        so far and $H(q)=\max(\ell_{\mathrm{RS}},\allowbreak
+        \ell_{\mathrm{grid}})/v_{\max}$, where $q_g$ is the goal,
         $\ell_{\mathrm{RS}}$ the length of the shortest Reeds--Shepp path
-        from $p$ to $q$ ignoring obstacles, $\ell_{\mathrm{grid}}$ the grid
+        from the pose $q$ to $q_g$ ignoring obstacles, $\ell_{\mathrm{grid}}$
+        the grid
         distance above, and $v_{\max}=v_{\mathrm{mow}}$ the highest speed.
   \item Every ten expansions, try a direct collision-free Reeds--Shepp
         path to the goal, and stop when one exists.
@@ -95,10 +98,11 @@ a real path through the same cells by about 8\%.
 
 \begin{essthm}[2]{The Reeds--Shepp part of the heuristic is a lower bound}
   {prop:heuristic}
-With $\ell_{\mathrm{RS}}(p,q)$ the length of the shortest Reeds--Shepp
-path from $p$ to $q$ (ignoring obstacles) and $v_{\max}$ the highest
-speed, every drivable path from $p$ to $q$ takes at least
-$\ell_{\mathrm{RS}}(p,q)/v_{\max}$.
+With $\ell_{\mathrm{RS}}(q,q_g)$ the length of the shortest Reeds--Shepp
+path from the pose $q$ to the pose $q_g$ (ignoring obstacles) and $v_{\max}$
+the highest
+speed, every drivable path from $q$ to $q_g$ takes at least
+$\ell_{\mathrm{RS}}(q,q_g)/v_{\max}$.
 \esswords{obstacles can only make a path longer. A* returns an optimal
 path when its heuristic never overestimates (Hart, Nilsson and Raphael,
 1968). The grid part is only

@@ -2057,8 +2057,13 @@ from the shape of the deck.
     \coordinate (Q) at (\ph:1);
     \fill[green!15] (U) circle (1);
     \draw[green!40!black] (U) circle (1);
-    \draw[densely dotted] (C) -- ($(U)!1.35!(\al+180:1)$);
+    \draw[densely dotted] (C) -- (\al+180:1);
     \draw[black!50] (U) -- (1.6,0);
+    % tangents where the line CU crosses the circle
+    \draw[dashed, black!70] ($(\al:1)+(\al+90:0.75)$) --
+    ($(\al:1)+(\al-90:0.75)$);
+    \draw[dashed, black!70] ($(\al+180:1)+(\al+90:0.75)$)
+      -- ($(\al+180:1)+(\al-90:0.75)$);
     \draw[->, thick] (U) -- (Q) node[pos=0.7, above left, inner sep=1pt]
       {$r\,\bm{e}$};
     \draw[red!70!black, thick] (C) -- (Q);
@@ -2067,9 +2072,9 @@ from the shape of the deck.
     \draw (U) ++(0:0.22) arc[start angle=0, end angle=\al, radius=0.22];
     \node at (105:0.42) {$\alpha$};
     \fill[blue!70!black] (\al:1) circle (0.05)
-      node[left, inner sep=3pt] {towards $C$};
+      node[left, inner sep=4pt, yshift=7pt] {towards $C$};
     \fill[blue!70!black] (\al+180:1) circle (0.05)
-      node[right, inner sep=3pt] {opposite};
+      node[below right, inner sep=2pt] {opposite};
     \fill (C) circle (0.05) node[left] {$C$};
     \fill (U) circle (0.04) node[below left, inner sep=2pt] {$U$};
     \fill (Q) circle (0.05) node[right, inner sep=2pt] {$Q$};
@@ -2081,8 +2086,9 @@ from the shape of the deck.
     $\alpha$ that of $C - U$, both from the $\ax{a}$ axis (grey). The
     distance $|CQ|$ (red) is smallest at the point towards $C$ ($\varphi =
     \alpha$), largest at the point opposite ($\varphi = \alpha + \pi$), on
-    the line through $C$ and $U$ (dotted), and it changes monotonically on
-    each half-circle between them.}
+    the line through $C$ and $U$ (dotted), where the tangents (dashed) are
+    perpendicular to that line; it changes monotonically on each
+    half-circle between them.}
   \label{fig:circledist}
   \end{minipage}
 \end{figure}

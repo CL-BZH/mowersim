@@ -45,8 +45,8 @@
   colframe=teal!60!black, fonttitle=\bfseries, title={In words}, #1}
 \newtcolorbox{incode}{enhanced, colback=black!2,
   colframe=black!30, fonttitle=\bfseries, title={In the code}}
-\newtcolorbox{aside}[1]{enhanced, breakable, colback=black!3,
-  colframe=black!45, fonttitle=\bfseries, title={#1}}
+\newtcolorbox{aside}[2][]{enhanced, breakable, colback=black!3,
+  colframe=black!45, fonttitle=\bfseries, title={#2}, #1}
 
 \newenvironment{proof}{\par\textit{Proof.}\ }{\hfill$\square$\par}
 

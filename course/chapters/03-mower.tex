@@ -855,7 +855,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=2.8, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\small]
     \def\L{\cnum{mLone}}
     \def\T{\cnum{mTone}}
     \pgfmathsetmacro{\R}{\L/tan(40)}
@@ -955,20 +955,75 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     of the rear axle; the front wheel rolls along its own direction, so $C$
     is also on the perpendicular to it through $F$. The angle at $C$ between
     $CP$ and $CF$ equals $\delta$, hence $\tan\delta = L/R$. Right: with two
-    real front wheels, each must be perpendicular to its own line to $C$, so
-    the inner wheel turns more than the outer one. The centre of the left
-    (inner) wheel moves along $(R - T/2, L)$ and that of the right (outer)
-    wheel along $(R + T/2, L)$ (blue arrows: directions only, not
-    speeds), perpendicular to their dashed lines to $C$. Each wheel, $C$ and
-    the end of the rear axle on its side form a right
-    triangle with legs $R \mp T/2$ and $L$; its angle at $C$ equals the
-    steering angle of the wheel, so $\tan\delta_\ell = L/(R - T/2)$ and
-    $\tan\delta_r = L/(R + T/2)$: here $\delta_\ell = \cnum{fldl}°$ and
+    real front wheels, each must be perpendicular to its own dashed line to
+    $C$ (blue arrows: the directions $(R \mp T/2, L)$ in which the wheel
+    centres move), so the inner wheel turns more than the outer one: the
+    right triangles with legs $R \mp T/2$ and $L$ give
+    $\tan\delta_\ell = L/(R - T/2)$ and $\tan\delta_r = L/(R + T/2)$: here $\delta_\ell = \cnum{fldl}°$ and
     $\delta_r = \cnum{fldr}°$ (Example~\ref{ex:fulllock}).}
   \label{fig:icr}
 \end{figure}
 
-\begin{aside}{A single point at infinity}
+
+\begin{proposition}{Ackermann steering}{ackermann}
+  For the two front wheels, at lateral positions $\pm T/2$, to roll without
+  slipping about the same centre $C$ (a left turn of radius $R > T/2$), their
+  steering angles must be
+  \[
+    \tan\delta_\ell = \frac{L}{R - T/2}, \qquad
+    \tan\delta_r = \frac{L}{R + T/2},
+  \]
+  while the virtual wheel of the bicycle model has $\tan\delta = L/R$.
+\end{proposition}
+
+\begin{proof}
+  In the mower frame, $C = (0, R)$ and the left front wheel is at
+  $(L, T/2)$. By Proposition~\ref{prop:icr}, the wheel's centre moves
+  perpendicular to $(L, T/2) - C = (L, T/2 - R)$, that is along
+  $J(L, T/2 - R) = (R - T/2, L)$. To roll without slipping, the wheel must
+  point along this velocity, so its angle with the $\ax{a}$ axis (the
+  forward direction of the mower) satisfies
+  $\tan\delta_\ell = L/(R - T/2)$. The right wheel, at $(L, -T/2)$, is
+  treated the same way with $T/2$ replaced by $-T/2$.
+\end{proof}
+
+The front wheels are therefore not parallel in a turn, and a steering is
+built so that they are not. Each wheel turns about its own pivot, through a
+steering arm; a tie rod joins the two arms, and the arms are angled inwards
+so that the four pieces form a trapezoid, not a parallelogram. When the
+steering turns, the trapezoid deforms unevenly and the inner wheel turns
+more than the outer one. A parallelogram would keep the wheels parallel, and
+then their two perpendiculars could not meet the rear axle at the same
+point: at least one front wheel would slide sideways in every turn, wearing
+its tyre and, on a lawn, tearing the grass. A real linkage reproduces the
+angles of Proposition~\ref{prop:ackermann} only approximately, exactly at
+one or two steering angles, which is close enough for the tyres to deform
+slightly instead of sliding.
+
+\begin{example}[unbreakable]{Full lock}{fulllock}
+  With $L = \SI{\cnum{mL}}{\metre}$ and $\delta_{\max} = \cnum{mdmax}°$,
+  the \emph{minimum turning radius} of $P$ is
+  \[
+    \Rmin = \frac{L}{\tan\delta_{\max}} = \frac{\cnum{mL}}{\tan \cnum{mdmax}°}
+    = \frac{\cnum{mL}}{\cnum{flTan}} = \SI{\cnum{flR}}{\metre},
+    \qquad \kmax = \frac1{\Rmin} = \SI{\cnum{flk}}{\per\metre}.
+  \]
+  With $T = \SI{\cnum{mT}}{\metre}$, the real front wheels are then at
+  \[
+    \delta_\ell = \arctan\frac{\cnum{mL}}{\cnum{flR} - \cnum{mThalf}}
+      = \cnum{fldl}°,
+    \qquad
+    \delta_r = \arctan\frac{\cnum{mL}}{\cnum{flR} + \cnum{mThalf}}
+      = \cnum{fldr}°
+  \]
+  (Figure~\ref{fig:icr}, right), taking the pivots at the wheel centres;
+  with pivots \SI{\cnum{lkK}}{\metre} apart (the kingpins of
+  Figure~\ref{fig:linkage}), they would be $\cnum{flKdl}°$ and
+  $\cnum{flKdr}°$. The bicycle model's $\cnum{mdmax}°$ lies between the
+  two.
+\end{example}
+
+\begin{aside}[unbreakable]{A single point at infinity}
   Figure~\ref{fig:icrslide} suggests that the two ends of the line of the
   rear axle are joined. Turn the wheel from a little to the left to a little
   to the right: $C$ runs off to the left, and comes back from the right. In
@@ -1043,64 +1098,6 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
   by its radius: $\kappa$ is an honest coordinate on that circle near
   straight driving, where $R$ is not.
 \end{aside}
-
-\begin{proposition}{Ackermann steering}{ackermann}
-  For the two front wheels, at lateral positions $\pm T/2$, to roll without
-  slipping about the same centre $C$ (a left turn of radius $R > T/2$), their
-  steering angles must be
-  \[
-    \tan\delta_\ell = \frac{L}{R - T/2}, \qquad
-    \tan\delta_r = \frac{L}{R + T/2},
-  \]
-  while the virtual wheel of the bicycle model has $\tan\delta = L/R$.
-\end{proposition}
-
-\begin{proof}
-  In the mower frame, $C = (0, R)$ and the left front wheel is at
-  $(L, T/2)$. By Proposition~\ref{prop:icr}, the wheel's centre moves
-  perpendicular to $(L, T/2) - C = (L, T/2 - R)$, that is along
-  $J(L, T/2 - R) = (R - T/2, L)$. To roll without slipping, the wheel must
-  point along this velocity, so its angle with the $\ax{a}$ axis (the
-  forward direction of the mower) satisfies
-  $\tan\delta_\ell = L/(R - T/2)$. The right wheel, at $(L, -T/2)$, is
-  treated the same way with $T/2$ replaced by $-T/2$.
-\end{proof}
-
-\begin{example}[unbreakable]{Full lock}{fulllock}
-  With $L = \SI{\cnum{mL}}{\metre}$ and $\delta_{\max} = \cnum{mdmax}°$,
-  the \emph{minimum turning radius} of $P$ is
-  \[
-    \Rmin = \frac{L}{\tan\delta_{\max}} = \frac{\cnum{mL}}{\tan \cnum{mdmax}°}
-    = \frac{\cnum{mL}}{\cnum{flTan}} = \SI{\cnum{flR}}{\metre},
-    \qquad \kmax = \frac1{\Rmin} = \SI{\cnum{flk}}{\per\metre}.
-  \]
-  With $T = \SI{\cnum{mT}}{\metre}$, the real front wheels are then at
-  \[
-    \delta_\ell = \arctan\frac{\cnum{mL}}{\cnum{flR} - \cnum{mThalf}}
-      = \cnum{fldl}°,
-    \qquad
-    \delta_r = \arctan\frac{\cnum{mL}}{\cnum{flR} + \cnum{mThalf}}
-      = \cnum{fldr}°
-  \]
-  (Figure~\ref{fig:icr}, right), taking the pivots at the wheel centres;
-  with pivots \SI{\cnum{lkK}}{\metre} apart (the kingpins of
-  Figure~\ref{fig:linkage}), they would be $\cnum{flKdl}°$ and
-  $\cnum{flKdr}°$. The bicycle model's $\cnum{mdmax}°$ lies between the
-  two.
-\end{example}
-
-The front wheels are therefore not parallel in a turn, and a steering is
-built so that they are not. Each wheel turns about its own pivot, through a
-steering arm; a tie rod joins the two arms, and the arms are angled inwards
-so that the four pieces form a trapezoid, not a parallelogram. When the
-steering turns, the trapezoid deforms unevenly and the inner wheel turns
-more than the outer one. A parallelogram would keep the wheels parallel, and
-then their two perpendiculars could not meet the rear axle at the same
-point: at least one front wheel would slide sideways in every turn, wearing
-its tyre and, on a lawn, tearing the grass. A real linkage reproduces the
-angles of Proposition~\ref{prop:ackermann} only approximately, exactly at
-one or two steering angles, which is close enough for the tyres to deform
-slightly instead of sliding.
 
 A classic rule for the trapezoid, with the tie rod behind the front axle, is
 to aim both steering arms at the middle of the rear axle

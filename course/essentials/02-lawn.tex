@@ -14,8 +14,8 @@ A \emph{lawn} is the region $\Omega=\operatorname{int}(P_0)\setminus
 buildings) are simple polygons, the closed regions $\overline{P_i}$ of the
 holes lie in the inside $\operatorname{int}(P_0)$ of the border and are
 pairwise disjoint. A polygon is given by its vertices
-$p_i=(x_i,y_i)$, $i=1,\dots,n$, joined in order and closed
-($p_{n+1}=p_1$). The mower must cut all of $\Omega$, and its body must
+$V_i=(x_i,y_i)$, $i=1,\dots,n$, joined in order and closed
+($V_{n+1}=V_1$). The mower must cut all of $\Omega$, and its body must
 stay in $\Omega$.
 \end{essdef}
 
@@ -37,7 +37,7 @@ Figure~\bk{fig:lawns}).}
 
 \begin{essthm}[3]{Shoelace formula}{prop:shoelace}
 The \emph{signed area} of a simple polygon with vertices
-$p_1,\dots,p_n$ ($p_{n+1}=p_1$) is
+$V_1,\dots,V_n$ ($V_{n+1}=V_1$) is
 \[
   A_s=\frac12\sum_{i=1}^n\bigl(x_iy_{i+1}-x_{i+1}y_i\bigr).
 \]
@@ -51,7 +51,7 @@ the origin; what is left is the inside, wherever the origin is.}
 \begin{essproof}[2]{Green's theorem, edge by edge}{prop:shoelace}
 The area of a region $D$ bounded by a counter-clockwise simple closed
 curve is $\frac12\oint_{\partial D}(x\,dy-y\,dx)$ (Green's theorem). On
-the edge $p(t)=p_i+t(p_{i+1}-p_i)$, $t\in[0,1]$, one has $dx=\Delta x\,dt$
+the edge $X(t)=V_i+t(V_{i+1}-V_i)$, $t\in[0,1]$, one has $dx=\Delta x\,dt$
 and $dy=\Delta y\,dt$, and the integrand is constant:
 $x\,\Delta y-y\,\Delta x=x_iy_{i+1}-x_{i+1}y_i$. Adding the edges gives
 the formula; walking clockwise changes the sign of every term.
@@ -66,8 +66,8 @@ square above it.
 \end{essex}
 
 \begin{essthm}[3]{Crossing rule}{prop:crossing}
-Let $P$ be a simple polygon and $q$ a point not on $P$. Take a ray
-(half-line) from $q$ that passes through no vertex of $P$. Then $q$ is
+Let $P$ be a simple polygon and $X$ a point not on $P$. Take a ray
+(half-line) from $X$ that passes through no vertex of $P$. Then $X$ is
 inside $P$ if and only if the ray crosses the edges of $P$ an odd number
 of times. A point is on the lawn if it is inside the border and neither
 inside nor on a hole.
@@ -81,22 +81,22 @@ the boundary of both; so the two sides of an edge lie in different
 regions. The ray
 avoids the vertices, so it meets each edge at most once, passing from one
 side to the other. Far away the ray is outside. Walking along it from
-$q$, the region switches at each crossing: it ends outside after an odd
+$X$, the region switches at each crossing: it ends outside after an odd
 number of switches exactly when it started inside.
 \end{essproof}
 
 \esstikz{\begin{tikzpicture}[scale=0.8, >=Stealth, font=\small]
   \draw[thick, green!40!black, fill=green!10]
     (0,0) -- (4,0) -- (4,2.5) -- (2.3,1.2) -- (1.2,2.8) -- (0,2) -- cycle;
-  \fill (1,0.8) circle (0.05) node[below left] {$q_1$};
+  \fill (1,0.8) circle (0.05) node[below left] {$X_1$};
   \draw[->, blue!70!black] (1,0.8) -- (6,0.8);
   \foreach \x in {4} \draw[red!70!black] (\x,0.8) circle (0.08);
-  \fill (2.3,2.2) circle (0.05) node[left] {$q_2$};
+  \fill (2.3,2.2) circle (0.05) node[left] {$X_2$};
   \draw[->, blue!70!black] (2.3,2.2) -- (6,2.2);
   \draw[red!70!black] (3.608,2.2) circle (0.08);
   \draw[red!70!black] (4,2.2) circle (0.08);
-\end{tikzpicture}}{The crossing rule: the ray from $q_1$ (inside) crosses
-the edges once (circle), the ray from $q_2$ (outside, in the notch)
+\end{tikzpicture}}{The crossing rule: the ray from $X_1$ (inside) crosses
+the edges once (circle), the ray from $X_2$ (outside, in the notch)
 twice.}
 
 \esssection{The raster}

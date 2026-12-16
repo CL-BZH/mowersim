@@ -18,8 +18,8 @@ the fine raster on which the cut grass will be measured.
   are simple polygons whose closed regions $\overline{P_1}, \dots,
   \overline{P_k}$ lie in $\operatorname{int}(P_0)$ and are pairwise disjoint
   (the \emph{holes}: trees, flower beds, buildings). A polygon is given by
-  its vertices $p_1, \dots, p_n$, $p_i = (x_i, y_i)$, joined in order and
-  closed ($p_{n+1} = p_1$). Here a polygon is the closed curve through its
+  its vertices $V_1, \dots, V_n$, $V_i = (x_i, y_i)$, joined in order and
+  closed ($V_{n+1} = V_1$). Here a polygon is the closed curve through its
   vertices; $\operatorname{int}(P)$ is the bounded region it encloses (it
   exists by the Jordan curve theorem, Section~\ref{sec:inside}), and
   $\overline{P}$ that region together with the curve. The mower must cut all
@@ -99,8 +99,8 @@ convention is convenient.
 \section{Area: the shoelace formula}
 
 \begin{proposition}{Shoelace formula}{shoelace}
-  The \emph{signed area} of a simple polygon with vertices $p_1, \dots, p_n$
-  ($p_{n+1} = p_1$) is
+  The \emph{signed area} of a simple polygon with vertices $V_1, \dots, V_n$
+  ($V_{n+1} = V_1$) is
   \[
     A_s \;=\; \frac12 \sum_{i=1}^{n} \bigl(x_i\,y_{i+1} - x_{i+1}\,y_i\bigr).
   \]
@@ -116,12 +116,12 @@ convention is convenient.
   \[
     \operatorname{area}(D) \;=\; \frac12 \oint_{\partial D} (x\,dy - y\,dx).
   \]
-  The boundary of a polygon is made of the segments $[p_i, p_{i+1}]$.
+  The boundary of a polygon is made of the segments $[V_i, V_{i+1}]$.
   Parametrise one of them by
-  $p(t) = p_i + t\,(p_{i+1} - p_i)$, $t \in [0, 1]$, and write
+  $X(t) = V_i + t\,(V_{i+1} - V_i)$, $t \in [0, 1]$, and write
   $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. Since
-  $p_i = (x_i, y_i)$ (Definition~\ref{def:lawn}) and vectors add coordinate
-  by coordinate, the first coordinate of $p(t)$ is $x_i + t\,(x_{i+1} -
+  $V_i = (x_i, y_i)$ (Definition~\ref{def:lawn}) and vectors add coordinate
+  by coordinate, the first coordinate of $X(t)$ is $x_i + t\,(x_{i+1} -
   x_i)$ and the second $y_i + t\,(y_{i+1} - y_i)$, that is,
   \[
     x(t) = x_i + t\,\Delta x, \qquad y(t) = y_i + t\,\Delta y,
@@ -140,7 +140,7 @@ convention is convenient.
   because the terms in $t$ cancel ($t\,\Delta x\,\Delta y -
   t\,\Delta y\,\Delta x = 0$). Integrating over $t \in [0, 1]$:
   \[
-    \int_{[p_i, p_{i+1}]} (x\,dy - y\,dx)
+    \int_{[V_i, V_{i+1}]} (x\,dy - y\,dx)
     = x_i\,(y_{i+1} - y_i) - y_i\,(x_{i+1} - x_i)
     = x_i\,y_{i+1} - x_{i+1}\,y_i .
   \]
@@ -161,14 +161,15 @@ convention is convenient.
   is half the
   determinant
   \[
-    \det(p_i, p_{i+1}) =
+    \det(V_i, V_{i+1}) =
     \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}
     = x_i\,y_{i+1} - x_{i+1}\,y_i ,
   \]
-  the wedge product $p_i \wedge p_{i+1}$, which is the signed area of the
-  parallelogram built on $p_i$ and $p_{i+1}$; half of it is the signed area
-  of the triangle $O\,p_i\,p_{i+1}$ (Figure~\ref{fig:shoelace}). It is
-  positive when $p_{i+1}$ is counter-clockwise from $p_i$, as seen from $O$.
+  the wedge product $V_i \wedge V_{i+1}$ (the points seen as vectors from
+  the origin $O$), which is the signed area of the parallelogram built on
+  $V_i$ and $V_{i+1}$; half of it is the signed area of the triangle
+  $O V_i V_{i+1}$ (Figure~\ref{fig:shoelace}). It is
+  positive when $V_{i+1}$ is counter-clockwise from $V_i$, as seen from $O$.
   (It is also the third component of the cross product of $(x_i, y_i, 0)$
   and $(x_{i+1}, y_{i+1}, 0)$, whence the name ``cross product'' sometimes
   given to it in the plane.)
@@ -193,20 +194,20 @@ convention is convenient.
         \draw[thick, green!40!black] (A) -- (B) -- (C) -- (D) -- cycle;
         \draw[black!40] (O) -- (A) (O) -- (B) (O) -- (C) (O) -- (D);
         \fill (O) circle (0.05) node[below left] {$O$};
-        \node[below] at (A) {$p_1$};
-        \node[below right] at (B) {$p_2$};
-        \node[right] at (C) {$p_3$};
-        \node[above] at (D) {$p_4$};
+        \node at (1.02,0.78) {$V_1$};
+        \node[below right] at (B) {$V_2$};
+        \node[right] at (C) {$V_3$};
+        \node[above] at (D) {$V_4$};
         \node at (2.5,-0.7) {\lab};
       \end{scope}
     }
   \end{tikzpicture}
   \caption{The shoelace formula, edge by edge, for a polygon
-    $p_1 p_2 p_3 p_4$ (green, counter-clockwise) and the origin $O$
-    outside it. (a) The edges $p_2p_3$ and $p_3p_4$ turn counter-clockwise
+    $V_1 V_2 V_3 V_4$ (green, counter-clockwise) and the origin $O$
+    outside it. (a) The edges $V_2V_3$ and $V_3V_4$ turn counter-clockwise
     as seen from $O$: their triangles with $O$ (blue) count positively, and
-    together they cover the polygon and more. (b) The edges $p_1p_2$ and
-    $p_4p_1$ turn clockwise as seen from $O$: their triangles (red) count
+    together they cover the polygon and more. (b) The edges $V_1V_2$ and
+    $V_4V_1$ turn clockwise as seen from $O$: their triangles (red) count
     negatively, and they are exactly the extra part of (a). Blue minus red
     is the polygon.}
   \label{fig:shoelace}
@@ -241,7 +242,7 @@ convention is convenient.
     \foreach \x/\y/\n/\a in {0/0/1/below left, 24/0/2/below right,
         24/9/3/above right, 11/9/4/above right, 11/20/5/above right,
         0/20/6/above left}
-      \fill (\x,\y) circle (0.3) node[\a] {$p_\n = (\x, \y)$};
+      \fill (\x,\y) circle (0.3) node[\a] {$V_\n = (\x, \y)$};
     \node at (12,4.5) {$24 \times 9 = 216$};
     \node at (5.5,14.5) {$11 \times 11 = 121$};
   \end{tikzpicture}
@@ -268,8 +269,8 @@ the area to mow is simply the sum of all signed areas:
 \label{sec:inside}
 
 \begin{proposition}{Crossing rule}{crossing}
-  Let $P$ be a simple polygon and $q$ a point not on the curve $P$. Take a
-  half-line (a ray) from $q$ that passes through no vertex of $P$. Then $q$ is
+  Let $P$ be a simple polygon and $X$ a point not on the curve $P$. Take a
+  half-line (a ray) from $X$ that passes through no vertex of $P$. Then $X$ is
   inside $P$ if and only if the ray crosses the edges of $P$ an odd number of
   times (Figure~\ref{fig:crossing}).
 \end{proposition}
@@ -283,24 +284,24 @@ the area to mow is simply the sum of all signed areas:
       -- (2,1.5) -- (2,4) -- (0,4) -- cycle;
     % q1 inside: three crossings
     \draw[->, blue!70!black, thick] (1,3.2) -- (9,3.2);
-    \fill[blue!70!black] (1,3.2) circle (0.07) node[left] {$q_1$};
+    \fill[blue!70!black] (1,3.2) circle (0.07) node[left] {$X_1$};
     \foreach \x in {2,5,7} \draw[blue!70!black] (\x,3.2) circle (0.12);
     \node[blue!70!black, right] at (9,3.2) {3 crossings: inside};
     % q2 outside: two crossings
     \draw[->, violet, thick] (3.5,2.4) -- (9,2.4);
-    \fill[violet] (3.5,2.4) circle (0.07) node[left] {$q_2$};
+    \fill[violet] (3.5,2.4) circle (0.07) node[left] {$X_2$};
     \foreach \x in {5,7} \draw[violet] (\x,2.4) circle (0.12);
     \node[violet, right] at (9,2.4) {2 crossings: outside};
     % q3: a ray through vertices, not allowed
     \draw[->, black!50, dashed] (0.8,1.5) -- (9,1.5);
-    \fill[black!60] (0.8,1.5) circle (0.07) node[left] {$q_3$};
+    \fill[black!60] (0.8,1.5) circle (0.07) node[left] {$X_3$};
     \node[black!60, right, align=left] at (9,1.3)
       {along an edge,\\ through two vertices:\\ not allowed};
     \node[green!35!black] at (3.5,0.7) {$P$};
   \end{tikzpicture}
-  \caption{The crossing rule. The ray from $q_1$, inside the polygon $P$,
-    crosses its edges three times (circles); the ray from $q_2$, outside,
-    twice. The ray from $q_3$ runs along a whole edge, from one vertex to
+  \caption{The crossing rule. The ray from $X_1$, inside the polygon $P$,
+    crosses its edges three times (circles); the ray from $X_2$, outside,
+    twice. The ray from $X_3$ runs along a whole edge, from one vertex to
     the next, without passing to the other side of the curve there, and
     then crosses the right edge: counting along the edge is ambiguous, so
     the rule takes a ray that passes through no vertex.}
@@ -308,7 +309,7 @@ the area to mow is simply the sum of all signed areas:
 \end{figure}
 
 \begin{proof}
-  Parametrise the ray as $r(\tau) = q + \tau\,\bm e$, $\tau \ge 0$, with
+  Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
   $|\bm e| = 1$. By the Jordan curve theorem (stated below), $\R^2
   \setminus P$ has two connected components, the inside $I$ (bounded) and
   the outside $E$ (unbounded), and $P$ is the boundary of each.
@@ -319,79 +320,90 @@ the area to mow is simply the sum of all signed areas:
   A line that does not contain a segment meets it in at most one point.
   Hence the ray meets each of the $n$ edges in at most one point, which is
   not a vertex. Let $\tau_1 < \dots < \tau_k$ be the parameters of these
-  points. Since $q \notin P$, $\tau_1 > 0$.
+  points, and $Y_j = Y(\tau_j)$. Since $X \notin P$, $\tau_1 > 0$.
 
-  \emph{Step 2: at each crossing, the component changes.} Let $X =
-  r(\tau_j)$, a point of an edge $e$ that is not a vertex. Let $F$ be the union
-  of the
-  other edges of $P$. Since $P$ is simple, the edges meet only at their
-  common vertices, and $X$ is not a vertex, so $X \notin F$. The set $F$ is
-  closed (a finite union of segments), so $\delta = \operatorname{dist}(X,
-  F) > 0$. Let $B$ be the open disc of centre $X$ and radius $\delta$.
-  Then $B \cap F = \emptyset$, so
+  \emph{Step 2: at each crossing, the component changes.} The point $Y_j$
+  lies on an edge $S$ of $P$ and is not a vertex. Let $F$ be the union of
+  the other edges of $P$. Since $P$ is simple, the edges meet only at their
+  common vertices, and $Y_j$ is not a vertex, so $Y_j \notin F$. The set $F$
+  is closed (a finite union of segments), so $\rho_j =
+  \operatorname{dist}(Y_j, F) > 0$. Let $B$ be the open disc of centre $Y_j$
+  and radius $\rho_j$. Then $B \cap F = \emptyset$, so
   \[
-    B \cap P = B \cap e ,
+    B \cap P = B \cap S ,
   \]
-  the points of $P$ in $B$ are those of $e$ (infinitely many), and no
-  others. The two ends of $e$ are vertices shared with the neighbouring
-  edges, so they are in $F$, at a distance at least $\delta$ from $X$: they
-  are not in $B$, and $B \cap e$ is a whole diameter of $B$. This diameter cuts
-  $B$ into two open half-discs
-  $B^+$ and $B^-$. Each half-disc is
-  connected and disjoint from $P$, so each lies in one component. They lie
-  in different components: if both lay in $I$, then $B \setminus e \subset
-  I$, so no point of $e \cap B$ would be a limit of points of $E$,
-  contradicting that $P$ is the boundary of $E$ (and similarly with $I$
-  and $E$ exchanged). The ray is not along $e$, so for small $\epsilon >
-  0$ the points $r(\tau_j - \epsilon)$ and $r(\tau_j + \epsilon)$ are in
-  different half-discs, hence in different components.
+  the points of $P$ in $B$ are those of $S$ (infinitely many), and no
+  others. The two ends of $S$ are vertices shared with the neighbouring
+  edges, so they are in $F$, at a distance at least $\rho_j$ from $Y_j$:
+  they are not in $B$, and $B \cap S$ is a whole diameter of $B$. This
+  diameter cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc
+  is connected and disjoint from $P$, so each lies in one component. They
+  lie in different components: if both lay in $I$, then $B \setminus S
+  \subset I$, so no point of $S \cap B$ would be a limit of points of $E$,
+  contradicting that $P$ is the boundary of $E$ (and similarly with $I$ and
+  $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm \tfrac12\min(\rho_j,
+  \tau_j)$, so that
+  $0 < \tau_j^- < \tau_j < \tau_j^+$, and $Y_j^\pm = Y(\tau_j^\pm)$. Since
+  $|\bm e| = 1$, these two points are at the distance
+  $\tfrac12\min(\rho_j, \tau_j) < \rho_j$ from $Y_j$, so in $B$. The ray is not
+  along
+  $S$, so it crosses the line of $S$ only at $Y_j$, and $Y_j^-$ and $Y_j^+$,
+  on either side of $Y_j$ along the ray, are on either side of that line:
+  one is in $B^+$, the other in $B^-$, hence they are in different
+  components. The segment of the ray from $Y_j^-$ to $Y_j^+$ lies in $B$
+  and meets $P$ only at $Y_j$, so $\tau_{j-1} < \tau_j^-$ and $\tau_j^+ <
+  \tau_{j+1}$ (when these
+  crossings exist).
 
   \emph{Step 3: between crossings, the component does not change.} Let
   $J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
   $(\tau_k, \infty)$, or $J = [0, \infty)$ if there is no crossing
-  ($k = 0$). By the definition of the $\tau_j$, $r(J) \cap P =
-  \emptyset$. Since $J$ is connected and $r$ is continuous, $r(J)$ is
+  ($k = 0$). By the definition of the $\tau_j$, $Y(J) \cap P =
+  \emptyset$. Since $J$ is connected and $Y$ is continuous, $Y(J)$ is
   connected. A connected subset of $\R^2 \setminus P$ lies in one
-  component. Hence $r(J)$ lies in $I$ or in $E$.
+  component. Hence $Y(J)$ lies in $I$ or in $E$.
 
   \emph{Step 4: far out, the ray is outside.} Since $P$ is bounded, it lies
-  in a closed disc $D$ of radius $\rho$ about $q$. The set $\R^2 \setminus
+  in a closed disc $D$ of radius $\rho$ about $X$. The set $\R^2 \setminus
   D$ is connected, unbounded and disjoint from $P$. Since it is connected,
   it lies in one component, and since it is unbounded, that component is
-  $E$. For $\tau > \rho$, $|r(\tau) - q| = \tau > \rho$, so $r(\tau) \notin
-  D$, and therefore $r(\tau) \in E$.
+  $E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
+  \notin D$, and therefore $Y(\tau) \in E$.
 
-  \emph{Conclusion when $k = 0$.} The ray does not meet $P$, so $r([0,
+  \emph{Conclusion when $k = 0$.} The ray does not meet $P$, so $Y([0,
   \infty))$ lies in one component, by Step 3 with $J = [0, \infty)$. By
-  Step 4 it contains points of $E$, so it lies in $E$. Hence $q = r(0) \in
-  E$: $q$ is outside, and the number of crossings, $0$, is even, as the
+  Step 4 it contains points of $E$, so it lies in $E$. Hence $X = Y(0) \in
+  E$: $X$ is outside, and the number of crossings, $0$, is even, as the
   rule states.
 
   \emph{Conclusion when $k \ge 1$.} Write $J_0 = [0, \tau_1)$, $J_j =
   (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $J_k = (\tau_k, \infty)$.
-  By Step 3, $r(J_j)$ lies in one component; call it
-  $c_j \in \{I, E\}$. For $1 \le j \le k$ and small $\epsilon > 0$, the
-  point $r(\tau_j - \epsilon)$ is in $r(J_{j-1})$ and $r(\tau_j +
-  \epsilon)$ in $r(J_j)$, and by Step 2 they are in different components:
-  $c_j \ne c_{j-1}$. There are only two components, so $c_j$ is the other
-  one than $c_{j-1}$, and by induction on $j$,
+  By Step 3, $Y(J_j)$ lies in one component; call it
+  $\mathcal C_j \in \{I, E\}$. For $1 \le j \le k$, by Step 2 the point
+  $Y_j^-$ is in $Y(J_{j-1})$ and $Y_j^+$ in $Y(J_j)$, and they are in
+  different components: $\mathcal C_j \ne \mathcal C_{j-1}$. There are only
+  two components, so $\mathcal C_j$ is the other one than $\mathcal
+  C_{j-1}$, and by induction on $j$,
   \[
-    c_j = c_0 \ \text{if $j$ is even}, \qquad
-    c_j \ne c_0 \ \text{if $j$ is odd}.
+    \mathcal C_j = \mathcal C_0 \ \text{if $j$ is even}, \qquad
+    \mathcal C_j \ne \mathcal C_0 \ \text{if $j$ is odd}.
   \]
-  By Step 4, $r(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
-  $J_k$, so $c_k = E$. Finally $q = r(0) \in r(J_0)$, so $q \in c_0$:
+  By Step 4, $Y(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
+  $J_k$, so $\mathcal C_k = E$. Finally $X = Y(0) \in Y(J_0)$, so $X \in
+  \mathcal C_0$:
   \begin{itemize}
-    \item if $k$ is even, $c_0 = c_k = E$, and $q$ is outside;
-    \item if $k$ is odd, $c_0 \ne c_k = E$, so $c_0 = I$, and $q$ is inside.
+    \item if $k$ is even, $\mathcal C_0 = \mathcal C_k = E$, and $X$ is
+      outside;
+    \item if $k$ is odd, $\mathcal C_0 \ne \mathcal C_k = E$, so $\mathcal
+      C_0 = I$, and $X$ is inside.
   \end{itemize}
 \end{proof}
 
 A point is on the lawn if it is inside the border, and neither inside nor
 on the edge of a hole: by Definition~\ref{def:lawn},
 \[
-  q \in \Omega \iff q \in \operatorname{int}(P_0)
-  \text{ and } q \notin \overline{P_i} \text{ for } i = 1, \dots, k .
+  X \in \Omega \iff X \in \operatorname{int}(P_0)
+  \text{ and } X \notin \overline{P_i} \text{ for } i = 1, \dots, k .
 \]
 The code uses the crossing rule as implemented in Matplotlib
 (\code{Path.contains\_points}), applied to the border and to each hole.
@@ -473,14 +485,15 @@ enter or leave it (Figure~\ref{fig:disccells}). Centred on a cell centre,
 the disc contains \cnum{disccentre} centres, \cnum{disconcircle} of them
 exactly on its circle; on a cell corner, \cnum{disccorner}; at the middle of
 a side of a cell, \cnum{discside}; at other positions, as few as
-\cnum{discmin}. Averaged over the positions of the disc's centre $z$ in one
+\cnum{discmin}. Averaged over the positions of the disc's centre $Z$ in one
 cell $Q$ (uniformly), the count is exactly $\pi r^2/h^2$: a cell centre
-$g$ is in the disc when $z$ is in the disc of radius $r$ about $g$, which
-happens for the fraction $\operatorname{area}(Q \cap D(g, r))/h^2$ of the
-positions, where $D(g, r)$ is the disc of radius $r$ about $g$; and the sum
-of these areas over all $g$ is $\pi r^2$, since the translates $Q - g$ of
-the cell tile the plane and $\operatorname{area}(Q \cap D(g, r)) =
-\operatorname{area}((Q - g) \cap D(0, r))$. In one dimension, the same happens
+$G$ is in the disc when $Z$ is in the disc of radius $r$ about $G$, which
+happens for the fraction $\operatorname{area}(Q \cap D(G, r))/h^2$ of the
+positions, where $D(G, r)$ is the disc of radius $r$ about $G$; and the sum
+of these areas over all $G$ is $\pi r^2$, since the translates $Q - G$ of
+the cell tile the plane and $\operatorname{area}(Q \cap D(G, r)) =
+\operatorname{area}((Q - G) \cap D(O, r))$ ($O$ the origin). In one dimension,
+the same happens
 to a segment of length
 $2r = \cnum{twoRh}\,h$ on a row of points $h$ apart: it contains
 \cnum{twoRh} of them, or \cnum{twoRhone} when its two ends fall exactly on

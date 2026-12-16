@@ -252,9 +252,10 @@ tractor-style ride-on mower:
     \draw[<->, black!60] (0,-0.6) -- (1.798,-0.6)
       node[midway, below, black] {$a\cos\theta - b\sin\theta$};
     \draw[densely dotted, black!60] (M) -- (1.798,-0.6);
-    \draw[<->, black!60] (-0.3,0) -- (-0.3,2.886)
+    \draw[<->, black!60] (-0.6,0) -- (-0.6,2.886)
       node[midway, left, black] {$a\sin\theta + b\cos\theta$};
-    \draw[densely dotted, black!60] (M) -- (-0.3,2.886);
+    \draw[densely dotted, black!60] (M) -- (-0.6,2.886);
+    \draw[densely dotted, black!60] (P) -- (-0.6,0);
     \fill (P) circle (0.04) node[below left=-1pt] {$P$};
     \fill[red!70!black] (M) circle (0.045);
     \node[red!70!black, above left=-1pt] at (M) {$(a, b)$};
@@ -287,8 +288,7 @@ The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and $\bn =
 used throughout.
 Vectors are written in bold: $\bu$, $\bn$, and the velocities $\bv_P$,
 $\bv_Q$ of points of the mower, while the speed $v$ and the angular rate
-$\omega$ are numbers. Points of the mower are written in capitals ($P$, $Q$,
-$C$); the
+$\omega$ are numbers. Points are written in capitals ($P$, $Q$, $C$); the
 difference $Q - P$ of two points is the vector from $P$ to $Q$.
 
 \section{Rolling without slipping}
@@ -416,7 +416,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \label{fig:bicycle}
 \end{figure}
 
-\begin{theorem}{Kinematic bicycle model}{bicycle}
+\begin{theorem}[unbreakable]{Kinematic bicycle model}{bicycle}
   Let $v$ be the signed speed of $P$ (negative in reverse) and $\delta$ the
   steering angle of the virtual front wheel. If no wheel slips sideways, the
   pose evolves as
@@ -460,8 +460,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \omega\,J(a\,\bu + b\,\bn) = \bv_P + \omega\,J(Q - P)$.
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
     \def\t{35}
     \draw[->] (-1.3,0) -- (1.5,0) node[below] {$\ax{x}$};
     \draw[->] (0,-0.4) -- (0,1.4) node[left] {$\ax{y}$};
@@ -483,6 +484,8 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \draw[black!50] (\t:0.12) -- ($(\t:0.12)+(\t+90:0.12)$)
       -- (\t+90:0.12);
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\textwidth}
   \caption{The unit vectors $\bu = (\cos\theta, \sin\theta)$ and
     $\bn = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
     the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $\bu$ a
@@ -491,6 +494,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     of fixed length turning at the rate $\omega$ has the derivative
     $\omega\,J$ times itself, $J$ being the rotation by $+90°$.}
   \label{fig:rotunit}
+  \end{minipage}
 \end{figure}
 
   The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
@@ -808,7 +812,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=2.0, >=Stealth, font=\small]
     \def\L{\cnum{mLone}}
     % the line of the rear axle, extended to the left
     \draw[black!35] (-5.0,0) -- (1.7,0);
@@ -823,30 +827,29 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     \node[below right=-1pt] at (0,0) {$P$};
     \node[right=2pt] at (0,\L) {$F$};
     % the virtual front wheel and the centre C for four steering angles
-    \foreach \d/\col/\pos in {15/blue!70!black/north,
-        20/teal!70!black/north, 30/orange!80!black/north,
-        40/red!75!black/north west} {
+    \foreach \d/\col/\dx/\anc in {15/blue!70!black/0/north,
+        20/teal!70!black/0/north, 30/orange!80!black/0/north,
+        40/red!75!black/0/north west} {
       \pgfmathsetmacro{\R}{\L/tan(\d)}
       \draw[\col, densely dashed] (0,\L) -- (-\R,0);
       \begin{scope}[shift={(0,\L)}, rotate=\d]
         \draw[\col, line width=1pt] (0,-0.14) -- (0,0.14);
       \end{scope}
       \fill[\col] (-\R,0) circle (0.04);
-      \node[\col, anchor=\pos, align=center] at (-\R+0.05,-0.04)
+      \node[\col, anchor=\anc, align=center, font=\footnotesize]
+        at (-\R+\dx,-0.04)
         {$\delta = \d°$\\$R = \pgfmathprintnumber[fixed, fixed zerofill,
         precision=2]{\R}$\,m};
     }
     \draw[->, blue!70!black] (-4.55,0.3) -- (-5.0,0.3)
       node[above, pos=0.3] {$\delta \to 0$: $C \to \infty$};
   \end{tikzpicture}
-  \caption{The instantaneous centre of rotation $C$ for four steering angles
-    $\delta$ of the virtual front wheel (coloured bars at $F$, the middle of
-    the front axle), the mower seen from above and heading up the page. $C$
-    is where the perpendicular to the front wheel through $F$ (dashed) meets
-    the line of the rear axle, at the distance $R = L/\tan\delta$ from $P$.
-    As the steering returns towards straight ahead, $C$ slides away to the
-    left; turning to the right, it would slide along the same line on the
-    other side.}
+  \caption{The centre of rotation $C$ for four steering angles $\delta$ of
+    the virtual front wheel (coloured bars at $F$, the middle of the front
+    axle), the mower heading up the page. $C$ is where the perpendicular to
+    the wheel through $F$ (dashed) meets the line of the rear axle, at $R =
+    L/\tan\delta$ from $P$. As $\delta \to 0$, $C$ slides away to the
+    left; in a right turn, it is on the other side.}
   \label{fig:icrslide}
 \end{figure}
 
@@ -938,7 +941,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
       \pic[draw, "$\delta_r$", angle radius=0.95cm, angle eccentricity=1.3]
         {angle=FRx--FR--FRw};
       \pic[draw, angle radius=1.5cm] {angle=AL--C--FL};
-      \node at ($(C)+(-90+40:0.62)$) {$\delta_\ell$};
+      \node at ($(C)+(-46:0.67)$) {$\delta_\ell$};
       \pic[draw, "$\delta_r$", angle radius=0.75cm, angle eccentricity=1.45]
         {angle=AR--C--FR};
       \fill (C) circle (0.025);
@@ -1063,7 +1066,7 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
   treated the same way with $T/2$ replaced by $-T/2$.
 \end{proof}
 
-\begin{example}{Full lock}{fulllock}
+\begin{example}[unbreakable]{Full lock}{fulllock}
   With $L = \SI{\cnum{mL}}{\metre}$ and $\delta_{\max} = \cnum{mdmax}°$,
   the \emph{minimum turning radius} of $P$ is
   \[
@@ -1174,7 +1177,8 @@ slightly different centres, and the angle $\delta$ of the bicycle model is
 no longer defined exactly. Two estimates are natural. Measuring both wheel
 angles and taking the mean of their cotangents gives $\cot\delta =
 (\cnum{lkc30} + \cnum{lkcout})/2 = \cnum{lkmean}$, so $\delta =
-\cnum{lkmeandelta}°$, between the two centres. Measuring the inner wheel
+\cnum{lkmeandelta}°$, a centre of rotation between those of
+the two wheels. Measuring the inner wheel
 alone and using both relations as if the steering were exact gives
 $\cot\delta = \cot 30° + T/(2L) = \cnum{lkc30} + \cnum{lkhalfKL} =
 \cnum{lkexact}$, so $\delta = \cnum{lkexactdelta}°$. The surest is to
@@ -1310,13 +1314,15 @@ $P$: each point of the mower moves on its own circle around $C$
 \begin{proposition}{Circles of the blades}{blades}
   In a left turn of radius $R$ ($C = (0, R)$ in the mower frame), the point
   $(a, b)$ of the mower moves on the circle of centre $C$ and radius
-  $\rho = \sqrt{a^2 + (R - b)^2}$, at $\rho/R$ times the speed of $P$. A
-  blade whose centre $U_i$ is at $(d, y_i)$, with $d > r$, sweeps the annulus
+  $\rho = \sqrt{a^2 + (R - b)^2}$, at $\rho/R$ times the speed of $P$. Let
+  the deck have $n$ blades. A blade whose centre $U_i$ is at $(d, y_i)$,
+  with $d > r$, sweeps the annulus
   between the radii $\rho_i - r$ and $\rho_i + r$ in a full turn, where
   $\rho_i = \sqrt{d^2 + (R - y_i)^2}$ (since $\rho_i \ge d > r$, the centre
-  of rotation is never under a blade). If, with the $\rho_i$ in increasing
-  order, neighbouring annuli overlap, that is $\rho_{j+1} - r \le \rho_j +
-  r$ for every $j$, the blades together sweep the annulus between
+  of rotation is never under a blade). If, with the blades numbered so that
+  $\rho_1 \le \dots \le \rho_n$,
+  neighbouring annuli overlap, that is $\rho_{j+1} - r \le \rho_j + r$ for
+  $j = 1, \dots, n - 1$, the blades together sweep the annulus between
   \[
     \rho_{\mathrm{in}} = \min_i \rho_i - r
     \quad\text{and}\quad
@@ -1327,7 +1333,7 @@ $P$: each point of the mower moves on its own circle around $C$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=2.1, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
     \def\R{\cnum{flRfour}}\def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
     \def\L{\cnum{mL}}\def\T{\cnum{mT}}
     % what both drawings share: the annulus, the circles of the blade
@@ -1381,9 +1387,9 @@ $P$: each point of the mower moves on its own circle around $C$
         radius=0.3];
       \draw (\L,-\T/2) ++(0.3,0) arc[start angle=0, end angle=\dr,
         radius=0.3];
-      \node[font=\footnotesize] at ($(\L,\T/2)+(\dl/2:0.44)$)
+      \node[font=\footnotesize] at ($(\L,\T/2)+(\dl/2:0.53)$)
         {$\delta_\ell$};
-      \node[font=\footnotesize] at ($(\L,-\T/2)+(\dr/2:0.44)$)
+      \node[font=\footnotesize] at ($(\L,-\T/2)+(\dr/2:0.53)$)
         {$\delta_r$};
       \fill (0,0) circle (0.02) node[below left] {$P$};
       \node at (-1.0,\R) {(a)};
@@ -1400,7 +1406,7 @@ $P$: each point of the mower moves on its own circle around $C$
       \draw[blue!60!black] (C) -- (\d,-\y);
       \draw[black!50, thin] (\d,\y) -- (\d+\r+0.02,\y)
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_1$};
-      \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y)
+      \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y-0.14)
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_2$};
       \node[blue!60!black, left] at ($(C)!0.5!(\d,-\y)$) {$\rho_2$};
       \node[left] at (0,\R/2) {$R$};
@@ -1408,25 +1414,12 @@ $P$: each point of the mower moves on its own circle around $C$
     \end{scope}
   \end{tikzpicture}
   \caption{The circles of the blades at full lock to the left, to scale,
-    with the mower at one moment of the turn, heading to the right, in its
-    own frame. $C$ is on the line of the rear axle (grey), straight above
-    $P$, and both blade centres are at $a = d$, so the segment that joins
-    them is parallel to the rear axle and to $CP$. It stays so during the
-    whole turn, since the mower turns as a rigid body about $C$ and $C$
-    stays on the line of its rear axle. (a) The mower in the turn: the
-    outline of the body (grey), the rear axle and its wheels, and the front
-    axle with the two front wheels, each perpendicular to its own line to
-    $C$ (dashed): the inner wheel turns by $\delta_\ell = \cnum{fldl}°$, the
-    outer one by $\delta_r = \cnum{fldr}°$ (Figure~\ref{fig:icr}). (b) The
-    blade centres $U_1$ and $U_2$, at $(d, \pm y_1)$ in the
-    mower frame, stay at the
-    distances $\rho_1$ (inner blade) and $\rho_2$ (outer blade) from $C$
-    and move on the blue circles; $\rho_1$ is the hypotenuse of the right
-    triangle with legs $d$ and $R - y_1$ (red). Each blade disc sweeps the
-    annulus $\rho_i \pm r$ about $C$; the two annuli overlap, and together
-    the blades sweep the annulus (green) between $\rho_{\mathrm{in}} =
-    \rho_1 - r$ (dashed) and $\rho_{\mathrm{out}} = \rho_2 + r$
-    (dotted).}
+    in the mower frame. (a) Each front wheel is perpendicular to its line
+    to $C$ (dashed). (b) $U_1$ and $U_2$ stay at the distances $\rho_1$
+    (red triangle, legs $d$ and $R - y_1$) and $\rho_2$ (blue) from $C$.
+    Each blade sweeps the annulus $\rho_i \pm r$; together they sweep the
+    green annulus from $\rho_{\mathrm{in}} = \rho_1 - r$ (dashed) to
+    $\rho_{\mathrm{out}} = \rho_2 + r$ (dotted).}
   \label{fig:bladecircles}
 \end{figure}
 
@@ -1468,7 +1461,7 @@ $P$: each point of the mower moves on its own circle around $C$
 
   \emph{All the blades.} The union of the annuli $A_i$ is the set of $X$
   with $|X - C|$ in the union of the intervals $[\rho_i - r, \rho_i + r]$.
-  Number the blades so that $\rho_1 \le \dots \le \rho_n$; then
+  With the blades numbered so that $\rho_1 \le \dots \le \rho_n$,
   $\min_i \rho_i - r = \rho_1 - r = \rho_{\mathrm{in}}$ and $\max_i \rho_i
   + r = \rho_n + r = \rho_{\mathrm{out}}$. Each interval lies in
   $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$. Conversely, let $t \in
@@ -1533,11 +1526,11 @@ is on the line of the rear axle, so $\rho_i \ge d > r$.
     $P$ of the rear axle follows the solid circle of radius
     $R = \SI{\cnum{flRtwo}}{\metre}$; the cut area is the annulus between
     $\rho_{\mathrm{in}} = \SI{\cnum{rhointwo}}{\metre}$ (dashed) and
-    $\rho_{\mathrm{out}} = \SI{\cnum{rhoouttwo}}{\metre}$ (dotted): beyond
-    $R + w/2 = \SI{\cnum{tcout}}{\metre}$ on the outside, and beyond
-    $R - w/2 = \SI{\cnum{tcin}}{\metre}$ on the inside, because the deck is
-    ahead
-    of the rear axle.}
+    $\rho_{\mathrm{out}} = \SI{\cnum{rhoouttwo}}{\metre}$ (dotted). Both edges
+    are farther from $C$ than those of a band of
+    width $w$ centred on the path of $P$, $R + w/2 =
+    \SI{\cnum{tcout}}{\metre}$ and $R - w/2 = \SI{\cnum{tcin}}{\metre}$,
+    because the deck is ahead of the rear axle.}
   \label{fig:turningcircle}
   \end{minipage}
 \end{figure}
@@ -1554,9 +1547,10 @@ The blades cut only inside their two discs, but it is simpler, and it will
 turn out to be necessary, to follow a slightly larger shape: the
 \emph{deck hull} $K$, the convex hull of the blade discs, which is the two
 discs and the two notches between them (Figure~\ref{fig:hull}, a). For two
-blades whose centres are $c = y_1 - y_2$ apart (\SI{\cnum{mc}}{\metre} for the
-default mower), it is a rectangle
-$c \times 2r$ with a half-disc of radius $r$ at each end, of area
+blades with centres $U_1 = (d, y_1)$ and $U_2 = (d, y_2)$, $c =
+y_1 - y_2$ apart (\SI{\cnum{mc}}{\metre} for the default mower), $K$ is
+the set of points within $r$ of the segment $[U_2, U_1]$: a rectangle $c
+\times 2r$ with a half-disc of radius $r$ at each end, of area
 $a_K = 2cr + \pi r^2$ (for the default mower, $2 \times \cnum{mc} \times
 \cnum{mr} + \pi \times \cnum{mr}^2 = \cnum{hlA} + \cnum{hlB} =
 \SI{\cnum{hlaK}}{\metre\squared}$). Since $K$ contains the blade discs,
@@ -1665,23 +1659,35 @@ explained at the end of the section.
   \end{tikzpicture}
   \caption{(a) The deck hull $K$ (dashed): the two blade discs (green)
     and the two notches (orange) at the front and back of their overlap,
-    its centre $d$ ahead of the middle $P$ of the rear axle (same scale and
-    position as (b)).
-    (b) A left turn about $C$ of radius $R = \SI{1}{\metre}$, tighter than
-    full lock to make the gap visible, the mower heading to the right; $P$
-    is the middle of the rear axle (thick), on the line of the rear axle
-    (dotted). The box on the right enlarges the front notch 9 times. The
-    circle of radius
-    $\rho = \SI{\cnum{hullrhotwo}}{\metre}$ crosses the discs in two arcs
-    (blue): the grass, moving backwards as seen from the mower (arrow),
-    crosses the front notch (red), meets arc~1, then a gap of
-    \SI{\cnum{hullgap}}{\centi\metre},
-    still in the notch (red), then arc~2, and last a short piece of the
-    back notch. The hull meets the circle in a single arc (blue and red). At
-    full
-    lock the gaps are much smaller (Figure~\ref{fig:gappoints}).}
+    its centre $d$ ahead of $P$. (b) A left turn about $C$ of radius $R =
+    \SI{1}{\metre}$ (dotted: the line of the rear axle), tighter than full
+    lock to make the gap visible; the box on the right enlarges the front
+    notch 9 times. The circle of radius $\rho = \SI{\cnum{hullrhotwo}}{\metre}$
+    crosses the discs in two arcs (blue), with a gap of
+    \SI{\cnum{hullgap}}{\centi\metre} in the notch (red) between them; it
+    meets $K$ in a single arc (blue and red). At full lock the gaps are much
+    smaller (Figure~\ref{fig:gappoints}).}
   \label{fig:hull}
 \end{figure}
+
+That $K$ is the set $V$ of the points within $r$ of the segment
+$[U_2, U_1]$ is checked in three steps.
+\begin{itemize}
+  \item $V$ is convex. Let $X$, $X'$ be within $r$ of the points $Z$, $Z'$
+    of the segment, and $\lambda \in [0, 1]$. The point $\lambda Z + (1 -
+    \lambda) Z'$ is on the segment, and
+    \[
+      \bigl|\lambda X + (1 - \lambda) X' - \lambda Z - (1 - \lambda)
+      Z'\bigr| \le \lambda |X - Z| + (1 - \lambda) |X' - Z'| \le r ,
+    \]
+    so $\lambda X + (1 - \lambda) X'$ is in $V$.
+  \item $V$ contains the two discs, and $K$ is the smallest convex set
+    that contains them, so $K \subset V$.
+  \item Conversely, a point of $V$ is $Z + \bm{z}$ with $Z = \lambda U_1 +
+    (1 - \lambda) U_2$ on the segment and $|\bm{z}| \le r$. Then $Z +
+    \bm{z} = \lambda (U_1 + \bm{z}) + (1 - \lambda)(U_2 + \bm{z})$, where
+    $U_1 + \bm{z}$ and $U_2 + \bm{z}$ are in the discs, so it is in $K$.
+\end{itemize}
 
 Here is the idea of Proposition~\ref{prop:weff} below. In a turn of constant
 curvature, every
@@ -1815,8 +1821,10 @@ not only on average.
     green), between the circles of radii $\rho_{\mathrm{in}}$ and
     $\rho_{\mathrm{out}}$ (dotted), of area $\frac12(\rho_{\mathrm{out}}^2 -
     \rho_{\mathrm{in}}^2)\,d\theta$, while $P$ travels $R\,d\theta$.
-    (b) Straight ahead, $K$ advances by $|ds|$: on a line $\eta =
-    \text{const}$, the new piece (dark green) has the length $|ds|$, so
+    (b) Straight ahead, $K$ advances by $|ds|$. In the coordinates
+    $(\xi, \eta)$, $\xi$ along the direction of travel and $\eta$ across
+    it, on a line $\eta = \text{const}$ the new piece (dark green) has the
+    length $|ds|$, so
     the new region (light green), across the width $w$, has the area
     $w\,|ds|$. Both for the default deck.}
   \label{fig:sliding}
@@ -1835,8 +1843,9 @@ not only on average.
     \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
       - \rho_{\mathrm{in}}^2}{2R}
   \]
-  with equality when $K$ has
-  not been over any of that area before. Straight ahead, the same holds
+  with equality when $K$ has not been over any of that area before and the
+  step is too short for $K$ to come back round to where it started.
+  Straight ahead, the same holds
   with $\weff(0) = w$.
 \end{proposition}
 
@@ -1851,8 +1860,10 @@ not only on average.
 
   Fix $\rho$. If $\rho < \rho_{\mathrm{in}}$ or $\rho >
   \rho_{\mathrm{out}}$, the circle of radius $\rho$ does not meet $K$.
-  Otherwise, by hypothesis, it meets $K$ in one arc, $\{\psi_0 \le \psi \le
-  \psi_1\}$ say, and after the rotation in $\{\psi_0 + d\theta \le \psi \le
+  Otherwise, by the two hypotheses, it meets $K$ in one arc (a single
+  point when $\rho = \rho_{\mathrm{in}}$ or $\rho_{\mathrm{out}}$),
+  $\{\psi_0 \le \psi \le \psi_1\}$ say, and after the rotation in $\{\psi_0 +
+  d\theta \le \psi \le
   \psi_1 + d\theta\}$. Since the rotation moves each point along its circle,
   the points of this
   circle that $K$ covers during the rotation form the arc $\{\psi_0 \le \psi
@@ -1909,11 +1920,10 @@ The two hypotheses of Proposition~\ref{prop:weff} follow from the shape
 of the deck.
 
 \begin{proposition}{The deck hull seen from the centre of rotation}{hullarc}
-  Let the blade centres be $U_1 = (d, y_1)$ and $U_2 = (d, y_2)$ in the
-  mower frame, with $y_2 < y_1$ (for more blades, the two outermost), and
-  suppose that $d > r$ and that neighbouring blade circles overlap, so that
-  $K$ is the set of points within $r$ of the segment $[U_2, U_1]$. In a
-  left turn of radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |CU_i|$
+  Let the deck have two blades, with centres $U_1 = (d, y_1)$ and $U_2 =
+  (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$, so that $K$ is
+  the set of points within $r$ of the segment $[U_2, U_1]$. In a left turn of
+  radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |CU_i|$
   as in Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
     \item the distances from $C$ to the points of $K$ fill the interval
@@ -1974,8 +1984,9 @@ of the deck.
     \fill (C) circle (0.025) node[left] {$C$};
     \fill (U1) circle (0.02) node[above right, inner sep=1pt] {$U_1$};
     \fill (U2) circle (0.02) node[right, inner sep=2pt] {$U_2$};
-    \fill[blue!70!black] ($(U1)+(\ain:\r)$) circle (0.025)
-      node[above left, inner sep=1pt] {$N_{\mathrm{in}}$};
+    \fill[blue!70!black] ($(U1)+(\ain:\r)$) circle (0.025);
+    \draw[blue!70!black, thin] ($(U1)+(\ain:\r)$) -- (\d+0.02,\y+\r+0.13)
+      node[right, inner sep=1pt] {$N_{\mathrm{in}}$};
     \fill[red!70!black] ($(U2)+(\aout:\r)$) circle (0.025)
       node[below right, inner sep=1pt] {$N_{\mathrm{out}}$};
     \fill (Y1) circle (0.025)
@@ -2110,35 +2121,53 @@ of the deck.
 
   \begin{itemize}
     \item About $U_1$: $C - U_1 = (-d, R - y_1)$ has a negative first
-      coordinate and a second one $\ge 0$, so $\alpha_1$ is between
-      $90°$ and $180°$: the point towards $C$, $N_{\mathrm{in}}$, is on the
-      half-circle
-      $b \ge y_1$ (the boundary goes from $\varphi = 180°$ to $0°$), and the
-      point opposite is not. So along that half-circle the distance
-      decreases down to $|CN_{\mathrm{in}}| = \rho_1 - r$, then increases.
-    \item About $U_2$: $U_2 - C = (d, y_2 - R)$ has a positive first
-      coordinate and a negative second one ($y_2 < y_1 \le R$), so the point
-      opposite $C$, $N_{\mathrm{out}}$, is on the half-circle $b \le y_2$ (the
-      boundary
-      goes from $\varphi = 0°$ to $-180°$), and the point towards $C$ is
-      not. So along that half-circle the distance increases up to
-      $|CN_{\mathrm{out}}| =
-      \rho_2 + r$, then decreases.
+      coordinate and a second one $\ge 0$, so $\alpha_1 \in (90°, 180°]$.
+      The boundary follows the half-circle $b \ge y_1$, that is $\varphi
+      \in [0°, 180°]$, from $\varphi = 180°$ down to $0°$. From $180°$ down
+      to $\alpha_1$, $\varphi$ decreases inside $[\alpha_1, \alpha_1 +
+      180°]$, where the distance increases with $\varphi$: so the distance
+      decreases, down to its value at the point towards $C$, which we call
+      $N_{\mathrm{in}}$: $|CN_{\mathrm{in}}| = \rho_1 - r$. From $\alpha_1$
+      down to $0°$, $\varphi$ decreases inside $[\alpha_1 - 180°,
+      \alpha_1]$, which is $[\alpha_1 + 180°, \alpha_1 + 360°]$ less a full
+      turn, where the distance decreases with $\varphi$: so the distance
+      increases.
+    \item About $U_2$: $C - U_2 = (-d, R - y_2)$ has a negative first
+      coordinate and a positive second one ($y_2 < y_1 \le R$), so
+      $\alpha_2 \in (90°, 180°)$. The boundary follows the half-circle $b
+      \le y_2$, that is $\varphi \in [-180°, 0°]$, from $\varphi = 0°$ down
+      to $-180°$. From $0°$ down to $\alpha_2 - 180°$, $\varphi$ decreases
+      inside $[\alpha_2 - 180°, \alpha_2]$, where, as above, the distance
+      decreases with $\varphi$: so the distance increases, up to its value
+      at the point opposite $C$, which we call $N_{\mathrm{out}}$:
+      $|CN_{\mathrm{out}}| = \rho_2 + r$. From $\alpha_2 - 180°$ down to
+      $-180°$, $\varphi$ decreases inside $[\alpha_2 - 360°, \alpha_2 -
+      180°]$, which is $[\alpha_2, \alpha_2 + 180°]$ less a full turn, where
+      the distance increases with $\varphi$: so the distance decreases.
   \end{itemize}
   Going round, the distance thus decreases from $N_{\mathrm{out}}$ to
-  $N_{\mathrm{in}}$ (outer
-  half-circle, back side, inner half-circle) and increases from
-  $N_{\mathrm{in}}$ to
-  $N_{\mathrm{out}}$ (inner half-circle, front side, outer half-circle). Its
-  smallest
-  value is $\rho_1 - r$ and its largest $\rho_2 + r$ on the boundary, and,
-  being continuous along the boundary, it takes every value in between. For
-  a point $X$ of $K$ inside it, the half-line from $C$ through $X$ meets
-  the convex compact set $K$ in a segment $[X^-, X^+]$ with $X^\pm$ on the
-  boundary, and $C \notin K$ (every point of $K$ is within $r$ of a blade
-  centre, and $|CU_i| \ge d > r$), so $X$ lies between $X^-$ and $X^+$ on
-  the half-line and $\rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 +
-  r$. This is~(i).
+  $N_{\mathrm{in}}$ (outer half-circle, back side, inner half-circle) and
+  increases from $N_{\mathrm{in}}$ to $N_{\mathrm{out}}$ (inner
+  half-circle, front side, outer half-circle). On the boundary, its
+  smallest value is $\rho_1 - r$ and its largest $\rho_2 + r$, and, being
+  continuous along the boundary, it takes every value in between.
+
+  Now let $X$ be any point of $K$. First, $C \notin K$: every point of
+  $K$ is within $r$ of a point of the segment $[U_2, U_1]$, and every
+  point of the segment, of first coordinate $d$, is at least $d > r$ from
+  $C$, of first coordinate $0$. The half-line from $C$ through $X$ meets
+  the convex compact set $K$ in a segment $[X^-, X^+]$, $X^-$ being the
+  end nearer to $C$. Since $C \notin K$, the points of the half-line just
+  before $X^-$ and just after $X^+$ are outside $K$, so $X^-$ and $X^+$
+  are on the boundary of $K$. The distance to $C$ grows along the
+  half-line, so
+  \[
+    \rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 + r .
+  \]
+  The distances from $C$ to the points of $K$ thus fill $[\rho_1 - r,
+  \rho_2 + r]$. Finally, $\rho_1 < \rho_2$, since $0 \le R - y_1 < R -
+  y_2$, so $\rho_1 - r = \min_i \rho_i - r = \rho_{\mathrm{in}}$ and
+  $\rho_2 + r = \max_i \rho_i + r = \rho_{\mathrm{out}}$. This is~(i).
 
   For (ii), let $\Gamma$ be the circle of radius $\rho$ about $C$, with
   $\rho_1 - r < \rho < \rho_2 + r$.
@@ -2172,10 +2201,12 @@ of the deck.
 \end{proof}
 
 The default mower meets these hypotheses in all its turns, left and
-right: $d = \SI{\cnum{md}}{\metre} > r$, $c = \SI{\cnum{mc}}{\metre} < 2r$
-and $R \ge \Rmin = \SI{\cnum{flRtwo}}{\metre} \ge y_1 = -y_2 =
-\SI{\cnum{my}}{\metre}$. The tests of the code check (ii) on circles about
-$C$.
+right: $d = \SI{\cnum{md}}{\metre} > r$ and $R \ge \Rmin =
+\SI{\cnum{flRtwo}}{\metre} \ge y_1 = -y_2 = \SI{\cnum{my}}{\metre}$. The
+tests of the code check (ii) on circles about $C$. A deck with more blades,
+all centred on the segment $[U_2, U_1]$, has the same hull $K$, so the
+proposition holds for it unchanged, with $U_1$ and $U_2$ the two outermost
+centres.
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
   For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and
@@ -2187,8 +2218,9 @@ $C$.
 
 \begin{proof}
   \emph{Left turns.} Let $0 < \kappa \le 1/y_1$, so that $R = 1/\kappa \ge
-  y_1$. By Proposition~\ref{prop:hullarc}, $\rho_{\mathrm{in}} = \rho_1 -
-  r$ and $\rho_{\mathrm{out}} = \rho_2 + r$ with $\rho_1 = \sqrt{d^2 + (R -
+  y_1$. By Proposition~\ref{prop:hullarc}, the hypotheses of
+  Proposition~\ref{prop:weff} hold, and $\rho_{\mathrm{in}} = \rho_1 - r$
+  and $\rho_{\mathrm{out}} = \rho_2 + r$, with $\rho_1 = \sqrt{d^2 + (R -
   y_1)^2}$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$. Since $\rho_2^2 -
   \rho_1^2 = (R + y_1)^2 - (R - y_1)^2 = 4Ry_1$, Proposition~\ref{prop:weff}
   gives
@@ -2214,12 +2246,22 @@ $C$.
   \weff(-\kappa) = f(-\kappa) = f(\kappa)$. Hence $\weff = f$ on $[-1/y_1,
   1/y_1]$: $\weff(\kappa)$ depends only on $|\kappa|$.
 
-  \emph{$f$ is convex.} Each root in $f(u)$ is the norm of $a + bu$, with
-  $a = (0, 1)$ and $b = (d, \mp y_1)$. For $\lambda \in [0, 1]$, $a +
-  b(\lambda u + (1 - \lambda)u') = \lambda(a + bu) + (1 - \lambda)(a +
-  bu')$, so by the triangle inequality $|a + b(\lambda u + (1 -
-  \lambda)u')| \le \lambda|a + bu| + (1 - \lambda)|a + bu'|$: each root is
-  convex, and so is their sum plus a constant, $f$.
+  \emph{$f$ is convex.} Each root in $f(u)$ is the norm of the vector
+  $(du, 1 \mp y_1u) = \bm{g} + u\,\bm{h}$, with $\bm{g} = (0, 1)$ and
+  $\bm{h} = (d, \mp y_1)$. For $u$, $u'$ in $[-1/y_1, 1/y_1]$ and $\lambda
+  \in [0, 1]$,
+  \[
+    \bm{g} + \bigl(\lambda u + (1 - \lambda)u'\bigr)\bm{h}
+    = \lambda(\bm{g} + u\,\bm{h}) + (1 - \lambda)(\bm{g} + u'\,\bm{h}),
+  \]
+  so, by the triangle inequality,
+  \[
+    \bigl|\bm{g} + \bigl(\lambda u + (1 - \lambda)u'\bigr)\bm{h}\bigr|
+    \le \lambda\,|\bm{g} + u\,\bm{h}| + (1 - \lambda)\,|\bm{g} +
+    u'\,\bm{h}| :
+  \]
+  each root is a convex function of $u$, and so is $f$, a constant plus
+  $r > 0$ times their sum.
 
   \emph{Growth.} Let $0 \le u < u' \le 1/y_1$. Then $u$ lies between $-u'$
   and $u'$, and a convex function on a segment is at most the larger of
@@ -2231,8 +2273,9 @@ $C$.
 \end{proof}
 
 \begin{example}{Effective width at full lock}{weffnum}
-  By Proposition~\ref{prop:weff}, with the radii of Example~\ref{ex:uncut}
-  (those of $K$, by Proposition~\ref{prop:hullarc}~(i)):
+  By Proposition~\ref{prop:weff}, whose hypotheses hold by
+  Proposition~\ref{prop:hullarc}, with the radii $\rho_{\mathrm{in}}$ and
+  $\rho_{\mathrm{out}}$ of Example~\ref{ex:uncut}:
   \[
     \weff(\kmax) = \frac{\cnum{rhoout}^2 - \cnum{rhoin}^2}{2 \times
       \cnum{flRfour}}
@@ -2250,13 +2293,13 @@ $C$.
   \includegraphics[width=\textwidth]{figures/effective_width}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.5\textwidth}
-  \caption{Area swept by the blades per metre driven by the middle of the
-    rear axle, as a function of the curvature, for the default mower. It
-    grows from $w = \SI{\cnum{mw}}{\metre}$ (straight) to
-    \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
-    \SI{\cnum{flkthree}}{\per\metre}$): in a turn, the deck is
-    ahead of the rear axle, so the middle of the band it sweeps is farther
-    from $C$ than $P$ is, and moves faster.}
+  \caption{Area swept per metre driven by $P$, as a function of the
+    curvature, for the default mower: from $w = \SI{\cnum{mw}}{\metre}$
+    (straight) to \SI{\cnum{weff}}{\metre} at full lock ($\kmax =
+    \SI{\cnum{flkthree}}{\per\metre}$). In a turn, the band swept, from
+    $\rho_{\mathrm{in}}$ to $\rho_{\mathrm{out}}$, is narrower than $w$,
+    but its middle is farther from $C$ than $P$ is and moves faster; the
+    second effect wins.}
   \label{fig:weff}
   \end{minipage}
 \end{figure}
@@ -2305,14 +2348,15 @@ grass lies in the notch, under $K$, from the moment the blades are engaged:
 it is already counted in the area $a_K$ under the deck, and the count per
 metre of Proposition~\ref{prop:weff} holds at every instant. This is exactly
 what the bound of Theorem~\ref{thm:lowerbound} needs: it adds one $a_K$ per
-engagement of the blades and at most $w_{\max}$ per metre driven, and with
+engagement of the blades and at most
+$\weff(\kmax)$ per metre driven (Proposition~\ref{prop:weffgrows}), and with
 the discs the second term could be exceeded.
 
 How much grass would the excess be? It depends on which circles have a gap, and
-the answer is short. Turn to the left, call $U_1$ the centre of the inner blade
-(the one on the side of $C$) and $U_2$ the centre of the outer one, $I$ the
-front
-corner of the notch, where the edges of the two discs cross, and $G$ the point
+the answer is short. In a left turn, $U_1$ is the centre of the inner
+blade (the one on the side of $C$) and $U_2$ that of the outer one. Call
+$I$ the front corner of the notch, where the edges of the two discs cross, and
+$G$ the point
 of the inner disc farthest from $C$; it lies on the line from $C$ through $U_1$,
 at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 (Figure~\ref{fig:gappoints}).
@@ -2320,8 +2364,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
-    % (a) the deck at full lock to the left, 3 cm per metre
-    \begin{scope}[scale=3]
+    % (a) the deck at full lock to the left, 3.6 cm per metre
+    \begin{scope}[scale=3.6]
       \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\R{\cnum{flRfour}}
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
@@ -2341,8 +2385,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         node[pos=0.45, right, blue!70!black] {$\rho_1 + r$};
       \node at (0.45,-0.68) {(a)};
     \end{scope}
-    % (b) zoom on the corner I: 1.2 cm per real centimetre, origin at I
-    \begin{scope}[shift={(5.4,-0.6)}, x=1.2cm, y=1.2cm]
+    % (b) zoom on the corner I: 1.44 cm per real centimetre, origin at I
+    \begin{scope}[shift={(6.4,-0.8)}, x=1.44cm, y=1.44cm]
       \coordinate (C) at (-63.529,143.01);
       \coordinate (U) at (-8.529,23.5);
       \coordinate (L) at (-8.529,-23.5);
@@ -2396,20 +2440,21 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         node[midway, below] {\SI{1}{\centi\metre}};
       \node at (1,-2.35) {(b)};
     \end{scope}
-    \draw[red!75!black] (b1) -- (5.4-1.8,-0.6+2.4) (b2) -- (5.4-1.8,-0.6-1.8);
+    \draw[red!75!black] (b1) -- (6.4-2.16,-0.8+2.88)
+      (b2) -- (6.4-2.16,-0.8-2.16);
   \end{tikzpicture}
-  \caption{The points of Proposition~\ref{prop:discgaps}, at full lock to the
-    left. (a) $U_1$, $U_2$, and $G$ on the line from $C$ through $U_1$
-    (blue), at the distance $\rho_1 + r$ (grey arc). (b) The red box of
-    (a), enlarged 40 times; darker green: the overlap of the discs. $G$ is
-    \SI{\cnum{gGI}}{\centi\metre} in front of $I$, outside the outer disc.
-    The circles about $C$ through $I$ (dashed) and $G$ (dotted) are
-    \SI{\cnum{gband}}{\milli\metre} apart; each circle between them has a
-    gap in the red sliver, \SI{\cnum{glong}}{\centi\metre} long.}
+  \caption{The points of Proposition~\ref{prop:discgaps} at full lock to
+    the left. (a) $G$ on the line from $C$ through $U_1$ (blue), at the
+    distance $\rho_1 + r$ (grey arc). (b) The red box of (a), enlarged 40
+    times (darker green: the overlap). $G$ is \SI{\cnum{gGI}}{\centi\metre}
+    in front of $I$, outside the outer disc. Each circle between those
+    through $I$ (dashed) and $G$ (dotted), \SI{\cnum{gband}}{\milli\metre}
+    apart, has a gap in the red sliver, at most
+    \SI{\cnum{glong}}{\centi\metre} long.}
   \label{fig:gappoints}
 \end{figure}
 
-\begin{proposition}{Which circles have a gap}{discgaps}
+\begin{proposition}[unbreakable]{Which circles have a gap}{discgaps}
   In the mower frame (Definition~\ref{def:pose}), let the blade centres
   be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
   mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
@@ -2477,14 +2522,14 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
         \node[right] at (\d+0.045,0.13) {$r$};
         \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
-        \fill (\d,0) circle (0.003) node[below left] {$H$};
+        \fill (\d,0) circle (0.003) node[left] {$H$};
         \fill (\d+\s,0) circle (0.003);
         \draw (\d+\s,0) -- (0.72,-0.025) node[right] {$I$};
         \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
         \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
           node[above, inner sep=1pt] {$G$};
         \fill[violet] (\cnum{gGxthree},\cnum{gGythree}) circle (0.004);
-        \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.52,-0.03)
+        \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.53,-0.06)
         node[left] {$G$};
         \node at (0.66,0.255) {inner disc};
         \node at (0.53,-0.085) {outer disc};
@@ -2657,14 +2702,17 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \end{figure}
 
   The circle meets the inner disc when $\rho_1 - r \le \rho \le \rho_1 + r$,
-  and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with
-  $\rho_2 = |CU_2| > \rho_1$: it meets both when
+  and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with $\rho_2 =
+  |CU_2| > \rho_1$ (since $\rho_2^2 - \rho_1^2 = (R +
+  y_1)^2 - (R - y_1)^2 = 4Ry_1 > 0$): it meets both when
   $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
   discs, so it is convex, hence in
   one piece, and closed and bounded. The distance to $C$ is continuous, so
   on the overlap it takes all the values of an interval $[m, M]$, and the
-  circle meets the overlap when $m \le \rho \le M$. The circles with a gap
-  are thus those with $\rho_2 - r \le \rho < m$, which pass the overlap on
+  circle meets the overlap when $m \le \rho \le M$. The overlap
+  lies in both discs, so $\rho_2 - r \le m$ and $M \le \rho_1 + r$. The
+  circles with a gap are thus those with $\rho_2 - r \le \rho < m$, which pass
+  the overlap on
   the side of $C$, through the back notch, and those with
   $M < \rho \le \rho_1 + r$, which pass it on the far side, through the
   front notch (Figure~\ref{fig:gapbands}).
@@ -2744,8 +2792,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   \emph{It is on the edge of the overlap.} Take any point $Q$ of the
   overlap that is not on its edge, and follow the half-line from $C$
-  through $Q$. Just past $Q$ it is still in the overlap, and further on it
-  leaves the overlap at a point $Q'$ of the edge. Since $Q'$ is past $Q$
+  through $Q$. Just past $Q$ it is still in the overlap, and, the overlap being
+  bounded, further on it leaves the overlap at a point $Q'$ of the edge. Since
+  $Q'$ is past $Q$
   on a half-line from $C$, $|CQ'| > |CQ|$: $Q$ is not the farthest point
   (Figure~\ref{fig:edgemax}).
 
@@ -2812,28 +2861,29 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw (U) -- (F);
     \draw (U) ++(-22.38:0.25) arc[start angle=-22.38, end angle=42.62,
       radius=0.25];
-    \node at (10.12:0.42) {$\varphi$};
+    \node at (10.12:0.42) {$\gamma$};
     \fill (C) circle (0.05) node[above] {$C$};
     \fill (U) circle (0.04) node[left] {$U_1$};
-    \fill (N) circle (0.045) node[above left=-1pt] {$N$};
+    \fill (N) circle (0.045) node[left=2pt] {$N_{\mathrm{in}}$};
     \fill[blue!70!black] (F) circle (0.06) node[right] {$G$};
     \fill (X) circle (0.045) node[above right=-1pt] {$X_1$};
     \fill (X') circle (0.045) node[below left=-1pt] {$X_2$};
     \fill (0.469,-0.193) circle (0.04);
-    \node[below=1pt] at (0.469,-0.193) {$H_\perp$};
+    \node[below left=0pt] at (0.469,-0.193) {$H_\perp$};
     \fill[violet!80!black] (A) circle (0.06);
     \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
       font=\footnotesize] {largest on the arc};
   \end{tikzpicture}
   \caption{The distance from $C$ round a circle of centre $U_1$. It is
     largest at $G$, on the line from $C$ through $U_1$ (dotted), smallest at
-    the opposite point $N$, and in between it only depends on the angle
-    $\varphi$ between $U_1G$ and $U_1X_1$: $X_1$ and its mirror image $X_2$
+    the opposite point $N_{\mathrm{in}}$, and in between it only depends on the
+    angle
+    $\gamma$ between $U_1G$ and $U_1X_1$: $X_1$ and its mirror image $X_2$
     are at
     the same distance from $C$ (dashed circle about $C$). The right
     triangle $U_1H_\perp X_1$ (red) has the sides $|U_1H_\perp| =
-    r|\cos\varphi|$ and
-    $|H_\perp X_1| = r\sin\varphi$. On an arc that
+    r|\cos\gamma|$ and
+    $|H_\perp X_1| = r\sin\gamma$. On an arc that
     does not contain $G$ (violet), the distance is largest at the end on
     the side of $G$.}
   \label{fig:distcircle}
@@ -2841,7 +2891,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   \emph{Round a circle, the distance to $C$ only depends on the angle from
   the farthest point.} Take a point $X_1$ on the edge of the inner disc
-  (Figure~\ref{fig:distcircle}), and let $\varphi \in [0, \pi]$ be the
+  (Figure~\ref{fig:distcircle}), and let $\gamma \in [0, \pi]$ be the
   angle at $U_1$ between $U_1G$ and $U_1X_1$; recall $|CU_1| = \rho_1$ and
   $|U_1X_1| = r$. Let $H_\perp$ be the foot of the perpendicular from $X_1$ to
   the
@@ -2849,45 +2899,49 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   r$, the
   two other sides are
   \[
-    |U_1H_\perp| = r\,|\cos\varphi| , \qquad |H_\perp X_1| = r\sin\varphi
+    |U_1H_\perp| = r\,|\cos\gamma| , \qquad |H_\perp X_1| = r\sin\gamma
   \]
-  ($\sin\varphi \ge 0$ on $[0, \pi]$). Seen from $C$, $H_\perp$ is beyond $U_1$
-  when $\varphi < \pi/2$, and between $C$ and $U_1$ when $\varphi > \pi/2$;
+  ($\sin\gamma \ge 0$ on $[0, \pi]$). Seen from $C$, $H_\perp$ is beyond $U_1$
+  when $\gamma < \pi/2$, and between $C$ and $U_1$ when $\gamma > \pi/2$;
   in both cases
   \[
-    |CH_\perp| = \rho_1 + r\cos\varphi ,
+    |CH_\perp| = \rho_1 + r\cos\gamma ,
   \]
   which is positive since $\rho_1 > r$. The triangle $CH_\perp X_1$ is
   right-angled
   at $H_\perp$, so by Pythagoras
   \begin{align*}
     |CX_1|^2 &= |CH_\perp|^2 + |H_\perp X_1|^2
-            = (\rho_1 + r\cos\varphi)^2 + (r\sin\varphi)^2 \\
-           &= \rho_1^2 + 2\rho_1 r\cos\varphi + r^2\cos^2\varphi
-              + r^2\sin^2\varphi \\
-           &= \rho_1^2 + 2\rho_1 r\cos\varphi
-              + r^2(\cos^2\varphi + \sin^2\varphi) \\
-           &= \rho_1^2 + r^2 + 2\rho_1 r\cos\varphi .
+            = (\rho_1 + r\cos\gamma)^2 + (r\sin\gamma)^2 \\
+           &= \rho_1^2 + 2\rho_1 r\cos\gamma + r^2\cos^2\gamma
+              + r^2\sin^2\gamma \\
+           &= \rho_1^2 + 2\rho_1 r\cos\gamma
+              + r^2(\cos^2\gamma + \sin^2\gamma) \\
+           &= \rho_1^2 + r^2 + 2\rho_1 r\cos\gamma .
   \end{align*}
-  The only thing that varies with $X_1$ is $\cos\varphi$, and $\cos$
+  The only thing that varies with $X_1$ is $\cos\gamma$, and $\cos$
   decreases on $[0, \pi]$, from $1$ to $-1$. So $|CX_1|$ is largest at $G$,
-  where $\varphi = 0$:
+  where $\gamma = 0$:
   \[
     |CG|^2 = \rho_1^2 + 2\rho_1 r + r^2 = (\rho_1 + r)^2 ,
   \]
-  it decreases as $X_1$ moves away from $G$, that is, as $\varphi$ grows,
+  it decreases as $X_1$ moves away from $G$, that is, as $\gamma$ grows,
   the same way on both sides (a point and its mirror image in the line
-  $CG$ have the same $\varphi$), and it is smallest at the point $N$
-  opposite $G$, where $\varphi = \pi$:
+  $CG$ have the same $\gamma$), and it is smallest at the point
+  $N_{\mathrm{in}}$ opposite $G$ (the
+  point of Proposition~\ref{prop:hullarc}), where $\gamma = \pi$:
   \[
-    |CN|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
+    |CN_{\mathrm{in}}|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
   \]
   So on an arc of this circle, the distance to $C$ is largest at the point
-  of the arc with the smallest $\varphi$, that is, the nearest to $G$: at
+  of the arc with the smallest $\gamma$, that is, the nearest to $G$: at
   $G$ itself if the arc contains $G$, and otherwise at the end of the arc
-  on the side of $G$. The same holds round
-  the outer disc, with its own farthest point $G_2$, on the line from $C$
-  through $U_2$, beyond $U_2$.
+  on the side of $G$. The formula for $|CX_1|^2$ is the one of the proof of
+  Proposition~\ref{prop:hullarc}, with the angle now measured from $G$:
+  the direction of $G$ from $U_1$ is $\alpha_1 + 180°$, so there
+  $\cos(\alpha_1 - \varphi) = -\cos\gamma$. The same holds round the outer
+  disc, with its own farthest point $G_2 = U_2 + r\,(U_2 - C)/\rho_2$, on
+  the line from $C$ through $U_2$, beyond $U_2$.
 
 \begin{figure}[H]
   \centering
@@ -2975,8 +3029,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \item the orange arc, the upper part of the circle of the outer disc.
   \end{itemize}
 
-  The farthest point $G_2$ of the outer disc is below $U_2$, so not on the
-  orange arc: on the orange arc the distance is largest at $I$ or $I'$,
+  The farthest point $G_2$ of the outer disc is below $U_2$, since $U_2 -
+  C = (d, -y_1 - R)$ has a negative second coordinate, so it is not on the
+  orange arc, which is above $U_2$ (its points have $b \ge 0 > -y_1$): on the
+  orange arc the distance is largest at $I$ or $I'$,
   which are also on the blue arc. So $M$ is the largest distance to $C$
   on the blue arc alone. Two cases:
   \begin{itemize}
@@ -3011,8 +3067,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[black!50] (-2.5,0) -- (1.3,0);
     \draw (P) -- (C);
     \draw[thick, blue!70!black] (C) -- (I') node[pos=0.42, sloped,
-      below, font=\footnotesize] {$|CI'|$};
-    \draw[thick, red!70!black] (C) -- (I) node[pos=0.5, sloped, above,
+      below=2pt, font=\footnotesize] {$|CI'|$};
+    \draw[thick, red!70!black] (C) -- (I) node[pos=0.24, sloped, above,
       font=\footnotesize] {$|CI|$};
     \draw (P) ++(0.18,0) -- ++(0,0.18) -- ++(-0.18,0);
     \fill (C) circle (0.05) node[above] {$C$};
@@ -3065,20 +3121,20 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
       \draw (\d,0.010) -- (\d+0.010,0.010) -- (\d+0.010,0);
     \end{scope}
-    % the horizontal from U, and the angles alpha (to I), beta (to F)
+    % the horizontal from U, and the angles chi_I (to I), chi_G (to G)
     \draw[densely dotted] (\d,\y) -- (0.74,\y);
     \draw (\d,\y) ++(0:0.05) arc[start angle=0, end angle=-70.05,
       radius=0.05];
-    \node at ($(\d,\y)+(-35:0.065)$) {$\alpha$};
+    \node at ($(\d,\y)+(-35:0.065)$) {$\chi_I$};
     \draw[red!70!black] (\d,\y) ++(0:0.10) arc[start angle=0,
       end angle=-65.29, radius=0.10];
-    \node[red!70!black] at ($(\d,\y)+(-20:0.115)$) {$\beta$};
+    \node[red!70!black] at ($(\d,\y)+(-20:0.115)$) {$\chi_G$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y_1$};
     \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
     \node[right] at (\d+0.045,0.13) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
-    \fill (\d,0) circle (0.003) node[below left] {$H$};
+    \fill (\d,0) circle (0.003) node[above left] {$H$};
     \fill (\d+\s,0) circle (0.003);
     \fill (\d-\s,0) circle (0.003) node[below left=-1pt] {$I'$};
     \draw (\d+\s,0) -- (0.70,-0.035) node[right] {$I$};
@@ -3089,7 +3145,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.54,-0.055)
     node[left] {$G$};
     \node at (0.66,0.255) {inner disc};
-    \node at (0.66,-0.085) {outer disc};
+    \node at (0.5,-0.09) {outer disc};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
@@ -3100,11 +3156,11 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     $U_1$,
     $G$ lies in the direction away from $C$. At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
-    $\beta$
-    below the horizontal (dotted), smaller than the angle $\alpha$ of the
+    $\chi_G$
+    below the horizontal (dotted), smaller than the angle $\chi_I$ of the
     dashed line from $U_1$ through $I$, and $G$ falls in front of $I$, off
     the blue arc, outside the outer disc. In a gentle turn
-    ($R = \SI{3}{\metre}$, violet) the angle is larger than $\alpha$, and
+    ($R = \SI{3}{\metre}$, violet) the angle is larger than $\chi_I$, and
     $G$ falls on the blue arc, inside the outer disc.}
   \label{fig:fzoom}
   \end{minipage}
@@ -3112,48 +3168,48 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   Look at the circle of the inner disc from its centre $U_1$, and measure
   each direction by its angle below the horizontal, forward
-  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\varphi \in
+  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\chi \in
   [0, 90^\circ]$ is
-  $X = U_1 + r(\cos\varphi, -\sin\varphi) = (d + r\cos\varphi, y_1 -
-  r\sin\varphi)$. It is in the outer disc when $|X - U_2| \le r$, with
-  $X - U_2 = (r\cos\varphi, 2y_1 - r\sin\varphi)$:
+  $X = U_1 + r(\cos\chi, -\sin\chi) = (d + r\cos\chi, y_1 -
+  r\sin\chi)$. It is in the outer disc when $|X - U_2| \le r$, with
+  $X - U_2 = (r\cos\chi, 2y_1 - r\sin\chi)$:
   \[
-    |X - U_2|^2 = r^2\cos^2\varphi + 4y_1^2 - 4y_1r\sin\varphi
-      + r^2\sin^2\varphi = r^2 + 4y_1^2 - 4y_1r\sin\varphi .
+    |X - U_2|^2 = r^2\cos^2\chi + 4y_1^2 - 4y_1r\sin\chi
+      + r^2\sin^2\chi = r^2 + 4y_1^2 - 4y_1r\sin\chi .
   \]
-  This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\varphi$, that is,
-  dividing by $4y_1r > 0$, when $\sin\varphi \ge y_1/r$. Turning down from
+  This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\chi$, that is,
+  dividing by $4y_1r > 0$, when $\sin\chi \ge y_1/r$. Turning down from
   the horizontal (angle $0$, the front point of the circle) to the
-  vertical (angle $90^\circ$, its lowest point), $\sin\varphi$ increases,
+  vertical (angle $90^\circ$, its lowest point), $\sin\chi$ increases,
   so the direction meets first the points outside the outer disc
-  ($\sin\varphi < y_1/r$), then the corner $I$ ($\sin\varphi = y_1/r$), then
-  the blue arc ($\sin\varphi > y_1/r$).
+  ($\sin\chi < y_1/r$), then the corner $I$ ($\sin\chi = y_1/r$), then
+  the blue arc ($\sin\chi > y_1/r$).
   \begin{itemize}
     \item The corner $I$: in the right triangle $U_1HI$, going from $U_1$ to
       $I$ drops by $y_1$ over the forward distance $\sigma$, so $I$ is at the
-      angle $\alpha$ with $\tan\alpha = y_1/\sigma$ (and $\sin\alpha = y_1/r$,
+      angle $\chi_I$ with $\tan\chi_I = y_1/\sigma$ (and $\sin\chi_I = y_1/r$,
       the hypotenuse being $r$).
     \item The point $G$ is in the direction of
       $\overrightarrow{CU_1} = (d, -(R - y_1))$, which drops by $R - y_1$ over
-      the forward distance $d > 0$, so $G$ is at the angle $\beta$ with
-      $\tan\beta = (R - y_1)/d$, between $0$ and $90^\circ$.
+      the forward distance $d > 0$, so $G$ is at the angle $\chi_G$ with
+      $\tan\chi_G = (R - y_1)/d$, between $0$ and $90^\circ$.
   \end{itemize}
-  So $G$ is on the blue arc when $\beta \ge \alpha$, and before $I$, off
-  the blue arc and outside the outer disc, when $\beta < \alpha$, that is,
+  So $G$ is on the blue arc when $\chi_G \ge \chi_I$, and before $I$, off
+  the blue arc and outside the outer disc, when $\chi_G < \chi_I$, that is,
   since $\tan$ increases,
   \[
     \frac{R - y_1}{d} < \frac{y_1}{\sigma}
     \iff R < y_1 + \frac{d\,y_1}{\sigma} .
   \]
   The bound $R^* = y_1 + d\,y_1/\sigma$ has a simple picture
-  (Figure~\ref{fig:rstar}). The limit case $\beta = \alpha$ is when $C$,
+  (Figure~\ref{fig:rstar}). The limit case $\chi_G = \chi_I$ is when $C$,
   $U_1$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
   line through $I$ and $U_1$ crosses the line of the rear axle.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.75, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.78, >=Stealth, font=\small]
     \coordinate (P) at (0,0);
     \coordinate (U) at (2,0.8);
     \coordinate (I) at (2.6,0);
@@ -3171,10 +3227,11 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
     \draw (U) -- (2,0) -- (I);
     \node[left, font=\footnotesize] at (2,0.4) {$y_1$};
-    \node[below, font=\footnotesize] at (2.3,0) {$\sigma$};
+    \node[above, font=\footnotesize, inner sep=1pt] at (2.2,0) {$\sigma$};
     \fill (P) circle (0.04) node[below left] {$P$};
-    \fill (U) circle (0.04) node[left=1pt] {$U_1$};
-    \fill (I) circle (0.045) node[below right=-1pt] {$I$};
+    \fill (U) circle (0.04) node[right=2pt] {$U_1$};
+    \fill (I) circle (0.045);
+    \draw[thin] (I) -- (3.1,-0.15) node[right, inner sep=1pt] {$I$};
     \draw[fill=white] (R*) circle (0.06) node[left] {$R^*$};
     \fill[red!70!black] (0,2.6) circle (0.06) node[left] {$C$};
     \fill[violet] (0,4.6) circle (0.06) node[left] {$C$};
@@ -3215,30 +3272,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   gap at the front, and $C$ above it none.
 \end{proof}
 
-The back notch, between the two discs behind their overlap, works the same
-way, with nearest points in place of farthest ones: by the argument of
-Proposition~\ref{prop:discgaps}, the circles about $C$ have gaps there
-exactly when the point $N_2$ of the outer disc nearest to $C$ lies outside
-the inner disc. That point is $N_2 = U_2 + r\,(C - U_2)/\rho_2$, with $C -
-U_2 = (-d, R + y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, so its second
-coordinate is $-y_1 + r(R + y_1)/\rho_2$. The points of the edge of the outer
-disc on the side $b \ge 0$ (in the mower frame) of the line through $I'$
-and $I$ are in the
-inner disc (they are at most as far from $U_1$ as from $U_2$, the mirror
-image of $U_1$ in that line), and the others are not; so $N_2$ is in the
-inner disc exactly when
-\begin{align*}
-  r(R + y_1) \ge y_1\,\rho_2
-  &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
-  &\iff \sigma^2 (R + y_1)^2 \ge y_1^2 d^2
-  \iff R \ge \frac{d\,y_1}{\sigma} - y_1
-\end{align*}
-(both sides of the first inequality are positive, and $\sigma^2 = r^2 -
-y_1^2$). The back notch thus gives gaps only when $R < d\,y_1/\sigma - y_1$,
-which for the default deck is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$, so
-never on this mower.
-
-\begin{example}{The gaps at full lock}{gapsnum}
+\begin{example}[unbreakable]{The gaps at full lock}{gapsnum}
   With $d = \SI{\cnum{md}}{\metre}$, $y_1 = \SI{\cnum{my}}{\metre}$ and
   $r = \SI{\cnum{mr}}{\metre}$:
   \[
@@ -3265,6 +3299,35 @@ never on this mower.
   together hold about \SI{\cnum{garea}}{\milli\metre\squared} of grass
   (Figure~\ref{fig:gappoints}, b).
 \end{example}
+
+The back notch, between the two discs behind their overlap, works the same
+way, with nearest points in place of farthest ones: by the argument of
+Proposition~\ref{prop:discgaps}, the circles about $C$ have gaps there
+exactly when the point $N_2$ of the outer disc nearest to $C$ lies outside
+the inner disc. That point is $N_2 = U_2 + r\,(C - U_2)/\rho_2$, with $C -
+U_2 = (-d, R + y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, so its second
+coordinate is $-y_1 + r(R + y_1)/\rho_2$. The points of the edge of the outer
+disc on the side $b \ge 0$ (in the mower frame) of the line through $I'$
+and $I$ are in the
+inner disc (they are at most as far from $U_1$ as from $U_2$, the mirror
+image of $U_1$ in that line), and the others are not. So $N_2$ is in the
+inner disc exactly when its second coordinate is $\ge 0$:
+\begin{align*}
+  -y_1 + \frac{r(R + y_1)}{\rho_2} \ge 0
+  &\iff r(R + y_1) \ge y_1\,\rho_2 \\
+  &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
+  &\iff (r^2 - y_1^2)(R + y_1)^2 \ge y_1^2 d^2 \\
+  &\iff \sigma (R + y_1) \ge y_1 d
+  \iff R \ge \frac{d\,y_1}{\sigma} - y_1 .
+\end{align*}
+The first step multiplies by $\rho_2 > 0$; the second squares two
+positive numbers; the third subtracts $y_1^2(R + y_1)^2$ from both sides;
+the fourth uses $\sigma^2 = r^2 - y_1^2$ and takes square roots of two
+positive numbers. The back notch thus gives gaps only when $R < d\,y_1/\sigma -
+y_1$,
+which for the default deck is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$, so
+never on this mower.
+
 
 The excess would thus be a few square millimetres at the start of a turn:
 following the discs would give practically the same numbers. But

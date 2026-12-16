@@ -171,8 +171,9 @@ point $(a,b)$ of the mower moves on the circle about $C$ of radius
 $\rho=\sqrt{a^2+(R-b)^2}$, at $\rho/R$ times the speed of $P$. A blade of
 radius $r$ centred at $(d,y_i)$, $d>r$, sweeps in a full turn the
 annulus between $\rho_i-r$ and $\rho_i+r$, $\rho_i=\sqrt{d^2+(R-y_i)^2}$.
-If, with the $\rho_i$ in increasing order,
-$\rho_{j+1}-r\le\rho_j+r$ for every $j$ (neighbouring annuli overlap),
+If, for $n$ blades numbered so that $\rho_1\le\dots\le\rho_n$,
+$\rho_{j+1}-r\le\rho_j+r$ for $j=1,\dots,n-1$ (neighbouring annuli
+overlap),
 together they sweep the annulus
 between $\rho_{\mathrm{in}}=\min_i\rho_i-r$ and
 $\rho_{\mathrm{out}}=\max_i\rho_i+r$.
@@ -188,35 +189,30 @@ uncut disc of radius $\SI{\cnum{rhointwo}}{\metre}$ and cuts an annulus of
 $\SI{\cnum{ucarea}}{\metre\squared}$.
 \end{essex}
 
-\essfig[0.42\linewidth]{figures/turning_circle}{A full circle at full
-lock to the left, as measured by the simulator: the uncut disc in the
-middle, and the annulus cut by the blades (course,
+\essfig[0.32\linewidth]{figures/turning_circle}{A full circle at full
+lock to the left, measured by the simulator (course,
 Figure~\bk{fig:turningcircle}).}
 
 \begin{essdef}[2]{Deck hull}{fig:hull}
 The \emph{deck hull} $K$ is the convex hull of the blade discs. For two
-overlapping discs of radius $r$ whose centres $U_1$, $U_2$ are $c$ apart
-it is the set of points within $r$ of the segment $[U_2,U_1]$: a
-$c\times2r$ rectangle with a half-disc at each end, of area
-$a_K=2cr+\pi r^2$ ($\SI{\cnum{hlaK}}{\metre\squared}$ for the default
-mower). It contains everything the blades cut.
+discs of radius $r$ with centres $U_1$, $U_2$ $c$ apart, it is the set of
+points within $r$ of $[U_2,U_1]$, a $c\times2r$ rectangle with a half-disc
+at each end, of area $a_K=2cr+\pi r^2$ (\SI{\cnum{hlaK}}{\metre\squared}
+by default). It contains all that the blades cut.
 \end{essdef}
 
 \begin{essthm}[3]{Area swept per metre}{prop:weff}
 Let the mower drive on an arc of curvature $\kappa\ne0$ ($R=1/|\kappa|$,
-centre $C$), and suppose that the distances from $C$ to $K$ fill
-$[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ (the radii of the annulus
-swept by the blades) and that every circle about $C$ meets $K$ in a
-single arc or not at all. While $P$ travels $ds$, the area that $K$
-covers for the first time is at most $\weff(\kappa)\,ds$, with
-\[
-  \weff(\kappa)=\frac{\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2}{2R},
-\]
-and equality holds when $K$ has not been over that
-area before. Straight ahead, $\weff(0)=w$.
-\esswords{in a turn the outer blades travel farther than $P$ and the
-inner ones less; the deck is ahead of the axle, so on balance a metre of
-turning sweeps slightly more than the width.}
+centre $C$), the distances from $C$ to $K$ filling
+$[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ (the radii swept by the blades)
+and every circle about $C$ meeting $K$ in a single arc or not at all.
+While $P$ travels $ds$, the area that $K$ covers for the first time is at
+most $\weff(\kappa)\,ds$, with
+$\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$, and
+equality, for a short step, when $K$ has not been over that area
+before. Straight ahead, $\weff(0)=w$.
+\esswords{the deck is ahead of the axle, so a metre of turning sweeps
+slightly more than the width.}
 \end{essthm}
 
 \begin{essproof}[3]{Each circle about $C$ advances by $\rho\,d\theta$}
@@ -233,15 +229,16 @@ $d\theta=ds/R$.
 \begin{essthm}[2]{What the blades cut, cumulatively}{prop:weff}
 Since the blades lie in $K$, all the grass they cut from the moment they
 are engaged lies in what $K$ has covered since then: at most $a_K$ at the
-start, plus $\weff\,ds$ for each piece $ds$ of the drive. (At a given
-instant the discs alone can cut slightly more than $\weff\,ds$, by
-reaching grass that $K$ has already been over.)
+start, plus $\weff\,ds$ for each piece $ds$ of the drive. (At a given instant
+the discs can cut more than $\weff\,ds$: $K$ also
+covers the notches, where the blades do not cut, and a disc may cut that
+grass a moment later, but it was counted when $K$ first covered it.)
 \end{essthm}
 
 \begin{essthm}[1]{The deck hull seen from the centre of rotation}{prop:hullarc}
-Let $K$ be the deck hull (the convex hull of the blade discs), with blade
-centres $U_i=(d,y_i)$, $y_2<y_1$, $d>r$ and neighbouring blade circles
-overlapping. In a left turn of radius $R\ge y_1$ about $C=(0,R)$, write
+Let $K$ be the deck hull (the convex hull of the blade discs), for two blades
+with centres $U_i=(d,y_i)$, $y_2<y_1$, and $d>r$. In a left turn of radius
+$R\ge y_1$ about $C=(0,R)$, write
 $\rho_i=|CU_i|$. Then the distances from $C$ to $K$ fill the interval
 $[\rho_1-r,\rho_2+r]=[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ swept by
 the blades; and

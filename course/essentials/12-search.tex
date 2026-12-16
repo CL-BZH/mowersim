@@ -1,6 +1,7 @@
 % Essentials of Chapter 12: Search and learning
 \esschapter{ch:search}{Search and learning}{The quick estimate of a
-cell's time (passes at mowing speed plus one turn per pass) is good
+cell's time (passes at mowing speed plus one turn between
+consecutive passes) is good
 enough for most choices. Planning every option is the surest improvement
 where it is affordable; a small linear model learned from planned
 examples sits between the two. Learning fits the few discrete choices,
@@ -40,13 +41,16 @@ rectangles, where the estimate is at its best.
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}
 \begin{steps}
-  \item Draw random convex cells with a border of the depth of two rings,
+  \item Draw random convex cells with a border of the depth of two headland
+        passes,
         plan each in a candidate direction, and record the time.
   \item Compute simple features of the swaths: $f_1$ the number of
         passes, $f_2$ their total length, $f_3$ the sum of the jumps of
-        their ends from one pass to the next, $f_4$ the number of passes
-        shorter than \SI{2}{\metre}, $f_5$ the average jump per pass
-        relative to the spacing.
+        their ends (both ends, along the passes) from one pass to the
+        next, $f_4$ the number of passes
+        shorter than \SI{2}{\metre}, $f_5=f_3/\bigl((f_1-1)\lambda\bigr)$ the
+        average jump
+        per pass relative to the spacing $\lambda$.
   \item Fit $\hat t=\beta_0+\sum_i\beta_if_i$ by least squares with a
         little ridge regularisation, on 400 examples; test on 100 others.
 \end{steps}

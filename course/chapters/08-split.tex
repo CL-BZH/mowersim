@@ -224,7 +224,7 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
   \label{fig:criticalpoint}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/decomposition}
   \caption{Top: a \SI{20}{\metre} by \SI{14}{\metre} region with a pond, cut
@@ -270,8 +270,8 @@ $j_{\max}$, \SI{1}{\metre} by default.
     \foreach \y in {1.5,3,4.5,6,7.5} \draw[blue!70!black] (0.5,\y) -- (23.5,\y);
     \foreach \y in {10.5,12,13.5,15,16.5,18} \draw[blue!70!black] (0.5,\y)
       -- (10.5,\y);
-    \draw[<->, thick] (11,8.4) -- (24,8.4) node[midway, below]
-      {end jump: \SI{13}{\metre}};
+    \draw[<->, thick] (11,8.4) -- (24,8.4);
+    \node[above] at (17.5,9.1) {end jump: \SI{13}{\metre}};
     \node at (5.5,19) {$B$};
     \node at (20,1) {$A$};
   \end{tikzpicture}
@@ -341,7 +341,7 @@ garden it finds four cells (Figure~\ref{fig:gardencells}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/garden_cells}
+  \includegraphics[width=0.86\textwidth]{figures/garden_cells}
   \caption{The interior of the garden left by two headland passes, cut into
     cells (labels: the cell and the direction of its passes; blue: the
     swaths). Left: every cell mowed in the direction of the sweep. Right:
@@ -367,19 +367,10 @@ lawns, changes little).
 A pass may now end on a cut, inside the lawn, rather than on the headland.
 The turn there runs over the neighbouring cell, which is lawn: the
 collision checker accepts it, and the blades, engaged in turns, cut some of
-that cell early (Figure~\ref{fig:cellplans}).
+that cell early (Figure~\ref{fig:cellplans}). The table gives the four
+plans.
 
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.93\textwidth]{figures/cell_plans}
-  \caption{Plans cell by cell. Top: the L-shape in two cells with the order
-    with jumps (three headland passes); the vertical passes of the left
-    cell turn in the headland at both ends. Bottom: the garden in four
-    cells, passes in lateral order. Left: the path of the rear axle (blue
-    forward, red reverse, grey blades off). Right: green cut once, orange
-    twice, red missed.}
-  \label{fig:cellplans}
-\end{figure}
+
 
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -419,7 +410,20 @@ border, the patch at its
 sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
 thin gaps where cells meet the headland.
 
-\begin{inwords}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/cell_plans}
+  \caption{Plans cell by cell. Top: the L-shape in two cells with the order
+    with jumps (three headland passes); the vertical passes of the left
+    cell turn in the headland at both ends. Bottom: the garden in four
+    cells, passes in lateral order. Left: the path of the rear axle (blue
+    forward, red reverse, grey blades off). Right: green cut once, orange
+    twice, red missed.}
+  \label{fig:cellplans}
+\end{figure}
+
+\begin{inwords}[unbreakable]
   A complex lawn is cut into cells that each look like a simple lawn: lines
   parallel to the passes cross a cell once, and the passes of a cell end in
   line. The cuts start at the points where the border turns back, and at

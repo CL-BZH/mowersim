@@ -206,8 +206,8 @@ Let the mower drive on an arc of curvature $\kappa\ne0$ ($R=1/|\kappa|$,
 centre $C$), the distances from $C$ to $K$ filling
 $[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ (the radii swept by the blades)
 and every circle about $C$ meeting $K$ in a single arc or not at all.
-While $P$ travels $ds$, the area that $K$ covers for the first time is at
-most $\weff(\kappa)\,ds$, with
+While $P$ travels a distance $|ds|$ (forward or in reverse), the area
+that $K$ covers for the first time is at most $\weff(\kappa)\,|ds|$, with
 $\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$, and
 equality, for a short step, when $K$ has not been over that area
 before. Straight ahead, $\weff(0)=w$.
@@ -217,20 +217,20 @@ slightly more than the width.}
 
 \begin{essproof}[3]{Each circle about $C$ advances by $\rho\,d\theta$}
   {prop:weff}
-While the heading turns by $d\theta$, $P$ travels $ds=R\,d\theta$ and
-the whole mower turns by $d\theta$ about $C$. On the circle of radius
-$\rho$ the single arc of $K$ slides by $\rho\,d\theta$, so the new points
+While the heading turns by $d\theta$, $P$ travels $|ds|=R\,|d\theta|$
+and the whole mower turns by $d\theta$ about $C$. On the circle of radius
+$\rho$ the single arc of $K$ slides by $\rho\,|d\theta|$, so the new points
 lie in a piece of that length. Integrating,
-$\int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}\rho\,d\theta\,d\rho=
-\frac12(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)\,d\theta$, and
-$d\theta=ds/R$.
+$\int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}\rho\,|d\theta|\,d\rho=
+\frac12(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)\,|d\theta|$, and
+$|d\theta|=|ds|/R$.
 \end{essproof}
 
 \begin{essthm}[2]{What the blades cut, cumulatively}{prop:weff}
 Since the blades lie in $K$, all the grass they cut from the moment they
 are engaged lies in what $K$ has covered since then: at most $a_K$ at the
-start, plus $\weff\,ds$ for each piece $ds$ of the drive. (At a given instant
-the discs can cut more than $\weff\,ds$: $K$ also
+start, plus $\weff\,|ds|$ for each piece of length $|ds|$ of the drive.
+(At a given instant the discs can cut more than $\weff\,|ds|$: $K$ also
 covers the notches, where the blades do not cut, and a disc may cut that
 grass a moment later, but it was counted when $K$ first covered it.)
 \end{essthm}
@@ -278,9 +278,11 @@ for $K$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item The reference point is the middle of the \emph{rear} axle: it is
-        the only point that moves along the mower. The deck, the front
-        and the corners do not follow its path.
+  \item The reference point is the middle of the \emph{rear} axle: it is the
+  only point whose path has the curvature $\tan\delta/L$
+        (the other points of the rear-axle line also move along the
+        mower, but on circles of other radii). The deck, the front and the
+        corners do not follow its path.
   \item $\Rmin$ is the turning radius of $P$, not of the outer front
         corner or of the blades.
   \item The curvature is $\tan\delta/L$, not $\delta/L$; the virtual

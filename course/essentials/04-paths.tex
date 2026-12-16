@@ -94,11 +94,11 @@ from it to the final heading.}
   \draw[very thick, blue!70!black] ({3.134+sin(17.7)},{2-cos(17.7)})
     arc ({-90+17.7}:-30:1);
   \draw[->, very thick, green!50!black] (-0.6,0) -- (0,0);
-  \draw[->, very thick, violet] ($(4,1.5)+(240:0.6)$) -- (4,1.5);
+  \draw[->, very thick, violet] (4,1.5) -- ++(60:0.6);
   \draw[densely dotted] (0,1) -- (3.134,2);
   \node[blue!70!black] at (1.9,0.25) {$\ell_2$};
   \node[blue!70!black] at (0.35,-0.25) {$\ell_1$};
-  \node[blue!70!black] at (4.25,0.85) {$\ell_3$};
+  \node[blue!70!black] at (4.05,0.95) {$\ell_3$};
 \end{tikzpicture}}{$\pw{LSL}$ to $(4,1.5,60°)$: a short left arc $\ell_1$
 (green arrow: the start), the common tangent $\ell_2$, parallel to
 $C_1-C_0$ (dotted), and a left arc $\ell_3$ to the goal (violet arrow).}
@@ -127,10 +127,11 @@ arcs of the same length $u$; $\pw{C}_{\pi/2}$: a quarter turn):
 \end{essthm}
 
 \begin{essthm}[2]{Time flip and reflection}{prop:symmetries}
-If a word with letters $X_1\dots X_k$ and signed lengths
+If a word with letters $\pw{X}_1\dots\pw{X}_k$ and signed lengths
 $s_1,\dots,s_k$ drives from $(0,0,0)$ to $(x,y,\varphi)$, then the same
 letters with the lengths $-s_1,\dots,-s_k$ (\emph{time flip}) drive to
-$(-x,y,-\varphi)$, and the lengths $s_1,\dots,s_k$ with every $L$ and $R$
+$(-x,y,-\varphi)$, and the lengths $s_1,\dots,s_k$ with every $\pw{L}$ and
+$\pw{R}$
 exchanged (\emph{reflection}) drive to $(x,-y,-\varphi)$.
 \esswords{a formula for one word gives three others; the 48 words need
 only a handful of formulas.}

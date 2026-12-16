@@ -32,9 +32,10 @@ since the deck housing is wider than the cut. How close it can get, and how
 the band along the border is mowed, is the subject of
 Chapter~\ref{ch:headlands}.
 
-A curved border is approximated by a polygon with many vertices: the garden
-of Figure~\ref{fig:lawns} has \cnum{gardenborder} vertices on its border and
-\cnum{gardenhole1} around its tree.
+A curved border is approximated by a polygon with many vertices: the garden of
+Figure~\ref{fig:lawns} has \cnum{gardenborder} vertices on its border,
+\cnum{gardenhole1} around its tree and \cnum{gardenhole2} around its
+flower bed, a rectangle.
 
 \begin{figure}[H]
   \centering
@@ -317,9 +318,14 @@ the area to mow is simply the sum of all signed areas:
   \emph{Step 1: the crossings are finitely many.} If the ray contained a
   whole edge, it would contain the two ends of that edge, which are
   vertices. The ray passes through no vertex, so it contains no whole edge.
-  A line that does not contain a segment meets it in at most one point.
-  Hence the ray meets each of the $n$ edges in at most one point, which is
-  not a vertex. Let $\tau_1 < \dots < \tau_k$ be the parameters of these
+  Take an edge $S$. If the line of the ray does not contain $S$, it meets
+  $S$ in at most one point, and so does the ray. If the line of the ray
+  contains $S$, then $S$, which does not contain $X$ (since $X \notin P$),
+  lies on one side of $X$ along that line: ahead of $X$, the ray would
+  contain $S$ and its two ends, which are vertices, so it lies behind $X$
+  and the ray does not meet it. Hence the ray meets each of the $n$ edges
+  in at most one point, which is not a vertex. Let $\tau_1 < \dots < \tau_k$ be
+  the parameters of these
   points, and $Y_j = Y(\tau_j)$. Since $X \notin P$, $\tau_1 > 0$.
 
   \emph{Step 2: at each crossing, the component changes.} The point $Y_j$
@@ -651,7 +657,9 @@ apart, so $c/(2r) = \cnum{lratio}$, $2r^2 =
 \]
 that is $\cnum{lens}/\cnum{hm}^2 \approx \cnum{lenscells}$ cells. The band of
 Figure~\ref{fig:raster}~(b) and~(c), cut by a \SI{2}{\metre} pass, is a
-rectangle of width $w$ and length \SI{2}{\metre}, with the back half of the
+rectangle of width $w = c + 2r = \SI{\cnum{mw}}{\metre}$ (the
+cutting width, Chapter~\ref{ch:mower}) and length \SI{2}{\metre}, with the back
+half of the
 two blade discs at the start and their front half at the end (the halves
 on either side of the line through the two centres); together the halves
 make the two discs, so its exact area is
@@ -713,7 +721,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   \]
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=0.85]
+  \begin{tikzpicture}[scale=0.78]
     \def\e{0.9}
     % (a) one segment
     \begin{scope}

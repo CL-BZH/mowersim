@@ -96,7 +96,8 @@ $\ell_{\mathrm{mow}}$ with them engaged, cuts a set of points of area at
 most $\sum_{i=1}^n k_i+w_{\max}\,\ell_{\mathrm{mow}}\le
 n\,a_K+w_{\max}\,\ell_{\mathrm{mow}}$, where $k_i\le a_K$ is the area of
 the lawn that $K$ covers at the $i$-th engagement and had not covered
-before. So cutting every point of a lawn of (exact) area $A$ needs
+before with the blades engaged. So cutting every point of a lawn of (exact)
+area $A$ needs
 \[
   \ell_{\mathrm{mow}}\ge\frac{A-n\,a_K}{w_{\max}}.
 \]
@@ -106,10 +107,11 @@ $a_K/w_{\max}\approx\SI{\cnum{lbengage}}{\metre}$.}
 \end{essthm}
 
 \begin{essproof}[3]{Follow the area swept by the hull}{thm:lowerbound}
-$K$ contains all the blades cut. At the $i$-th engagement it covers at
-once an area $k_i\le a_K$ that it had not covered before; then, on each
-piece $ds$ of curvature $\kappa$, it covers at most
-$\weff(\kappa)\,ds\le w_{\max}\,ds$ for the first time
+$K$ contains all the blades cut. At the $i$-th engagement it covers at once an
+area $k_i\le a_K$ that it
+had not covered before with the blades engaged; then, on each piece of
+length $|ds|$ and curvature $\kappa$, it covers at most
+$\weff(\kappa)\,|ds|\le w_{\max}\,|ds|$ for the first time
 (Proposition~\bk{prop:weff}, which also holds in reverse, the arc of $K$
 on each circle sliding the other way). These bounds are on what $K$ adds
 beyond where it just was, so they add up over segments and engagements.
@@ -154,9 +156,10 @@ blades and $\ell_{\mathrm{mow}}>0$ the distance driven with them engaged,
 the \emph{efficiency} of the trajectory is
 \[
   \eta=\frac{\max\bigl(A_{\mathrm{cut}}-\sum_i k_i,\,0\bigr)/w_{\max}}
-  {\ell_{\mathrm{mow}}}\in[0,1],
+  {\ell_{\mathrm{mow}}}\ge0,
 \]
-the shortest mowing distance that could cut what the engagements did not
+at most $1$ up to the error of the raster: the shortest mowing distance
+that could cut what the engagements did not
 already cover, divided by the distance actually mowed. An engagement over
 grass already covered, or without moving, earns nothing and costs
 nothing.
@@ -194,8 +197,9 @@ reverse) and grass cut (green once, orange twice or more, red missed)
   \item The bound counts the distance driven with the blades
         \emph{engaged}; transfers with the blades off are not in
         $\ell_{\mathrm{mow}}$.
-  \item A trajectory can be drivable and still not feasible: the body
-        must stay on the lawn at every sample, corners included. The
+  \item A trajectory can be drivable and still not feasible: the footprint
+  (body and deck housing) must stay on the lawn at every
+        sample, corners included. The
         test checks points of the outline every $h$ at every sample; a
         point of the footprint moves at most
         $\frac h2\,\frac{\Rmin+\rho_{\mathrm{body}}}{\Rmin+\rho_{\mathrm{tip}}}$

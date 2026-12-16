@@ -31,7 +31,9 @@ at its widest, the deck housing ($\SI{\cnum{bmax}}{\metre}$), $m$ a safety
 margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
 by the planner in steps of \SI{5}{\centi\metre}, minimising
 $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
-the length of the boundary, $F$ the corners without a collision-free path,
+the length of the boundary, $F$ the breaks: corners without a collision-free
+path, or pieces of a
+ring whose outline leaves the lawn,
 counted \SI{4}{\metre\squared} each, $\ell_{\mathrm{trim}}$ the length
 trimmed off the rings). On the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
@@ -84,7 +86,7 @@ of its right side (course, Figure~\bk{fig:swing}).}
 \begin{essthm}[2]{Fillet}{prop:fillet}
 At a vertex where the path turns by the angle $\varphi$, an arc of
 radius $\rho$ tangent to both edges starts and ends at the distance
-$t=\rho\tan(|\varphi|/2)$ from the vertex. Allotting to each vertex half
+$\tau=\rho\tan(|\varphi|/2)$ from the vertex. Allotting to each vertex half
 of each adjacent edge, so that the arcs of consecutive vertices cannot
 overlap, the largest radius allowed is
 \[
@@ -99,9 +101,12 @@ before and after the vertex.
 A vertex of a ring is a \emph{bend} if it turns by at most $20°$ and
 $\rho_{\max}\ge\Rmin$; it is then followed by its arc of radius
 $\rho_{\max}$. Otherwise it is a \emph{corner}. Before the rings are
-built, every vertex near a left bend is pushed inwards by what the
-swing-out of the bend's arc needs, $e(\rho_{\max})+\SI{5}{\centi\metre}$,
-less the extra clearance $(k-1)\lambda$ that the $k$-th ring already has.
+built, every vertex near a left bend is pushed inwards by what the $k$-th ring
+lacks there,
+$\max\bigl(0,\,e(\rho_{\max})+\SI{5}{\centi\metre}-\varepsilon
+-(k-1)\lambda\bigr)$:
+the swing-out of the bend's arc plus a tolerance, less the slack and the
+extra clearance the ring already has.
 \end{essdef}
 
 \begin{essthm}[2]{S-curve}{prop:scurve}

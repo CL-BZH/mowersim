@@ -259,10 +259,11 @@ The start and the goal are poses, not points: the straight segment from
 $(0, 0)$ to $(x, y)$ is a drivable path only if both headings, $0$ and
 $\varphi$, point along it. Otherwise the path must turn, and since
 $|d\theta/ds| \le 1$, turning the heading by an angle $\Delta\theta$ takes at
-least the distance $|\Delta\theta|$; this is why the shortest paths of
-Figure~\ref{fig:dubinswords} begin and end with arcs. Nothing says yet that
-the steering should be at full lock or straight: this is what the theorem
-proves.
+least the distance
+$|\Delta\theta|$. Nothing says yet where the path turns, nor that the
+steering should be at full lock or straight: this is what the theorem
+proves (the shortest paths of Figure~\ref{fig:dubinswords} begin and end
+with arcs).
 
 \begin{theorem}[unbreakable]{Dubins, 1957}{dubins}
   Between any two poses, a shortest drivable path that only drives forward
@@ -301,8 +302,12 @@ to the goal, and the straight line is a common tangent of these circles
     the
     crossing ones $\pw{LSR}$ and $\pw{RSL}$. A $\pw{CCC}$ word replaces the
     straight line
-    by a third circle tangent to both; here $\pw{RLR}$ has no solution, the goal
-    being too far for it.}
+    by a third circle tangent to both; here $\pw{RLR}$ has no solution, the
+    goal being too far for it. For
+    $\pw{LRL}$ the figure shows the solution whose middle arc is longer than
+    $\pi$; the other one, with a shorter middle arc, is not drawn, since a
+    shortest path never has such a middle arc
+    (Theorem~\ref{thm:dubins}).}
   \label{fig:dubinswords}
 \end{figure}
 
@@ -519,7 +524,8 @@ The 48 words do not need 48 formulas. Two symmetries map solutions onto
 solutions:
 
 \begin{proposition}{Time flip and reflection}{symmetries}
-  Suppose a word, with letters $X_1 \dots X_k$ and signed lengths $s_1, \dots,
+  Suppose a word, with letters $\pw{X}_1 \dots \pw{X}_k$ (each $\pw{L}$,
+  $\pw{R}$ or $\pw{S}$) and signed lengths $s_1, \dots,
   s_k$, drives from $(0, 0, 0)$ to $(x, y, \varphi)$. Then
   \begin{enumerate}[label=(\roman*)]
     \item \emph{time flip}: the same letters with lengths $-s_1, \dots,
@@ -664,9 +670,11 @@ them apart.
     $\pw{LSL}$ formula only when $0 \le \alpha \le \pi$, without taking $\alpha$
     modulo $2\pi$ as Proposition~\ref{prop:lsl} does: with reverse allowed,
     a first arc longer than a half turn is never part of a shortest path.
-    Example~\ref{ex:lslnum} uses the Dubins form.) A word with its lengths
+    Examples~\ref{ex:lslnum} and~\ref{ex:rsrfromlsl} use the Dubins form.) A
+    word with its lengths
     \emph{is} a path: a list
-    of segments, each a letter (L, R or S) and a signed length.
+    of segments, each a letter ($\pw{L}$, $\pw{R}$ or $\pw{S}$) and a signed
+    length.
   \item \emph{The arc formulas} of Proposition~\ref{prop:arc}. From a pose
     and one segment, they compute the pose at the end of the segment.
     Applied segment after segment, they give the pose at the end of a
@@ -728,8 +736,10 @@ run with \code{pytest}), small programs that call the planner on chosen
 inputs and fail if a result is wrong. They are run whenever the code is
 changed, not when the planner is used. For the path words, they draw
 hundreds to thousands of random pairs of poses (from 200 to 3000
-depending on the test; positions in a square of side 10 turning radii, any
-headings), ask the planner for the path between them, and check five
+depending on the test; positions in a square of side \SI{10}{\metre}, that is 7
+to 10 turning
+radii depending on the test, any headings), ask the planner for the path
+between them, and check five
 things.
 \begin{enumerate}
   \item \emph{The returned path ends at the goal, computed without the arc
@@ -797,7 +807,7 @@ reverse, it can make a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ instead, only
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/next_pass}
+  \includegraphics[width=0.62\textwidth]{figures/next_pass}
   \caption{From the end of a pass (green arrow, heading east) to the start
     of the next one, \SI{\cnum{sp}}{\metre} to the left (violet arrow,
     heading west), for the default mower. Left: forward only, a bulb turn

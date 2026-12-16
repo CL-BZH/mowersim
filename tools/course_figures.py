@@ -45,6 +45,11 @@ NUMS: dict[str, dict[str, str]] = {}
 _GROUP = ["misc"]
 
 
+def nice(name: str) -> str:
+    """The name of an example lawn as the text writes it."""
+    return {"l_shape": "L-shape"}.get(name, name)
+
+
 def put(key: str, value, fmt: str = "{:.2f}") -> None:
     r"""Record a number for the text: ``\cnum{key}`` prints it."""
     text = value if isinstance(value, str) else fmt.format(value)
@@ -81,7 +86,7 @@ def fig_lawns():
         lawn = lawns[name]
         draw_lawn(ax, lawn)
         draw_mower(ax, M, lawn.start)
-        ax.set_title(f"{name}: {lawn.area:.0f} m²")
+        ax.set_title(f"{nice(name)}: {lawn.area:.0f} m²")
         ax.tick_params(labelsize=7)
         # zoom on the mower at its start pose, so that its parts can be seen
         x, y, _ = lawn.start
@@ -159,8 +164,8 @@ def fig_turning_circle():
     d = np.linalg.norm(c - np.array(icr), axis=1)
     rho_in, rho_out = d.min() - M.blade_radius, d.max() + M.blade_radius
     for rad, style, label in ((R, "-", f"rear axle, R = {R:.2f} m"),
-                              (rho_in, "--", f"ρ_in = {rho_in:.2f} m"),
-                              (rho_out, ":", f"ρ_out = {rho_out:.2f} m")):
+                              (rho_in, "--", rf"$\rho_{{\rm in}}$ = {rho_in:.2f} m"),
+                              (rho_out, ":", rf"$\rho_{{\rm out}}$ = {rho_out:.2f} m")):
         ax.add_patch(Circle(icr, rad, fill=False, ls=style, lw=1.2, ec="black", label=label))
     ax.plot(*icr, "k+", ms=10)
     ax.annotate("C", icr, xytext=(4, 4), textcoords="offset points")
@@ -185,7 +190,7 @@ def fig_effective_width():
     ax.axhline(M.cutting_width, color="grey", ls="--", lw=1)
     ax.text(0.02, M.cutting_width + 0.002, "w (straight)", fontsize=7, va="bottom")
     ax.set_xlabel("curvature κ (1/m)")
-    ax.set_ylabel("w_eff(κ) (m)")
+    ax.set_ylabel(r"$w_{\rm eff}(\kappa)$ (m)")
     ax.set_title("area swept per metre driven by the rear axle")
     ax.grid(alpha=0.3)
     save(fig, "effective_width.pdf")
@@ -282,7 +287,9 @@ def fig_rs_examples():
         sig = " ".join(f"{c}{'+' if x > 0 else '−'}" for c, x in zip(w.letters, w.lengths))
         _draw_path(ax, w.segments(R), Pose(0, 0, 0), b, f"{sig}   ({w.length * R:.2f} m)",
                    mowers=False)
-        ax.xaxis.set_major_locator(plt.MaxNLocator(3, prune="lower"))
+        lo, hi = ax.get_xlim()
+        ax.xaxis.set_major_locator(plt.MultipleLocator(1.0) if hi - lo < 2
+                                   else plt.MaxNLocator(3, prune="lower"))
         ax.tick_params(axis="x", labelsize=6)
         ax.yaxis.set_major_locator(plt.MaxNLocator(4))
     fig.tight_layout()
@@ -380,7 +387,7 @@ def fig_swing():
     draw_mower(ax, M, advance(advance(start, 0, 1.5), M.max_curvature, R * 0.6),
                curvature=M.max_curvature, alpha=0.9)
     ax.set_aspect("equal")
-    ax.set_xlim(-0.8, 4.6)
+    ax.set_xlim(-0.8, 5.0)
     ax.set_ylim(-0.8, 3.2)
     ax.set_title("quarter turn at full lock: the front corner swings out")
     ax.tick_params(labelsize=7)
@@ -438,8 +445,11 @@ def fig_corner():
 
 
 def fig_headlands():
-    fig, axes = plt.subplots(3, 2, figsize=(7.2, 8.6),
-                             gridspec_kw={"height_ratios": [12, 20, 20]})
+    ratios = [np.ptp(example_lawns()[n].outer, axis=0) for n in ("rectangle", "l_shape",
+                                                                   "garden")]
+    ratios = [e[1] / e[0] for e in ratios]          # height / width of each lawn
+    fig, axes = plt.subplots(3, 2, figsize=(7.2, 3.6 * sum(ratios) + 1.2),
+                             gridspec_kw={"height_ratios": ratios})
     for row, name in enumerate(("rectangle", "l_shape", "garden")):
         lawn, h, traj = _headland(name)
         res = evaluate(lawn, M, traj)
@@ -453,7 +463,7 @@ def fig_headlands():
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}: two headland passes, ζ₁ = {h.first_offset:.3f} m")
+        axes[row, 0].set_title(f"{nice(name)}: two headland passes, ζ₁ = {h.first_offset:.3f} m")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min")
         for ax in axes[row]:
@@ -555,7 +565,7 @@ def fig_direction():
     for name, color in (("rectangle", "#1565c0"), ("l_shape", "#ef6c00")):
         lawn, h, _ = _headland(name)
         tt = [estimate_time(h.interior, x, M, 0.05, turn) / 60 for x in th]
-        ax.plot(np.degrees(th), tt, color=color, label=f"{name} (interior)")
+        ax.plot(np.degrees(th), tt, color=color, label=f"{nice(name)} (interior)")
         k = int(np.argmin(tt))
         ax.plot(np.degrees(th[k]), tt[k], "o", color=color, ms=4)
     ax.set_xlabel("direction of the passes θ (degrees)")
@@ -598,7 +608,7 @@ def fig_patterns():
                               ha="center", va="center", zorder=9,
                               bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}, {pattern}: {info['headland_passes']} headland "
+        axes[row, 0].set_title(f"{nice(name)}, {pattern}: {info['headland_passes']} headland "
                                f"+ {info['passes']} passes")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['direction_changes']} changes "
                                f"of direction, {d['time_min']} min")
@@ -733,7 +743,7 @@ def fig_cell_plans():
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=0.8)
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}, {pattern}: {len(info['cells'])} cells, "
+        axes[row, 0].set_title(f"{nice(name)}, {pattern}: {len(info['cells'])} cells, "
                                f"{info['passes']} passes")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min")
@@ -852,7 +862,7 @@ def fig_final():
         put(k + "pattern", info["pattern"])
         put(k + "hl", info["headland_passes"], "{:d}")
         put(k + "dirs", ", ".join(f"{math.degrees(c.theta):.0f}°" for c in info["cells"]))
-        axes[row, 0].set_title(f"{name}: {info['pattern']}, {len(info['cells'])} cell"
+        axes[row, 0].set_title(f"{nice(name)}: {info['pattern']}, {len(info['cells'])} cell"
                                f"{'s' if len(info['cells']) > 1 else ''}")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min, η = {d['efficiency']}")
@@ -898,7 +908,7 @@ def fig_breakdown():
     put("bdreversemin", math.floor(min(rv)), "{:d}")
     put("bdreversemax", math.ceil(max(rv)), "{:d}")
     ax.set_yticks(range(len(names)))
-    ax.set_yticklabels(names)
+    ax.set_yticklabels([nice(n) for n in names])
     ax.invert_yaxis()
     ax.set_xlabel("time (min)")
     ax.legend(fontsize=7, ncol=5, loc="lower center", bbox_to_anchor=(0.5, 1.0),
@@ -1056,7 +1066,7 @@ def fig_smooth_plans():
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=0.8)
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}: {info['pattern']}, {info['headland_passes']} "
+        axes[row, 0].set_title(f"{nice(name)}: {info['pattern']}, {info['headland_passes']} "
                                f"headland passes")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min")

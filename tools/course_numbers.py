@@ -374,7 +374,7 @@ def measuring(M, put):
     c = 2 * y
     lens = 2 * r * r * math.acos(c / (2 * r)) - (c / 2) * math.sqrt(4 * r * r - c * c)
     aB = rnd(2 * math.pi * r * r - lens, 3)
-    w, lp = rnd(M.cutting_width, 2), 20.0
+    w, lp = rnd(M.cutting_width, 2), 17.0   # body 2.0 m long: fits on the 20 m lawn
     put("onepassl", lp, "{:.0f}")
     put("onepasscut", aB + w * lp, "{:.1f}")
     put("onepasscov", 100 * (aB + w * lp) / A, "{:.1f}")

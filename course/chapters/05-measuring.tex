@@ -26,21 +26,21 @@ chapters are judged by these measures, computed by the same function.
   \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
     % segment 1: straight, forward, mowing
     \draw[very thick, blue!70!black] (0,0) -- (5,0);
-    % segment 2: left arc of radius 1.4, forward, mowing
+    % segment 2: left arc of radius 1.5, forward, mowing
     \draw[very thick, blue!70!black] (5,0) arc[start angle=-90, end angle=0,
-      radius=1.4];
+      radius=1.5];
     % segment 3: arc in reverse, blades off
-    \draw[very thick, red!70!black, densely dashed] (6.4,1.4)
-      arc[start angle=180, end angle=240, radius=1.4];
+    \draw[very thick, red!70!black, densely dashed] (6.5,1.5)
+      arc[start angle=180, end angle=240, radius=1.5];
     \fill (0,0) circle (0.05) node[below] {$q_0$};
-    \foreach \p in {(5,0),(6.4,1.4)} \fill \p circle (0.05);
-    \fill[red!70!black] ({7.8+1.4*cos(240)},{1.4+1.4*sin(240)}) circle (0.05);
+    \foreach \p in {(5,0),(6.5,1.5)} \fill \p circle (0.05);
+    \fill[red!70!black] ({8.0+1.5*cos(240)},{1.5+1.5*sin(240)}) circle (0.05);
     \node[below, align=center] at (2.5,-0.1)
       {$\kappa_1 = 0$, $\ell_1 = 5$\\$\sigma_1 = +1$, $e_1 = $ on};
     \node[left, align=right] at (5.7,1.2)
-      {$\kappa_2 = 1/1.4$, $\ell_2 = 2.2$\\$\sigma_2 = +1$, $e_2 = $ on};
-    \node[right, align=left, red!70!black] at (7.2,0.9)
-      {$\kappa_3 = -1/1.4$, $\ell_3 = 1.5$\\$\sigma_3 = -1$, $e_3 = $ off};
+      {$\kappa_2 = 1/1.5$, $\ell_2 = 2.4$\\$\sigma_2 = +1$, $e_2 = $ on};
+    \node[right, align=left, red!70!black] at (7.3,0.95)
+      {$\kappa_3 = -1/1.5$, $\ell_3 = 1.6$\\$\sigma_3 = -1$, $e_3 = $ off};
     \draw[->, blue!70!black] (1.0,0.25) -- (2.0,0.25);
   \end{tikzpicture}
   \caption{A trajectory of three segments, in metres: a straight pass forward
@@ -114,8 +114,11 @@ between two samples.
     \item between two samples, no point of the blade discs (a point fixed
       on the mower, which moves with it) moves more than $h/2$;
     \item let $X$ be a point of the lawn that a blade covers at some
-      moment $t$, possibly between two samples. At the sample nearest to
-      $t$, either the same blade still covers $X$, or $X$ lies outside
+      moment $t$, possibly between two samples. At the sample nearest to $t$ in
+      distance driven (of the two samples around $t$, the one for which the
+      distance $P$
+      drives between it and $t$ is the shorter), either the same
+      blade still covers $X$, or $X$ lies outside
       that blade's disc by at most $h/4$.
   \end{enumerate}
 \end{proposition}
@@ -179,10 +182,12 @@ wide, a quarter of a cell, along the edge of the marked region.
   sampling step. The error it leaves, a band at most $h/4$ wide along the
   edges, is smaller than the error of the raster itself, of the order of
   $h$ along the same edges (see \emph{Accuracy} below), so sampling more
-  finely would cost time without making the measure more accurate. And
-  $\Delta s$ is the largest step with this guarantee, so the measure is
-  as fast as it can be: about \cnum{stper} samples per metre for the
-  default mower (Example~\ref{ex:stepnum}).
+  finely would cost time without making the measure more accurate. The step
+  $\Delta s$ is the one that this bound guarantees: about
+  \cnum{stper} samples per metre for the default mower
+  (Example~\ref{ex:stepnum}). (The bound $\Rmin + \rho_{\mathrm{tip}}$ on
+  the distance of a blade point from $C$ is not reached, so a sharper
+  bound would allow a slightly longer step.)
 \end{inwords}
 
 \paragraph{Where the blades start and stop.} The simulator samples each
@@ -221,12 +226,14 @@ the last sample before the stop and the stop itself
         \foreach \x in {0,1.2}
           \fill[blue!70!black] (\x,0) circle (0.045);
         \fill[red!70!black] (2.0,0) circle (0.06);
-        \node[red!70!black, below] at (2.0,-0.05) {stop};
-        \node[black!60, above, font=\footnotesize] at (3.0,0) {off};
+        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
+        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
+          {stop};
+        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
         \node[font=\normalsize] at (1.0,-1.45) {(a)};
     \end{scope}
     % (b) the stop pose is marked
-    \begin{scope}[xshift=6.4cm]
+    \begin{scope}[xshift=6.6cm]
         \foreach \x in {0,1.2,2.0} \fill[green!35] (\x,0) circle (1);
         \foreach \x in {0,1.2}
           \draw[blue!70!black, densely dashed] (\x,0) circle (1);
@@ -236,8 +243,10 @@ the last sample before the stop and the stop itself
         \foreach \x in {0,1.2}
           \fill[blue!70!black] (\x,0) circle (0.045);
         \fill[red!70!black] (2.0,0) circle (0.06);
-        \node[red!70!black, below] at (2.0,-0.05) {stop};
-        \node[black!60, above, font=\footnotesize] at (3.0,0) {off};
+        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
+        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
+          {stop};
+        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
         \node[font=\normalsize] at (1.0,-1.45) {(b)};
     \end{scope}
   \end{tikzpicture}
@@ -268,7 +277,7 @@ the last sample before the stop and the stop itself
     \draw[->] (P) -- (Q) node[pos=0.5, below left=-2pt] {$\rho_{\mathrm{tip}}$};
     \draw[dashed] (C) -- (P) node[midway, left] {$R$};
     \draw[red!70!black, thick] (C) -- (Q);
-    \node[red!70!black, right] at ($(C)!0.45!(Q)$) {$|Q - C| \le R +
+    \node[red!70!black, right] at ($(C)!0.25!(Q)$) {$|Q - C| \le R +
       \rho_{\mathrm{tip}}$};
     % arcs travelled: P by ds, Q by (|Q - C|/R) ds
     \draw[->, very thick, blue!70!black] (P) arc[start angle=-90,
@@ -317,8 +326,8 @@ the last sample before the stop and the stop itself
   segment every point moves like $P$, $|v_Q| = |v|$, which satisfies the
   same bound.
 
-  \emph{Distance moved between two samples.} Between two samples $P$ drives the
-  distance $\int |v|\,dt \le
+  \emph{Distance moved between two samples} (Figure~\ref{fig:samplestep}).
+  Between two samples $P$ drives the distance $\int |v|\,dt \le
   \Delta s$. The distance $Q$ moves is
   at most the length of its path, $\int |v_Q|\,dt$, so at most
   \[
@@ -331,14 +340,15 @@ the last sample before the stop and the stop itself
   which is the first claim.
 
   \emph{Nearest sample.} Take a moment $t$ between two samples, at the
-  moments $t_k$ and $t_{k+1}$, let $t_*$ be the one nearer to $t$, and
-  let
+  moments $t_k$ and $t_{k+1}$, and let
   \[
-    a = \int_{t_k}^{t} |v|\,dt, \qquad b = \int_{t}^{t_{k+1}} |v|\,dt
+    s_- = \int_{t_k}^{t} |v|\,dt, \qquad s_+ = \int_{t}^{t_{k+1}} |v|\,dt
   \]
   be the distances $P$ drives from $t_k$ to $t$ and from $t$ to
-  $t_{k+1}$. Then $a + b \le \Delta s$, so $\min(a, b) \le \Delta s/2$:
-  $P$ drives at most $\Delta s/2$ between $t$ and $t_*$
+  $t_{k+1}$. Let $t_*$ be $t_k$ if $s_- \le s_+$ and $t_{k+1}$ otherwise:
+  the sample nearest to $t$ in distance driven. Then $s_- + s_+ \le \Delta
+  s$, so $\min(s_-, s_+) \le \Delta s/2$: $P$ drives at most $\Delta s/2$
+  between $t$ and $t_*$
   (Figure~\ref{fig:nearestsample}). Between $t$ and $t_*$, a point $Q$ of the
   blade discs moves at most the
   length of its path, $\int |v_Q|\,dt$, the integral now running from $t$
@@ -447,24 +457,25 @@ Definition~\ref{def:cut} says that a point is cut twice if it is cut, then
 left, then cut again; the simulator needs a rule to decide when a cell has
 been ``left''. Call \emph{distance along the trajectory} the total length
 driven since its start, forward and reverse alike (unlike the signed
-distance $s$, it never decreases). For each cell, the simulator lists the
-distances at which the cell was under a blade at a sample. A cell is cut
-only while its centre is inside a blade disc, and a blade disc is $2r$ long
-in the direction of travel. Driving straight, the blades therefore stay
-over a cell while the mower drives at most $2r$, so two successive cuts of
-the same pass are at most $2r$ apart. A larger gap means that the blades
-left the cell and came back, that is, a new pass. The code starts a new
-pass when the gap exceeds
+distance $s$, it never decreases). For each cell, the simulator lists, in
+increasing order, the
+distances at which the cell was under a blade at a sample. While a blade
+stays over the cell, two successive distances of the list are one
+sampling step apart, at most $\Delta s$. Once the blades have left the
+cell, the next distance comes only after the mower has driven away and
+back. The code starts a new pass when two successive distances are more
+than
 \[
-  g = 2r + g_0 ,
+  g = 2r + g_0
 \]
-where the extra $g_0$ is a safety margin. It absorbs the sampling step, and
-the turns: on the inner side of a turn the blades move slower than $P$
-(Proposition~\ref{prop:icr}), so a blade stays over a cell for a
-little more than $2r$ of driving. The value of $g_0$ is a choice, not
-a
-consequence of the geometry, and in tight turns the rule can still misjudge
-a few cells. The \emph{area cut twice} is the area of the cells cut in two
+apart. Any threshold above $\Delta s$ would keep the samples of one pass
+together; the code takes the length $2r$ of a blade disc in the direction
+of travel plus a margin $g_0$, so that a blade that leaves a cell and
+grazes it again after less than $g$ of driving, as can happen on the inner
+side of a tight turn, does not count it twice. The value of $g_0$ is a
+choice, not a consequence of the geometry: two genuine passes over a cell
+less than $g$ apart in distance driven are counted as one. The \emph{area cut
+twice} is the area of the cells cut in two
 passes or more (Figure~\ref{fig:passes}). For the default mower,
 $r = \SI{\cnum{mr}}{\metre}$ and $g_0 = \SI{\cnum{gzero}}{\metre}$, so
 $g = \cnum{gdisc} + \cnum{gzero} = \SI{\cnum{ggap}}{\metre}$.
@@ -747,7 +758,8 @@ length of any path that cuts the whole lawn.
     \node[font=\footnotesize] at (1.5,-0.75) {$\le w$ per metre};
     \node[font=\footnotesize, align=left, anchor=west] at (3.95,0.6)
       {$\le \weff(\kappa)$\\ per metre};
-    \node[font=\footnotesize, anchor=west] at (3.95,1.98) {$K(T)$};
+    \node[font=\footnotesize, anchor=west] at (3.95,1.98)
+    {$K(t_{\mathrm{end}})$};
     \node at (1.2,2.3) {(b)};
     % (c) one step, straight ahead, enlarged
     \begin{scope}[shift={(8.6,0.8)}, scale=1.6]
@@ -783,8 +795,10 @@ length of any path that cuts the whole lawn.
     blades: at the engagement $K$ covers $a_K$ (orange); then $S$ (green),
     the region $K$ has covered, grows by at most $w$ per metre straight
     ahead and $\weff(\kappa)$ per metre on an arc; dashed: $K$ at the end
-    $T$. (c) One step, enlarged: $K$ moves from $K(t)$ (dashed) to
-    $K(t + dt)$ (solid). $S(t)$ contains $K(t)$, so $S$ can only gain
+    $t_{\mathrm{end}}$. (c) One step, enlarged: $K$ moves from $K(t)$ (dashed)
+    to
+    $K(t + dt)$ (solid). $S(t)$ contains the points of the lawn in $K(t)$, so
+    $S$ can only gain
     points of the red crescent, outside $K(t)$, of area $w\,|ds|$ straight
     ahead ($\weff(\kappa)\,|ds|$ on an arc). Where the crescent is over an
     earlier pass (dark green), it is already in $S(t)$ and adds nothing:
@@ -802,10 +816,10 @@ length of any path that cuts the whole lawn.
   \emph{Each step with the blades engaged.} Let $P$ drive from the moment
   $t$ to $t + dt$ on a segment of curvature $\kappa$, travelling the
   distance $|ds|$. The points that $S$ gains are those that $K$ covers
-  during the step and that are not already in $S(t)$. Since $K(t)$ is
-  contained in $S(t)$ (the blades are engaged at the moment $t$), these
-  points are among those that $K$ covers during the step and that are not
-  in $K(t)$:
+  during the step and that are not already in $S(t)$. Since the points of the
+  lawn in $K(t)$ are in $S(t)$ (the blades are
+  engaged at the moment $t$), these points are among those that $K$ covers
+  during the step and that are not in $K(t)$:
   \[
     |S(t + dt)| - |S(t)|
     \le \text{area covered by $K$ during the step, outside $K(t)$} .
@@ -820,32 +834,36 @@ length of any path that cuts the whole lawn.
   At a cusp the mower stops ($ds = 0$) and $S$ gains nothing.
 
   \emph{Adding up.} Let the $i$-th run of the blades go from the moment
-  $t_i$ (the engagement) to the moment $t_i'$, and let $\ell_i$ be the
-  distance $P$ drives during it, so that $\ell_1 + \dots + \ell_n =
-  \ell_{\mathrm{mow}}$. Cut $[t_i, t_i']$ into steps $t_i = s_0 < s_1 <
-  \dots < s_m = t_i'$, each within one segment of the trajectory and short
-  enough for the bound above, and let $|ds_j|$ be the distance driven from
-  $s_{j-1}$ to $s_j$. The bound of each step uses only $K(s_{j-1}) \subset
-  S(s_{j-1})$, which holds whatever happened before, so for every $j$
+  $t_i$ (the engagement) to the moment $t_i'$, and let $\ell^{(i)}$ be
+  the distance $P$ drives during it, so that $\ell^{(1)} + \dots +
+  \ell^{(n)} = \ell_{\mathrm{mow}}$. Cut $[t_i, t_i']$ into steps $t_i =
+  t_{i,0} < t_{i,1} < \dots < t_{i,m} = t_i'$, each within one segment of
+  the trajectory and short enough for the bound above, and let $\Delta
+  s_j$ be the distance driven from $t_{i,j-1}$ to $t_{i,j}$. The bound of each
+  step uses only $K(t_{i,j-1}) \cap \Omega \subset
+  S(t_{i,j-1})$, which holds whatever happened before, so for every $j$
   \[
-    |S(s_j)| - |S(s_{j-1})| \le w_{\max}\,|ds_j| .
+    |S(t_{i,j})| - |S(t_{i,j-1})| \le w_{\max}\,\Delta s_j .
   \]
   Summing over $j$, the left-hand sides telescope:
   \[
-    |S(t_i')| - |S(t_i)| \le w_{\max} \sum_{j=1}^m |ds_j| = w_{\max}\,
-    \ell_i .
+    |S(t_i')| - |S(t_i)| \le w_{\max} \sum_{j=1}^m \Delta s_j = w_{\max}\,
+    \ell^{(i)} .
   \]
   Between runs $S$ does not change, and at the engagement $t_i$ it grows
   by $k_i$, so $|S(t_i)| = |S(t_{i-1}')| + k_i$ (with $|S(t_0')| = 0$).
-  Adding these $n$ jumps and $n$ inequalities, the area at the end $T$
-  satisfies
+  Adding these $n$ jumps and $n$ inequalities, the area at the end
+  $t_{\mathrm{end}}$ of the trajectory satisfies
   \[
-    |S(T)| \le \sum_{i=1}^{n} \bigl(k_i + w_{\max}\,\ell_i\bigr)
+    |S(t_{\mathrm{end}})| \le \sum_{i=1}^{n} \bigl(k_i +
+    w_{\max}\,\ell^{(i)}\bigr)
     = \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
     \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
-  the last step because each $k_i \le a_K$. The area cut lies in $S(T)$,
-  which gives the first inequality. If the whole lawn is cut, $A \le |S(T)| \le
+  the last step because each $k_i \le a_K$. The area cut lies in
+  $S(t_{\mathrm{end}})$,
+  which gives the first inequality. If the whole lawn is cut, $A \le
+  |S(t_{\mathrm{end}})| \le
   n\,a_K +
   w_{\max}\,\ell_{\mathrm{mow}}$. Subtracting $n\,a_K$ and dividing by
   $w_{\max} > 0$ gives the second inequality.
@@ -863,13 +881,16 @@ deck is ahead of the rear axle, so the middle of the band is farther from
 $C$ than $P$ is and moves faster, and this wins (Figure~\ref{fig:weff}). So the
 bound cannot use $w$: a
 trajectory that turns at full lock sweeps up to $\weff(\kmax)\,|ds| >
-w\,|ds|$ per step, and $n\,a_K + w\,\ell_{\mathrm{mow}}$ would be smaller
-than the area it cuts.
+w\,|ds|$ per step, and $n\,a_K + w\,\ell_{\mathrm{mow}}$ can then be
+smaller than the area it cuts: a long S-shaped path at full lock over
+uncut grass, with one engagement, sweeps nearly $a_K + \weff(\kmax)\,\ell$
+over the length $\ell$, more than $a_K + w\,\ell$ once
+$(\weff(\kmax) - w)\,\ell > a_K$.
 
 A trajectory that drives straight part of the time sweeps only $w$ per
 metre there. The proof gives the sharper bound
 \[
-  |S(T)| \le \sum_{i=1}^{n} k_i + \int \weff(\kappa)\,|ds| ,
+  |S(t_{\mathrm{end}})| \le \sum_{i=1}^{n} k_i + \int \weff(\kappa)\,|ds| ,
 \]
 with the curvature $\kappa$ of each step, but it depends on the
 trajectory. With $w_{\max}$ the bound is the same for every trajectory, and

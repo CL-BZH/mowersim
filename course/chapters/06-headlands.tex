@@ -41,14 +41,18 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
         \node[above] at (-0.6,1.8) {outside};
         \node[above] at (2.1,1.8) {$\Omega$};
         \draw[blue!70!black, dashed] (\px,0) circle (1.4);
-        \fill (\px,0) circle (0.05) node[below right] {$Y$};
+        \fill (\px,0) circle (0.05) node[above right] {$Y$};
         \draw[<->, red!70!black] (0,-0.25) -- (\px,-0.25);
         \node at (2.1,-2.25) {(\lab)};
       \end{scope}
     }
-    \node[red!70!black, above] at (1.1,-0.25) {$\operatorname{dist} \ge \zeta$};
-    \draw[blue!70!black] (2.2,0) -- (3.6,0) node[midway, above] {$\zeta$};
-    \node[red!70!black, below] at (7.45,-0.25) {$\operatorname{dist} < \zeta$};
+    \node[red!70!black, anchor=north, font=\footnotesize, fill=green!12, inner
+    sep=1pt] at (1.45,-0.45)
+      {$\operatorname{dist} \ge \zeta$};
+    \draw[blue!70!black] (2.2,0) -- (3.6,0) node[midway, below] {$\zeta$};
+    \node[red!70!black, anchor=north, font=\footnotesize, fill=green!12, inner
+    sep=1pt] at (7.5,-0.4)
+      {$\operatorname{dist} < \zeta$};
     \fill[red!70!black] (6.25,0.45) circle (0.05) node[left] {$Z$};
     \draw[densely dashed] (7.5,0) -- (6.25,0.45);
   \end{tikzpicture}
@@ -147,10 +151,12 @@ corners (Figure~\ref{fig:offsetgeom}).
 The code uses the geometry library Shapely, whose \code{buffer}$(-\zeta)$
 computes $\Omega_\zeta$, and replaces each such arc by the sharp corner where
 the
-two offset segments, extended, meet (a ``mitred join''): a corner then stays
-a single vertex, which the planner treats once. This adds to $\Omega_\zeta$ the
-small region between the arc and the sharp corner. The next proposition
-shows that its points still have a clearance of at least $\zeta$
+two offset segments, extended, meet (a ``mitred join''): a corner then stays a
+single vertex, which the planner treats once. This
+removes from $\Omega_\zeta$ the small region between the arc and the sharp
+corner: the region the planner uses is a little smaller than
+$\Omega_\zeta$. The next proposition shows that it stays inside
+$\Omega_\zeta$, so that its points keep a clearance of at least $\zeta$
 (Figure~\ref{fig:mitre}).
 
 Put the reflex corner at the origin. Let $\bn_1$ and $\bn_2$ be the unit
@@ -217,8 +223,11 @@ up to their intersection, the \emph{mitred corner}.
 \end{proof}
 
 Since $\sin(\gamma/2) \le 1$, $d_m \ge \zeta$. For a very sharp reflex corner
-($\gamma$ small) $d_m$ is large, and Shapely cuts the mitred corner off,
-which only removes points from $M$.
+($\gamma$ small) $d_m$ is large, and Shapely cuts the mitred corner off by a
+straight line (a bevel). This
+gives back to $M$ part of the region between the arc and the mitred
+corner, which lies in $\Omega_\zeta$: the region used stays between $M$
+and $\Omega_\zeta$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
@@ -226,7 +235,7 @@ which only removes points from $M$.
   \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
     \fill[blue!12] (-2.4,-2.4) rectangle (1.6,0);
     \fill[orange!18] (-2.4,0) rectangle (0,1.6);
-    \fill[blue!12!orange!18] (-2.4,-2.4) rectangle (0,0);
+    \fill[violet!22] (-2.4,-2.4) rectangle (0,0);
     \fill[pattern=north east lines, pattern color=black!40] (0,0) rectangle
       (1.6,1.6);
     \draw[thick] (1.6,0) -- (0,0) -- (0,1.6);
@@ -251,11 +260,13 @@ which only removes points from $M$.
     angle $\gamma$ there ($\gamma = 90°$ here). Near the corner the lawn is
     the union of the half-planes $H_1$ (blue, below the line of the
     horizontal edge) and $H_2$ (orange, left of the vertical edge), which
-    overlap bottom left. Their offsets by $\zeta$ are bounded by the dashed
+    overlap bottom left (violet). Their offsets by $\zeta$ are bounded by the
+    dashed
     lines; the boundary of $\Omega_\zeta$ (green) goes round the corner on an
-    arc of radius $\zeta$, while the mitred join follows the dashed lines to the
-    mitred corner, at the distance $d_m = \zeta/\sin(\gamma/2)$ from the
-    corner.}
+    arc of radius $\zeta$, while the mitred join follows the dashed lines to
+    the mitred corner, at
+    the distance $d_m = \zeta/\sin(\gamma/2)$ from the corner, and leaves
+    out the region between the arc and that corner.}
   \label{fig:mitre}
   \end{minipage}
 \end{figure}
@@ -362,17 +373,21 @@ $R + b_{\max}$. The next proposition says by how much and when.
       {angle=S--C--Fc};
     \fill (C) circle (0.025) node[above] {$C$};
     \fill[red!70!black] (Fc) circle (0.025);
-    \node[red!70!black, right] at (Fc) {$(a_f, -b_f)$};
+    \node[red!70!black, anchor=north west] at ($(Fc)+(0.06,-0.07)$)
+      {$(a_f, -b_f)$};
     \fill (S) circle (0.025);
+    \draw[densely dotted] (-0.75,-0.515) -- (2.35,-0.515)
+      node[right] {$\mathcal{D}$};
     \draw[<->, red!70!black] (C) ++(-96:1.945) -- ++(-96:0.511)
       node[midway, left] {$e$};
   \end{tikzpicture}
   \caption{The swing-out at full lock to the left, in the mower frame. The
-    dashed circle of radius $R + b_{\max}$ about $C$ touches, at the black
-    dot $(0, -b_{\max})$, the line along which the right side of the mower
-    (here the deck housing, at $b_{\max}$ from $P$) runs when it drives
-    straight; the outline itself is outside that circle. The front right
-    corner $(a_f, -b_f)$ turns on the red circle, $e$ farther out. The
+    dashed circle of radius $R + b_{\max}$ about $C$ touches, at the black dot
+    $(0, -b_{\max})$, the line $\mathcal{D}$
+    (dotted) along which the right side of the mower (here the deck
+    housing, at $b_{\max}$ from $P$) runs when it drives straight. The
+    front right corner $(a_f, -b_f)$, the point of the outline farthest
+    from $C$, turns on the red circle, $e$ farther out. The
     corner is ahead of the black dot by the angle $\psi^*$, so it points in
     any given direction $\psi^*$ of turn earlier.}
   \label{fig:swinggeom}
@@ -425,7 +440,8 @@ $R + b_{\max}$. The next proposition says by how much and when.
 
 \begin{example}{Swing-out of the default mower}{swingnum}
   At full lock, $R = \SI{\cnum{flRtwo}}{\metre}$, and $b_{\max} =
-  \cnum{bmax}$. The front right corner of the body is at $(a_f, -b_f) =
+  \SI{\cnum{bmax}}{\metre}$. The front right corner of the body is at $(a_f,
+  -b_f) =
   (L + L_{\mathrm{front}}, -W_{\mathrm{body}}/2) = (\cnum{af}, -\cnum{bf})$,
   at the distance
   \[

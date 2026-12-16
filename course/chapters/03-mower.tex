@@ -347,7 +347,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \node[red!70!black, anchor=north west] at (0.1,-0.03)
       {$\bv_P = v\,\bu$};
     \draw[densely dashed, red!70!black] (\L,0) -- ++(0.69,0)
-      node[pos=0.75, below=1pt] {$v\,\bu$};
+      node[pos=0.9, below=1pt] {$v\,\bu$};
     \draw[densely dashed, red!70!black] (\L+0.69,0) -- ++(0,0.4)
       node[midway, right] {$\omega L\,\bn$};
     \draw[->, very thick, red!70!black] (\L,0) -- ++(\d:0.8)
@@ -355,7 +355,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     % points and the wheelbase
     \fill (0,0) circle (0.03) node[below left=-1pt] {$P$};
     \fill (\L,0) circle (0.03);
-    \node at ($(\L,0)+(0.0,-0.17)$) {$F$};
+    \node at ($(\L,0)+(0.17,-0.2)$) {$F$};
     \draw[decorate, decoration={brace, amplitude=4pt}]
       (0,0.68) -- node[above=4pt] {$L$} (\L,0.68);
     \node at (0.6,-1.0) {(a)};
@@ -629,22 +629,17 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.5\textwidth}
-  \caption{The rear axle in a left turn about the centre of rotation $C$
-    (the mower heading to the right), with the tracks it has left behind.
-    The middle $P$ of the rear axle moves at the speed $v$ on a circle of
-    radius $R$ (green), the inner and outer wheels on circles of radii
-    $R - T/2$ (blue) and $R + T/2$ (orange). The turning adds
-    $\mp\tfrac T2\,\omega\,\bu$ to the velocity of the rear wheels: along
-    the mower, so they still roll without slipping, but the inner wheel
-    (left, at the distance $R - T/2$ from $C$) is slowed to}
+  \caption{The rear axle in a left turn about $C$ (the mower heading to
+    the right), with the tracks it has left behind. $P$ moves at the speed
+    $v = \omega R$ on a circle of radius $R$ (green). The turning adds
+    $\mp\tfrac T2\,\omega\,\bu$ to the velocity of the rear wheels, along
+    the mower, so they still roll without slipping: the inner wheel is
+    slowed to $\omega(R - T/2)$, on a circle of radius $R - T/2$ (blue), and
+    the outer one sped up to $\omega(R + T/2)$, on a circle of radius $R +
+    T/2$ (orange). The three arcs are concentric; the differential lets the
+    rear wheels turn at these different speeds. Drawn for $R = 2.5\,T$.}
   \label{fig:rearwheels}
-  \end{minipage}\par\smallskip
-  \noindent $v - \tfrac T2\,\omega$ and the outer wheel (right, at
-  $R + T/2$) sped up to $v + \tfrac T2\,\omega$. With $v = \omega R$, these
-  speeds are $\omega(R - T/2)$ and $\omega(R + T/2)$: each wheel runs on its
-  own circle about $C$, in the same time as $P$, and the three arcs are
-  concentric. Drawn for $R = 2.5\,T$; the differential between the rear
-  wheels lets them turn at different speeds.
+  \end{minipage}
 \end{figure}
 
   \emph{Front wheel.} Its centre is $F = P + L\,\bu$
@@ -1110,8 +1105,9 @@ wheel $\cnum{lkout10}°$, $\cnum{lkout20}°$, $\cnum{lkout30}°$ and
 $\cnum{lkout40}°$ when the inner wheel is at $10°$, $20°$, $30°$ and $40°$,
 against $\cnum{lkack10}°$, $\cnum{lkack20}°$, $\cnum{lkack30}°$ and
 $\cnum{lkack40}°$ for exact Ackermann
-steering (the angles turn about the kingpins, so $T$ in
-Proposition~\ref{prop:cotmean} is then the distance between them). When the
+steering (the wheels turn about the kingpins, so in Ackermann steering
+and in Proposition~\ref{prop:cotmean} below the track $T$ is then replaced
+by the distance $T_K$ between the kingpins). When the
 tie rod is in front of the axle, the arms point forwards and outwards
 instead, along the same lines. On some ride-on mowers the steering column
 turns a plate between the wheels, with one rod from the plate to each arm;
@@ -1169,7 +1165,7 @@ only approximates Ackermann steering: its two wheels do not quite satisfy
 the second relation. In the example above, with kingpins
 \SI{\cnum{lkK}}{\metre} apart, the inner wheel at $30°$ puts the outer one
 at $\cnum{lkout30}°$, not $\cnum{lkack30}°$, so that $\cot \cnum{lkout30}° -
-\cot 30° = \cnum{lkcout} - \cnum{lkc30} = \cnum{lkcdiff}$ instead of $T/L =
+\cot 30° = \cnum{lkcout} - \cnum{lkc30} = \cnum{lkcdiff}$ instead of $T_K/L =
 \cnum{lkK}/\cnum{mL} = \cnum{lkKL}$. The two wheels then turn about
 slightly different centres, and the angle $\delta$ of the bicycle model is
 no longer defined exactly. Two estimates are natural. Measuring both wheel
@@ -1178,7 +1174,7 @@ angles and taking the mean of their cotangents gives $\cot\delta =
 \cnum{lkmeandelta}°$, a centre of rotation between those of
 the two wheels. Measuring the inner wheel
 alone and using both relations as if the steering were exact gives
-$\cot\delta = \cot 30° + T/(2L) = \cnum{lkc30} + \cnum{lkhalfKL} =
+$\cot\delta = \cot 30° + T_K/(2L) = \cnum{lkc30} + \cnum{lkhalfKL} =
 \cnum{lkexact}$, so $\delta = \cnum{lkexactdelta}°$. The surest is to
 calibrate: drive a circle at a given
 setting of the steering, measure its radius $R$ (Appendix~\ref{ch:appendix}),
@@ -1217,7 +1213,9 @@ can be computed exactly.
     % forward (green) and reverse (orange) arcs
     \draw[very thick, green!50!black, ->] (C) ++(-90:\R)
       arc[start angle=-90, end angle=-90+\t, radius=\R];
-    \draw[very thick, orange!80!black, dashed, ->] (C) ++(-90:\R)
+    \draw[very thick, orange!80!black, dashed, postaction={decorate},
+      decoration={markings, mark=at position 0.6 with
+        {\arrow[solid]{Stealth[length=6pt]}}}] (C) ++(-90:\R)
       arc[start angle=-90, end angle=-90-\t, radius=\R];
     % radii and the angle kappa s at C
     \draw[densely dotted] (C) -- (P0) (C) -- (P1) (C) -- (P2);
@@ -1406,7 +1404,8 @@ $P$: each point of the mower moves on its own circle around $C$
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_1$};
       \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y-0.14)
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_2$};
-      \node[blue!60!black, left] at ($(C)!0.5!(\d,-\y)$) {$\rho_2$};
+      \node[blue!60!black, left, inner sep=1pt] at ($(C)!0.6!(\d,-\y)$)
+        {$\rho_2$};
       \node[left] at (0,\R/2) {$R$};
       \node at (-1.0,\R) {(b)};
     \end{scope}
@@ -1564,7 +1563,7 @@ explained at the end of the section.
   \def\hull{(\d-\r,-\y) -- (\d-\r,\y) arc[start angle=180, end angle=0,
     radius=\r] -- (\d+\r,-\y) arc[start angle=0, end angle=-180,
     radius=\r] -- cycle}
-  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=2.75, >=Stealth, font=\footnotesize,
       baseline=(base)]
     % the mower frame, as in (b): P at the origin, heading to the right
     \coordinate (base) at (0,-0.75);
@@ -1576,7 +1575,7 @@ explained at the end of the section.
     \draw[<->] (\d-\r-0.08,-\y) -- (\d-\r-0.08,\y) node[midway, left] {$c$};
     \draw[densely dotted] (\d-\r-0.1,\y) -- (\d,\y) (\d-\r-0.1,-\y) --
       (\d,-\y);
-    \draw[->] (\d,\y) -- ++(50:\r) node[pos=0.55, above left=-2pt] {$r$};
+    \draw[->] (\d,\y) -- ++(50:\r) node[pos=0.55, below right=-2pt] {$r$};
     \draw[<->] (\d-\r,-\y-0.33) -- (\d+\r,-\y-0.33)
       node[midway, below] {$2r$};
     \draw[densely dotted] (\d-\r,-\y-0.35) -- (\d-\r,-\y)
@@ -1592,7 +1591,7 @@ explained at the end of the section.
     \draw[densely dotted] (0,0.12) -- (0,0.6) (\d,\y) -- (\d,0.6);
     \node at (\d,-0.82) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=3.0, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=2.75, >=Stealth, font=\footnotesize,
       baseline=(base)]
     % a left turn about C = (0, 1) (R = 1 m), in the mower frame: the mower
     % heads to the right and C is on its left, above
@@ -1658,7 +1657,8 @@ explained at the end of the section.
   \caption{(a) The deck hull $K$ (dashed): the two blade discs (green)
     and the two notches (orange) at the front and back of their overlap,
     its centre $d$ ahead of $P$. (b) A left turn about $C$ of radius $R =
-    \SI{1}{\metre}$ (dotted: the line of the rear axle), tighter than full
+    \SI{1}{\metre}$ (dotted: the line of the rear axle and a radius $\rho$),
+    tighter than full
     lock to make the gap visible; the box on the right enlarges the front
     notch 9 times. The circle of radius $\rho = \SI{\cnum{hullrhotwo}}{\metre}$
     crosses the discs in two arcs (blue), with a gap of
@@ -1737,17 +1737,17 @@ not only on average.
     \draw[dashed] \hull;
     \draw[thick, rotate around={\a:(C)}] \hull;
     % one circle about C, and its pieces
-    \draw[black!50] (C) ++(-75:\rr) arc[start angle=-75, end angle=-30,
+    \draw[black!50] (C) ++(-82:\rr) arc[start angle=-82, end angle=-30,
       radius=\rr];
     \begin{scope}
       \clip[rotate around={\a:(C)}] \hull;
-      \draw[line width=2pt, green!50!black] (C) ++(-75:\rr)
-        arc[start angle=-75, end angle=-30, radius=\rr];
+      \draw[line width=2pt, green!50!black] (C) ++(-82:\rr)
+        arc[start angle=-82, end angle=-30, radius=\rr];
     \end{scope}
     \begin{scope}
       \clip \hull;
-      \draw[line width=2pt, blue!70!black] (C) ++(-75:\rr)
-        arc[start angle=-75, end angle=-30, radius=\rr];
+      \draw[line width=2pt, blue!70!black] (C) ++(-82:\rr)
+        arc[start angle=-82, end angle=-30, radius=\rr];
     \end{scope}
     \draw[densely dotted] (C) -- node[right] {$\rho$} ++(-60:\rr);
     % the new arc has the length rho d theta
@@ -1798,16 +1798,16 @@ not only on average.
       (\xo+\ds,\e) -- (\xo+\ds,0.58);
     \draw[<->, green!50!black] (\xo,0.56) -- node[above] {$|ds|$}
       (\xo+\ds,0.56);
-    \node[below left, inner sep=1pt] at (-\xo-0.05,\e) {$\xi_0$};
-    \node[below right, inner sep=1pt] at (\xo+0.035,\e) {$\xi_1$};
+    \node[below left, inner sep=1pt] at (-\xo-0.05,\e) {$a_0$};
+    \node[below right, inner sep=1pt] at (\xo+0.035,\e) {$a_1$};
     % width across the direction of travel
     \draw[<->] (0.62,{-\y-\r}) -- node[right] {$w$} (0.62,{\y+\r});
     \draw[densely dotted] (0.5,{-\y-\r}) -- (0.66,{-\y-\r})
       (0.5,{\y+\r}) -- (0.66,{\y+\r});
     \coordinate (Sb) at (0,-0.75);
     % axes of the frame
-    \draw[->] (-0.6,-0.62) -- (-0.25,-0.62) node[right] {$\xi$};
-    \draw[->] (-0.6,-0.62) -- (-0.6,-0.3) node[above] {$\eta$};
+    \draw[->] (-0.6,-0.62) -- (-0.25,-0.62) node[right] {$a$};
+    \draw[->] (-0.6,-0.62) -- (-0.6,-0.3) node[above] {$b$};
   \end{tikzpicture}
   \\ (a) & (b)
   \end{tabular*}
@@ -1819,9 +1819,9 @@ not only on average.
     green), between the circles of radii $\rho_{\mathrm{in}}$ and
     $\rho_{\mathrm{out}}$ (dotted), of area $\frac12(\rho_{\mathrm{out}}^2 -
     \rho_{\mathrm{in}}^2)\,d\theta$, while $P$ travels $R\,d\theta$.
-    (b) Straight ahead, $K$ advances by $|ds|$. In the coordinates
-    $(\xi, \eta)$, $\xi$ along the direction of travel and $\eta$ across
-    it, on a line $\eta = \text{const}$ the new piece (dark green) has the
+    (b) Straight ahead, $K$ advances by $|ds|$. In the mower frame at the start
+    of the step, with $a$ along the direction of travel and $b$ across
+    it, on a line $b = \text{const}$ the new piece (dark green) has the
     length $|ds|$, so
     the new region (light green), across the width $w$, has the area
     $w\,|ds|$. Both for the default deck.}
@@ -1890,27 +1890,29 @@ not only on average.
   these points was covered before and the step is short enough that
   $I(\rho)$ does not reach round to the initial arc.
 
-  Straight ahead ($\kappa = 0$), take coordinates $(\xi, \eta)$ with $\xi$
-  along the direction of travel. $K$ is convex, so each line $\eta =
-  \text{const}$ meets it in one segment $\{\xi_0 \le \xi \le \xi_1\}$, and
-  these lines meet $K$ for $\eta$ in an interval of length $w$, the
+  Straight ahead ($\kappa = 0$), take the mower frame at the start of
+  the step, with coordinates $(a, b)$, $a$ along the direction of travel. $K$
+  is convex, so each line $b =
+  \text{const}$ meets it in one segment $\{a_0 \le a \le a_1\}$, and
+  these lines meet $K$ for $b$ in an interval of length $w$, the
   cutting width: $K$ reaches from $\min_i y_i - r$ to $\max_i y_i + r$
   across the direction of travel. While $K$
   advances by $ds > 0$, the segment slides through the positions
-  $[\xi_0 + t, \xi_1 + t]$, $0 \le t \le ds$, which together cover $[\xi_0,
-  \xi_1 + ds]$. The points of the line not
-  in the initial segment that $K$ covers are thus those of $\{\xi_1 < \xi \le
-  \xi_1 + ds\}$, of length $ds$; in reverse, those of $\{\xi_0 + ds \le \xi
-  < \xi_0\}$, of length $|ds|$. So the new area is at most
-  $\int |ds|\,d\eta$ over an interval of $\eta$ of length $w$, that is
+  $[a_0 + t, a_1 + t]$, $0 \le t \le ds$, which together cover $[a_0,
+  a_1 + ds]$. The points of the line not
+  in the initial segment that $K$ covers are thus those of $\{a_1 < a \le
+  a_1 + ds\}$, of length $ds$; in reverse, those of $\{a_0 + ds \le a
+  < a_0\}$, of length $|ds|$. So the new area is at most
+  $\int |ds|\,db$ over an interval of $b$ of length $w$, that is
   $w\,|ds|$ (Figure~\ref{fig:sliding}, b).
 \end{proof}
 The proposition bounds what $K$ covers, not what the blades cut at each
 instant. Since the blades lie in $K$, all the grass they cut from the
 moment they are engaged lies in the area that $K$ has covered since then:
-at most $a_K$ at the start, plus $\weff\,ds$ for each piece $ds$ of the
-drive. That cumulative bound is the one Chapter~\ref{ch:measuring} uses. Per
-instant, the discs can cut more than $\weff\,ds$: $K$ also covers the
+at most $a_K$ at the start, plus $\weff\,|ds|$ for each piece of length
+$|ds|$ of the drive. That cumulative bound is the one
+Chapter~\ref{ch:measuring} uses. Per
+instant, the discs can cut more than $\weff\,|ds|$: $K$ also covers the
 notches between them, where the blades do not cut, and a disc may cut that
 grass a moment later, but it was counted when $K$ first covered it.
 
@@ -1919,8 +1921,9 @@ of the deck.
 
 \begin{proposition}{The deck hull seen from the centre of rotation}{hullarc}
   Let the deck have two blades, with centres $U_1 = (d, y_1)$ and $U_2 =
-  (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$, so that $K$ is
-  the set of points within $r$ of the segment $[U_2, U_1]$. In a left turn of
+  (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$; $K$ is the set of
+  points within $r$ of the
+  segment $[U_2, U_1]$ (Section~\ref{sec:deck}). In a left turn of
   radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |CU_i|$
   as in Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
@@ -2706,13 +2709,16 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
   discs, so it is convex, hence in
   one piece, and closed and bounded. The distance to $C$ is continuous, so
-  on the overlap it takes all the values of an interval $[m, M]$, and the
-  circle meets the overlap when $m \le \rho \le M$. The overlap
-  lies in both discs, so $\rho_2 - r \le m$ and $M \le \rho_1 + r$. The
-  circles with a gap are thus those with $\rho_2 - r \le \rho < m$, which pass
+  on the overlap it takes all the values of an interval $[\rho_-, \rho_+]$, and
+  the
+  circle meets the overlap when $\rho_- \le \rho \le \rho_+$. The overlap
+  lies in both discs, so $\rho_2 - r \le \rho_-$ and $\rho_+ \le \rho_1 + r$.
+  The
+  circles with a gap are thus those with $\rho_2 - r \le \rho < \rho_-$, which
+  pass
   the overlap on
   the side of $C$, through the back notch, and those with
-  $M < \rho \le \rho_1 + r$, which pass it on the far side, through the
+  $\rho_+ < \rho \le \rho_1 + r$, which pass it on the far side, through the
   front notch (Figure~\ref{fig:gapbands}).
 
 \begin{figure}[H]
@@ -2776,7 +2782,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \caption{The circles about $C$ with a gap, drawn schematically, with
     discs that overlap more than the blades do and $C$ up and to the left,
     as in a left turn. The distances from $C$ to the overlap (darker green)
-    fill $[m, M]$ (grey band), reached at the two black dots. The circles
+    fill $[\rho_-, \rho_+]$ (grey band), reached at the two black dots. The
+    circles
     that meet both discs go from $\rho_2 - r$ to $\rho_1 + r$ (blue dots,
     the second at $G$). Those that meet both discs but not the overlap (red
     bands) pass on the side of $C$, through the back notch, or on the far
@@ -2785,7 +2792,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{minipage}
 \end{figure}
 
-  To find $M$, we look for the point of the overlap farthest from $C$, in
+  To find $\rho_+$, we look for the point of the overlap farthest from $C$, in
   three steps.
 
   \emph{It is on the edge of the overlap.} Take any point $Q$ of the
@@ -2969,7 +2976,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
     \fill[blue!70!black] (0.385,-0.123) circle (0.06);
     \node[blue!70!black, below=2pt] at (0.385,-0.123) {$G$};
-    \node[right, font=\footnotesize] at (1.065,0.251) {$M = |CG|$};
+    \node[right, font=\footnotesize] at (1.065,0.251) {$\rho_+ = |CG|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(a) $G$ in the outer disc};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
@@ -3004,17 +3011,19 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
     \fill[blue!70!black] (0.965,0.537) circle (0.06);
     \node[blue!70!black, right=2pt] at (0.965,0.537) {$G$};
-    \node[left, font=\footnotesize] at (-0.404,-1.164) {$M = |CI|$};
+    \node[left, font=\footnotesize] at (-0.404,-1.164) {$\rho_+ = |CI|$};
     \node[above, font=\footnotesize] at (1.080,1.400) {$|CG|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(b) $G$ outside the outer disc};
   \end{tikzpicture}
-  \caption{Finding $M$, the largest distance from $C$ to the overlap (darker
+  \caption{Finding $\rho_+$, the largest distance from $C$ to the overlap
+  (darker
     green), schematically. The edge of the overlap is an arc of the inner
     disc (blue) and one of the outer disc (orange), meeting at $I$ and
     $I'$; round the inner disc, the distance to $C$ is largest at $G$, on
     the line $CU_1$ (dotted). (a) Gentle turn: $G$ is on the blue arc, so
-    $M = |CG|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the outer
-    disc, so $M = |CI|$; the circles between $|CI|$ (dashed) and $|CG|$
+    $\rho_+ = |CG|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the
+    outer
+    disc, so $\rho_+ = |CI|$; the circles between $|CI|$ (dashed) and $|CG|$
     (dotted, red band) have a gap in the front notch.}
   \label{fig:findM}
 \end{figure}
@@ -3031,17 +3040,17 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   C = (d, -y_1 - R)$ has a negative second coordinate, so it is not on the
   orange arc, which is above $U_2$ (its points have $b \ge 0 > -y_1$): on the
   orange arc the distance is largest at $I$ or $I'$,
-  which are also on the blue arc. So $M$ is the largest distance to $C$
+  which are also on the blue arc. So $\rho_+$ is the largest distance to $C$
   on the blue arc alone. Two cases:
   \begin{itemize}
     \item If $G$ is on the blue arc, that is, in the outer disc, then
-      $M = |CG| = \rho_1 + r$: every circle that meets the inner disc also
-      meets the overlap, and no circle has a gap at the front.
-    \item Otherwise $M$ is reached at a corner, and it is $I$, which is
+      $\rho_+ = |CG| = \rho_1 + r$: every circle with $\rho_- \le \rho \le
+      \rho_1 + r$ meets the overlap, and no circle has a gap at the front.
+    \item Otherwise $\rho_+$ is reached at a corner, and it is $I$, which is
       farther from $C$ than $I'$:
       $|CI|^2 = (d + \sigma)^2 + R^2 > (d - \sigma)^2 + R^2 = |CI'|^2$
       (Figure~\ref{fig:corners}). Then
-      $M = |CI| < |CG|$, and the circles with $|CI| < \rho \le |CG|$ have a
+      $\rho_+ = |CI| < |CG|$, and the circles with $|CI| < \rho \le |CG|$ have a
       gap at the front.
   \end{itemize}
 
@@ -3082,8 +3091,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{minipage}\hfill
   \begin{minipage}[c]{0.55\textwidth}
   \caption{The distances from $C$ to the corners, schematically. $C$ is
-    on the line of the rear axle (dashed), at the distance $R$ from its
-    midpoint $P$; $I'$ and $I$ are on the centre line of the deck, at the
+    on the line of the rear axle (the vertical line through $P$), at the
+    distance $R$ from its midpoint $P$; $I'$ and $I$ are on the centre line of
+    the deck, at the
     distances $d - \sigma$ and $d + \sigma$ from $P$. The right triangles $PCI'$
     (blue) and $PCI$ (red), with the right angle at $P$, give
     $|CI'|^2 = (d - \sigma)^2 + R^2$ and $|CI|^2 = (d + \sigma)^2 + R^2$: $I$
@@ -3126,10 +3136,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \node at ($(\d,\y)+(-35:0.065)$) {$\chi_I$};
     \draw[red!70!black] (\d,\y) ++(0:0.10) arc[start angle=0,
       end angle=-65.29, radius=0.10];
-    \node[red!70!black] at ($(\d,\y)+(-20:0.115)$) {$\chi_G$};
+    \node[red!70!black] at ($(\d,\y)+(-24:0.13)$) {$\chi_G$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y_1$};
-    \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
+    \node[above, inner sep=1pt] at (\d+0.017,0.0) {$\sigma$};
     \node[right] at (\d+0.045,0.13) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
     \fill (\d,0) circle (0.003) node[above left] {$H$};
@@ -3147,8 +3157,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
-  \caption{Near the corner $I$, at true scale (the red box of
-    Figure~\ref{fig:fslide}, a, enlarged). The blue arc goes from $I'$ to
+  \caption{Near the corner $I$, at true scale (about the red box of
+    Figure~\ref{fig:fslide}, a, enlarged and extended a little to the left
+    so that $I'$ shows). The blue arc goes from $I'$ to
     $I$. The right triangle $U_1HI$, with $H = (d, 0)$, has the sides $y_1$,
     $r$ and $\sigma = \sqrt{r^2 - y_1^2}$, so $I = (d + \sigma, 0)$. Seen from
     $U_1$,
@@ -3188,7 +3199,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       angle $\chi_I$ with $\tan\chi_I = y_1/\sigma$ (and $\sin\chi_I = y_1/r$,
       the hypotenuse being $r$).
     \item The point $G$ is in the direction of
-      $\overrightarrow{CU_1} = (d, -(R - y_1))$, which drops by $R - y_1$ over
+      $U_1 - C = (d, -(R - y_1))$, which drops by $R - y_1$ over
       the forward distance $d > 0$, so $G$ is at the angle $\chi_G$ with
       $\tan\chi_G = (R - y_1)/d$, between $0$ and $90^\circ$.
   \end{itemize}

@@ -2007,14 +2007,79 @@ from the shape of the deck.
       $b = y_1$. On the front side, it is
       $\sqrt{(d + r)^2 + (R - b)^2}$ and increases as $b$ goes down from
       $y_1$ to $y_2$.
-    \item On a circle of centre $U$ and radius $r$, the point at the angle
-      $\varphi$ is $U + r(\cos\varphi, \sin\varphi)$, and its squared
-      distance to $C$ is $|CU|^2 + r^2 + 2r\,(U - C)\cdot(\cos\varphi,
-      \sin\varphi) = |CU|^2 + r^2 - 2r\,|CU|\cos(\varphi - \alpha)$, where
-      $\alpha$ is the direction of $C - U$. It is smallest at
-      $\varphi = \alpha$ (the point of the circle towards $C$), largest at
-      $\varphi = \alpha + \pi$ (the point opposite), and monotone in
-      between, on both sides.
+  \end{itemize}
+  On each half-circle, the distance to $C$ is found as follows
+  (Figure~\ref{fig:circledist}). Let $U$ be $U_1$ or $U_2$, and let
+  $\alpha$ be the angle of the vector $C - U$ ($\alpha_1$ for $U_1$,
+  $\alpha_2$ for $U_2$), so that
+  \[
+    C - U = |CU|\,(\cos\alpha, \sin\alpha) .
+  \]
+  The point of the circle of centre $U$ and radius $r$ at the angle
+  $\varphi$ is $Q = U + r\,\bm{e}$, with the unit vector $\bm{e} =
+  (\cos\varphi, \sin\varphi)$. So $Q - C = (U - C) + r\,\bm{e}$, and
+  expanding the square of its norm, with $|\bm{e}| = 1$,
+  \[
+    |Q - C|^2 = |U - C|^2 + 2r\,(U - C)\cdot\bm{e} + r^2 .
+  \]
+  The dot product is
+  \[
+    (U - C)\cdot\bm{e} = -|CU|\,(\cos\alpha\cos\varphi +
+    \sin\alpha\sin\varphi) = -|CU|\cos(\varphi - \alpha) ,
+  \]
+  so
+  \[
+    |Q - C|^2 = |CU|^2 + r^2 - 2r\,|CU|\cos(\varphi - \alpha) .
+  \]
+  As $\varphi$ goes from $\alpha$ to $\alpha + \pi$, $\cos(\varphi -
+  \alpha)$ decreases from $1$ to $-1$, so $|Q - C|$ increases from $|CU| -
+  r$ to $|CU| + r$; from $\alpha + \pi$ to $\alpha + 2\pi$ it decreases
+  back. The distance is thus smallest at $\varphi = \alpha$, the point of
+  the circle towards $C$, largest at $\varphi = \alpha + \pi$, the point
+  opposite, and monotone on each of the two half-circles between them.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.4\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+    % schematic: U at the origin, r = 1, C at the angle alpha = 124 deg
+    \def\al{124}\def\ph{30}\def\cu{2.9}
+    \coordinate (U) at (0,0);
+    \coordinate (C) at (\al:\cu);
+    \coordinate (Q) at (\ph:1);
+    \fill[green!15] (U) circle (1);
+    \draw[green!40!black] (U) circle (1);
+    \draw[densely dotted] (C) -- ($(U)!1.35!(\al+180:1)$);
+    \draw[black!50] (U) -- (1.6,0);
+    \draw[->, thick] (U) -- (Q) node[pos=0.7, above left, inner sep=1pt]
+      {$r\,\bm{e}$};
+    \draw[red!70!black, thick] (C) -- (Q);
+    \draw (U) ++(0:0.5) arc[start angle=0, end angle=\ph, radius=0.5];
+    \node at (\ph/2:0.7) {$\varphi$};
+    \draw (U) ++(0:0.22) arc[start angle=0, end angle=\al, radius=0.22];
+    \node at (105:0.42) {$\alpha$};
+    \fill[blue!70!black] (\al:1) circle (0.05)
+      node[left, inner sep=3pt] {towards $C$};
+    \fill[blue!70!black] (\al+180:1) circle (0.05)
+      node[right, inner sep=3pt] {opposite};
+    \fill (C) circle (0.05) node[left] {$C$};
+    \fill (U) circle (0.04) node[below left, inner sep=2pt] {$U$};
+    \fill (Q) circle (0.05) node[right, inner sep=2pt] {$Q$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.56\textwidth}
+  \caption{The distance from $C$ to the point $Q = U + r\,\bm{e}$ of a
+    blade circle (schematic). $\varphi$ is the angle of $\bm{e}$ and
+    $\alpha$ that of $C - U$, both from the $\ax{a}$ axis (grey). The
+    distance $|CZ|$ (red) is smallest at the point towards $C$ ($\varphi =
+    \alpha$), largest at the point opposite ($\varphi = \alpha + \pi$), on
+    the line through $C$ and $U$ (dotted), and it changes monotonically on
+    each half-circle between them.}
+  \label{fig:circledist}
+  \end{minipage}
+\end{figure}
+
+  \begin{itemize}
     \item About $U_1$: $C - U_1 = (-d, R - y_1)$ has a negative first
       coordinate and a second one $\ge 0$, so $\alpha_1$ is between
       $90°$ and $180°$: the point towards $C$, $N_{\mathrm{in}}$, is on the

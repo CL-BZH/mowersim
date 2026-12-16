@@ -2191,8 +2191,19 @@ $C$.
     = \rho_2^2 - \rho_1^2 + 2r(\rho_1 + \rho_2)
     = 4Ry_1 + 2r(\rho_1 + \rho_2),
   \]
-  since $(R + y_1)^2 - (R - y_1)^2 = 4Ry_1$. Dividing by $2R$ and writing
-  $\rho_i/R = \rho_i u$,
+  since $(R + y_1)^2 - (R - y_1)^2 = 4Ry_1$. By
+  Proposition~\ref{prop:weff}, $\weff = (\rho_{\mathrm{out}}^2 -
+  \rho_{\mathrm{in}}^2)/(2R)$, so
+  \[
+    \weff(u) = \frac{4Ry_1 + 2r(\rho_1 + \rho_2)}{2R}
+    = 2y_1 + r\,\frac{\rho_1 + \rho_2}{R} .
+  \]
+  With $1/R = u$,
+  \[
+    \frac{\rho_1}{R} = \sqrt{\frac{d^2}{R^2} + \Bigl(1 - \frac{y_1}{R}
+    \Bigr)^2} = \sqrt{d^2u^2 + (1 - y_1u)^2} ,
+  \]
+  and in the same way $\rho_2/R = \sqrt{d^2u^2 + (1 + y_1u)^2}$, so
   \[
     \weff(u) = 2y_1 + r\Bigl(\sqrt{d^2u^2 + (1 - y_1u)^2}
       + \sqrt{d^2u^2 + (1 + y_1u)^2}\Bigr).

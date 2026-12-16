@@ -109,7 +109,7 @@ between two samples.
     \Delta s = \frac h2 \,\frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
   \]
   between two samples, then:
-  \begin{enumerate}
+  \begin{enumerate}[label=(\roman*)]
     \item between two samples, no point of the blade discs (a point fixed
       on the mower, which moves with it) moves more than $h/2$;
     \item let $X$ be a point of the lawn that a blade covers at some
@@ -121,7 +121,7 @@ between two samples.
 
 The simulator looks at the blades only at the samples: grass that a
 blade covers only between two samples is missed (Figure~\ref{fig:missed}).
-By claim~2 such grass is at most $h/4$ outside the blade disc at the
+By claim~(ii) such grass is at most $h/4$ outside the blade disc at the
 nearest sample. So all the missed grass lies in a band at most $h/4$
 wide, a quarter of a cell, along the edge of the marked region.
 
@@ -156,11 +156,11 @@ wide, a quarter of a cell, along the edge of the marked region.
   \begin{minipage}[c]{0.54\textwidth}
   \caption{A blade disc driven to the right, seen at two successive samples
     $t_k$ and $t_{k+1}$ (dashed circles; the step, at most $h/2$ by
-    claim~1, is exaggerated). Green: under the blade at a sample, so
+    claim~(i), is exaggerated). Green: under the blade at a sample, so
     marked. Red: swept between the two samples only, so missed; with the
     two blades, the notch between them loses grass in the same way. A
     missed point such as $X$ is within $h/4$ of a dashed circle
-    (claim~2).}
+    (claim~(ii)).}
   \label{fig:missed}
   \end{minipage}
 \end{figure}

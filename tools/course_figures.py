@@ -343,7 +343,7 @@ def fig_offsets():
             for ring in [poly.exterior, *poly.interiors]:
                 xy = np.asarray(ring.coords)
                 ax.plot(xy[:, 0], xy[:, 1], color=C["forward"], lw=1.4)
-        ax.set_title(f"offset by c = {c} m")
+        ax.set_title(f"offset by $\\zeta$ = {c} m")
         ax.tick_params(labelsize=7)
     save(fig, "offsets.pdf")
 
@@ -452,7 +452,7 @@ def fig_headlands():
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)
-        axes[row, 0].set_title(f"{name}: two headland passes, c₁ = {h.first_offset:.3f} m")
+        axes[row, 0].set_title(f"{name}: two headland passes, ζ₁ = {h.first_offset:.3f} m")
         axes[row, 1].set_title(f"cut {d['coverage_%']}%, {d['collisions']} collisions, "
                                f"{d['time_min']} min")
         for ax in axes[row]:

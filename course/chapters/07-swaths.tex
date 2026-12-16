@@ -3,11 +3,12 @@
 
 Once the headland is mowed (Chapter~\ref{ch:headlands}), the region left
 inside it, the \emph{interior}, is mowed by parallel straight passes. With
-$n$ headland rings, the last at the clearance $c_n = c_1 + (n - 1)\lambda$, the
+$n$ headland rings, the last at the clearance $\zeta_n = \zeta_1 + (n -
+1)\lambda$, the
 interior is the lawn offset (Definition~\ref{def:offset}) by
-$c_n + w/2 - o$, where $o$ is the overlap kept between neighbouring passes
+$\zeta_n + w/2 - o$, where $o$ is the overlap kept between neighbouring passes
 ($\lambda = w - o$; $o = \SI{\cnum{ocm}}{\centi\metre}$ for the default
-mower). The last ring cuts up to $c_n + w/2$ from the border, so the
+mower). The last ring cuts up to $\zeta_n + w/2$ from the border, so the
 interior is what the rings leave plus a band of width $o$ that the last
 ring has already cut: the passes overlap the headland as they overlap
 each other. This
@@ -117,7 +118,7 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
-  With two headland passes ($c_2 = \cnum{cone} + \cnum{lambda} =
+  With two headland passes ($\zeta_2 = \cnum{cone} + \cnum{lambda} =
   \SI{\cnum{ctwo}}{\metre}$) the rectangle is offset by $\cnum{ctwo} +
   \cnum{mwhalf} - \cnum{om} = \SI{\cnum{rioff}}{\metre}$, and its interior
   is $\cnum{rectL} - 2 \times \cnum{rioff} = \SI{\cnum{riL}}{\metre}$ by
@@ -136,7 +137,7 @@ edge on the axes of the blades (Section~\ref{sec:howmany}). This is what
 Proposition~\ref{prop:headlandcount} assumed when it
 counted the headland passes, up to the overlap $o$: since the interior
 reaches $o$ into the cut of the last ring, the condition actually needed is
-$c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
+$\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
 the default mower, both examples of this chapter satisfy it: with two
 rings, $\cnum{cone} + \cnum{lambda} + \cnum{mwhalf} - \cnum{om} =
 \cnum{condtwo} \ge \cnum{aturn} + \cnum{mgm} - \cnum{dr} =

@@ -9,23 +9,24 @@ the turns at the ends of the main passes to stay on the lawn.}
 \esssection{Offsets and clearances}
 
 \begin{essdef}[3]{Offset region}{def:offset}
-The \emph{offset} of the lawn $\Omega$ by a distance $c\ge0$ is the set
-of points at distance at least $c$ from the outside of $\Omega$ (beyond
+The \emph{offset} of the lawn $\Omega$ by a distance $\zeta\ge0$ is the set
+of points at distance at least $\zeta$ from the outside of $\Omega$ (beyond
 the border, or in a hole):
 \[
-  \Omega_c=\{p\in\Omega:\operatorname{dist}(p,\R^2\setminus\Omega)\ge c\}.
+  \Omega_\zeta=\{Y\in\Omega:\operatorname{dist}(Y,\R^2\setminus\Omega)\ge
+  \zeta\}.
 \]
 In mathematical morphology, it is the \emph{erosion} of $\Omega$ by the
-disc of radius $c$.
+disc of radius $\zeta$.
 \end{essdef}
 
 \begin{essdef}[3]{Headland rings}{fig:clearance}
-The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
-$c_k=c_1+(k-1)\lambda$, where $\lambda=w-o$ is the spacing between
+The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$, with
+$\zeta_k=\zeta_1+(k-1)\lambda$, where $\lambda=w-o$ is the spacing between
 passes, the cutting width $w$ less a small overlap $o$
 ($\lambda=\SI{\cnum{lambda}}{\metre}$ for the default mower). Each ring is
 walked with the lawn on its left; the first clearance is
-$c_1=b_{\max}+m+\varepsilon$, with $b_{\max}$ the half-width of the mower
+$\zeta_1=b_{\max}+m+\varepsilon$, with $b_{\max}$ the half-width of the mower
 at its widest, the deck housing ($\SI{\cnum{bmax}}{\metre}$), $m$ a safety
 margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
 by the planner in steps of \SI{5}{\centi\metre}, minimising
@@ -34,14 +35,14 @@ the length of the boundary, $F$ the corners without a collision-free path,
 counted \SI{4}{\metre\squared} each, $\ell_{\mathrm{trim}}$ the length
 trimmed off the rings). On the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
-$c_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
-$c_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
+$\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
+$\zeta_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
 blades.
 \end{essdef}
 
 \essfig[0.85\linewidth]{figures/offsets}{The garden offset by
 \SI{0.6}{\metre}, \SI{1.8}{\metre} and \SI{3}{\metre} (blue: the boundary
-of $\Omega_c$): at \SI{1.8}{\metre} the flower bed's ring has merged with
+of $\Omega_\zeta$): at \SI{1.8}{\metre} the flower bed's ring has merged with
 the border's; at \SI{3}{\metre} the region is about to split in two
 (course, Figure~\bk{fig:offsets}).}
 
@@ -158,22 +159,22 @@ manoeuvre with a reverse leg started \SI{2}{\metre} before the corner
 
 \begin{essthm}[3]{Number of headland passes}{prop:headlandcount}
 Let the border be straight and perpendicular to the main passes; let
-$c_1$ be the clearance of the first ring, $\lambda=w-o$ the spacing of
+$\zeta_1$ be the clearance of the first ring, $\lambda=w-o$ the spacing of
 the rings, $m$ the safety margin, $d$ the distance from the rear axle to
 the blade centres and $r$ the blade radius. A main pass must end with its
 rear axle at $a_{\mathrm{turn}}+m$ from the border, where
 $a_{\mathrm{turn}}$ is how far the turn at its end reaches beyond the
 rear axle; its blades cut up to $d+r$ ahead of the axle. The $k$-th ring
-cuts up to $c_1+(k-1)\lambda+w/2$ from the border. The rings reach the
+cuts up to $\zeta_1+(k-1)\lambda+w/2$ from the border. The rings reach the
 front of the blades at the end of the main passes if their number $n$
-satisfies $c_1+(n-1)\lambda+w/2\ge a_{\mathrm{turn}}+m-(d+r)$, that is,
+satisfies $\zeta_1+(n-1)\lambda+w/2\ge a_{\mathrm{turn}}+m-(d+r)$, that is,
 for the smallest such $n$,
 \[
-  n=\max\Bigl(1,\;1+\Bigl\lceil\frac{a_{\mathrm{turn}}+m-(d+r)-c_1-w/2}
+  n=\max\Bigl(1,\;1+\Bigl\lceil\frac{a_{\mathrm{turn}}+m-(d+r)-\zeta_1-w/2}
   {\lambda}\Bigr\rceil\Bigr).
 \]
 Since the main passes overlap the last ring by $o$, the condition the
-interior actually needs is $c_1+(n-1)\lambda+w/2-o\ge a_{\mathrm{turn}}+m-
+interior actually needs is $\zeta_1+(n-1)\lambda+w/2-o\ge a_{\mathrm{turn}}+m-
 (d+r)$; it holds in the examples ($\cnum{condtwo}\ge\cnum{condtwoneed}$
 with two rings). Where the border is oblique the turn needs more room,
 and the passes are shortened until every turn fits.
@@ -181,7 +182,7 @@ and the passes are shortened until every turn fits.
 
 \begin{essex}[2]{Two passes}{ex:twopasses}
 With $a_{\mathrm{turn}}=\cnum{aturn}$ (the fastest three-point turn),
-$m=\cnum{mgm}$, $d+r=\cnum{dr}$, $c_1=\cnum{cone}$, $w/2=\cnum{mwhalf}$
+$m=\cnum{mgm}$, $d+r=\cnum{dr}$, $\zeta_1=\cnum{cone}$, $w/2=\cnum{mwhalf}$
 and $\lambda=\cnum{lambda}$ (all in metres):
 $n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
 \end{essex}

@@ -11,22 +11,23 @@ that the mower can drive without leaving the lawn.
 \section{Offsetting the lawn}
 
 \begin{definition}{Offset region}{offset}
-  The \emph{offset} of the lawn $\Omega$ by a distance $c \ge 0$ is the set of
-  points at distance at least $c$ from the outside of $\Omega$ (the region
+  The \emph{offset} of the lawn $\Omega$ by a distance $\zeta \ge 0$ is the set
+  of
+  points at distance at least $\zeta$ from the outside of $\Omega$ (the region
   beyond the border and the holes):
   \[
-    \Omega_c = \{\, p \in \Omega : \operatorname{dist}(p, \R^2 \setminus
-    \Omega) \ge c \,\}.
+    \Omega_\zeta = \{\, Y \in \Omega : \operatorname{dist}(Y, \R^2 \setminus
+    \Omega) \ge \zeta \,\}.
   \]
   In mathematical morphology it is the \emph{erosion} of $\Omega$ by the disc
-  of radius $c$.
+  of radius $\zeta$.
 \end{definition}
 
-Here $\operatorname{dist}(p, X) = \inf_{x \in X} |p - x|$ is the distance
-from $p$ to a set $X$: the greatest number that is at most every distance
-$|p - x|$ with $x \in X$. The name \emph{erosion} comes from an equivalent
-description, with the open disc $B(p, c) = \{\, q : |p - q| < c \,\}$ of
-radius $c$ about $p$ (Figure~\ref{fig:offsetdisc}).
+Here $\operatorname{dist}(Y, X) = \inf_{Z \in X} |Y - Z|$ is the distance
+from $Y$ to a set $X$: the greatest number that is at most every distance
+$|Y - Z|$ with $Z \in X$. The name \emph{erosion} comes from an equivalent
+description, with the open disc $B(Y, \zeta) = \{\, Z : |Y - Z| < \zeta \,\}$ of
+radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
 
 \begin{figure}[H]
   \centering
@@ -40,65 +41,72 @@ radius $c$ about $p$ (Figure~\ref{fig:offsetdisc}).
         \node[above] at (-0.6,1.8) {outside};
         \node[above] at (2.1,1.8) {$\Omega$};
         \draw[blue!70!black, dashed] (\px,0) circle (1.4);
-        \fill (\px,0) circle (0.05) node[below right] {$p$};
+        \fill (\px,0) circle (0.05) node[below right] {$Y$};
         \draw[<->, red!70!black] (0,-0.25) -- (\px,-0.25);
         \node at (2.1,-2.25) {(\lab)};
       \end{scope}
     }
-    \node[red!70!black, above] at (1.1,-0.25) {$\operatorname{dist} \ge c$};
-    \draw[blue!70!black] (2.2,0) -- (3.6,0) node[midway, above] {$c$};
-    \node[red!70!black, below] at (7.45,-0.25) {$\operatorname{dist} < c$};
-    \fill[red!70!black] (6.25,0.45) circle (0.05) node[left] {$q$};
+    \node[red!70!black, above] at (1.1,-0.25) {$\operatorname{dist} \ge \zeta$};
+    \draw[blue!70!black] (2.2,0) -- (3.6,0) node[midway, above] {$\zeta$};
+    \node[red!70!black, below] at (7.45,-0.25) {$\operatorname{dist} < \zeta$};
+    \fill[red!70!black] (6.25,0.45) circle (0.05) node[left] {$Z$};
     \draw[densely dashed] (7.5,0) -- (6.25,0.45);
   \end{tikzpicture}
-  \caption{(a) The distance from $p$ to the outside is at least $c$, and the
-    open disc of radius $c$ about $p$ (dashed) lies in $\Omega$. (b) The
-    distance is less than $c$: the disc reaches beyond the border, and a
-    point $q$ of the disc is outside $\Omega$.}
+  \caption{(a) The distance from $Y$ to the outside is at least $\zeta$, and the
+    open disc of radius $\zeta$ about $Y$ (dashed) lies in $\Omega$. (b) The
+    distance is less than $\zeta$: the disc reaches beyond the border, and a
+    point $Z$ of the disc is outside $\Omega$.}
   \label{fig:offsetdisc}
 \end{figure}
 
 \begin{proposition}{Offset and discs}{offsetdisc}
-  A point $p$ of $\Omega$ is in $\Omega_c$ if and only if the open disc
-  $B(p, c)$ lies in $\Omega$. So $\Omega_c$ is the set of the centres of the
-  open discs of radius $c$ that fit in $\Omega$.
+  A point $Y$ of $\Omega$ is in $\Omega_\zeta$ if and only if the open disc
+  $B(Y, \zeta)$ lies in $\Omega$. So $\Omega_\zeta$ is the set of the centres
+  of the
+  open discs of radius $\zeta$ that fit in $\Omega$.
 \end{proposition}
 
 \begin{proof}
   Write $X = \R^2 \setminus \Omega$ for the outside of $\Omega$. Two facts
   are used:
   \begin{itemize}
-    \item $q \in B(p, c)$ if and only if $|p - q| < c$ (the definition of
+    \item $Z \in B(Y, \zeta)$ if and only if $|Y - Z| < \zeta$ (the definition
+    of
       the disc);
-    \item $\operatorname{dist}(p, X) \le |p - q|$ for every $q \in X$, since
-      $\operatorname{dist}(p, X) = \inf_{x \in X} |p - x|$ and an infimum is
+    \item $\operatorname{dist}(Y, X) \le |Y - Z|$ for every $Z \in X$, since
+      $\operatorname{dist}(Y, X) = \inf_{Z \in X} |Y - Z|$ and an infimum is
       at most each of the numbers it is taken over.
   \end{itemize}
 
-  \emph{If $p \in \Omega_c$, then $B(p, c) \subset \Omega$.} Let $q \in X$.
-  By the second fact and the definition of $\Omega_c$,
-  $|p - q| \ge \operatorname{dist}(p, X) \ge c$, so $q \notin B(p, c)$ by
-  the first. No point of $X$ is in $B(p, c)$, that is
-  $B(p, c) \subset \Omega$ (Figure~\ref{fig:offsetdisc}, a).
+  \emph{If $Y \in \Omega_\zeta$, then $B(Y, \zeta) \subset \Omega$.} Let $Z \in
+  X$.
+  By the second fact and the definition of $\Omega_\zeta$,
+  $|Y - Z| \ge \operatorname{dist}(Y, X) \ge \zeta$, so $Z \notin B(Y, \zeta)$
+  by
+  the first. No point of $X$ is in $B(Y, \zeta)$, that is
+  $B(Y, \zeta) \subset \Omega$ (Figure~\ref{fig:offsetdisc}, a).
 
-  \emph{If $B(p, c) \subset \Omega$, then $p \in \Omega_c$.} Let $q \in X$.
-  Then $q \notin B(p, c)$, so $|p - q| \ge c$ by the first fact. This holds
-  for every $q \in X$, so $c$ is a lower bound of the set
-  $\{|p - x| : x \in X\}$. The infimum of a set is its greatest lower bound,
-  so $\operatorname{dist}(p, X) \ge c$, that is $p \in \Omega_c$.
+  \emph{If $B(Y, \zeta) \subset \Omega$, then $Y \in \Omega_\zeta$.} Let $Z \in
+  X$.
+  Then $Z \notin B(Y, \zeta)$, so $|Y - Z| \ge \zeta$ by the first fact. This
+  holds
+  for every $Z \in X$, so $\zeta$ is a lower bound of the set
+  $\{|Y - Z| : Z \in X\}$. The infimum of a set is its greatest lower bound,
+  so $\operatorname{dist}(Y, X) \ge \zeta$, that is $Y \in \Omega_\zeta$.
   (Figure~\ref{fig:offsetdisc}, b, shows what goes wrong otherwise: a point
-  $q \in X$ with $|p - q| < c$ is in the disc, and the disc does not lie in
+  $Z \in X$ with $|Y - Z| < \zeta$ is in the disc, and the disc does not lie in
   $\Omega$.)
 \end{proof}
 
 When $\Omega$ is a polygon with holes, the distance from a point of
 $\Omega$ to the outside is its distance to the nearest edge or corner of the
 border. Near the middle of an edge it is the distance to the line of that
-edge, so the points at the distance $c$ form a segment parallel to the edge;
+edge, so the points at the distance $\zeta$ form a segment parallel to the edge;
 near a reflex corner (where the border juts into the lawn) it is the
-distance to the corner itself, so they form an arc of radius $c$ around
-it. $\Omega_c$ is therefore bounded by segments parallel to the edges of
-$\Omega$ at the distance $c$, joined by arcs of radius $c$ around the reflex
+distance to the corner itself, so they form an arc of radius $\zeta$ around
+it. $\Omega_\zeta$ is therefore bounded by segments parallel to the edges of
+$\Omega$ at the distance $\zeta$, joined by arcs of radius $\zeta$ around the
+reflex
 corners (Figure~\ref{fig:offsetgeom}).
 
 \begin{figure}[H]
@@ -117,74 +125,81 @@ corners (Figure~\ref{fig:offsetgeom}).
     % a disc of radius c that fits, centred on the offset boundary
     \draw[orange!80!black] (1.5,0.6) circle (0.6);
     \fill[orange!80!black] (1.5,0.6) circle (0.05);
-    \draw[<->] (1.5,0.6) -- (1.5,0) node[midway, right] {$c$};
+    \draw[<->] (1.5,0.6) -- (1.5,0) node[midway, right] {$\zeta$};
     \draw[orange!80!black] (3,2.5) ++(-135:0.6) circle (0.6);
     \fill (3,2.5) circle (0.05) node[above right=4pt] {reflex corner};
-    \node[blue!70!black] at (1.5,2.6) {$\Omega_c$};
+    \node[blue!70!black] at (1.5,2.6) {$\Omega_\zeta$};
     \node[green!35!black] at (4.6,2.2) {$\Omega$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
-  \caption{The offset $\Omega_c$ (blue) of a lawn $\Omega$ (green). Its
-    boundary runs at the distance $c$ from the edges, and goes round the
-    reflex corner on an arc of radius $c$; the code replaces this arc by the
+  \caption{The offset $\Omega_\zeta$ (blue) of a lawn $\Omega$ (green). Its
+    boundary runs at the distance $\zeta$ from the edges, and goes round the
+    reflex corner on an arc of radius $\zeta$; the code replaces this arc by the
     sharp corner where the two offset edges meet (dashed, a mitred join).
-    $\Omega_c$ is the set of centres of the discs of radius $c$ that fit in
-    $\Omega$ (orange: two of them, on the boundary of $\Omega_c$).}
+    $\Omega_\zeta$ is the set of centres of the discs of radius $\zeta$ that
+    fit in
+    $\Omega$ (orange: two of them, on the boundary of $\Omega_\zeta$).}
   \label{fig:offsetgeom}
   \end{minipage}
 \end{figure}
 
-The code uses the geometry library Shapely, whose \code{buffer(-c)}
-computes $\Omega_c$, and replaces each such arc by the sharp corner where the
+The code uses the geometry library Shapely, whose \code{buffer}$(-\zeta)$
+computes $\Omega_\zeta$, and replaces each such arc by the sharp corner where
+the
 two offset segments, extended, meet (a ``mitred join''): a corner then stays
-a single vertex, which the planner treats once. This adds to $\Omega_c$ the
+a single vertex, which the planner treats once. This adds to $\Omega_\zeta$ the
 small region between the arc and the sharp corner. The next proposition
-shows that its points still have a clearance of at least $c$
+shows that its points still have a clearance of at least $\zeta$
 (Figure~\ref{fig:mitre}).
 
 Put the reflex corner at the origin. Let $\bn_1$ and $\bn_2$ be the unit
 normals of the two edges that meet there, pointing into the lawn, and
 \[
-  H_i = \{\, x \in \R^2 : x \cdot \bn_i \ge 0 \,\}, \qquad i = 1, 2,
+  H_i = \{\, Y \in \R^2 : Y \cdot \bn_i \ge 0 \,\}, \qquad i = 1, 2,
 \]
-the half-plane on the lawn's side of the line of edge $i$. Let $U$ be an
+the half-plane on the lawn's side of the line of edge $i$. Let $B_0$ be an
 open disc about the corner, small enough that it meets no other edge; then
-$\Omega \cap U = (H_1 \cup H_2) \cap U$. The \emph{mitred region} is
+$\Omega \cap B_0 = (H_1 \cup H_2) \cap B_0$. The \emph{mitred region} is
 \[
-  M = \{\, x : x \cdot \bn_1 \ge c \,\} \cup \{\, x : x \cdot \bn_2 \ge c
+  M = \{\, Y : Y \cdot \bn_1 \ge \zeta \,\} \cup \{\, Y : Y \cdot \bn_2 \ge
+  \zeta
     \,\},
 \]
-bounded by the two offset lines $x \cdot \bn_1 = c$ and $x \cdot \bn_2 = c$
+bounded by the two offset lines $Y \cdot \bn_1 = \zeta$ and $Y \cdot \bn_2 =
+\zeta$
 up to their intersection, the \emph{mitred corner}.
 
 \begin{proposition}{Mitred joins keep the clearance}{mitre}
   Let $\gamma \in (0, \pi)$ be the angle of the outside of $\Omega$ at the
-  corner. Every $p \in M$ with $B(p, c) \subset U$ is in $\Omega_c$. The
-  mitred corner is $m = d_m\,\bb$, where $\bb = (\bn_1 + \bn_2)/|\bn_1 +
-  \bn_2|$ is the unit vector of the bisector and $d_m = c/\sin(\gamma/2)$.
+  corner. Every $Y \in M$ with $B(Y, \zeta) \subset B_0$ is in $\Omega_\zeta$.
+  The mitred corner is $M_0 = d_m\,\bb$, where $\bb = (\bn_1 + \bn_2)/|\bn_1 +
+  \bn_2|$ is the unit vector of the bisector and $d_m = \zeta/\sin(\gamma/2)$.
 \end{proposition}
 
 \begin{proof}
-  Let $p \in M$, say $p \cdot \bn_1 \ge c$, with $B(p, c) \subset U$. For
-  $q \in B(p, c)$, by the Cauchy--Schwarz inequality,
+  Let $Y \in M$, say $Y \cdot \bn_1 \ge \zeta$, with $B(Y, \zeta) \subset B_0$.
+  For
+  $Z \in B(Y, \zeta)$, by the Cauchy--Schwarz inequality,
   \[
-    q \cdot \bn_1 = p \cdot \bn_1 + (q - p) \cdot \bn_1
-    \ge c - |q - p| > 0 ,
+    Z \cdot \bn_1 = Y \cdot \bn_1 + (Z - Y) \cdot \bn_1
+    \ge \zeta - |Z - Y| > 0 ,
   \]
-  so $q \in H_1$. Hence $B(p, c) \subset H_1 \cap U \subset \Omega$, and
-  $p \in \Omega_c$ by Proposition~\ref{prop:offsetdisc}. The case
-  $p \cdot \bn_2 \ge c$ is the same.
+  so $Z \in H_1$. Hence $B(Y, \zeta) \subset H_1 \cap B_0 \subset \Omega$, and
+  $Y \in \Omega_\zeta$ by Proposition~\ref{prop:offsetdisc}. The case
+  $Y \cdot \bn_2 \ge \zeta$ is the same.
 
   For the mitred corner, let $2\beta \in (0, \pi)$ be the angle between
   $\bn_1$ and $\bn_2$, and turn the axes so that the bisector of $\bn_1$
   and $\bn_2$ is the $\ax{x}$ axis: $\bn_1 = (\cos\beta, \sin\beta)$, $\bn_2 =
   (\cos\beta, -\sin\beta)$ and $\bb = (1, 0)$. The outside of $\Omega$
-  near the corner is $\{x : x \cdot \bn_1 < 0,\ x \cdot \bn_2 < 0\}$. For
-  the unit vector $x = (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$,
+  near the corner is $\{Y : Y \cdot \bn_1 < 0,\ Y \cdot \bn_2 < 0\}$, so a
+  direction from the corner points outside when its unit vector $\bm{z}$
+  has $\bm{z} \cdot \bn_1 < 0$ and $\bm{z} \cdot \bn_2 < 0$. For $\bm{z} =
+  (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$,
   \[
-    x \cdot \bn_1 = \cos(\psi - \beta), \qquad
-    x \cdot \bn_2 = \cos(\psi + \beta) .
+    \bm{z} \cdot \bn_1 = \cos(\psi - \beta), \qquad
+    \bm{z} \cdot \bn_2 = \cos(\psi + \beta) .
   \]
   The first is negative for $\psi \in (\pi/2 + \beta, 3\pi/2 + \beta)$, and
   the second for $\psi \in (\pi/2 - \beta, 3\pi/2 - \beta)$. Both are
@@ -195,13 +210,13 @@ up to their intersection, the \emph{mitred corner}.
     \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\beta = \cos\frac{\pi - \gamma}{2}
     = \sin\frac{\gamma}{2} .
   \]
-  For $\tau \ge 0$, the point $\tau\bb$ satisfies $\tau\bb \cdot \bn_i =
-  \tau\sin(\gamma/2)$, which equals $c$ for both $i$ when $\tau =
-  c/\sin(\gamma/2)$. Two non-parallel
-  lines meet in one point, so this point is the mitred corner.
+  With $d_m = \zeta/\sin(\gamma/2)$, the point $d_m\bb$ satisfies $d_m\bb
+  \cdot \bn_i = d_m\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$: it is on
+  both offset lines. Two non-parallel lines meet in one point, so this
+  point is the mitred corner $M_0$.
 \end{proof}
 
-Since $\sin(\gamma/2) \le 1$, $d_m \ge c$. For a very sharp reflex corner
+Since $\sin(\gamma/2) \le 1$, $d_m \ge \zeta$. For a very sharp reflex corner
 ($\gamma$ small) $d_m$ is large, and Shapely cuts the mitred corner off,
 which only removes points from $M$.
 
@@ -224,8 +239,8 @@ which only removes points from $M$.
       arc[start angle=-90, end angle=-180, radius=1] -- (-1,1.6);
     \fill (-1,-1) circle (0.05);
     \node[below left] at (-1,-1) {mitred corner};
-    \draw[<->] (1.35,0) -- node[right] {$c$} (1.35,-1);
-    \draw[<->] (0,1.35) -- node[above] {$c$} (-1,1.35);
+    \draw[<->] (1.35,0) -- node[right] {$\zeta$} (1.35,-1);
+    \draw[<->] (0,1.35) -- node[above] {$\zeta$} (-1,1.35);
     \draw (0,0) -- node[pos=0.45, below right=-1pt] {$d_m$} (-1,-1);
     \draw (0.3,0) arc[start angle=0, end angle=90, radius=0.3];
     \node at (0.4,0.4) {$\gamma$};
@@ -236,39 +251,39 @@ which only removes points from $M$.
     angle $\gamma$ there ($\gamma = 90°$ here). Near the corner the lawn is
     the union of the half-planes $H_1$ (blue, below the line of the
     horizontal edge) and $H_2$ (orange, left of the vertical edge), which
-    overlap bottom left. Their offsets by $c$ are bounded by the dashed
-    lines; the boundary of $\Omega_c$ (green) goes round the corner on an
-    arc of radius $c$, while the mitred join follows the dashed lines to the
-    mitred corner, at the distance $d_m = c/\sin(\gamma/2)$ from the
+    overlap bottom left. Their offsets by $\zeta$ are bounded by the dashed
+    lines; the boundary of $\Omega_\zeta$ (green) goes round the corner on an
+    arc of radius $\zeta$, while the mitred join follows the dashed lines to the
+    mitred corner, at the distance $d_m = \zeta/\sin(\gamma/2)$ from the
     corner.}
   \label{fig:mitre}
   \end{minipage}
 \end{figure}
 
-As $c$ grows, the holes grow, and the region can pinch and split
+As $\zeta$ grows, the holes grow, and the region can pinch and split
 (Figure~\ref{fig:offsets}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/offsets}
   \caption{The garden of Figure~\ref{fig:lawns} offset by three distances
-    (blue: the boundary of $\Omega_c$). At \SI{0.6}{\metre} the offset
+    (blue: the boundary of $\Omega_\zeta$). At \SI{0.6}{\metre} the offset
     follows the border and goes round the two holes; at \SI{1.8}{\metre} the
     flower bed's ring has merged with the border's, through the narrow gap
     between them; at \SI{3}{\metre} the region is about to split in two.}
   \label{fig:offsets}
 \end{figure}
 
-The $k$-th headland pass follows the boundary of $\Omega_{c_k}$, with
+The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$, with
 \[
-  c_k = c_1 + (k - 1)\,\lambda,
+  \zeta_k = \zeta_1 + (k - 1)\,\lambda,
 \]
 where $\lambda = w - o$ is the spacing between passes, the cutting width
 $w$ minus a small overlap $o$ (for the default mower,
 $\lambda = \cnum{mw} - \cnum{om} = \SI{\cnum{lambda}}{\metre}$). Each boundary
 curve is
 walked with the lawn on its left: counter-clockwise along the border,
-clockwise around a hole. What remains is to choose $c_1$, and to turn these
+clockwise around a hole. What remains is to choose $\zeta_1$, and to turn these
 curves into paths the mower can drive.
 
 \section{How close to the border?}
@@ -284,8 +299,9 @@ turn, the mower needs more room.
 
 \begin{definition}{Swing-out}{swingout}
   On a left arc of radius $R$, every point of the mower turns about the
-  centre of rotation $C = (0, R)$ (mower frame, $x$ forward, $y$ to the
-  left; Proposition~\ref{prop:icr}). The vector from $C$ to a point
+  centre of rotation $C = (0, R)$ (in the mower frame,
+  Definition~\ref{def:pose}; Proposition~\ref{prop:icr}). The vector from $C$
+  to a point
   $(a, b)$ of the mower is $(a, b - R)$, so the point stays at the distance
   $\sqrt{a^2 + (R - b)^2}$ from $C$. When the mower drives straight, its
   right side runs along the line $b = -b_{\max}$ of the mower frame, at the
@@ -303,9 +319,10 @@ right that it must not cross, such as the border: a point ahead of the rear
 axle crosses that line during the turn, by up to its excess over
 $R + b_{\max}$. The next proposition says by how much and when.
 
-\begin{proposition}{Where the swing-out happens}{swingwhen}
-  A left arc of radius $R$ ends with the mower heading along a line $\ell$
-  on its right, its right side on $\ell$, at the distance $R + b_{\max}$
+\begin{proposition}[unbreakable]{Where the swing-out happens}{swingwhen}
+  A left arc of radius $R$ ends with the mower heading along a line
+  $\mathcal{D}$
+  on its right, its right side on $\mathcal{D}$, at the distance $R + b_{\max}$
   from $C$. Let $(a_f, -b_f)$, with $a_f > 0$ and $b_f \ge 0$, be a point
   of the mower, such as the front right corner of the body
   ($a_f = L + L_{\mathrm{front}}$, $b_f = W_{\mathrm{body}}/2$), and let
@@ -314,8 +331,9 @@ $R + b_{\max}$. The next proposition says by how much and when.
     \psi^* = \arctan\frac{a_f}{R + b_f} .
   \]
   When the mower still has to turn by $u$, the point is
-  $\rho_f\cos(u - \psi^*) - (R + b_{\max})$ beyond $\ell$. If the arc turns
-  by at least $\psi^*$, the point therefore crosses $\ell$ by up to
+  $\rho_f\cos(u - \psi^*) - (R + b_{\max})$ beyond $\mathcal{D}$. If the arc
+  turns
+  by at least $\psi^*$, the point therefore crosses $\mathcal{D}$ by up to
   $\rho_f - (R + b_{\max})$, when the heading still has $\psi^*$ to turn
   (Figure~\ref{fig:swinggeom}).
 \end{proposition}
@@ -338,7 +356,7 @@ $R + b_{\max}$. The next proposition says by how much and when.
     \draw[red!70!black] (C) ++(-110:2.456) arc[start angle=-110,
       end angle=-20, radius=2.456];
     \draw (C) -- (S) node[pos=0.3, left] {$R + b_{\max}$};
-    \draw[red!70!black] (C) -- (Fc) node[pos=0.3, right=2pt]
+    \draw[red!70!black] (C) -- (Fc) node[pos=0.22, right=7pt]
       {$\sqrt{a_f^2 + (R + b_f)^2}$};
     \pic[draw, "$\psi^*$", angle radius=0.9cm, angle eccentricity=1.3]
       {angle=S--C--Fc};
@@ -361,19 +379,19 @@ $R + b_{\max}$. The next proposition says by how much and when.
 \end{figure}
 
 \begin{proof}
-  Take the frame of the end of the arc: $P$ at the origin, heading along
-  the $\ax{x}$ axis, so that $C = (0, R)$ and $\ell$ is the line $y =
-  -b_{\max}$.
+  Use the mower frame at the end of the arc (Definition~\ref{def:pose}):
+  $C = (0, R)$, and $\mathcal{D}$ is the line $b = -b_{\max}$.
   When the mower still has to turn by $u$, its heading is $-u$: it is the
   final mower rotated about $C$ by $-u$. A point whose vector from $C$ is
-  $v = (v_x, v_y)$ at the end then has the vector from $C$
+  $\bm{z} = (z_1, z_2)$ at the end then has the vector from $C$
   \[
-    \operatorname{Rot}(-u)\,v = \bigl(v_x\cos u + v_y\sin u,\;
-      -v_x\sin u + v_y\cos u\bigr).
+    \operatorname{Rot}(-u)\,\bm{z} = \bigl(z_1\cos u + z_2\sin u,\;
+      -z_1\sin u + z_2\cos u\bigr).
   \]
-  For our point, $v = (a_f, -b_f - R)$, so its height is
+  For our point, $\bm{z} = (a_f, -b_f - R)$, so its second coordinate, in
+  the final mower frame, is
   \[
-    y = R - a_f\sin u - (R + b_f)\cos u .
+    b = R - a_f\sin u - (R + b_f)\cos u .
   \]
   Since $a_f = \rho_f\sin\psi^*$ and $R + b_f = \rho_f\cos\psi^*$ (the right
   triangle with legs $a_f$ and $R + b_f$ and hypotenuse $\rho_f$,
@@ -383,9 +401,9 @@ $R + b_{\max}$. The next proposition says by how much and when.
     = \rho_f(\sin\psi^*\sin u + \cos\psi^*\cos u)
     = \rho_f\cos(u - \psi^*) ,
   \]
-  and the point is beyond $\ell$, below the line $y = -b_{\max}$, by
+  and the point is beyond $\mathcal{D}$, below the line $b = -b_{\max}$, by
   \[
-    -b_{\max} - y = \rho_f\cos(u - \psi^*) - (R + b_{\max}) .
+    -b_{\max} - b = \rho_f\cos(u - \psi^*) - (R + b_{\max}) .
   \]
   This is largest, $\rho_f - (R + b_{\max})$, at $u = \psi^*$, a value that
   $u$ goes through if the arc turns by at least $\psi^*$.
@@ -441,7 +459,7 @@ $R + b_{\max}$. The next proposition says by how much and when.
 
 The code therefore uses a first clearance
 \[
-  c_1 = b_{\max} + m + \varepsilon,
+  \zeta_1 = b_{\max} + m + \varepsilon,
 \]
 with an extra slack $\varepsilon \ge 0$. A larger slack moves the first
 ring away from the border, which costs some grass and saves some; the code
@@ -474,12 +492,12 @@ The planner tries $\varepsilon = 0, \SI{5}{\centi\metre}, \dots,
   \varepsilon\,\ell_\partial + 4F + \lambda\,\ell_{\mathrm{trim}} .
 \]
 For the default mower, on the three example lawns, it keeps
-$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $c_1 =
+$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
 \SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
 L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
 sharp tip, rather than a slack of \SI{0.5}{\metre} all along its
 \SI{\cnum{gardenperimeter}}{\metre} of border and holes. Along a straight
-border, a strip of width $c_1 - w/2$
+border, a strip of width $\zeta_1 - w/2$
 (\SI{\cnum{conestrip}}{\metre} here) is out
 of reach of the blades: on a real lawn, the job of a string trimmer
 (Figure~\ref{fig:clearance}). Along a curved border the strip is wider,
@@ -503,9 +521,9 @@ section).
     {$b_{\max}$};
     \draw[densely dotted] (\cnum{mgslack},0.6) -- (\cnum{mgslack},2.0)
       (\cnum{mgm},0.6) -- (\cnum{mgm},1.6);
-    \draw[<->] (0,-0.35) -- (\cnum{cone},-0.35) node[midway, below] {$c_1$};
+    \draw[<->] (0,-0.35) -- (\cnum{cone},-0.35) node[midway, below] {$\zeta_1$};
     \draw[<->] (0,0.75) -- (\cnum{conestrip},0.75);
-    \node[red!70!black, right] at (0.14,0.75) {$c_1 - w/2$: not cut};
+    \node[red!70!black, right] at (0.14,0.75) {$\zeta_1 - w/2$: not cut};
     % the box enlarged on the right
     \draw[black!60] (-0.01,1.0) rectangle (0.12,1.75);
     \draw[black!60] (0.12,1.375) -- (1.19,1.375);
@@ -527,10 +545,11 @@ section).
   \end{tikzpicture}
   \caption{Cross-section of the first headland pass, at right angles to the
     border (to scale, in the direction across the border only). The middle of
-    the rear axle runs at $c_1 = b_{\max} + m + \varepsilon$ from the border,
+    the rear axle runs at $\zeta_1 = b_{\max} + m + \varepsilon$ from the
+    border,
     so that the side of the mower stays $m + \varepsilon$ from it. The
     blades cut a band of width $w$ centred on the pass; the strip of width
-    $c_1 - w/2$ next to the border (red) is out of their reach. Right: the
+    $\zeta_1 - w/2$ next to the border (red) is out of their reach. Right: the
     first \SI{12}{\centi\metre} next to the border (the small box) enlarged
     4 times across the border, with the margin $m$ and the slack
     $\varepsilon$ between the border and the side of the mower.}
@@ -543,12 +562,12 @@ A curved border is a polygon with many vertices, each turning by a few
 degrees. The mower cannot follow the sharp angles of the polygon, but it can
 follow circular arcs tangent to its edges.
 
-\begin{proposition}{Fillet}{fillet}
+\begin{proposition}[unbreakable]{Fillet}{fillet}
   At a vertex where the path turns by the angle $\varphi$, an arc of radius
   $\rho$ tangent to both edges starts and ends at the distance
-  $t = \rho\tan(|\varphi|/2)$ from the vertex. So that the arcs of two
+  $\tau = \rho\tan(|\varphi|/2)$ from the vertex. So that the arcs of two
   consecutive vertices cannot overlap, each vertex is allotted half of each
-  adjacent edge: $t$ may not exceed half of either adjacent edge, and the
+  adjacent edge: $\tau$ may not exceed half of either adjacent edge, and the
   largest radius allowed is
   \[
     \rho_{\max} = \frac{\min(\ell_{\mathrm{prev}}, \ell_{\mathrm{next}})}
@@ -578,8 +597,8 @@ follow circular arcs tangent to its edges.
     \pic[draw, "$\frac{\varphi}{2}$", angle radius=0.6cm,
       angle eccentricity=1.45] {angle=T1--O--V};
     \draw[decorate, decoration={brace, amplitude=3pt, mirror}]
-      (T1) -- node[below=3pt] {$t$} (V);
-    \node[above left=-1pt] at ($(V)!0.55!(T2)$) {$t$};
+      (T1) -- node[below=3pt] {$\tau$} (V);
+    \node[above left=-1pt] at ($(V)!0.55!(T2)$) {$\tau$};
     \fill (V) circle (0.03) node[below right] {vertex};
     \fill (O) circle (0.03) node[above] {centre};
     \fill (T1) circle (0.03) (T2) circle (0.03);
@@ -588,7 +607,7 @@ follow circular arcs tangent to its edges.
     (blue) of radius $\rho$ is tangent to both edges; its centre is on the
     bisector, and the two right triangles centre--tangent point--vertex have
     the angle $\varphi/2$ at the centre, so each tangent point is at
-    $t = \rho\tan(\varphi/2)$ from the vertex.}
+    $\tau = \rho\tan(\varphi/2)$ from the vertex.}
   \label{fig:fillet}
 \end{figure}
 
@@ -598,43 +617,45 @@ follow circular arcs tangent to its edges.
   \operatorname{Rot}(\varphi)\,\bu_1$ and $0 < \varphi < \pi$ (a left turn;
   a right turn is its mirror image). Let $J$ be the rotation by $+\pi/2$. An
   arc of radius $\rho$ turning left, tangent to the first edge at
-  $T_1 = -t_1\bu_1$, has its centre at $O = T_1 + \rho J\bu_1$; if it is
-  also tangent to the second edge at $T_2 = t_2\bu_2$, then also $O = T_2 +
-  \rho J\bu_2$. Equating the two expressions of $O$,
+  $T_1 = -\tau_1\bu_1$, has its centre at $C = T_1 + \rho J\bu_1$; if it is
+  also tangent to the second edge at $T_2 = \tau_2\bu_2$, then also $C = T_2 +
+  \rho J\bu_2$. Equating the two expressions of $C$,
   \[
-    -t_1\bu_1 - t_2\bu_2 = \rho J(\bu_2 - \bu_1).
+    -\tau_1\bu_1 - \tau_2\bu_2 = \rho J(\bu_2 - \bu_1).
     \tag{$*$}
   \]
-  Let $k = \bu_1 \cdot \bu_2 = \cos\varphi < 1$. Taking the dot product of
-  $(*)$ with $\bu_1 - \bu_2$, the right-hand side vanishes ($Jv \cdot v = 0$
-  for every $v$), and
+  Take the dot product of $(*)$ with $\bu_1 - \bu_2$. The right-hand
+  side vanishes, since $J\bm{z} \cdot \bm{z} = 0$ for every vector
+  $\bm{z}$. On the left, with $\bu_1 \cdot \bu_2 = \cos\varphi$,
   \[
-    -t_1(1 - k) - t_2(k - 1) = 0, \qquad\text{so}\qquad t_1 = t_2 =: t .
+    -\tau_1(1 - \cos\varphi) - \tau_2(\cos\varphi - 1) = 0 ,
   \]
-  Then $(*)$ reads $-t(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Turn the
+  and $\cos\varphi < 1$, so $\tau_1 = \tau_2 =: \tau$.
+  Then $(*)$ reads $-\tau(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Turn the
   axes so that $\bu_1 = (1, 0)$ and $\bu_2 = (\cos\varphi, \sin\varphi)$;
   then $J(\bu_2 - \bu_1) = (-\sin\varphi, \cos\varphi - 1)$. With $1 +
   \cos\varphi = 2\cos^2(\varphi/2)$, $1 - \cos\varphi = 2\sin^2(\varphi/2)$
   and $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, the two sides are
   \[
-    -t(\bu_1 + \bu_2) = -2t\cos\tfrac{\varphi}{2}\,
+    -\tau(\bu_1 + \bu_2) = -2\tau\cos\tfrac{\varphi}{2}\,
       \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr), \qquad
     \rho J(\bu_2 - \bu_1) = -2\rho\sin\tfrac{\varphi}{2}\,
       \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr) .
   \]
   They are multiples of the same non-zero vector, so they are equal
-  exactly when $t\cos(\varphi/2) = \rho\sin(\varphi/2)$. Since $0 <
+  exactly when $\tau\cos(\varphi/2) = \rho\sin(\varphi/2)$. Since $0 <
   \varphi < \pi$, $\cos(\varphi/2) > 0$, and this is
   \[
-    t = \rho\tan\frac{\varphi}{2} .
+    \tau = \rho\tan\frac{\varphi}{2} .
   \]
-  Conversely, with $t_1 = t_2 = t$ given by this formula, $(*)$ holds, so
-  the two expressions of $O$ agree, and the circle of centre $O$ and
+  Conversely, with $\tau_1 = \tau_2 = \tau$ given by this formula, $(*)$ holds,
+  so
+  the two expressions of $C$ agree, and the circle of centre $C$ and
   radius $\rho$ is tangent to both edges.
 
-  The arcs at the two ends of an edge of length $\ell$ use lengths $t$ and
-  $t'$ of it, and they do not overlap if $t + t' \le \ell$, which holds
-  when $t \le \ell/2$ and $t' \le \ell/2$. At a vertex this requires
+  The arcs at the two ends of an edge of length $\ell$ use lengths $\tau$ and
+  $\tau'$ of it, and they do not overlap if $\tau + \tau' \le \ell$, which holds
+  when $\tau \le \ell/2$ and $\tau' \le \ell/2$. At a vertex this requires
   $\rho\tan(|\varphi|/2) \le \min(\ell_{\mathrm{prev}},
   \ell_{\mathrm{next}})/2$, that is $\rho \le \rho_{\max}$.
 \end{proof}
@@ -650,7 +671,7 @@ outline reaches $e(\rho_{\max})$ farther from that centre than its right
 side does (Definition~\ref{def:swingout}): towards the border. Such a bend
 needs the clearance $b_{\max} + m + e(\rho_{\max})$, plus
 \SI{5}{\centi\metre} of tolerance, because the arcs of neighbouring
-vertices interact. The $k$-th ring has the clearance $c_k = b_{\max} + m +
+vertices interact. The $k$-th ring has the clearance $\zeta_k = b_{\max} + m +
 \varepsilon + (k - 1)\lambda$, so the bend falls short by
 \[
   \max\bigl(0,\; e(\rho_{\max}) + \SI{5}{\centi\metre} - \varepsilon
@@ -700,7 +721,7 @@ $\alpha$, moves the mower sideways without changing its heading:
     \draw[very thick, blue!70!black] (B) arc[start angle={90+\a},
       end angle=90, radius=\Rs];
     \draw[dashed] (O1) -- (A) (O1) -- (B) node[pos=0.4, right] {$R_s$};
-    \draw[dashed] (O2) -- (B) (O2) -- (E) node[pos=0.4, right] {$R_s$};
+    \draw[dashed] (O2) -- (B) (O2) -- (E) node[pos=0.78, right] {$R_s$};
     \pic[draw, "$\alpha$", angle radius=0.45cm, angle eccentricity=1.4]
       {angle=A--O1--B};
     \pic[draw, "$\alpha$", angle radius=0.45cm, angle eccentricity=1.4]
@@ -761,7 +782,8 @@ than \SI{4}{\metre} from either corner.
   \centering
   \includegraphics[width=\textwidth]{figures/corner}
   \caption{The bottom-right corner of the rectangle for the first headland
-    pass ($c_1 = \SI{\cnum{hlrectanglec}}{\metre}$; dotted: the offset lines),
+    pass ($\zeta_1 = \SI{\cnum{hlrectanglec}}{\metre}$; dotted: the offset
+    lines),
     with the
     mower drawn at four moments. Left: a plain arc at full lock; the front
     corner swings out of the lawn (red: poses in collision with the lawn
@@ -789,7 +811,7 @@ edge of
 the blade circles, closer to the axle: $d + \sqrt{r^2 - y_1^2} =
 \SI{\cnum{dfmid}}{\metre}$ ahead of it on the middle line for the default mower.
 The small cusps left there between the circles are cut, if at all, by the
-forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
+forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 - 1)\lambda + w/2$ from the border.
 
 \begin{proposition}{Number of headland passes}{headlandcount}
@@ -798,22 +820,24 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
   passes, $a_{\mathrm{turn}} + m - (d + r)$ from the border, if
   their number $n$ satisfies
   \[
-    c_1 + (n - 1)\,\lambda + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d + r),
+    \zeta_1 + (n - 1)\,\lambda + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d +
+    r),
   \]
   that is, for the smallest such $n$,
   \[
     n = \max\Bigl(1,\; 1 + \Bigl\lceil \frac{a_{\mathrm{turn}} + m - (d + r)
-      - c_1 - w/2}{\lambda} \Bigr\rceil\Bigr)
+      - \zeta_1 - w/2}{\lambda} \Bigr\rceil\Bigr)
   \]
   (Figure~\ref{fig:depth}).
 \end{proposition}
 
 \begin{proof}
   The headland passes cut bands side by side: the $k$-th pass, at the
-  clearance $c_1 + (k - 1)\lambda$, cuts up to $c_1 + (k - 1)\lambda + w/2$
-  from the border, so the innermost of $n$ passes reaches $c_1 + (n -
+  clearance $\zeta_1 + (k - 1)\lambda$, cuts up to $\zeta_1 + (k - 1)\lambda +
+  w/2$
+  from the border, so the innermost of $n$ passes reaches $\zeta_1 + (n -
   1)\lambda + w/2$, which gives the inequality. Writing $D =
-  a_{\mathrm{turn}} + m - (d + r) - c_1 - w/2$, it reads $n - 1 \ge
+  a_{\mathrm{turn}} + m - (d + r) - \zeta_1 - w/2$, it reads $n - 1 \ge
   D/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
   D/\lambda \rceil$ when $D > 0$. When $D \le 0$, every $n \ge
   1$ satisfies it, and there is at least one headland pass. Both cases are the
@@ -822,7 +846,7 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $c_1 + (k
 
 Chapter~\ref{ch:swaths} places the main passes in an interior that
 overlaps the cut of the last ring by $o$, so the condition it needs is
-stronger by $o$: $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
+stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
 - (d + r)$. Section~\ref{sec:swaths} checks it for the default mower.
 
 \begin{figure}[H]
@@ -849,14 +873,15 @@ stronger by $o$: $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
     \draw[<->] (\cnum{hpdeckback},-0.05) -- (\cnum{hpstop},-0.05)
       node[midway, above=-1pt, font=\footnotesize] {$d + r$};
     \draw[<->] (0,2.3) -- (\cnum{hpreach},2.3)
-      node[midway, above] {$c_1 + (n - 1)\lambda + w/2$};
+      node[midway, above] {$\zeta_1 + (n - 1)\lambda + w/2$};
   \end{tikzpicture}
   \caption{How many headland passes, in a cross-section at right angles to
     the border (to scale for the default mower). A main pass ends with the
     rear axle at $a_{\mathrm{turn}} + m$ from the border, and its blades cut
     up to $d + r$ ahead of it on their axes. The headland rings must cut at
     least that
-    far: two rings reach $c_1 + \lambda + w/2 = \SI{\cnum{hpreach}}{\metre}$,
+    far: two rings reach $\zeta_1 + \lambda + w/2 =
+    \SI{\cnum{hpreach}}{\metre}$,
     beyond the \SI{\cnum{hpneed}}{\metre} where the main passes stop
     cutting.}
   \label{fig:depth}
@@ -864,7 +889,7 @@ stronger by $o$: $c_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
 
 \begin{example}{Two passes}{twopasses}
   With $a_{\mathrm{turn}} = \cnum{aturn}$, $m = \cnum{mgm}$, $d + r =
-  \cnum{dr}$, $c_1 = \cnum{cone}$, $w/2 = \cnum{mwhalf}$ and $\lambda =
+  \cnum{dr}$, $\zeta_1 = \cnum{cone}$, $w/2 = \cnum{mwhalf}$ and $\lambda =
   \cnum{lambda}$:
   \[
     n = 1 + \Bigl\lceil \frac{\cnum{aturn} + \cnum{mgm} - \cnum{dr} -
@@ -887,7 +912,7 @@ the blades off. Where obstacles block every direct connection, it searches
 a path around them (Hybrid A*, Section~\ref{sec:hybrid};
 Figure~\ref{fig:headlands}).
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{figures/headlands}
   \caption{Two headland passes on the three example lawns (left: the path of
@@ -905,7 +930,7 @@ cut by the two rings, and their time.
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
   \toprule
-  lawn & $c_1$ & cut by the headland & collisions & time \\
+  lawn & $\zeta_1$ & cut by the headland & collisions & time \\
   \midrule
   rectangle & \SI{\cnum{hlrectanglec}}{\metre} & \cnum{hlrectanglecut}\% &
     \cnum{hlrectanglecoll} & \SI{\cnum{hlrectangletime}}{\minute} \\

@@ -107,7 +107,8 @@ For $N$ passes numbered by lateral position and the turn time $T(j)$
 over a jump of $j$ passes, a \emph{pass order} is a permutation
 $(i_1,\dots,i_N)$ of $\{0,\dots,N-1\}$, the pass driven $k$-th being
 $i_k$, each pass driven the other way from the one before. Its cost is
-$J=\sum_{k=1}^{N-1}T(|i_{k+1}-i_k|)$: a travelling salesman problem
+$T_{\mathrm{ord}}=\sum_{k=1}^{N-1}T(|i_{k+1}-i_k|)$: a travelling salesman
+problem
 without return, on points on a line, but with an unusual cost: $T$ is
 not an increasing function of the jump (for the default mower it is
 largest for the next pass among jumps of up to eight passes, smallest
@@ -119,7 +120,8 @@ by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond).
 \begin{steps}
   \item Start from the lateral order and from interleaved blocks
         $i,i+k,i+1,i+k+1,\dots$ for $k=2,\dots,7$.
-  \item Improve each while a move lowers $J$: \emph{reversal} (2-opt),
+  \item Improve each while a move lowers $T_{\mathrm{ord}}$: \emph{reversal}
+  (2-opt),
         driving a stretch backwards; \emph{move} (or-opt), taking out a
         run of one to three passes and putting it back elsewhere, in
         either direction.

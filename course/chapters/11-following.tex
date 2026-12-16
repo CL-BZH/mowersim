@@ -188,14 +188,16 @@ travel; Figure~\ref{fig:errors}).
   \]
   gives, for small errors, if the mower drives the commanded curvature
   (the steering fast enough and not at full lock) from an exact estimate of
-  its pose, $e_y(s) = \bigl(e_0 + (e_0/\ell_s +
+  its pose, $e_y(s) = \bigl(e_{y,0} + (e_{y,0}/\ell_s +
   e_{\theta,0})\,s\bigr)
-  e^{-s/\ell_s}$, where $e_0 = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are the
+  e^{-s/\ell_s}$, where $e_{y,0} = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are
+  the
   errors at $s = 0$ ($e_{\theta,0}$ is also, to first order, the slope
   $de_y/ds$ there): the error dies
   out over a few times the distance $\ell_s$, crossing
-  zero at most once, and not at all when $e_0$ and $e_0/\ell_s + e_{\theta,0}$
-  have the same sign or when $e_0/\ell_s + e_{\theta,0} = 0$ (in particular
+  zero at most once, and not at all when $e_{y,0}$ and $e_{y,0}/\ell_s +
+  e_{\theta,0}$
+  have the same sign or when $e_{y,0}/\ell_s + e_{\theta,0} = 0$ (in particular
   for a mower that starts parallel to the path).
 \end{proposition}
 
@@ -218,12 +220,14 @@ travel; Figure~\ref{fig:errors}).
       \frac{e_y}{\ell_s^2}\Bigr) e^{s/\ell_s} = 0
   \]
   by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$, with
-  $f(0) = e_0$ and $f'(0) = e_{\theta,0} + e_0/\ell_s$ (the slope of $e_y$ at
+  $f(0) = e_{y,0}$ and $f'(0) = e_{\theta,0} + e_{y,0}/\ell_s$ (the slope of
+  $e_y$ at
   $0$ is $\sin e_{\theta,0} \approx
   e_{\theta,0}$). Multiplying by $e^{-s/\ell_s}$ gives the formula.
   Since $e^{-s/\ell_s} > 0$, $e_y$ has the sign of $f$. If $f'(0) = 0$, $f$
-  is the constant $e_0$ and does not vanish (for $e_0 \ne 0$). Otherwise
-  $f$ vanishes only at $s = -e_0/f'(0)$, which is positive only when $e_0$
+  is the constant $e_{y,0}$ and does not vanish (for $e_{y,0} \ne 0$). Otherwise
+  $f$ vanishes only at $s = -e_{y,0}/f'(0)$, which is positive only when
+  $e_{y,0}$
   and $f'(0)$ have opposite signs: the error crosses zero at most once, and
   not at all when they have the same sign (Figure~\ref{fig:damped}).
 \end{proof}
@@ -247,9 +251,9 @@ travel; Figure~\ref{fig:errors}).
     \node[blue!70!black, right] at (3.5,0.34) {parallel start: $e_{\theta,0} =
     0$};
     \node[orange!80!black, right] at (3.5,0.24)
-      {$e_{\theta,0} = -e_0/\ell_s$: a pure exponential};
+      {$e_{\theta,0} = -e_{y,0}/\ell_s$: a pure exponential};
     \node[red!70!black, right] at (3.5,-0.2)
-      {$e_{\theta,0} = -2e_0/\ell_s$: one crossing};
+      {$e_{\theta,0} = -2e_{y,0}/\ell_s$: one crossing};
   \end{tikzpicture}
   \caption{The error under the control of Proposition~\ref{prop:feedback},
     from \SI{0.3}{\metre} to the left of the path ($\ell_s = 1$), for three
@@ -288,9 +292,9 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
 \begin{proposition}{The arc through the goal point}{purepursuit}
   Let the goal point be at the distance $a_g > 0$ ahead of $P$ along the
   direction of travel and at the lateral offset $b_g$ from it (positive to
-  the left), so at the distance $D = \sqrt{a_g^2 + b_g^2}$ from $P$. The
+  the left), so at the distance $\ell_g = \sqrt{a_g^2 + b_g^2}$ from $P$. The
   arc that starts at $P$ along the direction of travel and passes through
-  the goal point has the curvature $\kappa = 2 b_g / D^2$
+  the goal point has the curvature $\kappa = 2 b_g / \ell_g^2$
   (Figure~\ref{fig:purepursuit}).
 \end{proposition}
 
@@ -298,7 +302,7 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
   Take $P$ as the origin, the direction of travel as the first axis and the
   lateral direction (to the left) as the second, so the goal is $(a_g,
   b_g)$. If $b_g = 0$, the path through it along the direction of travel is
-  the straight line, $\kappa = 0 = 2b_g/D^2$. Otherwise the arc is tangent
+  the straight line, $\kappa = 0 = 2b_g/\ell_g^2$. Otherwise the arc is tangent
   to the first axis at $P$, so its centre is on the second axis, at $(0,
   1/\kappa)$. The goal is on the circle of radius $1/|\kappa|$ about it:
   \[
@@ -306,8 +310,8 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
     \quad\text{that is}\quad
     a_g^2 + b_g^2 - \frac{2b_g}{\kappa} = 0 .
   \]
-  Since $a_g^2 + b_g^2 = D^2$, this gives $D^2 = 2b_g/\kappa$, that is
-  $\kappa = 2b_g/D^2$.
+  Since $a_g^2 + b_g^2 = \ell_g^2$, this gives $\ell_g^2 = 2b_g/\kappa$, that is
+  $\kappa = 2b_g/\ell_g^2$.
 \end{proof}
 
 \begin{figure}[H]
@@ -325,7 +329,7 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
       radius=\R];
     \draw[->, very thick] (P) -- (0.7,0) node[below] {direction of travel};
     \draw[dashed] (P) -- (G);
-    \node at (1.15,0.4) {$D$};
+    \node at (1.15,0.4) {$\ell_g$};
     \draw[densely dotted] (G) -- ({\R*sin(50)},-0.42);
     \draw[densely dotted] (P) -- (0,-0.42);
     \draw[<->, red!70!black] (0,-0.36) -- ({\R*sin(50)},-0.36)
@@ -345,9 +349,10 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
     the closest point to $P$; the mower drives the arc (orange) that starts
     along
     its direction of travel and passes through the goal, at the distance
-    $D$, $a_g$ ahead and $b_g$ to the left. Its centre is on the line of the
+    $\ell_g$, $a_g$ ahead and $b_g$ to the left. Its centre is on the line of
+    the
     rear
-    axle, and $\kappa = 2b_g/D^2$.}
+    axle, and $\kappa = 2b_g/\ell_g^2$.}
   \label{fig:purepursuit}
 \end{figure}
 
@@ -487,16 +492,16 @@ passes; a simple model estimates them.
     \fill[red!60] (4.55,0) rectangle (4.9,0.5);
     \node[left] at (-0.3,0.25) {driven};
     \draw[->, thick] (2.4,0.75) -- (2.1,0.75) node[left=1pt,
-      font=\footnotesize] {$e_1$};
+      font=\footnotesize] {$\xi_1$};
     \draw[->, thick] (7.0,0.75) -- (7.3,0.75) node[right=1pt,
-      font=\footnotesize] {$e_2$};
-    \node[red!70!black, below] at (4.72,0) {gap: $e_2 - e_1 > o$};
+      font=\footnotesize] {$\xi_2$};
+    \node[red!70!black, below] at (4.72,0) {gap: $\xi_2 - \xi_1 > o$};
   \end{tikzpicture}
   \caption{Two neighbouring passes, in a cross-section. Planned (top), their
     cut bands of width $w$ overlap by $o$. Driven (bottom), each is shifted
     by its lateral error; where the errors move them apart by more than $o$,
     a gap opens (red). With independent normal errors of standard deviation
-    $\sigma_e$, the difference $e_2 - e_1$ has standard deviation
+    $\sigma_e$, the difference $\xi_2 - \xi_1$ has standard deviation
     $\sqrt 2\,\sigma_e$.}
   \label{fig:gapmodel}
 \end{figure}
@@ -505,24 +510,25 @@ passes; a simple model estimates them.
   Measure lateral positions across the passes, and let the two passes be
   planned at $\varpi$ and $\varpi + \lambda$, with $\lambda = w - o$. Driven
   with
-  the lateral errors $e_1$ and $e_2$, they cut the bands
+  the lateral errors $\xi_1$ and $\xi_2$, they cut the bands
   \[
-    \bigl[\varpi + e_1 - \tfrac w2,\ \varpi + e_1 + \tfrac w2\bigr]
+    \bigl[\varpi + \xi_1 - \tfrac w2,\ \varpi + \xi_1 + \tfrac w2\bigr]
     \quad\text{and}\quad
-    \bigl[\varpi + \lambda + e_2 - \tfrac w2,\ \varpi + \lambda + e_2 +
+    \bigl[\varpi + \lambda + \xi_2 - \tfrac w2,\ \varpi + \lambda + \xi_2 +
       \tfrac w2\bigr].
   \]
   A gap opens between them if and only if the second band starts after the
   first ends:
   \[
-    \varpi + \lambda + e_2 - \tfrac w2 > \varpi + e_1 + \tfrac w2
-    \iff e_2 - e_1 > w - \lambda = o .
+    \varpi + \lambda + \xi_2 - \tfrac w2 > \varpi + \xi_1 + \tfrac w2
+    \iff \xi_2 - \xi_1 > w - \lambda = o .
   \]
-  If $e_1, e_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then $e_2 -
-  e_1 \sim \mathcal N(0, 2\sigma_e^2)$, so $Z = (e_2 - e_1)/(\sqrt2\,
+  If $\xi_1, \xi_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then
+  $\xi_2 -
+  \xi_1 \sim \mathcal N(0, 2\sigma_e^2)$, so $Z = (\xi_2 - \xi_1)/(\sqrt2\,
   \sigma_e)$ is standard normal and
   \[
-    p = \Pr(e_2 - e_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
+    p = \Pr(\xi_2 - \xi_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
     = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
   \]
   by the symmetry of the standard normal distribution. This is the probability

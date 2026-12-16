@@ -2458,9 +2458,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \begin{proposition}[unbreakable]{Which circles have a gap}{discgaps}
   In the mower frame (Definition~\ref{def:pose}), let the blade centres
   be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
-  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
+  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\ell_I =
   \sqrt{r^2 - y_1^2}$, so that the front corner of the notch is $I = (d +
-  \sigma, 0)$, and let $G$ be
+  \ell_I, 0)$, and let $G$ be
   the point of the inner disc farthest from $C$
   (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
   separate arcs with a gap in
@@ -2468,7 +2468,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
   outer disc exactly when
   \[
-    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
+    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\ell_I},
   \]
   the distance from $P$ at which the line through $I$ and $U_1$ meets the
   line of the rear axle.
@@ -2520,7 +2520,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         \end{scope}
         \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
         \node[left] at (\d,0.12) {$y_1$};
-        \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\sigma$};
+        \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\ell_I$};
         \node[right] at (\d+0.045,0.13) {$r$};
         \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
         \fill (\d,0) circle (0.003) node[left] {$H$};
@@ -2541,13 +2541,13 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \caption{Where $G$ is, as $C$ moves along the line of the rear axle.
     (a) The line through $I$ and $U_1$ (dashed) meets the line of the rear
-    axle at $R^* = y_1 + d\,y_1/\sigma = \SI{\cnum{Rstartwo}}{\metre}$ from $P$.
+    axle at $R^* = y_1 + d\,y_1/\ell_I = \SI{\cnum{Rstartwo}}{\metre}$ from $P$.
     At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) $C$ is below $R^*$; in a gentle turn
     ($R = \SI{3}{\metre}$, violet) it is above. Each coloured line goes
     from $C$ through $U_1$ to $G$. (b) The red box of (a), enlarged. The
     right triangle $U_1 H I$, with $H = (d, 0)$, has the sides $y_1$, $r$ and
-    $\sigma = \sqrt{r^2 - y_1^2}$, so $I = (d + \sigma, 0)$. Seen from $U_1$,
+    $\ell_I = \sqrt{r^2 - y_1^2}$, so $I = (d + \ell_I, 0)$. Seen from $U_1$,
     $G$ lies
     in the direction away from $C$. At full lock this direction is
     flatter than the dashed line from $U_1$ through $I$, and $G$ falls in
@@ -3029,7 +3029,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \end{figure}
 
   \emph{The two arcs of the edge.} The edge of the overlap is made of two
-  arcs, which meet at the corners $I$ and $I' = (d - \sigma, 0)$
+  arcs, which meet at the corners $I$ and $I' = (d - \ell_I, 0)$
   (Figure~\ref{fig:findM}):
   \begin{itemize}
     \item the blue arc, the lower part of the circle of the inner disc;
@@ -3048,7 +3048,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       \rho_1 + r$ meets the overlap, and no circle has a gap at the front.
     \item Otherwise $\rho_+$ is reached at a corner, and it is $I$, which is
       farther from $C$ than $I'$:
-      $|CI|^2 = (d + \sigma)^2 + R^2 > (d - \sigma)^2 + R^2 = |CI'|^2$
+      $|CI|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |CI'|^2$
       (Figure~\ref{fig:corners}). Then
       $\rho_+ = |CI| < |CG|$, and the circles with $|CI| < \rho \le |CG|$ have a
       gap at the front.
@@ -3083,10 +3083,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (I) circle (0.045) node[above right=-1pt] {$I$};
     \fill (I') circle (0.045) node[above left=-1pt] {$I'$};
     \node[left] at (-2.2,1.0) {$R$};
-    \node[above, font=\footnotesize] at (-1.55,0) {$d - \sigma$};
+    \node[above, font=\footnotesize] at (-1.55,0) {$d - \ell_I$};
     \draw[decorate, decoration={brace, mirror, amplitude=4pt}]
       (-2.2,-0.1) -- (0.6,-0.1) node[midway, below=4pt,
-      font=\footnotesize] {$d + \sigma$};
+      font=\footnotesize] {$d + \ell_I$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.55\textwidth}
@@ -3094,9 +3094,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     on the line of the rear axle (the vertical line through $P$), at the
     distance $R$ from its midpoint $P$; $I'$ and $I$ are on the centre line of
     the deck, at the
-    distances $d - \sigma$ and $d + \sigma$ from $P$. The right triangles $PCI'$
+    distances $d - \ell_I$ and $d + \ell_I$ from $P$. The right triangles $PCI'$
     (blue) and $PCI$ (red), with the right angle at $P$, give
-    $|CI'|^2 = (d - \sigma)^2 + R^2$ and $|CI|^2 = (d + \sigma)^2 + R^2$: $I$
+    $|CI'|^2 = (d - \ell_I)^2 + R^2$ and $|CI|^2 = (d + \ell_I)^2 + R^2$: $I$
     is the
     farther corner.}
   \label{fig:corners}
@@ -3139,7 +3139,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \node[red!70!black] at ($(\d,\y)+(-24:0.13)$) {$\chi_G$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y_1$};
-    \node[above, inner sep=1pt] at (\d+0.017,0.0) {$\sigma$};
+    \node[above, inner sep=1pt] at (\d+0.017,0.0) {$\ell_I$};
     \node[right] at (\d+0.045,0.13) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
     \fill (\d,0) circle (0.003) node[above left] {$H$};
@@ -3161,7 +3161,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     Figure~\ref{fig:fslide}, a, enlarged and extended a little to the left
     so that $I'$ shows). The blue arc goes from $I'$ to
     $I$. The right triangle $U_1HI$, with $H = (d, 0)$, has the sides $y_1$,
-    $r$ and $\sigma = \sqrt{r^2 - y_1^2}$, so $I = (d + \sigma, 0)$. Seen from
+    $r$ and $\ell_I = \sqrt{r^2 - y_1^2}$, so $I = (d + \ell_I, 0)$. Seen from
     $U_1$,
     $G$ lies in the direction away from $C$. At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
@@ -3195,8 +3195,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   the blue arc ($\sin\chi > y_1/r$).
   \begin{itemize}
     \item The corner $I$: in the right triangle $U_1HI$, going from $U_1$ to
-      $I$ drops by $y_1$ over the forward distance $\sigma$, so $I$ is at the
-      angle $\chi_I$ with $\tan\chi_I = y_1/\sigma$ (and $\sin\chi_I = y_1/r$,
+      $I$ drops by $y_1$ over the forward distance $\ell_I$, so $I$ is at the
+      angle $\chi_I$ with $\tan\chi_I = y_1/\ell_I$ (and $\sin\chi_I = y_1/r$,
       the hypotenuse being $r$).
     \item The point $G$ is in the direction of
       $U_1 - C = (d, -(R - y_1))$, which drops by $R - y_1$ over
@@ -3207,10 +3207,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   the blue arc and outside the outer disc, when $\chi_G < \chi_I$, that is,
   since $\tan$ increases,
   \[
-    \frac{R - y_1}{d} < \frac{y_1}{\sigma}
-    \iff R < y_1 + \frac{d\,y_1}{\sigma} .
+    \frac{R - y_1}{d} < \frac{y_1}{\ell_I}
+    \iff R < y_1 + \frac{d\,y_1}{\ell_I} .
   \]
-  The bound $R^* = y_1 + d\,y_1/\sigma$ has a simple picture
+  The bound $R^* = y_1 + d\,y_1/\ell_I$ has a simple picture
   (Figure~\ref{fig:rstar}). The limit case $\chi_G = \chi_I$ is when $C$,
   $U_1$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
   line through $I$ and $U_1$ crosses the line of the rear axle.
@@ -3236,7 +3236,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
     \draw (U) -- (2,0) -- (I);
     \node[left, font=\footnotesize] at (2,0.4) {$y_1$};
-    \node[above, font=\footnotesize, inner sep=1pt] at (2.2,0) {$\sigma$};
+    \node[above, font=\footnotesize, inner sep=1pt] at (2.2,0) {$\ell_I$};
     \fill (P) circle (0.04) node[below left] {$P$};
     \fill (U) circle (0.04) node[right=2pt] {$U_1$};
     \fill (I) circle (0.045);
@@ -3251,8 +3251,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{minipage}\hfill
   \begin{minipage}[c]{0.55\textwidth}
   \caption{The bound $R^*$, schematically. The line through $I$ and $U_1$
-    (dashed), of slope $-y_1/\sigma$, crosses the line of the rear axle (dotted)
-    at the height $R^* = y_1 + d\,y_1/\sigma$ above $P$. With $C$ below $R^*$
+    (dashed), of slope $-y_1/\ell_I$, crosses the line of the rear axle (dotted)
+    at the height $R^* = y_1 + d\,y_1/\ell_I$ above $P$. With $C$ below $R^*$
     (red), the line from $C$ through $U_1$ is flatter than the dashed line,
     and $G$ falls in front of $I$, outside the outer disc: a gap at the
     front. With $C$ above $R^*$ (violet), it is steeper, and $G$ falls
@@ -3263,20 +3263,20 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   Write the coordinates of a point in the mower frame as $(a, b)$
   (Definition~\ref{def:pose}). The line through
-  $U_1 = (d, y_1)$ and $I = (d + \sigma, 0)$ has the slope
-  $(0 - y_1)/\bigl((d + \sigma) - d\bigr) = -y_1/\sigma$, so its equation is
-  $b = -\frac{y_1}{\sigma}a + b_0$. Since it goes through $I$,
+  $U_1 = (d, y_1)$ and $I = (d + \ell_I, 0)$ has the slope
+  $(0 - y_1)/\bigl((d + \ell_I) - d\bigr) = -y_1/\ell_I$, so its equation is
+  $b = -\frac{y_1}{\ell_I}a + b_0$. Since it goes through $I$,
   \[
-    0 = -\frac{y_1}{\sigma}(d + \sigma) + b_0
+    0 = -\frac{y_1}{\ell_I}(d + \ell_I) + b_0
     \quad\Longrightarrow\quad
-    b_0 = \frac{y_1}{\sigma}(d + \sigma) = y_1 + \frac{d\,y_1}{\sigma} .
+    b_0 = \frac{y_1}{\ell_I}(d + \ell_I) = y_1 + \frac{d\,y_1}{\ell_I} .
   \]
   So the line through $I$ and $U_1$ is
   \[
-    b = -\frac{y_1}{\sigma}a + y_1 + \frac{d\,y_1}{\sigma} .
+    b = -\frac{y_1}{\ell_I}a + y_1 + \frac{d\,y_1}{\ell_I} .
   \]
   It crosses the line of the rear axle, $a = 0$, at the height
-  $b = y_1 + d\,y_1/\sigma = R^*$. So $C$ below this crossing ($R < R^*$) gives
+  $b = y_1 + d\,y_1/\ell_I = R^*$. So $C$ below this crossing ($R < R^*$) gives
   a
   gap at the front, and $C$ above it none.
 \end{proof}
@@ -3285,7 +3285,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   With $d = \SI{\cnum{md}}{\metre}$, $y_1 = \SI{\cnum{my}}{\metre}$ and
   $r = \SI{\cnum{mr}}{\metre}$:
   \[
-    \sigma = \sqrt{\cnum{mr}^2 - \cnum{my}^2} = \sqrt{\cnum{gr2} -
+    \ell_I = \sqrt{\cnum{mr}^2 - \cnum{my}^2} = \sqrt{\cnum{gr2} -
       \cnum{gy2}} = \sqrt{\cnum{gs2}} = \SI{\cnum{gsigma}}{\metre},
   \]
   \[
@@ -3293,7 +3293,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
         = \cnum{my} + \cnum{gdy} = \SI{\cnum{Rstar}}{\metre}.
   \]
   In a gentler turn, $R > \SI{\cnum{Rstartwo}}{\metre}$, no circle has a
-  gap. At full lock, $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \sigma =
+  gap. At full lock, $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \ell_I =
   \SI{\cnum{gds}}{\metre}$, and
   \[
     |CI| = \sqrt{\cnum{gds}^2 + \cnum{flRfour}^2} = \sqrt{\cnum{gdssq} +
@@ -3326,13 +3326,13 @@ inner disc exactly when its second coordinate is $\ge 0$:
   &\iff r(R + y_1) \ge y_1\,\rho_2 \\
   &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
   &\iff (r^2 - y_1^2)(R + y_1)^2 \ge y_1^2 d^2 \\
-  &\iff \sigma (R + y_1) \ge y_1 d
-  \iff R \ge \frac{d\,y_1}{\sigma} - y_1 .
+  &\iff \ell_I (R + y_1) \ge y_1 d
+  \iff R \ge \frac{d\,y_1}{\ell_I} - y_1 .
 \end{align*}
 The first step multiplies by $\rho_2 > 0$; the second squares two
 positive numbers; the third subtracts $y_1^2(R + y_1)^2$ from both sides;
-the fourth uses $\sigma^2 = r^2 - y_1^2$ and takes square roots of two
-positive numbers. The back notch thus gives gaps only when $R < d\,y_1/\sigma -
+the fourth uses $\ell_I^2 = r^2 - y_1^2$ and takes square roots of two
+positive numbers. The back notch thus gives gaps only when $R < d\,y_1/\ell_I -
 y_1$,
 which for the default deck is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$, so
 never on this mower.

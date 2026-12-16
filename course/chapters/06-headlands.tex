@@ -23,9 +23,12 @@ that the mower can drive without leaving the lawn.
   of radius $\zeta$.
 \end{definition}
 
-Here $\operatorname{dist}(Y, X) = \inf_{Z \in X} |Y - Z|$ is the distance
-from $Y$ to a set $X$: the greatest number that is at most every distance
-$|Y - Z|$ with $Z \in X$. The name \emph{erosion} comes from an equivalent
+Here $\operatorname{dist}(Y, \mathcal X) = \inf_{Z \in \mathcal X} |Y - Z|$ is
+the distance
+from $Y$ to a set $\mathcal X$: the greatest number that is at most every
+distance
+$|Y - Z|$ with $Z \in \mathcal X$. The name \emph{erosion} comes from an
+equivalent
 description, with the open disc $B(Y, \zeta) = \{\, Z : |Y - Z| < \zeta \,\}$ of
 radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
 
@@ -71,34 +74,41 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
 \end{proposition}
 
 \begin{proof}
-  Write $X = \R^2 \setminus \Omega$ for the outside of $\Omega$. Two facts
+  Write $\mathcal X = \R^2 \setminus \Omega$ for the outside of $\Omega$. Two
+  facts
   are used:
   \begin{itemize}
     \item $Z \in B(Y, \zeta)$ if and only if $|Y - Z| < \zeta$ (the definition
     of
       the disc);
-    \item $\operatorname{dist}(Y, X) \le |Y - Z|$ for every $Z \in X$, since
-      $\operatorname{dist}(Y, X) = \inf_{Z \in X} |Y - Z|$ and an infimum is
+    \item $\operatorname{dist}(Y, \mathcal X) \le |Y - Z|$ for every $Z \in
+    \mathcal X$, since
+      $\operatorname{dist}(Y, \mathcal X) = \inf_{Z \in \mathcal X} |Y - Z|$
+      and an infimum is
       at most each of the numbers it is taken over.
   \end{itemize}
 
   \emph{If $Y \in \Omega_\zeta$, then $B(Y, \zeta) \subset \Omega$.} Let $Z \in
-  X$.
+  \mathcal X$.
   By the second fact and the definition of $\Omega_\zeta$,
-  $|Y - Z| \ge \operatorname{dist}(Y, X) \ge \zeta$, so $Z \notin B(Y, \zeta)$
+  $|Y - Z| \ge \operatorname{dist}(Y, \mathcal X) \ge \zeta$, so $Z \notin B(Y,
+  \zeta)$
   by
-  the first. No point of $X$ is in $B(Y, \zeta)$, that is
+  the first. No point of $\mathcal X$ is in $B(Y, \zeta)$, that is
   $B(Y, \zeta) \subset \Omega$ (Figure~\ref{fig:offsetdisc}, a).
 
   \emph{If $B(Y, \zeta) \subset \Omega$, then $Y \in \Omega_\zeta$.} Let $Z \in
-  X$.
+  \mathcal X$.
   Then $Z \notin B(Y, \zeta)$, so $|Y - Z| \ge \zeta$ by the first fact. This
   holds
-  for every $Z \in X$, so $\zeta$ is a lower bound of the set
-  $\{|Y - Z| : Z \in X\}$. The infimum of a set is its greatest lower bound,
-  so $\operatorname{dist}(Y, X) \ge \zeta$, that is $Y \in \Omega_\zeta$.
+  for every $Z \in \mathcal X$, so $\zeta$ is a lower bound of the set
+  $\{|Y - Z| : Z \in \mathcal X\}$. The infimum of a set is its greatest lower
+  bound,
+  so $\operatorname{dist}(Y, \mathcal X) \ge \zeta$, that is $Y \in
+  \Omega_\zeta$.
   (Figure~\ref{fig:offsetdisc}, b, shows what goes wrong otherwise: a point
-  $Z \in X$ with $|Y - Z| < \zeta$ is in the disc, and the disc does not lie in
+  $Z \in \mathcal X$ with $|Y - Z| < \zeta$ is in the disc, and the disc does
+  not lie in
   $\Omega$.)
 \end{proof}
 
@@ -179,8 +189,10 @@ up to their intersection, the \emph{mitred corner}.
 \begin{proposition}{Mitred joins keep the clearance}{mitre}
   Let $\gamma \in (0, \pi)$ be the angle of the outside of $\Omega$ at the
   corner. Every $Y \in M$ with $B(Y, \zeta) \subset B_0$ is in $\Omega_\zeta$.
-  The mitred corner is $M_0 = d_m\,\bb$, where $\bb = (\bn_1 + \bn_2)/|\bn_1 +
-  \bn_2|$ is the unit vector of the bisector and $d_m = \zeta/\sin(\gamma/2)$.
+  The mitred corner is $M_0 = d_{\mathrm m}\,\bb$, where $\bb = (\bn_1 +
+  \bn_2)/|\bn_1 +
+  \bn_2|$ is the unit vector of the bisector and $d_{\mathrm m} =
+  \zeta/\sin(\gamma/2)$.
 \end{proposition}
 
 \begin{proof}
@@ -195,35 +207,39 @@ up to their intersection, the \emph{mitred corner}.
   $Y \in \Omega_\zeta$ by Proposition~\ref{prop:offsetdisc}. The case
   $Y \cdot \bn_2 \ge \zeta$ is the same.
 
-  For the mitred corner, let $2\phi \in (0, \pi)$ be the angle between
+  For the mitred corner, let $2\psi_0 \in (0, \pi)$ be the angle between
   $\bn_1$ and $\bn_2$, and turn the axes so that the bisector of $\bn_1$
-  and $\bn_2$ is the $\ax{x}$ axis: $\bn_1 = (\cos\phi, \sin\phi)$, $\bn_2 =
-  (\cos\phi, -\sin\phi)$ and $\bb = (1, 0)$. The outside of $\Omega$
+  and $\bn_2$ is the $\ax{x}$ axis: $\bn_1 = (\cos\psi_0, \sin\psi_0)$, $\bn_2 =
+  (\cos\psi_0, -\sin\psi_0)$ and $\bb = (1, 0)$. The outside of $\Omega$
   near the corner is $\{Y : Y \cdot \bn_1 < 0,\ Y \cdot \bn_2 < 0\}$, so a
   direction from the corner points outside when its unit vector $\bm{z}$
   has $\bm{z} \cdot \bn_1 < 0$ and $\bm{z} \cdot \bn_2 < 0$. For $\bm{z} =
   (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$,
   \[
-    \bm{z} \cdot \bn_1 = \cos(\psi - \phi), \qquad
-    \bm{z} \cdot \bn_2 = \cos(\psi + \phi) .
+    \bm{z} \cdot \bn_1 = \cos(\psi - \psi_0), \qquad
+    \bm{z} \cdot \bn_2 = \cos(\psi + \psi_0) .
   \]
-  The first is negative for $\psi \in (\pi/2 + \phi, 3\pi/2 + \phi)$, and
-  the second for $\psi \in (\pi/2 - \phi, 3\pi/2 - \phi)$. Both are
-  negative for $\psi \in (\pi/2 + \phi, 3\pi/2 - \phi)$, an interval of
-  length $\pi - 2\phi$. This is the angle $\gamma$ of the outside, so
-  $\gamma = \pi - 2\phi$, that is, $\phi = (\pi - \gamma)/2$. Then
+  The first is negative for $\psi \in (\pi/2 + \psi_0, 3\pi/2 + \psi_0)$, and
+  the second for $\psi \in (\pi/2 - \psi_0, 3\pi/2 - \psi_0)$. Both are
+  negative for $\psi \in (\pi/2 + \psi_0, 3\pi/2 - \psi_0)$, an interval of
+  length $\pi - 2\psi_0$. This is the angle $\gamma$ of the outside, so
+  $\gamma = \pi - 2\psi_0$, that is, $\psi_0 = (\pi - \gamma)/2$. Then
   \[
-    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\phi = \cos\frac{\pi - \gamma}{2}
+    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\psi_0 = \cos\frac{\pi - \gamma}{2}
     = \sin\frac{\gamma}{2} .
   \]
-  With $d_m = \zeta/\sin(\gamma/2)$, the point $d_m\bb$ satisfies $d_m\bb
-  \cdot \bn_i = d_m\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$: it is on
+  With $d_{\mathrm m} = \zeta/\sin(\gamma/2)$, the point $d_{\mathrm m}\bb$
+  satisfies $d_{\mathrm m}\bb
+  \cdot \bn_i = d_{\mathrm m}\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$:
+  it is on
   both offset lines. Two non-parallel lines meet in one point, so this
   point is the mitred corner $M_0$.
 \end{proof}
 
-Since $\sin(\gamma/2) \le 1$, $d_m \ge \zeta$. For a very sharp reflex corner
-($\gamma$ small) $d_m$ is large, and Shapely cuts the mitred corner off by a
+Since $\sin(\gamma/2) \le 1$, $d_{\mathrm m} \ge \zeta$. For a very sharp
+reflex corner
+($\gamma$ small) $d_{\mathrm m}$ is large, and Shapely cuts the mitred corner
+off by a
 straight line (a bevel). This
 gives back to $M$ part of the region between the arc and the mitred
 corner, which lies in $\Omega_\zeta$: the region used stays between $M$
@@ -250,7 +266,7 @@ and $\Omega_\zeta$.
     \node[below left] at (-1,-1) {mitred corner};
     \draw[<->] (1.35,0) -- node[right] {$\zeta$} (1.35,-1);
     \draw[<->] (0,1.35) -- node[above] {$\zeta$} (-1,1.35);
-    \draw (0,0) -- node[pos=0.45, below right=-1pt] {$d_m$} (-1,-1);
+    \draw (0,0) -- node[pos=0.45, below right=-1pt] {$d_{\mathrm m}$} (-1,-1);
     \draw (0.3,0) arc[start angle=0, end angle=90, radius=0.3];
     \node at (0.4,0.4) {$\gamma$};
   \end{tikzpicture}
@@ -265,7 +281,8 @@ and $\Omega_\zeta$.
     lines; the boundary of $\Omega_\zeta$ (green) goes round the corner on an
     arc of radius $\zeta$, while the mitred join follows the dashed lines to
     the mitred corner, at
-    the distance $d_m = \zeta/\sin(\gamma/2)$ from the corner, and leaves
+    the distance $d_{\mathrm m} = \zeta/\sin(\gamma/2)$ from the corner, and
+    leaves
     out the region between the arc and that corner.}
   \label{fig:mitre}
   \end{minipage}
@@ -400,7 +417,7 @@ $R + b_{\max}$. The next proposition says by how much and when.
   final mower rotated about $C$ by $-u$. A point whose vector from $C$ is
   $\bm{z} = (z_1, z_2)$ at the end then has the vector from $C$
   \[
-    \operatorname{Rot}(-u)\,\bm{z} = \bigl(z_1\cos u + z_2\sin u,\;
+    \mathrm{Rot}_{-u}\,\bm{z} = \bigl(z_1\cos u + z_2\sin u,\;
       -z_1\sin u + z_2\cos u\bigr).
   \]
   For our point, $\bm{z} = (a_f, -b_f - R)$, so its second coordinate, in
@@ -630,7 +647,7 @@ follow circular arcs tangent to its edges.
 \begin{proof}
   Put the vertex $V$ at the origin, and let $\bu_1$ and $\bu_2$ be the unit
   directions of the edges before and after it, with $\bu_2 =
-  \operatorname{Rot}(\varphi)\,\bu_1$ and $0 < \varphi < \pi$ (a left turn;
+  \mathrm{Rot}_{\varphi}\,\bu_1$ and $0 < \varphi < \pi$ (a left turn;
   a right turn is its mirror image). Let $J$ be the rotation by $+\pi/2$. An
   arc of radius $\rho$ turning left, tangent to the first edge at
   $T_1 = -\tau_1\bu_1$, has its centre at $C = T_1 + \rho J\bu_1$; if it is
@@ -852,10 +869,11 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
   clearance $\zeta_1 + (k - 1)\lambda$, cuts up to $\zeta_1 + (k - 1)\lambda +
   w/2$
   from the border, so the innermost of $n$ passes reaches $\zeta_1 + (n -
-  1)\lambda + w/2$, which gives the inequality. Writing $D =
+  1)\lambda + w/2$, which gives the inequality. Writing $\Delta_h =
   a_{\mathrm{turn}} + m - (d + r) - \zeta_1 - w/2$, it reads $n - 1 \ge
-  D/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
-  D/\lambda \rceil$ when $D > 0$. When $D \le 0$, every $n \ge
+  \Delta_h/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
+  \Delta_h/\lambda \rceil$ when $\Delta_h > 0$. When $\Delta_h \le 0$, every $n
+  \ge
   1$ satisfies it, and there is at least one headland pass. Both cases are the
   formula.
 \end{proof}

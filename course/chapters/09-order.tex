@@ -87,7 +87,8 @@ next.
   $q_{\mathrm h}$
   the pose at the end of the headland, its cost is
   \[
-    J = T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i_1, a_1)\bigr)
+    T_{\mathrm{ord}} = T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i_1,
+    a_1)\bigr)
       + \sum_{j=1}^{n-1} T_{\mathrm{tr}}\bigl(\mathrm{exit}(i_j, a_j),
         \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
       + \sum_{j=1}^{n} t(i_j, a_j).
@@ -137,45 +138,47 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{figure}
 
 \begin{proposition}{Dynamic programming over subsets}{heldkarp}
-  For a non-empty set $S$ of cells, let $D(S, i, a)$ be the least cost of
+  For a non-empty set $S$ of cells, let $T^*(S, i, a)$ be the least cost of
   an order that mows exactly the cells of $S$ and ends with cell $i \in S$
   mowed in the way $a$.
   Then
   \begin{align*}
-    D(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i,
+    T^*(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i,
     a)\bigr)
       + t(i, a), \\
-    D(S \cup \{j\}, j, b) &= \min_{i \in S,\, a}
-      \Bigl[ D(S, i, a) + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
+    T^*(S \cup \{j\}, j, b) &= \min_{i \in S,\, a}
+      \Bigl[ T^*(S, i, a) + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
       \mathrm{entry}(j, b)\bigr) \Bigr] + t(j, b)
   \end{align*}
-  for $j \notin S$, and the best order costs $\min_{i, a} D(\{1, \dots,
+  for $j \notin S$, and the best order costs $\min_{i, a} T^*(\{1, \dots,
   n\}, i, a)$. Computing all the values takes $O(2^n n^2 k^2)$ operations.
 \end{proposition}
 
 \begin{proof}
   For a single cell, the only order mows $i$ in the way $a$ after the
-  transfer from $q_{\mathrm h}$, which gives $D(\{i\}, i, a)$. Let $j \notin S$.
+  transfer from $q_{\mathrm h}$, which gives $T^*(\{i\}, i, a)$. Let $j \notin
+  S$.
   \begin{itemize}
     \item ($\ge$) Let $\sigma$ be an order of $S \cup \{j\}$ ending with
       $(j, b)$, and $\sigma'$ the order of $S$ obtained by removing its last
       cell. Then $\sigma'$ ends with some $(i, a)$, $i \in S$. Then
       \[
-        J(\sigma) = J(\sigma') + T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
+        T_{\mathrm{ord}}(\sigma) = T_{\mathrm{ord}}(\sigma') +
+        T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
         \mathrm{entry}(j, b)\bigr) + t(j, b)
-        \ge D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j, b) ,
+        \ge T^*(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j, b) ,
       \]
       which is at least the right-hand side of the recursion. This holds for
       every such $\sigma$, so it holds for the least cost
-      $D(S \cup \{j\}, j, b)$.
+      $T^*(S \cup \{j\}, j, b)$.
     \item ($\le$) For any $i \in S$ and way $a$, appending $(j, b)$ to an
-      order of $S$ of cost $D(S, i, a)$ gives an order of $S \cup \{j\}$
-      ending with $(j, b)$ of cost $D(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j,
+      order of $S$ of cost $T^*(S, i, a)$ gives an order of $S \cup \{j\}$
+      ending with $(j, b)$ of cost $T^*(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j,
       b)$. Hence
-      $D(S \cup \{j\}, j, b)$ is at most the minimum of these.
+      $T^*(S \cup \{j\}, j, b)$ is at most the minimum of these.
   \end{itemize}
   Every order of all the cells ends with some $(i, a)$, so the best one
-  costs $\min_{i,a} D(\{1, \dots, n\}, i, a)$. There are $2^n$ sets $S$,
+  costs $\min_{i,a} T^*(\{1, \dots, n\}, i, a)$. There are $2^n$ sets $S$,
   $n k$ last steps $(j, b)$, and the minimum runs over $n k$ pairs $(i, a)$,
   hence $O(2^n n^2 k^2)$ operations.
 \end{proof}
@@ -316,8 +319,8 @@ mower) if it changes the
   \label{fig:hamoves}
 \end{figure}
 
-A* expands first the pose with the smallest $g + H$, where $g$ is the cost
-from the start and $H$ an estimate of the cost to the goal. The planner
+A* expands first the pose with the smallest $T_0 + H$, where $T_0$ is the
+cost from the start and $H$ an estimate of the cost to the goal. The planner
 uses
 \[
   H(q) = \frac{\max\bigl(\ell_{\mathrm{RS}}(q, q_g),\;

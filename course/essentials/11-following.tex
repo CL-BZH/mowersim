@@ -81,16 +81,16 @@ gives, for small errors, if the mower drives the commanded curvature (the
 steering fast enough and not at full lock) from an exact estimate of its
 pose,
 \[
-  e_y(s)=\bigl(e_0+(e_0/\ell_s+e_{\theta,0})\,s\bigr)e^{-s/\ell_s},
+  e_y(s)=\bigl(e_{y,0}+(e_{y,0}/\ell_s+e_{\theta,0})\,s\bigr)e^{-s/\ell_s},
 \]
-$e_0$ and $e_{\theta,0}$ the errors at $s=0$. A short $\ell_s$ corrects
+$e_{y,0}$ and $e_{\theta,0}$ the errors at $s=0$. A short $\ell_s$ corrects
 fast but asks the steering for changes its rate limit cannot follow, and
 amplifies the noise of the estimate; the code uses $\ell_s=\SI{1}{\metre}$.
 The same law holds in reverse, every quantity counted along the
 direction of travel (the steering angle for a curvature then changes
 sign). The error dies out over a
-few $\ell_s$, crossing zero at most once, and not at all when $e_0$ and
-$e_0/\ell_s+e_{\theta,0}$ have the same sign or the latter is $0$ (for a
+few $\ell_s$, crossing zero at most once, and not at all when $e_{y,0}$ and
+$e_{y,0}/\ell_s+e_{\theta,0}$ have the same sign or the latter is $0$ (for a
 mower that starts parallel to the path, for instance).
 \esswords{feedforward $\kappa_{\mathrm{ref}}$ follows the path; the
 feedback makes $e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$, a double
@@ -103,8 +103,8 @@ To first order, $e_y'=e_\theta$ and $e_\theta'=\kappa-\kappa_{\mathrm{ref}}
 $e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$. For
 $f(s)=e_y(s)e^{s/\ell_s}$ this reads
 $f''=\bigl(e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y\bigr)e^{s/\ell_s}
-=0$, so $f(s)=f(0)+f'(0)s$ with $f(0)=e_0$ and
-$f'(0)=e_{\theta,0}+e_0/\ell_s$. A linear $f$ vanishes at most once, and
+=0$, so $f(s)=f(0)+f'(0)s$ with $f(0)=e_{y,0}$ and
+$f'(0)=e_{\theta,0}+e_{y,0}/\ell_s$. A linear $f$ vanishes at most once, and
 $e_y$ has its sign.
 \end{essproof}
 
@@ -132,8 +132,8 @@ out within a few $\ell_s$.}
 \begin{essthm}[2]{The arc through the goal point}{prop:purepursuit}
 If the goal point is $a_g>0$ ahead of the middle $P$ of the rear axle
 along the direction of travel and $b_g$ to its left, at the distance
-$D=\sqrt{a_g^2+b_g^2}$, the arc that starts at $P$ along the direction of
-travel and passes through it has curvature $\kappa=2b_g/D^2$.
+$\ell_g=\sqrt{a_g^2+b_g^2}$, the arc that starts at $P$ along the direction of
+travel and passes through it has curvature $\kappa=2b_g/\ell_g^2$.
 \esswords{pure pursuit aims at a point a lookahead distance $\ell_d$ further
 along the path and drives that arc. It ignores the curvature ahead, so it
 runs inside the turns: in the test of the course it cuts a forward turn by
@@ -159,15 +159,15 @@ feedforward stays within \SI{\cnum{ctrlturnfb}}{\centi\metre}.}
   \fill[red!70!black] (G) circle (0.04) node[above=2pt] {goal};
 \end{tikzpicture}}{Pure pursuit: the mower drives the arc (orange) that
 starts along its direction of travel and passes through the goal point,
-$a_g$ ahead and $b_g$ to the left, at the distance $D$ (dashed); its
-curvature is $2b_g/D^2$.}
+$a_g$ ahead and $b_g$ to the left, at the distance $\ell_g$ (dashed); its
+curvature is $2b_g/\ell_g^2$.}
 
 \begin{essproof}[1]{The centre is on the rear axle}{prop:purepursuit}
 The arc is tangent to the direction of travel at $P$, so (for $b_g\ne0$)
 its centre is on the line of the rear axle, at $(0,1/\kappa)$ with $P$ as
 origin and the direction of travel as first axis, and the goal $(a_g,b_g)$
 is on the circle: $a_g^2+(b_g-1/\kappa)^2=1/\kappa^2$, so
-$D^2=a_g^2+b_g^2=2b_g/\kappa$ and $\kappa=2b_g/D^2$.
+$\ell_g^2=a_g^2+b_g^2=2b_g/\kappa$ and $\kappa=2b_g/\ell_g^2$.
 \end{essproof}
 
 \essfig[0.9\linewidth]{figures/controllers}{The two controllers on a line,

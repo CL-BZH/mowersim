@@ -362,12 +362,13 @@ the area to mow is simply the sum of all signed areas:
   crossings exist).
 
   \emph{Step 3: between crossings, the component does not change.} Let
-  $J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
-  $(\tau_k, \infty)$, or $J = [0, \infty)$ if there is no crossing
-  ($k = 0$). By the definition of the $\tau_j$, $Y(J) \cap P =
-  \emptyset$. Since $J$ is connected and $Y$ is continuous, $Y(J)$ is
+  $\mathcal J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
+  $(\tau_k, \infty)$, or $\mathcal J = [0, \infty)$ if there is no crossing
+  ($k = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap P =
+  \emptyset$. Since $\mathcal J$ is connected and $Y$ is continuous,
+  $Y(\mathcal J)$ is
   connected. A connected subset of $\R^2 \setminus P$ lies in one
-  component. Hence $Y(J)$ lies in $I$ or in $E$.
+  component. Hence $Y(\mathcal J)$ lies in $I$ or in $E$.
 
   \emph{Step 4: far out, the ray is outside.} Since $P$ is bounded, it lies
   in a closed disc $D$ of radius $\rho$ about $X$. The set $\R^2 \setminus
@@ -377,16 +378,19 @@ the area to mow is simply the sum of all signed areas:
   \notin D$, and therefore $Y(\tau) \in E$.
 
   \emph{Conclusion when $k = 0$.} The ray does not meet $P$, so $Y([0,
-  \infty))$ lies in one component, by Step 3 with $J = [0, \infty)$. By
+  \infty))$ lies in one component, by Step 3 with $\mathcal J = [0, \infty)$. By
   Step 4 it contains points of $E$, so it lies in $E$. Hence $X = Y(0) \in
   E$: $X$ is outside, and the number of crossings, $0$, is even, as the
   rule states.
 
-  \emph{Conclusion when $k \ge 1$.} Write $J_0 = [0, \tau_1)$, $J_j =
-  (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $J_k = (\tau_k, \infty)$.
-  By Step 3, $Y(J_j)$ lies in one component; call it
+  \emph{Conclusion when $k \ge 1$.} Write $\mathcal J_0 = [0, \tau_1)$,
+  $\mathcal J_j =
+  (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $\mathcal J_k = (\tau_k,
+  \infty)$.
+  By Step 3, $Y(\mathcal J_j)$ lies in one component; call it
   $\mathcal C_j \in \{I, E\}$. For $1 \le j \le k$, by Step 2 the point
-  $Y_j^-$ is in $Y(J_{j-1})$ and $Y_j^+$ in $Y(J_j)$, and they are in
+  $Y_j^-$ is in $Y(\mathcal J_{j-1})$ and $Y_j^+$ in $Y(\mathcal J_j)$, and
+  they are in
   different components: $\mathcal C_j \ne \mathcal C_{j-1}$. There are only
   two components, so $\mathcal C_j$ is the other one than $\mathcal
   C_{j-1}$, and by induction on $j$,
@@ -395,7 +399,8 @@ the area to mow is simply the sum of all signed areas:
     \mathcal C_j \ne \mathcal C_0 \ \text{if $j$ is odd}.
   \]
   By Step 4, $Y(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
-  $J_k$, so $\mathcal C_k = E$. Finally $X = Y(0) \in Y(J_0)$, so $X \in
+  $\mathcal J_k$, so $\mathcal C_k = E$. Finally $X = Y(0) \in Y(\mathcal
+  J_0)$, so $X \in
   \mathcal C_0$:
   \begin{itemize}
     \item if $k$ is even, $\mathcal C_0 = \mathcal C_k = E$, and $X$ is

@@ -111,18 +111,18 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \begin{proof}
   The first and the last positions are
   $(\varpi_{\max} - w/2 + o) - (\varpi_{\min} + w/2 - o) = W - w + 2o$ apart.
-  If $g$
-  gaps, each at most $\lambda$, cover this distance, then $g\lambda \ge W -
-  w + 2o$, so $g \ge (W - w + 2o)/\lambda$. The smallest such integer is
-  $g = \lceil (W - w + 2o)/\lambda \rceil$, and there is one more pass than
-  gaps. These $g$ gaps suffice: placing the passes $\lambda$ apart from the
-  first, the pass number $g$ (counting from $0$) would be at or beyond the
+  If $N_g$
+  gaps, each at most $\lambda$, cover this distance, then $N_g\lambda \ge W -
+  w + 2o$, so $N_g \ge (W - w + 2o)/\lambda$. The smallest such integer is
+  $N_g = \lceil (W - w + 2o)/\lambda \rceil$, and there is one more pass than
+  gaps. These $N_g$ gaps suffice: placing the passes $\lambda$ apart from the
+  first, the pass number $N_g$ (counting from $0$) would be at or beyond the
   last position, and moving it back onto $\varpi_{\max} - w/2 + o$ makes the
   last
   gap at most
-  $\lambda$. This last gap is positive: by the choice of $g$ as the
-  smallest such integer, $(g - 1)\lambda < W - w + 2o$, so the pass number
-  $g - 1$ is before the last position.
+  $\lambda$. This last gap is positive: by the choice of $N_g$ as the
+  smallest such integer, $(N_g - 1)\lambda < W - w + 2o$, so the pass number
+  $N_g - 1$ is before the last position.
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
@@ -249,7 +249,7 @@ called the \emph{jump}.
     \fill (C2) circle (0.03) node[above left] {$C_2$};
     \coordinate (Tx) at ($(T1)+(0.6,0)$);
     \draw[densely dotted] (T1) -- (Tx);
-    \pic[draw, "$\beta$", angle radius=0.45cm, angle eccentricity=1.4]
+    \pic[draw, "$\theta_S$", angle radius=0.45cm, angle eccentricity=1.4]
       {angle=Tx--T1--T2};
     \draw[<->] (0,\D+0.42) -- (\dd,\D+0.42) node[midway, above] {$2d$};
     \draw[densely dotted] (0,0) -- (0,\D+0.52) (\dd,\D) -- (\dd,\D+0.52);
@@ -263,7 +263,7 @@ called the \emph{jump}.
     passes
     over). The first arc goes round $C_1$, the second round $C_2$; the
     straight line between them is parallel to $C_2 - C_1 =
-    (2d, \Delta - 2R)$, at the heading $\beta$. The two arcs turn by $\pi$
+    (2d, \Delta - 2R)$, at the heading $\theta_S$. The two arcs turn by $\pi$
     in all.}
   \label{fig:forwardturn}
 \end{figure}
@@ -274,27 +274,29 @@ called the \emph{jump}.
   turning left, it goes round the centre
   $C_2 = (2d, \Delta) + R(0, -1) = (2d, \Delta - R)$, since the centre is on the
   left of the heading ($C_1 \ne C_2$, since $d > 0$). On the straight line
-  between the two arcs the heading is constant, $\beta$ say, and at the
+  between the two arcs the heading is constant, $\theta_S$ say, and at the
   point where the mower leaves an arc driven counter-clockwise, or joins
   one, the centre of that arc is at the distance $R$ to its left, in the
-  direction $(-\sin\beta, \cos\beta)$. The two ends of the line are therefore
-  $E_1 = C_1 + R(\sin\beta,
-  -\cos\beta)$ and $E_2 = C_2 + R(\sin\beta, -\cos\beta)$, so
+  direction $(-\sin\theta_S, \cos\theta_S)$. The two ends of the line are
+  therefore
+  $E_1 = C_1 + R(\sin\theta_S,
+  -\cos\theta_S)$ and $E_2 = C_2 + R(\sin\theta_S, -\cos\theta_S)$, so
   \[
     E_2 - E_1 = C_2 - C_1 = (2d, \Delta - 2R) .
   \]
   The length of the line is thus $|C_2 - C_1| = \sqrt{(2d)^2 + (\Delta -
-  2R)^2}$. The mower drives from $E_1$ to $E_2$ with the heading $\beta$,
-  so $(\cos\beta, \sin\beta)$ is the direction of $E_2 - E_1$:
-  $\beta = \operatorname{atan2}(\Delta - 2R, 2d)$, which is in $[0, \pi/2)$
+  2R)^2}$. The mower drives from $E_1$ to $E_2$ with the heading $\theta_S$,
+  so $(\cos\theta_S, \sin\theta_S)$ is the direction of $E_2 - E_1$:
+  $\theta_S = \operatorname{atan2}(\Delta - 2R, 2d)$, which is in $[0, \pi/2)$
   since $2d > 0$ and $\Delta - 2R \ge 0$. The first arc turns the heading from
-  $0$ to $\beta$, the
-  second from $\beta$ to $\pi$: together they turn by $\pi$ and their length is
+  $0$ to $\theta_S$, the
+  second from $\theta_S$ to $\pi$: together they turn by $\pi$ and their length
+  is
   $\pi R$.
 \end{proof}
 
-When $\Delta < 2R$, the angle $\beta$ is negative and the first arc would
-have to turn by $2\pi + \beta$, a loop. For $\Delta$ a little below $2R$ the
+When $\Delta < 2R$, the angle $\theta_S$ is negative and the first arc would
+have to turn by $2\pi + \theta_S$, a loop. For $\Delta$ a little below $2R$ the
 shortest forward path starts with a short right turn instead
 ($\pw{R}^+\pw{S}^+\pw{L}^+$):
 for the default mower, this is what happens three passes over, $\Delta =
@@ -355,7 +357,7 @@ every pass once, and its cost is the sum of the times of its turns.
   $\{0, \dots, N - 1\}$: the pass driven $k$-th is the pass $i_k$ (passes
   numbered by lateral position). Its cost is
   \[
-    J = \sum_{k=1}^{N-1} T\bigl(|i_{k+1} - i_k|\bigr).
+    T_{\mathrm{ord}} = \sum_{k=1}^{N-1} T\bigl(|i_{k+1} - i_k|\bigr).
   \]
 \end{definition}
 
@@ -428,7 +430,7 @@ cost:
   \]
   with jumps $\cnum{ninejumps}$: \cnum{nineforward}, for
   \[
-    J = \cnum{nineexpr} = \SI{\cnum{ninecost}}{\second}.
+    T_{\mathrm{ord}} = \cnum{nineexpr} = \SI{\cnum{ninecost}}{\second}.
   \]
   Enumerating all $9!$ orders \cnum{ninebrute} (Figure~\ref{fig:ninepasses}).
 \end{example}

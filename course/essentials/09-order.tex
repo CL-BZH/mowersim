@@ -25,7 +25,8 @@ $i$ in way $a$, and $q_{\mathrm h}$ the pose at the end of the headland, its
 cost
 is
 \[
-  J=T_{\mathrm{tr}}(q_{\mathrm h},\mathrm{entry}(i_1,a_1))+\sum_{j=1}^{n-1}
+  T_{\mathrm{ord}}=T_{\mathrm{tr}}(q_{\mathrm
+  h},\mathrm{entry}(i_1,a_1))+\sum_{j=1}^{n-1}
   T_{\mathrm{tr}}(\mathrm{exit}(i_j,a_j),\mathrm{entry}(i_{j+1},a_{j+1}))
   +\sum_{j=1}^nt(i_j,a_j).
 \]
@@ -35,16 +36,16 @@ every cell.
 
 \begin{essthm}[2]{Dynamic programming over subsets (Held--Karp)}%
 {prop:heldkarp}
-Let $D(S,i,a)$ be the least cost of an order that mows exactly the cells
+Let $T^*(S,i,a)$ be the least cost of an order that mows exactly the cells
 of the set $S$ and ends with cell $i\in S$ mowed in way $a$. Then
-$D(\{i\},i,a)=T_{\mathrm{tr}}(q_{\mathrm h},\mathrm{entry}(i,a))+t(i,a)$ and,
+$T^*(\{i\},i,a)=T_{\mathrm{tr}}(q_{\mathrm h},\mathrm{entry}(i,a))+t(i,a)$ and,
 for
 $j\notin S$,
 \[
-  D(S\cup\{j\},j,b)=\min_{i\in S,\,a}\Bigl[D(S,i,a)+T_{\mathrm{tr}}
+  T^*(S\cup\{j\},j,b)=\min_{i\in S,\,a}\Bigl[T^*(S,i,a)+T_{\mathrm{tr}}
   (\mathrm{exit}(i,a),\mathrm{entry}(j,b))\Bigr]+t(j,b);
 \]
-the best order costs $\min_{i,a}D(\{1,\dots,n\},i,a)$. Computing all
+the best order costs $\min_{i,a}T^*(\{1,\dots,n\},i,a)$. Computing all
 the values takes $O(2^nn^2k^2)$ operations.
 \esswords{a best order of $S\cup\{j\}$ ending at $(j,b)$ is a best order
 of $S$, for the best last cell and way, followed by the transfer and the

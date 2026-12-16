@@ -10,10 +10,11 @@ chapters are judged by these measures, computed by the same function.
 
 \begin{definition}{Trajectory}{trajectory}
   A \emph{trajectory} is a start pose $q_0$ and a sequence of segments
-  $(\kappa_i, \ell_i, \sigma_i, m_i)$, $i = 1, \dots, k$: a constant
+  $(\kappa_i, \ell_i, \sigma_i, e_i)$, $i = 1, \dots, n_{\mathrm{seg}}$: a
+  constant
   curvature $\kappa_i$, a length $\ell_i \ge 0$ travelled by the middle of
   the rear axle, a direction $\sigma_i \in \{+1, -1\}$ (forward or
-  reverse), and whether the blades are engaged, $m_i \in \{\text{on},
+  reverse), and whether the blades are engaged, $e_i \in \{\text{on},
   \text{off}\}$. The signed length of Chapter~\ref{ch:paths} is
   $\sigma_i \ell_i$. The trajectory is \emph{drivable} if $|\kappa_i| \le
   \kmax$ for all
@@ -35,11 +36,11 @@ chapters are judged by these measures, computed by the same function.
     \foreach \p in {(5,0),(6.4,1.4)} \fill \p circle (0.05);
     \fill[red!70!black] ({7.8+1.4*cos(240)},{1.4+1.4*sin(240)}) circle (0.05);
     \node[below, align=center] at (2.5,-0.1)
-      {$\kappa_1 = 0$, $\ell_1 = 5$\\$\sigma_1 = +1$, $m_1 = $ on};
+      {$\kappa_1 = 0$, $\ell_1 = 5$\\$\sigma_1 = +1$, $e_1 = $ on};
     \node[left, align=right] at (5.7,1.2)
-      {$\kappa_2 = 1/1.4$, $\ell_2 = 2.2$\\$\sigma_2 = +1$, $m_2 = $ on};
+      {$\kappa_2 = 1/1.4$, $\ell_2 = 2.2$\\$\sigma_2 = +1$, $e_2 = $ on};
     \node[right, align=left, red!70!black] at (7.2,0.9)
-      {$\kappa_3 = -1/1.4$, $\ell_3 = 1.5$\\$\sigma_3 = -1$, $m_3 = $ off};
+      {$\kappa_3 = -1/1.4$, $\ell_3 = 1.5$\\$\sigma_3 = -1$, $e_3 = $ off};
     \draw[->, blue!70!black] (1.0,0.25) -- (2.0,0.25);
   \end{tikzpicture}
   \caption{A trajectory of three segments, in metres: a straight pass forward
@@ -68,8 +69,8 @@ driving speed.
 \paragraph{Blades in reverse.}
 For safety, many ride-on mowers do not reverse with the blades turning: they
 stop the blades, or the engine, unless the driver presses an override
-button. The flag $m_i$ models this: the code's
-turns reverse with the blades off unless asked otherwise.
+button. The flag $e_i$ models this: in the code, the turns reverse with the
+blades off unless asked otherwise.
 
 \section{What has been cut}
 \label{sec:cut}
@@ -154,13 +155,11 @@ wide, a quarter of a cell, along the edge of the marked region.
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.54\textwidth}
-  \caption{A blade disc driven to the right, seen at two successive samples
-    $t_k$ and $t_{k+1}$ (dashed circles; the step, at most $h/2$ by
-    claim~(i), is exaggerated). Green: under the blade at a sample, so
-    marked. Red: swept between the two samples only, so missed; with the
-    two blades, the notch between them loses grass in the same way. A
-    missed point such as $X$ is within $h/4$ of a dashed circle
-    (claim~(ii)).}
+  \caption{A blade disc driven to the right, at two successive samples
+    $t_k$ and $t_{k+1}$ (dashed; the step, at most $h/2$ by claim~(i), is
+    exaggerated). Green: under the blade at a sample, so marked. Red: swept
+    between the samples only, so missed. A missed point such as $X$ is
+    within $h/4$ of a dashed circle (claim~(ii)).}
   \label{fig:missed}
   \end{minipage}
 \end{figure}
@@ -190,7 +189,7 @@ wide, a quarter of a cell, along the edge of the marked region.
 segment of the trajectory separately: every $\Delta s$ or less, and always
 at the start of the segment, so the pose where two segments meet is a
 sample. When the blades are engaged on one of the two segments and not on
-the other (the flags $m_i$ of Definition~\ref{def:trajectory}), this pose
+the other (the flags $e_i$ of Definition~\ref{def:trajectory}), this pose
 is where the blades start or stop. The simulator marks the cells under the
 blades at this pose in both cases. If it did not, at the end of a mowing
 run the last sample marked could be up to $\Delta s$ before the pose where
@@ -332,16 +331,18 @@ the last sample before the stop and the stop itself
   which is the first claim.
 
   \emph{Nearest sample.} Take a moment $t$ between two samples, at the
-  moments $t_k$ and $t_{k+1}$, and let
+  moments $t_k$ and $t_{k+1}$, let $t_*$ be the one nearer to $t$, and
+  let
   \[
     a = \int_{t_k}^{t} |v|\,dt, \qquad b = \int_{t}^{t_{k+1}} |v|\,dt
   \]
   be the distances $P$ drives from $t_k$ to $t$ and from $t$ to
   $t_{k+1}$. Then $a + b \le \Delta s$, so $\min(a, b) \le \Delta s/2$:
-  $P$ drives at most $\Delta s/2$ between $t$ and the nearer sample
-  (Figure~\ref{fig:nearestsample}). Between $t$ and that sample, a point
-  $Q$ of the blade discs moves at most the length of its path,
-  $\int |v_Q|\,dt$, the integral now running from $t$ to the sample. The
+  $P$ drives at most $\Delta s/2$ between $t$ and $t_*$
+  (Figure~\ref{fig:nearestsample}). Between $t$ and $t_*$, a point $Q$ of the
+  blade discs moves at most the
+  length of its path, $\int |v_Q|\,dt$, the integral now running from $t$
+  to $t_*$. The
   speed bound $|v_Q| \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,|v|$ of
   the first step holds at every moment, so
   \[
@@ -352,21 +353,21 @@ the last sample before the stop and the stop itself
       \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
     = \frac h4 ,
   \]
-  since $\int |v|\,dt$ is the distance $P$ drives from $t$ to the sample,
-  at most $\Delta s/2$, and $\Delta s/2 = \frac h4
+  since $\int |v|\,dt$ is the distance $P$ drives from $t$ to $t_*$, at most
+  $\Delta s/2$, and $\Delta s/2 = \frac h4
   \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}$ by the choice of $\Delta s$.
   This is the computation of the previous step with $\Delta s/2$ in place
-  of $\Delta s$. In particular the centre of the blade, at
-  $B$ at the moment $t$, is at some $B'$ at that sample ($t_k$ or
-  $t_{k+1}$, whichever is nearer to $t$), with
-  $|B' - B| \le h/4$. If the blade covers $X$ at the moment $t$, $X$ is at
-  most the blade radius $r$ from $B$, so
+  of $\Delta s$. In particular the centre $U$ of the blade
+  (Proposition~\ref{prop:blades})
+  is at $U(t)$ at the moment $t$ and at $U(t_*)$ at the sample, with
+  $|U(t_*) - U(t)| \le h/4$. If the blade covers $X$ at the moment $t$, $X$
+  is at most the blade radius $r$ from $U(t)$, so
   \[
-    |X - B'| \le |X - B| + |B - B'| \le r + \frac h4 .
+    |X - U(t_*)| \le |X - U(t)| + |U(t) - U(t_*)| \le r + \frac h4 .
   \]
-  If $|X - B'| \le r$, $X$ is inside the blade disc at the sample (a point
-  near the axis of the blade, for instance). Otherwise, its distance to
-  that disc is $|X - B'| - r \le h/4$. Only a point near the edge of the disc at
+  If $|X - U(t_*)| \le r$, $X$ is inside the blade disc at the sample (a point
+  near the axis of the blade, for instance). Otherwise, its distance to that
+  disc is $|X - U(t_*)| - r \le h/4$. Only a point near the edge of the disc at
   the moment $t$ can be outside the disc at the sample.
 \end{proof}
 
@@ -391,8 +392,12 @@ the last sample before the stop and the stop itself
     \coordinate (B') at (2.55,0.6);
     \draw[red!70!black, thick] (B) circle (1.0);
     \draw[blue!70!black, dashed, thick] (B') circle (1.0);
-    \fill[red!70!black] (B) circle (0.04) node[below right=-1pt] {$B$};
-    \fill[blue!70!black] (B') circle (0.04) node[below left=-1pt] {$B'$};
+    \fill[red!70!black] (B) circle (0.04);
+    \fill[blue!70!black] (B') circle (0.04);
+    \draw[red!70!black, thin] (B) -- (3.45,-0.62) node[below, inner sep=1pt]
+      {$U(t)$};
+    \draw[blue!70!black, thin] (B') -- (2.0,-0.62) node[below, inner sep=1pt]
+      {$U(t_*)$};
     \node[blue!70!black, font=\footnotesize] at (1.15,1.25)
       {at $t_k$};
     \node[red!70!black, font=\footnotesize] at (4.25,1.25) {at $t$};
@@ -407,11 +412,11 @@ the last sample before the stop and the stop itself
   \caption{The nearest sample. Top: the samples $t_k$ and $t_{k+1}$ are
     $\Delta s$ apart along the path of $P$; any moment $t$ between them is
     at most $\Delta s/2$ from one of them. Bottom: a blade at the moment $t$
-    (red, centre $B$) and at the nearest sample, here $t_k$ (blue dashed,
-    centre $B'$; were $t$ nearer to $t_{k+1}$, $B'$ would be the centre at
-    $t_{k+1}$): every
-    point of the blade disc has moved at most $h/4$, so a point $X$ covered by
-    the blade at $t$ is at most $r + h/4$ from $B'$: inside the blade disc
+    (red, centre $U(t)$) and at the nearest sample $t_*$, here $t_k$ (blue
+    dashed, centre $U(t_*)$): every
+    point of the blade disc has moved at most $h/4$, so a point $X$ covered
+    by the blade at $t$ is at most $r + h/4$ from $U(t_*)$: inside the blade
+    disc
     at the sample, or outside it by at most $h/4$ (dotted), as here, near
     the edge.
     Distances enlarged for clarity.}
@@ -475,17 +480,17 @@ point.
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
-    \draw[->] (0,0) -- (13.5,0) node[below left] {distance along the
+    \draw[->] (0,0) -- (9.6,0) node[right] {distance along the
       trajectory};
     \foreach \x in {1.0,1.2,...,3.01} \draw[green!50!black, thick]
       (\x,-0.15) -- (\x,0.15);
-    \foreach \x in {9.0,9.2,...,10.41} \draw[green!50!black, thick]
+    \foreach \x in {7.0,7.2,...,8.41} \draw[green!50!black, thick]
       (\x,-0.15) -- (\x,0.15);
     \draw[decorate, decoration={brace, amplitude=4pt}] (1.0,0.3) --
       node[above=4pt] {first pass} (3.0,0.3);
-    \draw[decorate, decoration={brace, amplitude=4pt}] (9.0,0.3) --
-      node[above=4pt] {second pass} (10.4,0.3);
-    \draw[<->] (3.0,-0.45) -- (9.0,-0.45)
+    \draw[decorate, decoration={brace, amplitude=4pt}] (7.0,0.3) --
+      node[above=4pt] {second pass} (8.4,0.3);
+    \draw[<->] (3.0,-0.45) -- (7.0,-0.45)
       node[midway, below] {gap longer than $g$: a new pass};
   \end{tikzpicture}
   \caption{Counting the passes over one cell. Each tick is a distance along
@@ -623,11 +628,14 @@ length of any path that cuts the whole lawn.
 
 \begin{theorem}{Lower bound on the mowing length}{lowerbound}
   Suppose that at every curvature $|\kappa| \le \kmax$, left and right,
-  every circle about the centre of rotation meets the deck hull $K$ (the
-  convex hull of the blade discs, Figure~\ref{fig:sweptproof}~a) in a
-  single arc or not at all (Proposition~\ref{prop:hullarc} gives this
-  when $d > r$, the blade circles overlap and $\Rmin \ge \max_i |y_i|$, as
-  for the default mower). Let $a_K$ be the area of $K$, and
+  the deck hull $K$ (the convex hull of the blade discs,
+  Figure~\ref{fig:sweptproof}~a) meets the hypotheses of
+  Proposition~\ref{prop:weff}: the distances from the centre of rotation
+  to $K$ fill $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$, and every circle
+  about the centre of rotation meets $K$ in a single arc or not at all
+  (Proposition~\ref{prop:hullarc} gives both for two blades when $d > r$
+  and $\Rmin \ge \max_i |y_i|$, as for the default mower). Let $a_K$ be the
+  area of $K$, and
   \[
     w_{\max} = \max_{|\kappa| \le \kmax} \weff(\kappa)
   \]
@@ -846,12 +854,14 @@ length of any path that cuts the whole lawn.
 \paragraph{Why $w_{\max}$ and not $w$.} The maximum that defines
 $w_{\max}$ includes the straight line, $\kappa = 0$, so
 $w_{\max} \ge \weff(0) = w$: $w_{\max}$ is never smaller than the cutting
-width. It is larger: for a deck with two blades as in
-Proposition~\ref{prop:weffgrows}, $\weff$ grows with $|\kappa|$, so
-$w_{\max} = \weff(\kmax) \ge w$. A turn sweeps more area per metre driven
-by $P$ than a straight line, because the deck is ahead of the rear axle:
-the middle of the band it sweeps is farther from $C$ than $P$ is, and moves
-faster than $P$ (Figure~\ref{fig:weff}). So the bound cannot use $w$: a
+width. For a deck with two blades as in Proposition~\ref{prop:weffgrows},
+$\weff$ grows with $|\kappa|$, so $w_{\max} = \weff(\kmax)$, and for the
+default mower $\weff(\kmax) = \SI{\cnum{weff}}{\metre} > w$
+(Example~\ref{ex:weffnum}). A turn sweeps more area per metre driven by
+$P$ than a straight line: the band it sweeps is narrower than $w$, but the
+deck is ahead of the rear axle, so the middle of the band is farther from
+$C$ than $P$ is and moves faster, and this wins (Figure~\ref{fig:weff}). So the
+bound cannot use $w$: a
 trajectory that turns at full lock sweeps up to $\weff(\kmax)\,|ds| >
 w\,|ds|$ per step, and $n\,a_K + w\,\ell_{\mathrm{mow}}$ would be smaller
 than the area it cuts.
@@ -1033,23 +1043,6 @@ versions:
     above the bottom edge.
 \end{description}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{figures/turn_room}
-  \caption{The room needed by the turn into the next pass (the fastest
-    Reeds--Shepp turn, $\pw{L}^+\pw{R}^-\pw{L}^+$). Grey: the points of the
-    footprint at
-    every sample of the turn; outlines: the mower at the end of the pass
-    (green), at its two cusps (dashed) and at the start of the next pass
-    (violet). Standing at the end of the pass, the mower reaches
-    \SI{\cnum{standing}}{\metre} ahead of its rear axle; during the turn,
-    its outline reaches \SI{\cnum{turnahead}}{\metre} ahead, and
-    \SI{\cnum{turnabove}}{\metre} beyond the next
-    pass.}
-  \label{fig:turnroom}
-\end{figure}
-
-
 Figure~\ref{fig:demo} shows both versions, and the table below gives their
 measures.
 
@@ -1076,7 +1069,26 @@ measures.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.84\textwidth]{figures/demo}
+  \includegraphics[width=0.68\textwidth]{figures/turn_room}
+  \caption{The room needed by the turn into the next pass (the fastest
+    Reeds--Shepp turn, $\pw{L}^+\pw{R}^-\pw{L}^+$). Grey: the points of the
+    footprint at
+    every sample of the turn; outlines: the mower at the end of the pass
+    (green), at its two cusps (dashed) and at the start of the next pass
+    (violet). Standing at the end of the pass, the mower reaches
+    \SI{\cnum{standing}}{\metre} ahead of its rear axle; during the turn,
+    its outline reaches \SI{\cnum{turnahead}}{\metre} ahead, and
+    \SI{\cnum{turnabove}}{\metre} beyond the next
+    pass.}
+  \label{fig:turnroom}
+\end{figure}
+
+
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/demo}
   \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
     lawn, with the default mower. Left: the path of the middle of the rear
     axle (blue forward, red reverse) and the mower at its start. Right: the

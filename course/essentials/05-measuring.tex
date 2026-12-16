@@ -10,10 +10,11 @@ more than $w_{\max}$ square metres per metre.}
 
 \begin{essdef}[3]{Trajectory}{def:trajectory}
 A \emph{trajectory} is a start pose $q_0$ and a sequence of segments
-$(\kappa_i,\ell_i,\sigma_i,m_i)$, $i=1,\dots,k$: a constant curvature
+$(\kappa_i,\ell_i,\sigma_i,e_i)$, $i=1,\dots,n_{\mathrm{seg}}$: a constant
+curvature
 $\kappa_i$, a length $\ell_i\ge0$ driven by the middle $P$ of the rear
 axle, a direction $\sigma_i\in\{+1,-1\}$ (forward or reverse) and whether
-the blades are engaged, $m_i\in\{\text{on},\text{off}\}$. Its signed
+the blades are engaged, $e_i\in\{\text{on},\text{off}\}$. Its signed
 lengths are $\sigma_i\ell_i$. It is \emph{drivable} if
 $|\kappa_i|\le\kmax$ for all $i$.
 \end{essdef}
@@ -32,7 +33,7 @@ the mower has driven more than $g=2r+g_0$ between them: the length
 $2r$ of a blade disc in the direction of travel plus a safety margin $g_0$
 ($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses
 with the blades off (many ride-on mowers stop the blades in reverse):
-that is the flag $m_i$.
+that is the flag $e_i$.
 \end{essdef}
 
 \begin{essthm}[2]{Sampling step}{prop:step}
@@ -83,14 +84,12 @@ trajectory is \emph{feasible} if it is drivable and has no collision.
 \begin{essthm}[3]{Lower bound on the mowing length}{thm:lowerbound}
 Let $K$ be the deck hull (the convex hull of the blade discs), $a_K$ its
 area, and suppose that at every curvature $|\kappa|\le\kmax$, left and
-right, every circle about the centre of rotation meets $K$ in a single
-arc or not at all (true when $d>r$, the blade circles overlap and
-$\Rmin\ge\max_i|y_i|$, as for the default mower). Let
-$\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$ be the
-largest area that $K$ can newly cover per metre driven by $P$ at the
-curvature $\kappa$ ($R=1/|\kappa|$; $\rho_{\mathrm{in}}$, $\rho_{\mathrm{out}}$
-the smallest and largest distances from the centre of rotation to $K$;
-$\weff(0)=w$), and $w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
+right, $K$ meets the hypotheses of Proposition~\bk{prop:weff} (true for
+two blades when $d>r$ and $\Rmin\ge\max_i|y_i|$, as for the default
+mower). Let $\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$
+be the largest area that $K$ can newly cover per metre driven by $P$ at
+the curvature $\kappa$ ($R=1/|\kappa|$; $\weff(0)=w$), and
+$w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
 trajectory
 whose blades are engaged $n$ times, and whose point $P$ drives
 $\ell_{\mathrm{mow}}$ with them engaged, cuts a set of points of area at

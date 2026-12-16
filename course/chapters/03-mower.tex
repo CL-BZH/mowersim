@@ -1919,9 +1919,83 @@ from the shape of the deck.
   A right turn of radius $R \ge -y_2$ is the mirror image.
 \end{proposition}
 
+\begin{figure}[H]
+  \begin{minipage}[c]{0.4\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=2.9, >=Stealth, font=\small]
+    % default deck at full lock to the left, mower frame (a, b)
+    \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\R{\cnum{flRfour}}
+    \coordinate (C) at (0,\R);
+    \coordinate (U1) at (\d,\y); \coordinate (U2) at (\d,-\y);
+    \pgfmathsetmacro{\ain}{atan2(\R-\y,-\d)}   % from U1 towards C
+    \pgfmathsetmacro{\aout}{atan2(-\y-\R,\d)}  % from U2 away from C
+    \pgfmathsetmacro{\rin}{sqrt(\d*\d+(\R-\y)*(\R-\y))-\r}
+    \pgfmathsetmacro{\rout}{sqrt(\d*\d+(\R+\y)*(\R+\y))+\r}
+    \fill[green!12, name path=K] (\d-\r,-\y) -- (\d-\r,\y)
+      arc[start angle=180, end angle=0, radius=\r] -- (\d+\r,-\y)
+      arc[start angle=0, end angle=-180, radius=\r] -- cycle;
+    % boundary: back way (blue) from N_out to N_in, front way (red)
+    \draw[very thick, blue!70!black, name path=back]
+      ($(U2)+(\aout:\r)$) arc[start angle=\aout, end angle=-180, radius=\r]
+      -- ($(U1)+(180:\r)$) arc[start angle=180, end angle=\ain, radius=\r];
+    \draw[very thick, red!70!black, name path=front]
+      ($(U1)+(\ain:\r)$) arc[start angle=\ain, end angle=0, radius=\r]
+      -- ($(U2)+(0:\r)$) arc[start angle=0, end angle=\aout, radius=\r];
+    % lines from C through the blade centres to N_in and N_out
+    \draw[densely dotted] (C) -- ($(U2)+(\aout:\r)$);
+    \draw[densely dotted] (C) -- (U1);
+    % a circle Gamma about C and the arc it has in K
+    \draw[black!50, name path=gam] (C) ++(-98:1.4)
+      arc[start angle=-98, end angle=-40, radius=1.4];
+    \path[name intersections={of=gam and back, by=Y2}];
+    \path[name intersections={of=gam and front, by=Y1}];
+    \begin{scope}
+      \clip (\d-\r,-\y) -- (\d-\r,\y)
+        arc[start angle=180, end angle=0, radius=\r] -- (\d+\r,-\y)
+        arc[start angle=0, end angle=-180, radius=\r] -- cycle;
+      \draw[line width=2pt, green!50!black] (C) ++(-98:1.4)
+        arc[start angle=-98, end angle=-40, radius=1.4];
+    \end{scope}
+    \node[black!60, right] at ($(C)+(-40:1.4)$) {$\Gamma$};
+    % a half-line from C, and X^-, X, X^+ on it
+    \draw[dashed, black!60, name path=ray] (C) -- ($(C)+(-76:2.25)$);
+    \path[name intersections={of=ray and K, by={Xm,Xp}, sort by=ray}];
+    \fill (Xm) circle (0.02) node[left, inner sep=3pt] {$X^-$};
+    \fill ($(Xm)!0.68!(Xp)$) circle (0.02) node[left, inner sep=2pt] {$X$};
+    \fill (Xp) circle (0.02) node[below left, inner sep=1pt] {$X^+$};
+    % points
+    \fill (C) circle (0.025) node[left] {$C$};
+    \fill (U1) circle (0.02) node[above right, inner sep=1pt] {$U_1$};
+    \fill (U2) circle (0.02) node[right, inner sep=2pt] {$U_2$};
+    \fill[blue!70!black] ($(U1)+(\ain:\r)$) circle (0.025)
+      node[above left, inner sep=1pt] {$N_{\mathrm{in}}$};
+    \fill[red!70!black] ($(U2)+(\aout:\r)$) circle (0.025)
+      node[below right, inner sep=1pt] {$N_{\mathrm{out}}$};
+    \fill (Y1) circle (0.025)
+      node[below right, inner sep=1pt, xshift=2pt] {$Y_1$};
+    \fill (Y2) circle (0.025) node[left, inner sep=2pt] {$Y_2$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.57\textwidth}
+  \caption{Proposition~\ref{prop:hullarc} for the default deck at full
+    lock to the left, in the mower frame. Going round the boundary of $K$,
+    the distance to $C$ decreases from $N_{\mathrm{out}}$ to
+    $N_{\mathrm{in}}$ the back way (blue: part of the half-circle about
+    $U_2$, the back side, part of the half-circle about $U_1$) and
+    increases from $N_{\mathrm{in}}$ to $N_{\mathrm{out}}$ the front way
+    (red). $N_{\mathrm{in}}$ and $N_{\mathrm{out}}$ are on the lines from
+    $C$ through $U_1$ and $U_2$ (dotted). A circle $\Gamma$ about $C$
+    (grey) crosses each way once, at $Y_1$ and $Y_2$, and meets $K$ in one
+    arc (green). A half-line from $C$ (dashed) meets $K$ in $[X^-, X^+]$,
+    and a point $X$ of $K$ on it lies between.}
+  \label{fig:hullarc}
+  \end{minipage}
+\end{figure}
+
 \begin{proof}
   Follow the distance from $C$ to a point that goes once round the
-  boundary of $K$, which is made of two segments and two half-circles; in
+  boundary of $K$ (Figure~\ref{fig:hullarc}), which is made of two segments and
+  two half-circles; in
   the coordinates $(a, b)$ of the mower frame: the back side $a = d - r$
   from $b = y_2$ up to $y_1$, the half-circle of radius $r$ about $U_1$ on
   the side $b \ge y_1$, the front side $a = d + r$ from $b = y_1$ down to
@@ -2143,6 +2217,25 @@ of the inner disc farthest from $C$; it lies on the line from $C$ through $U_1$,
 at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 (Figure~\ref{fig:gappoints}).
 
+\begin{proposition}{Which circles have a gap}{discgaps}
+  In the mower frame (Definition~\ref{def:pose}), let the blade centres
+  be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
+  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
+  \sqrt{r^2 - y_1^2}$, so that the front corner of the notch, where the
+  edges of the two discs cross, is $I = (d + \sigma, 0)$, and let $G$ be
+  the point of the inner disc farthest from $C$
+  (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
+  separate arcs with a gap in
+  the front notch exactly when $G$ lies outside the outer disc, and then
+  for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
+  outer disc exactly when
+  \[
+    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
+  \]
+  the distance from $P$ at which the line through $I$ and $U_1$ meets the
+  line of the rear axle.
+\end{proposition}
+
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
@@ -2236,25 +2329,6 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     at most \SI{\cnum{gband}}{\milli\metre} wide.}
   \label{fig:gappoints}
 \end{figure}
-
-\begin{proposition}{Which circles have a gap}{discgaps}
-  In the mower frame (Definition~\ref{def:pose}), let the blade centres
-  be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
-  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
-  \sqrt{r^2 - y_1^2}$, so that the front corner of the notch, where the
-  edges of the two discs cross, is $I = (d + \sigma, 0)$, and let $G$ be
-  the point of the inner disc farthest from $C$
-  (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
-  separate arcs with a gap in
-  the front notch exactly when $G$ lies outside the outer disc, and then
-  for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
-  outer disc exactly when
-  \[
-    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
-  \]
-  the distance from $P$ at which the line through $I$ and $U_1$ meets the
-  line of the rear axle.
-\end{proposition}
 
 \begin{figure}[H]
   \centering
@@ -2614,7 +2688,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
     \coordinate (C) at (-3.4,1.4);
     \coordinate (U) at (0,0);
     \coordinate (F) at (1.110,-0.457);
@@ -2719,7 +2793,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
       baseline=(b)]
     \coordinate (b) at (0,-2.3);
     \begin{scope}
@@ -2748,7 +2822,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \node[right, font=\footnotesize] at (1.065,0.251) {$M = |CG|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(a) $G$ in the outer disc};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
       baseline=(b)]
     \coordinate (b) at (0,-2.3);
     \begin{scope}
@@ -2786,15 +2860,13 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \caption{Finding $M$, the largest distance from $C$ to the overlap (darker
     green), schematically. The edge of the overlap is an arc of the inner
-    disc (blue) and an arc of the outer disc (orange), meeting at $I$ and
-    $I'$. Round the inner disc, the distance to $C$ grows towards its
-    farthest point $G$, on the line $CU_1$ (dotted). (a) Gentle turn: $G$ is
-    on the blue arc, so $M = |CG|$: no gap at the front. (b) Tight turn: $G$
-    is beyond $I$, outside the outer disc, so along the blue arc the
-    distance is largest at $I$ and $M = |CI|$; the circles between $|CI|$
-    (dashed) and $|CG|$ (dotted, red band) reach both discs but not the
-    overlap: a gap in the front notch.}
-\label{fig:findM}
+    disc (blue) and one of the outer disc (orange), meeting at $I$ and
+    $I'$; round the inner disc, the distance to $C$ is largest at $G$, on
+    the line $CU_1$ (dotted). (a) Gentle turn: $G$ is on the blue arc, so
+    $M = |CG|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the outer
+    disc, so $M = |CI|$; the circles between $|CI|$ (dashed) and $|CG|$
+    (dotted, red band) have a gap in the front notch.}
+  \label{fig:findM}
 \end{figure}
 
   \emph{The two arcs of the edge.} The edge of the overlap is made of two

@@ -13,24 +13,27 @@ time.}
 For a direction $\theta$, with $\bu=(\cos\theta,\sin\theta)$ and
 $\bn=(-\sin\theta,\cos\theta)$, a \emph{swath} is the segment followed by
 the centre of the deck during a pass: a piece of a line
-$\{p:p\cdot\bn=q\}$ inside the interior, where $q$ is its \emph{lateral
+$\{X:X\cdot\bn=\varpi\}$ inside the interior, where $\varpi$ is its
+\emph{lateral
 position}. The rear axle follows the same line, $d$ behind the deck's
-centre. The \emph{interior} is the lawn offset by $\zeta_n+w/2-o$, with $\zeta_n$
+centre. The \emph{interior} is the lawn offset by $\zeta_n+w/2-o$, with
+$\zeta_n$
 the clearance of the last of the $n$ headland rings and $o$ the overlap
 between neighbouring passes; its width across $\theta$ is
-$W=q_{\max}-q_{\min}$, the spread of $p\cdot\bn$ over it.
+$W=\varpi_{\max}-\varpi_{\min}$, the spread of $X\cdot\bn$ over it.
 \end{essdef}
 
 \begin{essthm}[3]{Number of passes}{prop:passcount}
 Let the interior be crossed at most once by every line along $\theta$,
-let $q_{\min}$, $q_{\max}$ be the extreme values of $p\cdot\bn$ over it,
-and $W=q_{\max}-q_{\min}$. With the cutting width $w$, the overlap $o$
+let $\varpi_{\min}$, $\varpi_{\max}$ be the extreme values of $X\cdot\bn$ over
+it,
+and $W=\varpi_{\max}-\varpi_{\min}$. With the cutting width $w$, the overlap $o$
 and the spacing $\lambda=w-o$, if $W\ge w-2o$ the interior needs
 \[
   N=1+\Bigl\lceil\frac{W-w+2o}{\lambda}\Bigr\rceil
 \]
-passes, at the lateral positions $q_{\min}+w/2-o+i\lambda$ for
-$i=0,\dots,N-2$, and $q_{\max}-w/2+o$ for the last one.
+passes, at the lateral positions $\varpi_{\min}+w/2-o+i\lambda$ for
+$i=0,\dots,N-2$, and $\varpi_{\max}-w/2+o$ for the last one.
 \esswords{the first and last bands reach $o$ beyond the edge of the
 interior, which itself lies $o$ inside the cut of the last ring: they
 overlap the headland by $2o$. The other passes are $\lambda$ apart, and
@@ -141,7 +144,7 @@ $\SI{\cnum{patrectangleadjacenttime}}{\minute}$ in lateral order
 
 \begin{essthm}[3]{Minimum width}{thm:minwidth}
 Let $W(\theta)$ be the width of a polygon across $\theta$, the spread of
-$p\cdot\bn(\theta)$ over it. The smallest width $\min_\theta W(\theta)$ of
+$X\cdot\bn(\theta)$ over it. The smallest width $\min_\theta W(\theta)$ of
 a polygon with non-empty interior is reached at the direction of an edge
 of its convex hull.
 \esswords{parallel passes cost one turn each, so they run across the
@@ -151,7 +154,7 @@ tried.}
 
 \begin{essproof}[3]{The width is concave between two changes of vertex}
   {thm:minwidth}
-The extreme values of $p\cdot\bn(\theta)$ are reached at vertices of the
+The extreme values of $X\cdot\bn(\theta)$ are reached at vertices of the
 convex hull. On an interval of directions where the same vertices $v_a$
 (largest) and $v_b$ (smallest) give them,
 $W(\theta)=(v_a-v_b)\cdot\bn(\theta)=|v_a-v_b|\cos(\theta-\gamma)$, where

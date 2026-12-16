@@ -25,20 +25,22 @@ cuts the other ones into such pieces.
 \begin{definition}{Swath}{swath}
   For a direction $\theta$, with $\bu = (\cos\theta, \sin\theta)$ and $\bn =
   (-\sin\theta, \cos\theta)$, a \emph{swath} is the segment followed by the
-  centre of the deck during a pass: a piece of a line $\{p : p \cdot \bn =
-  q\}$ inside the interior, where $q$ is its \emph{lateral position}. The
+  centre of the deck during a pass: a piece of a line $\{X : X \cdot \bn =
+  \varpi\}$ inside the interior, where $\varpi$ is its \emph{lateral position}.
+  The
   rear axle follows the same line, a distance $d$ behind the deck's centre.
 \end{definition}
 \vspace{0.6\baselineskip}
 
-Let $q_{\min}$ and $q_{\max}$ be the smallest and the largest value of
-$p \cdot \bn$ over the interior: $W = q_{\max} - q_{\min}$ is its
+Let $\varpi_{\min}$ and $\varpi_{\max}$ be the smallest and the largest value of
+$X \cdot \bn$ over the interior: $W = \varpi_{\max} - \varpi_{\min}$ is its
 \emph{width} across the direction $\theta$. The first pass is placed with
-its deck's centre at $q_{\min} + w/2 - o$, so it cuts the band from
-$q_{\min} - o$ to $q_{\min} + w - o$. It reaches $o$ beyond the edge of
+its deck's centre at $\varpi_{\min} + w/2 - o$, so it cuts the band from
+$\varpi_{\min} - o$ to $\varpi_{\min} + w - o$. It reaches $o$ beyond the edge
+of
 the interior, and the band of width $o$ inside that edge was already cut
 by the last ring: the first pass overlaps the cut of the headland by
-$2o$. Likewise the last one is at $q_{\max} - w/2 + o$, and the
+$2o$. Likewise the last one is at $\varpi_{\max} - w/2 + o$, and the
 passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 
 \begin{figure}[H]
@@ -59,8 +61,8 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
     \draw[->, thick] (0.6,1.35) -- (0.6,2.15) node[left] {$\bn$};
     % the q axis and the extremes
     \draw[densely dashed] (-0.4,0) -- (7.0,0) (-0.4,3.2) -- (7.0,3.2);
-    \node[right] at (7.0,0) {$q_{\min}$};
-    \node[right] at (7.0,3.2) {$q_{\max}$};
+    \node[right] at (7.0,0) {$\varpi_{\min}$};
+    \node[right] at (7.0,3.2) {$\varpi_{\max}$};
     % cross-section: the band cut by each pass
     \begin{scope}[xshift=8.6cm]
       \fill[black!8] (0,-0.4) rectangle (0.25,0);
@@ -81,13 +83,15 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
   \end{tikzpicture}
   \caption{Swaths across an interior (green), for passes along $\bu$ (here
     $\theta = 0$). Left: each swath (blue) is a piece of a line
-    $p \cdot \bn = q$ inside the interior; $q_{\min}$ and $q_{\max}$ are the
-    extreme lateral positions, $W = q_{\max} - q_{\min}$ the width. Right:
+    $X \cdot \bn = \varpi$ inside the interior; $\varpi_{\min}$ and
+    $\varpi_{\max}$ are the
+    extreme lateral positions, $W = \varpi_{\max} - \varpi_{\min}$ the width.
+    Right:
     the band of width $w$ cut by each pass, along $\bn$ (staggered to be
-    seen). The first band reaches $o$ beyond $q_{\min}$ into the headland,
+    seen). The first band reaches $o$ beyond $\varpi_{\min}$ into the headland,
     the passes are $\lambda = w - o$ apart, and the last one is moved back so
     that
-    its band ends $o$ beyond $q_{\max}$. Drawn with $w = 0.8$, $o = 0.1$
+    its band ends $o$ beyond $\varpi_{\max}$. Drawn with $w = 0.8$, $o = 0.1$
     and $W = 3.2$: $N = 5$ passes.}
   \label{fig:swathpositions}
 \end{figure}
@@ -98,19 +102,21 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
   \[
     N = 1 + \Bigl\lceil \frac{W - w + 2o}{\lambda} \Bigr\rceil
   \]
-  passes, at the lateral positions $q_{\min} + w/2 - o + i \lambda$ for
-  $i = 0, \dots, N - 2$, and $q_{\max} - w/2 + o$ for the last one.
+  passes, at the lateral positions $\varpi_{\min} + w/2 - o + i \lambda$ for
+  $i = 0, \dots, N - 2$, and $\varpi_{\max} - w/2 + o$ for the last one.
 \end{proposition}
 
 \begin{proof}
   The first and the last positions are
-  $(q_{\max} - w/2 + o) - (q_{\min} + w/2 - o) = W - w + 2o$ apart. If $g$
+  $(\varpi_{\max} - w/2 + o) - (\varpi_{\min} + w/2 - o) = W - w + 2o$ apart.
+  If $g$
   gaps, each at most $\lambda$, cover this distance, then $g\lambda \ge W -
   w + 2o$, so $g \ge (W - w + 2o)/\lambda$. The smallest such integer is
   $g = \lceil (W - w + 2o)/\lambda \rceil$, and there is one more pass than
   gaps. These $g$ gaps suffice: placing the passes $\lambda$ apart from the
   first, the pass number $g$ (counting from $0$) would be at or beyond the
-  last position, and moving it back onto $q_{\max} - w/2 + o$ makes the last
+  last position, and moving it back onto $\varpi_{\max} - w/2 + o$ makes the
+  last
   gap at most
   $\lambda$. This last gap is positive: by the choice of $g$ as the
   smallest such integer, $(g - 1)\lambda < W - w + 2o$, so the pass number
@@ -243,7 +249,7 @@ called the \emph{jump}.
     \draw[densely dotted] (0,0) -- (0,\D+0.52) (\dd,\D) -- (\dd,\D+0.52);
     \draw[<->] (-2.4,0) -- (-2.4,\D) node[midway, left] {$\Delta$};
     \node[green!40!black, below] at (-1.4,0) {end of a pass};
-    \node[violet, above] at (-1.4,\D) {start of the pass four over};
+    \node[violet, above] at (-1.75,\D) {start of the pass four over};
   \end{tikzpicture}
   \caption{The forward turn $\pw{L}^+\pw{S}^+\pw{L}^+$ over a jump $\Delta$,
   drawn for
@@ -289,7 +295,7 @@ for the default mower, this is what happens three passes over, $\Delta =
 \SI{\cnum{jumpthree}}{\metre}$, where it costs
 \SI{\cnum{threeright}}{\metre} of right turn.
 
-\begin{example}{Four passes over}{fourover}
+\begin{example}[unbreakable]{Four passes over}{fourover}
   With $R = \SI{\cnum{flR}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$ and
   $\Delta = 4 \lambda = \SI{\cnum{jumpfour}}{\metre}$:
   \[
@@ -421,7 +427,7 @@ cost:
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[x=0.85cm, y=0.8cm, >=Stealth, font=\small]
+  \begin{tikzpicture}[x=0.85cm, y=0.55cm, >=Stealth, font=\small]
     \foreach \i in {0,...,8} {
       \draw[black!25, line width=3pt] (\i,0) -- (\i,3);
       \node[below] at (\i,-0.95) {\i};
@@ -450,10 +456,9 @@ cost:
       \fi
     }
   \end{tikzpicture}
-  \caption{The order of Example~\ref{ex:ninepasses}: the passes, numbered
-    $0$ to $8$ by lateral position, are driven in the order of the circled
-    numbers, alternately up and down, and joined by forward turns (orange)
-    over jumps of three to five passes.}
+  \caption{The order of Example~\ref{ex:ninepasses}: passes numbered by
+    lateral position, driven in the order of the circled numbers, alternately
+    up and down, joined by forward turns (orange) over three to five passes.}
   \label{fig:ninepasses}
 \end{figure}
 
@@ -513,7 +518,7 @@ narrowest is therefore a good choice.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.72, >=Stealth, font=\small]
     \def\poly{(0,0) -- (3,-0.3) -- (4,1.5) -- (2.2,2.8) -- (0.3,2.2) -- cycle}
     \foreach \sx/\t/\pa/\pb/\lab/\W/\at in
         {0/20/{(0.3,2.2)}/{(3,-0.3)}/(a)/3.27/2.0,
@@ -532,49 +537,47 @@ narrowest is therefore a good choice.
     }
   \end{tikzpicture}
   \caption{The width of a convex polygon across a direction $\bu$: the
-    distance between the two lines along $\bu$ that touch it (blue), each at
-    a vertex. (a) For a direction at $20°$, $W = 3.27$. (b) Turned until one
-    of the lines lies along an edge, the width is at its smallest,
-    $W = 3.00$: between two changes of the touching vertices, $W$ is a
-    concave function of the direction, so it is smallest at a direction where
-    a line lies along an edge.}
+    distance between the two lines along $\bu$ that touch it (blue). (a) At
+    $20°$, $W = 3.27$. (b) With one line along an edge, $W = 3.00$, the
+    smallest: between two changes of the touching vertices, $W$ is a concave
+    function of the direction.}
   \label{fig:minwidth}
 \end{figure}
 
 \begin{proof}
-  The width only depends on the extreme values of $p \cdot \bn(\theta)$ over
+  The width only depends on the extreme values of $X \cdot \bn(\theta)$ over
   the polygon. These are reached at vertices of the convex hull: every point
   of the hull is an average of its vertices with non-negative weights, so
-  $p \cdot \bn(\theta)$ there is the same average of its values at the
+  $X \cdot \bn(\theta)$ there is the same average of its values at the
   vertices, at most their largest and at least their smallest. Over
-  an interval of directions where the same vertex $v_a$ gives the largest
-  value and the same vertex $v_b$ the smallest,
+  an interval of directions where the same vertex $V_a$ gives the largest
+  value and the same vertex $V_b$ the smallest,
   \[
-    W(\theta) = (v_a - v_b) \cdot \bn(\theta) = |v_a - v_b| \cos(\theta -
+    W(\theta) = (V_a - V_b) \cdot \bn(\theta) = |V_a - V_b| \cos(\theta -
     \gamma)
   \]
   where $\gamma$ is the direction for which $\bn(\gamma)$ points along
-  $v_a - v_b$ (the cosine of the angle between two unit vectors
+  $V_a - V_b$ (the cosine of the angle between two unit vectors
   $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
   positive on the interval (the polygon has a non-empty interior, so its
   width is positive in every direction), so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its
-  ends. The ends are the directions where $v_a$ or $v_b$ changes. Where the
-  largest value passes from a vertex $v$ to a vertex $v'$, both give it, so
-  $v \cdot \bn(\theta) = v' \cdot \bn(\theta)$: $\bn(\theta)$ is
-  perpendicular to $v' - v$, and every point $p$ of the hull has $p \cdot
-  \bn(\theta) \le v \cdot
-  \bn(\theta)$, so all the hull lies on one side of the line through $v$
-  and $v'$, along $\bu(\theta)$. Hence $[v, v']$ lies on an edge of the
+  ends. The ends are the directions where $V_a$ or $V_b$ changes. Where the
+  largest value passes from a vertex $V$ to a vertex $V'$, both give it, so
+  $V \cdot \bn(\theta) = V' \cdot \bn(\theta)$: $\bn(\theta)$ is
+  perpendicular to $V' - V$, and every point $X$ of the hull has $X \cdot
+  \bn(\theta) \le V \cdot
+  \bn(\theta)$, so all the hull lies on one side of the line through $V$
+  and $V'$, along $\bu(\theta)$. Hence $[V, V']$ lies on an edge of the
   hull, and $\theta$ is the direction of that edge (the same holds for the
-  smallest value). Two vertices $v \ne v'$ tie only where $\bn(\theta)$ is
-  perpendicular to $v' - v$, at two directions in $[0, 2\pi)$, and there
+  smallest value). Two vertices $V \ne V'$ tie only where $\bn(\theta)$ is
+  perpendicular to $V' - V$, at two directions in $[0, 2\pi)$, and there
   are finitely many pairs of vertices. So the vertices giving the largest
   and the smallest value change only at finitely many directions, which
   cut $[0, 2\pi)$ into finitely many intervals of the kind above.
   $W$ is continuous, as the difference between the largest and the smallest
-  of finitely many continuous functions $\theta \mapsto v \cdot
+  of finitely many continuous functions $\theta \mapsto V \cdot
   \bn(\theta)$, so its smallest value over all directions is reached at an
   end of one of the intervals.
 \end{proof}
@@ -658,21 +661,7 @@ Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
 shows it on the rectangle with both orders and on the L-shape with the
 lateral order; the table below gives the four combinations.
 
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=0.7\textwidth]{figures/patterns}
-  \caption{Complete plans: headland passes, then the interior (numbers: the
-    order of the passes). Top: the rectangle with the lateral order,
-    \cnum{patrectangleadjacenthl} headland passes, and
-    \cnum{patrectangleadjacentpasses} passes joined by three-point turns.
-    Middle: the order with jumps, three headland passes and forward turns,
-    except one that does not fit near the border and is driven with a
-    reverse leg. Bottom: the
-    L-shape with the lateral order; between the 6th and the 7th pass the
-    mower crosses from one arm to the other, mowing what it has already
-    mowed.}
-  \label{fig:patterns}
-\end{figure}
+
 
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -698,6 +687,22 @@ lateral order; the table below gives the four combinations.
 \end{tabular}
 \end{center}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/patterns}
+  \caption{Complete plans: headland passes, then the interior (numbers: the
+    order of the passes). Top: the rectangle with the lateral order,
+    \cnum{patrectangleadjacenthl} headland passes, and
+    \cnum{patrectangleadjacentpasses} passes joined by three-point turns.
+    Middle: the order with jumps, three headland passes and forward turns,
+    except one that does not fit near the border and is driven with a
+    reverse leg. Bottom: the
+    L-shape with the lateral order; between the 6th and the 7th pass the
+    mower crosses from one arm to the other, mowing what it has already
+    mowed.}
+  \label{fig:patterns}
+\end{figure}
+
 On the rectangle the order with jumps saves \cnum{patsaving}\% of the
 time (\SI{\cnum{patrectangleskiptime}}{\minute} against
 \SI{\cnum{patrectangleadjacenttime}}{\minute}), with
@@ -714,7 +719,7 @@ along the border and the corners of the lawn left by the headland
 (Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
 passes.
 
-\begin{inwords}
+\begin{inwords}[unbreakable]
   Parallel passes cost one turn each, so they run across the smallest width
   of the interior. A car-like mower cannot turn forward into the next pass
   without a loop; a simple forward turn needs a pass at least $2\Rmin$

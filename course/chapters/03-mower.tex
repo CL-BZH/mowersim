@@ -1557,7 +1557,10 @@ discs and the two notches between them (Figure~\ref{fig:hull}, a). For two
 blades whose centres are $c = y_1 - y_2$ apart (\SI{\cnum{mc}}{\metre} for the
 default mower), it is a rectangle
 $c \times 2r$ with a half-disc of radius $r$ at each end, of area
-$a_K = 2cr + \pi r^2$. Since $K$ contains the blade discs, whatever the
+$a_K = 2cr + \pi r^2$ (for the default mower, $2 \times \cnum{mc} \times
+\cnum{mr} + \pi \times \cnum{mr}^2 = \cnum{hlA} + \cnum{hlB} =
+\SI{\cnum{hlaK}}{\metre\squared}$). Since $K$ contains the blade discs,
+whatever the
 blades cut, $K$ has been over: a bound on the area that $K$ covers is also a
 bound on the grass cut. Why the discs themselves are not followed is
 explained at the end of the section.
@@ -2163,13 +2166,11 @@ from the shape of the deck.
   This is~(ii).
 \end{proof}
 
-For the default deck, $y_1 = -y_2 = \SI{\cnum{my}}{\metre}$ and
-$\Rmin = \SI{\cnum{flRtwo}}{\metre}$, so the proposition applies at every
-curvature
-$|\kappa| \le \kmax$, left and right; the tests of the code check it on
-circles about $C$ for a range of radii. The area of the hull is
-$a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
-\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$.
+The default mower meets these hypotheses in all its turns, left and
+right: $d = \SI{\cnum{md}}{\metre} > r$, $c = \SI{\cnum{mc}}{\metre} < 2r$
+and $R \ge \Rmin = \SI{\cnum{flRtwo}}{\metre} \ge y_1 = -y_2 =
+\SI{\cnum{my}}{\metre}$. The tests of the code check (ii) on circles about
+$C$.
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
   For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and

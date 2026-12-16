@@ -2,8 +2,9 @@
 \label{ch:split}
 
 The passes of Chapter~\ref{ch:swaths} work best when they all run from one
-side of the region to the other, with their ends lined up. On the L-shape
-they did not: half of the passes stopped at the inner corner, and the order
+side of the region to the other, with their ends lined up. On the L-shape they
+did not: the passes of the upper arm, two thirds of
+them, stopped at the inner corner, and the order
 with jumps sent the mower from one arm to the other. Around a hole, a line
 meets the region twice, and a single set of passes cannot be driven one
 after the other at all. This chapter cuts the interior into \emph{cells},
@@ -36,7 +37,7 @@ each of which is mowed by its own passes, in its own direction.
       \fill[blue!20] (2.0,1.0) -- (3.6,0.8) -- (3.9,2.1) -- (2.3,2.3) -- cycle;
       \draw[thick, green!40!black] (2.0,1.0) -- (3.6,0.8) -- (3.9,2.1)
         -- (2.3,2.3) -- cycle;
-      \node[blue!60!black] at (3.0,1.55) {pond};
+      \node[blue!60!black] at (3.0,1.85) {pond};
       \draw[blue!70!black] (-0.5,1.4) -- (6.0,1.4);
       \draw[very thick, blue!70!black] (0,1.4) -- (2.12,1.4)
         (3.72,1.4) -- (5.5,1.4);
@@ -176,8 +177,13 @@ line, its top side is one segment. Two pieces above touch it only if, at
 some point of that segment, the region above the line stops while the
 region below goes on: the boundary touches the line there from above. This
 happens at a vertex on the line whose two edges both go up, such as the
-lowest vertex of a hole (Figure~\ref{fig:criticalpoint}, b), or along an
-edge of the boundary lying on the line, with the region below it. The same
+lowest vertex of a hole (Figure~\ref{fig:criticalpoint}, b), or along a
+horizontal edge of the boundary that has the region below it and, above
+the line, the region on both sides of it, such as a horizontal bottom edge
+of a hole. A horizontal edge with the region below it and the region
+above the line on one side only, like the edge at the inner corner of the
+L-shape, does not do this: the piece below has a single neighbour above
+(Section~\ref{sec:endrule} deals with that case). The same
 holds upside down for a piece above with two neighbours below. Such a place
 is a \emph{critical point} of the sweep: there the number of segments in
 which a horizontal line meets the region changes. At every other vertex
@@ -233,17 +239,20 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
     monotone cells. The cuts left go through the critical points (red dots):
     there, a horizontal line goes from meeting the region once to meeting
     it twice. Bottom: the interior of the L-shape left by two headland
-    passes. Left: with $\theta = 0$, one-to-one merging gives a single cell;
-    the rule on the ends of the passes keeps the two arms apart. Right: the
+    passes. Left: with $\theta = 0$, one-to-one merging alone would give a
+    single cell; the rule on the ends of the passes
+    (Section~\ref{sec:endrule}) keeps the two arms apart. Right: the
     decomposition the planner keeps, the cut vertical and each cell with its
     own direction (blue: the swaths).}
   \label{fig:decomposition}
 \end{figure}
 
 \section{Keeping the ends of the passes in line}
+\label{sec:endrule}
 
 The interior of the L-shape is monotone for $\theta = 0$, so the merge
-gives a single cell (Figure~\ref{fig:decomposition}, bottom left). Yet the
+alone gives a single cell, the union of the two cells of
+Figure~\ref{fig:decomposition}, bottom left. Yet the
 passes of the lower arm end \SI{13}{\metre} further right than those of
 the upper arm, and the order of the passes then mixes long and short
 passes. The planner therefore adds a rule to the merge.
@@ -267,13 +276,13 @@ $j_{\max}$, \SI{1}{\metre} by default.
     \draw[thick, green!40!black] (0,0) -- (24,0) -- (24,9) -- (11,9)
       -- (11,20) -- (0,20) -- cycle;
     \draw[dashed, red!70!black] (-1,9) -- (25,9);
-    \foreach \y in {1.5,3,4.5,6,7.5} \draw[blue!70!black] (0.5,\y) -- (23.5,\y);
+    \foreach \y in {1.5,3,4.5,6,7.5} \draw[blue!70!black] (0.5,\y) -- (22.6,\y);
     \foreach \y in {10.5,12,13.5,15,16.5,18} \draw[blue!70!black] (0.5,\y)
       -- (10.5,\y);
     \draw[<->, thick] (11,8.4) -- (24,8.4);
     \node[above] at (17.5,9.1) {end jump: \SI{13}{\metre}};
     \node at (5.5,19) {$B$};
-    \node at (20,1) {$A$};
+    \node at (23.4,4.5) {$A$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.47\textwidth}
@@ -360,7 +369,9 @@ order with jumps, the cell is then entered elsewhere, at an end of the
 first or the last pass of its order. Each cell is
 mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
 entry the mower reaches fastest, and the mower drives to the next cell
-with the blades off. The order of the cells is greedy here;
+with the blades off. The order of the cells is greedy here (each time the cell
+whose first
+pass is closest);
 Chapter~\ref{ch:order} chooses it by an exact method (which, on these
 lawns, changes little).
 
@@ -404,6 +415,8 @@ line, the jumps pay off again. The
 rectangle is a single cell, and its plan is that of
 Chapter~\ref{ch:swaths}. For the first time the planner mows the whole
 garden, holes included, with no collision, in
+\SI{\cnum{cpgardenadjacenttime}}{\minute} with the
+lateral order (Figure~\ref{fig:cellplans}, bottom) and
 \SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps; the
 \SI{\cnum{cpgardenskipmissed}}{\percent} it misses are the strip along the
 border, the patch at its
@@ -418,8 +431,8 @@ thin gaps where cells meet the headland.
     with jumps (three headland passes); the vertical passes of the left
     cell turn in the headland at both ends. Bottom: the garden in four
     cells, passes in lateral order. Left: the path of the rear axle (blue
-    forward, red reverse, grey blades off). Right: green cut once, orange
-    twice, red missed.}
+    forward, red reverse, grey blades off). Right: green cut once, orange twice
+    or more, red missed.}
   \label{fig:cellplans}
 \end{figure}
 

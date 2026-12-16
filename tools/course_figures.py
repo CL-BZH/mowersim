@@ -193,24 +193,25 @@ def fig_effective_width():
 
 def _arrow(ax, pose, color, label=None):
     L = 0.6
-    ax.annotate("", xy=(pose.x + L * math.cos(pose.theta), pose.y + L * math.sin(pose.theta)),
-                xytext=(pose.x, pose.y),
+    tip = (pose.x + L * math.cos(pose.theta), pose.y + L * math.sin(pose.theta))
+    ax.annotate("", xy=tip, xytext=(pose.x, pose.y), annotation_clip=False,
                 arrowprops=dict(arrowstyle="-|>", color=color, lw=1.6), zorder=8)
+    ax.update_datalim([tip])                        # so that autoscale keeps the head
     ax.plot(pose.x, pose.y, "o", color=color, ms=4, zorder=8)
     if label:
         ax.annotate(label, (pose.x, pose.y), xytext=(-10, -10), textcoords="offset points",
                     fontsize=7, color=color)
 
 
-def _draw_path(ax, segs, start, goal, title, mowers=True):
-    """Rear-axle path (blue forward, red dashed reverse), start and goal as heading
+def _draw_path(ax, segs, start, goal, title, mowers=True, labels=True):
+    """Rear-axle path (blue forward, red reverse), start and goal as heading
     arrows, and the mower drawn where it changes direction (black triangle)."""
     from mowersim.kinematics import advance
     segs = [type(s)(s.curvature, s.length, s.reverse, True) for s in segs]
     traj = Trajectory(start).extend(segs)
     draw_trajectory(ax, traj, lw=1.8)
-    _arrow(ax, start, "#2e7d32", "start")
-    _arrow(ax, goal, "#6a1b9a", "goal")
+    _arrow(ax, start, "#2e7d32", "start" if labels else None)
+    _arrow(ax, goal, "#6a1b9a", "goal" if labels else None)
     pose = start
     for i, seg in enumerate(segs[:-1]):
         pose = advance(pose, seg.curvature, seg.signed_length)
@@ -506,7 +507,9 @@ def fig_shift():
         label = rf"$a_{{\mathrm{{turn}}}}$ = {reach - a.x:.2f} m"
         ax.text((a.x + reach) / 2, -1.25, label, color="#c62828", ha="center", va="top",
                 fontsize=7)
-        _draw_path(ax, segs, a, b, f"{title}\n{t:.2f} s", mowers=False)
+        _draw_path(ax, segs, a, b, f"{title}\n{t:.2f} s", mowers=False, labels=False)
+        ax.text(-2.6, -0.7, "start", color="#2e7d32", fontsize=7, va="top")
+        ax.text(-2.6, jump * s + 0.62, "goal", color="#6a1b9a", fontsize=7, va="bottom")
         draw_mower(ax, M, a, alpha=0.3, ref_point=False, zorder=3)
         draw_mower(ax, M, b, alpha=0.3, ref_point=False, zorder=3)
         ax.annotate("", xy=(b.x, jump * s + 0.75), xytext=(a.x, jump * s + 0.75),
@@ -575,6 +578,7 @@ def fig_patterns():
             put(k + "changes", res.direction_changes, "{:d}")
             put(k + "time", res.time / 60)
     ta, ts = _plan("rectangle", "adjacent")[3].time, _plan("rectangle", "skip")[3].time
+    ta, ts = round(ta / 60, 2), round(ts / 60, 2)   # the times the text shows
     put("patsaving", 100 * (ta - ts) / ta, "{:.1f}")
     cuts = [_plan(n, p)[3].coverage for n in ("rectangle", "l_shape") for p in ("adjacent", "skip")]
     put("patuncutmin", 100 - 100 * max(cuts), "{:.0f}")
@@ -805,11 +809,11 @@ def numbers_order():
         (eo, to), (eg, tg) = out["optimal"], out["greedy"]
         put(k + "estopt", eo, "{:.1f}")
         put(k + "estgreedy", eg, "{:.1f}")
-        put(k + "estdiff", abs(eg - eo), "{:.1f}")
+        put(k + "estdiff", abs(round(eg, 1) - round(eo, 1)), "{:.1f}")   # as shown
         put(k + "estword", "less" if eo <= eg else "more")
         put(k + "timeopt", to / 60)
         put(k + "timegreedy", tg / 60)
-        put(k + "timediff", abs(tg - to) / 60)
+        put(k + "timediff", abs(round(tg / 60, 2) - round(to / 60, 2)))
         put(k + "timeword", "faster" if to <= tg else "slower")
     # how much the four ways of mowing a cell differ, on the garden's final plan
     from mowersim.planning.common import Checker

@@ -3,7 +3,7 @@
 headland is mowed by parallel passes $\lambda$ apart, run across its
 smallest width, which is reached along an edge of its convex hull. Each
 turn goes from the end of a pass to the start of another with a shift of
-$2d$; a pass three or more widths away takes a fast forward turn, so
+$2d$; a pass three or more passes away takes a fast forward turn, so
 driving the passes in an order that jumps over a few of them saves
 time.}
 
@@ -110,7 +110,8 @@ $i_k$, each pass driven the other way from the one before. Its cost is
 $J=\sum_{k=1}^{N-1}T(|i_{k+1}-i_k|)$: a travelling salesman problem
 without return, on points on a line, but with an unusual cost: $T$ is
 not an increasing function of the jump (for the default mower it is
-largest for the next pass, smallest three or four passes over, and grows
+largest for the next pass among jumps of up to eight passes, smallest
+three or four passes over, and grows
 by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond).
 \end{essdef}
 
@@ -155,10 +156,10 @@ tried.}
 \begin{essproof}[3]{The width is concave between two changes of vertex}
   {thm:minwidth}
 The extreme values of $X\cdot\bn(\theta)$ are reached at vertices of the
-convex hull. On an interval of directions where the same vertices $v_a$
-(largest) and $v_b$ (smallest) give them,
-$W(\theta)=(v_a-v_b)\cdot\bn(\theta)=|v_a-v_b|\cos(\theta-\gamma)$, where
-$\gamma$ is the direction for which $\bn(\gamma)$ points along $v_a-v_b$;
+convex hull. On an interval of directions where the same vertices $V_a$
+(largest) and $V_b$ (smallest) give them,
+$W(\theta)=(V_a-V_b)\cdot\bn(\theta)=|V_a-V_b|\cos(\theta-\gamma)$, where
+$\gamma$ is the direction for which $\bn(\gamma)$ points along $V_a-V_b$;
 this is positive, hence with $\theta-\gamma\in(-\pi/2,\pi/2)$, where the
 cosine is concave: the minimum on the interval is at an end. At an end,
 two vertices give the same extreme value, so the supporting line lies
@@ -192,7 +193,8 @@ Figure~\bk{fig:patterns}).}
 \begin{tight}
   \item A turn between passes is not $(0,0,0)\to(0,\Delta,\pi)$: the deck
         is ahead of the axle, so the axles are $2d$ apart.
-  \item The next pass ($\Delta=\lambda<2\Rmin$) is the hardest to reach;
+  \item The next pass ($\Delta=\lambda<2\Rmin$) is among the hardest to
+        reach (only jumps of nine passes or more take longer);
         jumping over passes is faster but needs a deeper headland.
   \item The best direction for the passes is not the longest edge of the
         lawn but an edge of the convex hull of the interior, judged by

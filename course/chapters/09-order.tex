@@ -92,6 +92,9 @@ next.
         \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
       + \sum_{j=1}^{n} t(i_j, a_j).
   \]
+  The same formula, with $n$ replaced by the number of cells of $S$,
+  defines the cost of an order of the cells of any non-empty set $S$ of
+  cells.
 \end{definition}
 
 This is a \emph{generalised} travelling salesman problem: every cell is a
@@ -123,8 +126,10 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
     \draw[->, thick, blue!70!black] (a3) -- (b3);
   \end{tikzpicture}
   \caption{The order of the cells as a generalised travelling salesman
-    problem. Each cell is a group of ways (grey dots); an order picks one
-    way per cell, mows the cell (blue: from the entry, green, to the exit,
+    problem. Each cell is a group of ways; a way enters the cell at one of its
+    corners and leaves it at another (grey dots: the corners). An order
+    picks one way per cell, mows the cell (blue: from the entry, green, to the
+    exit,
     violet, in the time $t(i, a)$) and joins the cells by transfers
     (orange, $T_{\mathrm{tr}}$), starting from the end of the headland
     $q_{\mathrm h}$.}
@@ -132,8 +137,9 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{figure}
 
 \begin{proposition}{Dynamic programming over subsets}{heldkarp}
-  Let $D(S, i, a)$ be the least cost of an order that mows exactly the
-  cells of the set $S$ and ends with cell $i \in S$ mowed in the way $a$.
+  For a non-empty set $S$ of cells, let $D(S, i, a)$ be the least cost of
+  an order that mows exactly the cells of $S$ and ends with cell $i \in S$
+  mowed in the way $a$.
   Then
   \begin{align*}
     D(\{i\}, i, a) &= T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i,
@@ -199,11 +205,7 @@ is planned. The planner first tries the fastest Reeds--Shepp path from $q_1$
 to $q_2$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
 there is one, its time is $T_{\mathrm{tr}}(q_1, q_2)$. Otherwise it estimates
 $T_{\mathrm{tr}}(q_1, q_2)$ by the larger of two times, each meant as
-optimistic. The first is the time of the fastest of the Reeds--Shepp words,
-which the mower is not expected to beat by much (not proved here: the
-fastest word is not a time-optimal path). The second can exceed the length
-of the shortest path through the same grid cells by up to about
-\SI{8}{\percent} (Figure~\ref{fig:gridfactor}).
+optimistic (Figure~\ref{fig:twoestimates}):
 
 \begin{description}
   \item[The free time.]
@@ -213,7 +215,8 @@ of the shortest path through the same grid cells by up to about
   \item[The grid time.]
     \leavevmode\\
     The length of the shortest path from $q_1$ to $q_2$ on a grid of
-    \SI{25}{\centi\metre} cells over the lawn, at the mowing speed: it goes
+    \SI{25}{\centi\metre} squares over the lawn, divided by the mowing
+    speed: it goes
     around the holes but turns on the spot (Figure~\ref{fig:twoestimates}).
 \end{description}
 
@@ -229,7 +232,7 @@ of the shortest path through the same grid cells by up to about
       -- (5.5,-0.8) -- (8.6,1.0);
     \draw[->, very thick, green!50!black] (-0.4,0.8) -- (0,0.8);
     \draw[->, very thick, violet] (8.6,1.0) -- (9.0,1.0);
-    \node[blue!70!black, above] at (2.0,1.0) {free: Reeds--Shepp};
+    \node[blue!70!black, above] at (1.6,1.0) {free: Reeds--Shepp};
     \node[orange!80!black, below] at (4.25,-0.9) {grid: around the hole};
     \node[left] at (-0.4,0.8) {$q_1$};
     \node[right] at (9.0,1.0) {$q_2$};
@@ -242,10 +245,16 @@ of the shortest path through the same grid cells by up to about
   \label{fig:twoestimates}
 \end{figure}
 
+Neither estimate is exactly a lower bound. The free time is that of the
+fastest Reeds--Shepp word, which the mower is not expected to beat by much
+(not proved here: the fastest word is not a time-optimal path). The grid
+length can exceed the length of the shortest path through the same
+squares by up to about \SI{8}{\percent} (Figure~\ref{fig:gridfactor}).
+
 The grid distance is computed once for every goal $q_2$, by Dijkstra's
-algorithm from $q_2$ over the cells that touch the lawn (shrunk by the
+algorithm from $q_2$ over the squares that touch the lawn (shrunk by the
 margin), whether or not the mower fits there, with steps to the eight
-neighbours of a cell, diagonal steps included. Only then are the
+neighbours of a square, diagonal steps included. Only then are the
 transfers of the chosen order planned, with the search of the next section
 where no direct path exists.
 
@@ -263,17 +272,17 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     From a pose, the mower drives \SI{0.6}{\metre} forward or in reverse
     on one of five arcs, of curvature $-\kmax$, $-\kmax/2$, $0$, $\kmax/2$
     and $\kmax$: ten moves, each checked for collision. A move costs its
-    driving time (at the speed of Chapter~\ref{ch:measuring} for its kind),
+    driving time (at the speed of Definition~\ref{def:time} for its kind),
     plus $t_{\mathrm{shift}}$ ($\SI{\cnum{mtshift}}{\second}$ for the default
 mower) if it changes the
     direction
     of travel.
-  \item[Cells.]
+  \item[Bins.]
     \leavevmode\\
     The poses reached are exact, not rounded to a grid, but only the best
-    one is kept in each cell of a grid over $(x, y, \theta)$ of
+    one is kept in each bin of a grid over $(x, y, \theta)$ of
     \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$: a pose that reaches a
-    cell already reached at a lower or equal cost is not added. This keeps the
+    bin already reached at a lower or equal cost is not added. This keeps the
     search
     finite (Figure~\ref{fig:hamoves}).
 \end{description}
@@ -303,7 +312,7 @@ mower) if it changes the
     of \SI{0.6}{\metre} forward (blue), of curvature $-\kmax$, $-\kmax/2$,
     $0$, $\kmax/2$ and $\kmax$, and the same five in reverse (red, dashed).
     Grey: the \SI{0.3}{\metre} grid of positions; only the best pose is
-    kept in each cell of position and heading.}
+    kept in each bin of position and heading.}
   \label{fig:hamoves}
 \end{figure}
 
@@ -336,15 +345,15 @@ lower bound}%
 \end{proof}
 
 The grid part is only nearly a lower bound. A path of the point $P$ through
-free cells of the grid could be replaced by a polygonal line through the
-same cells, and a path on an 8-connected grid is at most $1/\cos(\pi/8)
+free squares of the grid could be replaced by a polygonal line through the
+same squares, and a path on an 8-connected grid is at most $1/\cos(\pi/8)
 \approx 1.082$ times longer than a straight segment it follows (the worst
 case is a direction halfway between a side step and a diagonal step,
 Figure~\ref{fig:gridfactor}). So, as a rule of thumb that we do not prove,
-the grid distance exceeds the length of a path through the same cells by
+the grid distance exceeds the length of a path through the same squares by
 at most about \SI{8}{\percent}, plus the rounding of the vertices and of
-the end points to their cells. (The collision checker tests points of the
-footprint, not $P$ itself, so even ``$P$ stays in free cells'' holds only up
+the end points to their squares. (The collision checker tests points of the
+footprint, not $P$ itself, so even ``$P$ stays in free squares'' holds only up
 to a few centimetres.)
 
 \begin{figure}[H]
@@ -358,7 +367,7 @@ to a few centimetres.)
     \coordinate (X) at (3,0);
     \coordinate (Y) at (3,1.2426);
     \pic[draw, angle radius=1.4cm] {angle=X--O--Y};
-    \node[below, font=\footnotesize] at (0.95,0) {$22.5°$};
+    \node[font=\footnotesize] at (11.25:1.45) {$22.5°$};
     \fill (0,0) circle (0.03) (3,1.2426) circle (0.03);
     \node[blue!70!black, below right] at (1.8,0.75) {straight: $1$};
     \node[orange!80!black, above] at (2.1,1.25) {grid: $1.082$};
@@ -373,7 +382,7 @@ to a few centimetres.)
 
 A heuristic that never overestimates makes A* return an optimal path
 (Hart, Nilsson and Raphael~\cite{hart1968formal}). This
-one may overestimate a little, and the cells drop poses that a finer
+one may overestimate a little, and the bins drop poses that a finer
 search would have kept, so Hybrid A* gives a good path rather than the
 best one; it is also not guaranteed to find one, within its budget of 6000
 expansions, when one exists. It ends in one way only: every ten
@@ -453,7 +462,7 @@ shows, so for them it is only a reference.
   \caption{The complete planner on the three example lawns. Left: the path
     of the rear axle (blue forward, red reverse, grey blades off) and the
     order of the cells (numbers). Right: the grass cut (green once, orange
-    twice, red missed), with the efficiency $\eta$ of
+    twice or more, red missed), with the efficiency $\eta$ of
     Definition~\ref{def:efficiency}. The order of the passes kept, the
     faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
     \code{\cnum{finl_shapepattern}} on the L-shape and
@@ -463,8 +472,11 @@ shows, so for them it is only a reference.
 
 
 The order of the cells changes little, and the estimates of the transfers
-are its weak point. Against a greedy order that takes each time the
-nearest entry, the optimal order of the cells gives:
+are its weak point. Against a greedy order that takes each time the cell and
+the way with the
+least transfer time plus mowing time (not quite the greedy rule of
+Chapter~\ref{ch:split}, which takes the cell whose first pass is closest,
+so the times differ slightly), the optimal order of the cells gives:
 \begin{itemize}
   \item on the garden with the order with jumps,
     \SI{\cnum{ordgardenskipestdiff}}{\second} \cnum{ordgardenskipestword} of
@@ -483,9 +495,12 @@ nearest entry, the optimal order of the cells gives:
     (\SI{\cnum{ordgardenadjacenttimeopt}}{\minute} against
     \SI{\cnum{ordgardenadjacenttimegreedy}}{\minute});
   \item on the L-shape with jumps, \SI{\cnum{ordl_shapeskipestdiff}}{\second}
-    \cnum{ordl_shapeskipestword} of estimated transfers, and a plan
+    \cnum{ordl_shapeskipestword} of estimated transfers,
+    (\SI{\cnum{ordl_shapeskipestopt}}{\second} against
+    \SI{\cnum{ordl_shapeskipestgreedy}}{\second}), and a plan
     \SI{\cnum{ordl_shapeskiptimediff}}{\minute}
-    \cnum{ordl_shapeskiptimeword}.
+    \cnum{ordl_shapeskiptimeword} (\SI{\cnum{ordl_shapeskiptimeopt}}{\minute}
+    against \SI{\cnum{ordl_shapeskiptimegreedy}}{\minute}).
 \end{itemize}
 The optimal order can trade a little more estimated transfer for faster
 ways of mowing the cells, and since the transfer estimates are optimistic

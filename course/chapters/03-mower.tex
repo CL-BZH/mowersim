@@ -1696,10 +1696,11 @@ points of the circle that $K$ covers for the first time form the piece of
 length $\rho\,d\theta$ just in front of the arc; the back of the arc only
 leaves points it has already been over. The
 circles between $\rho$ and $\rho + d\rho$ thus add a thin piece of area
-$\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from the smallest
-distance
-$\rho_{\mathrm{in}}$ from $C$ to $K$ to the largest $\rho_{\mathrm{out}}$,
-add
+$\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from
+$\rho_{\mathrm{in}}$ to
+$\rho_{\mathrm{out}}$ (the radii of Proposition~\ref{prop:blades}, which,
+by Proposition~\ref{prop:hullarc}, are also the smallest and the largest
+distance from $C$ to $K$), add
 \[
   \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
   = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,d\theta .
@@ -1823,16 +1824,18 @@ not only on average.
 
 \begin{proposition}{Area swept per metre}{weff}
   Let the mower drive on an arc of curvature $\kappa \neq 0$
-  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that every circle
-  about $C$ meets the deck hull $K$ in a single arc (or not at all). While
+  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that the
+  distances from $C$ to the points of the deck hull $K$ fill the interval
+  $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$ of
+  Proposition~\ref{prop:blades}, and that every circle about $C$ meets $K$
+  in a single arc (or not at all). While
   $P$ travels a distance $|ds|$, forward or in reverse, the area that $K$
   covers for the first time is at most $\weff(\kappa)\,|ds|$, where
   \[
     \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
       - \rho_{\mathrm{in}}^2}{2R}
   \]
-  with $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ the smallest and the
-  largest distance from $C$ to a point of $K$, with equality when $K$ has
+  with equality when $K$ has
   not been over any of that area before. Straight ahead, the same holds
   with $\weff(0) = w$.
 \end{proposition}
@@ -1902,8 +1905,8 @@ instant, the discs can cut more than $\weff\,ds$: $K$ also covers the
 notches between them, where the blades do not cut, and a disc may cut that
 grass a moment later, but it was counted when $K$ first covered it.
 
-The hypothesis of Proposition~\ref{prop:weff}, and the radii of $K$, follow
-from the shape of the deck.
+The two hypotheses of Proposition~\ref{prop:weff} follow from the shape
+of the deck.
 
 \begin{proposition}{The deck hull seen from the centre of rotation}{hullarc}
   Let the blade centres be $U_1 = (d, y_1)$ and $U_2 = (d, y_2)$ in the
@@ -1913,8 +1916,9 @@ from the shape of the deck.
   left turn of radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |CU_i|$
   as in Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
-    \item $\rho_{\mathrm{in}} = \rho_1 - r$ and $\rho_{\mathrm{out}} =
-      \rho_2 + r$: the radii of $K$ are those of the blade discs;
+    \item the distances from $C$ to the points of $K$ fill the interval
+      $[\rho_1 - r, \rho_2 + r] = [\rho_{\mathrm{in}},
+      \rho_{\mathrm{out}}]$ of Proposition~\ref{prop:blades};
     \item every circle about $C$ meets $K$ in a single arc, a single point
       (for the radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$) or not
       at all.
@@ -2127,7 +2131,8 @@ from the shape of the deck.
   $N_{\mathrm{in}}$ to
   $N_{\mathrm{out}}$ (inner half-circle, front side, outer half-circle). Its
   smallest
-  value is $\rho_1 - r$ and its largest $\rho_2 + r$ on the boundary. For
+  value is $\rho_1 - r$ and its largest $\rho_2 + r$ on the boundary, and,
+  being continuous along the boundary, it takes every value in between. For
   a point $X$ of $K$ inside it, the half-line from $C$ through $X$ meets
   the convex compact set $K$ in a segment $[X^-, X^+]$ with $X^\pm$ on the
   boundary, and $C \notin K$ (every point of $K$ is within $r$ of a blade

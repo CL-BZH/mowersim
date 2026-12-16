@@ -204,14 +204,15 @@ mower). It contains everything the blades cut.
 
 \begin{essthm}[3]{Area swept per metre}{prop:weff}
 Let the mower drive on an arc of curvature $\kappa\ne0$ ($R=1/|\kappa|$,
-centre $C$), and suppose that every circle about $C$ meets $K$ in a
+centre $C$), and suppose that the distances from $C$ to $K$ fill
+$[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ (the radii of the annulus
+swept by the blades) and that every circle about $C$ meets $K$ in a
 single arc or not at all. While $P$ travels $ds$, the area that $K$
 covers for the first time is at most $\weff(\kappa)\,ds$, with
 \[
   \weff(\kappa)=\frac{\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2}{2R},
 \]
-$\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ the smallest and largest
-distances from $C$ to $K$; equality holds when $K$ has not been over that
+and equality holds when $K$ has not been over that
 area before. Straight ahead, $\weff(0)=w$.
 \esswords{in a turn the outer blades travel farther than $P$ and the
 inner ones less; the deck is ahead of the axle, so on balance a metre of
@@ -241,9 +242,9 @@ reaching grass that $K$ has already been over.)
 Let $K$ be the deck hull (the convex hull of the blade discs), with blade
 centres $U_i=(d,y_i)$, $y_2<y_1$, $d>r$ and neighbouring blade circles
 overlapping. In a left turn of radius $R\ge y_1$ about $C=(0,R)$, write
-$\rho_i=|CU_i|$. Then the smallest and largest distances from $C$ to $K$
-are those of the blade discs, $\rho_{\mathrm{in}}=\rho_1-r$ and
-$\rho_{\mathrm{out}}=\rho_2+r$; and
+$\rho_i=|CU_i|$. Then the distances from $C$ to $K$ fill the interval
+$[\rho_1-r,\rho_2+r]=[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ swept by
+the blades; and
 every circle about $C$ meets $K$ in a single arc, a single point or not at
 all. (A right turn of radius $R\ge-y_2$ is the mirror image.) So
 Proposition~\bk{prop:weff} applies to the default mower.

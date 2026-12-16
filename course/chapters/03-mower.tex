@@ -2034,22 +2034,25 @@ from the shape of the deck.
   \[
     |Q - C|^2 = |CU|^2 + r^2 - 2r\,|CU|\cos(\alpha - \varphi) .
   \]
-  As $\varphi$ goes clockwise from $\alpha$ to $\alpha - \pi$ (the half-circle
-  through $Q$ in Figure~\ref{fig:circledist}), $\alpha - \varphi$ goes from
-  $0$ to $\pi$, so $\cos(\alpha - \varphi)$ decreases from $1$ to $-1$. Then
-  $|Q - C|^2$ increases from $|CU|^2 + r^2 - 2r|CU| = (|CU|
-  - r)^2$ to $|CU|^2 + r^2 + 2r|CU| = (|CU| + r)^2$. As $|CU| \ge d > r$ ($C$
-  has $a = 0$, $U$ has $a = d$), $|CU| - r > 0$,
-  and the square root increases: $|Q - C|$ increases from $|CU| - r$ to
-  $|CU| + r$. On the other half-circle, $\varphi$ goes counterclockwise from
-  $\alpha$ to
-  $\alpha + \pi$, $\alpha - \varphi$ from $0$ to $-\pi$, and $\cos(\alpha
-  - \varphi)$ again decreases from $1$ to $-1$ (cosine is even): the
-  distance again increases from $|CU| - r$ to $|CU| + r$. The distance is thus
-  smallest at $\varphi = \alpha$, the point of the
-  circle towards $C$, largest at $\varphi = \alpha \pm \pi$, the point
-  opposite, and monotone on
-  each of the two half-circles between them.
+  Go once round the circle, counterclockwise, that is with $\varphi$
+  increasing from $\alpha$ to $\alpha + 2\pi$.
+  \begin{itemize}
+    \item From $\alpha$ to $\alpha + \pi$, $\alpha - \varphi$ goes from $0$
+      to $-\pi$, so $\cos(\alpha - \varphi)$ decreases from $1$ to $-1$
+      (cosine is even and decreases on $[0, \pi]$). Then $|Q - C|^2$
+      increases from $|CU|^2 + r^2 - 2r|CU| = (|CU| - r)^2$ to $|CU|^2 + r^2
+      + 2r|CU| = (|CU| + r)^2$. As $|CU| \ge d > r$ ($C$ has $a = 0$, $U$
+      has $a = d$), $|CU| - r > 0$, and the square root increases:
+      $|Q - C|$ increases from $|CU| - r$ to $|CU| + r$.
+    \item From $\alpha + \pi$ to $\alpha + 2\pi$, $\alpha - \varphi$ goes
+      from $-\pi$ to $-2\pi$, so $\cos(\alpha - \varphi)$ increases from
+      $-1$ back to $1$, and $|Q - C|$ decreases from $|CU| + r$ back to
+      $|CU| - r$ (this half-circle contains the point $Q$ of
+      Figure~\ref{fig:circledist}).
+  \end{itemize}
+  The distance is thus smallest at $\varphi = \alpha$, the point of the
+  circle towards $C$, largest at $\varphi = \alpha + \pi$, the point
+  opposite, and monotone on each of the two half-circles between them.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.4\textwidth}
@@ -2090,7 +2093,7 @@ from the shape of the deck.
     blade circle (schematic). $\varphi$ is the angle of $\bm{e}$ and
     $\alpha$ that of $C - U$, both from the $\ax{a}$ axis (grey). The
     distance $|CQ|$ (red) is smallest at the point towards $C$ ($\varphi =
-    \alpha$), largest at the point opposite ($\varphi = \alpha \pm \pi$), on
+    \alpha$), largest at the point opposite ($\varphi = \alpha + \pi$), on
     the line through $C$ and $U$ (dotted), where the tangents (dashed) are
     perpendicular to that line; it changes monotonically on each
     half-circle between them.}

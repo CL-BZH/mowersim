@@ -374,15 +374,17 @@ Proposition~\ref{prop:headlandcount}.
   forward turns, and
   $(d + r) + \zeta_1 + w/2 = \cnum{dr} + \cnum{cone} + \cnum{mwhalf} =
   \SI{\cnum{hpfixed}}{\metre}$, so
-  \[
+  \begin{gather*}
     n = 1 + \Bigl\lceil \frac{\cnum{smahead3p} + \cnum{mgm} -
-      \cnum{hpfixed}}{\cnum{lambda}}
-      \Bigr\rceil = \cnum{smhl3p}
-    \quad\text{and}\quad
+      \cnum{hpfixed}}{\cnum{lambda}} \Bigr\rceil
+      = 1 + \lceil \fpeval{round((\cnum{smahead3p} + \cnum{mgm} -
+      \cnum{hpfixed}) / \cnum{lambda}, 3)} \rceil = \cnum{smhl3p}
+    \quad\text{and}\\
     n = 1 + \Bigl\lceil \frac{\cnum{smaheadfwd} + \cnum{mgm} -
-      \cnum{hpfixed}}{\cnum{lambda}}
-      \Bigr\rceil = \cnum{smhlfwd}
-  \]
+      \cnum{hpfixed}}{\cnum{lambda}} \Bigr\rceil
+      = 1 + \lceil \fpeval{round((\cnum{smaheadfwd} + \cnum{mgm} -
+      \cnum{hpfixed}) / \cnum{lambda}, 3)} \rceil = \cnum{smhlfwd}
+  \end{gather*}
   headland passes, one more than without ramps in both cases
   (\cnum{hpn} and \cnum{hpnthree}, Examples~\ref{ex:twopasses}
   and~\ref{ex:jumpheadland}).

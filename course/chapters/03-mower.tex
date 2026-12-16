@@ -607,8 +607,8 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
       \draw[fill=black!80] (-0.18,-\R+\y-0.05) rectangle
         (0.18,-\R+\y+0.05);
     % the tracks already driven: three concentric arcs about C
-    \foreach \r/\col/\a/\lab in {1.6/blue!70!black/-118/{$R - T/2$},
-        2.0/green!50!black/-138/{$R$}, 2.4/orange!80!black/-158/{$R + T/2$}}
+    \foreach \r/\col/\a/\lab in {1.6/blue!70!black/-120/{$R - T/2$},
+        2.0/green!50!black/-145/{$R$}, 2.4/orange!80!black/-158/{$R + T/2$}}
     {
       \draw[\col, thick] (-165:\r) arc[start angle=-165, end angle=-90,
         radius=\r];
@@ -3236,7 +3236,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
     \draw (U) -- (2,0) -- (I);
     \node[left, font=\footnotesize] at (2,0.4) {$y_1$};
-    \node[above, font=\footnotesize, inner sep=1pt] at (2.2,0) {$\ell_I$};
+    \node[below, font=\footnotesize, inner sep=1pt] at (2.17,0) {$\ell_I$};
     \fill (P) circle (0.04) node[below left] {$P$};
     \fill (U) circle (0.04) node[right=2pt] {$U_1$};
     \fill (I) circle (0.045);

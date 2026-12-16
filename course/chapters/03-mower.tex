@@ -2023,23 +2023,28 @@ from the shape of the deck.
     |Q - C|^2 = |U - C|^2 + 2r\,(U - C)\cdot\bm{e} + r^2 .
   \]
   The vector $C - U$ has the angle $\alpha$ and $\bm{e}$ the angle
-  $\varphi$, so the angle between them is $\varphi - \alpha$, and the dot
+  $\varphi$, so the angle between them is $\alpha - \varphi$, and the dot
   product is
   \[
     (U - C)\cdot\bm{e} = -(C - U)\cdot\bm{e}
-    = -|C - U|\,|\bm{e}|\cos(\varphi - \alpha)
-    = -|CU|\cos(\varphi - \alpha) ,
+    = -|C - U|\,|\bm{e}|\cos(\alpha - \varphi)
+    = -|CU|\cos(\alpha - \varphi) ,
   \]
   so
   \[
-    |Q - C|^2 = |CU|^2 + r^2 - 2r\,|CU|\cos(\varphi - \alpha) .
+    |Q - C|^2 = |CU|^2 + r^2 - 2r\,|CU|\cos(\alpha - \varphi) .
   \]
-  As $\varphi$ goes from $\alpha$ to $\alpha + \pi$, $\cos(\varphi -
-  \alpha)$ decreases from $1$ to $-1$, so $|Q - C|$ increases from $|CU| -
-  r$ to $|CU| + r$; from $\alpha + \pi$ to $\alpha + 2\pi$ it decreases
-  back. The distance is thus smallest at $\varphi = \alpha$, the point of
-  the circle towards $C$, largest at $\varphi = \alpha + \pi$, the point
-  opposite, and monotone on each of the two half-circles between them.
+  As $\varphi$ goes from $\alpha$ to $\alpha + \pi$, $\alpha - \varphi$
+  goes from $0$ to $-\pi$, so $\cos(\alpha - \varphi)$ decreases from $1$
+  to $-1$. Then $|Q - C|^2$ increases from $|CU|^2 + r^2 - 2r|CU| = (|CU|
+  - r)^2$ to $|CU|^2 + r^2 + 2r|CU| = (|CU| + r)^2$. As $|CU| \ge d > r$ ($C$
+  has $a = 0$, $U$ has $a = d$), $|CU| - r > 0$,
+  and the square root increases: $|Q - C|$ increases from $|CU| - r$ to
+  $|CU| + r$. From $\alpha + \pi$ to $\alpha + 2\pi$, the same steps
+  backwards show that it decreases back to $|CU| - r$. The distance is
+  thus smallest at $\varphi = \alpha$, the point of the circle towards $C$,
+  largest at $\varphi = \alpha + \pi$, the point opposite, and monotone on
+  each of the two half-circles between them.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.4\textwidth}
@@ -2150,8 +2155,7 @@ curvature
 $|\kappa| \le \kmax$, left and right; the tests of the code check it on
 circles about $C$ for a range of radii. The area of the hull is
 $a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
-\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$
-(used in Chapter~\ref{ch:measuring}).
+\cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared}$.
 
 \begin{example}{Effective width at full lock}{weffnum}
   With the radii of Example~\ref{ex:uncut}:
@@ -2240,11 +2244,10 @@ $a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
 \end{inwords}
 
 \paragraph{Why the hull, and not the discs?}
-The integral above is exact for any shape that meets every circle about $C$
-in a single arc. The hull does; the two discs alone do not always. They
-overlap only near the middle of the deck, and a circle about $C$ that
-passes through the front notch can cross them in two separate arcs: arc~1
-in one disc, a gap in the notch, then arc~2 in the other disc
+The integral above is exact for any shape that meets every circle about
+$C$ in a single arc. The hull does; the two discs alone do not always: a
+circle about $C$ through the front notch can cross them in two separate
+arcs, arc~1 in one disc, a gap in the notch, then arc~2 in the other disc
 (Figure~\ref{fig:hull}, b).
 
 To see what the gap does, watch the grass from the mower. Seen from the
@@ -2284,25 +2287,6 @@ corner of the notch, where the edges of the two discs cross, and $G$ the point
 of the inner disc farthest from $C$; it lies on the line from $C$ through $U_1$,
 at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 (Figure~\ref{fig:gappoints}).
-
-\begin{proposition}{Which circles have a gap}{discgaps}
-  In the mower frame (Definition~\ref{def:pose}), let the blade centres
-  be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
-  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
-  \sqrt{r^2 - y_1^2}$, so that the front corner of the notch, where the
-  edges of the two discs cross, is $I = (d + \sigma, 0)$, and let $G$ be
-  the point of the inner disc farthest from $C$
-  (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
-  separate arcs with a gap in
-  the front notch exactly when $G$ lies outside the outer disc, and then
-  for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
-  outer disc exactly when
-  \[
-    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
-  \]
-  the distance from $P$ at which the line through $I$ and $U_1$ meets the
-  line of the rear axle.
-\end{proposition}
 
 \begin{figure}[H]
   \centering
@@ -2387,16 +2371,33 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \end{tikzpicture}
   \caption{The points of Proposition~\ref{prop:discgaps}, at full lock to the
     left. (a) $U_1$, $U_2$, and $G$ on the line from $C$ through $U_1$
-    (blue), at the distance $\rho_1 + r$; the grey arc is the circle about
-    $C$ through $G$. (b) The small red box of (a), enlarged 40 times; the
-    darker green is the overlap of the discs. $G$ is
+    (blue), at the distance $\rho_1 + r$ (grey arc). (b) The red box of
+    (a), enlarged 40 times; darker green: the overlap of the discs. $G$ is
     \SI{\cnum{gGI}}{\centi\metre} in front of $I$, outside the outer disc.
     The circles about $C$ through $I$ (dashed) and $G$ (dotted) are
     \SI{\cnum{gband}}{\milli\metre} apart; each circle between them has a
-    gap, in the thin red sliver, \SI{\cnum{glong}}{\centi\metre} long and
-    at most \SI{\cnum{gband}}{\milli\metre} wide.}
+    gap in the red sliver, \SI{\cnum{glong}}{\centi\metre} long.}
   \label{fig:gappoints}
 \end{figure}
+
+\begin{proposition}{Which circles have a gap}{discgaps}
+  In the mower frame (Definition~\ref{def:pose}), let the blade centres
+  be $U_1 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$, and let the
+  mower turn to the left about $C = (0, R)$, with $R > y_1$. Let $\sigma =
+  \sqrt{r^2 - y_1^2}$, so that the front corner of the notch is $I = (d +
+  \sigma, 0)$, and let $G$ be
+  the point of the inner disc farthest from $C$
+  (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
+  separate arcs with a gap in
+  the front notch exactly when $G$ lies outside the outer disc, and then
+  for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
+  outer disc exactly when
+  \[
+    R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\sigma},
+  \]
+  the distance from $P$ at which the line through $I$ and $U_1$ meets the
+  line of the rear axle.
+\end{proposition}
 
 \begin{figure}[H]
   \centering

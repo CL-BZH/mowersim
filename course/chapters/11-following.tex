@@ -78,8 +78,8 @@ executed motion is again a list of short arcs, measured as any plan
 
 \section{Feedback with feedforward}
 
-Let $e_y$ be the signed distance from the rear axle to the closest point
-of the path (positive to the left of the direction of travel), and
+Let $e_y$ be the signed distance from the middle $P$ of the rear axle to the
+closest point of the path (positive to the left of the direction of travel), and
 $e_\theta$ the heading of the mower minus that of the path there; let
 $\kappa$ be the curvature the mower drives and $\kappa_{\mathrm{ref}}$
 that of the path at the closest point (both counted along the direction of
@@ -104,17 +104,19 @@ travel; Figure~\ref{fig:errors}).
 \begin{proof}
   Write $Q(\tau)$ for the point of the path at the distance $\tau$
   along it, $\bm t(\tau)$ for its unit tangent and $\bn(\tau) =
-  J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by a
-  quarter turn to the left, $J(x, y) = (-y, x)$). At the closest point
+  J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by $+90°$
+  of Theorem~\ref{thm:bicycle}). At the closest point
   the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
   e_y\,\bn(\tau)$. Near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
   the closest point is unique and depends smoothly on $P$; this is a
   standard fact about smooth curves, which we take for granted here. Along the
-  path,
-  $dQ/d\tau = \bm t$ and $d\bn/d\tau = -\kappa_{\mathrm{ref}}\,\bm t$ (the
-  normal turns with the tangent). Differentiating in the distance $s$ that
+  path, $dQ/d\tau = \bm t$, and the tangent turns to the left at the rate
+  $\kappa_{\mathrm{ref}}$: $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$. Hence
+  $d\bn/d\tau = J\,d\bm t/d\tau = \kappa_{\mathrm{ref}}\,J\bn =
+  -\kappa_{\mathrm{ref}}\,\bm t$, since $J\bn = J^2\bm t = -\bm t$.
+  Differentiating in the distance $s$ that
   $P$ drives, whose derivative $dP/ds$ is the unit vector $\bu$ of the
-  heading,
+  heading, the chain rule applied to $P = Q(\tau) + e_y\,\bn(\tau)$ gives
   \[
     \bu = \frac{d\tau}{ds}\,\bm t + \frac{de_y}{ds}\,\bn
       - e_y\,\kappa_{\mathrm{ref}}\,\frac{d\tau}{ds}\,\bm t
@@ -122,11 +124,17 @@ travel; Figure~\ref{fig:errors}).
       + \frac{de_y}{ds}\,\bn .
   \]
   The heading makes the angle $e_\theta$ with $\bm t$, so $\bu \cdot \bm t =
-  \cos e_\theta$ and $\bu \cdot \bn = \sin e_\theta$, which give the first
-  two formulas. The heading of the path changes at the rate
+  \cos e_\theta$ and $\bu \cdot \bn = \sin e_\theta$. Since $\bm t$ and
+  $\bn$ are orthonormal, the component along $\bn$ gives $de_y/ds = \sin
+  e_\theta$, and the component along $\bm t$ gives $(d\tau/ds)(1 -
+  \kappa_{\mathrm{ref}}\,e_y) = \cos e_\theta$; since $|e_y| <
+  1/|\kappa_{\mathrm{ref}}|$, $1 - \kappa_{\mathrm{ref}}\,e_y > 0$, and
+  dividing by it gives the second formula. The heading of the path changes at
+  the rate
   $\kappa_{\mathrm{ref}}$ per unit of $\tau$ and that of the mower at the
   rate $\kappa$ per unit of $s$, so $de_\theta/ds = \kappa -
-  \kappa_{\mathrm{ref}}\,d\tau/ds$. To first order in $e_y$ and
+  \kappa_{\mathrm{ref}}\,d\tau/ds$, which is the
+  third formula. To first order in $e_y$ and
   $e_\theta$, $\cos e_\theta \approx 1$, $\sin e_\theta \approx e_\theta$
   and $1 - \kappa_{\mathrm{ref}}\,e_y \approx 1$.
 \end{proof}
@@ -142,7 +150,8 @@ travel; Figure~\ref{fig:errors}).
     \draw[->, thick, blue!70!black] (Q) -- ++(4:0.9) coordinate (T);
     \draw[thick] (P) -- ++(-0.13,0.22) (P) -- ++(0.13,-0.22);
     \draw[->, very thick] (P) -- ++(24:0.9) coordinate (H);
-    \fill (P) circle (0.03) node[above left] {$P$};
+    \fill (P) circle (0.03);
+    \node at ($(P)+(0.07,0.22)$) {$P$};
     \draw[<->, red!70!black] (Q) -- (P) node[midway, left] {$e_y$};
     \draw[densely dotted] (P) -- ++(4:1.0) coordinate (Pt);
     \pic[draw, red!70!black, "$e_\theta$", angle radius=0.75cm,
@@ -150,7 +159,8 @@ travel; Figure~\ref{fig:errors}).
     \node[blue!70!black, below] at (3.6,0.45) {planned path};
   \end{tikzpicture}
   \caption{The errors of the mower with respect to the path: $e_y$, the
-    signed distance from the rear axle $P$ to the closest point of the path
+    signed distance from the middle $P$ of the rear axle to the closest point
+    of the path
     (positive to the left), and $e_\theta$, the heading of the mower minus
     that of the path at that point.}
   \label{fig:errors}
@@ -167,8 +177,8 @@ travel; Figure~\ref{fig:errors}).
   its pose, $e_y(s) = \bigl(e_0 + (e_0/\ell_s +
   e_{\theta,0})\,s\bigr)
   e^{-s/\ell_s}$, where $e_0 = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are the
-  errors at
-  $s = 0$ ($e_{\theta,0}$ is also the slope $de_y/ds$ there): the error dies
+  errors at $s = 0$ ($e_{\theta,0}$ is also, to first order, the slope
+  $de_y/ds$ there): the error dies
   out over a few times the distance $\ell_s$, crossing
   zero at most once, and not at all when $e_0$ and $e_0/\ell_s + e_{\theta,0}$
   have the same sign or when $e_0/\ell_s + e_{\theta,0} = 0$ (in particular
@@ -186,22 +196,33 @@ travel; Figure~\ref{fig:errors}).
     \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
     = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
   \]
-  The characteristic equation $X^2 + 2X/\ell_s + 1/\ell_s^2 = 0$ has the
-  double root $X = -1/\ell_s$, so $e_y = (A + Bs)e^{-s/\ell_s}$. The initial
-  conditions give $A = e_0$ and $B - A/\ell_s = e_{\theta,0}$. The factor
-  $e_0 + (e_0/\ell_s + e_{\theta,0})s$ is linear in $s$, so it vanishes at most
-  once for $s > 0$. It does not vanish when $e_0$ and $e_0/\ell_s +
-  e_{\theta,0}$ have the same sign, nor when $e_0/\ell_s + e_{\theta,0} = 0$
-  and the factor is the constant $e_0$ (Figure~\ref{fig:damped}).
+  Let $f(s) = e_y(s)\,e^{s/\ell_s}$. Then
+  \[
+    f' = \Bigl(\frac{de_y}{ds} + \frac{e_y}{\ell_s}\Bigr) e^{s/\ell_s},
+    \qquad
+    f'' = \Bigl(\frac{d^2e_y}{ds^2} + \frac{2}{\ell_s}\frac{de_y}{ds} +
+      \frac{e_y}{\ell_s^2}\Bigr) e^{s/\ell_s} = 0
+  \]
+  by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$, with
+  $f(0) = e_0$ and $f'(0) = e_{\theta,0} + e_0/\ell_s$ (the slope of $e_y$ at
+  $0$ is $e_{\theta,0}$). Multiplying by $e^{-s/\ell_s}$ gives the formula.
+  Since $e^{-s/\ell_s} > 0$, $e_y$ has the sign of $f$. If $f'(0) = 0$, $f$
+  is the constant $e_0$ and does not vanish (for $e_0 \ne 0$). Otherwise
+  $f$ vanishes only at $s = -e_0/f'(0)$, which is positive only when $e_0$
+  and $f'(0)$ have opposite signs: the error crosses zero at most once, and
+  not at all when they have the same sign (Figure~\ref{fig:damped}).
 \end{proof}
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[x=1.2cm, y=4cm, >=Stealth, font=\small]
     \draw[->] (0,0) -- (8.2,0) node[right] {$s/\ell_s$};
-    \draw[->] (0,-0.25) -- (0,0.4) node[left] {$e_y$ (m)};
-    \foreach \x in {1,...,8} \draw (\x,0.01) -- (\x,-0.01) node[below]
-      {\footnotesize\x};
+    \draw[->] (0,-0.3) -- (0,0.4) node[left] {$e_y$ (m)};
+    \draw (0.05,0.3) -- (-0.05,0.3) node[left, font=\footnotesize] {0.3};
+    \foreach \x in {1,...,8} {
+      \draw (\x,0.01) -- (\x,-0.01);
+      \node[font=\footnotesize] at (\x,-0.085) {\x};
+    }
     \draw[very thick, blue!70!black, domain=0:8, samples=120]
       plot (\x, {(0.3+0.3*\x)*exp(-\x)});
     \draw[very thick, orange!80!black, domain=0:8, samples=120]
@@ -212,7 +233,7 @@ travel; Figure~\ref{fig:errors}).
     0$};
     \node[orange!80!black, right] at (3.5,0.24)
       {$e_{\theta,0} = -e_0/\ell_s$: a pure exponential};
-    \node[red!70!black, right] at (3.5,-0.16)
+    \node[red!70!black, right] at (3.5,-0.2)
       {$e_{\theta,0} = -2e_0/\ell_s$: one crossing};
   \end{tikzpicture}
   \caption{The error under the control of Proposition~\ref{prop:feedback},
@@ -235,19 +256,21 @@ the mower drives, so only the direction of travel changes.
 
 A classic alternative, \emph{pure pursuit}~\cite{coulter1992implementation},
 aims at a goal point on the path ahead of the mower and drives the arc that
-reaches it. Coulter takes the goal point at the lookahead distance $L_d$
+reaches it. Coulter takes the goal point at the lookahead distance $\ell_d$
 from the vehicle, searching forward from the closest point of the path;
-the code here takes it $L_d$ further along the path than the closest
-point, with $L_d = L_0 \max(v/v_{\mathrm{turn}}, 1)$ and $L_0 =
+the code here takes it $\ell_d$ further along the path than the closest
+point, with $\ell_d = \ell_0 \max(v/v_{\mathrm{turn}}, 1)$ and $\ell_0 =
 \SI{\cnum{ldzero}}{\metre}$: \SI{\cnum{ldzero}}{\metre} in arcs and in
 reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
 \SI{\cnum{ldstraight}}{\metre}$ on forward straight lines.
 
 \begin{proposition}{The arc through the goal point}{purepursuit}
-  If the goal point is at the distance $D$ from the rear axle and at the
-  lateral offset $y_g$ from the direction of travel, the arc that starts
-  along the direction of travel and passes through it has curvature
-  $\kappa = 2 y_g / D^2$ (Figure~\ref{fig:purepursuit}).
+  Let the goal point be at the distance $a_g > 0$ ahead of $P$ along the
+  direction of travel and at the lateral offset $b_g$ from it (positive to
+  the left), so at the distance $D = \sqrt{a_g^2 + b_g^2}$ from $P$. The
+  arc that starts at $P$ along the direction of travel and passes through
+  the goal point has the curvature $\kappa = 2 b_g / D^2$
+  (Figure~\ref{fig:purepursuit}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -257,38 +280,54 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
     \coordinate (P) at (0,0);
     \coordinate (C) at (0,\R);
     \coordinate (G) at ({\R*sin(50)},{\R-\R*cos(50)});
-    \draw[very thick, blue!70!black] (-0.6,0.05) .. controls (0.8,0.1)
-      and (1.5,0.5) .. (2.6,1.6);
+    \coordinate (Q) at (0,0.12);
+    \draw[very thick, blue!70!black] (-0.6,0.12) -- (Q)
+      .. controls (0.5,0.12) and (0.9,0.8) .. (G)
+      .. controls (2.5,0.947) and (2.6,1.2) .. (2.9,1.6);
     \draw[thick, orange!80!black] (P) arc[start angle=-90, end angle=-40,
       radius=\R];
     \draw[->, very thick] (P) -- (0.7,0) node[below] {direction of travel};
-    \draw[dashed] (P) -- (G) node[midway, above left=-2pt] {$D$};
-    \draw[densely dotted] (G) -- ({\R*sin(50)},0);
+    \draw[dashed] (P) -- (G);
+    \node at (1.15,0.4) {$D$};
+    \draw[densely dotted] (G) -- ({\R*sin(50)},-0.42);
+    \draw[densely dotted] (P) -- (0,-0.42);
+    \draw[<->, red!70!black] (0,-0.36) -- ({\R*sin(50)},-0.36)
+      node[midway, below] {$a_g$};
     \draw[<->, red!70!black] ({\R*sin(50)+0.15},0) --
-      ({\R*sin(50)+0.15},{\R-\R*cos(50)}) node[midway, right] {$y_g$};
+      ({\R*sin(50)+0.15},{\R-\R*cos(50)}) node[midway, right] {$b_g$};
     \draw[dashed, black!40] (P) -- (C) -- (G);
     \fill (C) circle (0.03) node[above] {centre $(0, 1/\kappa)$};
-    \fill (P) circle (0.03) node[below left] {$P$};
-    \fill[red!70!black] (G) circle (0.04) node[above left] {goal point};
+    \fill (P) circle (0.03) node[left] {$P$};
+    \fill[blue!70!black] (Q) circle (0.03) node[above left]
+      {closest point};
+    \fill[red!70!black] (G) circle (0.04);
+    \node[red!70!black, anchor=west] at ({\R*sin(50)+0.25},0.8)
+      {goal point};
   \end{tikzpicture}
   \caption{Pure pursuit: the goal point lies on the path (blue), ahead of
-    the closest point; the mower drives the arc (orange) that starts along
+    the closest point to $P$; the mower drives the arc (orange) that starts
+    along
     its direction of travel and passes through the goal, at the distance
-    $D$ and the lateral offset $y_g$. Its centre is on the line of the rear
-    axle, and $\kappa = 2y_g/D^2$.}
+    $D$, $a_g$ ahead and $b_g$ to the left. Its centre is on the line of the
+    rear
+    axle, and $\kappa = 2b_g/D^2$.}
   \label{fig:purepursuit}
 \end{figure}
 
 \begin{proof}
-  The goal point is ahead, $x_g > 0$. If $y_g = 0$, the path through it
-  along the direction of travel is the straight line, $\kappa = 0 =
-  2y_g/D^2$. Otherwise the arc is tangent to the direction of travel at
-  $P$, so its centre is on the perpendicular to that direction at $P$, the
-  lateral axis, at $(0, 1/\kappa)$ in the frame of the mower. The goal
-  $(x_g, y_g)$ is on the circle:
-  $x_g^2 + (y_g - 1/\kappa)^2 = 1/\kappa^2$, that is $x_g^2 + y_g^2 =
-  2 y_g/\kappa$. Since $x_g^2 + y_g^2 = D^2$, this gives
-  $D^2 = 2y_g/\kappa$, that is $\kappa = 2y_g/D^2$.
+  Take $P$ as the origin, the direction of travel as the first axis and the
+  lateral direction (to the left) as the second, so the goal is $(a_g,
+  b_g)$. If $b_g = 0$, the path through it along the direction of travel is
+  the straight line, $\kappa = 0 = 2b_g/D^2$. Otherwise the arc is tangent
+  to the first axis at $P$, so its centre is on the second axis, at $(0,
+  1/\kappa)$. The goal is on the circle of radius $1/|\kappa|$ about it:
+  \[
+    a_g^2 + \Bigl(b_g - \frac1\kappa\Bigr)^2 = \frac1{\kappa^2},
+    \quad\text{that is}\quad
+    a_g^2 + b_g^2 - \frac{2b_g}{\kappa} = 0 .
+  \]
+  Since $a_g^2 + b_g^2 = D^2$, this gives $D^2 = 2b_g/\kappa$, that is
+  $\kappa = 2b_g/D^2$.
 \end{proof}
 
 Pure pursuit needs no curvature of the path, only points of it, which makes
@@ -419,7 +458,7 @@ passes; a simple model estimates them.
     \fill[green!35, opacity=0.8] (0,1.6) rectangle (4.85,2.1);
     \fill[green!55, opacity=0.8] (4.6,1.6) rectangle (9.45,2.1);
     \node[left] at (0,1.85) {planned};
-    \draw[<->] (4.6,2.3) -- (4.85,2.3) node[above=3pt] {$o$};
+    \draw[<->] (4.6,2.3) -- (4.85,2.3) node[right=1pt] {$o$};
     \draw[<->] (0,2.55) -- (4.85,2.55) node[midway, above] {$w$};
     % executed: errors move them apart by more than o
     \fill[green!35, opacity=0.8] (-0.3,0) rectangle (4.55,0.5);
@@ -443,17 +482,19 @@ passes; a simple model estimates them.
 
 \begin{proof}
   Measure lateral positions across the passes, and let the two passes be
-  planned at $q$ and $q + \lambda$, with $\lambda = w - o$. Driven with
+  planned at $\varpi$ and $\varpi + \lambda$, with $\lambda = w - o$. Driven
+  with
   the lateral errors $e_1$ and $e_2$, they cut the bands
   \[
-    \bigl[q + e_1 - \tfrac w2,\ q + e_1 + \tfrac w2\bigr]
+    \bigl[\varpi + e_1 - \tfrac w2,\ \varpi + e_1 + \tfrac w2\bigr]
     \quad\text{and}\quad
-    \bigl[q + \lambda + e_2 - \tfrac w2,\ q + \lambda + e_2 + \tfrac w2\bigr].
+    \bigl[\varpi + \lambda + e_2 - \tfrac w2,\ \varpi + \lambda + e_2 +
+      \tfrac w2\bigr].
   \]
   A gap opens between them if and only if the second band starts after the
   first ends:
   \[
-    q + \lambda + e_2 - \tfrac w2 > q + e_1 + \tfrac w2
+    \varpi + \lambda + e_2 - \tfrac w2 > \varpi + e_1 + \tfrac w2
     \iff e_2 - e_1 > w - \lambda = o .
   \]
   If $e_1, e_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then $e_2 -
@@ -463,10 +504,11 @@ passes; a simple model estimates them.
     p = \Pr(e_2 - e_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
     = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
   \]
-  by the symmetry of the standard normal distribution. This is the
-  probability of a gap at each point along the passes; integrating it
-  along them, the expected length of the gaps is $p$ times the length of
-  the passes. Since
+  by the symmetry of the standard normal distribution. This is the probability
+  of a gap at each point along the passes;
+  integrating it along them (the expectation of an integral is the
+  integral of the expectation), the expected length of the gaps is $p$
+  times the length of the passes. Since
   $\Phi_{\mathcal N}$ is increasing, $p \le p_{\max} = \Phi_{\mathcal
   N}(-z)$ if and only if $o/(\sqrt2\,\sigma_e) \ge z$, that is $o \ge
   \sqrt2\,\sigma_e z$.
@@ -478,18 +520,17 @@ passes; a simple model estimates them.
   distance of the table, measured at the rear axle over the whole path
   (on the straight passes alone, the simulation gives about
   \SI{\cnum{folfb2deck}}{\centi\metre} and
-  \SI{\cnum{folfb5deck}}{\centi\metre} at the deck for the two levels below,
-  so these values are a rough guide): with $\sigma_e =
+  \SI{\cnum{folfb5deck}}{\centi\metre} at the deck for $\sigma_p =
+  \SI{2}{\centi\metre}$ and \SI{5}{\centi\metre}, so these values are a
+  rough guide): with $\sigma_e =
   \SI{\cnum{folfb2rms}}{\centi\metre}$ (corrected positioning) and $o =
   \SI{\cnum{ocm}}{\centi\metre}$, $p = \Phi_{\mathcal N}(-\cnum{ocm}/(1.414
-  \times
-  \cnum{folfb2rms})) = \Phi_{\mathcal N}(-\cnum{gapzfb2}) =
+  \times \cnum{folfb2rms})) = \Phi_{\mathcal N}(-\cnum{gapzfb2}) =
   \SI{\cnum{gappfb2}}{\percent}$ of the length has a gap, mostly of a
   centimetre or two. With $\sigma_e = \SI{\cnum{folfb5rms}}{\centi\metre}$,
   $p = \Phi_{\mathcal N}(-\cnum{gapzfb5}) = \SI{\cnum{gappfb5}}{\percent}$. To
-  bring the fraction
-  down to \SI{1}{\percent}
-  ($z = 2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
+  bring the fraction down to \SI{1}{\percent} ($z = 2.33$), the overlap must be
+  $1.414 \times 2.33 \times \sigma_e =
   3.3\,\sigma_e$: \SI{\cnum{overlapfb2}}{\centi\metre} with corrected
   positioning, \SI{\cnum{overlapfb5}}{\centi\metre} with errors of
   \SI{5}{\centi\metre}.

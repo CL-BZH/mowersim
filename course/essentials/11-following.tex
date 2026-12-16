@@ -67,6 +67,7 @@ error with the difference of curvatures: steering the curvature acts on
 $e_y$ through two integrations.}
 \end{essthm}
 
+\pagebreak
 \begin{essthm}[3]{A critically damped correction}{prop:feedback}
 With a settling distance $\ell_s>0$, the control
 \[
@@ -94,27 +95,28 @@ root $-1/\ell_s$.}
 \begin{essproof}[3]{A linear equation with a double root}{prop:feedback}
 To first order, $e_y'=e_\theta$ and $e_\theta'=\kappa-\kappa_{\mathrm{ref}}
 =-e_y/\ell_s^2-2e_\theta/\ell_s$, so
-$e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$. Its characteristic
-polynomial $X^2+2X/\ell_s+1/\ell_s^2=(X+1/\ell_s)^2$ has the double root
-$-1/\ell_s$, so
-$e_y=(A+Bs)e^{-s/\ell_s}$; the initial conditions give $A=e_0$ and
-$B-A/\ell_s=e_{\theta,0}$. A factor $A+Bs$ vanishes at most once.
+$e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$. For
+$f(s)=e_y(s)e^{s/\ell_s}$ this reads
+$f''=\bigl(e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y\bigr)e^{s/\ell_s}
+=0$, so $f(s)=f(0)+f'(0)s$ with $f(0)=e_0$ and
+$f'(0)=e_{\theta,0}+e_0/\ell_s$. A linear $f$ vanishes at most once, and
+$e_y$ has its sign.
 \end{essproof}
 
-\esstikz{\begin{tikzpicture}[xscale=1.1, yscale=6, >=Stealth, font=\small]
-  \draw[->] (0,0) -- (6.4,0) node[below] {$s/\ell_s$};
-  \draw[->] (0,-0.12) -- (0,0.36) node[left] {$e_y$ (m)};
+\esstikz{\begin{tikzpicture}[xscale=1.1, yscale=4.6, >=Stealth, font=\small]
+  \draw[->] (0,0) -- (6.4,0) node[right] {$s/\ell_s$};
+  \draw[->] (0,-0.12) -- (0,0.36) node[above] {$e_y$ (m)};
   \foreach \y in {0.1,0.2,0.3} \draw (0,\y) -- (-0.06,\y)
     node[left, font=\scriptsize] {\y};
-  \foreach \x in {2,4,6} \node[below, font=\scriptsize] at (\x,-0.01) {\x};
-  \foreach \th/\c in {0/blue!70!black, -0.3/orange!80!black,
-      -0.6/red!70!black}
+  \foreach \x in {2,4,6} \node[font=\scriptsize] at (\x,-0.09) {\x};
+  \foreach \x in {1,...,6} \draw (\x,0) -- (\x,-0.01);
+  \foreach \th/\c/\y/\t in {0/blue!70!black/0.33/{$e_{\theta,0}=0$},
+      -0.3/orange!80!black/0.26/{$e_{\theta,0}=-0.3$\,rad},
+      -0.6/red!70!black/0.19/{$e_{\theta,0}=-0.6$\,rad}} {
     \draw[thick, \c, domain=0:6, samples=80]
       plot (\x, {(0.3+(0.3+\th)*\x)*exp(-\x)});
-  \node[blue!70!black, right] at (1.2,0.27) {$e_{\theta,0}=0$};
-  \node[orange!80!black, right] at (1.7,0.1) {$-0.3$\,rad};
-  \node[red!70!black, right] at (1.5,-0.09) {$-0.6$\,rad};
-  \foreach \x in {1,...,6} \draw (\x,0) -- (\x,-0.01);
+    \draw[thick, \c] (3.4,\y) -- (3.8,\y) node[right] {\t};
+  }
 \end{tikzpicture}}{The lateral error under the critically damped
 control, from \SI{0.3}{\metre} to the left of the path with $\ell_s=1$,
 for three initial heading errors: it crosses zero at most once and dies
@@ -123,38 +125,44 @@ out within a few $\ell_s$.}
 \esssection{Pure pursuit}
 
 \begin{essthm}[2]{The arc through the goal point}{prop:purepursuit}
-If the goal point is at the distance $D$ from the rear axle and at the
-lateral offset $y_g$ from the direction of travel, the arc that starts
-along the direction of travel and passes through it has curvature
-$\kappa=2y_g/D^2$.
-\esswords{pure pursuit aims at a point a lookahead distance $L_d$ further
+If the goal point is $a_g>0$ ahead of the middle $P$ of the rear axle
+along the direction of travel and $b_g$ to its left, at the distance
+$D=\sqrt{a_g^2+b_g^2}$, the arc that starts at $P$ along the direction of
+travel and passes through it has curvature $\kappa=2b_g/D^2$.
+\esswords{pure pursuit aims at a point a lookahead distance $\ell_d$ further
 along the path and drives that arc. It ignores the curvature ahead, so it
 runs inside the turns: in the test of the course it cuts a forward turn by
 up to \SI{\cnum{ctrlturnpp}}{\centi\metre}, where the feedback with
 feedforward stays within \SI{\cnum{ctrlturnfb}}{\centi\metre}.}
 \end{essthm}
 
-\esstikz{\begin{tikzpicture}[scale=1.5, >=Stealth, font=\small]
-  \draw[very thick, blue!70!black] (-0.4,0.75) .. controls (0.8,0.65)
-    and (1.6,0.55) .. (2.6,0.2) node[right] {path};
-  \fill (0,0) circle (0.035) node[below left] {$P$};
+\esstikz{\begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
+  \coordinate (G) at (1.6,0.5);
+  \draw[very thick, blue!70!black] (-0.4,0.1) -- (0,0.1)
+    .. controls (0.3,0.1) and (0.6,0.6) .. (G)
+    .. controls (2.0,0.46) and (2.3,0.6) .. (2.6,1.0) node[right] {path};
   \draw[->, thick] (0,0) -- (0.6,0);
   \draw[thick, orange!80!black] (0,0) arc (-90:-55.3:2.81);
-  \fill (1.6,0.5) circle (0.035) node[above] {goal};
-  \draw[densely dashed] (0,0) -- (1.6,0.5) node[midway, above left=-2pt] {$D$};
-  \draw[densely dotted] (1.6,0) -- (1.6,0.5) node[midway, right] {$y_g$};
-  \draw[densely dotted] (0,0) -- (1.6,0);
+  \draw[densely dashed] (0,0) -- (G);
+  \draw[densely dotted] (1.6,-0.2) -- (G);
+  \draw[densely dotted] (0,-0.2) -- (0,0);
+  \draw[<->, red!70!black] (0,-0.15) -- (1.6,-0.15) node[midway, below]
+    {$a_g$};
+  \draw[<->, red!70!black] (1.72,0) -- (1.72,0.5) node[midway, right]
+    {$b_g$};
+  \fill (0,0) circle (0.035) node[left] {$P$};
+  \fill[red!70!black] (G) circle (0.04) node[above=2pt] {goal};
 \end{tikzpicture}}{Pure pursuit: the mower drives the arc (orange) that
 starts along its direction of travel and passes through the goal point,
-at the distance $D$ and the lateral offset $y_g$; its curvature is
-$2y_g/D^2$.}
+$a_g$ ahead and $b_g$ to the left, at the distance $D$ (dashed); its
+curvature is $2b_g/D^2$.}
 
 \begin{essproof}[1]{The centre is on the rear axle}{prop:purepursuit}
-The arc is tangent to the direction of travel at $P$, so (for $y_g\ne0$)
-its centre is on the line of the rear axle, at $(0,R)$ in the mower
-frame, and the goal $(x_g,y_g)$ is on the circle:
-$x_g^2+(y_g-R)^2=R^2$, so $D^2=x_g^2+y_g^2=2Ry_g$ and $\kappa=1/R=
-2y_g/D^2$.
+The arc is tangent to the direction of travel at $P$, so (for $b_g\ne0$)
+its centre is on the line of the rear axle, at $(0,1/\kappa)$ with $P$ as
+origin and the direction of travel as first axis, and the goal $(a_g,b_g)$
+is on the circle: $a_g^2+(b_g-1/\kappa)^2=1/\kappa^2$, so
+$D^2=a_g^2+b_g^2=2b_g/\kappa$ and $\kappa=2b_g/D^2$.
 \end{essproof}
 
 \essfig[0.9\linewidth]{figures/controllers}{The two controllers on a line,

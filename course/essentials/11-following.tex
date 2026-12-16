@@ -28,8 +28,10 @@ turns the steering while standing.
 \begin{essdef}[3]{Tracking errors}{fig:errors}
 The \emph{lateral error} $e_y$ is the signed distance from the rear axle
 $P$ to the closest point of the path (positive to the left of the
-direction of travel); the \emph{heading error} $e_\theta$ is the heading
-of the mower minus that of the path there. $\kappa$ is the curvature the
+direction of travel); the \emph{heading error} $e_\theta$ is the direction of
+travel of the
+mower (its heading, driving forward) minus that of the path there. $\kappa$ is
+the curvature the
 mower drives and $\kappa_{\mathrm{ref}}$ that of the path at the closest
 point, both counted along the direction of travel.
 \end{essdef}
@@ -45,7 +47,8 @@ point, both counted along the direction of travel.
   \draw (1.8,0.6) arc (0:20:0.6);
   \node at (2.0,0.72) {$e_\theta$};
 \end{tikzpicture}}{The lateral error $e_y$ (positive to the left of the
-path) and the heading error $e_\theta$ (the heading of the mower minus
+path) and the heading error $e_\theta$ (the direction of travel of the mower
+minus
 that of the path at the closest point).}
 
 \begin{essthm}[3]{How the errors change}{prop:errordyn}
@@ -83,7 +86,9 @@ pose,
 $e_0$ and $e_{\theta,0}$ the errors at $s=0$. A short $\ell_s$ corrects
 fast but asks the steering for changes its rate limit cannot follow, and
 amplifies the noise of the estimate; the code uses $\ell_s=\SI{1}{\metre}$.
-The same law holds in reverse. The error dies out over a
+The same law holds in reverse, every quantity counted along the
+direction of travel (the steering angle for a curvature then changes
+sign). The error dies out over a
 few $\ell_s$, crossing zero at most once, and not at all when $e_0$ and
 $e_0/\ell_s+e_{\theta,0}$ have the same sign or the latter is $0$ (for a
 mower that starts parallel to the path, for instance).
@@ -185,15 +190,16 @@ of \SI{5}{\centi\metre} and more, the outline comes about twice the error
 closer to the border than planned (clearance
 $\cnum{folfb5clearv}$\,cm), so the margin $m$ must grow accordingly. The
 coverage hardly changes (\cnum{followcutmin}\% to \cnum{followcutmax}\%,
-against \cnum{followplancut}\% planned), because the raster cannot see the
-thin gaps between passes: hence the model below.
+against \cnum{followplancut}\% planned): the wandering passes cut some of
+the strip along the border that the plan leaves. The raster cannot see the
+thin gaps that open between passes: hence the model below.
 \end{essex}
 
 \begin{essthm}[3]{Gaps between passes}{prop:gaps}
 If the lateral errors of two neighbouring passes are independent, normal,
 with mean $0$ and standard deviation $\sigma_e$, a gap opens between them
-where the errors move them apart by more than the overlap $o$, along a
-fraction
+where the errors move them apart by more than the overlap $o$, along an
+expected fraction
 \[
   p=\Phi_{\mathcal N}\Bigl(-\frac o{\sqrt2\,\sigma_e}\Bigr)
 \]
@@ -206,13 +212,16 @@ $\sqrt2\,\sigma_e$; a gap is that difference exceeding $o$.}
 
 \begin{essex}[2]{The overlap the errors need}{ex:overlap}
 The band is cut by the deck, $d$ ahead of the axle, so its lateral error
-is $e_y+d\sin e_\theta$, not $e_y$. Taking as a rough guide the rms
-distance of the rear axle, $\sigma_e=\SI{\cnum{folfb2rms}}{\centi\metre}$
-(positioning with corrections), with $o=\SI{\cnum{ocm}}{\centi\metre}$ a
-gap opens along \cnum{gappfb2}\% of the length; with
-$\sigma_e=\SI{\cnum{folfb5rms}}{\centi\metre}$, along \cnum{gappfb5}\%. To
-bring it down to 1\% ($z=2.33$) the overlap must be $3.3\,\sigma_e$:
-\cnum{overlapfb2} and $\SI{\cnum{overlapfb5}}{\centi\metre}$.
+is $e_y+d\sin e_\theta$, not $e_y$. On the straight passes its rms is
+about $\sigma_e=\SI{\cnum{folfb2deck}}{\centi\metre}$ with corrected
+positioning and \SI{\cnum{folfb5deck}}{\centi\metre} with errors of
+\SI{5}{\centi\metre}: with $o=\SI{\cnum{ocm}}{\centi\metre}$ a gap opens
+along \cnum{gappdeck2}\% and \cnum{gappdeck5}\% of the length. To bring it
+down to 1\% ($z=2.33$) the overlap must be $3.3\,\sigma_e$:
+\cnum{overlapdeck2} and $\SI{\cnum{overlapdeck5}}{\centi\metre}$ (the rms
+distances of the rear axle over the whole path, \cnum{folfb2rms} and
+\SI{\cnum{folfb5rms}}{\centi\metre}, give the upper estimates
+\cnum{overlapfb2} and \SI{\cnum{overlapfb5}}{\centi\metre}).
 \end{essex}
 
 \begin{esspitfall}

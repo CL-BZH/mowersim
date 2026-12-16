@@ -80,10 +80,39 @@ executed motion is again a list of short arcs, measured as any plan
 
 Let $e_y$ be the signed distance from the middle $P$ of the rear axle to the
 closest point of the path (positive to the left of the direction of travel), and
-$e_\theta$ the heading of the mower minus that of the path there; let
+$e_\theta$ the direction of travel of the mower minus that of the path
+there (driving forward, the direction of travel is the heading); let
 $\kappa$ be the curvature the mower drives and $\kappa_{\mathrm{ref}}$
 that of the path at the closest point (both counted along the direction of
 travel; Figure~\ref{fig:errors}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+    \draw[very thick, blue!70!black] (-0.5,0) .. controls (1.5,0)
+      and (3.0,0.2) .. (4.5,0.9);
+    \coordinate (Q) at (1.5,0.093);
+    \coordinate (P) at (1.435,0.689);
+    \fill (Q) circle (0.03) node[below] {closest point};
+    \draw[->, thick, blue!70!black] (Q) -- ++(6.2:0.9) coordinate (T);
+    \draw[thick] (P) -- ++(120:0.26) (P) -- ++(-60:0.26);
+    \draw[->, very thick] (P) -- ++(30:1.0) coordinate (H);
+    \fill (P) circle (0.03);
+    \node at ($(P)+(0.07,0.22)$) {$P$};
+    \draw[<->, red!70!black] (Q) -- (P) node[midway, left] {$e_y$};
+    \draw[densely dotted] (P) -- ++(6.2:1.1) coordinate (Pt);
+    \pic[draw, red!70!black, "$e_\theta$", angle radius=1.2cm,
+      angle eccentricity=1.25] {angle=Pt--P--H};
+    \node[blue!70!black, below] at (3.6,0.45) {planned path};
+  \end{tikzpicture}
+  \caption{The errors of the mower with respect to the path: $e_y$, the
+    signed distance from the middle $P$ of the rear axle to the closest point
+    of the path
+    (positive to the left), and $e_\theta$, the direction of travel of the
+    mower (here forward, along its heading) minus that of the path at that
+    point.}
+  \label{fig:errors}
+\end{figure}
 
 \begin{proposition}{How the errors change}{errordyn}
   Let the mower drive forward a distance $s$ near a path, with $|e_y| <
@@ -107,9 +136,21 @@ travel; Figure~\ref{fig:errors}).
   J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by $+90°$
   of Theorem~\ref{thm:bicycle}). At the closest point
   the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
-  e_y\,\bn(\tau)$. Near the path, with $|e_y| < 1/|\kappa_{\mathrm{ref}}|$,
-  the closest point is unique and depends smoothly on $P$; this is a
-  standard fact about smooth curves, which we take for granted here. Along the
+  e_y\,\bn(\tau)$. This closest point is followed along the path as $P$ moves
+  (the code
+  searches it forward, near the previous one), and it depends smoothly on
+  $P$. Indeed, let $g(\tau') = \frac12|P - Q(\tau')|^2$. Its derivative is
+  $g'(\tau') = -(P - Q(\tau'))\cdot\bm t(\tau')$, which vanishes at $\tau'
+  = \tau$, and its second derivative there is
+  \[
+    g''(\tau) = \bm t\cdot\bm t - (P - Q)\cdot\frac{d\bm t}{d\tau}
+    = 1 - e_y\,\bn\cdot\kappa_{\mathrm{ref}}\,\bn
+    = 1 - \kappa_{\mathrm{ref}}\,e_y > 0,
+  \]
+  using $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$ (below) and $|e_y| <
+  1/|\kappa_{\mathrm{ref}}|$. So $\tau$ is a non-degenerate local minimum
+  of $g$, and by the implicit function theorem applied to $g'(\tau') = 0$
+  it is a smooth function of $P$ near the current one. Along the
   path, $dQ/d\tau = \bm t$, and the tangent turns to the left at the rate
   $\kappa_{\mathrm{ref}}$: $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$. Hence
   $d\bn/d\tau = J\,d\bm t/d\tau = \kappa_{\mathrm{ref}}\,J\bn =
@@ -139,33 +180,6 @@ travel; Figure~\ref{fig:errors}).
   and $1 - \kappa_{\mathrm{ref}}\,e_y \approx 1$.
 \end{proof}
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
-    \draw[very thick, blue!70!black] (-0.5,0) .. controls (1.5,0)
-      and (3.0,0.2) .. (4.5,0.9);
-    \coordinate (Q) at (1.5,0.05);
-    \coordinate (P) at (1.45,0.65);
-    \fill (Q) circle (0.03) node[below] {closest point};
-    \draw[->, thick, blue!70!black] (Q) -- ++(4:0.9) coordinate (T);
-    \draw[thick] (P) -- ++(-0.13,0.22) (P) -- ++(0.13,-0.22);
-    \draw[->, very thick] (P) -- ++(24:0.9) coordinate (H);
-    \fill (P) circle (0.03);
-    \node at ($(P)+(0.07,0.22)$) {$P$};
-    \draw[<->, red!70!black] (Q) -- (P) node[midway, left] {$e_y$};
-    \draw[densely dotted] (P) -- ++(4:1.0) coordinate (Pt);
-    \pic[draw, red!70!black, "$e_\theta$", angle radius=0.75cm,
-      angle eccentricity=1.3] {angle=Pt--P--H};
-    \node[blue!70!black, below] at (3.6,0.45) {planned path};
-  \end{tikzpicture}
-  \caption{The errors of the mower with respect to the path: $e_y$, the
-    signed distance from the middle $P$ of the rear axle to the closest point
-    of the path
-    (positive to the left), and $e_\theta$, the heading of the mower minus
-    that of the path at that point.}
-  \label{fig:errors}
-\end{figure}
-
 \begin{proposition}{A critically damped correction}{feedback}
   The control
   \[
@@ -186,12 +200,12 @@ travel; Figure~\ref{fig:errors}).
 \end{proposition}
 
 \begin{proof}
-  By Proposition~\ref{prop:errordyn}, to first order, $de_y/ds \approx
-  e_\theta \approx \sin e_\theta$ and $de_\theta/ds \approx \kappa -
-  \kappa_{\mathrm{ref}}$. Differentiating the first, $d^2e_y/ds^2 \approx
-  de_\theta/ds$.
-  Substituting the second and then the control (with $\sin e_\theta
-  \approx de_y/ds$), the linearised error satisfies
+  By Proposition~\ref{prop:errordyn}, $de_y/ds = \sin e_\theta$ exactly.
+  Differentiating it, $d^2e_y/ds^2 = \cos e_\theta\; de_\theta/ds$. To
+  first order in the errors, $\cos e_\theta \approx 1$ and $de_\theta/ds
+  \approx \kappa - \kappa_{\mathrm{ref}}$, so $d^2e_y/ds^2 \approx \kappa -
+  \kappa_{\mathrm{ref}}$. Substituting the control, in which $\sin e_\theta
+  = de_y/ds$, the linearised error satisfies
   \[
     \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
     = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
@@ -205,7 +219,8 @@ travel; Figure~\ref{fig:errors}).
   \]
   by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$, with
   $f(0) = e_0$ and $f'(0) = e_{\theta,0} + e_0/\ell_s$ (the slope of $e_y$ at
-  $0$ is $e_{\theta,0}$). Multiplying by $e^{-s/\ell_s}$ gives the formula.
+  $0$ is $\sin e_{\theta,0} \approx
+  e_{\theta,0}$). Multiplying by $e^{-s/\ell_s}$ gives the formula.
   Since $e^{-s/\ell_s} > 0$, $e_y$ has the sign of $f$. If $f'(0) = 0$, $f$
   is the constant $e_0$ and does not vanish (for $e_0 \ne 0$). Otherwise
   $f$ vanishes only at $s = -e_0/f'(0)$, which is positive only when $e_0$
@@ -248,9 +263,15 @@ of the path before any error appears; the two others (\emph{feedback})
 correct the errors. The distance $\ell_s$ sets how firmly: a short $\ell_s$
 corrects fast but asks the steering for quick changes that its rate limit
 cannot follow, and amplifies the noise of the estimate; the code uses
-$\ell_s = \SI{1}{\metre}$. The same law holds in reverse: the curvature of the
-path of the rear axle is set by the steering in the same way whichever way
-the mower drives, so only the direction of travel changes.
+$\ell_s = \SI{1}{\metre}$. The same law holds in reverse, with every quantity
+counted along the
+direction of travel, as above: Propositions~\ref{prop:errordyn}
+and~\ref{prop:feedback} only concern the path of $P$. Only the steering
+angle that gives a curvature changes sign: Theorem~\ref{thm:bicycle}
+counts $\kappa = \tan\delta/L$ along the heading, and in reverse the
+direction of travel is opposite to the heading, so the curvature counted
+along it is $-\tan\delta/L$, and the controller asks for $\delta =
+-\arctan(L\kappa)$.
 
 \section{Pure pursuit}
 
@@ -272,6 +293,22 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
   the goal point has the curvature $\kappa = 2 b_g / D^2$
   (Figure~\ref{fig:purepursuit}).
 \end{proposition}
+
+\begin{proof}
+  Take $P$ as the origin, the direction of travel as the first axis and the
+  lateral direction (to the left) as the second, so the goal is $(a_g,
+  b_g)$. If $b_g = 0$, the path through it along the direction of travel is
+  the straight line, $\kappa = 0 = 2b_g/D^2$. Otherwise the arc is tangent
+  to the first axis at $P$, so its centre is on the second axis, at $(0,
+  1/\kappa)$. The goal is on the circle of radius $1/|\kappa|$ about it:
+  \[
+    a_g^2 + \Bigl(b_g - \frac1\kappa\Bigr)^2 = \frac1{\kappa^2},
+    \quad\text{that is}\quad
+    a_g^2 + b_g^2 - \frac{2b_g}{\kappa} = 0 .
+  \]
+  Since $a_g^2 + b_g^2 = D^2$, this gives $D^2 = 2b_g/\kappa$, that is
+  $\kappa = 2b_g/D^2$.
+\end{proof}
 
 \begin{figure}[H]
   \centering
@@ -313,22 +350,6 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
     axle, and $\kappa = 2b_g/D^2$.}
   \label{fig:purepursuit}
 \end{figure}
-
-\begin{proof}
-  Take $P$ as the origin, the direction of travel as the first axis and the
-  lateral direction (to the left) as the second, so the goal is $(a_g,
-  b_g)$. If $b_g = 0$, the path through it along the direction of travel is
-  the straight line, $\kappa = 0 = 2b_g/D^2$. Otherwise the arc is tangent
-  to the first axis at $P$, so its centre is on the second axis, at $(0,
-  1/\kappa)$. The goal is on the circle of radius $1/|\kappa|$ about it:
-  \[
-    a_g^2 + \Bigl(b_g - \frac1\kappa\Bigr)^2 = \frac1{\kappa^2},
-    \quad\text{that is}\quad
-    a_g^2 + b_g^2 - \frac{2b_g}{\kappa} = 0 .
-  \]
-  Since $a_g^2 + b_g^2 = D^2$, this gives $D^2 = 2b_g/\kappa$, that is
-  $\kappa = 2b_g/D^2$.
-\end{proof}
 
 Pure pursuit needs no curvature of the path, only points of it, which makes
 it robust; but it starts turning when the goal point enters a bend, before
@@ -440,7 +461,7 @@ passes; a simple model estimates them.
   If the lateral errors of two neighbouring passes are independent, normal,
   with mean $0$ and standard deviation $\sigma_e$, a gap opens between them
   where the errors move them apart by more than the overlap $o$, which
-  happens along a fraction
+  happens along an expected fraction
   \[
     p = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
   \]
@@ -516,24 +537,34 @@ passes; a simple model estimates them.
 
 \begin{example}{The overlap the errors need}{overlap}
   The band is cut by the deck, $d$ ahead of the rear axle, so its lateral
-  error is $e_y + d\sin e_\theta$, not $e_y$. Taking for $\sigma_e$ the rms
-  distance of the table, measured at the rear axle over the whole path
-  (on the straight passes alone, the simulation gives about
-  \SI{\cnum{folfb2deck}}{\centi\metre} and
-  \SI{\cnum{folfb5deck}}{\centi\metre} at the deck for $\sigma_p =
-  \SI{2}{\centi\metre}$ and \SI{5}{\centi\metre}, so these values are a
-  rough guide): with $\sigma_e =
-  \SI{\cnum{folfb2rms}}{\centi\metre}$ (corrected positioning) and $o =
-  \SI{\cnum{ocm}}{\centi\metre}$, $p = \Phi_{\mathcal N}(-\cnum{ocm}/(1.414
-  \times \cnum{folfb2rms})) = \Phi_{\mathcal N}(-\cnum{gapzfb2}) =
-  \SI{\cnum{gappfb2}}{\percent}$ of the length has a gap, mostly of a
-  centimetre or two. With $\sigma_e = \SI{\cnum{folfb5rms}}{\centi\metre}$,
-  $p = \Phi_{\mathcal N}(-\cnum{gapzfb5}) = \SI{\cnum{gappfb5}}{\percent}$. To
-  bring the fraction down to \SI{1}{\percent} ($z = 2.33$), the overlap must be
-  $1.414 \times 2.33 \times \sigma_e =
-  3.3\,\sigma_e$: \SI{\cnum{overlapfb2}}{\centi\metre} with corrected
-  positioning, \SI{\cnum{overlapfb5}}{\centi\metre} with errors of
-  \SI{5}{\centi\metre}.
+  error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes, where
+  the gaps of Proposition~\ref{prop:gaps} open, the simulation gives an rms
+  of this error of about $\sigma_e = \SI{\cnum{folfb2deck}}{\centi\metre}$
+  with corrected positioning ($\sigma_p = \SI{2}{\centi\metre}$) and
+  \SI{\cnum{folfb5deck}}{\centi\metre} with $\sigma_p =
+  \SI{5}{\centi\metre}$. With the overlap $o =
+  \SI{\cnum{ocm}}{\centi\metre}$,
+  \begin{gather*}
+    p = \Phi_{\mathcal N}\Bigl(-\frac{\cnum{ocm}}{1.414 \times
+      \cnum{folfb2deck}}\Bigr) = \Phi_{\mathcal N}(-\cnum{gapzdeck2}) =
+      \SI{\cnum{gappdeck2}}{\percent}
+    \quad\text{and}\\
+    p = \Phi_{\mathcal N}\Bigl(-\frac{\cnum{ocm}}{1.414 \times
+      \cnum{folfb5deck}}\Bigr) = \Phi_{\mathcal N}(-\cnum{gapzdeck5}) =
+      \SI{\cnum{gappdeck5}}{\percent}
+  \end{gather*}
+  of the length has a gap, mostly of a centimetre or two. To bring the
+  fraction down to \SI{1}{\percent} ($z = 2.33$), the overlap must be
+  $1.414 \times 2.33 \times \sigma_e = 3.3\,\sigma_e$:
+  \SI{\cnum{overlapdeck2}}{\centi\metre} with corrected positioning and
+  \SI{\cnum{overlapdeck5}}{\centi\metre} with errors of
+  \SI{5}{\centi\metre}. The rms distances of the table, measured at the
+  rear axle over the whole path, turns included, are larger
+  (\cnum{folfb2rms} and \SI{\cnum{folfb5rms}}{\centi\metre}); taken for
+  $\sigma_e$ they give the upper estimates $p = \SI{\cnum{gappfb2}}{\percent}$
+  and \SI{\cnum{gappfb5}}{\percent}, and overlaps of
+  \SI{\cnum{overlapfb2}}{\centi\metre} and
+  \SI{\cnum{overlapfb5}}{\centi\metre}.
 \end{example}
 
 Errors at successive points of a pass are not independent (the controller

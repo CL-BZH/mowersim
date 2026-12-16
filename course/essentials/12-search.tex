@@ -8,10 +8,9 @@ examples sits between the two. Learning fits the few discrete choices,
 not the geometry, which has exact answers.}
 
 \begin{essdef}[2]{The estimate and its blind spots}{sec:estimate}
-The estimate of a cell of $N$ passes of total length
-$\ell_{\mathrm{passes}}$ is $\hat t=\ell_{\mathrm{passes}}/v_{\mathrm{mow}}
-+(N-1)\,T(1)$: the passes at the mowing speed plus $N-1$ standard
-turns. A planned cell differs in three ways:
+The estimate of the time of a cell of $N$ passes is their total length
+divided by $v_{\mathrm{mow}}$, plus $(N-1)\,T(1)$: the passes at the
+mowing speed and $N-1$ standard turns. A planned cell differs in three ways:
 the ends of the passes are oblique, so the turns join ends that are not
 side by side; a turn that does not fit is replaced by a slower one or the
 passes are shortened; short passes cost a whole turn for little grass.
@@ -20,7 +19,7 @@ passes are shortened; short passes cost a whole turn for little grass.
 \begin{essthm}[2]{How good the estimate is}{sec:estimate}
 On \cnum{lrntest} random test cells the estimate is \cnum{lrnestmean}\%
 off the planned time on average, up to \cnum{lrnestmax}\%, and too low
-for \cnum{lrnestlow} of them. Yet it picks the best direction for
+for all \cnum{lrnestlow} of them. Yet it picks the best direction for
 \cnum{rgestbest} of
 \cnum{lrncells} cells, and costs \cnum{rgestmean}\% more than the best on
 average (\cnum{rgestworst}\% at worst): an estimate can be off by several
@@ -49,8 +48,9 @@ rectangles, where the estimate is at its best.
         their ends (both ends, along the passes) from one pass to the
         next, $f_4$ the number of passes
         shorter than \SI{2}{\metre}, $f_5=f_3/\bigl((f_1-1)\lambda\bigr)$ the
-        average jump
-        per pass relative to the spacing $\lambda$.
+        jump of the two
+        ends per turn, relative to the spacing $\lambda$ ($0$ for a single
+        pass).
   \item Fit $\hat t=\beta_0+\sum_i\beta_if_i$ by least squares with a
         little ridge regularisation, on 400 examples; test on 100 others.
 \end{steps}

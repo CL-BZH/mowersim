@@ -78,14 +78,16 @@ are
 \]
 the Fresnel integrals, which have no closed form.
 
-The code represents a clothoid from $\kappa_0$ to $\kappa_1$ by twelve
-short arcs, each with the curvature of the clothoid at its middle; the end
+The code represents a clothoid between two curvatures by twelve short
+arcs, each with the curvature of the clothoid at its middle; the end
 of the ramp of Example~\ref{ex:fullramp} is then within
 \SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
 segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
-The steps of curvature between these arcs are small enough for the
-steering ($\mu$ times their length at most), so a path smoothed once is not
-smoothed again.
+The steps of curvature between these arcs are at most $\mu$ times the
+length of an arc, a twelfth of the change over the whole ramp, below the
+tolerance used to count the jumps the steering cannot follow
+(Section~\ref{sec:smoothplans}), so a path smoothed once is not smoothed
+again.
 
 \begin{figure}[H]
   \centering
@@ -138,19 +140,22 @@ simplest case is the U-turn at full lock.
   \caption{A U-turn with ramps (orange: the ramp and its mirror image;
     blue: the arc at full lock about $M$) against the half-turn at full lock
     (dashed), from the green arrow, drawn to scale for the default mower
-    (Example~\ref{ex:ccnumbers}). The ramps shift the arc: its centre $M$
-    is \SI{\cnum{Mxtwo}}{\metre} further along $x$, and the turn is
+    (Example~\ref{ex:ccnumbers}). The grey cross is the centre of the
+    half-turn, and the dotted lines
+    mark how far each turn reaches along $x$. The ramps shift the arc: its
+    centre $M$ is \SI{\cnum{Mxtwo}}{\metre} further along $x$, and the turn is
     \SI{\cnum{uwidth}}{\metre} wide instead of \SI{\cnum{twoR}}{\metre}.}
   \label{fig:ccuturn}
 \end{figure}
 
 \begin{proof}
-  Parametrise by the distance $s$ and write $\gamma_1(s)$, $s \in [0,
-  \ell_c]$, for the ramp: $\kappa_1(s) = \mu s$, so its heading is
-  $\theta_1(s) = \int_0^s \mu\tau\,d\tau = \mu s^2/2$ and $\theta_1(\ell_c)
+  Parametrise by the distance $s$ and write $\gamma_{\mathrm r}(s)$, $s \in [0,
+  \ell_c]$, for the ramp: its curvature is $\mu s$, so its heading is
+  $\theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \mu s^2/2$ and
+  $\theta_{\mathrm r}(\ell_c)
   = \mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
 
-  \emph{The arc.} At $\gamma_1(\ell_c) = (x_c, y_c)$ the curvature is
+  \emph{The arc.} At $\gamma_{\mathrm r}(\ell_c) = (x_c, y_c)$ the curvature is
   $\kmax$, so the arc has its centre $\Rmin$ to the left of the heading:
   $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. A point of a left
   arc of centre $M$ with heading $\theta$ is $M + \Rmin(\sin\theta,
@@ -159,53 +164,65 @@ simplest case is the U-turn at full lock.
   (x_c,\, 2M_y - y_c)$. The arc turns by $\pi - 2\theta_c \ge 0$, on the
   length $\Rmin(\pi - 2\theta_c)$.
 
-  \emph{The second ramp.} Let $\sigma_M(x, y) = (x, 2M_y - y)$ be the
-  reflection in $y = M_y$, and $\gamma_3(u) = \sigma_M\bigl(\gamma_1(\ell_c
-  - u)\bigr)$, $u \in [0, \ell_c]$. The map $\sigma_M$ is affine, with the
+  \emph{The second ramp.} Let $\mathcal R_M(x, y) = (x, 2M_y - y)$ be the
+  reflection in $y = M_y$, and $\gamma_{\mathrm m}(u) = \mathcal
+  R_M\bigl(\gamma_{\mathrm r}(\ell_c
+  - u)\bigr)$, $u \in [0, \ell_c]$. The map $\mathcal R_M$ is affine, with the
   linear part $(x, y) \mapsto (x,
-  -y)$. The derivative of $u \mapsto \gamma_1(\ell_c - u)$ is
-  $-\gamma_1'(\ell_c - u) = \bigl(-\cos\theta_1(\ell_c - u),\
-  -\sin\theta_1(\ell_c - u)\bigr)$, so by the chain rule the tangent of
-  $\gamma_3$ is that vector with its second coordinate negated:
+  -y)$. The derivative of $u \mapsto \gamma_{\mathrm r}(\ell_c - u)$ is
+  $-\gamma_{\mathrm r}'(\ell_c - u) = \bigl(-\cos\theta_{\mathrm r}(\ell_c -
+  u),\
+  -\sin\theta_{\mathrm r}(\ell_c - u)\bigr)$, so by the chain rule the tangent
+  of
+  $\gamma_{\mathrm m}$ is that vector with its second coordinate negated:
   \[
-    \gamma_3'(u) = \bigl(-\cos\theta_1(\ell_c - u),\ \sin\theta_1(\ell_c -
+    \gamma_{\mathrm m}'(u) = \bigl(-\cos\theta_{\mathrm r}(\ell_c - u),\
+    \sin\theta_{\mathrm r}(\ell_c -
     u)\bigr)
-    = \bigl(\cos\theta_3(u), \sin\theta_3(u)\bigr)
+    = \bigl(\cos\theta_{\mathrm m}(u), \sin\theta_{\mathrm m}(u)\bigr)
   \]
-  with $\theta_3(u) = \pi - \theta_1(\ell_c - u)$, a unit vector: $u$ is the
-  distance along $\gamma_3$. Its curvature is $\theta_3'(u) =
-  \theta_1'(\ell_c - u) = \mu(\ell_c - u)$, which falls from $\kmax$ to $0$.
-  At $u = 0$, $\gamma_3(0) = \sigma_M(x_c, y_c)$ and $\theta_3(0) = \pi -
+  with $\theta_{\mathrm m}(u) = \pi - \theta_{\mathrm r}(\ell_c - u)$, a unit
+  vector: $u$ is the
+  distance along $\gamma_{\mathrm m}$. Its curvature is $\theta_{\mathrm m}'(u)
+  =
+  \theta_{\mathrm r}'(\ell_c - u) = \mu(\ell_c - u)$, which falls from $\kmax$
+  to $0$.
+  At $u = 0$, $\gamma_{\mathrm m}(0) = \mathcal R_M(x_c, y_c)$ and
+  $\theta_{\mathrm m}(0) = \pi -
   \theta_c$: the end point and heading of the arc, and the curvature
   $\kmax$ of the arc, so position, heading and curvature are continuous there.
   At the start of the arc, the ramp ends at $(x_c, y_c)$ with heading
   $\theta_c$ and curvature $\mu\ell_c = \kmax$, which are the start point,
   heading and curvature of the arc.
-  At $u = \ell_c$, $\gamma_3 = \sigma_M(0, 0) = (0, 2M_y)$ and $\theta_3 =
+  At $u = \ell_c$, $\gamma_{\mathrm m} = \mathcal R_M(0, 0) = (0, 2M_y)$ and
+  $\theta_{\mathrm m} =
   \pi - 0 = \pi$.
 
   \emph{Reach and length.} On the arc, $x = M_x + \Rmin\sin\theta$ for
   $\theta \in [\theta_c, \pi - \theta_c] \ni \pi/2$, largest, $M_x + \Rmin$,
-  at $\theta = \pi/2$. On the first ramp $x' = \cos\theta_1 \ge 0$
-  ($0 \le \theta_1 \le \theta_c \le \pi/2$), so $x \le x_c = M_x +
-  \Rmin\sin\theta_c \le M_x + \Rmin$. The points of $\gamma_3$ have the same
+  at $\theta = \pi/2$. On the first ramp $x' = \cos\theta_{\mathrm r} \ge 0$
+  ($0 \le \theta_{\mathrm r} \le \theta_c \le \pi/2$), so $x \le x_c = M_x +
+  \Rmin\sin\theta_c \le M_x + \Rmin$. The points of $\gamma_{\mathrm m}$ have
+  the same
   $x$ coordinates as
   those of the first ramp. The length is $\ell_c + \Rmin(\pi - 2\theta_c) +
   \ell_c$.
 \end{proof}
 
 \begin{example}{The cost of the ramps}{ccnumbers}
-  With $\ell_c = \cnum{lc}$ and $\mu = \cnum{mu}$, numerical integration
-  gives $x_c = \cnum{xc}$, $y_c = \cnum{yc}$ and $\theta_c = \cnum{thc}$
+  With $\ell_c = \SI{\cnum{lc}}{\metre}$ and $\mu =
+  \SI{\cnum{mu}}{\per\metre\squared}$, numerical integration gives $x_c =
+  \cnum{xc}$, $y_c = \cnum{yc}$ and $\theta_c = \cnum{thc}$
   ($\cnum{thcdeg}°$), so
   \[
     M = (\cnum{xc} - \cnum{flR} \sin \cnum{thc},\; \cnum{yc} + \cnum{flR}
-      \cos \cnum{thc}) = (\cnum{Mx},\; \cnum{My}).
+      \cos \cnum{thc}) = (\cnum{Mx},\; \cnum{My})
   \]
-  The U-turn is $2M_y = \SI{\cnum{uwidth}}{\metre}$ wide instead of $2R =
-  \SI{\cnum{twoR}}{\metre}$, it goes \SI{\cnum{Mxtwo}}{\metre} further, and
+  (computed with the unrounded values).
+  The U-turn is $2M_y = \SI{\cnum{uwidth}}{\metre}$ wide instead of $2\Rmin
+  = \SI{\cnum{twoR}}{\metre}$, it goes \SI{\cnum{Mxtwo}}{\metre} further, and
   it is $2 \times \cnum{lc} + \cnum{flR}\,(\pi - \cnum{twothc}) =
-  \SI{\cnum{ulen}}{\metre}$ long instead of $\pi R =
+  \SI{\cnum{ulen}}{\metre}$ long instead of $\pi\Rmin =
   \SI{\cnum{uhalf}}{\metre}$: \SI{\cnum{uextra}}{\second} more at
   \SI{\cnum{mvturn}}{\metre\per\second}.
 \end{example}
@@ -258,8 +275,8 @@ while keeping it anchored where it matters.
     \leavevmode\\
     If the adjustment fails, or the smoothed run leaves the lawn, the other
     Reeds--Shepp words between the same poses are tried, fastest first (also
-    starting a little earlier and ending a little later on the two lines;
-    Figure~\ref{fig:anchors}). This is done for turns and transfers only:
+    starting a little earlier and ending a little later on the two
+    lines). This is done for turns and transfers only:
     runs of at most six segments, or with the blades off, and at most
     \SI{15}{\metre} long. A longer run that still fails is cut again at its
     straight segments of at least \SI{0.3}{\metre} and smoothed part by
@@ -292,13 +309,6 @@ while keeping it anchored where it matters.
   \label{fig:anchors}
 \end{figure}
 
-Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
-ramps takes longer than the original in every case computed here
-(Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading by
-$\theta_c = \kmax\ell_c/2$, as much as an arc at full lock does in
-$\ell_c/2$. So each ramp adds about $\ell_c/2$ to the path, and each pair
-of ramps about $\ell_c$, driven at the speed of arcs.
-
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/clothoid}
@@ -313,6 +323,20 @@ of ramps about $\ell_c$, driven at the speed of arcs.
     lock between them.}
   \label{fig:clothoid}
 \end{figure}
+
+Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
+ramps takes longer than the original in every case computed here
+(Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading by
+$\theta_c = \kmax\ell_c/2$, as much as an arc at full lock does in
+$\ell_c/2$. So, as far as the heading is concerned, each ramp adds about
+$\ell_c/2$
+to the path, and each pair of ramps about $\ell_c$, driven at the speed of
+arcs in \SI{\cnum{ramptime}}{\second}. The three-point turn has one pair
+(at its stops the curvature may jump): it takes about
+\SI{\cnum{smturn3p}}{\second} longer. A forward turn has two pairs, one
+around each arc, but the adjustment shortens its straight segment and
+recovers part of the cost: \SI{\cnum{smturnfwd}}{\second} rather than
+$2 \times \cnum{ramptime}$.
 
 \section{Planning with smooth turns}
 \label{sec:smoothplans}
@@ -405,8 +429,9 @@ lags behind the plan, and the next chapter measures what that costs.
   \includegraphics[width=0.72\textwidth]{figures/smooth_plans}
   \caption{The complete planner with ramps on the three example lawns (on
     the garden, \cnum{smgardenkeptparts} stretches of the headland are kept
-    as planned); each title gives the order of the passes and the number of
-    headland passes. Left: the path of the rear axle (blue forward, red
+    as planned); each title gives the pattern of the passes and the number of
+    headland
+    passes. Left: the path of the rear axle (blue forward, red
     reverse, grey blades off). Right: the grass cut (green once, orange
     twice, red missed).}
   \label{fig:smoothplans}

@@ -42,9 +42,10 @@ the numbers below can be reproduced.
   \label{fig:randomcells}
 \end{figure}
 
-On the \cnum{lrntest} cells kept for testing in the next section, the
+On the \cnum{lrntest} cells kept for testing in
+Section~\ref{sec:learning}, the
 estimate is \SI{\cnum{lrnestmean}}{\percent} off the planned time on
-average, and up to \SI{\cnum{lrnestmax}}{\percent}; it is too low in
+average, and up to \SI{\cnum{lrnestmax}}{\percent}; it is too low in all
 \cnum{lrnestlow} of them (it ignores the slower turns at oblique ends and
 the passes shortened to make a turn fit). What matters for the planner,
 however, is
@@ -96,9 +97,10 @@ quickly. The features are simple quantities of the swaths: $f_1$ the
 number of passes, $f_2$ their total length, $f_3$ the sum of the jumps of
 their ends from one pass to the next (for both ends, measured along the
 direction of the passes), $f_4$ the number of passes shorter than
-\SI{2}{\metre}, and $f_5 = f_3 / \bigl((f_1 - 1)\lambda\bigr)$ the average
-jump per pass relative to the spacing $\lambda$ (how oblique the ends
-are). The estimate itself is not one of them:
+\SI{2}{\metre}, and $f_5 = f_3 / \bigl((f_1 - 1)\lambda\bigr)$ the jump of the
+two ends
+per turn, on average, relative to the spacing $\lambda$ (how oblique the
+ends are; $f_5 = 0$ for a single pass). The estimate itself is not one of them:
 it is a combination of $f_1$ and $f_2$, and with it the weights could not be
 read one by one. The model is linear,
 \[
@@ -133,8 +135,9 @@ largest absolute value) on 400 planned examples and tested on
     one orange): $f_1$ the number of passes, $f_2$ their total length, $f_3$ the
     sum of the jumps of their ends from one pass to the next (red; here only
     the left ends jump), $f_4$ the number of passes shorter than
-    \SI{2}{\metre} (orange), and $f_5$ the average jump per pass relative to
-    the spacing. The
+    \SI{2}{\metre} (orange), and $f_5$ the jump of the two ends per turn,
+    relative to the
+    spacing. The
     estimate of Chapter~\ref{ch:swaths} sees only $f_1$
     and $f_2$.}
   \label{fig:features}

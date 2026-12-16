@@ -1078,7 +1078,7 @@ def fig_controllers():
     zoom = axes[0].inset_axes([0.47, 0.3, 0.4, 0.33])  # the entry of the turn, enlarged
     zoom.plot(sm.x, sm.y, color="0.4", lw=2.5, alpha=0.4)
     for ctrl, color, label in (("feedback", "#1565c0", "feedback ($\\ell_s$ = 1 m)"),
-                               ("pure_pursuit", "#ef6c00", "pure pursuit (0.8 m)")):
+                               ("pure_pursuit", "#ef6c00", "pure pursuit ($\\ell_0$ = 0.8 m)")):
         run = follow(ref, M, Follower(controller=ctrl), start=Pose(0.0, -0.3, 0.0))
         ex = run.trajectory.sample(0.02)
         axes[0].plot(ex.x, ex.y, color=color, lw=1.2, label=label)
@@ -1202,6 +1202,11 @@ def _follow_table(name="rectangle"):
         put(f"gapzfb{p}", z)
         put(f"gappfb{p}", 100 * norm.cdf(-z), "{:.0f}")
         put(f"overlapfb{p}", math.sqrt(2) * norm.ppf(0.99) * s, "{:.1f}" if p == 2 else "{:.0f}")
+        sd = float(NUMS[_GROUP[0]][f"folfb{p}deck"])  # at the deck, on the straight passes
+        zd = 100 * OVERLAP / (math.sqrt(2) * sd)
+        put(f"gapzdeck{p}", zd)
+        put(f"gappdeck{p}", 100 * norm.cdf(-zd), "{:.1f}" if p == 2 else "{:.0f}")
+        put(f"overlapdeck{p}", math.sqrt(2) * norm.ppf(0.99) * sd, "{:.1f}" if p == 2 else "{:.0f}")
     put("followcutmin", 100 * min(cuts), "{:.1f}")
     put("followcutmax", 100 * max(cuts), "{:.1f}")
     put("followtimemin", min(times))
@@ -1642,13 +1647,14 @@ def fig_ccuturn():
     fig, ax = plt.subplots(figsize=(5.0, 4.8))
     t = np.linspace(-math.pi / 2, math.pi / 2, 300)
     ax.plot(R * np.cos(t), R + R * np.sin(t), color="0.6", ls="--", lw=1.0,
-            label=f"half-turn at full lock: width {2 * R:.2f} m")
+            label=f"half-turn at full lock (width {2 * R:.2f} m)")
     ax.plot(x, y, color="#e65100", lw=2.0, label="ramps")
     ax.plot(x, 2 * My - y, color="#e65100", lw=2.0)
-    ax.plot(ax_, ay_, color="#1565c0", lw=2.0, label=f"arc at full lock: width {2 * My:.2f} m")
+    ax.plot(ax_, ay_, color="#1565c0", lw=2.0,
+            label=f"arc at full lock (U-turn with ramps: width {2 * My:.2f} m)")
     ax.plot([Mx], [My], "k+", ms=8)
     ax.annotate("$M$", (Mx, My), xytext=(5, 4), textcoords="offset points")
-    ax.plot([0, R], [R, R], "+", color="0.6", ms=6)
+    ax.plot([0], [R], "+", color="0.6", ms=6)             # centre of the half-turn
     ax.plot([xc], [yc], "o", color="#e65100", ms=4)
     ax.annotate("$(x_c, y_c)$", (xc, yc), xytext=(6, -12), textcoords="offset points",
                 fontsize=8)

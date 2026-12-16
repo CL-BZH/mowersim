@@ -2022,10 +2022,13 @@ from the shape of the deck.
   \[
     |Q - C|^2 = |U - C|^2 + 2r\,(U - C)\cdot\bm{e} + r^2 .
   \]
-  The dot product is
+  The vector $C - U$ has the angle $\alpha$ and $\bm{e}$ the angle
+  $\varphi$, so the angle between them is $\varphi - \alpha$, and the dot
+  product is
   \[
-    (U - C)\cdot\bm{e} = -|CU|\,(\cos\alpha\cos\varphi +
-    \sin\alpha\sin\varphi) = -|CU|\cos(\varphi - \alpha) ,
+    (U - C)\cdot\bm{e} = -(C - U)\cdot\bm{e}
+    = -|C - U|\,|\bm{e}|\cos(\varphi - \alpha)
+    = -|CU|\cos(\varphi - \alpha) ,
   \]
   so
   \[
@@ -2071,7 +2074,7 @@ from the shape of the deck.
   \caption{The distance from $C$ to the point $Q = U + r\,\bm{e}$ of a
     blade circle (schematic). $\varphi$ is the angle of $\bm{e}$ and
     $\alpha$ that of $C - U$, both from the $\ax{a}$ axis (grey). The
-    distance $|CZ|$ (red) is smallest at the point towards $C$ ($\varphi =
+    distance $|CQ|$ (red) is smallest at the point towards $C$ ($\varphi =
     \alpha$), largest at the point opposite ($\varphi = \alpha + \pi$), on
     the line through $C$ and $U$ (dotted), and it changes monotonically on
     each half-circle between them.}

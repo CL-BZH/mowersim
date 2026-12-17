@@ -311,7 +311,8 @@ the last sample before the stop and the stop itself
     |v_Q| = \frac{|Q - C|}{R}\,|v| .
   \]
 
-  \emph{Bound on $|Q - C|$.} By the triangle inequality,
+  \emph{Bound on $|Q - C|$.} By the triangle inequality
+  (Proposition~\ref{prop:mtriangle}),
   $|Q - C| \le |Q - P| + |P - C|$. Here $|P - C| = R$, and
   $|Q - P| \le \rho_{\mathrm{tip}}$ by the definition of
   $\rho_{\mathrm{tip}}$ (with equality only for the farthest point). So
@@ -630,7 +631,6 @@ Section~\ref{sec:errors} measures how close to the border the mower
 comes for several sizes of the localisation error, which tells how large
 $m$ must be.
 
-
 \section{How short can a complete path be?}
 \label{sec:lowerbound}
 
@@ -807,7 +807,6 @@ length of any path that cuts the whole lawn.
   \label{fig:sweptproof}
 \end{figure}
 
-
   \emph{Each engagement.} When the blades are engaged for the $i$-th time,
   at the moment $t$, $S$ gains the points of the lawn in $K(t)$ that it did
   not have yet: by definition, an area $k_i$. It is at most
@@ -820,7 +819,9 @@ length of any path that cuts the whole lawn.
   during the step and that are not already in $S(t)$. Since the points of the
   lawn in $K(t)$ are in $S(t)$ (the blades are
   engaged at the moment $t$), these points are among those that $K$ covers
-  during the step and that are not in $K(t)$:
+  during the step and that are
+  not in $K(t)$. So $S(t + dt)$ lies in the union of $S(t)$ and of that
+  region, and, by Proposition~\ref{prop:marea}~(i) and~(ii),
   \[
     |S(t + dt)| - |S(t)|
     \le \text{area covered by $K$ during the step, outside $K(t)$} .
@@ -862,13 +863,35 @@ length of any path that cuts the whole lawn.
     \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
   the last step because each $k_i \le a_K$. The area cut lies in
-  $S(t_{\mathrm{end}})$,
-  which gives the first inequality. If the whole lawn is cut, $A \le
+  $S(t_{\mathrm{end}})$, which gives the first inequality
+  (Proposition~\ref{prop:marea}~(i)). If the whole lawn is cut, $A \le
   |S(t_{\mathrm{end}})| \le
   n\,a_K +
   w_{\max}\,\ell_{\mathrm{mow}}$. Subtracting $n\,a_K$ and dividing by
   $w_{\max} > 0$ gives the second inequality.
 \end{proof}
+
+\begin{example}[unbreakable]{The rectangle}{boundrect}
+  For the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn ($A =
+  \SI{\cnum{rectA}}{\metre\squared}$), with two blade discs of radius
+  \SI{\cnum{mr}}{\metre} whose centres are \SI{\cnum{mc}}{\metre} apart
+  ($a_K = 2cr + \pi r^2 = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times
+  \cnum{mr}^2 = \SI{\cnum{hlaK}}{\metre\squared}$,
+  Figure~\ref{fig:sweptproof}~a), $w_{\max} =
+  \weff(\kmax) = \SI{\cnum{weff}}{\metre}$ (Example~\ref{ex:weffnum}; $\weff$
+  grows
+  with $|\kappa|$, Proposition~\ref{prop:weffgrows}) and the blades engaged
+  once:
+  \[
+    \ell_{\mathrm{mow}} \ge \frac{\cnum{rectA} - \cnum{hlaK}}{\cnum{weff}}
+    = \SI{\cnum{lbound}}{\metre}.
+  \]
+  If the mower only drove straight, $w_{\max}$ would be the cutting width
+  $w = \SI{\cnum{mw}}{\metre}$ and the bound
+  $(\cnum{rectA} - \cnum{hlaK})/\cnum{mw} = \SI{\cnum{lboundw}}{\metre}$: the
+  turns, which sweep a
+  little faster, lower the guaranteed minimum.
+\end{example}
 
 \paragraph{Why $w_{\max}$ and not $w$.} The maximum that defines
 $w_{\max}$ includes the straight line, $\kappa = 0$, so
@@ -896,28 +919,6 @@ metre there. The proof gives the sharper bound
 with the curvature $\kappa$ of each step, but it depends on the
 trajectory. With $w_{\max}$ the bound is the same for every trajectory, and
 is known before any path is planned.
-
-\begin{example}{The rectangle}{boundrect}
-  For the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn ($A =
-  \SI{\cnum{rectA}}{\metre\squared}$), with two blade discs of radius
-  \SI{\cnum{mr}}{\metre} whose centres are \SI{\cnum{mc}}{\metre} apart
-  ($a_K = 2cr + \pi r^2 = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times
-  \cnum{mr}^2 = \SI{\cnum{hlaK}}{\metre\squared}$,
-  Figure~\ref{fig:sweptproof}~a), $w_{\max} =
-  \weff(\kmax) = \SI{\cnum{weff}}{\metre}$ (Example~\ref{ex:weffnum}; $\weff$
-  grows
-  with $|\kappa|$, Proposition~\ref{prop:weffgrows}) and the blades engaged
-  once:
-  \[
-    \ell_{\mathrm{mow}} \ge \frac{\cnum{rectA} - \cnum{hlaK}}{\cnum{weff}}
-    = \SI{\cnum{lbound}}{\metre}.
-  \]
-  If the mower only drove straight, $w_{\max}$ would be the cutting width
-  $w = \SI{\cnum{mw}}{\metre}$ and the bound
-  $(\cnum{rectA} - \cnum{hlaK})/\cnum{mw} = \SI{\cnum{lboundw}}{\metre}$: the
-  turns, which sweep a
-  little faster, lower the guaranteed minimum.
-\end{example}
 
 \begin{definition}{Efficiency}{efficiency}
   Let $A_{\mathrm{cut}}$ be the cut area of a trajectory
@@ -1104,7 +1105,6 @@ measures.
     pass.}
   \label{fig:turnroom}
 \end{figure}
-
 
 
 

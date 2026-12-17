@@ -139,18 +139,27 @@ travel; Figure~\ref{fig:errors}).
   e_y\,\bn(\tau)$. This closest point is followed along the path as $P$ moves
   (the code
   searches it forward, near the previous one), and it depends smoothly on
-  $P$. Indeed, let $g(\tau') = \frac12|P - Q(\tau')|^2$. Its derivative is
-  $g'(\tau') = -(P - Q(\tau'))\cdot\bm t(\tau')$, which vanishes at $\tau'
-  = \tau$, and its second derivative there is
+  $P$. Indeed, for a point $P$ and a distance $\tilde\tau$ along the path,
+  let $g(P, \tilde\tau) = \frac12|P - Q(\tilde\tau)|^2$. Since $dQ/d\tilde\tau
+  = \bm t(\tilde\tau)$ (below), its partial derivative in $\tilde\tau$ is
   \[
-    g''(\tau) = \bm t\cdot\bm t - (P - Q)\cdot\frac{d\bm t}{d\tau}
+    \Psi(P, \tilde\tau) = \frac{\partial g}{\partial\tilde\tau}
+    = -\bigl(P - Q(\tilde\tau)\bigr)\cdot\bm t(\tilde\tau) ,
+  \]
+  which vanishes at $\tilde\tau = \tau$, and, with $d\bm t/d\tilde\tau =
+  \kappa_{\mathrm{ref}}\,\bn$ (below) and $P - Q(\tau) = e_y\,\bn(\tau)$,
+  \[
+    \frac{\partial\Psi}{\partial\tilde\tau}(P, \tau)
+    = \bm t\cdot\bm t - (P - Q)\cdot\frac{d\bm t}{d\tilde\tau}
     = 1 - e_y\,\bn\cdot\kappa_{\mathrm{ref}}\,\bn
     = 1 - \kappa_{\mathrm{ref}}\,e_y > 0,
   \]
-  using $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$ (below) and $|e_y| <
-  1/|\kappa_{\mathrm{ref}}|$. So $\tau$ is a non-degenerate local minimum
-  of $g$, and by the implicit function theorem applied to $g'(\tau') = 0$
-  it is a smooth function of $P$ near the current one. Along the
+  since $|e_y| < 1/|\kappa_{\mathrm{ref}}|$. So $\tau$ is a non-degenerate
+  local minimum of $g(P, \cdot)$, and, where the curvature of the path is
+  continuous (so that $\Psi$ has continuous partial derivatives), the
+  implicit function theorem (Theorem~\ref{thm:mimplicit}, applied to
+  $\Psi(P, \tilde\tau) = 0$) makes $\tau$ a continuously differentiable
+  function of $P$ near the current one. Along the
   path, $dQ/d\tau = \bm t$, and the tangent turns to the left at the rate
   $\kappa_{\mathrm{ref}}$: $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$. Hence
   $d\bn/d\tau = J\,d\bm t/d\tau = \kappa_{\mathrm{ref}}\,J\bn =
@@ -219,7 +228,8 @@ travel; Figure~\ref{fig:errors}).
     f'' = \Bigl(\frac{d^2e_y}{ds^2} + \frac{2}{\ell_s}\frac{de_y}{ds} +
       \frac{e_y}{\ell_s^2}\Bigr) e^{s/\ell_s} = 0
   \]
-  by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$, with
+  by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$
+  (Proposition~\ref{prop:mzerosecond}), with
   $f(0) = e_{y,0}$ and $f'(0) = e_{\theta,0} + e_{y,0}/\ell_s$ (the slope of
   $e_y$ at
   $0$ is $\sin e_{\theta,0} \approx
@@ -525,18 +535,21 @@ passes; a simple model estimates them.
   \]
   If $\xi_1, \xi_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then
   $\xi_2 -
-  \xi_1 \sim \mathcal N(0, 2\sigma_e^2)$, so $Z = (\xi_2 - \xi_1)/(\sqrt2\,
-  \sigma_e)$ is standard normal and
+  \xi_1 \sim \mathcal N(0, 2\sigma_e^2)$ (Proposition~\ref{prop:mnormal}~(iii),
+  with $a_1 = -1$ and $a_2 = 1$), so $Z = (\xi_2 - \xi_1)/(\sqrt2\, \sigma_e)$
+  is standard normal (Proposition~\ref{prop:mnormal}~(i)) and
   \[
     p = \Pr(\xi_2 - \xi_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
     = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
   \]
-  by the symmetry of the standard normal distribution. This is the probability
+  by the symmetry of the standard normal distribution
+  (Proposition~\ref{prop:mnormal}~(ii)). This is the probability
   of a gap at each point along the passes;
-  integrating it along them (the expectation of an integral is the
-  integral of the expectation), the expected length of the gaps is $p$
-  times the length of the passes. Since
-  $\Phi_{\mathcal N}$ is increasing, $p \le p_{\max} = \Phi_{\mathcal
+  integrating it along them (the expectation of an integral is the integral of
+  the expectation, Proposition~\ref{prop:mnormal}~(iv)), the expected length of
+  the gaps is $p$
+  times the length of the passes. Since $\Phi_{\mathcal N}$ is increasing
+  (Proposition~\ref{prop:mnormal}~(ii)), $p \le p_{\max} = \Phi_{\mathcal
   N}(-z)$ if and only if $o/(\sqrt2\,\sigma_e) \ge z$, that is $o \ge
   \sqrt2\,\sigma_e z$.
 \end{proof}

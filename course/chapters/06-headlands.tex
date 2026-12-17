@@ -24,8 +24,8 @@ that the mower can drive without leaving the lawn.
 \end{definition}
 
 Here $\operatorname{dist}(Y, \mathcal X) = \inf_{Z \in \mathcal X} |Y - Z|$ is
-the distance
-from $Y$ to a set $\mathcal X$: the greatest number that is at most every
+the distance from $Y$ to a set $\mathcal X$ (Definition~\ref{def:minf}): the
+greatest number that is at most every
 distance
 $|Y - Z|$ with $Z \in \mathcal X$. The name \emph{erosion} comes from an
 equivalent
@@ -198,7 +198,8 @@ up to their intersection, the \emph{mitred corner}.
 \begin{proof}
   Let $Y \in M$, say $Y \cdot \bn_1 \ge \zeta$, with $B(Y, \zeta) \subset B_0$.
   For
-  $Z \in B(Y, \zeta)$, by the Cauchy--Schwarz inequality,
+  $Z \in B(Y, \zeta)$, by the Cauchy--Schwarz inequality
+  (Proposition~\ref{prop:mtriangle}),
   \[
     Z \cdot \bn_1 = Y \cdot \bn_1 + (Z - Y) \cdot \bn_1
     \ge \zeta - |Z - Y| > 0 ,

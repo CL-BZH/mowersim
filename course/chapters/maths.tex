@@ -1,0 +1,1138 @@
+\chapter{Mathematical background}
+\label{ch:maths}
+
+The proofs of the book use a small set of facts about the plane: distances,
+open and closed sets, convex sets, connected and compact sets, simple closed
+curves and area, together with a few results of calculus, of probability and
+of least squares. This appendix recalls them, each one before the facts that
+build on it, with a proof when it is short and a precise reference
+otherwise; the proofs in the chapters cite them. The definitions of the
+topology are those of Ó Searcóid~\cite{osearcoid2007metric}, which are
+written with distances, as the rest of the book.
+
+The plane is $\R^2$. A point $X = (x, y)$ is also the vector from the origin
+to $X$, so that points can be added and multiplied by numbers, and $X - Y$
+is the vector from $Y$ to $X$. The letters of this appendix are local to it:
+$\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
+$\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
+interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
+
+\section{Distances}
+\label{sec:mdist}
+
+\begin{definition}{Norm, distance, discs}{mnorm}
+  For vectors $\bm v = (v_1, v_2)$ and $\bm w = (w_1, w_2)$, the
+  \emph{dot product} is $\bm v \cdot \bm w = v_1 w_1 + v_2 w_2$ and the
+  \emph{norm} is $|\bm v| = \sqrt{\bm v \cdot \bm v}$. The
+  \emph{distance} between two points $X$ and $Y$ is $|X - Y|$. For a point
+  $Y$ and a number $\rho > 0$, the \emph{open disc} and the \emph{closed
+  disc} of centre $Y$ and radius $\rho$ are
+  \[
+    B(Y, \rho) = \{\, Z : |Z - Y| < \rho \,\}, \qquad
+    \bar B(Y, \rho) = \{\, Z : |Z - Y| \le \rho \,\}.
+  \]
+  A set of points is \emph{bounded} if it lies in some disc.
+\end{definition}
+
+\begin{proposition}{Cauchy--Schwarz and triangle inequalities}{mtriangle}
+  For all vectors $\bm v$, $\bm w$ and all points $X$, $Y$, $Z$:
+  \begin{enumerate}[label=(\roman*)]
+    \item $|\bm v \cdot \bm w| \le |\bm v|\,|\bm w|$ (Cauchy--Schwarz);
+    \item $|\bm v + \bm w| \le |\bm v| + |\bm w|$, and so $|X - Z| \le
+      |X - Y| + |Y - Z|$ (triangle inequality);
+    \item $\bigl|\,|X - Z| - |Y - Z|\,\bigr| \le |X - Y|$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) If $\bm w = \bm 0$, both sides are $0$. Otherwise, for every real
+  $t$,
+  \[
+    0 \le |\bm v + t\,\bm w|^2 = (\bm v + t\,\bm w) \cdot (\bm v + t\,\bm w)
+    = |\bm v|^2 + 2t\,\bm v \cdot \bm w + t^2 |\bm w|^2 .
+  \]
+  With $t = -(\bm v \cdot \bm w)/|\bm w|^2$, this reads $0 \le |\bm v|^2 -
+  (\bm v \cdot \bm w)^2/|\bm w|^2$, that is $(\bm v \cdot \bm w)^2 \le
+  |\bm v|^2 |\bm w|^2$; taking square roots gives (i).
+
+  (ii) By (i), $\bm v \cdot \bm w \le |\bm v|\,|\bm w|$, so
+  \[
+    |\bm v + \bm w|^2 = |\bm v|^2 + 2\,\bm v \cdot \bm w + |\bm w|^2
+    \le |\bm v|^2 + 2|\bm v|\,|\bm w| + |\bm w|^2 = (|\bm v| + |\bm w|)^2 ,
+  \]
+  and taking square roots gives the first inequality. The second is the
+  first with $\bm v = X - Y$ and $\bm w = Y - Z$, whose sum is $X - Z$.
+
+  (iii) By (ii), $|X - Z| \le |X - Y| + |Y - Z|$, so $|X - Z| - |Y - Z| \le
+  |X - Y|$. Exchanging $X$ and $Y$ gives $|Y - Z| - |X - Z| \le |Y - X| =
+  |X - Y|$. A number whose value and opposite are both at most $|X - Y|$
+  has its absolute value at most $|X - Y|$.
+\end{proof}
+
+\begin{definition}{Infimum, distance to a set}{minf}
+  A \emph{lower bound} of a set $\mathcal T$ of real numbers is a number $m$
+  with $m \le s$ for every $s \in \mathcal T$. Every non-empty set of real
+  numbers that has a lower bound has a greatest lower bound, its
+  \emph{infimum} $\inf \mathcal T$ (this is the completeness of the real
+  numbers~\cite[Appendix~B.7]{osearcoid2007metric}). So
+  \begin{enumerate}[label=(\alph*)]
+    \item $\inf \mathcal T \le s$ for every $s \in \mathcal T$, and
+    \item $m \le \inf \mathcal T$ for every lower bound $m$ of $\mathcal T$.
+  \end{enumerate}
+  The \emph{distance} from a point $Y$ to a non-empty set $\mathcal A$ is
+  \[
+    \operatorname{dist}(Y, \mathcal A) = \inf\{\, |Y - Z| : Z \in
+    \mathcal A \,\},
+  \]
+  which exists since $0$ is a lower bound of these
+  distances~\cite[Definition~2.2.1]{osearcoid2007metric}.
+\end{definition}
+
+\begin{proposition}{Approaching an infimum}{mapprox}
+  For every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
+  \mathcal T + \varepsilon$. In particular, $\operatorname{dist}(Y,
+  \mathcal A) = 0$ if and only if every open disc of centre $Y$ contains a
+  point of $\mathcal A$. If $\mathcal A \subset \mathcal B$, then
+  $\operatorname{dist}(Y, \mathcal B) \le \operatorname{dist}(Y,
+  \mathcal A)$.
+\end{proposition}
+
+\begin{proof}
+  If no $s \in \mathcal T$ had $s < \inf \mathcal T + \varepsilon$, then
+  $\inf \mathcal T + \varepsilon$ would be a lower bound of $\mathcal T$,
+  larger than $\inf \mathcal T$, against Definition~\ref{def:minf}~(b).
+
+  If $\operatorname{dist}(Y, \mathcal A) = 0$ and $\rho > 0$, the first
+  part, with $\varepsilon = \rho$, gives $Z \in \mathcal A$ with $|Y - Z| <
+  \rho$, that is $Z \in B(Y, \rho)$. Conversely, if every disc $B(Y, \rho)$
+  contains a point $Z$ of $\mathcal A$, then $\operatorname{dist}(Y,
+  \mathcal A) \le |Y - Z| < \rho$ by Definition~\ref{def:minf}~(a), for
+  every $\rho > 0$, so $\operatorname{dist}(Y, \mathcal A) \le 0$; and $0
+  \le \operatorname{dist}(Y, \mathcal A)$ by~(b), since $0$ is a lower
+  bound.
+
+  For the last claim, $\operatorname{dist}(Y, \mathcal B) \le |Y - Z|$ for
+  every $Z \in \mathcal B$ by (a), so in particular for every $Z \in
+  \mathcal A$: $\operatorname{dist}(Y, \mathcal B)$ is a lower bound of the
+  distances from $Y$ to the points of $\mathcal A$, and by (b) it is at most
+  $\operatorname{dist}(Y, \mathcal A)$.
+\end{proof}
+
+\section{Boundary, open and closed sets}
+\label{sec:mopen}
+
+\begin{definition}{Boundary, interior, closure, open and closed
+  sets}{mboundary}
+  Let $\mathcal A$ be a set of points, neither empty nor the whole plane. A
+  point $Y$ is a \emph{boundary point} of $\mathcal A$ if
+  \[
+    \operatorname{dist}(Y, \mathcal A) = 0 \quad\text{and}\quad
+    \operatorname{dist}(Y, \R^2 \setminus \mathcal A) = 0 .
+  \]
+  The \emph{boundary} $\partial\mathcal A$ is the set of the boundary
+  points, the \emph{interior} is $\mathcal A^\circ = \mathcal A \setminus
+  \partial\mathcal A$ and the \emph{closure} is $\operatorname{cl}\mathcal
+  A = \mathcal A \cup \partial\mathcal A$. The set $\mathcal A$ is
+  \emph{open} if $\mathcal A \cap \partial\mathcal A = \emptyset$, and
+  \emph{closed} if $\partial\mathcal A \subset
+  \mathcal A$~\cite[Definitions~3.1.1, 3.6.1 and
+  4.1.3]{osearcoid2007metric} (Figure~\ref{fig:mboundary}). The empty set
+  and the whole plane have no boundary point, and are both open and closed.
+\end{definition}
+
+The definition is symmetric in $\mathcal A$ and its complement, so
+$\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
+Chapter~\ref{ch:lawn} writes $\operatorname{int}(P)$ for the region inside a
+polygon $P$ and $\overline P$ for that region with $P$; these are not the
+interior and the closure of the curve $P$ (Theorem~\ref{thm:mjordan} relates
+them).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+    \coordinate (A1) at (0,0);
+    \coordinate (A2) at (3,-0.2);
+    \coordinate (A3) at (3.4,1.6);
+    \coordinate (A4) at (1.8,2.4);
+    \coordinate (A5) at (0.1,1.6);
+    \fill[green!15] (A1) -- (A2) -- (A3) -- (A4) -- (A5) -- cycle;
+    \draw[thick, green!40!black] (A1) -- (A2) -- (A3) -- (A4) -- (A5) --
+      cycle;
+    \node[green!40!black] at (0.55,1.2) {$\mathcal A$};
+    % an interior point
+    \coordinate (Y1) at (1.4,1.1);
+    \draw[dashed, blue!70!black] (Y1) circle (0.55);
+    \fill (Y1) circle (0.04) node[below right=-1pt] {$Y_1$};
+    % a boundary point
+    \coordinate (Y2) at ($(A1)!0.5!(A2)$);
+    \draw[dashed, red!70!black] (Y2) circle (0.4);
+    \fill[red!70!black] (Y2) circle (0.045);
+    \node[red!70!black] at ($(Y2)+(0,-0.62)$) {$Y_2$};
+    % an outside point and its distance to the set
+    \coordinate (Y3) at (4.4,0.9);
+    \coordinate (Z3) at ($(A2)!(Y3)!(A3)$);
+    \draw[dashed, violet] let \p1 = ($(Y3) - (Z3)$),
+      \n1 = {veclen(\x1,\y1)} in (Y3) circle (\n1);
+    \draw[violet, thick] (Y3) -- (Z3);
+    \fill[violet] (Y3) circle (0.04) node[right] {$Y_3$};
+    \fill[violet] (Z3) circle (0.04) node[left] {$Z$};
+    \node[violet, font=\footnotesize, above=1pt, fill=white, inner sep=1pt]
+      at ($(Y3)!0.5!(Z3)$) {$\operatorname{dist}$};
+  \end{tikzpicture}
+  \caption{A set $\mathcal A$ (green, with its edges). $Y_1$ is an interior
+    point: a disc about it (dashed) lies in $\mathcal A$. $Y_2$ is a
+    boundary point: every disc about it meets $\mathcal A$ and its
+    complement. $Y_3$ is outside $\mathcal A$; $Z$ is the nearest point of
+    $\mathcal A$, at the distance $\operatorname{dist}(Y_3, \mathcal A)$, and
+    the open disc of that radius about $Y_3$ (dashed) does not meet
+    $\mathcal A$.}
+  \label{fig:mboundary}
+\end{figure}
+
+\begin{proposition}{Discs and the boundary}{mdiscs}
+  Let $\mathcal A$ be a set of points and $Y$ a point.
+  \begin{enumerate}[label=(\roman*)]
+    \item $Y \in \partial\mathcal A$ if and only if every open disc of
+      centre $Y$ meets both $\mathcal A$ and its complement.
+    \item $Y \in \mathcal A^\circ$ if and only if some open disc of centre
+      $Y$ lies in $\mathcal A$. So $\mathcal A$ is open if and only if every
+      point of $\mathcal A$ is the centre of an open disc contained in
+      $\mathcal A$.
+    \item $\mathcal A$ is closed if and only if $\R^2 \setminus \mathcal A$ is
+      open.
+    \item If $\mathcal A$ is closed, not empty, and $Y \notin \mathcal A$,
+      then $\rho = \operatorname{dist}(Y, \mathcal A) > 0$, and $B(Y, \rho)$
+      does not meet $\mathcal A$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) This is Definition~\ref{def:mboundary} with
+  Proposition~\ref{prop:mapprox} applied to $\mathcal A$ and to its
+  complement.
+
+  (ii) If $Y \in \mathcal A^\circ$, then $Y \in \mathcal A$ and $Y \notin
+  \partial\mathcal A$, so by (i) some disc $B(Y, \rho)$ misses $\mathcal A$
+  or misses its complement. It contains $Y$, a point of $\mathcal A$, so it
+  misses the complement: it lies in $\mathcal A$. Conversely, if $B(Y,
+  \rho) \subset \mathcal A$, then $Y \in \mathcal A$, and this disc does not
+  meet the complement, so $Y \notin \partial\mathcal A$ by (i): $Y \in
+  \mathcal A^\circ$. The second sentence follows, since $\mathcal A$ is
+  open exactly when $\mathcal A = \mathcal A^\circ$.
+
+  (iii) Since $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$,
+  the inclusion $\partial\mathcal A \subset \mathcal A$ says that no point of
+  $\partial(\R^2 \setminus \mathcal A)$ is in $\R^2 \setminus \mathcal A$.
+
+  (iv) Since $\partial\mathcal A \subset \mathcal A$ and $Y \notin \mathcal
+  A$, $Y \notin \partial\mathcal A$. But $\operatorname{dist}(Y, \R^2
+  \setminus \mathcal A) = 0$, since $Y$ itself is in the complement; so
+  $\operatorname{dist}(Y, \mathcal A) \ne 0$, that is $\rho > 0$. For $Z \in
+  \mathcal A$, $|Y - Z| \ge \rho$ by Definition~\ref{def:minf}~(a), so $Z
+  \notin B(Y, \rho)$.
+\end{proof}
+
+\begin{proposition}{Open and closed sets of the book}{mclosed}
+  Let $\bm e$ be a unit vector and $c$ a number.
+  \begin{enumerate}[label=(\roman*)]
+    \item Open discs and open half-planes $\{Z : Z \cdot \bm e < c\}$ are
+      open.
+    \item The union of any family of open sets is open, and so is the
+      intersection of finitely many. Hence the intersection of any family
+      of closed sets is closed, and so is the union of finitely many.
+    \item Closed discs, closed half-planes $\{Z : Z \cdot \bm e \le c\}$,
+      lines and segments are closed; so are polygons, which are finite
+      unions of segments.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $Y \in B(Y_0, \rho)$ and $\rho_1 = \rho - |Y - Y_0| > 0$. For $Z
+  \in B(Y, \rho_1)$, $|Z - Y_0| \le |Z - Y| + |Y - Y_0| < \rho_1 + |Y -
+  Y_0| = \rho$ by the triangle inequality: $B(Y, \rho_1) \subset B(Y_0,
+  \rho)$, and the disc is open by Proposition~\ref{prop:mdiscs}~(ii).
+  Let $Y \cdot \bm e < c$ and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
+  B(Y, \rho_1)$, by the Cauchy--Schwarz inequality,
+  \[
+    Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
+    + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
+  \]
+  so the half-plane is open.
+
+  (ii) A point of a union of open sets lies in one of them, and an open disc
+  about it lies in that set (Proposition~\ref{prop:mdiscs}~(ii)), so in the
+  union. A point $Y$ of the intersection of open sets $\mathcal A_1, \dots,
+  \mathcal A_m$ is the centre of discs $B(Y, \rho_j) \subset \mathcal A_j$;
+  the disc of radius $\min_j \rho_j > 0$ lies in all of them. The
+  statements on closed sets follow by
+  Proposition~\ref{prop:mdiscs}~(iii), since the complement of an
+  intersection is the union of the complements, and the complement of a
+  union the intersection of the complements.
+
+  (iii) The complement of $\bar B(Y_0, \rho)$ is $\{Z : |Z - Y_0| >
+  \rho\}$. For $|Y - Y_0| > \rho$, let $\rho_1 = |Y - Y_0| - \rho$; for $Z
+  \in B(Y, \rho_1)$, $|Z - Y_0| \ge |Y - Y_0| - |Z - Y| > \rho$
+  (Proposition~\ref{prop:mtriangle}~(iii)), so the complement is open. The
+  complement of a closed half-plane $\{Z \cdot \bm e \le c\}$ is the open
+  half-plane $\{Z \cdot (-\bm e) < -c\}$. A line $\{Z : Z \cdot \bm e =
+  c\}$ is the intersection of the closed half-planes $\{Z \cdot \bm e \le
+  c\}$ and $\{Z \cdot (-\bm e) \le -c\}$. For a segment $[A_0, A_1]$, $A_0
+  \ne A_1$, let $\bm u_0 = (A_1 - A_0)/|A_1 - A_0|$ and $\bm e$ a unit
+  vector perpendicular to it. Since $(\bm u_0, \bm e)$ is an orthonormal
+  basis, every point is $Z = A_0 + ((Z - A_0) \cdot \bm u_0)\,\bm u_0 + ((Z
+  - A_0) \cdot \bm e)\,\bm e$, and $Z \in [A_0, A_1]$ exactly when $(Z -
+  A_0) \cdot \bm e = 0$ and $0 \le (Z - A_0) \cdot \bm u_0 \le |A_1 -
+  A_0|$: the segment is the intersection of a line and two closed
+  half-planes. All these sets are closed by (ii).
+\end{proof}
+
+\section{Convex sets and convex functions}
+\label{sec:mconvex}
+
+\begin{definition}{Convex set, convex hull}{mconvex}
+  A set $\mathcal A$ is \emph{convex} if it contains the segment between any
+  two of its points: $(1 - t)X + tY \in \mathcal A$ for all $X, Y \in
+  \mathcal A$ and $t \in [0, 1]$. A \emph{convex combination} of points
+  $V_1, \dots, V_n$ is a point $\sum_i t_i V_i$ with weights $t_i \ge 0$
+  and $\sum_i t_i = 1$. The \emph{convex hull} $\operatorname{conv}\mathcal
+  A$ of a set $\mathcal A$ is the intersection of all the convex sets that
+  contain $\mathcal A$. An \emph{interval} of $\R$ is a set $\mathcal J$
+  that contains every number between two of its elements, that is, a
+  convex subset of $\R$.
+\end{definition}
+
+\begin{proposition}{Convex sets}{mconvexsets}
+  \begin{enumerate}[label=(\roman*)]
+    \item Discs (open or closed), half-planes, lines and segments are
+      convex, and so is any intersection of convex sets. In particular
+      $\operatorname{conv}\mathcal A$ is convex: it is the smallest convex
+      set that contains $\mathcal A$.
+    \item The convex hull of finitely many points $V_1, \dots, V_n$ is the
+      set of their convex combinations.
+    \item For every vector $\bm v$, the largest and the smallest value of
+      $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
+      reached at some of the points $V_i$.
+    \item The interior of a convex set is convex.
+    \item A convex set meets a line $\{A_0 + s\,\bm u_0 : s \in \R\}$ in the
+      points of parameters $s$ in an interval of $\R$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $X, Y \in B(Y_0, \rho)$ and $t \in [0, 1]$. By the triangle
+  inequality,
+  \[
+    \bigl|(1 - t)X + tY - Y_0\bigr| = \bigl|(1 - t)(X - Y_0) + t(Y -
+    Y_0)\bigr| \le (1 - t)|X - Y_0| + t|Y - Y_0| < \rho ,
+  \]
+  the last step because both distances are below $\rho$ and the weights
+  $1 - t$ and $t$ are non-negative with sum $1$. The same computation with
+  $\le$ treats the closed disc. For a half-plane, $((1 - t)X + tY) \cdot
+  \bm e = (1 - t)\,X \cdot \bm e + t\,Y \cdot \bm e \le c$ when both
+  values are at most $c$; a line is an intersection of two half-planes, and
+  a segment one of a line and two half-planes
+  (Proposition~\ref{prop:mclosed}). If $X$ and $Y$ are in every one of a
+  family of convex sets, the segment between them is in each, hence in the
+  intersection.
+
+  (ii) Let $\mathcal H$ be the set of the convex combinations. It contains
+  each $V_j$ (weight $1$ on $V_j$), and it is convex:
+  \[
+    (1 - t)\sum_i a_i V_i + t \sum_i b_i V_i = \sum_i \bigl((1 - t)a_i + t
+    b_i\bigr) V_i ,
+  \]
+  with non-negative weights of sum $(1 - t) + t = 1$. So
+  $\operatorname{conv}\{V_i\} \subset \mathcal H$. Conversely, let $\mathcal
+  C_0$ be a convex set containing the $V_i$; we show by induction on the
+  number $m$ of non-zero weights that every convex combination $X = \sum_i
+  t_i V_i$ is in $\mathcal C_0$. For $m = 1$, $X$ is one of the $V_i$. For
+  $m \ge 2$, every non-zero weight is below $1$; pick one, $t_j \in (0, 1)$.
+  Then $X = t_j V_j + (1 - t_j) Y$ with $Y = \sum_{i \ne j} \frac{t_i}{1 -
+  t_j} V_i$, a convex combination with $m - 1$ non-zero weights, so $Y \in
+  \mathcal C_0$, and $X$, on the segment $[Y, V_j]$, is in $\mathcal C_0$.
+  Hence $\mathcal H \subset \mathcal C_0$ for every such $\mathcal C_0$,
+  and $\mathcal H \subset \operatorname{conv}\{V_i\}$.
+
+  (iii) By (ii), a point of the hull is $X = \sum_i t_i V_i$, and with $M =
+  \max_j V_j \cdot \bm v$,
+  \[
+    X \cdot \bm v = \sum_i t_i\, V_i \cdot \bm v \le \sum_i t_i\, M = M ,
+  \]
+  a value reached at the $V_j$ that gives $M$. The smallest value is
+  treated in the same way.
+
+  (iv) Let $X$, $Y$ be interior points of a convex set $\mathcal A$:
+  there is $\rho > 0$ with $B(X, \rho) \subset \mathcal A$ and $B(Y, \rho)
+  \subset \mathcal A$ (Proposition~\ref{prop:mdiscs}~(ii), with the
+  smaller of two radii). Let $Z = (1 - t)X + tY$ and $W \in B(Z, \rho)$,
+  $W = Z + \bm v$ with $|\bm v| < \rho$. Then $X + \bm v \in B(X, \rho)$
+  and $Y + \bm v \in B(Y, \rho)$ are in $\mathcal A$, and so is $W = (1 -
+  t)(X + \bm v) + t(Y + \bm v)$. So $B(Z, \rho) \subset \mathcal A$, and
+  $Z$ is an interior point.
+
+  (v) If $A_0 + s_1 \bm u_0$ and $A_0 + s_2 \bm u_0$ are in the convex set,
+  so is $(1 - t)(A_0 + s_1 \bm u_0) + t(A_0 + s_2 \bm u_0) = A_0 + ((1 -
+  t)s_1 + t s_2)\,\bm u_0$, and $(1 - t)s_1 + t s_2$ runs through all the
+  numbers between $s_1$ and $s_2$.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    % (a) a convex set
+    \fill[green!15] (1.2,1.2) ellipse (1.25 and 0.95);
+    \draw[thick, green!40!black] (1.2,1.2) ellipse (1.25 and 0.95);
+    \draw[blue!70!black, thick] (0.4,0.8) -- (1.9,1.75);
+    \fill[blue!70!black] (0.4,0.8) circle (0.05) node[below left=-1pt] {$X$}
+      (1.9,1.75) circle (0.05) node[above right=-1pt] {$Y$};
+    \node at (1.2,-0.6) {(a) convex};
+    % (b) a set that is not convex
+    \begin{scope}[xshift=3.6cm]
+      \fill[green!15] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) -- (0.8,0.9) --
+        (0.8,2.2) -- (0,2.2) -- cycle;
+      \draw[thick, green!40!black] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) --
+        (0.8,0.9) -- (0.8,2.2) -- (0,2.2) -- cycle;
+      \draw[blue!70!black, thick] (0.4,1.9) -- (0.8,1.6);
+      \draw[red!70!black, thick, densely dashed] (0.8,1.6) -- (1.6,1.0);
+      \draw[blue!70!black, thick] (1.6,1.0) -- (2.0,0.7);
+      \fill[blue!70!black] (0.4,1.9) circle (0.05) node[left] {$X$}
+        (2.0,0.7) circle (0.05) node[below] {$Y$};
+      \node at (1.2,-0.6) {(b) not convex};
+    \end{scope}
+    % (c) the convex hull of points and the largest value of X . v
+    \begin{scope}[xshift=7.4cm]
+      \coordinate (V1) at (0,0.4);
+      \coordinate (V2) at (1.6,0);
+      \coordinate (V3) at (2.6,0.9);
+      \coordinate (V4) at (1.9,2.1);
+      \coordinate (V5) at (0.4,1.8);
+      \fill[green!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+      \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+        cycle;
+      \foreach \p in {(V1),(V2),(V3),(V4),(V5),(1.2,0.9),(1.7,1.3),
+          (0.8,1.3)}
+        \fill \p circle (0.05);
+      \node[below left=-2pt] at (V1) {$V_1$};
+      \node[right] at (V2) {$V_2$};
+      \node[right] at (V3) {$V_3$};
+      \node[right] at (V4) {$V_4$};
+      \node[above left=-2pt] at (V5) {$V_5$};
+      % v points up and to the right; the line of largest value through V4
+      \draw[->, thick] (3.0,1.3) -- ++(60:0.7) node[right] {$\bm v$};
+      \draw[red!70!black, dashed] ($(V4)+(150:1.3)$) -- ($(V4)+(-30:1.1)$);
+      \node[red!70!black, font=\footnotesize, anchor=south] at
+        ($(V4)+(150:1.3)$) {largest $X \cdot \bm v$};
+      \node at (1.3,-0.6) {(c) convex hull};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{(a) A convex set contains the segment between any two of its
+    points. (b) A set that is not convex: part of the segment from $X$ to
+    $Y$ (dashed, red) is outside. (c) The convex hull of eight points
+    (green) is the polygon of its corners $V_1, \dots, V_5$; the largest
+    value of $X \cdot \bm v$ over it is reached at a corner, here $V_4$, on
+    the line perpendicular to $\bm v$ (dashed) that touches the hull.}
+  \label{fig:mconvex}
+\end{figure}
+
+\begin{definition}{Convex and concave functions}{mconvexfn}
+  A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
+  $f\bigl((1 - t)u_1 + tu_2\bigr) \le (1 - t)f(u_1) + tf(u_2)$ for all
+  $u_1, u_2 \in \mathcal J$ and $t \in [0, 1]$: its graph lies below each
+  of its chords. It is \emph{concave} if the inequality holds the other way.
+\end{definition}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+    \draw[->] (-0.2,0) -- (4.3,0);
+    \draw[->] (0,-0.2) -- (0,3.0);
+    \draw[thick, blue!70!black, domain=0.5:3.8, samples=60]
+      plot (\x, {0.35*(\x-1.6)^2 + 0.6});
+    \coordinate (Fa) at (0.5,{0.35*(0.5-1.6)^2 + 0.6});
+    \coordinate (Fb) at (3.8,{0.35*(3.8-1.6)^2 + 0.6});
+    \draw[dashed] (Fa) -- (Fb);
+    \draw[densely dotted] (0,{0.35*(3.8-1.6)^2 + 0.6}) -- (Fb);
+    \node[left] at (0,{0.35*(3.8-1.6)^2 + 0.6}) {$\max$};
+    \foreach \x/\l in {0.5/a, 2.6/u, 3.8/b}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+    \draw[densely dotted] (0.5,0) -- (Fa) (3.8,0) -- (Fb);
+    \draw[densely dotted] (2.6,0) -- (2.6,{0.35*(2.6-1.6)^2 + 0.6});
+    \fill[blue!70!black] (2.6,{0.35*(2.6-1.6)^2 + 0.6}) circle (0.05)
+      node[below right=-1pt] {$f(u)$};
+    \node[blue!70!black] at (1.05,1.45) {$f$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{A convex function $f$ on $[a, b]$ (blue). Its graph lies below
+    the chord (dashed), so $f(u)$ is at most the larger of $f(a)$ and $f(b)$
+    (Proposition~\ref{prop:mconvexfn}).}
+  \label{fig:mconvexfn}
+  \end{minipage}
+\end{figure}
+
+\begin{proposition}{Convex functions on a segment}{mconvexfn}
+  If $f$ is convex on $[a, b]$, then $f(u) \le \max(f(a), f(b))$ for every
+  $u \in [a, b]$. If $f$ is concave, $f(u) \ge \min(f(a), f(b))$.
+\end{proposition}
+
+\begin{proof}
+  For $a < b$, write $u = (1 - t)a + tb$ with $t = (u - a)/(b - a) \in
+  [0, 1]$, and $M = \max(f(a), f(b))$. By convexity, $f(u) \le (1 - t)f(a)
+  + tf(b) \le (1 - t)M + tM = M$. For a concave $f$, $-f$ is convex, and
+  $-f(u) \le \max(-f(a), -f(b)) = -\min(f(a), f(b))$.
+\end{proof}
+
+\section{Continuity and connectedness}
+\label{sec:mconnected}
+
+\begin{definition}{Continuity, path}{mcontinuous}
+  Let $\mathcal A$ be a subset of $\R$ or of $\R^2$. A function $f$ from
+  $\mathcal A$ to $\R$ or to $\R^2$ is \emph{continuous at} $X \in \mathcal
+  A$ if for every $\varepsilon > 0$ there is $\delta > 0$ such that $|f(Y)
+  - f(X)| < \varepsilon$ for every $Y \in \mathcal A$ with $|Y - X| <
+  \delta$; it is \emph{continuous} if it is continuous at every point. It
+  is \emph{Lipschitz with constant} $k$ if $|f(Y) - f(X)| \le k\,|Y - X|$
+  for all $X$, $Y$; it is then continuous (take $\delta = \varepsilon/k$).
+  A \emph{path} is a continuous function from an interval of $\R$ to
+  $\R^2$; it \emph{joins} its values at the ends of the interval.
+\end{definition}
+
+\begin{proposition}{Continuous functions of the book}{mcontfns}
+  \begin{enumerate}[label=(\roman*)]
+    \item For a point $Y_0$, a unit vector $\bm e$ and a non-empty set
+      $\mathcal A$, the functions $X \mapsto |X - Y_0|$, $X \mapsto X \cdot
+      \bm e$ and $X \mapsto \operatorname{dist}(X, \mathcal A)$ are
+      Lipschitz with constant $1$.
+    \item Sums, products and composites of continuous functions are
+      continuous~\cite[Example~8.3.6 and
+      Theorem~8.5.1]{osearcoid2007metric}, and so are the largest and the
+      smallest of finitely many continuous real functions.
+    \item The half-line $\tau \mapsto X + \tau\,\bm e$, the segment $t \mapsto
+      (1 - t)X + tY$ and the arc $\varphi \mapsto Y_0 + \rho\,(\cos\varphi,
+      \sin\varphi)$ are paths.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) The first is Proposition~\ref{prop:mtriangle}~(iii). For the second,
+  $|Y \cdot \bm e - X \cdot \bm e| = |(Y - X) \cdot \bm e| \le |Y - X|$ by
+  the Cauchy--Schwarz inequality. For the third, let $Z \in \mathcal A$.
+  Then $\operatorname{dist}(X, \mathcal A) \le |X - Z| \le |X - Y| + |Y -
+  Z|$, so $\operatorname{dist}(X, \mathcal A) - |X - Y|$ is a lower bound
+  of the distances $|Y - Z|$, $Z \in \mathcal A$, and is at most
+  $\operatorname{dist}(Y, \mathcal A)$ by Definition~\ref{def:minf}~(b).
+  Exchanging $X$ and $Y$ gives the other inequality.
+
+  (ii) For two functions, $\max(f, g) = \frac12(f + g + |f - g|)$ and
+  $\min(f, g) = \frac12(f + g - |f - g|)$ are sums and composites of
+  continuous functions, the absolute value being continuous by (i) in
+  $\R$; for more functions, $\max(f_1, \dots, f_m) = \max(\max(f_1, \dots,
+  f_{m - 1}), f_m)$, by induction on $m$.
+
+  (iii) The first two are Lipschitz, with constants $|\bm e| = 1$ and $|Y
+  - X|$. The third has the continuous coordinates $\rho\cos\varphi$ and
+  $\rho\sin\varphi$, and a function into $\R^2$ is continuous when its two
+  coordinates are~\cite[Theorem~8.8.2]{osearcoid2007metric}.
+\end{proof}
+
+\begin{definition}{Connected set, component}{mconnected}
+  A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
+  $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a boundary
+  point in $\mathcal A$ relative to $\mathcal A$: a point $Y \in \mathcal A$
+  with
+  \[
+    \operatorname{dist}(Y, \mathcal B) = 0 \quad\text{and}\quad
+    \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0 .
+  \]
+  A \emph{component} of $\mathcal A$ is a connected subset of $\mathcal A$
+  that is not contained in any larger connected subset of $\mathcal A$.
+  (This is the boundary criterion of Ó
+  Searcóid~\cite[Theorem~11.1.1]{osearcoid2007metric}, equivalent to the
+  usual definition: $\mathcal A$ is not the union of two disjoint non-empty
+  sets that are open in $\mathcal A$.)
+\end{definition}
+
+\begin{theorem}{Connected sets}{mconnected}
+  \begin{enumerate}[label=(\roman*)]
+    \item A non-empty subset of $\R$ is connected if and only if it is an
+      interval.
+    \item The image of a connected set by a continuous function is
+      connected.
+    \item (\emph{Intermediate value theorem.}) If $\mathcal A$ is connected,
+      $f\colon \mathcal A \to \R$ is continuous and $X, Y \in \mathcal A$,
+      then $f$ takes every value between $f(X)$ and $f(Y)$ at some point of
+      $\mathcal A$.
+    \item A union of connected sets that all contain one same point is
+      connected.
+    \item A set in which any two points are joined by a path in the set is
+      connected; in particular every convex set is connected.
+    \item The components of a set are pairwise disjoint, and every point of
+      the set is in one of them.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  These are Corollary~11.3.2, Theorem~11.3.1, Corollary~11.3.3,
+  Corollary~11.4.2, Theorem~11.8.4 and Theorem~11.5.3 of Ó
+  Searcóid~\cite{osearcoid2007metric}. In (v), the segment $t \mapsto (1 -
+  t)X + tY$ joins two points of a convex set inside it.
+\end{proof}
+
+\begin{proposition}{A connected set that misses the boundary}{mmissboundary}
+  Let $\mathcal A$ be a set of points and $\mathcal C$ a connected set that
+  contains no point of $\partial\mathcal A$. Then $\mathcal C$ lies
+  entirely in $\mathcal A$ or entirely outside $\mathcal A$
+  (Figure~\ref{fig:mmissboundary}).
+\end{proposition}
+
+\begin{proof}
+  Let $\mathcal B = \mathcal C \cap \mathcal A$, and suppose that it is
+  neither empty nor all of $\mathcal C$. By
+  Definition~\ref{def:mconnected}, some $Y \in \mathcal C$ has
+  $\operatorname{dist}(Y, \mathcal B) = 0$ and $\operatorname{dist}(Y,
+  \mathcal C \setminus \mathcal B) = 0$. Since $\mathcal B \subset \mathcal
+  A$ and $\mathcal C \setminus \mathcal B \subset \R^2 \setminus \mathcal
+  A$, Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y,
+  \mathcal A) = 0$ and $\operatorname{dist}(Y, \R^2 \setminus \mathcal A)
+  = 0$: $Y$ is a point of $\partial\mathcal A$ in $\mathcal C$, which
+  contradicts the hypothesis. So $\mathcal B = \emptyset$, and $\mathcal C$
+  is outside $\mathcal A$, or $\mathcal B = \mathcal C$, and $\mathcal C$ is
+  in $\mathcal A$.
+\end{proof}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+    \fill[green!15] (0,0) rectangle (3.2,2.2);
+    \draw[thick, green!40!black] (0,0) rectangle (3.2,2.2);
+    \node[green!40!black] at (0.35,1.9) {$\mathcal A$};
+    \fill[blue!25] plot[smooth cycle] coordinates
+      {(0.6,0.5) (1.5,0.35) (1.8,1.0) (1.2,1.5) (0.5,1.1)};
+    \node[blue!60!black] at (1.15,0.95) {$\mathcal C_1$};
+    \draw[very thick, violet] plot[smooth] coordinates
+      {(2.2,0.6) (2.7,1.3) (3.5,1.7) (4.3,1.4)};
+    \node[violet, right] at (4.3,1.4) {$\mathcal C_2$};
+    \fill[red!70!black] (3.2,1.598) circle (0.06);
+    \draw[thin, red!70!black] (3.2,1.598) -- (3.9,2.3)
+      node[above, font=\footnotesize] {$Y \in \partial\mathcal A$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{A connected set that does not meet the boundary of $\mathcal A$
+    lies in $\mathcal A$ ($\mathcal C_1$) or outside it. A connected set
+    with points on both sides ($\mathcal C_2$) meets the boundary
+    (Proposition~\ref{prop:mmissboundary}).}
+  \label{fig:mmissboundary}
+  \end{minipage}
+\end{figure}
+
+\begin{proposition}{Outside a closed set}{mcomponents}
+  Let $\mathcal F$ be a closed set.
+  \begin{enumerate}[label=(\roman*)]
+    \item Every connected subset of $\R^2 \setminus \mathcal F$ lies in a
+      single component of $\R^2 \setminus \mathcal F$.
+    \item Every component of $\R^2 \setminus \mathcal F$ is open.
+    \item The outside $\{Z : |Z - Y_0| > \rho\}$ of a closed disc is
+      connected.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $\mathcal C$ be a non-empty connected subset, $Y \in \mathcal C$,
+  and $\mathcal K$ the component that contains $Y$
+  (Theorem~\ref{thm:mconnected}~(vi)). The union $\mathcal C \cup \mathcal
+  K$ is connected, by Theorem~\ref{thm:mconnected}~(iv) (both contain
+  $Y$), and contains $\mathcal K$, so it is $\mathcal K$, by the
+  definition of a component: $\mathcal C \subset \mathcal K$. The
+  components being disjoint, $\mathcal C$ is in no other.
+
+  (ii) Let $Y$ be a point of a component $\mathcal K$. Then $Y \notin
+  \mathcal F$, so $\rho = \operatorname{dist}(Y, \mathcal F) > 0$ and $B(Y,
+  \rho)$ does not meet $\mathcal F$ (Proposition~\ref{prop:mdiscs}~(iv);
+  if $\mathcal F$ is empty, the plane is connected by
+  Theorem~\ref{thm:mconnected}~(v), and its only component is the plane).
+  The disc is convex, hence connected (Proposition~\ref{prop:mconvexsets}
+  and Theorem~\ref{thm:mconnected}~(v)), so by (i) it lies in one
+  component, which contains $Y$ and is therefore $\mathcal K$. So $\mathcal
+  K$ is open by Proposition~\ref{prop:mdiscs}~(ii).
+
+  (iii) Let $X$, $Y$ be outside the disc and $R = \max(|X - Y_0|, |Y -
+  Y_0|) > \rho$. The radial segment from $X$ to $X_R = Y_0 + R\,(X - Y_0)/|X
+  - Y_0|$ consists of the points $Y_0 + s\,(X - Y_0)/|X - Y_0|$ with $s$
+  between $|X - Y_0|$ and $R$, all at the distance $s > \rho$ from $Y_0$;
+  the same holds from $Y$ to $Y_R$; and the arc of radius $R$ about $Y_0$
+  from $X_R$ to $Y_R$ is at the distance $R > \rho$. Each of these three
+  pieces is the image of an interval by a path
+  (Proposition~\ref{prop:mcontfns}~(iii)), so connected by
+  Theorem~\ref{thm:mconnected}~(i) and~(ii). The first two share $X_R$, so
+  their union is connected; with the third, which shares $Y_R$, the union
+  $\mathcal C_{XY}$ is connected (Theorem~\ref{thm:mconnected}~(iv)), lies
+  outside the disc and contains $X$ and $Y$. Fixing $X$, the outside is the
+  union of the sets $\mathcal C_{XY}$ over all $Y$, which all contain $X$:
+  it is connected by Theorem~\ref{thm:mconnected}~(iv).
+\end{proof}
+
+\section{Compact sets}
+\label{sec:mcompact}
+
+\begin{definition}{Compact set}{mcompact}
+  A subset of $\R$ or of $\R^2$ is \emph{compact} if it is closed and
+  bounded. (In a general metric space compactness is defined by open
+  covers; in $\R$ and $\R^2$ the two definitions agree, by the Heine--Borel
+  theorem~\cite[Example~7.13.2 and Theorem~12.6.1]{osearcoid2007metric}.)
+\end{definition}
+
+Segments, closed discs, polygons, and finite unions of them are compact
+(Proposition~\ref{prop:mclosed}); so is the intersection of a compact set
+with a closed set, since it is closed and lies in the same disc.
+
+\begin{theorem}{Extreme values}{mextreme}
+  A continuous real function $f$ on a non-empty compact set $\mathcal A$
+  reaches a smallest and a largest value: there are $X_-, X_+ \in \mathcal
+  A$ with $f(X_-) \le f(X) \le f(X_+)$ for every $X \in \mathcal A$.
+\end{theorem}
+
+\begin{proof}
+  Ó Searcóid~\cite[Theorem~12.1.3~(x)]{osearcoid2007metric}, with the
+  definition of compactness by open covers, which applies by
+  Definition~\ref{def:mcompact}.
+\end{proof}
+
+\begin{proposition}{Values on a compact connected set}{mcompactconnected}
+  If $\mathcal A$ is non-empty, compact and connected, and $f$ is a
+  continuous real function on $\mathcal A$, the values of $f$ on $\mathcal
+  A$ are exactly the numbers of the interval $[f(X_-), f(X_+)]$.
+\end{proposition}
+
+\begin{proof}
+  By Theorem~\ref{thm:mextreme}, every value lies in $[f(X_-), f(X_+)]$,
+  and both ends are values. By the intermediate value theorem
+  (Theorem~\ref{thm:mconnected}~(iii)), every number between $f(X_-)$ and
+  $f(X_+)$ is a value.
+\end{proof}
+
+\section{Simple closed curves and lawns}
+\label{sec:mjordan}
+
+A \emph{simple closed curve} is the image of a path $Y(\tau)$, $\tau \in
+[0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0 \le \tau_1
+< \tau_2 < 1$: a closed path that does not cross itself. A simple polygon,
+whose edges meet only at their shared ends, is one.
+
+\begin{theorem}{Jordan curve theorem}{mjordan}
+  Let $P$ be a simple closed curve. Then $\R^2 \setminus P$ has exactly two
+  components: a bounded one, the \emph{inside} $\operatorname{int}(P)$, and
+  an unbounded one, the \emph{outside}. The curve is the boundary of each of
+  them: $\partial \operatorname{int}(P) = P$, and $P$ is also the boundary
+  of the outside.
+\end{theorem}
+
+\begin{proof}
+  Veblen~\cite{veblen1905theory} gave the first proof accepted as rigorous;
+  for polygons, which are the curves of this book, Courant and
+  Robbins~\cite{courant1996what} give an elementary one (see also the aside
+  of Section~\ref{sec:inside}).
+\end{proof}
+
+For a simple polygon $P$, which is closed (Proposition~\ref{prop:mclosed}),
+the inside and the outside are open (Proposition~\ref{prop:mcomponents}).
+The closed region $\overline P = \operatorname{int}(P) \cup P$ of
+Chapter~\ref{ch:lawn} is the closure of $\operatorname{int}(P)$, since $P =
+\partial\operatorname{int}(P)$. It is the complement of the outside, which
+is open, so it is closed (Proposition~\ref{prop:mdiscs}~(iii)). It is also
+bounded: $P$ lies in some closed disc $\bar B(Y_0, \rho)$, whose outside is
+connected (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $P$,
+so it lies in one component of $\R^2 \setminus P$, which is unbounded,
+hence the outside of $P$; so $\overline P \subset \bar B(Y_0, \rho)$. Hence
+$\overline P$ is compact.
+
+\begin{proposition}{Boundary of a lawn}{mlawnboundary}
+  Let $\Omega = \operatorname{int}(P_0) \setminus (\overline{P_1} \cup
+  \dots \cup \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then
+  $\Omega$ is open and
+  \[
+    \partial\Omega = P_0 \cup P_1 \cup \dots \cup P_k
+  \]
+  (Figure~\ref{fig:mlawnboundary}).
+\end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+    \fill[green!15] (0,0) -- (5,0) -- (5.5,2.5) -- (2.5,3.2) -- (0,2.2) --
+      cycle;
+    \fill[white] (2,1) rectangle (3,1.8);
+    \fill[pattern=north east lines, pattern color=black!40] (2,1) rectangle
+      (3,1.8);
+    \draw[thick, green!40!black] (0,0) -- (5,0) -- (5.5,2.5) -- (2.5,3.2) --
+      (0,2.2) -- cycle;
+    \draw[thick, green!40!black] (2,1) rectangle (3,1.8);
+    \node[green!40!black] at (0.75,1.5) {$\Omega$};
+    \node[green!40!black, right] at (5.3,1.3) {$P_0$};
+    \node[green!40!black, left] at (2,1.6) {$P_1$};
+    \node[fill=white, inner sep=1pt] at (2.45,1.4) {$\overline{P_1}$};
+    % a point of P0 and a point of P1, with discs
+    \draw[dashed, red!70!black] (3.9,0) circle (0.45);
+    \fill[red!70!black] (3.9,0) circle (0.05);
+    \node[red!70!black, below=4pt] at (3.9,-0.45) {$Y_0$};
+    \draw[dashed, red!70!black] (3,1.4) circle (0.35);
+    \fill[red!70!black] (3,1.4) circle (0.05);
+    \draw[thin, red!70!black] (3.05,1.45) -- (3.9,2.1)
+      node[right] {$Y_1$};
+  \end{tikzpicture}
+  \caption{A lawn $\Omega$ (green) with one hole, whose closed region
+    $\overline{P_1}$ is hatched. Every disc about a point $Y_0$ of the border
+    $P_0$, or about a point $Y_1$ of the edge $P_1$ of the hole (dashed red),
+    meets the lawn and its complement: these points are on the boundary of
+    $\Omega$.}
+  \label{fig:mlawnboundary}
+\end{figure}
+
+\begin{proof}
+  Write $\mathcal E_i$ for the outside of $P_i$, which is the complement of
+  $\overline{P_i}$, so that $\Omega = \operatorname{int}(P_0) \cap \mathcal
+  E_1 \cap \dots \cap \mathcal E_k$. The sets $\operatorname{int}(P_i)$ and
+  $\mathcal E_i$ are open, and each $\overline{P_i}$ is closed (above).
+
+  \emph{A point $Y$ of $P_0$ is on $\partial\Omega$.} For $i \ge 1$,
+  $\overline{P_i}$ lies in $\operatorname{int}(P_0)$, which does not meet
+  $P_0$, so $Y \notin \overline{P_i}$ and $\rho_i = \operatorname{dist}(Y,
+  \overline{P_i}) > 0$ (Proposition~\ref{prop:mdiscs}~(iv)). Let $r > 0$
+  and $r_1 = \min(r, \rho_1, \dots, \rho_k)$. Since $Y \in \partial
+  \operatorname{int}(P_0)$ (Theorem~\ref{thm:mjordan}), the disc $B(Y, r_1)$
+  contains a point $Z$ of $\operatorname{int}(P_0)$
+  (Proposition~\ref{prop:mdiscs}~(i)); as $|Z - Y| < \rho_i$, $Z \notin
+  \overline{P_i}$, so $Z \in \Omega$, and $Z \in B(Y, r)$. The disc $B(Y,
+  r)$ also contains $Y \notin \Omega$. This holds for every $r > 0$, so $Y
+  \in \partial\Omega$ by Proposition~\ref{prop:mdiscs}~(i).
+
+  \emph{A point $Y$ of $P_i$, $i \ge 1$, is on $\partial\Omega$.} $Y \in
+  \overline{P_i} \subset \operatorname{int}(P_0)$, which is open, so some
+  disc $B(Y, \rho_0)$ lies in $\operatorname{int}(P_0)$. For $j \ge 1$, $j
+  \ne i$, $Y \notin \overline{P_j}$ (the closed regions of the holes are
+  disjoint), so $\rho_j = \operatorname{dist}(Y, \overline{P_j}) > 0$. Let
+  $r > 0$ and $r_1$ the smallest of $r$, $\rho_0$ and these $\rho_j$. Since
+  $Y$ is on the boundary of $\mathcal E_i$ (Theorem~\ref{thm:mjordan}), $B(Y,
+  r_1)$ contains a point $Z$ of $\mathcal E_i$; it is in
+  $\operatorname{int}(P_0)$ and in every $\mathcal E_j$, so $Z \in \Omega$.
+  As before, $B(Y, r)$ contains $Z \in \Omega$ and $Y \notin \Omega$.
+
+  \emph{A point $Y$ on none of the polygons is not on $\partial\Omega$.}
+  Each polygon $P_i$ is closed and does not contain $Y$, so a disc about $Y$
+  misses $P_i$; this disc is connected, so it lies, with $Y$, in one
+  component of $\R^2 \setminus P_i$ (Proposition~\ref{prop:mcomponents}):
+  in $\operatorname{int}(P_i)$ or in $\mathcal E_i$. Take the smallest of
+  these $k + 1$ discs. All its points are in the same sets
+  $\operatorname{int}(P_0)$ or outside of $P_0$, $\operatorname{int}(P_i)$
+  or $\mathcal E_i$, as $Y$, so they are all in $\Omega$ if $Y$ is, and all
+  outside $\Omega$ if $Y$ is not. By Proposition~\ref{prop:mdiscs}~(i), $Y
+  \notin \partial\Omega$.
+
+  Finally no polygon meets $\Omega$: $P_0$ is not in
+  $\operatorname{int}(P_0)$, and $P_i \subset \overline{P_i}$. So $\Omega
+  \cap \partial\Omega = \emptyset$, and $\Omega$ is open.
+\end{proof}
+
+\section{Area}
+\label{sec:marea}
+
+The area of the book is the Lebesgue measure of the plane
+(Billingsley~\cite[Section~12]{billingsley1995probability}). It is defined
+on a family of sets that contains the open and the closed sets, and the
+sets obtained from them by complements and by countable unions and
+intersections; every set of the book is of this kind. It has the following
+properties, which are taken as known:
+\begin{enumerate}[label=(\alph*)]
+  \item $\operatorname{area}(\mathcal A) \ge 0$, and
+    $\operatorname{area}(\emptyset) = 0$;
+  \item for pairwise disjoint sets $\mathcal A_1, \mathcal A_2, \dots$,
+    $\operatorname{area}(\bigcup_j \mathcal A_j) = \sum_j
+    \operatorname{area}(\mathcal A_j)$;
+  \item translations and rotations do not change the area
+    (\cite[Theorems~12.1 and~12.2]{billingsley1995probability});
+  \item a rectangle with sides $a$ and $b$ has the area $ab$, and a line
+    has the area $0$ (\cite[after Theorem~12.1]{billingsley1995probability}),
+    so a segment, which lies in a line, also has the area $0$ by
+    Proposition~\ref{prop:marea}~(i).
+\end{enumerate}
+The area of a region bounded by a piecewise smooth simple closed curve is
+also given by Green's theorem (Apostol~\cite{apostol1969calculus},
+Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons.
+
+\begin{proposition}{Monotone and subadditive}{marea}
+  \begin{enumerate}[label=(\roman*)]
+    \item If $\mathcal A \subset \mathcal B$, then
+      $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal
+      B)$.
+    \item $\operatorname{area}(\mathcal A_1 \cup \dots \cup \mathcal A_m)
+      \le \operatorname{area}(\mathcal A_1) + \dots +
+      \operatorname{area}(\mathcal A_m)$.
+    \item Adding or removing a set of area $0$, such as finitely many
+      segments, does not change the area.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) $\mathcal B$ is the union of the disjoint sets $\mathcal A$ and
+  $\mathcal B \setminus \mathcal A$, so by (b) and (a)
+  $\operatorname{area}(\mathcal B) = \operatorname{area}(\mathcal A) +
+  \operatorname{area}(\mathcal B \setminus \mathcal A) \ge
+  \operatorname{area}(\mathcal A)$.
+
+  (ii) For two sets, $\mathcal A_1 \cup \mathcal A_2$ is the union of the
+  disjoint sets $\mathcal A_1$ and $\mathcal A_2 \setminus \mathcal A_1$,
+  so its area is $\operatorname{area}(\mathcal A_1) +
+  \operatorname{area}(\mathcal A_2 \setminus \mathcal A_1) \le
+  \operatorname{area}(\mathcal A_1) + \operatorname{area}(\mathcal A_2)$ by
+  (i); for more sets, by induction on $m$.
+
+  (iii) Let $\operatorname{area}(\mathcal N) = 0$. By (i) and (ii),
+  $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal A \cup
+  \mathcal N) \le \operatorname{area}(\mathcal A) + 0$, and
+  $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal A
+  \setminus \mathcal N) + \operatorname{area}(\mathcal A \cap \mathcal N)
+  \le \operatorname{area}(\mathcal A \setminus \mathcal N) + 0 \le
+  \operatorname{area}(\mathcal A)$. Finitely many segments have the area
+  $0$ by (ii) and (d).
+\end{proof}
+
+\section{Derivatives}
+\label{sec:mcalculus}
+
+Derivatives of sums, products and composites follow the usual rules; in
+particular the chain rule $\frac{d}{dt} f(g(t)) = f'(g(t))\,g'(t)$ holds
+when $g$ is differentiable at $t$ and $f$ at $g(t)$
+(Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}).
+
+\begin{theorem}{Mean value theorem}{mmeanvalue}
+  If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is
+  $\vartheta \in (a, b)$ with $f(b) - f(a) = f'(\vartheta)\,(b - a)$.
+  Consequently, a function whose derivative is $0$ on an interval is
+  constant there, and one whose derivative is positive is increasing.
+\end{theorem}
+
+\begin{proof}
+  Pugh~\cite[Chapter~3, Theorem~3 and Corollary~5]{pugh2015real}. For the
+  last claim, if $f' > 0$ and $u_1 < u_2$, then $f(u_2) - f(u_1) =
+  f'(\vartheta)(u_2 - u_1) > 0$.
+\end{proof}
+
+\begin{proposition}{Zero second derivative}{mzerosecond}
+  If $f'' = 0$ on an interval that contains $0$, then $f(s) = f(0) +
+  f'(0)\,s$ on that interval.
+\end{proposition}
+
+\begin{proof}
+  The derivative of $f'$ is $0$, so $f'$ is the constant $f'(0)$
+  (Theorem~\ref{thm:mmeanvalue}). Then $g(s) = f(s) - f'(0)\,s$ has $g' =
+  f' - f'(0) = 0$, so $g$ is the constant $g(0) = f(0)$.
+\end{proof}
+
+\begin{theorem}{Implicit function theorem}{mimplicit}
+  Let $\Psi(P, \tau)$ be a real function of a point $P$ and a number
+  $\tau$, defined on an open subset of $\R^2 \times \R$, whose partial
+  derivatives up to the order $m \ge 1$ exist and are continuous. Let
+  $\Psi(P_0, \tau_0) = 0$ and $\partial\Psi/\partial\tau\,(P_0, \tau_0)
+  \ne 0$. Then there are an open set $\mathcal U$ of points containing
+  $P_0$, an open set $\mathcal V$ of pairs containing $(P_0, \tau_0)$, and
+  a function $\tau_\star$ on $\mathcal U$, with continuous derivatives up
+  to the order $m$ and $\tau_\star(P_0) = \tau_0$, such that the pairs
+  $(P, \tau)$ of $\mathcal V$ with $\Psi(P, \tau) = 0$ are exactly the
+  pairs $(P, \tau_\star(P))$, $P \in \mathcal U$
+  (Figure~\ref{fig:mimplicit}).
+\end{theorem}
+
+\begin{proof}
+  Pugh~\cite[Chapter~5, Theorem~22]{pugh2015real}, with $\R^n = \R^2$ for
+  $P$ and $\R^m = \R$ for $\tau$; the invertible matrix there is the
+  number $\partial\Psi/\partial\tau\,(P_0, \tau_0)$.
+\end{proof}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \draw[->] (-0.3,0) -- (3.3,0) node[below] {$P$};
+    \draw[->] (0,-1.2) -- (0,2.4) node[left] {$\tau$};
+    % the zero set P = (tau - 1)^2, folded at (0, 1)
+    \draw[thick, blue!70!black, domain=-1.0:2.6, samples=60]
+      plot ({(\x-1)^2}, \x);
+    \draw[red!70!black, dashed] (0.45,-0.45) rectangle (1.7,0.45);
+    \node[red!70!black, font=\footnotesize] at (0.27,-0.55) {$\mathcal V$};
+    \draw[very thick, red!70!black, domain={1-sqrt(1.7)}:{1-sqrt(0.45)},
+      samples=30] plot ({(\x-1)^2}, \x);
+    \fill[red!70!black] (1,0) circle (0.05);
+    \draw[thin, red!70!black] (1,0) -- (2.1,0.75)
+      node[right, font=\footnotesize] {$(P_0, \tau_0)$};
+    \draw[|-|, red!70!black] (0.45,-1.0) -- (1.7,-1.0)
+      node[midway, below, font=\footnotesize] {$\mathcal U$};
+    \fill (0,1) circle (0.05);
+    \draw[thin] (0,1) -- (0.7,1.45) node[right, font=\footnotesize]
+      {$\partial\Psi/\partial\tau = 0$};
+    \node[blue!70!black, font=\footnotesize] at (2.7,2.15) {$\Psi = 0$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{The implicit function theorem, with a one-dimensional $P$ for
+    the drawing. Where $\partial\Psi/\partial\tau \ne 0$, the solutions of
+    $\Psi(P, \tau) = 0$ in a box $\mathcal V$ (dashed) form the graph of a
+    smooth function $\tau_\star$ over $\mathcal U$ (thick). At the fold,
+    where $\partial\Psi/\partial\tau = 0$, there are two solutions for $P$
+    on one side and none on the other.}
+  \label{fig:mimplicit}
+  \end{minipage}
+\end{figure}
+
+\section{Normal distributions}
+\label{sec:mnormal}
+
+\begin{definition}{Normal distribution}{mnormal}
+  A random number $\xi$ has the \emph{normal distribution}
+  $\mathcal N(\bar\xi, \sigma^2)$, of mean $\bar\xi$ and standard deviation
+  $\sigma > 0$, if
+  \[
+    \Pr(\xi \le x) = \int_{-\infty}^{x} \frac{1}{\sigma\sqrt{2\pi}}\,
+    e^{-(u - \bar\xi)^2/(2\sigma^2)}\,du \qquad\text{for every } x \in \R .
+  \]
+  The \emph{standard} normal distribution is $\mathcal N(0, 1)$, and its
+  distribution function is $\Phi_{\mathcal N}(z) = \int_{-\infty}^z
+  e^{-u^2/2}/\sqrt{2\pi}\,du$. The expectation of a random number is
+  written $\mathbb E$.
+\end{definition}
+
+\begin{proposition}{Normal distributions}{mnormal}
+  \begin{enumerate}[label=(\roman*)]
+    \item If $\xi$ is $\mathcal N(\bar\xi, \sigma^2)$, then $\xi_{\mathrm s} =
+      (\xi - \bar\xi)/\sigma$ is $\mathcal N(0, 1)$.
+    \item If $\xi_{\mathrm s}$ is $\mathcal N(0, 1)$, then
+      $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$ for every $z$, and
+      $\Phi_{\mathcal N}$ is increasing.
+    \item If $\xi_1$ and $\xi_2$ are independent, $\mathcal N(\bar\xi_1,
+      \sigma_1^2)$ and $\mathcal N(\bar\xi_2, \sigma_2^2)$, and $a_1$,
+      $a_2$ are numbers, not both $0$, then $a_1\xi_1 + a_2\xi_2$ is
+      $\mathcal N(a_1\bar\xi_1 + a_2\bar\xi_2,\ a_1^2\sigma_1^2 +
+      a_2^2\sigma_2^2)$.
+    \item If $h(s) \ge 0$ is a random quantity for each $s \in [0, \ell]$
+      (measurable in the pair of the chance and $s$), then $\mathbb E
+      \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) For every $z$, $\Pr(\xi_{\mathrm s} \le z) = \Pr(\xi \le \bar\xi +
+  \sigma z)$. In the integral of Definition~\ref{def:mnormal} with $x =
+  \bar\xi + \sigma z$, substitute $u = \bar\xi + \sigma v$, $du = \sigma\,
+  dv$; the upper limit becomes $v = z$ and
+  \[
+    \Pr(\xi_{\mathrm s} \le z) = \int_{-\infty}^{z} \frac{1}{\sigma
+    \sqrt{2\pi}}\, e^{-v^2/2}\, \sigma\,dv = \Phi_{\mathcal N}(z) .
+  \]
+
+  (ii) The total probability is $1$, so $\Pr(\xi_{\mathrm s} > z) = 1 -
+  \Phi_{\mathcal N}(z) = \int_z^{\infty} e^{-u^2/2}/\sqrt{2\pi}\,du$.
+  Substituting $u = -w$, $du = -dw$, the limits $z$ and $\infty$ become $-z$
+  and $-\infty$, and since $e^{-w^2/2}$ is even,
+  \[
+    \int_z^{\infty} \frac{e^{-u^2/2}}{\sqrt{2\pi}}\,du
+    = \int_{-\infty}^{-z} \frac{e^{-w^2/2}}{\sqrt{2\pi}}\,dw
+    = \Phi_{\mathcal N}(-z)
+  \]
+  (Figure~\ref{fig:mnormal}). The derivative of $\Phi_{\mathcal N}$ is
+  $e^{-z^2/2}/\sqrt{2\pi} > 0$, so $\Phi_{\mathcal N}$ is increasing
+  (Theorem~\ref{thm:mmeanvalue}).
+
+  (iii) Independent normal numbers form a normal vector, and a linear
+  image of a normal vector is normal
+  (Billingsley~\cite[Section~29, normal distributions in
+  $\R^k$]{billingsley1995probability}). Its mean is $a_1\bar\xi_1 +
+  a_2\bar\xi_2$ by the linearity of the expectation, and its variance, for
+  independent numbers, is $a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
+
+  (iv) This is Tonelli's theorem, for the product of the probability and of
+  the length on $[0, \ell]$ (\cite[Theorem~18.3]{billingsley1995probability}).
+\end{proof}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[xscale=1.05, yscale=5.0, >=Stealth, font=\small]
+    \def\zz{1.1}
+    \fill[red!30, domain=\zz:3.3, samples=40] (\zz,0) --
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (3.3,0) -- cycle;
+    \fill[red!30, domain=-3.3:-\zz, samples=40] (-3.3,0) --
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (-\zz,0) -- cycle;
+    \draw[->] (-3.5,0) -- (3.7,0);
+    \draw[thick, blue!70!black, domain=-3.3:3.3, samples=80]
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+    \foreach \x/\l in {-\zz/-z, 0/0, \zz/z}
+      \draw (\x,0.015) -- (\x,-0.015) node[below] {$\l$};
+    \draw[thin] (1.55,0.06) -- (2.0,0.2) node[above,
+      font=\footnotesize] {$\Pr(\xi_{\mathrm s} > z)$};
+    \draw[thin] (-1.55,0.06) -- (-2.0,0.2) node[above,
+      font=\footnotesize] {$\Phi_{\mathcal N}(-z)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+  \caption{The density $e^{-u^2/2}/\sqrt{2\pi}$ of the standard normal
+    distribution (blue) is even, so the two tails (red) have the same area:
+    $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$.}
+  \label{fig:mnormal}
+  \end{minipage}
+\end{figure}
+
+\section{Least squares}
+\label{sec:mleastsquares}
+
+\begin{proposition}{Least squares with a ridge penalty}{mridge}
+  Let $\mathsf F$ be a matrix with $n_{\mathrm{ex}}$ rows (one per example)
+  and $n_{\mathrm f}$ columns (one per feature), $\bm d$ a vector of
+  $n_{\mathrm{ex}}$ observed values, $\alpha_{\mathrm r} \ge 0$, and, for
+  a vector $\bm\beta$ of $n_{\mathrm f}$ weights,
+  \[
+    J(\bm\beta) = |\bm d - \mathsf F \bm\beta|^2 + \alpha_{\mathrm r}
+    |\bm\beta|^2 .
+  \]
+  If $(\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\,\hat{\bm
+  \beta} = \mathsf F^{\mathsf T} \bm d$, then $\hat{\bm\beta}$ minimises
+  $J$. If $\alpha_{\mathrm r} > 0$, the matrix $\mathsf F^{\mathsf
+  T}\mathsf F + \alpha_{\mathrm r} I$ is invertible, and $\hat{\bm\beta}$
+  is the only minimiser.
+\end{proposition}
+
+\begin{proof}
+  Let $\bm\delta$ be any vector of weights and $\bm q = \bm d - \mathsf F
+  \hat{\bm\beta}$. Expanding the squares, with $|\bm v + \bm w|^2 = |\bm
+  v|^2 + 2\,\bm v \cdot \bm w + |\bm w|^2$ and $\bm v \cdot \mathsf F
+  \bm\delta = \bm\delta \cdot \mathsf F^{\mathsf T} \bm v$,
+  \begin{align*}
+    J(\hat{\bm\beta} + \bm\delta)
+    &= |\bm q - \mathsf F \bm\delta|^2 + \alpha_{\mathrm r}|\hat{\bm\beta}
+      + \bm\delta|^2 \\
+    &= |\bm q|^2 - 2\,\bm\delta \cdot \mathsf F^{\mathsf T}\bm q + |\mathsf
+      F\bm\delta|^2 + \alpha_{\mathrm r}|\hat{\bm\beta}|^2 + 2\alpha_{\mathrm
+      r}\,\bm\delta \cdot \hat{\bm\beta} + \alpha_{\mathrm r}|\bm\delta|^2 \\
+    &= J(\hat{\bm\beta}) - 2\,\bm\delta \cdot \bigl(\mathsf F^{\mathsf T}
+      \bm q - \alpha_{\mathrm r} \hat{\bm\beta}\bigr) + |\mathsf F
+      \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 .
+  \end{align*}
+  Here $\mathsf F^{\mathsf T} \bm q - \alpha_{\mathrm r} \hat{\bm\beta} =
+  \mathsf F^{\mathsf T} \bm d - (\mathsf F^{\mathsf T}\mathsf F +
+  \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0$, so $J(\hat{\bm\beta} +
+  \bm\delta) = J(\hat{\bm\beta}) + |\mathsf F \bm\delta|^2 +
+  \alpha_{\mathrm r} |\bm\delta|^2 \ge J(\hat{\bm\beta})$. If
+  $\alpha_{\mathrm r} > 0$ and $\bm\delta \ne \bm 0$, the inequality is
+  strict, so no other vector gives the minimum; and if $(\mathsf F^{\mathsf
+  T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta = \bm 0$, then $0 = \bm\delta
+  \cdot (\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta =
+  |\mathsf F\bm\delta|^2 + \alpha_{\mathrm r}|\bm\delta|^2$, so $\bm\delta =
+  \bm 0$: the matrix is invertible.
+\end{proof}
+
+With $\alpha_{\mathrm r} = 0$ these are the normal equations of least
+squares, and with $\alpha_{\mathrm r} > 0$ ridge regression (Boyd and
+Vandenberghe~\cite[Sections~12.2 and~15.4]{boyd2018introduction}). The
+penalty depends on the scale of the features, which is why
+Section~\ref{sec:learning} divides each feature by its largest absolute
+value before the fit.

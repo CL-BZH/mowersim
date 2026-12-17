@@ -21,7 +21,7 @@ the fine raster on which the cut grass will be measured.
   its vertices $V_1, \dots, V_n$, $V_i = (x_i, y_i)$, joined in order and
   closed ($V_{n+1} = V_1$). Here a polygon is the closed curve through its
   vertices; $\operatorname{int}(P)$ is the bounded region it encloses (it
-  exists by the Jordan curve theorem, Section~\ref{sec:inside}), and
+  exists by the Jordan curve theorem, Theorem~\ref{thm:mjordan}), and
   $\overline{P}$ that region together with the curve. The mower must cut all
   of $\Omega$, and its body must stay in $\Omega$.
 \end{definition}
@@ -311,8 +311,9 @@ the area to mow is simply the sum of all signed areas:
 
 \begin{proof}
   Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
-  $|\bm e| = 1$. By the Jordan curve theorem (stated below), $\R^2
-  \setminus P$ has two connected components, the inside $I$ (bounded) and
+  $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}, and
+  the aside below), $\R^2 \setminus P$ has two components
+  (Definition~\ref{def:mconnected}), the inside $I$ (bounded) and
   the outside $E$ (unbounded), and $P$ is the boundary of each.
 
   \emph{Step 1: the crossings are finitely many.} If the ray contained a
@@ -331,10 +332,11 @@ the area to mow is simply the sum of all signed areas:
   \emph{Step 2: at each crossing, the component changes.} The point $Y_j$
   lies on an edge $S$ of $P$ and is not a vertex. Let $F$ be the union of
   the other edges of $P$. Since $P$ is simple, the edges meet only at their
-  common vertices, and $Y_j$ is not a vertex, so $Y_j \notin F$. The set $F$
-  is closed (a finite union of segments), so $\rho_j =
-  \operatorname{dist}(Y_j, F) > 0$. Let $B$ be the open disc of centre $Y_j$
-  and radius $\rho_j$. Then $B \cap F = \emptyset$, so
+  common vertices, and $Y_j$ is not a vertex, so $Y_j \notin F$. The set $F$ is
+  closed (a finite union of segments, Proposition~\ref{prop:mclosed}), so
+  $\rho_j = \operatorname{dist}(Y_j, F) > 0$, and the open disc $B$ of centre
+  $Y_j$ and radius $\rho_j$ does not meet $F$
+  (Proposition~\ref{prop:mdiscs}~(iv)). So
   \[
     B \cap P = B \cap S ,
   \]
@@ -342,12 +344,16 @@ the area to mow is simply the sum of all signed areas:
   others. The two ends of $S$ are vertices shared with the neighbouring
   edges, so they are in $F$, at a distance at least $\rho_j$ from $Y_j$:
   they are not in $B$, and $B \cap S$ is a whole diameter of $B$. This
-  diameter cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc
-  is connected and disjoint from $P$, so each lies in one component. They
-  lie in different components: if both lay in $I$, then $B \setminus S
-  \subset I$, so no point of $S \cap B$ would be a limit of points of $E$,
-  contradicting that $P$ is the boundary of $E$ (and similarly with $I$ and
-  $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm \tfrac12\min(\rho_j,
+  diameter cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc is
+  convex, hence connected (Theorem~\ref{thm:mconnected}~(v)), and disjoint from
+  $P$, so each lies in one component (Proposition~\ref{prop:mcomponents}~(i)).
+  They
+  lie in different components: if both lay in $I$, then $B \setminus S \subset
+  I$, so $B$ would contain no point of $E$, and $\operatorname{dist}(Y_j, E)
+  \ge \rho_j > 0$: $Y_j$ would not be on the boundary of $E$
+  (Definition~\ref{def:mboundary}), whereas $P$ is that boundary (and similarly
+  with $I$ and $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm
+  \tfrac12\min(\rho_j,
   \tau_j)$, so that
   $0 < \tau_j^- < \tau_j < \tau_j^+$, and $Y_j^\pm = Y(\tau_j^\pm)$. Since
   $|\bm e| = 1$, these two points are at the distance
@@ -365,14 +371,16 @@ the area to mow is simply the sum of all signed areas:
   $\mathcal J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
   $(\tau_k, \infty)$, or $\mathcal J = [0, \infty)$ if there is no crossing
   ($k = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap P =
-  \emptyset$. Since $\mathcal J$ is connected and $Y$ is continuous,
-  $Y(\mathcal J)$ is
-  connected. A connected subset of $\R^2 \setminus P$ lies in one
-  component. Hence $Y(\mathcal J)$ lies in $I$ or in $E$.
+  \emptyset$. Since $\mathcal J$ is an interval, hence connected, and $Y$ is
+  continuous, $Y(\mathcal J)$ is connected (Theorem~\ref{thm:mconnected}~(i)
+  and~(ii)). A connected subset of $\R^2 \setminus P$ lies in one component
+  (Proposition~\ref{prop:mcomponents}~(i)). Hence $Y(\mathcal J)$ lies in $I$
+  or in $E$.
 
   \emph{Step 4: far out, the ray is outside.} Since $P$ is bounded, it lies
-  in a closed disc $D$ of radius $\rho$ about $X$. The set $\R^2 \setminus
-  D$ is connected, unbounded and disjoint from $P$. Since it is connected,
+  in a closed disc $D$ of radius $\rho$ about $X$. The set $\R^2 \setminus D$
+  is connected (Proposition~\ref{prop:mcomponents}~(iii)), unbounded and
+  disjoint from $P$. Since it is connected,
   it lies in one component, and since it is unbounded, that component is
   $E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
   \notin D$, and therefore $Y(\tau) \in E$.
@@ -681,8 +689,9 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 
 
 \begin{theorem}{Error of the raster area}{rastererror}
-  Let $A$ be the area of $\Omega$, and let its boundary (border and holes) be
-  made of $n$ segments of total length $\ell$. Then
+  Let $A$ be the area of $\Omega$, and let its boundary (border and holes,
+  Proposition~\ref{prop:mlawnboundary}) be made of $n$ segments of total length
+  $\ell$. Then
   \[
     \bigl|A_{\mathrm{raster}} - A\bigr|
     \;\le\; 2\sqrt2\,h\,\ell \;+\; 2\pi\,n\,h^2 .
@@ -696,8 +705,11 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
     = \sum_Q \Bigl(h^2\,\mathbf 1[\text{centre of } Q \in \Omega]
       - \operatorname{area}(Q \cap \Omega)\Bigr).
   \]
-  A cell that does not meet the boundary of $\Omega$ is entirely inside or
-  entirely outside $\Omega$ (it is connected), so its centre is classified
+  The boundary of $\Omega$ is made of the border and of the edges of the holes
+  (Proposition~\ref{prop:mlawnboundary}). A cell that does not meet it is
+  entirely inside or entirely outside $\Omega$, since it is convex, hence
+  connected (Proposition~\ref{prop:mmissboundary} and
+  Theorem~\ref{thm:mconnected}~(v)), so its centre is classified
   correctly and its term is $0$. A cell that meets the boundary has a term
   between $-h^2$ and $h^2$. Hence $|A_{\mathrm{raster}} - A|$ is at most $h^2$
   times the number of cells that meet the boundary, that is, at most the
@@ -705,10 +717,10 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 
   Each of these cells contains a point of the boundary, and its diameter is
   $\sqrt2\,h$, so all its points are within distance $\varepsilon =
-  \sqrt2\,h$ of the boundary. The cells overlap only along their edges,
-  which have no area, so their total area is
-  at most the area of the set $T_\varepsilon$ of points within distance
-  $\varepsilon$ of the boundary.
+  \sqrt2\,h$ of the boundary. The cells overlap only along their edges, which
+  have no area, so their total area is at most the area of the set
+  $T_\varepsilon$ of points within distance $\varepsilon$ of the boundary,
+  which contains them (Proposition~\ref{prop:marea}).
 
   Number the segments of the boundary $1, \dots, n$, the border and all the
   holes together, as in the statement (for the garden of
@@ -788,8 +800,9 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 \end{figure}
   A point is within distance $\varepsilon$ of the boundary if and only if
   it is within distance $\varepsilon$ of one of its segments, so
-  $T_\varepsilon$ is the union of these $n$ stadiums. The area of a union is
-  at most the sum of the areas (it is smaller when the sets overlap, as
+  $T_\varepsilon$ is the union of these $n$ stadiums. The area of a union is at
+  most the sum of the areas (Proposition~\ref{prop:marea}~(ii); it is smaller
+  when the sets overlap, as
   consecutive stadiums do around their common vertex), so
   \[
     \operatorname{area}(T_\varepsilon)

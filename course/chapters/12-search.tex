@@ -106,7 +106,8 @@ read one by one. The model is linear,
 \[
   \hat t = \beta_0 + \sum_{i=1}^{5} \beta_i f_i ,
 \]
-fitted by least squares (with a little ridge regularisation, applied to
+fitted by least squares (Proposition~\ref{prop:mridge}, with a little ridge
+regularisation, applied to
 all the weights including $\beta_0$, after dividing each feature by its
 largest absolute value) on 400 planned examples and tested on
 \cnum{lrntest} others (Figure~\ref{fig:features}).

@@ -127,8 +127,9 @@ share only a point are not).
   function. Let $e_1, \dots, e_m$ be these edges. The boundary does not
   cross itself, so for $y \in (y_-, y_+)$ the numbers $x_{e_1}(y), \dots,
   x_{e_m}(y)$ are distinct. Each is continuous in $y$, and two of them could
-  change
-  order only by being equal at some $y$; so they keep the same order for
+  change order only by being equal at some $y$ (intermediate value theorem,
+  Theorem~\ref{thm:mconnected}~(iii), applied to their difference); so they
+  keep the same order for
   all $y$, say $x_{e_1}(y) < \dots < x_{e_m}(y)$. On the
   horizontal line at the height $y \in (y_-, y_+)$, the crossing rule
   (Proposition~\ref{prop:crossing}) says that a point is inside the
@@ -147,8 +148,10 @@ share only a point are not).
   triangle if $x_{e_{2j-1}} = x_{e_{2j}}$ at $y_-$ or $y_+$. It is the
   intersection of the four half-planes $y \ge y_-$, $y \le y_+$, $x \ge
   x_{e_{2j-1}}(y)$, $x \le x_{e_{2j}}(y)$ (the last two are half-planes
-  because $x_e$ is affine), so it is convex, and a convex set meets every
-  line in one segment at most.
+  because $x_e$ is affine), so it is convex
+  (Proposition~\ref{prop:mconvexsets}~(i)), and a convex set meets every line
+  in one segment at most (Proposition~\ref{prop:mconvexsets}~(v); the piece is
+  closed and bounded, so the interval contains its ends).
 \end{proof}
 
 \begin{proposition}{Merging keeps monotone cells}{merge}

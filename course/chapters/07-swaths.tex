@@ -351,7 +351,7 @@ driven the other way from the one before, the mower always turns at the
 same end of the passes it joins. The order is then a sequence visiting
 every pass once, and its cost is the sum of the times of its turns.
 
-\begin{definition}{Pass order}{passorder}
+\begin{definition}[unbreakable]{Pass order}{passorder}
   For $N$ passes and the turn time $T(j)$ over a jump of $j$ passes, a
   \emph{pass order} is a permutation $(i_1, \dots, i_N)$ of
   $\{0, \dots, N - 1\}$: the pass driven $k$-th is the pass $i_k$ (passes
@@ -556,8 +556,10 @@ narrowest is therefore a good choice.
 
 \begin{proof}
   The width only depends on the extreme values of $X \cdot \bn(\theta)$ over
-  the polygon. These are reached at vertices of the convex hull: every point
-  of the hull is an average of its vertices with non-negative weights, so
+  the polygon. These are reached at vertices of the convex hull
+  (Proposition~\ref{prop:mconvexsets}~(iii)): every point of the hull is an
+  average of its vertices with non-negative weights
+  (Proposition~\ref{prop:mconvexsets}~(ii)), so
   $X \cdot \bn(\theta)$ there is the same average of its values at the
   vertices, at most their largest and at least their smallest. Over
   an interval of directions where the same vertex $V_a$ gives the largest
@@ -572,8 +574,9 @@ narrowest is therefore a good choice.
   positive on the interval (the polygon has a non-empty interior, so its
   width is positive in every direction), so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
-  concave on the interval and its smallest value there is at one of its
-  ends. The ends are the directions where $V_a$ or $V_b$ changes. Where the
+  concave on the interval and its smallest value there is at one of its ends
+  (Proposition~\ref{prop:mconvexfn}). The ends are the directions where $V_a$
+  or $V_b$ changes. Where the
   largest value passes from a vertex $V$ to a vertex $V'$, both give it, so
   $V \cdot \bn(\theta) = V' \cdot \bn(\theta)$: $\bn(\theta)$ is
   perpendicular to $V' - V$, and every point $X$ of the hull has $X \cdot
@@ -586,8 +589,9 @@ narrowest is therefore a good choice.
   are finitely many pairs of vertices. So the vertices giving the largest
   and the smallest value change only at finitely many directions, which
   cut $[0, 2\pi)$ into finitely many intervals of the kind above.
-  $W$ is continuous, as the difference between the largest and the smallest
-  of finitely many continuous functions $\theta \mapsto V \cdot
+  $W$ is continuous (Proposition~\ref{prop:mcontfns}~(ii)), as the difference
+  between the largest and the smallest of finitely many continuous functions
+  $\theta \mapsto V \cdot
   \bn(\theta)$, so its smallest value over all directions is reached at an
   end of one of the intervals.
 \end{proof}

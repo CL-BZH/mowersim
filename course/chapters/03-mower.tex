@@ -1443,8 +1443,9 @@ $P$: each point of the mower moves on its own circle around $C$
   position of $U_i$ during the turn; we show that these are exactly the
   points of $A_i$.
   \begin{itemize}
-    \item If $X \in D(U_i)$ for some position of $U_i$, then by the
-      triangle inequality $|X - C| \le |X - U_i| + |U_i - C| \le r +
+    \item If $X \in D(U_i)$ for some position of $U_i$, then by the triangle
+    inequality (Proposition~\ref{prop:mtriangle}) $|X - C| \le |X - U_i| + |U_i
+    - C| \le r +
       \rho_i$ and $|X - C| \ge |U_i - C| - |X - U_i| \ge \rho_i - r$: $X
       \in A_i$.
     \item Conversely, let $X \in A_i$. Then $X \ne C$, since $\rho_i - r >
@@ -2151,16 +2152,21 @@ of the deck.
   increases from $N_{\mathrm{in}}$ to $N_{\mathrm{out}}$ (inner
   half-circle, front side, outer half-circle). On the boundary, its
   smallest value is $\rho_1 - r$ and its largest $\rho_2 + r$, and, being
-  continuous along the boundary, it takes every value in between.
+  continuous along the boundary, it takes every value in between (intermediate
+  value theorem, Theorem~\ref{thm:mconnected}~(iii), on each of these pieces of
+  the boundary, which are paths).
 
   Now let $X$ be any point of $K$. First, $C \notin K$: every point of
   $K$ is within $r$ of a point of the segment $[U_2, U_1]$, and every
   point of the segment, of first coordinate $d$, is at least $d > r$ from
   $C$, of first coordinate $0$. The half-line from $C$ through $X$ meets
-  the convex compact set $K$ in a segment $[X^-, X^+]$, $X^-$ being the
-  end nearer to $C$. Since $C \notin K$, the points of the half-line just
-  before $X^-$ and just after $X^+$ are outside $K$, so $X^-$ and $X^+$
-  are on the boundary of $K$. The distance to $C$ grows along the
+  the convex compact set $K$ in a segment $[X^-, X^+]$, $X^-$ being the end
+  nearer to $C$ (Proposition~\ref{prop:mconvexsets}~(v); the interval of
+  parameters is bounded since $K$ is, and contains its ends since $K$ is
+  closed). Since $C \notin K$, the points of the half-line just
+  before $X^-$ and just after $X^+$ are outside $K$, so $X^-$ and $X^+$ are on
+  the boundary of $K$ (Proposition~\ref{prop:mdiscs}~(i)). The distance to $C$
+  grows along the
   half-line, so
   \[
     \rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 + r .
@@ -2177,20 +2183,25 @@ of the deck.
       $Y_1$, $Y_2$.} On each of the two pieces of the boundary between
       $N_{\mathrm{in}}$ and
       $N_{\mathrm{out}}$, the distance to $C$ is continuous and strictly
-      monotone from $\rho_1 - r$ to $\rho_2 + r$, so it takes the value
-      $\rho$ exactly once (intermediate value theorem).
+      monotone from $\rho_1 - r$ to $\rho_2 + r$, so it takes the value $\rho$
+      exactly once (intermediate value theorem,
+      Theorem~\ref{thm:mconnected}~(iii)).
     \item \emph{Each of the two open arcs of $\Gamma$ between $Y_1$ and
       $Y_2$ lies entirely in $K$ or entirely outside it.} Such an arc is
-      connected and contains no point of the boundary of $K$, so it cannot
-      contain both a point of $K$ and a point outside $K$.
+      connected (Theorem~\ref{thm:mconnected}~(i) and~(ii)) and contains no
+      point of the boundary of $K$, so it cannot contain both a point of $K$
+      and a point outside $K$ (Proposition~\ref{prop:mmissboundary}).
     \item \emph{Not both arcs are in $K$.} Otherwise $\Gamma \subset K$, and
       since $K$ is convex it would contain the midpoint of two opposite
       points of $\Gamma$, which is $C$; but $C \notin K$.
-    \item \emph{One arc is in $K$.} The interior of $K$ is connected and
-      contains points as close as we like to $N_{\mathrm{in}}$ and to
+    \item \emph{One arc is in $K$.} The interior of $K$ is convex
+    (Proposition~\ref{prop:mconvexsets}~(iv)), hence connected
+    (Theorem~\ref{thm:mconnected}~(v)), and contains points as close as we like
+    to $N_{\mathrm{in}}$ and to
       $N_{\mathrm{out}}$, so the continuous function $X \mapsto |X - C|$
-      takes on it every value strictly between $\rho_1 - r$ and $\rho_2 +
-      r$, in particular $\rho$, at an interior point $Z$. Then $Z \in
+      takes on it every value strictly between $\rho_1 - r$ and $\rho_2 + r$
+      (Theorem~\ref{thm:mconnected}~(iii)), in particular $\rho$, at an
+      interior point $Z$. Then $Z \in
       \Gamma \cap K$ and $Z \ne Y_1, Y_2$ (these are on the boundary), so
       the open arc containing $Z$ is in $K$.
   \end{itemize}
@@ -2249,24 +2260,25 @@ centres.
 
   \emph{$f$ is convex.} Each root in $f(u)$ is the norm of the vector
   $(du, 1 \mp y_1u) = \bm{g} + u\,\bm{h}$, with $\bm{g} = (0, 1)$ and
-  $\bm{h} = (d, \mp y_1)$. For $u$, $u'$ in $[-1/y_1, 1/y_1]$ and $\lambda
+  $\bm{h} = (d, \mp y_1)$. For $u$, $u_2$ in $[-1/y_1, 1/y_1]$ and $\lambda
   \in [0, 1]$,
   \[
-    \bm{g} + \bigl(\lambda u + (1 - \lambda)u'\bigr)\bm{h}
-    = \lambda(\bm{g} + u\,\bm{h}) + (1 - \lambda)(\bm{g} + u'\,\bm{h}),
+    \bm{g} + \bigl(\lambda u + (1 - \lambda)u_2\bigr)\bm{h}
+    = \lambda(\bm{g} + u\,\bm{h}) + (1 - \lambda)(\bm{g} + u_2\,\bm{h}),
   \]
   so, by the triangle inequality,
   \[
-    \bigl|\bm{g} + \bigl(\lambda u + (1 - \lambda)u'\bigr)\bm{h}\bigr|
+    \bigl|\bm{g} + \bigl(\lambda u + (1 - \lambda)u_2\bigr)\bm{h}\bigr|
     \le \lambda\,|\bm{g} + u\,\bm{h}| + (1 - \lambda)\,|\bm{g} +
-    u'\,\bm{h}| :
+    u_2\,\bm{h}| :
   \]
   each root is a convex function of $u$, and so is $f$, a constant plus
   $r > 0$ times their sum.
 
-  \emph{Growth.} Let $0 \le u < u' \le 1/y_1$. Then $u$ lies between $-u'$
-  and $u'$, and a convex function on a segment is at most the larger of
-  its values at the ends, so $f(u) \le \max(f(-u'), f(u')) = f(u')$, since
+  \emph{Growth.} Let $0 \le u < u_2 \le 1/y_1$. Then $u$ lies between $-u_2$
+  and $u_2$, and a convex function on a segment is at most the larger of its
+  values at the ends (Proposition~\ref{prop:mconvexfn}), so $f(u) \le
+  \max(f(-u_2), f(u_2)) = f(u_2)$, since
   $f$ is even. So $\weff(\kappa) = f(|\kappa|)$ does not decrease as
   $|\kappa|$ grows. If $\Rmin \ge y_1$, then $\kmax = 1/\Rmin \le 1/y_1$,
   every $|\kappa| \le \kmax$ is in the interval, and the largest value is
@@ -2707,9 +2719,12 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   |CU_2| > \rho_1$ (since $\rho_2^2 - \rho_1^2 = (R +
   y_1)^2 - (R - y_1)^2 = 4Ry_1 > 0$): it meets both when
   $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
-  discs, so it is convex, hence in
-  one piece, and closed and bounded. The distance to $C$ is continuous, so
-  on the overlap it takes all the values of an interval $[\rho_-, \rho_+]$, and
+  closed discs, so it is convex, hence connected, and closed and bounded, that
+  is compact (Propositions~\ref{prop:mconvexsets} and~\ref{prop:mclosed},
+  Theorem~\ref{thm:mconnected}~(v)). The distance to $C$ is continuous
+  (Proposition~\ref{prop:mcontfns}), so on the overlap it takes exactly the
+  values of an interval $[\rho_-, \rho_+]$
+  (Proposition~\ref{prop:mcompactconnected}), and
   the
   circle meets the overlap when $\rho_- \le \rho \le \rho_+$. The overlap
   lies in both discs, so $\rho_2 - r \le \rho_-$ and $\rho_+ \le \rho_1 + r$.

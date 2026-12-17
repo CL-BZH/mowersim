@@ -1672,14 +1672,15 @@ explained at the end of the section.
 That $K$ is the set $V$ of the points within $r$ of the segment
 $[U_2, U_1]$ is checked in three steps.
 \begin{itemize}
-  \item $V$ is convex. Let $X$, $X'$ be within $r$ of the points $Z$, $Z'$
-    of the segment, and $\lambda \in [0, 1]$. The point $\lambda Z + (1 -
-    \lambda) Z'$ is on the segment, and
+  \item $V$ is convex. Let $X_1$, $X_2$ be within $r$ of the points $Z_1$,
+    $Z_2$ of the segment, and $\lambda \in [0, 1]$. The point $Z = \lambda
+    Z_1 + (1 - \lambda) Z_2$ is on the segment, and the point $X = \lambda
+    X_1 + (1 - \lambda) X_2$ has $X - Z = \lambda (X_1 - Z_1) + (1 -
+    \lambda)(X_2 - Z_2)$, so, by the triangle inequality,
     \[
-      \bigl|\lambda X + (1 - \lambda) X' - \lambda Z - (1 - \lambda)
-      Z'\bigr| \le \lambda |X - Z| + (1 - \lambda) |X' - Z'| \le r ,
+      |X - Z| \le \lambda |X_1 - Z_1| + (1 - \lambda) |X_2 - Z_2| \le r :
     \]
-    so $\lambda X + (1 - \lambda) X'$ is in $V$.
+    $X$ is in $V$.
   \item $V$ contains the two discs, and $K$ is the smallest convex set
     that contains them, so $K \subset V$.
   \item Conversely, a point of $V$ is $Z + \bm{z}$ with $Z = \lambda U_1 +

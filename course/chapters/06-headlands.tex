@@ -169,7 +169,9 @@ $\Omega_\zeta$. The next proposition shows that it stays inside
 $\Omega_\zeta$, so that its points keep a clearance of at least $\zeta$
 (Figure~\ref{fig:mitre}).
 
-Put the reflex corner at the origin. Let $\bn_1$ and $\bn_2$ be the unit
+Put the origin $O$ of the frame at the reflex corner (for a point $Y$, $Y \cdot
+\bn_i$ below is $(Y - O) \cdot \bn_i$, Section~\ref{sec:mdist}). Let $\bn_1$
+and $\bn_2$ be the unit
 normals of the two edges that meet there, pointing into the lawn, and
 \[
   H_i = \{\, Y \in \R^2 : Y \cdot \bn_i \ge 0 \,\}, \qquad i = 1, 2,
@@ -189,7 +191,7 @@ up to their intersection, the \emph{mitred corner}.
 \begin{proposition}{Mitred joins keep the clearance}{mitre}
   Let $\gamma \in (0, \pi)$ be the angle of the outside of $\Omega$ at the
   corner. Every $Y \in M$ with $B(Y, \zeta) \subset B_0$ is in $\Omega_\zeta$.
-  The mitred corner is $M_0 = d_{\mathrm m}\,\bb$, where $\bb = (\bn_1 +
+  The mitred corner is $M_0 = O + d_{\mathrm m}\,\bb$, where $\bb = (\bn_1 +
   \bn_2)/|\bn_1 +
   \bn_2|$ is the unit vector of the bisector and $d_{\mathrm m} =
   \zeta/\sin(\gamma/2)$.
@@ -229,9 +231,9 @@ up to their intersection, the \emph{mitred corner}.
     \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\psi_0 = \cos\frac{\pi - \gamma}{2}
     = \sin\frac{\gamma}{2} .
   \]
-  With $d_{\mathrm m} = \zeta/\sin(\gamma/2)$, the point $d_{\mathrm m}\bb$
-  satisfies $d_{\mathrm m}\bb
-  \cdot \bn_i = d_{\mathrm m}\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$:
+  With $d_{\mathrm m} = \zeta/\sin(\gamma/2)$, the point $O + d_{\mathrm m}\bb$
+  satisfies $(O + d_{\mathrm m}\bb - O) \cdot \bn_i = d_{\mathrm m}\,\bb \cdot
+  \bn_i = d_{\mathrm m}\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$:
   it is on
   both offset lines. Two non-parallel lines meet in one point, so this
   point is the mitred corner $M_0$.

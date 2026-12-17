@@ -10,9 +10,21 @@ otherwise; the proofs in the chapters cite them. The definitions of the
 topology are those of Ó Searcóid~\cite{osearcoid2007metric}, which are
 written with distances, as the rest of the book.
 
-The plane is $\R^2$. A point $X = (x, y)$ is also the vector from the origin
-to $X$, so that points can be added and multiplied by numbers, and $X - Y$
-is the vector from $Y$ to $X$. The letters of this appendix are local to it:
+The plane is $\R^2$, with the origin $O$ of the lawn's frame. Points are
+never added to each other nor multiplied by numbers; three operations
+mix points and vectors:
+\begin{itemize}
+  \item the difference $X - Y$ of two points is the vector from $Y$ to $X$,
+    and a point plus a vector is a point;
+  \item a combination $\sum_i t_i V_i$ of points whose weights have the
+    sum $\sum_i t_i = 1$ is the point $A + \sum_i t_i (V_i - A)$; it does
+    not depend on the point $A$, since replacing $A$ by $A_1$ adds
+    $(A_1 - A) - \sum_i t_i (A_1 - A) = \bm 0$. For instance $(1 - t)X + tY
+    = X + t(Y - X)$;
+  \item in a dot product, a point $X$ stands for the vector $X - O$: $X
+    \cdot \bm e = (X - O) \cdot \bm e$ is the coordinate of $X$ along the
+    unit vector $\bm e$.
+\end{itemize} The letters of this appendix are local to it:
 $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
 interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.

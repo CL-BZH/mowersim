@@ -1926,7 +1926,7 @@ of the deck.
   (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$; $K$ is the set of
   points within $r$ of the
   segment $[U_2, U_1]$ (Section~\ref{sec:deck}). In a left turn of
-  radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |CU_i|$
+  radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |U_i - C|$
   as in Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
     \item the distances from $C$ to the points of $K$ fill the interval
@@ -2034,7 +2034,7 @@ of the deck.
   $\alpha$ be the angle of the vector $C - U$ ($\alpha_1$ for $U_1$,
   $\alpha_2$ for $U_2$), so that
   \[
-    C - U = |CU|\,(\cos\alpha, \sin\alpha) .
+    C - U = |U - C|\,(\cos\alpha, \sin\alpha) .
   \]
   The point of the circle of centre $U$ and radius $r$ at the angle
   $\varphi$ is $Q = U + r\,\bm{e}$, with the unit vector $\bm{e} =
@@ -2049,11 +2049,11 @@ of the deck.
   \[
     (U - C)\cdot\bm{e} = -(C - U)\cdot\bm{e}
     = -|C - U|\,|\bm{e}|\cos(\alpha - \varphi)
-    = -|CU|\cos(\alpha - \varphi) ,
+    = -|U - C|\cos(\alpha - \varphi) ,
   \]
   so
   \[
-    |Q - C|^2 = |CU|^2 + r^2 - 2r\,|CU|\cos(\alpha - \varphi) .
+    |Q - C|^2 = |U - C|^2 + r^2 - 2r\,|U - C|\cos(\alpha - \varphi) .
   \]
   Go once round the circle, counterclockwise, that is with $\varphi$
   increasing from $\alpha$ to $\alpha + 2\pi$.
@@ -2061,14 +2061,16 @@ of the deck.
     \item From $\alpha$ to $\alpha + \pi$, $\alpha - \varphi$ goes from $0$
       to $-\pi$, so $\cos(\alpha - \varphi)$ decreases from $1$ to $-1$
       (cosine is even and decreases on $[0, \pi]$). Then $|Q - C|^2$
-      increases from $|CU|^2 + r^2 - 2r|CU| = (|CU| - r)^2$ to $|CU|^2 + r^2
-      + 2r|CU| = (|CU| + r)^2$. As $|CU| \ge d > r$ ($C$ has $a = 0$, $U$
-      has $a = d$), $|CU| - r > 0$, and the square root increases:
-      $|Q - C|$ increases from $|CU| - r$ to $|CU| + r$.
+      increases from $|U - C|^2 + r^2 - 2r|U - C| = (|U - C| - r)^2$ to $|U -
+      C|^2 + r^2
+      + 2r|U - C| = (|U - C| + r)^2$. As $|U - C| \ge d > r$ ($C$ has $a = 0$,
+      $U$
+      has $a = d$), $|U - C| - r > 0$, and the square root increases:
+      $|Q - C|$ increases from $|U - C| - r$ to $|U - C| + r$.
     \item From $\alpha + \pi$ to $\alpha + 2\pi$, $\alpha - \varphi$ goes
       from $-\pi$ to $-2\pi$, so $\cos(\alpha - \varphi)$ increases from
-      $-1$ back to $1$, and $|Q - C|$ decreases from $|CU| + r$ back to
-      $|CU| - r$ (this half-circle contains the point $Q$ of
+      $-1$ back to $1$, and $|Q - C|$ decreases from $|U - C| + r$ back to
+      $|U - C| - r$ (this half-circle contains the point $Q$ of
       Figure~\ref{fig:circledist}).
   \end{itemize}
   The distance is thus smallest at $\varphi = \alpha$, the point of the
@@ -2113,7 +2115,7 @@ of the deck.
   \caption{The distance from $C$ to the point $Q = U + r\,\bm{e}$ of a
     blade circle (schematic). $\varphi$ is the angle of $\bm{e}$ and
     $\alpha$ that of $C - U$, both from the $\ax{a}$ axis (grey). The
-    distance $|CQ|$ (red) is smallest at the point towards $C$ ($\varphi =
+    distance $|Q - C|$ (red) is smallest at the point towards $C$ ($\varphi =
     \alpha$), largest at the point opposite ($\varphi = \alpha + \pi$), on
     the line through $C$ and $U$ (dotted), where the tangents (dashed) are
     perpendicular to that line; it changes monotonically on each
@@ -2130,7 +2132,7 @@ of the deck.
       to $\alpha_1$, $\varphi$ decreases inside $[\alpha_1, \alpha_1 +
       180°]$, where the distance increases with $\varphi$: so the distance
       decreases, down to its value at the point towards $C$, which we call
-      $N_{\mathrm{in}}$: $|CN_{\mathrm{in}}| = \rho_1 - r$. From $\alpha_1$
+      $N_{\mathrm{in}}$: $|N_{\mathrm{in}} - C| = \rho_1 - r$. From $\alpha_1$
       down to $0°$, $\varphi$ decreases inside $[\alpha_1 - 180°,
       \alpha_1]$, which is $[\alpha_1 + 180°, \alpha_1 + 360°]$ less a full
       turn, where the distance decreases with $\varphi$: so the distance
@@ -2143,7 +2145,7 @@ of the deck.
       inside $[\alpha_2 - 180°, \alpha_2]$, where, as above, the distance
       decreases with $\varphi$: so the distance increases, up to its value
       at the point opposite $C$, which we call $N_{\mathrm{out}}$:
-      $|CN_{\mathrm{out}}| = \rho_2 + r$. From $\alpha_2 - 180°$ down to
+      $|N_{\mathrm{out}} - C| = \rho_2 + r$. From $\alpha_2 - 180°$ down to
       $-180°$, $\varphi$ decreases inside $[\alpha_2 - 360°, \alpha_2 -
       180°]$, which is $[\alpha_2, \alpha_2 + 180°]$ less a full turn, where
       the distance increases with $\varphi$: so the distance decreases.
@@ -2170,7 +2172,7 @@ of the deck.
   grows along the
   half-line, so
   \[
-    \rho_1 - r \le |CX^-| \le |CX| \le |CX^+| \le \rho_2 + r .
+    \rho_1 - r \le |X^- - C| \le |X - C| \le |X^+ - C| \le \rho_2 + r .
   \]
   The distances from $C$ to the points of $K$ thus fill $[\rho_1 - r,
   \rho_2 + r]$. Finally, $\rho_1 < \rho_2$, since $0 \le R - y_1 < R -
@@ -2372,7 +2374,7 @@ blade (the one on the side of $C$) and $U_2$ that of the outer one. Call
 $I$ the front corner of the notch, where the edges of the two discs cross, and
 $G$ the point
 of the inner disc farthest from $C$; it lies on the line from $C$ through $U_1$,
-at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
+at the distance $|G - C| = \rho_1 + r$ from $C$, with $\rho_1 = |U_1 - C|$
 (Figure~\ref{fig:gappoints}).
 
 \begin{figure}[H]
@@ -2447,9 +2449,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
       \draw[red!75!black] (0.9,0.33) -- (1.3,-0.35)
         node[below, inner sep=1pt] {gaps};
       \draw (-0.9,-0.40) -- (-0.6,-0.85) node[below, inner sep=1pt]
-        {$\rho = |CI|$};
-      \draw (3.1,1.36) -- (3.0,0.7) node[below, inner sep=1pt]
-        {$\rho = |CG|$};
+        {$\rho = |I - C|$};
+      \draw (3.1,1.36) -- (2.85,0.7) node[below, inner sep=1pt]
+        {$\rho = |G - C|$};
       \draw[<->] (-1.5,-1.75) -- (-0.5,-1.75)
         node[midway, below] {\SI{1}{\centi\metre}};
       \node at (1,-2.35) {(b)};
@@ -2478,7 +2480,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   (Figure~\ref{fig:fslide}). A circle about $C$ crosses the two discs in two
   separate arcs with a gap in
   the front notch exactly when $G$ lies outside the outer disc, and then
-  for the radii $|CI| < \rho \le |CG|$. The point $G$ lies outside the
+  for the radii $|I - C| < \rho \le |G - C|$. The point $G$ lies outside the
   outer disc exactly when
   \[
     R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\ell_I},
@@ -2573,7 +2575,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 \begin{proof}
   Let $\Gamma$ be the circle of radius $\rho$ about $C$, and let $U_i$ be the
   centre of one of the two blades, at the distance
-  $\rho_i = |CU_i|$ from $C$ and at the polar angle $\psi_i$ about $C$.
+  $\rho_i = |U_i - C|$ from $C$ and at the polar angle $\psi_i$ about $C$.
   The point $X$ of $\Gamma$ at the polar angle $\psi$ is at the distance
   $|X - U_i|$ from $U_i$ given by the law of cosines in the triangle
   $CXU_i$,
@@ -2717,7 +2719,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
 
   The circle meets the inner disc when $\rho_1 - r \le \rho \le \rho_1 + r$,
   and the outer disc when $\rho_2 - r \le \rho \le \rho_2 + r$, with $\rho_2 =
-  |CU_2| > \rho_1$ (since $\rho_2^2 - \rho_1^2 = (R +
+  |U_2 - C| > \rho_1$ (since $\rho_2^2 - \rho_1^2 = (R +
   y_1)^2 - (R - y_1)^2 = 4Ry_1 > 0$): it meets both when
   $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
   closed discs, so it is convex, hence connected, and closed and bounded, that
@@ -2816,7 +2818,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   through $Q$. Just past $Q$ it is still in the overlap, and, the overlap being
   bounded, further on it leaves the overlap at a point $Q'$ of the edge. Since
   $Q'$ is past $Q$
-  on a half-line from $C$, $|CQ'| > |CQ|$: $Q$ is not the farthest point
+  on a half-line from $C$, $|Q' - C| > |Q - C|$: $Q$ is not the farthest point
   (Figure~\ref{fig:edgemax}).
 
 \begin{figure}[H]
@@ -2902,7 +2904,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     $\gamma$ between $U_1G$ and $U_1X_1$: $X_1$ and its mirror image $X_2$
     are at
     the same distance from $C$ (dashed circle about $C$). The right
-    triangle $U_1H_\perp X_1$ (red) has the sides $|U_1H_\perp| =
+    triangle $U_1H_\perp X_1$ (red) has the sides $|H_\perp - U_1| =
     r|\cos\gamma|$ and
     $|H_\perp X_1| = r\sin\gamma$. On an arc that
     does not contain $G$ (violet), the distance is largest at the end on
@@ -2913,26 +2915,28 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   \emph{Round a circle, the distance to $C$ only depends on the angle from
   the farthest point.} Take a point $X_1$ on the edge of the inner disc
   (Figure~\ref{fig:distcircle}), and let $\gamma \in [0, \pi]$ be the
-  angle at $U_1$ between $U_1G$ and $U_1X_1$; recall $|CU_1| = \rho_1$ and
-  $|U_1X_1| = r$. Let $H_\perp$ be the foot of the perpendicular from $X_1$ to
+  angle at $U_1$ between $U_1G$ and $U_1X_1$; recall $|U_1 - C| = \rho_1$ and
+  $|X_1 - U_1| = r$. Let $H_\perp$ be the foot of the perpendicular from $X_1$
+  to
   the
-  line $CG$. In the right triangle $U_1H_\perp X_1$, of hypotenuse $|U_1X_1| =
+  line $CG$. In the right triangle $U_1H_\perp X_1$, of hypotenuse $|X_1 - U_1|
+  =
   r$, the
   two other sides are
   \[
-    |U_1H_\perp| = r\,|\cos\gamma| , \qquad |H_\perp X_1| = r\sin\gamma
+    |H_\perp - U_1| = r\,|\cos\gamma| , \qquad |H_\perp X_1| = r\sin\gamma
   \]
   ($\sin\gamma \ge 0$ on $[0, \pi]$). Seen from $C$, $H_\perp$ is beyond $U_1$
   when $\gamma < \pi/2$, and between $C$ and $U_1$ when $\gamma > \pi/2$;
   in both cases
   \[
-    |CH_\perp| = \rho_1 + r\cos\gamma ,
+    |H_\perp - C| = \rho_1 + r\cos\gamma ,
   \]
   which is positive since $\rho_1 > r$. The triangle $CH_\perp X_1$ is
   right-angled
   at $H_\perp$, so by Pythagoras
   \begin{align*}
-    |CX_1|^2 &= |CH_\perp|^2 + |H_\perp X_1|^2
+    |X_1 - C|^2 &= |H_\perp - C|^2 + |H_\perp X_1|^2
             = (\rho_1 + r\cos\gamma)^2 + (r\sin\gamma)^2 \\
            &= \rho_1^2 + 2\rho_1 r\cos\gamma + r^2\cos^2\gamma
               + r^2\sin^2\gamma \\
@@ -2941,10 +2945,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
            &= \rho_1^2 + r^2 + 2\rho_1 r\cos\gamma .
   \end{align*}
   The only thing that varies with $X_1$ is $\cos\gamma$, and $\cos$
-  decreases on $[0, \pi]$, from $1$ to $-1$. So $|CX_1|$ is largest at $G$,
+  decreases on $[0, \pi]$, from $1$ to $-1$. So $|X_1 - C|$ is largest at $G$,
   where $\gamma = 0$:
   \[
-    |CG|^2 = \rho_1^2 + 2\rho_1 r + r^2 = (\rho_1 + r)^2 ,
+    |G - C|^2 = \rho_1^2 + 2\rho_1 r + r^2 = (\rho_1 + r)^2 ,
   \]
   it decreases as $X_1$ moves away from $G$, that is, as $\gamma$ grows,
   the same way on both sides (a point and its mirror image in the line
@@ -2952,12 +2956,12 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   $N_{\mathrm{in}}$ opposite $G$ (the
   point of Proposition~\ref{prop:hullarc}), where $\gamma = \pi$:
   \[
-    |CN_{\mathrm{in}}|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
+    |N_{\mathrm{in}} - C|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
   \]
   So on an arc of this circle, the distance to $C$ is largest at the point
   of the arc with the smallest $\gamma$, that is, the nearest to $G$: at
   $G$ itself if the arc contains $G$, and otherwise at the end of the arc
-  on the side of $G$. The formula for $|CX_1|^2$ is the one of the proof of
+  on the side of $G$. The formula for $|X_1 - C|^2$ is the one of the proof of
   Proposition~\ref{prop:hullarc}, with the angle now measured from $G$:
   the direction of $G$ from $U_1$ is $\alpha_1 + 180°$, so there
   $\cos(\alpha_1 - \varphi) = -\cos\gamma$. The same holds round the outer
@@ -2992,7 +2996,7 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
     \fill[blue!70!black] (0.385,-0.123) circle (0.06);
     \node[blue!70!black, below=2pt] at (0.385,-0.123) {$G$};
-    \node[right, font=\footnotesize] at (1.065,0.251) {$\rho_+ = |CG|$};
+    \node[right, font=\footnotesize] at (1.065,0.251) {$\rho_+ = |G - C|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(a) $G$ in the outer disc};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
@@ -3027,8 +3031,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
     \fill[blue!70!black] (0.965,0.537) circle (0.06);
     \node[blue!70!black, right=2pt] at (0.965,0.537) {$G$};
-    \node[left, font=\footnotesize] at (-0.404,-1.164) {$\rho_+ = |CI|$};
-    \node[above, font=\footnotesize] at (1.080,1.400) {$|CG|$};
+    \draw[thin] (-0.404,-1.164) -- (-0.8,-1.38) node[left,
+      font=\footnotesize] {$\rho_+ = |I - C|$};
+    \node[above right=-2pt, font=\footnotesize] at (1.080,1.400) {$|G - C|$};
     \node[font=\footnotesize] at (-0.4,-2.3) {(b) $G$ outside the outer disc};
   \end{tikzpicture}
   \caption{Finding $\rho_+$, the largest distance from $C$ to the overlap
@@ -3037,9 +3042,10 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     disc (blue) and one of the outer disc (orange), meeting at $I$ and
     $I'$; round the inner disc, the distance to $C$ is largest at $G$, on
     the line $CU_1$ (dotted). (a) Gentle turn: $G$ is on the blue arc, so
-    $\rho_+ = |CG|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the
+    $\rho_+ = |G - C|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the
     outer
-    disc, so $\rho_+ = |CI|$; the circles between $|CI|$ (dashed) and $|CG|$
+    disc, so $\rho_+ = |I - C|$; the circles between $|I - C|$ (dashed) and $|G
+    - C|$
     (dotted, red band) have a gap in the front notch.}
   \label{fig:findM}
 \end{figure}
@@ -3060,13 +3066,14 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   on the blue arc alone. Two cases:
   \begin{itemize}
     \item If $G$ is on the blue arc, that is, in the outer disc, then
-      $\rho_+ = |CG| = \rho_1 + r$: every circle with $\rho_- \le \rho \le
+      $\rho_+ = |G - C| = \rho_1 + r$: every circle with $\rho_- \le \rho \le
       \rho_1 + r$ meets the overlap, and no circle has a gap at the front.
     \item Otherwise $\rho_+$ is reached at a corner, and it is $I$, which is
       farther from $C$ than $I'$:
-      $|CI|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |CI'|^2$
+      $|I - C|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |I' - C|^2$
       (Figure~\ref{fig:corners}). Then
-      $\rho_+ = |CI| < |CG|$, and the circles with $|CI| < \rho \le |CG|$ have a
+      $\rho_+ = |I - C| < |G - C|$, and the circles with $|I - C| < \rho \le |G
+      - C|$ have a
       gap at the front.
   \end{itemize}
 
@@ -3090,9 +3097,9 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     \draw[black!50] (-2.5,0) -- (1.3,0);
     \draw (P) -- (C);
     \draw[thick, blue!70!black] (C) -- (I') node[pos=0.42, sloped,
-      below=2pt, font=\footnotesize] {$|CI'|$};
+      below=2pt, font=\footnotesize] {$|I' - C|$};
     \draw[thick, red!70!black] (C) -- (I) node[pos=0.24, sloped, above,
-      font=\footnotesize] {$|CI|$};
+      font=\footnotesize] {$|I - C|$};
     \draw (P) ++(0.18,0) -- ++(0,0.18) -- ++(-0.18,0);
     \fill (C) circle (0.05) node[above] {$C$};
     \fill (P) circle (0.04) node[below left=-1pt] {$P$};
@@ -3112,7 +3119,8 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
     the deck, at the
     distances $d - \ell_I$ and $d + \ell_I$ from $P$. The right triangles $PCI'$
     (blue) and $PCI$ (red), with the right angle at $P$, give
-    $|CI'|^2 = (d - \ell_I)^2 + R^2$ and $|CI|^2 = (d + \ell_I)^2 + R^2$: $I$
+    $|I' - C|^2 = (d - \ell_I)^2 + R^2$ and $|I - C|^2 = (d + \ell_I)^2 + R^2$:
+    $I$
     is the
     farther corner.}
   \label{fig:corners}
@@ -3312,11 +3320,11 @@ at the distance $|CG| = \rho_1 + r$ from $C$, with $\rho_1 = |CU_1|$
   gap. At full lock, $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \ell_I =
   \SI{\cnum{gds}}{\metre}$, and
   \[
-    |CI| = \sqrt{\cnum{gds}^2 + \cnum{flRfour}^2} = \sqrt{\cnum{gdssq} +
+    |I - C| = \sqrt{\cnum{gds}^2 + \cnum{flRfour}^2} = \sqrt{\cnum{gdssq} +
       \cnum{gRsq}} = \SI{\cnum{gCI}}{\metre},
   \]
   \[
-    |CG| = \rho_1 + r = \cnum{rhoone} + \cnum{mr} = \SI{\cnum{gCG}}{\metre}
+    |G - C| = \rho_1 + r = \cnum{rhoone} + \cnum{mr} = \SI{\cnum{gCG}}{\metre}
   \]
   (Example~\ref{ex:uncut}): only the circles in a band
   \SI{\cnum{gband}}{\milli\metre} wide have a gap. The longest gap, on the

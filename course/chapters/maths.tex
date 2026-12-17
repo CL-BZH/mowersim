@@ -258,7 +258,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 \end{proposition}
 
 \begin{proof}
-  (i) \emph{The open disc.} Let $Y \in B(Y_0, \rho)$, so that $|Y - Y_0| <
+  (i) \emph{The open disc} (Figure~\ref{fig:mopendisc}). Let $Y \in B(Y_0,
+  \rho)$, so that $|Y - Y_0| <
   \rho$, and let $\rho_1 = \rho - |Y - Y_0| > 0$. For $Z \in B(Y, \rho_1)$,
   that is $|Z - Y| < \rho_1$, the triangle inequality
   (Proposition~\ref{prop:mtriangle}) gives
@@ -268,6 +269,62 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   so $Z \in B(Y_0, \rho)$: $B(Y, \rho_1) \subset B(Y_0, \rho)$. Every
   point of $B(Y_0, \rho)$ is thus the centre of an open disc contained in
   it, and $B(Y_0, \rho)$ is open by Proposition~\ref{prop:mdiscs}~(ii).
+
+  \begin{figure}[H]
+    \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+      % (a) the open disc
+      \fill[green!15] (0,0) circle (1.6);
+      \draw[densely dashed, green!40!black] (0,0) circle (1.6);
+      \coordinate (Y0) at (0,0);
+      \coordinate (Y) at (0.9,0.3);
+      \coordinate (T) at ($(Y0)!1.6cm!(Y)$);
+      \fill[blue!20] (Y) circle (0.6513);
+      \draw[densely dashed, blue!70!black] (Y) circle (0.6513);
+      \draw (Y0) -- (Y);
+      \draw[blue!70!black] (Y) -- (T);
+      \fill (Y0) circle (0.03) node[left] {$Y_0$};
+      \fill[blue!70!black] (Y) circle (0.03);
+      \node[blue!70!black, below right=-1pt] at (Y) {$Y$};
+      \draw[thin] ($(Y0)!0.45!(Y)$) -- (0.15,-0.75)
+        node[below, font=\footnotesize] {$|Y - Y_0|$};
+      \node[blue!70!black, font=\footnotesize, above left=-2pt] at
+        ($(Y)!0.6!(T)$) {$\rho_1$};
+      \fill[violet] (0.7,0.75) circle (0.03) node[left] {$Z$};
+      \node[green!40!black] at (-0.75,0.85) {$B(Y_0, \rho)$};
+      \node[blue!70!black, font=\footnotesize] at (0.88,-0.55)
+        {$B(Y, \rho_1)$};
+      \node at (0,-1.95) {(a) the open disc};
+    \end{tikzpicture}\hfill
+    \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
+      % (b) the open half-plane {Z . e < c}, here the left of a vertical line
+      \fill[green!15] (-1.6,-1.6) rectangle (1.8,1.6);
+      \draw[densely dashed, green!40!black] (1.8,-1.6) -- (1.8,1.6)
+        node[above] {$Z \cdot \bm e = c$};
+      \draw[->, thick] (1.8,-1.2) -- (2.5,-1.2) node[right] {$\bm e$};
+      \coordinate (Y) at (0.5,0.3);
+      \fill[blue!20] (Y) circle (1.3);
+      \draw[densely dashed, blue!70!black] (Y) circle (1.3);
+      \draw[blue!70!black] (Y) -- (1.8,0.3);
+      \fill[blue!70!black] (Y) circle (0.03);
+      \node[blue!70!black, below left=-1pt] at (Y) {$Y$};
+      \node[blue!70!black, font=\footnotesize, above] at (1.15,0.3)
+        {$\rho_1$};
+      \fill[violet] (0.2,-0.5) circle (0.03) node[below=1pt] {$Z$};
+      \node[green!40!black, font=\footnotesize, anchor=south west] at
+        (-1.55,-1.55) {$Z \cdot \bm e < c$};
+      \node at (0.1,-1.95) {(b) the open half-plane};
+    \end{tikzpicture}
+    \caption{Proof of Proposition~\ref{prop:mclosed}~(i). (a) For a point $Y$
+      of the open disc $B(Y_0, \rho)$ (green), the disc $B(Y, \rho_1)$ of
+      radius $\rho_1 = \rho - |Y - Y_0|$ (blue) touches the circle of radius
+      $\rho$ from inside, so every point $Z$ of it is in $B(Y_0, \rho)$. (b)
+      For a point $Y$ of the open half-plane $Z \cdot \bm e < c$ (green), the
+      disc of radius $\rho_1 = c - Y \cdot \bm e$, the distance from $Y$ to
+      the line $Z \cdot \bm e = c$ (dashed), stays on the side of $Y$. The
+      dashed lines are not part of the open sets.}
+    \label{fig:mopendisc}
+  \end{figure}
+
 
   \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
   and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in

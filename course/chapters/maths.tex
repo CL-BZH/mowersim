@@ -243,31 +243,41 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 \end{proof}
 
 \begin{proposition}[unbreakable]{Open and closed sets of the book}{mclosed}
-  Let $\bm e$ be a unit vector and $c$ a number.
+  Let $Y_0$ be a point, $\rho > 0$, $\bm e$ a unit vector and $c$ a
+  number.
   \begin{enumerate}[label=(\roman*)]
-    \item Open discs and open half-planes $\{Z : Z \cdot \bm e < c\}$ are
-      open.
+    \item The open disc $B(Y_0, \rho)$ and the open half-plane $\{Z : Z
+      \cdot \bm e < c\}$ are open.
     \item The union of any family of open sets is open, and so is the
       intersection of finitely many. Hence the intersection of any family
       of closed sets is closed, and so is the union of finitely many.
-    \item Closed discs, closed half-planes $\{Z : Z \cdot \bm e \le c\}$,
-      lines and segments are closed; so are closed polygonal lines, which are
-      finite unions of segments.
+    \item The closed disc $\bar B(Y_0, \rho)$, the closed half-plane $\{Z :
+      Z \cdot \bm e \le c\}$, lines and segments are closed; so are closed
+      polygonal lines, which are finite unions of segments.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-  (i) Let $Y \in B(Y_0, \rho)$ and $\rho_1 = \rho - |Y - Y_0| > 0$. For $Z
-  \in B(Y, \rho_1)$, $|Z - Y_0| \le |Z - Y| + |Y - Y_0| < \rho_1 + |Y -
-  Y_0| = \rho$ by the triangle inequality: $B(Y, \rho_1) \subset B(Y_0,
-  \rho)$, and the disc is open by Proposition~\ref{prop:mdiscs}~(ii).
-  Let $Y \cdot \bm e < c$ and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
+  (i) \emph{The open disc.} Let $Y \in B(Y_0, \rho)$, so that $|Y - Y_0| <
+  \rho$, and let $\rho_1 = \rho - |Y - Y_0| > 0$. For $Z \in B(Y, \rho_1)$,
+  that is $|Z - Y| < \rho_1$, the triangle inequality
+  (Proposition~\ref{prop:mtriangle}) gives
+  \[
+    |Z - Y_0| \le |Z - Y| + |Y - Y_0| < \rho_1 + |Y - Y_0| = \rho ,
+  \]
+  so $Z \in B(Y_0, \rho)$: $B(Y, \rho_1) \subset B(Y_0, \rho)$. Every
+  point of $B(Y_0, \rho)$ is thus the centre of an open disc contained in
+  it, and $B(Y_0, \rho)$ is open by Proposition~\ref{prop:mdiscs}~(ii).
+
+  \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
+  and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
   B(Y, \rho_1)$, by the Cauchy--Schwarz inequality,
   \[
     Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
     + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
   \]
-  so the half-plane is open.
+  so $B(Y, \rho_1)$ lies in the half-plane, which is open by
+  Proposition~\ref{prop:mdiscs}~(ii).
 
   (ii) A point of a union of open sets lies in one of them, and an open disc
   about it lies in that set (Proposition~\ref{prop:mdiscs}~(ii)), so in the
@@ -279,10 +289,17 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   intersection is the union of the complements, and the complement of a
   union the intersection of the complements.
 
-  (iii) The complement of $\bar B(Y_0, \rho)$ is $\{Z : |Z - Y_0| >
-  \rho\}$. For $|Y - Y_0| > \rho$, let $\rho_1 = |Y - Y_0| - \rho$; for $Z
-  \in B(Y, \rho_1)$, $|Z - Y_0| \ge |Y - Y_0| - |Z - Y| > \rho$
-  (Proposition~\ref{prop:mtriangle}~(iii)), so the complement is open. The
+  (iii) \emph{The closed disc.} Its complement is $\{Z : |Z - Y_0| >
+  \rho\}$. Let $Y$ be a point with $|Y - Y_0| > \rho$, and $\rho_1 = |Y -
+  Y_0| - \rho > 0$. For $Z \in B(Y, \rho_1)$, that is $|Z - Y| < \rho_1$,
+  Proposition~\ref{prop:mtriangle}~(iii) gives $|Y - Y_0| - |Z - Y_0| \le
+  |Y - Z|$, so
+  \[
+    |Z - Y_0| \ge |Y - Y_0| - |Z - Y| > |Y - Y_0| - \rho_1 = \rho .
+  \]
+  So $B(Y, \rho_1)$ lies in the complement, which is open
+  (Proposition~\ref{prop:mdiscs}~(ii)), and $\bar B(Y_0, \rho)$ is closed
+  (Proposition~\ref{prop:mdiscs}~(iii)). The
   complement of a closed half-plane $\{Z \cdot \bm e \le c\}$ is the open
   half-plane $\{Z \cdot (-\bm e) < -c\}$. A line $\{Z : Z \cdot \bm e =
   c\}$ is the intersection of the closed half-planes $\{Z \cdot \bm e \le
@@ -290,10 +307,12 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   \ne A_1$, let $\bm u_0 = (A_1 - A_0)/|A_1 - A_0|$ and $\bm e$ a unit
   vector perpendicular to it. Since $(\bm u_0, \bm e)$ is an orthonormal
   basis, every point is $Z = A_0 + ((Z - A_0) \cdot \bm u_0)\,\bm u_0 + ((Z
-  - A_0) \cdot \bm e)\,\bm e$, and $Z \in [A_0, A_1]$ exactly when $(Z -
-  A_0) \cdot \bm e = 0$ and $0 \le (Z - A_0) \cdot \bm u_0 \le |A_1 -
-  A_0|$: the segment is the intersection of a line and two closed
-  half-planes. All these sets are closed by (ii).
+  - A_0) \cdot \bm e)\,\bm e$. The points of the segment are $(1 - t)A_0 + tA_1
+  = A_0 + t\,|A_1 - A_0|\,
+  \bm u_0$, $t \in [0, 1]$, so $Z \in [A_0, A_1]$ exactly when $(Z - A_0)
+  \cdot \bm e = 0$ and $0 \le (Z - A_0) \cdot \bm u_0 \le |A_1 - A_0|$: the
+  segment is the intersection of a line and two closed half-planes. All these
+  sets are closed by (ii).
 \end{proof}
 
 \section{Convex sets and convex functions}
@@ -329,7 +348,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 \end{proposition}
 
 \begin{proof}
-  (i) Let $X, Y \in B(Y_0, \rho)$ and $t \in [0, 1]$. By the triangle
+  (i) Let $B(Y_0, \rho)$ be an open disc, $X, Y \in B(Y_0, \rho)$ and $t \in
+  [0, 1]$. By the triangle
   inequality,
   \[
     \bigl|(1 - t)X + tY - Y_0\bigr| = \bigl|(1 - t)(X - Y_0) + t(Y -
@@ -510,8 +530,9 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 
 \begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
   \begin{enumerate}[label=(\roman*)]
-    \item For a point $Y_0$, a unit vector $\bm e$ and a non-empty set
-      $\mathcal A$, the functions $X \mapsto |X - Y_0|$, $X \mapsto X \cdot
+    \item For a point $Y_0$, a number $\rho > 0$, a unit vector $\bm e$ and a
+    non-empty set $\mathcal A$, the functions $X \mapsto |X - Y_0|$, $X \mapsto
+    X \cdot
       \bm e$ and $X \mapsto \operatorname{dist}(X, \mathcal A)$ are
       Lipschitz with constant $1$.
     \item Sums, products and composites of continuous functions are
@@ -645,8 +666,8 @@ boundary}{mmissboundary}
     \item Every connected subset of $\R^2 \setminus \mathcal F$ lies in a
       single component of $\R^2 \setminus \mathcal F$.
     \item Every component of $\R^2 \setminus \mathcal F$ is open.
-    \item The outside $\{Z : |Z - Y_0| > \rho\}$ of a closed disc is
-      connected.
+    \item For a point $Y_0$ and $\rho > 0$, the outside $\{Z : |Z - Y_0| >
+    \rho\}$ of the closed disc $\bar B(Y_0, \rho)$ is connected.
   \end{enumerate}
 \end{proposition}
 
@@ -790,15 +811,16 @@ B(Y_0, \rho)$. Hence $\overline P$ is compact.
     % a point of P0 and a point of P1, with discs
     \draw[dashed, red!70!black] (3.9,0) circle (0.45);
     \fill[red!70!black] (3.9,0) circle (0.05);
-    \node[red!70!black, below=4pt] at (3.9,-0.45) {$Y_0$};
+    \node[red!70!black, below=4pt] at (3.9,-0.45) {$Y_{\mathrm b}$};
     \draw[dashed, red!70!black] (3,1.4) circle (0.35);
     \fill[red!70!black] (3,1.4) circle (0.05);
     \draw[thin, red!70!black] (3.05,1.45) -- (3.9,2.1)
-      node[right] {$Y_1$};
+      node[right] {$Y_{\mathrm h}$};
   \end{tikzpicture}
   \caption{A lawn $\Omega$ (green) with one hole, whose closure
-    $\overline{P_1}$ is hatched. Every disc about a point $Y_0$ of the
-    border $\partial P_0$, or about a point $Y_1$ of the edges $\partial P_1$
+    $\overline{P_1}$ is hatched. Every disc about a point $Y_{\mathrm b}$ of
+    the border $\partial P_0$, or about a point $Y_{\mathrm h}$ of the edges
+    $\partial P_1$
     of the hole (dashed red),
     meets the lawn and its complement: these points are on the boundary of
     $\Omega$.}

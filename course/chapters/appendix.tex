@@ -15,6 +15,9 @@
   \bottomrule
   \endlastfoot
   $\Omega$, $A$ & the lawn and its (exact) area & Chapter~\ref{ch:lawn} \\
+    $\partial\mathcal A$, $\overline{\mathcal A}$ & boundary and closure; for a
+    polygon, its edges $\partial P$ and $\overline P = P \cup \partial P$ &
+    Definition~\ref{def:mboundary} \\
   $A_s$ & signed area of a polygon & Proposition~\ref{prop:shoelace} \\
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
   $A_{\mathrm{raster}}$ & area of the lawn measured on the raster &
@@ -166,6 +169,7 @@ python -m mowersim plan lawns/garden.json --smooth --follow 0.02 \
 python -m pytest                              # the tests
 python tools/course_figures.py                # redraw the figures
 python tools/check_numbers.py                 # and check the numbers
+cd course && latexmk -pdf main.tex            # build this book
 \end{verbatim}
 
 The dimensions and speeds of the mower are in \code{mower.json}; to use
@@ -202,9 +206,3 @@ machine, measure:
     that time.
 \end{description}
 
-\section{Building this document}
-
-\begin{verbatim}
-cd course
-latexmk -pdf main.tex
-\end{verbatim}

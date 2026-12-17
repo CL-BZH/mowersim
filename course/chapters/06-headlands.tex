@@ -3,7 +3,7 @@
 
 The experiment of Chapter~\ref{ch:measuring} showed the problem every mowing
 pattern must solve first: parallel passes need room to turn at their ends,
-and that room, a band along the border called the \emph{headland}, must
+and that room, a band along the boundary called the \emph{headland}, must
 itself be mowed. This chapter builds the headland passes: closed paths that
 follow the border of the lawn, and of each hole, at a fixed distance, and
 that the mower can drive without leaving the lawn.
@@ -61,7 +61,7 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
   \end{tikzpicture}
   \caption{(a) The distance from $Y$ to the outside is at least $\zeta$, and the
     open disc of radius $\zeta$ about $Y$ (dashed) lies in $\Omega$. (b) The
-    distance is less than $\zeta$: the disc reaches beyond the border, and a
+    distance is less than $\zeta$: the disc reaches beyond the boundary, and a
     point $Z$ of the disc is outside $\Omega$.}
   \label{fig:offsetdisc}
 \end{figure}
@@ -114,9 +114,9 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
 
 When $\Omega$ is a polygon with holes, the distance from a point of
 $\Omega$ to the outside is its distance to the nearest edge or corner of the
-border. Near the middle of an edge it is the distance to the line of that
+boundary. Near the middle of an edge it is the distance to the line of that
 edge, so the points at the distance $\zeta$ form a segment parallel to the edge;
-near a reflex corner (where the border juts into the lawn) it is the
+near a reflex corner (where the boundary juts into the lawn) it is the
 distance to the corner itself, so they form an arc of radius $\zeta$ around
 it. $\Omega_\zeta$ is therefore bounded by segments parallel to the edges of
 $\Omega$ at the distance $\zeta$, joined by arcs of radius $\zeta$ around the
@@ -317,10 +317,10 @@ walked with the lawn on its left: counter-clockwise along the border,
 clockwise around a hole. What remains is to choose $\zeta_1$, and to turn these
 curves into paths the mower can drive.
 
-\section{How close to the border?}
+\section{How close to the boundary?}
 \label{sec:border}
 
-Driving straight along the border, the middle of the rear axle must stay at
+Driving straight along the boundary, the middle of the rear axle must stay at
 least $b_{\max} + m$ from it, where $m$ is a safety margin and $b_{\max}$ the
 half-width of the mower: the largest $|b|$ over the points $(a, b)$ of its
 outline, in the mower frame. For the default mower the widest part is the
@@ -346,7 +346,7 @@ turn, the mower needs more room.
 \end{definition}
 
 The swing-out matters when the mower ends a turn parallel to a line on its
-right that it must not cross, such as the border: a point ahead of the rear
+right that it must not cross, such as the boundary: a point ahead of the rear
 axle crosses that line during the turn, by up to its excess over
 $R + b_{\max}$. The next proposition says by how much and when.
 
@@ -490,7 +490,7 @@ $R + b_{\max}$. The next proposition says by how much and when.
   needs much more. The same effect appears when the mower steers back onto a
   line parallel to a wall: during the last arc its nose leads, and sticks
   out by up to $e$ of that arc. This is why the outermost headland pass
-  cannot simply run at $b_{\max} + m$ from the border.
+  cannot simply run at $b_{\max} + m$ from the boundary.
 \end{inwords}
 
 The code therefore uses a first clearance
@@ -498,12 +498,12 @@ The code therefore uses a first clearance
   \zeta_1 = b_{\max} + m + \varepsilon,
 \]
 with an extra slack $\varepsilon \ge 0$. A larger slack moves the first
-ring away from the border, which costs some grass and saves some; the code
+ring away from the boundary, which costs some grass and saves some; the code
 counts each effect as an area left uncut:
 \begin{description}
   \item[The slack itself.]
     \leavevmode\\
-    The strip out of reach along the border is wider by $\varepsilon$, an
+    The strip out of reach along the boundary is wider by $\varepsilon$, an
     area of about $\varepsilon\,\ell_\partial$, where $\ell_\partial$ is the
     total length of the border and of the holes.
   \item[Breaks.]
@@ -533,10 +533,12 @@ $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
 L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
 sharp tip, rather than a slack of \SI{0.5}{\metre} all along its
 \SI{\cnum{gardenperimeter}}{\metre} of border and holes. Along a straight
-border, a strip of width $\zeta_1 - w/2$
+stretch of the
+boundary, a strip of width $\zeta_1 - w/2$
 (\SI{\cnum{conestrip}}{\metre} here) is out
 of reach of the blades: on a real lawn, the job of a string trimmer
-(Figure~\ref{fig:clearance}). Along a curved border the strip is wider,
+(Figure~\ref{fig:clearance}). Along a curved stretch of the boundary the strip
+is wider,
 because the arcs that follow the curve are pushed away from it (next
 section).
 
@@ -563,7 +565,7 @@ section).
     % the box enlarged on the right
     \draw[black!60] (-0.01,1.0) rectangle (0.12,1.75);
     \draw[black!60] (0.12,1.375) -- (1.19,1.375);
-    % the first 12 cm, enlarged 4 times across the border
+    % the first 12 cm, enlarged 4 times across the boundary
     \begin{scope}[shift={(1.25,0)}, xscale=4]
       \fill[pattern=north east lines, pattern color=black!40] (-0.015,0)
         rectangle (0,2.2);
@@ -580,22 +582,24 @@ section).
     \end{scope}
   \end{tikzpicture}
   \caption{Cross-section of the first headland pass, at right angles to the
-    border (to scale, in the direction across the border only). The middle of
+    boundary (to scale, in the direction across the boundary only). The middle
+    of
     the rear axle runs at $\zeta_1 = b_{\max} + m + \varepsilon$ from the
-    border,
+    boundary,
     so that the side of the mower stays $m + \varepsilon$ from it. The
     blades cut a band of width $w$ centred on the pass; the strip of width
-    $\zeta_1 - w/2$ next to the border (red) is out of their reach. Right: the
-    first \SI{12}{\centi\metre} next to the border (the small box) enlarged
-    4 times across the border, with the margin $m$ and the slack
-    $\varepsilon$ between the border and the side of the mower.}
+    $\zeta_1 - w/2$ next to the boundary (red) is out of their reach. Right: the
+    first \SI{12}{\centi\metre} next to the boundary (the small box) enlarged
+    4 times across the boundary, with the margin $m$ and the slack
+    $\varepsilon$ between the boundary and the side of the mower.}
   \label{fig:clearance}
 \end{figure}
 
-\section{Following a curved border}
+\section{Following a curved boundary}
 
-A curved border is a polygon with many vertices, each turning by a few
-degrees. The mower cannot follow the sharp angles of the polygon, but it can
+A curved border is the boundary of a polygon with many vertices, each turning
+by a few degrees. The mower cannot follow the sharp angles of that line, but it
+can
 follow circular arcs tangent to its edges.
 
 \begin{proposition}[unbreakable]{Fillet}{fillet}
@@ -701,10 +705,10 @@ $\rho_{\max}$: on a finely sampled curve, consecutive arcs then meet and
 reproduce the curve. A vertex is a \emph{bend}, followed by its arc, if it
 turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
 \emph{corner}. The rings are walked with the lawn on their left, so the
-border is on the right of the mower. On a bend that turns left, the mower
+boundary is on the right of the mower. On a bend that turns left, the mower
 drives an arc of radius $\rho_{\max}$ about a centre on its left, and its
 outline reaches $e(\rho_{\max})$ farther from that centre than its right
-side does (Definition~\ref{def:swingout}): towards the border. Such a bend
+side does (Definition~\ref{def:swingout}): towards the boundary. Such a bend
 needs the clearance $b_{\max} + m + e(\rho_{\max})$, plus
 \SI{5}{\centi\metre} of tolerance, because the arcs of neighbouring
 vertices interact. The $k$-th ring has the clearance $\zeta_k = b_{\max} + m +
@@ -838,9 +842,9 @@ sticks out by $a_{\mathrm{turn}}$ beyond the rear axle at the end of the pass
 Section~\ref{sec:nextpass}, including the front of the mower and the
 shift of $2d$ between the ends of two passes explained in
 Section~\ref{sec:shift}), so a pass
-must end with its rear axle at $a_{\mathrm{turn}} + m$ from the border.
+must end with its rear axle at $a_{\mathrm{turn}} + m$ from the boundary.
 Its blades cut up to $d + r$ ahead of the rear axle (on the axes of the two
-blades), so the strip between the front of the blades and the border, of
+blades), so the strip between the front of the blades and the boundary, of
 depth $a_{\mathrm{turn}} + m - (d + r)$, is not cut by the main passes: the
 headland must cut it. (Between and beside the blade axes the cut front is the
 edge of
@@ -848,12 +852,13 @@ the blade circles, closer to the axle: $d + \sqrt{r^2 - y_1^2} =
 \SI{\cnum{dfmid}}{\metre}$ ahead of it on the middle line for the default mower.
 The small cusps left there between the circles are cut, if at all, by the
 forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
-- 1)\lambda + w/2$ from the border.
+- 1)\lambda + w/2$ from the boundary.
 
 \begin{proposition}{Number of headland passes}{headlandcount}
-  Along a straight border perpendicular to the main passes, the cut of the
+  Along a straight stretch of the boundary perpendicular to the main passes,
+  the cut of the
   headland passes reaches the front of the blades at the end of the main
-  passes, $a_{\mathrm{turn}} + m - (d + r)$ from the border, if
+  passes, $a_{\mathrm{turn}} + m - (d + r)$ from the boundary, if
   their number $n$ satisfies
   \[
     \zeta_1 + (n - 1)\,\lambda + \frac w2 \;\ge\; a_{\mathrm{turn}} + m - (d +
@@ -871,7 +876,7 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
   The headland passes cut bands side by side: the $k$-th pass, at the
   clearance $\zeta_1 + (k - 1)\lambda$, cuts up to $\zeta_1 + (k - 1)\lambda +
   w/2$
-  from the border, so the innermost of $n$ passes reaches $\zeta_1 + (n -
+  from the boundary, so the innermost of $n$ passes reaches $\zeta_1 + (n -
   1)\lambda + w/2$, which gives the inequality. Writing $\Delta_h =
   a_{\mathrm{turn}} + m - (d + r) - \zeta_1 - w/2$, it reads $n - 1 \ge
   \Delta_h/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
@@ -901,7 +906,7 @@ stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
     \draw[densely dotted] (\cnum{hpdeckback},0) -- (\cnum{hpdeckback},0.9)
     (\cnum{hpstop},0) -- (\cnum{hpstop},0.9)
       (\cnum{hpreach},1.0) -- (\cnum{hpreach},1.6);
-    % the mower at the end of a main pass, heading towards the border
+    % the mower at the end of a main pass, heading towards the boundary
     \draw[->, very thick, blue!70!black] (3.2,0.2) -- (\cnum{hpstop},0.2);
     \fill[blue!70!black] (\cnum{hpstop},0.2) circle (0.03);
     \node[blue!70!black, above left=-1pt] at (\cnum{hpstop},0.2) {$P$};
@@ -913,8 +918,8 @@ stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
       node[midway, above] {$\zeta_1 + (n - 1)\lambda + w/2$};
   \end{tikzpicture}
   \caption{How many headland passes, in a cross-section at right angles to
-    the border (to scale for the default mower). A main pass ends with the
-    rear axle at $a_{\mathrm{turn}} + m$ from the border, and its blades cut
+    the boundary (to scale for the default mower). A main pass ends with the
+    rear axle at $a_{\mathrm{turn}} + m$ from the boundary, and its blades cut
     up to $d + r$ ahead of it on their axes. The headland rings must cut at
     least that
     far: two rings reach $\zeta_1 + \lambda + w/2 =
@@ -935,7 +940,7 @@ stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
   \]
 \end{example}
 
-Where the border is oblique, the turn needs more room, and
+Where the boundary is oblique, the turn needs more room, and
 Chapter~\ref{ch:swaths} shortens
 the passes until every turn is collision-free.
 
@@ -951,7 +956,7 @@ Figure~\ref{fig:headlands}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/headlands}
+  \includegraphics[width=0.7\textwidth]{figures/headlands}
   \caption{Two headland passes on the three example lawns (left: the path of
     the rear axle, blue forward, red reverse, grey with the blades
     off; right: the grass cut, green once, orange twice or more, red not yet).

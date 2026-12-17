@@ -626,8 +626,8 @@ between two points; for lawns this is not a limitation, since a tree trunk
 or a post is much larger than \SI{\cnum{hcm}}{\centi\metre}. A real robot also
 needs
 a safety margin for its localisation error: the planner keeps the mower a
-margin $m$ away from the border (Section~\ref{sec:border}), and
-Section~\ref{sec:errors} measures how close to the border the mower
+margin $m$ away from the boundary (Section~\ref{sec:border}), and
+Section~\ref{sec:errors} measures how close to the boundary the mower
 comes for several sizes of the localisation error, which tells how large
 $m$ must be.
 
@@ -1013,7 +1013,7 @@ engagements that cut nothing new.
   $K$ is over grass it has already covered).
   It is a guaranteed minimum, not a target: no
   real path reaches it, because the turns at the ends of the passes overlap
-  and the border needs extra care. The efficiency says how much of the
+  and the boundary needs extra care. The efficiency says how much of the
   mowing distance did useful work.
 \end{inwords}
 
@@ -1132,8 +1132,8 @@ passes
 overlap.
 
 This is the problem every real mowing pattern solves first: the mower needs a
-\emph{headland}, a band along the border where it can turn, and the headland
-itself must be mowed, by passes that follow the border. Designing the
+\emph{headland}, a band along the boundary where it can turn, and the headland
+itself must be mowed, by passes that follow the boundary. Designing the
 headland passes, choosing the direction of the main passes and joining
 everything with feasible turns is the subject of the next two chapters.
 

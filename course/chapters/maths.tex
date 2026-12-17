@@ -27,12 +27,13 @@ mix points and vectors:
 \end{itemize} The letters of this appendix are local to it:
 $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
-interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
+interval of $\R$, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors and $\bm e$ a
+unit vector.
 
 \section{Distances}
 \label{sec:mdist}
 
-\begin{definition}{Norm, distance, discs}{mnorm}
+\begin{definition}[unbreakable]{Norm, distance, discs}{mnorm}
   For vectors $\bm v = (v_1, v_2)$ and $\bm w = (w_1, w_2)$, the
   \emph{dot product} is $\bm v \cdot \bm w = v_1 w_1 + v_2 w_2$ and the
   \emph{norm} is $|\bm v| = \sqrt{\bm v \cdot \bm v}$. The
@@ -46,7 +47,7 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
   A set of points is \emph{bounded} if it lies in some disc.
 \end{definition}
 
-\begin{proposition}{Cauchy--Schwarz and triangle inequalities}{mtriangle}
+\begin{proposition}[unbreakable]{Cauchy--Schwarz and triangle inequalities}{mtriangle}
   For all vectors $\bm v$, $\bm w$ and all points $X$, $Y$, $Z$:
   \begin{enumerate}[label=(\roman*)]
     \item $|\bm v \cdot \bm w| \le |\bm v|\,|\bm w|$ (Cauchy--Schwarz);
@@ -81,7 +82,7 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
   has its absolute value at most $|X - Y|$.
 \end{proof}
 
-\begin{definition}{Infimum, distance to a set}{minf}
+\begin{definition}[unbreakable]{Infimum, distance to a set}{minf}
   A \emph{lower bound} of a set $\mathcal T$ of real numbers is a number $m$
   with $m \le s$ for every $s \in \mathcal T$. Every non-empty set of real
   numbers that has a lower bound has a greatest lower bound, its
@@ -100,7 +101,7 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
   distances~\cite[Definition~2.2.1]{osearcoid2007metric}.
 \end{definition}
 
-\begin{proposition}{Approaching an infimum}{mapprox}
+\begin{proposition}[unbreakable]{Approaching an infimum}{mapprox}
   For every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
   \mathcal T + \varepsilon$. In particular, $\operatorname{dist}(Y,
   \mathcal A) = 0$ if and only if every open disc of centre $Y$ contains a
@@ -133,7 +134,7 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
 \section{Boundary, open and closed sets}
 \label{sec:mopen}
 
-\begin{definition}{Boundary, interior, closure, open and closed
+\begin{definition}[unbreakable]{Boundary, interior, closure, open and closed
   sets}{mboundary}
   Let $\mathcal A$ be a set of points, neither empty nor the whole plane. A
   point $Y$ is a \emph{boundary point} of $\mathcal A$ if
@@ -143,8 +144,8 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
   \]
   The \emph{boundary} $\partial\mathcal A$ is the set of the boundary
   points, the \emph{interior} is $\mathcal A^\circ = \mathcal A \setminus
-  \partial\mathcal A$ and the \emph{closure} is $\operatorname{cl}\mathcal
-  A = \mathcal A \cup \partial\mathcal A$. The set $\mathcal A$ is
+  \partial\mathcal A$ and the \emph{closure} is $\overline{\mathcal A} =
+  \mathcal A \cup \partial\mathcal A$. The set $\mathcal A$ is
   \emph{open} if $\mathcal A \cap \partial\mathcal A = \emptyset$, and
   \emph{closed} if $\partial\mathcal A \subset
   \mathcal A$~\cite[Definitions~3.1.1, 3.6.1 and
@@ -154,10 +155,6 @@ interval of $\R$, $\bm v$, $\bm w$ vectors and $\bm e$ a unit vector.
 
 The definition is symmetric in $\mathcal A$ and its complement, so
 $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
-Chapter~\ref{ch:lawn} writes $\operatorname{int}(P)$ for the region inside a
-polygon $P$ and $\overline P$ for that region with $P$; these are not the
-interior and the closure of the curve $P$ (Theorem~\ref{thm:mjordan} relates
-them).
 
 \begin{figure}[H]
   \centering
@@ -201,7 +198,7 @@ them).
   \label{fig:mboundary}
 \end{figure}
 
-\begin{proposition}{Discs and the boundary}{mdiscs}
+\begin{proposition}[unbreakable]{Discs and the boundary}{mdiscs}
   Let $\mathcal A$ be a set of points and $Y$ a point.
   \begin{enumerate}[label=(\roman*)]
     \item $Y \in \partial\mathcal A$ if and only if every open disc of
@@ -244,7 +241,7 @@ them).
   \notin B(Y, \rho)$.
 \end{proof}
 
-\begin{proposition}{Open and closed sets of the book}{mclosed}
+\begin{proposition}[unbreakable]{Open and closed sets of the book}{mclosed}
   Let $\bm e$ be a unit vector and $c$ a number.
   \begin{enumerate}[label=(\roman*)]
     \item Open discs and open half-planes $\{Z : Z \cdot \bm e < c\}$ are
@@ -253,8 +250,8 @@ them).
       intersection of finitely many. Hence the intersection of any family
       of closed sets is closed, and so is the union of finitely many.
     \item Closed discs, closed half-planes $\{Z : Z \cdot \bm e \le c\}$,
-      lines and segments are closed; so are polygons, which are finite
-      unions of segments.
+      lines and segments are closed; so are closed polygonal lines, which are
+      finite unions of segments.
   \end{enumerate}
 \end{proposition}
 
@@ -301,7 +298,7 @@ them).
 \section{Convex sets and convex functions}
 \label{sec:mconvex}
 
-\begin{definition}{Convex set, convex hull}{mconvex}
+\begin{definition}[unbreakable]{Convex set, convex hull}{mconvex}
   A set $\mathcal A$ is \emph{convex} if it contains the segment between any
   two of its points: $(1 - t)X + tY \in \mathcal A$ for all $X, Y \in
   \mathcal A$ and $t \in [0, 1]$. A \emph{convex combination} of points
@@ -313,7 +310,7 @@ them).
   convex subset of $\R$.
 \end{definition}
 
-\begin{proposition}{Convex sets}{mconvexsets}
+\begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
   \begin{enumerate}[label=(\roman*)]
     \item Discs (open or closed), half-planes, lines and segments are
       convex, and so is any intersection of convex sets. In particular
@@ -446,7 +443,7 @@ them).
   \label{fig:mconvex}
 \end{figure}
 
-\begin{definition}{Convex and concave functions}{mconvexfn}
+\begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
   $f\bigl((1 - t)u_1 + tu_2\bigr) \le (1 - t)f(u_1) + tf(u_2)$ for all
   $u_1, u_2 \in \mathcal J$ and $t \in [0, 1]$: its graph lies below each
@@ -483,7 +480,7 @@ them).
   \end{minipage}
 \end{figure}
 
-\begin{proposition}{Convex functions on a segment}{mconvexfn}
+\begin{proposition}[unbreakable]{Convex functions on a segment}{mconvexfn}
   If $f$ is convex on $[a, b]$, then $f(u) \le \max(f(a), f(b))$ for every
   $u \in [a, b]$. If $f$ is concave, $f(u) \ge \min(f(a), f(b))$.
 \end{proposition}
@@ -498,7 +495,7 @@ them).
 \section{Continuity and connectedness}
 \label{sec:mconnected}
 
-\begin{definition}{Continuity, path}{mcontinuous}
+\begin{definition}[unbreakable]{Continuity, path}{mcontinuous}
   Let $\mathcal A$ be a subset of $\R$ or of $\R^2$. A function $f$ from
   $\mathcal A$ to $\R$ or to $\R^2$ is \emph{continuous at} $X \in \mathcal
   A$ if for every $\varepsilon > 0$ there is $\delta > 0$ such that $|f(Y)
@@ -510,7 +507,7 @@ them).
   $\R^2$; it \emph{joins} its values at the ends of the interval.
 \end{definition}
 
-\begin{proposition}{Continuous functions of the book}{mcontfns}
+\begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
   \begin{enumerate}[label=(\roman*)]
     \item For a point $Y_0$, a unit vector $\bm e$ and a non-empty set
       $\mathcal A$, the functions $X \mapsto |X - Y_0|$, $X \mapsto X \cdot
@@ -548,7 +545,7 @@ them).
   coordinates are~\cite[Theorem~8.8.2]{osearcoid2007metric}.
 \end{proof}
 
-\begin{definition}{Connected set, component}{mconnected}
+\begin{definition}[unbreakable]{Connected set, component}{mconnected}
   A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
   $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a boundary
   point in $\mathcal A$ relative to $\mathcal A$: a point $Y \in \mathcal A$
@@ -565,7 +562,7 @@ them).
   sets that are open in $\mathcal A$.)
 \end{definition}
 
-\begin{theorem}{Connected sets}{mconnected}
+\begin{theorem}[unbreakable]{Connected sets}{mconnected}
   \begin{enumerate}[label=(\roman*)]
     \item A non-empty subset of $\R$ is connected if and only if it is an
       interval.
@@ -591,7 +588,7 @@ them).
   t)X + tY$ joins two points of a convex set inside it.
 \end{proof}
 
-\begin{proposition}{A connected set that misses the boundary}{mmissboundary}
+\begin{proposition}[unbreakable]{A connected set that misses the boundary}{mmissboundary}
   Let $\mathcal A$ be a set of points and $\mathcal C$ a connected set that
   contains no point of $\partial\mathcal A$. Then $\mathcal C$ lies
   entirely in $\mathcal A$ or entirely outside $\mathcal A$
@@ -640,7 +637,7 @@ them).
   \end{minipage}
 \end{figure}
 
-\begin{proposition}{Outside a closed set}{mcomponents}
+\begin{proposition}[unbreakable]{Outside a closed set}{mcomponents}
   Let $\mathcal F$ be a closed set.
   \begin{enumerate}[label=(\roman*)]
     \item Every connected subset of $\R^2 \setminus \mathcal F$ lies in a
@@ -689,18 +686,19 @@ them).
 \section{Compact sets}
 \label{sec:mcompact}
 
-\begin{definition}{Compact set}{mcompact}
+\begin{definition}[unbreakable]{Compact set}{mcompact}
   A subset of $\R$ or of $\R^2$ is \emph{compact} if it is closed and
   bounded. (In a general metric space compactness is defined by open
   covers; in $\R$ and $\R^2$ the two definitions agree, by the Heine--Borel
   theorem~\cite[Example~7.13.2 and Theorem~12.6.1]{osearcoid2007metric}.)
 \end{definition}
 
-Segments, closed discs, polygons, and finite unions of them are compact
+Segments, closed discs, closed polygonal lines, and finite unions of them are
+compact
 (Proposition~\ref{prop:mclosed}); so is the intersection of a compact set
 with a closed set, since it is closed and lies in the same disc.
 
-\begin{theorem}{Extreme values}{mextreme}
+\begin{theorem}[unbreakable]{Extreme values}{mextreme}
   A continuous real function $f$ on a non-empty compact set $\mathcal A$
   reaches a smallest and a largest value: there are $X_-, X_+ \in \mathcal
   A$ with $f(X_-) \le f(X) \le f(X_+)$ for every $X \in \mathcal A$.
@@ -712,7 +710,7 @@ with a closed set, since it is closed and lies in the same disc.
   Definition~\ref{def:mcompact}.
 \end{proof}
 
-\begin{proposition}{Values on a compact connected set}{mcompactconnected}
+\begin{proposition}[unbreakable]{Values on a compact connected set}{mcompactconnected}
   If $\mathcal A$ is non-empty, compact and connected, and $f$ is a
   continuous real function on $\mathcal A$, the values of $f$ on $\mathcal
   A$ are exactly the numbers of the interval $[f(X_-), f(X_+)]$.
@@ -728,44 +726,45 @@ with a closed set, since it is closed and lies in the same disc.
 \section{Simple closed curves and lawns}
 \label{sec:mjordan}
 
-A \emph{simple closed curve} is the image of a path $Y(\tau)$, $\tau \in
-[0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0 \le \tau_1
-< \tau_2 < 1$: a closed path that does not cross itself. A simple polygon,
-whose edges meet only at their shared ends, is one.
+A \emph{simple closed curve} $\Gamma$ is the image of a path $Y(\tau)$,
+$\tau \in [0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0
+\le \tau_1 < \tau_2 < 1$: a closed path that does not cross itself. A
+simple closed polygonal line (Definition~\ref{def:polygon}), whose edges
+meet only at their shared ends, is one.
 
-\begin{theorem}{Jordan curve theorem}{mjordan}
-  Let $P$ be a simple closed curve. Then $\R^2 \setminus P$ has exactly two
-  components: a bounded one, the \emph{inside} $\operatorname{int}(P)$, and
-  an unbounded one, the \emph{outside}. The curve is the boundary of each of
-  them: $\partial \operatorname{int}(P) = P$, and $P$ is also the boundary
-  of the outside.
+\begin{theorem}[unbreakable]{Jordan curve theorem}{mjordan}
+  Let $\Gamma$ be a simple closed curve. Then $\R^2 \setminus \Gamma$ has
+  exactly two components: a bounded one, the \emph{inside}, and an
+  unbounded one, the \emph{outside}. The curve is the boundary of each of
+  them.
 \end{theorem}
 
 \begin{proof}
   Veblen~\cite{veblen1905theory} gave the first proof accepted as rigorous;
-  for polygons, which are the curves of this book, Courant and
+  for closed polygonal lines, which are the curves of this book, Courant and
   Robbins~\cite{courant1996what} give an elementary one (see also the aside
   of Section~\ref{sec:inside}).
 \end{proof}
 
-For a simple polygon $P$, which is closed (Proposition~\ref{prop:mclosed}),
-the inside and the outside are open (Proposition~\ref{prop:mcomponents}).
-The closed region $\overline P = \operatorname{int}(P) \cup P$ of
-Chapter~\ref{ch:lawn} is the closure of $\operatorname{int}(P)$, since $P =
-\partial\operatorname{int}(P)$. It is the complement of the outside, which
-is open, so it is closed (Proposition~\ref{prop:mdiscs}~(iii)). It is also
-bounded: $P$ lies in some closed disc $\bar B(Y_0, \rho)$, whose outside is
-connected (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $P$,
-so it lies in one component of $\R^2 \setminus P$, which is unbounded,
-hence the outside of $P$; so $\overline P \subset \bar B(Y_0, \rho)$. Hence
-$\overline P$ is compact.
+For a simple polygon $P$ (Definition~\ref{def:polygon}), the curve is the
+line $\partial P$ and the inside is $P$. The line $\partial P$ is closed
+(Proposition~\ref{prop:mclosed}), so $P$ and the outside are open
+(Proposition~\ref{prop:mcomponents}). The closure $\overline P = P \cup
+\partial P$ is the complement of the outside, which is open, so it is
+closed (Proposition~\ref{prop:mdiscs}~(iii)). It is also bounded:
+$\partial P$ lies in some closed disc $\bar B(Y_0, \rho)$, whose outside is
+connected (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet
+$\partial P$, so it lies in one component of $\R^2 \setminus \partial P$,
+which is unbounded, hence the outside of $P$; so $\overline P \subset \bar
+B(Y_0, \rho)$. Hence $\overline P$ is compact.
 
-\begin{proposition}{Boundary of a lawn}{mlawnboundary}
-  Let $\Omega = \operatorname{int}(P_0) \setminus (\overline{P_1} \cup
-  \dots \cup \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then
-  $\Omega$ is open and
+\begin{proposition}[unbreakable]{Boundary of a lawn}{mlawnboundary}
+  Let $\Omega = P_0 \setminus (\overline{P_1} \cup \dots \cup
+  \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then $\Omega$ is
+  open and
   \[
-    \partial\Omega = P_0 \cup P_1 \cup \dots \cup P_k
+    \partial\Omega = \partial P_0 \cup \partial P_1 \cup \dots \cup
+    \partial P_k
   \]
   (Figure~\ref{fig:mlawnboundary}).
 \end{proposition}
@@ -782,8 +781,8 @@ $\overline P$ is compact.
       (0,2.2) -- cycle;
     \draw[thick, green!40!black] (2,1) rectangle (3,1.8);
     \node[green!40!black] at (0.75,1.5) {$\Omega$};
-    \node[green!40!black, right] at (5.3,1.3) {$P_0$};
-    \node[green!40!black, left] at (2,1.6) {$P_1$};
+    \node[green!40!black, right] at (5.3,1.3) {$\partial P_0$};
+    \node[green!40!black, left] at (2,1.6) {$\partial P_1$};
     \node[fill=white, inner sep=1pt] at (2.45,1.4) {$\overline{P_1}$};
     % a point of P0 and a point of P1, with discs
     \draw[dashed, red!70!black] (3.9,0) circle (0.45);
@@ -794,9 +793,10 @@ $\overline P$ is compact.
     \draw[thin, red!70!black] (3.05,1.45) -- (3.9,2.1)
       node[right] {$Y_1$};
   \end{tikzpicture}
-  \caption{A lawn $\Omega$ (green) with one hole, whose closed region
-    $\overline{P_1}$ is hatched. Every disc about a point $Y_0$ of the border
-    $P_0$, or about a point $Y_1$ of the edge $P_1$ of the hole (dashed red),
+  \caption{A lawn $\Omega$ (green) with one hole, whose closure
+    $\overline{P_1}$ is hatched. Every disc about a point $Y_0$ of the
+    border $\partial P_0$, or about a point $Y_1$ of the edges $\partial P_1$
+    of the hole (dashed red),
     meets the lawn and its complement: these points are on the boundary of
     $\Omega$.}
   \label{fig:mlawnboundary}
@@ -804,46 +804,47 @@ $\overline P$ is compact.
 
 \begin{proof}
   Write $\mathcal E_i$ for the outside of $P_i$, which is the complement of
-  $\overline{P_i}$, so that $\Omega = \operatorname{int}(P_0) \cap \mathcal
-  E_1 \cap \dots \cap \mathcal E_k$. The sets $\operatorname{int}(P_i)$ and
-  $\mathcal E_i$ are open, and each $\overline{P_i}$ is closed (above).
+  $\overline{P_i}$, so that $\Omega = P_0 \cap \mathcal E_1 \cap \dots \cap
+  \mathcal E_k$. The sets $P_i$ and $\mathcal E_i$ are open, and each
+  $\overline{P_i}$ is closed (above).
 
-  \emph{A point $Y$ of $P_0$ is on $\partial\Omega$.} For $i \ge 1$,
-  $\overline{P_i}$ lies in $\operatorname{int}(P_0)$, which does not meet
-  $P_0$, so $Y \notin \overline{P_i}$ and $\rho_i = \operatorname{dist}(Y,
+  \emph{A point $Y$ of $\partial P_0$ is on $\partial\Omega$.} For $i \ge 1$,
+  $\overline{P_i}$ lies in $P_0$, which does not meet $\partial P_0$ ($P_0$
+  is open), so $Y \notin \overline{P_i}$ and $\rho_i = \operatorname{dist}(Y,
   \overline{P_i}) > 0$ (Proposition~\ref{prop:mdiscs}~(iv)). Let $r > 0$
-  and $r_1 = \min(r, \rho_1, \dots, \rho_k)$. Since $Y \in \partial
-  \operatorname{int}(P_0)$ (Theorem~\ref{thm:mjordan}), the disc $B(Y, r_1)$
-  contains a point $Z$ of $\operatorname{int}(P_0)$
+  and $r_1 = \min(r, \rho_1, \dots, \rho_k)$. Since $Y \in \partial P_0$, the
+  disc $B(Y, r_1)$ contains a point $Z$ of
+  $P_0$
   (Proposition~\ref{prop:mdiscs}~(i)); as $|Z - Y| < \rho_i$, $Z \notin
   \overline{P_i}$, so $Z \in \Omega$, and $Z \in B(Y, r)$. The disc $B(Y,
   r)$ also contains $Y \notin \Omega$. This holds for every $r > 0$, so $Y
   \in \partial\Omega$ by Proposition~\ref{prop:mdiscs}~(i).
 
-  \emph{A point $Y$ of $P_i$, $i \ge 1$, is on $\partial\Omega$.} $Y \in
-  \overline{P_i} \subset \operatorname{int}(P_0)$, which is open, so some
-  disc $B(Y, \rho_0)$ lies in $\operatorname{int}(P_0)$. For $j \ge 1$, $j
-  \ne i$, $Y \notin \overline{P_j}$ (the closed regions of the holes are
-  disjoint), so $\rho_j = \operatorname{dist}(Y, \overline{P_j}) > 0$. Let
-  $r > 0$ and $r_1$ the smallest of $r$, $\rho_0$ and these $\rho_j$. Since
-  $Y$ is on the boundary of $\mathcal E_i$ (Theorem~\ref{thm:mjordan}), $B(Y,
-  r_1)$ contains a point $Z$ of $\mathcal E_i$; it is in
-  $\operatorname{int}(P_0)$ and in every $\mathcal E_j$, so $Z \in \Omega$.
+  \emph{A point $Y$ of $\partial P_i$, $i \ge 1$, is on $\partial\Omega$.}
+  $Y \in \overline{P_i} \subset P_0$, which is open, so some disc $B(Y,
+  \rho_0)$ lies in $P_0$. For $j \ge 1$, $j
+  \ne i$, $Y \notin \overline{P_j}$ (the closures of the holes are disjoint),
+  so $\rho_j = \operatorname{dist}(Y, \overline{P_j}) > 0$. Let
+  $r > 0$ and $r_1$ the smallest of $r$, $\rho_0$ and these $\rho_j$. Since $Y$
+  is on the boundary of $\mathcal E_i$
+  (Theorem~\ref{thm:mjordan}, with $\Gamma = \partial P_i$), $B(Y,
+  r_1)$ contains a point $Z$ of $\mathcal E_i$; it is in $P_0$ and in every
+  $\mathcal E_j$, so $Z \in \Omega$.
   As before, $B(Y, r)$ contains $Z \in \Omega$ and $Y \notin \Omega$.
 
-  \emph{A point $Y$ on none of the polygons is not on $\partial\Omega$.}
-  Each polygon $P_i$ is closed and does not contain $Y$, so a disc about $Y$
-  misses $P_i$; this disc is connected, so it lies, with $Y$, in one
-  component of $\R^2 \setminus P_i$ (Proposition~\ref{prop:mcomponents}):
-  in $\operatorname{int}(P_i)$ or in $\mathcal E_i$. Take the smallest of
-  these $k + 1$ discs. All its points are in the same sets
-  $\operatorname{int}(P_0)$ or outside of $P_0$, $\operatorname{int}(P_i)$
-  or $\mathcal E_i$, as $Y$, so they are all in $\Omega$ if $Y$ is, and all
+  \emph{A point $Y$ on none of the lines $\partial P_i$ is not on
+  $\partial\Omega$.} Each line $\partial P_i$ is closed and does not contain
+  $Y$, so a disc about $Y$ misses $\partial P_i$; this disc is connected, so
+  it lies, with $Y$, in one component of $\R^2 \setminus \partial P_i$
+  (Proposition~\ref{prop:mcomponents}): in $P_i$ or in its outside. Take the
+  smallest of these $k + 1$ discs. All its points are in the same sets,
+  $P_0$ or the outside of $P_0$, and $P_i$ or $\mathcal E_i$, as $Y$, so they
+  are all in $\Omega$ if $Y$ is, and all
   outside $\Omega$ if $Y$ is not. By Proposition~\ref{prop:mdiscs}~(i), $Y
   \notin \partial\Omega$.
 
-  Finally no polygon meets $\Omega$: $P_0$ is not in
-  $\operatorname{int}(P_0)$, and $P_i \subset \overline{P_i}$. So $\Omega
+  Finally no line $\partial P_i$ meets $\Omega$: $\partial P_0$ does not
+  meet the open set $P_0$, and $\partial P_i \subset \overline{P_i}$. So $\Omega
   \cap \partial\Omega = \emptyset$, and $\Omega$ is open.
 \end{proof}
 
@@ -873,7 +874,7 @@ The area of a region bounded by a piecewise smooth simple closed curve is
 also given by Green's theorem (Apostol~\cite{apostol1969calculus},
 Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons.
 
-\begin{proposition}{Monotone and subadditive}{marea}
+\begin{proposition}[unbreakable]{Monotone and subadditive}{marea}
   \begin{enumerate}[label=(\roman*)]
     \item If $\mathcal A \subset \mathcal B$, then
       $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal
@@ -918,7 +919,7 @@ particular the chain rule $\frac{d}{dt} f(g(t)) = f'(g(t))\,g'(t)$ holds
 when $g$ is differentiable at $t$ and $f$ at $g(t)$
 (Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}).
 
-\begin{theorem}{Mean value theorem}{mmeanvalue}
+\begin{theorem}[unbreakable]{Mean value theorem}{mmeanvalue}
   If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is
   $\vartheta \in (a, b)$ with $f(b) - f(a) = f'(\vartheta)\,(b - a)$.
   Consequently, a function whose derivative is $0$ on an interval is
@@ -931,7 +932,7 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   f'(\vartheta)(u_2 - u_1) > 0$.
 \end{proof}
 
-\begin{proposition}{Zero second derivative}{mzerosecond}
+\begin{proposition}[unbreakable]{Zero second derivative}{mzerosecond}
   If $f'' = 0$ on an interval that contains $0$, then $f(s) = f(0) +
   f'(0)\,s$ on that interval.
 \end{proposition}
@@ -942,7 +943,7 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   f' - f'(0) = 0$, so $g$ is the constant $g(0) = f(0)$.
 \end{proof}
 
-\begin{theorem}{Implicit function theorem}{mimplicit}
+\begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
   Let $\Psi(P, \tau)$ be a real function of a point $P$ and a number
   $\tau$, defined on an open subset of $\R^2 \times \R$, whose partial
   derivatives up to the order $m \ge 1$ exist and are continuous. Let
@@ -1000,7 +1001,7 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 \section{Normal distributions}
 \label{sec:mnormal}
 
-\begin{definition}{Normal distribution}{mnormal}
+\begin{definition}[unbreakable]{Normal distribution}{mnormal}
   A random number $\xi$ has the \emph{normal distribution}
   $\mathcal N(\bar\xi, \sigma^2)$, of mean $\bar\xi$ and standard deviation
   $\sigma > 0$, if
@@ -1014,7 +1015,7 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   written $\mathbb E$.
 \end{definition}
 
-\begin{proposition}{Normal distributions}{mnormal}
+\begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]
     \item If $\xi$ is $\mathcal N(\bar\xi, \sigma^2)$, then $\xi_{\mathrm s} =
       (\xi - \bar\xi)/\sigma$ is $\mathcal N(0, 1)$.
@@ -1097,7 +1098,7 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 \section{Least squares}
 \label{sec:mleastsquares}
 
-\begin{proposition}{Least squares with a ridge penalty}{mridge}
+\begin{proposition}[unbreakable]{Least squares with a ridge penalty}{mridge}
   Let $\mathsf F$ be a matrix with $n_{\mathrm{ex}}$ rows (one per example)
   and $n_{\mathrm f}$ columns (one per feature), $\bm d$ a vector of
   $n_{\mathrm{ex}}$ observed values, $\alpha_{\mathrm r} \ge 0$, and, for

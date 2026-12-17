@@ -6,7 +6,7 @@ controller turns the steering so that the mower follows the planned path,
 using an estimate of where it is. That estimate has errors, the steering
 takes time to turn, and the mower drifts from the path. This chapter
 simulates that loop and measures what it does to the result: how far the
-mower strays, what it leaves uncut, and when it touches the border.
+mower strays, what it leaves uncut, and when it touches the boundary.
 
 \section{The loop}
 \label{sec:loop}
@@ -396,7 +396,7 @@ with different random errors. The distance to the path is measured from the
 rear axle to the planned path; the table gives its rms and its 95th
 percentile averaged over the three runs, and its largest value over the
 three. The clearance is the smallest distance from the mower's outline to
-the border over the three runs (negative: the outline is off the lawn), and
+the boundary over the three runs (negative: the outline is off the lawn), and
 the collisions are the samples where the outline leaves the lawn, averaged.
 
 \begin{center}
@@ -450,7 +450,7 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
     feedback controller stays within \SI{\cnum{folfb2max}}{\centi\metre}; its
-    outline comes within \SI{\cnum{folfb2clearv}}{\centi\metre} of the border
+    outline comes within \SI{\cnum{folfb2clearv}}{\centi\metre} of the boundary
     (the plan keeps a margin of \SI{\cnum{mgcm}}{\centi\metre}).
   \item[With errors of \SI{5}{\centi\metre} and more,]
     \leavevmode\\
@@ -459,16 +459,16 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     \SI{10}{\centi\metre}), and the smallest clearance of the outline is
     \SI{\cnum{folfb5clearv}}{\centi\metre}
     (\SI{\cnum{folfb10clearv}}{\centi\metre} with errors of
-    \SI{10}{\centi\metre}; negative: across the border). The plan keeps the
-    outline $m = \SI{\cnum{mgcm}}{\centi\metre}$ from the border, so in
+    \SI{10}{\centi\metre}; negative: across the boundary). The plan keeps the
+    outline $m = \SI{\cnum{mgcm}}{\centi\metre}$ from the boundary, so in
     these runs it came $\cnum{mgcm} - (\cnum{folfb5clearv})$ and
     $\cnum{mgcm} - (\cnum{folfb10clearv})$ centimetres closer than
     planned: about twice $\sigma_p$. The margin must grow accordingly,
-    which means a wider uncut strip along the border.
+    which means a wider uncut strip along the boundary.
 \end{description}
 
 The coverage hardly changes, and even grows a little: the wandering passes
-cut some of the strip along the border that the plan leaves. The raster of
+cut some of the strip along the boundary that the plan leaves. The raster of
 \SI{\cnum{hcm}}{\centi\metre} cannot see the thinner gaps that open between two
 passes; a simple model estimates them.
 
@@ -601,7 +601,7 @@ Figure~\ref{fig:following} shows one of the runs with errors of
     Right: the grass cut (green once, orange twice or more, red missed). The
     title
     gives the coverage and the number of collision samples, where the
-    outline crosses the border; the passes wander by a few centimetres, too
+    outline crosses the boundary; the passes wander by a few centimetres, too
     little to be seen at this scale.}
   \label{fig:following}
 \end{figure}
@@ -611,8 +611,8 @@ Figure~\ref{fig:following} shows one of the runs with errors of
   errors gently follows a path with ramps within a few centimetres. With
   satellite positioning with corrections, the noise of the estimate costs
   little; with a less precise estimate, the passes wander, gaps open
-  between them, and the mower comes closer to the border than planned. The
-  overlap between passes and the margin to the border are the insurance
+  between them, and the mower comes closer to the boundary than planned. The
+  overlap between passes and the margin to the boundary are the insurance
   against these errors, and their size follows from the size of the errors.
 \end{inwords}
 

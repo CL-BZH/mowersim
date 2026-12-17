@@ -8,38 +8,91 @@ the fine raster on which the cut grass will be measured.
 
 \section{Polygons with holes}
 
-\begin{definition}{Lawn}{lawn}
-  A \emph{lawn} is the region
-  \[
-    \Omega \;=\; \operatorname{int}(P_0) \setminus
-      \bigl(\overline{P_1} \cup \dots \cup \overline{P_k}\bigr)
-  \]
-  where $P_0$ is a simple polygon (the \emph{border}) and $P_1, \dots, P_k$
-  are simple polygons whose closed regions $\overline{P_1}, \dots,
-  \overline{P_k}$ lie in $\operatorname{int}(P_0)$ and are pairwise disjoint
-  (the \emph{holes}: trees, flower beds, buildings). A polygon is given by
-  its vertices $V_1, \dots, V_n$, $V_i = (x_i, y_i)$, joined in order and
-  closed ($V_{n+1} = V_1$). Here a polygon is the closed curve through its
-  vertices; $\operatorname{int}(P)$ is the bounded region it encloses (it
-  exists by the Jordan curve theorem, Theorem~\ref{thm:mjordan}), and
-  $\overline{P}$ that region together with the curve. The mower must cut all
-  of $\Omega$, and its body must stay in $\Omega$.
+\begin{definition}{Simple polygon}{polygon}
+  Let $V_1, \dots, V_n$ be $n \ge 3$ points, $V_i = (x_i, y_i)$, and
+  $V_{n+1} = V_1$. The \emph{closed polygonal line} through them is the
+  union of the \emph{edges} $[V_i, V_{i+1}]$, $i = 1, \dots, n$. It is
+  \emph{simple} if two edges meet only when they are consecutive, and then
+  only at their common vertex. By the Jordan curve theorem
+  (Theorem~\ref{thm:mjordan}), the complement of a simple closed polygonal
+  line has exactly two components, one bounded and one unbounded, and the
+  line is the boundary of each. The \emph{simple polygon} $P$ with the
+  vertices $V_1, \dots, V_n$ is the bounded component: the region inside the
+  line, without the line. So the line is the boundary $\partial P$ of $P$
+  (Definition~\ref{def:mboundary}), and $\overline P = P \cup \partial P$,
+  the closure of $P$, is the polygon with its edges
+  (Figure~\ref{fig:polygon}).
 \end{definition}
 
-The two requirements pull against each other along the border: a mower
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.7, >=Stealth, font=\small]
+    \foreach \sx/\lab/\reg/\edg in {0/{(a) the polygon $P$}/1/0,
+        6.3/{(b) its boundary $\partial P$}/0/1,
+        12.6/{(c) its closure $\overline P$}/1/1} {
+      \begin{scope}[xshift=\sx cm]
+        \coordinate (V1) at (0,0);   \coordinate (V2) at (3.6,0.4);
+        \coordinate (V3) at (4.4,2.6); \coordinate (V4) at (2.2,1.7);
+        \coordinate (V5) at (0.6,3.2);
+        \ifnum\reg=1
+          \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+        \fi
+        \ifnum\edg=1
+          \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) --
+            (V5) -- cycle;
+          \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.07);
+        \else
+          \draw[densely dashed, green!40!black] (V1) -- (V2) -- (V3) --
+            (V4) -- (V5) -- cycle;
+        \fi
+        \node[below left=-1pt] at (V1) {$V_1$};
+        \node[below right=-1pt] at (V2) {$V_2$};
+        \node[right] at (V3) {$V_3$};
+        \node[below=1pt] at (V4) {$V_4$};
+        \node[above left=-1pt] at (V5) {$V_5$};
+        \node at (2.2,-1.1) {\lab};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{A simple polygon with five vertices. (a) The polygon $P$ is the
+    open region inside the closed polygonal line, without its edges
+    (dashed). (b) Its boundary $\partial P$ is the line itself, made of the
+    edges $[V_i, V_{i+1}]$. (c) Its closure $\overline P = P \cup \partial
+    P$ is the region with its edges.}
+  \label{fig:polygon}
+\end{figure}
+
+\begin{definition}[unbreakable]{Lawn}{lawn}
+  A \emph{lawn} is the region
+  \[
+    \Omega \;=\; P_0 \setminus
+      \bigl(\overline{P_1} \cup \dots \cup \overline{P_k}\bigr),
+  \]
+  where $P_0$ is a simple polygon, whose boundary $\partial P_0$ is the
+  \emph{border}, and $P_1, \dots, P_k$ are simple polygons, the
+  \emph{holes} (trees, flower beds, buildings), whose closures
+  $\overline{P_1}, \dots, \overline{P_k}$ lie in $P_0$ and are pairwise
+  disjoint. The boundary of the lawn is made of the border and of the edges
+  of the holes: $\partial\Omega = \partial P_0 \cup \partial P_1 \cup \dots
+  \cup \partial P_k$ (Proposition~\ref{prop:mlawnboundary}). The mower must
+  cut all of $\Omega$, and its body must stay in $\Omega$.
+\end{definition}
+
+The two requirements pull against each other along the boundary: a mower
 whose body stays in $\Omega$ cannot bring its blades right up to the edge,
 since the deck housing is wider than the cut. How close it can get, and how
-the band along the border is mowed, is the subject of
+the band along the boundary is mowed, is the subject of
 Chapter~\ref{ch:headlands}.
 
-A curved border is approximated by a polygon with many vertices: the garden of
+A curved border is approximated by the boundary of a polygon with many
+vertices: the garden of
 Figure~\ref{fig:lawns} has \cnum{gardenborder} vertices on its border,
 \cnum{gardenhole1} around its tree and \cnum{gardenhole2} around its
 flower bed, a rectangle.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/lawns}
+  \includegraphics[width=0.66\textwidth]{figures/lawns}
   \caption{The three example lawns of the code (\code{lawns/*.json}), in
     metres; brown: holes. The mower is at its start pose (small grey box),
     enlarged in the inset: red body, grey deck with its two blade circles,
@@ -48,8 +101,10 @@ flower bed, a rectangle.
 \end{figure}
 
 \paragraph{Orientation.}
-A polygon is \emph{counter-clockwise} (positively oriented) when the region
-it encloses is on the left as one walks along its edges. The code stores the
+A polygon $P$ is \emph{counter-clockwise} (positively oriented) when $P$ is on
+the left as one walks along its boundary $\partial P$, from $V_1$ to $V_2$ and
+on; the orientation is a property of the order of the vertices. The code stores
+the
 border counter-clockwise and the holes clockwise, whichever direction the
 file lists their vertices in (Figure~\ref{fig:orientation}); the next section
 shows why this
@@ -57,7 +112,7 @@ convention is convenient.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small,
+  \begin{tikzpicture}[scale=0.72, >=Stealth, font=\small,
       edge/.style={thick, postaction={decorate}, decoration={markings,
         mark=at position 0.55 with {\arrow{Stealth[length=7pt]}}}}]
     % the lawn: border minus the hole
@@ -76,7 +131,8 @@ convention is convenient.
     \draw[edge, brown!60!black] (3.6,3.8) -- (5.6,4.0);
     \draw[edge, brown!60!black] (5.6,4.0) -- (6.0,1.8);
     \draw[edge, brown!60!black] (6.0,1.8) -- (3.2,2.0);
-    \node[brown!50!black, align=center] at (4.6,2.9) {hole\\(clockwise)};
+    \node[brown!50!black, align=center, font=\footnotesize] at (4.6,2.9)
+    {hole\\(clockwise)};
     \node[green!35!black] at (1.9,1.3) {$\Omega$};
     \node[green!35!black, anchor=south west] at (6.9,5.3)
       {border (counter-clockwise)};
@@ -105,23 +161,24 @@ convention is convenient.
   \[
     A_s \;=\; \frac12 \sum_{i=1}^{n} \bigl(x_i\,y_{i+1} - x_{i+1}\,y_i\bigr).
   \]
-  It equals the area enclosed if the polygon is counter-clockwise, and minus
-  the area if it is clockwise.
+  It equals the area of the polygon if it is counter-clockwise, and minus that
+  area if it is clockwise.
 \end{proposition}
 
 \begin{proof}
   Green's theorem gives the area of a region $D$ whose boundary $\partial D$
-  is a piecewise smooth simple closed curve, such as a polygon, traversed
-  counter-clockwise (Apostol~\cite{apostol1969calculus}, Section~11.19,
+  is a piecewise smooth simple closed curve, such as the boundary $\partial P$
+  of a polygon, traversed counter-clockwise
+  (Apostol~\cite{apostol1969calculus}, Section~11.19,
   Theorem~11.10, applied to the functions $-y/2$ and $x/2$):
   \[
     \operatorname{area}(D) \;=\; \frac12 \oint_{\partial D} (x\,dy - y\,dx).
   \]
-  The boundary of a polygon is made of the segments $[V_i, V_{i+1}]$.
+  The boundary $\partial P$ of a polygon is made of the edges $[V_i, V_{i+1}]$.
   Parametrise one of them by
   $X(t) = V_i + t\,(V_{i+1} - V_i)$, $t \in [0, 1]$, and write
   $\Delta x = x_{i+1} - x_i$, $\Delta y = y_{i+1} - y_i$. Since
-  $V_i = (x_i, y_i)$ (Definition~\ref{def:lawn}) and vectors add coordinate
+  $V_i = (x_i, y_i)$ (Definition~\ref{def:polygon}) and vectors add coordinate
   by coordinate, the first coordinate of $X(t)$ is $x_i + t\,(x_{i+1} -
   x_i)$ and the second $y_i + t\,(y_{i+1} - y_i)$, that is,
   \[
@@ -146,15 +203,16 @@ convention is convenient.
     = x_i\,y_{i+1} - x_{i+1}\,y_i .
   \]
   Summing over the edges and multiplying by $\tfrac12$ gives $A_s$. Walking
-  the polygon clockwise reverses every edge, which changes the sign of each
+  along $\partial P$ clockwise reverses every edge, which changes the sign of
+  each
   term.
 \end{proof}
 
 \begin{inwords}
   Each edge contributes the signed area of the triangle it forms with the
   origin. Edges seen counter-clockwise from the origin add area, the others
-  remove it, and what is left is exactly the inside of the polygon, wherever
-  the origin is (when the polygon is convex and the origin is inside it,
+  remove it, and what is left is exactly the polygon, wherever the origin is
+  (when the polygon is convex and the origin is in it,
   every edge is seen counter-clockwise and only adds; in general, and always
   when the origin is outside, the edges seen clockwise remove what the
   others added beyond the polygon, Figure~\ref{fig:shoelace}): the term
@@ -254,13 +312,14 @@ convention is convenient.
 \end{figure}
 
 \paragraph{Holes.}
-The closed regions $\overline{P_i}$ of the holes are pairwise disjoint and
-lie in $\operatorname{int}(P_0)$ (Definition~\ref{def:lawn}), so the area to
-mow is $\operatorname{area}(\operatorname{int} P_0) - \sum_i
-\operatorname{area}(\overline{P_i})$ (a polygon itself has zero area).
+The closures $\overline{P_i}$ of the holes are pairwise disjoint and lie
+in $P_0$ (Definition~\ref{def:lawn}), so the area to mow is
+$\operatorname{area}(P_0) - \sum_i \operatorname{area}(\overline{P_i})$,
+and $\operatorname{area}(\overline{P_i}) = \operatorname{area}(P_i)$, since
+the edges $\partial P_i$ have zero area (Proposition~\ref{prop:marea}).
 Since the border is stored counter-clockwise and the holes clockwise, the
-signed area of the border is $+\operatorname{area}(\operatorname{int}
-P_0)$ and those of the holes are $-\operatorname{area}(\overline{P_i})$, so
+signed area of $P_0$ is $+\operatorname{area}(P_0)$ and those of the holes
+are $-\operatorname{area}(P_i)$, so
 the area to mow is simply the sum of all signed areas:
 \[
   A \;=\; A_s(P_0) + A_s(P_1) + \dots + A_s(P_k).
@@ -270,10 +329,10 @@ the area to mow is simply the sum of all signed areas:
 \label{sec:inside}
 
 \begin{proposition}{Crossing rule}{crossing}
-  Let $P$ be a simple polygon and $X$ a point not on the curve $P$. Take a
-  half-line (a ray) from $X$ that passes through no vertex of $P$. Then $X$ is
-  inside $P$ if and only if the ray crosses the edges of $P$ an odd number of
-  times (Figure~\ref{fig:crossing}).
+  Let $P$ be a simple polygon and $X$ a point not on its boundary
+  $\partial P$. Take a half-line (a ray) from $X$ that passes through no
+  vertex of $P$. Then $X$ is in $P$ if and only if the ray crosses the edges
+  of $P$ an odd number of times (Figure~\ref{fig:crossing}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -303,7 +362,7 @@ the area to mow is simply the sum of all signed areas:
   \caption{The crossing rule. The ray from $X_1$, inside the polygon $P$,
     crosses its edges three times (circles); the ray from $X_2$, outside,
     twice. The ray from $X_3$ runs along a whole edge, from one vertex to
-    the next, without passing to the other side of the curve there, and
+    the next, without passing to the other side of $\partial P$ there, and
     then crosses the right edge: counting along the edge is ambiguous, so
     the rule takes a ray that passes through no vertex.}
   \label{fig:crossing}
@@ -312,22 +371,25 @@ the area to mow is simply the sum of all signed areas:
 \begin{proof}
   Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
   $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}, and
-  the aside below), $\R^2 \setminus P$ has two components
-  (Definition~\ref{def:mconnected}), the inside $I$ (bounded) and
-  the outside $E$ (unbounded), and $P$ is the boundary of each.
+  the aside
+  below), $\R^2 \setminus \partial P$ has two components
+  (Definition~\ref{def:mconnected}), the polygon $P$ itself (bounded) and
+  the outside $E$ (unbounded), and $\partial P$ is the boundary of each
+  (Definition~\ref{def:polygon}).
 
   \emph{Step 1: the crossings are finitely many.} If the ray contained a
   whole edge, it would contain the two ends of that edge, which are
   vertices. The ray passes through no vertex, so it contains no whole edge.
   Take an edge $S$. If the line of the ray does not contain $S$, it meets
   $S$ in at most one point, and so does the ray. If the line of the ray
-  contains $S$, then $S$, which does not contain $X$ (since $X \notin P$),
+  contains $S$, then $S$, which does not contain $X$ (since $X \notin \partial
+  P$),
   lies on one side of $X$ along that line: ahead of $X$, the ray would
   contain $S$ and its two ends, which are vertices, so it lies behind $X$
   and the ray does not meet it. Hence the ray meets each of the $n$ edges
   in at most one point, which is not a vertex. Let $\tau_1 < \dots < \tau_k$ be
   the parameters of these
-  points, and $Y_j = Y(\tau_j)$. Since $X \notin P$, $\tau_1 > 0$.
+  points, and $Y_j = Y(\tau_j)$. Since $X \notin \partial P$, $\tau_1 > 0$.
 
   \emph{Step 2: at each crossing, the component changes.} The point $Y_j$
   lies on an edge $S$ of $P$ and is not a vertex. Let $F$ be the union of
@@ -338,21 +400,22 @@ the area to mow is simply the sum of all signed areas:
   $Y_j$ and radius $\rho_j$ does not meet $F$
   (Proposition~\ref{prop:mdiscs}~(iv)). So
   \[
-    B \cap P = B \cap S ,
+    B \cap \partial P = B \cap S ,
   \]
-  the points of $P$ in $B$ are those of $S$ (infinitely many), and no
+  the points of $\partial P$ in $B$ are those of $S$ (infinitely many), and no
   others. The two ends of $S$ are vertices shared with the neighbouring
   edges, so they are in $F$, at a distance at least $\rho_j$ from $Y_j$:
   they are not in $B$, and $B \cap S$ is a whole diameter of $B$. This
   diameter cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc is
   convex, hence connected (Theorem~\ref{thm:mconnected}~(v)), and disjoint from
-  $P$, so each lies in one component (Proposition~\ref{prop:mcomponents}~(i)).
+  $\partial P$, so each lies in one component
+  (Proposition~\ref{prop:mcomponents}~(i)).
   They
-  lie in different components: if both lay in $I$, then $B \setminus S \subset
-  I$, so $B$ would contain no point of $E$, and $\operatorname{dist}(Y_j, E)
+  lie in different components: if both lay in $P$, then $B \setminus S \subset
+  P$, so $B$ would contain no point of $E$, and $\operatorname{dist}(Y_j, E)
   \ge \rho_j > 0$: $Y_j$ would not be on the boundary of $E$
-  (Definition~\ref{def:mboundary}), whereas $P$ is that boundary (and similarly
-  with $I$ and $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm
+  (Definition~\ref{def:mboundary}), whereas $\partial P$ is that boundary (and
+  similarly with $P$ and $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm
   \tfrac12\min(\rho_j,
   \tau_j)$, so that
   $0 < \tau_j^- < \tau_j < \tau_j^+$, and $Y_j^\pm = Y(\tau_j^\pm)$. Since
@@ -363,29 +426,32 @@ the area to mow is simply the sum of all signed areas:
   on either side of $Y_j$ along the ray, are on either side of that line:
   one is in $B^+$, the other in $B^-$, hence they are in different
   components. The segment of the ray from $Y_j^-$ to $Y_j^+$ lies in $B$
-  and meets $P$ only at $Y_j$, so $\tau_{j-1} < \tau_j^-$ and $\tau_j^+ <
+  and meets $\partial P$ only at $Y_j$, so $\tau_{j-1} < \tau_j^-$ and
+  $\tau_j^+ <
   \tau_{j+1}$ (when these
   crossings exist).
 
   \emph{Step 3: between crossings, the component does not change.} Let
   $\mathcal J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
   $(\tau_k, \infty)$, or $\mathcal J = [0, \infty)$ if there is no crossing
-  ($k = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap P =
+  ($k = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap \partial P =
   \emptyset$. Since $\mathcal J$ is an interval, hence connected, and $Y$ is
   continuous, $Y(\mathcal J)$ is connected (Theorem~\ref{thm:mconnected}~(i)
-  and~(ii)). A connected subset of $\R^2 \setminus P$ lies in one component
-  (Proposition~\ref{prop:mcomponents}~(i)). Hence $Y(\mathcal J)$ lies in $I$
+  and~(ii)). A connected subset of $\R^2 \setminus \partial P$ lies in one
+  component
+  (Proposition~\ref{prop:mcomponents}~(i)). Hence $Y(\mathcal J)$ lies in $P$
   or in $E$.
 
-  \emph{Step 4: far out, the ray is outside.} Since $P$ is bounded, it lies
+  \emph{Step 4: far out, the ray is outside.} Since $\partial P$ is bounded, it
+  lies
   in a closed disc $D$ of radius $\rho$ about $X$. The set $\R^2 \setminus D$
   is connected (Proposition~\ref{prop:mcomponents}~(iii)), unbounded and
-  disjoint from $P$. Since it is connected,
+  disjoint from $\partial P$. Since it is connected,
   it lies in one component, and since it is unbounded, that component is
   $E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
   \notin D$, and therefore $Y(\tau) \in E$.
 
-  \emph{Conclusion when $k = 0$.} The ray does not meet $P$, so $Y([0,
+  \emph{Conclusion when $k = 0$.} The ray does not meet $\partial P$, so $Y([0,
   \infty))$ lies in one component, by Step 3 with $\mathcal J = [0, \infty)$. By
   Step 4 it contains points of $E$, so it lies in $E$. Hence $X = Y(0) \in
   E$: $X$ is outside, and the number of crossings, $0$, is even, as the
@@ -396,7 +462,7 @@ the area to mow is simply the sum of all signed areas:
   (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $\mathcal J_k = (\tau_k,
   \infty)$.
   By Step 3, $Y(\mathcal J_j)$ lies in one component; call it
-  $\mathcal C_j \in \{I, E\}$. For $1 \le j \le k$, by Step 2 the point
+  $\mathcal C_j \in \{P, E\}$. For $1 \le j \le k$, by Step 2 the point
   $Y_j^-$ is in $Y(\mathcal J_{j-1})$ and $Y_j^+$ in $Y(\mathcal J_j)$, and
   they are in
   different components: $\mathcal C_j \ne \mathcal C_{j-1}$. There are only
@@ -414,14 +480,14 @@ the area to mow is simply the sum of all signed areas:
     \item if $k$ is even, $\mathcal C_0 = \mathcal C_k = E$, and $X$ is
       outside;
     \item if $k$ is odd, $\mathcal C_0 \ne \mathcal C_k = E$, so $\mathcal
-      C_0 = I$, and $X$ is inside.
+      C_0 = P$, and $X$ is in $P$.
   \end{itemize}
 \end{proof}
 
-A point is on the lawn if it is inside the border, and neither inside nor
-on the edge of a hole: by Definition~\ref{def:lawn},
+A point is on the lawn if it is in the polygon $P_0$ of the border, and
+neither in a hole nor on its edges: by Definition~\ref{def:lawn},
 \[
-  X \in \Omega \iff X \in \operatorname{int}(P_0)
+  X \in \Omega \iff X \in P_0
   \text{ and } X \notin \overline{P_i} \text{ for } i = 1, \dots, k .
 \]
 The code uses the crossing rule as implemented in Matplotlib
@@ -441,8 +507,9 @@ answer is given.
   incomplete, and the first proof accepted as rigorous is Oswald Veblen's,
   in 1905~\cite{veblen1905theory}), says that the complement
   of such a curve
-  has exactly two connected components: a bounded one, the \emph{inside}, and
-  an unbounded one, the \emph{outside}; and that the curve is the boundary of
+  has exactly two connected components: a bounded one, the \emph{inside} (for a
+  polygon, the polygon $P$ of Definition~\ref{def:polygon}), and an unbounded
+  one, the \emph{outside}; and that the curve is the boundary of
   each of them, so that every point of the curve can be approached both from
   the inside and from the outside. The statement looks obvious, but for an
   arbitrary continuous curve, which can wiggle at every scale, its proof is
@@ -517,7 +584,7 @@ to a segment of length
 $2r = \cnum{twoRh}\,h$ on a row of points $h$ apart: it contains
 \cnum{twoRh} of them, or \cnum{twoRhone} when its two ends fall exactly on
 points (Figure~\ref{fig:segcount}).
-(This is far from the border;
+(This is far from the boundary;
 near it, only lawn cells count.)
 
 \begin{figure}[H]
@@ -838,7 +905,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   \SI{\cnum{gardenarea}}{\metre\squared}. The actual raster area is
   \SI{\cnum{gardenraster}}{\metre\squared}: an error of
   \SI{\cnum{gardenrastererr}}{\metre\squared}. The
-  errors cancel because the border crosses the grid at every angle. A border
+  errors cancel because the boundary crosses the grid at every angle. A boundary
   that runs along the grid does not benefit from this cancellation, as
   Figure~\ref{fig:raster}~(b) shows. The code therefore measures the lawn
   and the cut grass on the same raster, so that the coverage ratio compares

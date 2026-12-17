@@ -76,7 +76,7 @@ coverage.
     \leavevmode\\
     Cut the polygon by the horizontal line through each of its vertices.
     Between two consecutive lines, the polygon falls into pieces. (Choset
-    extends each line only until it meets the border; cutting along the
+    extends each line only until it meets the boundary; cutting along the
     whole line gives more pieces, which the merge removes.)
   \item[Merge.]
     \leavevmode\\
@@ -292,7 +292,7 @@ $j_{\max}$, \SI{1}{\metre} by default.
   \caption{The end jump on the L-shape, for horizontal passes. The top side
     of the lower piece $A$ and the bottom side of the upper piece $B$ lie on
     the same line (dashed), with the same left end; their right ends are
-    \SI{13}{\metre} apart, the length of the border edge on that line. The
+    \SI{13}{\metre} apart, the length of the boundary edge on that line. The
     passes (blue) of a merged cell would end in two places, so the planner
     keeps $A$ and $B$ apart.}
   \label{fig:endjump}
@@ -301,11 +301,12 @@ $j_{\max}$, \SI{1}{\metre} by default.
 
 The two sides are on the same line, and the part of one side that the
 other does not cover has the region on one side only (above it or below
-it, not both), so it is border. Their ends therefore differ only where the
-border lies along that line: the end jump is the length of border on the
+it, not both), so it is on the boundary. Their ends therefore differ only where
+the
+boundary lies along that line: the end jump is the length of the boundary on the
 line at the left end or at the right end, whichever is larger. On a curved
-border such edges are short or absent and the cells still
-merge; where the border has a long edge parallel to the passes, as at the
+boundary such edges are short or absent and the cells still
+merge; where the boundary has a long edge parallel to the passes, as at the
 inner corner of the L-shape, a new cell starts. The L-shape
 splits into its two arms.
 
@@ -422,7 +423,7 @@ garden, holes included, with no collision, in
 lateral order (Figure~\ref{fig:cellplans}, bottom) and
 \SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps; the
 \SI{\cnum{cpgardenskipmissed}}{\percent} it misses are the strip along the
-border, the patch at its
+boundary, the patch at its
 sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
 thin gaps where cells meet the headland.
 
@@ -442,7 +443,7 @@ thin gaps where cells meet the headland.
 \begin{inwords}[unbreakable]
   A complex lawn is cut into cells that each look like a simple lawn: lines
   parallel to the passes cross a cell once, and the passes of a cell end in
-  line. The cuts start at the points where the border turns back, and at
+  line. The cuts start at the points where the boundary turns back, and at
   corners where the ends of the passes would jump. Each cell is then mowed
   in its own best direction.
 \end{inwords}

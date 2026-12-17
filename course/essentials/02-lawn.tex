@@ -8,20 +8,26 @@ error grows like the perimeter times the cell size.}
 \esssection{Polygons with holes}
 
 \begin{essdef}[3]{Lawn}{def:lawn}
-A \emph{lawn} is the region $\Omega=\operatorname{int}(P_0)\setminus
-(\overline{P_1}\cup\dots\cup\overline{P_k})$, where $P_0$ (the
-\emph{border}) and $P_1,\dots,P_k$ (the \emph{holes}: trees, flower beds,
-buildings) are simple polygons, the closed regions $\overline{P_i}$ of the
-holes lie in the inside $\operatorname{int}(P_0)$ of the border and are
-pairwise disjoint. A polygon is given by its vertices
-$V_i=(x_i,y_i)$, $i=1,\dots,n$, joined in order and closed
-($V_{n+1}=V_1$). The mower must cut all of $\Omega$, and its body must
+The edges $[V_i,V_{i+1}]$ through points $V_i=(x_i,y_i)$, $i=1,\dots,n$
+($V_{n+1}=V_1$), form a simple closed polygonal line when only
+consecutive edges meet, at their common vertex. The \emph{simple
+polygon} $P$ is the bounded region inside that line (Jordan curve
+theorem); the line is its boundary $\partial P$, and $\overline
+P=P\cup\partial P$ is its closure. A \emph{lawn} is the region
+$\Omega=P_0\setminus(\overline{P_1}\cup\dots\cup\overline{P_k})$, where
+$P_0$ is a simple polygon, whose boundary $\partial P_0$ is the
+\emph{border}, and $P_1,\dots,P_k$ (the \emph{holes}: trees, flower beds,
+buildings) are simple polygons whose closures $\overline{P_i}$ lie in
+$P_0$ and are pairwise disjoint; its boundary is $\partial\Omega=\partial
+P_0\cup\dots\cup\partial P_k$. The mower must cut all of $\Omega$, and its body
+must
 stay in $\Omega$.
 \end{essdef}
 
 \begin{essdef}[2]{Orientation}{fig:orientation}
-A polygon is \emph{counter-clockwise} when the region it encloses is on
-the left as one walks along its edges, \emph{clockwise} otherwise. The
+A polygon $P$ is \emph{counter-clockwise} when $P$ is on the left as one
+walks along $\partial P$ in the order of its vertices, \emph{clockwise}
+otherwise. The
 code stores the border counter-clockwise and the holes clockwise: the
 lawn is then always on the left of the direction of walking, and its
 area is the sum of the signed areas, $A=A_s(P_0)+A_s(P_1)+\dots+A_s(P_k)$
@@ -41,11 +47,11 @@ $V_1,\dots,V_n$ ($V_{n+1}=V_1$) is
 \[
   A_s=\frac12\sum_{i=1}^n\bigl(x_iy_{i+1}-x_{i+1}y_i\bigr).
 \]
-It equals the area enclosed if the polygon is counter-clockwise, and
-minus that area if it is clockwise. The area of a lawn is the area of
-its border minus those of its holes.
+It equals the area of the polygon if it is counter-clockwise, and minus
+that area if it is clockwise. The area of a lawn is the area of $P_0$
+minus those of its holes.
 \esswords{each edge adds the signed area of the triangle it forms with
-the origin; what is left is the inside, wherever the origin is.}
+the origin; what is left is the polygon, wherever the origin is.}
 \end{essthm}
 
 \begin{essproof}[2]{Green's theorem, edge by edge}{prop:shoelace}
@@ -66,11 +72,11 @@ square above it.
 \end{essex}
 
 \begin{essthm}[3]{Crossing rule}{prop:crossing}
-Let $P$ be a simple polygon and $X$ a point not on $P$. Take a ray
-(half-line) from $X$ that passes through no vertex of $P$. Then $X$ is
-inside $P$ if and only if the ray crosses the edges of $P$ an odd number
-of times. A point is on the lawn if it is inside the border and neither
-inside nor on a hole.
+Let $P$ be a simple polygon and $X$ a point not on $\partial P$. Take a
+ray (half-line) from $X$ that passes through no vertex of $P$. Then
+$X\in P$ if and only if the ray crosses the edges of $P$ an odd number
+of times. A point is on the lawn if it is in $P_0$ and neither in a hole
+nor on its edges.
 \end{essthm}
 
 \begin{essproof}[2]{Each crossing switches sides}{prop:crossing}

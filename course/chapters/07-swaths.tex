@@ -8,7 +8,7 @@ $n$ headland rings, the last at the clearance $\zeta_n = \zeta_1 + (n -
 interior is the lawn offset (Definition~\ref{def:offset}) by
 $\zeta_n + w/2 - o$, where $o$ is the overlap kept between neighbouring passes
 ($\lambda = w - o$; $o = \SI{\cnum{ocm}}{\centi\metre}$ for the default
-mower). The last ring cuts up to $\zeta_n + w/2$ from the border, so the
+mower). The last ring cuts up to $\zeta_n + w/2$ from the boundary, so the
 interior
 is what the rings leave plus a band of width $o$ that the last ring has
 already cut; the first and the last pass reach $o$ beyond the interior
@@ -169,7 +169,7 @@ on the side of the headland: $d - r$ beyond the edge of the interior
 
 \begin{inwords}
   Between the end of a pass and the start of the next, the rear axle must
-  move a distance $2d$ further out, towards the border. Every turn at the end
+  move a distance $2d$ further out, towards the boundary. Every turn at the end
   of a pass is a turn from the pose $(0, 0,
   0)_{\mathcal{S}}$ to the pose $(2d, \Delta, \pi)_{\mathcal{S}}$, in the
   start frame $\mathcal{S}$ of Chapter~\ref{ch:paths} (origin at the rear
@@ -625,9 +625,11 @@ along the long side, in both cases at $\theta = 0$.
 \section{When a turn does not fit}
 \label{sec:noturn}
 
-On a straight border perpendicular to the passes, the headland leaves the
-room $a_{\mathrm{turn}}$. On an oblique border, the end of the next pass is
-further along it, and near the corners of the interior the border may be
+On a straight stretch of the boundary perpendicular to the passes, the headland
+leaves the
+room $a_{\mathrm{turn}}$. On an oblique stretch of the boundary, the end of the
+next pass is
+further along it, and near the corners of the interior the boundary may be
 closer than expected. For each turn, the planner tries the Reeds--Shepp
 paths from the end of the pass to the start of the next, fastest first,
 and keeps the first one that the collision checker of
@@ -660,7 +662,7 @@ obstacle (Hybrid A*, Section~\ref{sec:hybrid}).
     \node[left] at (0,1.84) {next pass};
   \end{tikzpicture}
   \caption{When no turn fits near an oblique edge of the interior (green;
-    the headland and the border are beyond it), the planner
+    the headland and the boundary are beyond it), the planner
     stops the previous pass $g_p$ early and starts the next one $g_n$ late
     (dotted: the parts given up), and joins them with a turn (orange) that
     fits; the blades stay on along its forward legs.}
@@ -712,7 +714,7 @@ lateral order; the table below gives the four combinations.
     \cnum{patrectangleadjacenthl} headland passes, and
     \cnum{patrectangleadjacentpasses} passes joined by three-point turns.
     Middle: the order with jumps, three headland passes and forward turns,
-    except one that does not fit near the border and is driven with a
+    except one that does not fit near the boundary and is driven with a
     reverse leg. Bottom: the
     L-shape with the lateral order; between the 6th and the 7th pass the
     mower crosses from one arm to the other, mowing what it has already
@@ -726,14 +728,14 @@ time (\SI{\cnum{patrectangleskiptime}}{\minute} against
 \SI{\cnum{patrectangleadjacenttime}}{\minute}), with
 \cnum{patrectangleskipchanges} changes of direction instead of
 \cnum{patrectangleadjacentchanges}. One of its turns, the outermost, does not
-fit forward near the border: the planner takes the next
+fit forward near the boundary: the planner takes the next
 fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape
 the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
 the same line, but
 here the passes of the two arms end in different places, and the jumps send the
 mower from one arm to the other. The uncut \cnum{patuncutmin} to
 \SI{\cnum{patuncutmax}}{\percent} is the strip
-along the border and the corners of the lawn left by the headland
+along the boundary and the corners of the lawn left by the headland
 (Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
 passes.
 

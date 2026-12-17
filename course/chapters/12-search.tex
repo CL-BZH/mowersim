@@ -22,7 +22,7 @@ turn for little grass.
 
 To measure the difference, the code draws random convex cells (four to
 seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
-surrounds each with a border of \SI{\cnum{learnborder}}{\metre} (the
+surrounds each with a band of \SI{\cnum{learnborder}}{\metre} (the
 depth of two headland passes, so that the turns have the room they would have
 inside a lawn),
 picks a candidate direction, and plans the cell with the planner of
@@ -36,7 +36,7 @@ the numbers below can be reproduced.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/random_cells}
-  \caption{Four of the random convex cells (green) with their border of
+  \caption{Four of the random convex cells (green) with their band of
     \SI{\cnum{learnborder}}{\metre} (grey) and their swaths (blue) in a
     candidate direction; above each, some of the features used below.}
   \label{fig:randomcells}
@@ -74,7 +74,7 @@ as the way to prune them.
 
 On the example lawns, \cnum{srchverdict}. Planning every candidate
 direction of each cell of the L-shape and of the garden (with the lawn's own
-border, and the lateral
+boundary, and the lateral
 order of the passes; search ranks the directions with the lateral order
 whatever the order of the plan) picks the directions
 \cnum{srchl_shapesearchdirs} for the cells of the L-shape, against
@@ -215,7 +215,7 @@ checks.
     \leavevmode\\
     The planner aims at covering the lawn and measures the result; it could
     instead target the gaps that remain (the corners, the strip along the
-    border) with short extra passes.
+    boundary) with short extra passes.
   \item[The real world.]
     \leavevmode\\
     Slopes, wet grass that makes the wheels slip, the side where the deck

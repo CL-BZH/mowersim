@@ -756,40 +756,120 @@ vertices of a convex polygon and of a polygon that is not convex.
 \end{figure}
 
 \begin{proof}
-  (i) Let $B(Y_0, \rho)$ be an open disc, $X, Y \in B(Y_0, \rho)$ and $t \in
-  [0, 1]$. By the triangle
-  inequality,
-  \[
-    \bigl|(1 - t)X + tY - Y_0\bigr| = \bigl|(1 - t)(X - Y_0) + t(Y -
-    Y_0)\bigr| \le (1 - t)|X - Y_0| + t|Y - Y_0| < \rho ,
-  \]
-  the last step because both distances are below $\rho$ and the weights
-  $1 - t$ and $t$ are non-negative with sum $1$. The same computation with
-  $\le$ treats the closed disc. For a half-plane, $((1 - t)X + tY) \cdot
-  \bm e = (1 - t)\,X \cdot \bm e + t\,Y \cdot \bm e \le c$ when both
-  values are at most $c$; a line is an intersection of two half-planes, and
-  a segment one of a line and two half-planes
-  (Proposition~\ref{prop:mclosed}). If $X$ and $Y$ are in every one of a
-  family of convex sets, the segment between them is in each, hence in the
-  intersection.
+  (i) To show that a set $\mathcal A$ is convex, take $X, Y \in \mathcal A$
+  and $t \in [0, 1]$, write $W = (1 - t)X + tY$, and show that $W \in
+  \mathcal A$ (Definition~\ref{def:mconvex}). In each case below, the
+  weights $1 - t$ and $t$ are non-negative, have sum $1$, and at least one
+  of them is positive.
 
-  (ii) Let $\mathcal H$ be the set of the convex combinations. It contains
-  each $V_j$ (weight $1$ on $V_j$), and it is convex:
+  \emph{Open disc.} Let $X, Y \in B(Y_0, \rho)$, that is, $|X - Y_0| <
+  \rho$ and $|Y - Y_0| < \rho$. With $Y_0$ as reference point, $W - Y_0 =
+  (1 - t)(X - Y_0) + t(Y - Y_0)$ (beginning of this appendix). By the
+  triangle inequality, and because $|s\,\bm u| = s\,|\bm u|$ for every
+  number $s \ge 0$,
   \[
-    (1 - t)\sum_i a_i V_i + t \sum_i b_i V_i = \sum_i \bigl((1 - t)a_i + t
-    b_i\bigr) V_i ,
+    |W - Y_0| \le (1 - t)|X - Y_0| + t|Y - Y_0| .
   \]
-  with non-negative weights of sum $(1 - t) + t = 1$. So
-  $\operatorname{conv}\{V_i\} \subset \mathcal H$. Conversely, let $\mathcal
-  C_0$ be a convex set containing the $V_i$; we show by induction on the
-  number $m$ of non-zero weights that every convex combination $X = \sum_i
-  t_i V_i$ is in $\mathcal C_0$. For $m = 1$, $X$ is one of the $V_i$. For
-  $m \ge 2$, every non-zero weight is below $1$; pick one, $t_j \in (0, 1)$.
-  Then $X = t_j V_j + (1 - t_j) Y$ with $Y = \sum_{i \ne j} \frac{t_i}{1 -
-  t_j} V_i$, a convex combination with $m - 1$ non-zero weights, so $Y \in
-  \mathcal C_0$, and $X$, on the segment $[Y, V_j]$, is in $\mathcal C_0$.
-  Hence $\mathcal H \subset \mathcal C_0$ for every such $\mathcal C_0$,
-  and $\mathcal H \subset \operatorname{conv}\{V_i\}$.
+  Here $(1 - t)|X - Y_0| \le (1 - t)\rho$ and $t|Y - Y_0| \le t\rho$, and
+  the inequality is strict for the term whose weight is positive. Adding,
+  $|W - Y_0| < (1 - t)\rho + t\rho = \rho$; hence $W \in B(Y_0, \rho)$.
+
+  \emph{Closed disc.} If $|X - Y_0| \le \rho$ and $|Y - Y_0| \le \rho$, the
+  same computation with $\le$ in place of $<$ gives $|W - Y_0| \le
+  \rho$, so $W \in \bar B(Y_0, \rho)$.
+
+  \emph{Half-planes.} Let $\bm e$ be a unit vector and $c$ a number. With
+  $O$ as reference point, $W - O = (1 - t)(X - O) + t(Y - O)$, and by the
+  linearity of the dot product,
+  \[
+    W \cdot \bm e = (1 - t)\,X \cdot \bm e + t\,Y \cdot \bm e .
+  \]
+  If $X \cdot \bm e \le c$ and $Y \cdot \bm e \le c$, then $W \cdot \bm e
+  \le (1 - t)c + tc = c$: the closed half-plane $\{Z : Z \cdot \bm e \le
+  c\}$ is convex. If $X \cdot \bm e < c$ and $Y \cdot \bm e < c$, the term
+  with a positive weight gives a strict inequality, so $W \cdot \bm e < c$:
+  the open half-plane is convex.
+
+  \emph{Intersections.} Let $(\mathcal A_j)$ be a family of convex sets
+  and $X, Y \in \bigcap_j \mathcal A_j$. For every $j$, $X$ and $Y$ are in
+  $\mathcal A_j$, and $\mathcal A_j$ is convex, so $W \in \mathcal A_j$.
+  Hence $W$ is in every $\mathcal A_j$, that is, in $\bigcap_j \mathcal
+  A_j$, and the intersection is convex.
+
+  \emph{Lines.} The line $\{Z : Z \cdot \bm e = c\}$ is the intersection of
+  the closed half-planes $\{Z : Z \cdot \bm e \le c\}$ and $\{Z : Z \cdot
+  (-\bm e) \le -c\}$, which are convex; therefore, by the part on
+  intersections, the line is convex.
+
+  \emph{Segments.} The points of the segment $[A_0, A_1]$ are the points
+  $(1 - s)A_0 + sA_1$ with $s \in [0, 1]$. Let $X = (1 - a)A_0 + aA_1$ and
+  $Y = (1 - b)A_0 + bA_1$, with $a, b \in [0, 1]$. With $A_0$ as reference
+  point, $X - A_0 = a(A_1 - A_0)$ and $Y - A_0 = b(A_1 - A_0)$, so
+  \[
+    W - A_0 = (1 - t)\,a(A_1 - A_0) + t\,b(A_1 - A_0) = s(A_1 - A_0),
+    \qquad s = (1 - t)a + tb .
+  \]
+  The number $s$ is a weighted average of $a$ and $b$, so it lies between
+  them, hence in $[0, 1]$; therefore $W = (1 - s)A_0 + sA_1$ is in the
+  segment.
+
+  \emph{The convex hull.} By Definition~\ref{def:mconvex},
+  $\operatorname{conv}\mathcal A$ is the intersection of all the convex
+  sets that contain $\mathcal A$; therefore, by the part on intersections,
+  it is convex. It contains $\mathcal A$, since each of the intersected
+  sets does. Finally, if $\mathcal C_0$ is a convex set that contains
+  $\mathcal A$, then $\mathcal C_0$ is one of the intersected sets, so
+  $\operatorname{conv}\mathcal A \subset \mathcal C_0$: no convex set that
+  contains $\mathcal A$ is smaller than $\operatorname{conv}\mathcal A$.
+
+  (ii) Let $\mathcal H$ be the set of the convex combinations $\sum_i t_i
+  V_i$ ($t_i \ge 0$, $\sum_i t_i = 1$). We show $\operatorname{conv}\{V_1,
+  \dots, V_n\} \subset \mathcal H$, then $\mathcal H \subset
+  \operatorname{conv}\{V_1, \dots, V_n\}$.
+
+  \emph{The hull lies in $\mathcal H$.} Each $V_j$ is in $\mathcal H$:
+  take the weight $1$ on $V_j$ and $0$ on the other points. The set
+  $\mathcal H$ is convex: let $X = \sum_i a_i V_i$ and $Y = \sum_i b_i V_i$
+  be in $\mathcal H$, and $t \in [0, 1]$. With $O$ as reference point,
+  \[
+    (1 - t)(X - O) + t(Y - O) = \sum_i \bigl((1 - t)a_i + t b_i\bigr)(V_i
+    - O) .
+  \]
+  The weights $c_i = (1 - t)a_i + tb_i$ are non-negative, as sums of
+  products of non-negative numbers, and $\sum_i c_i = (1 - t)\sum_i a_i +
+  t\sum_i b_i = (1 - t) + t = 1$. So $(1 - t)X + tY = \sum_i c_i V_i$ is in
+  $\mathcal H$. Hence $\mathcal H$ is a convex set that contains the $V_i$;
+  therefore, by (i), $\operatorname{conv}\{V_1, \dots, V_n\} \subset
+  \mathcal H$.
+
+  \emph{$\mathcal H$ lies in the hull.} Let $\mathcal C_0$ be a convex set
+  that contains $V_1, \dots, V_n$. We show by induction on $m$ that every
+  convex combination $X = \sum_i t_i V_i$ with exactly $m$ non-zero weights
+  is in $\mathcal C_0$.
+  \begin{itemize}
+    \item $m = 1$: the only non-zero weight is $1$, since the weights have
+      sum $1$, so $X$ is one of the $V_i$, which is in $\mathcal C_0$.
+    \item $m \ge 2$, assuming the claim for $m - 1$: pick an index $j$ with
+      $t_j > 0$. Some other weight is positive too, so $t_j = 1 - \sum_{i
+      \ne j} t_i < 1$, and we may set
+      \[
+        Y = \sum_{i \ne j} \frac{t_i}{1 - t_j}\, V_i .
+      \]
+      Its weights are non-negative and have sum $\bigl(\sum_{i \ne j}
+      t_i\bigr)/(1 - t_j) = (1 - t_j)/(1 - t_j) = 1$, and exactly $m - 1$
+      of them are non-zero; therefore, by the claim for $m - 1$, $Y \in
+      \mathcal C_0$. With $O$ as reference point,
+      \[
+        (1 - t_j)(Y - O) + t_j(V_j - O) = \sum_{i \ne j} t_i(V_i - O) +
+        t_j(V_j - O) = X - O ,
+      \]
+      so $X = (1 - t_j)Y + t_jV_j$ is a point of the segment between $Y$
+      and $V_j$, two points of $\mathcal C_0$. Since $\mathcal C_0$ is
+      convex, $X \in \mathcal C_0$.
+  \end{itemize}
+  Hence $\mathcal H \subset \mathcal C_0$ for every convex set $\mathcal
+  C_0$ that contains the $V_i$, and so $\mathcal H$ lies in their
+  intersection, $\operatorname{conv}\{V_1, \dots, V_n\}$.
 
   (iii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
   (ii), every point $X \in \mathcal H$ is a convex combination
@@ -925,25 +1005,49 @@ vertices of a convex polygon and of a polygon that is not convex.
 \end{figure}
 
 
-  (iv) Let $X$, $Y$ be interior points of a convex set $\mathcal A$:
-  there is $\rho > 0$ with $B(X, \rho) \subset \mathcal A$ and $B(Y, \rho)
-  \subset \mathcal A$ (Proposition~\ref{prop:mdiscs}~(ii), with the
-  smaller of two radii). Let $Z = (1 - t)X + tY$ and $W \in B(Z, \rho)$,
-  $W = Z + \bm v$ with $|\bm v| < \rho$. Then $X + \bm v \in B(X, \rho)$
-  and $Y + \bm v \in B(Y, \rho)$ are in $\mathcal A$, and so is $W = (1 -
-  t)(X + \bm v) + t(Y + \bm v)$. So $B(Z, \rho) \subset \mathcal A$, and
-  $Z$ is an interior point.
+  (iv) Let $\mathcal A$ be a convex set, $X$ and $Y$ interior points of
+  $\mathcal A$, $t \in [0, 1]$ and $Z = (1 - t)X + tY$. We show that $Z$ is
+  an interior point.
 
-  (v) Let $\mathcal J = \{\tau : A_0 + \tau\,\bm e \in \mathcal A\}$, and
-  let $\tau_1 < \tau_2$ be in $\mathcal J$ and $\tau \in [\tau_1, \tau_2]$.
-  With $t = (\tau - \tau_1)/(\tau_2 - \tau_1) \in [0, 1]$, $\tau = (1 -
-  t)\tau_1 + t\tau_2$, and
+  By Proposition~\ref{prop:mdiscs}~(ii), there are $\rho_X > 0$ and $\rho_Y
+  > 0$ with $B(X, \rho_X) \subset \mathcal A$ and $B(Y, \rho_Y) \subset
+  \mathcal A$. Let $\rho = \min(\rho_X, \rho_Y) > 0$; then $B(X, \rho)
+  \subset B(X, \rho_X) \subset \mathcal A$, and likewise $B(Y, \rho)
+  \subset \mathcal A$.
+
+  Let $W \in B(Z, \rho)$ and $\bm v = W - Z$, so that $|\bm v| < \rho$.
+  The point $X + \bm v$ is at the distance $|\bm v| < \rho$ from $X$, so
+  $X + \bm v \in B(X, \rho) \subset \mathcal A$; likewise $Y + \bm v \in
+  \mathcal A$. With $O$ as reference point,
   \[
-    A_0 + \tau\,\bm e = (1 - t)(A_0 + \tau_1 \bm e) + t(A_0 + \tau_2 \bm e) ,
+    (1 - t)(X + \bm v - O) + t(Y + \bm v - O) = (1 - t)(X - O) + t(Y - O)
+    + \bm v = (Z - O) + \bm v = W - O ,
   \]
-  a point of the segment between two points of $\mathcal A$, hence in
-  $\mathcal A$: $\tau \in \mathcal J$. So $\mathcal J$ contains every
-  number between two of its elements: it is an interval.
+  so $W = (1 - t)(X + \bm v) + t(Y + \bm v)$ is a point of the segment
+  between two points of $\mathcal A$. Since $\mathcal A$ is convex, $W \in
+  \mathcal A$. Hence $B(Z, \rho) \subset \mathcal A$; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), $Z$ is an interior point of
+  $\mathcal A$, and the interior of $\mathcal A$ is convex.
+
+  (v) Let $\mathcal J = \{\tau \in \R : A_0 + \tau\,\bm e \in \mathcal
+  A\}$. By Definition~\ref{def:mconvex}, $\mathcal J$ is an interval if it
+  contains every number between two of its elements. Let $\tau_1 < \tau_2$
+  be in $\mathcal J$ and $\tau \in [\tau_1, \tau_2]$, and set
+  \[
+    t = \frac{\tau - \tau_1}{\tau_2 - \tau_1} .
+  \]
+  Since $0 \le \tau - \tau_1 \le \tau_2 - \tau_1$, $t \in [0, 1]$, and
+  $(1 - t)\tau_1 + t\tau_2 = \tau_1 + t(\tau_2 - \tau_1) = \tau$. With
+  $A_0$ as reference point,
+  \[
+    (1 - t)\bigl((A_0 + \tau_1\bm e) - A_0\bigr) + t\bigl((A_0 +
+    \tau_2\bm e) - A_0\bigr) = \bigl((1 - t)\tau_1 + t\tau_2\bigr)\bm e =
+    \tau\,\bm e ,
+  \]
+  so $A_0 + \tau\,\bm e = (1 - t)(A_0 + \tau_1\bm e) + t(A_0 + \tau_2\bm
+  e)$ is a point of the segment between two points of $\mathcal A$. Since
+  $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
+  $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
 \end{proof}
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}

@@ -10,21 +10,41 @@ otherwise; the proofs in the chapters cite them. The definitions of the
 topology are those of Ó Searcóid~\cite{osearcoid2007metric}, which are
 written with distances, as the rest of the book.
 
-The plane is $\R^2$, with the origin $O$ of the lawn's frame. Points are
-never added to each other nor multiplied by numbers; three operations
-mix points and vectors:
+The plane is an affine plane: its points are not vectors. Coordinates
+$(x, y)$ are taken in the lawn's frame, of origin $O$. Points are not
+added to each other nor multiplied by numbers, with one exception, the
+affine combinations below. The operations that mix points and vectors
+are:
 \begin{itemize}
   \item the difference $X - Y$ of two points is the vector from $Y$ to $X$,
     and a point plus a vector is a point;
-  \item a combination $\sum_i t_i V_i$ of points whose weights have the
-    sum $\sum_i t_i = 1$ is the point $A + \sum_i t_i (V_i - A)$; it does
-    not depend on the point $A$, since replacing $A$ by $A_1$ adds
-    $(A_1 - A) - \sum_i t_i (A_1 - A) = \bm 0$. For instance $(1 - t)X + tY
-    = X + t(Y - X)$;
+  \item (\emph{affine combinations}) for points $V_1, \dots, V_n$ and
+    numbers $t_1, \dots, t_n$ with $\sum_i t_i = 1$, the combination
+    $\sum_i t_i V_i$ is defined, with a reference point $A$, as the point
+    $A + \sum_i t_i (V_i - A)$. It does not depend on $A$: for another
+    point $A_1$, since $V_i - A_1 = (V_i - A) - (A_1 - A)$,
+    \[
+      A_1 + \sum_i t_i (V_i - A_1)
+      = A + (A_1 - A) + \sum_i t_i (V_i - A) - \Bigl(\sum_i t_i\Bigr)(A_1
+      - A)
+      = A + \sum_i t_i (V_i - A) ,
+    \]
+    because $\sum_i t_i = 1$. This is why the reference point is dropped
+    and the combination is written as if points were multiplied by numbers
+    and added: for instance $(1 - t)X + tY = X + t(Y - X)$, and the
+    midpoint $\frac12 X + \frac12 Y$. The convex combinations
+    (Definition~\ref{def:mconvex}) are of this kind. In the same way, when
+    the weights have the sum $0$, $\sum_i t_i V_i$ stands for the vector
+    $\sum_i t_i (V_i - A)$, which does not depend on $A$ either; so the
+    difference of two affine combinations is a vector, for instance
+    $(t X_1 + (1 - t) X_2) - (t Z_1 + (1 - t) Z_2)
+    = t (X_1 - Z_1) + (1 - t)(X_2 - Z_2)$;
   \item in a dot product, a point $X$ stands for the vector $X - O$: $X
     \cdot \bm e = (X - O) \cdot \bm e$ is the coordinate of $X$ along the
     unit vector $\bm e$.
-\end{itemize} The letters of this appendix are local to it:
+\end{itemize}
+
+The letters of this appendix are local to it:
 $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
 interval of $\R$, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors and $\bm e$ a
@@ -284,6 +304,17 @@ space.)
   point of $B(Y_0, \rho)$ is thus the centre of an open disc contained in
   it, and $B(Y_0, \rho)$ is open by Proposition~\ref{prop:mdiscs}~(ii).
 
+
+  \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
+  and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
+  B(Y, \rho_1)$, by the Cauchy--Schwarz inequality,
+  \[
+    Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
+    + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
+  \]
+  so $B(Y, \rho_1)$ lies in the half-plane, which is open by
+  Proposition~\ref{prop:mdiscs}~(ii).
+
   \begin{figure}[H]
     \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
       % (a) the open disc
@@ -338,17 +369,6 @@ space.)
       dashed lines are not part of the open sets.}
     \label{fig:mopendisc}
   \end{figure}
-
-
-  \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
-  and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
-  B(Y, \rho_1)$, by the Cauchy--Schwarz inequality,
-  \[
-    Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
-    + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
-  \]
-  so $B(Y, \rho_1)$ lies in the half-plane, which is open by
-  Proposition~\ref{prop:mdiscs}~(ii).
 
   (ii) \emph{Unions of open sets.} Let $Y$ be a point of a union of open
   sets. It lies in one of them, $\mathcal A_j$, and some open disc $B(Y,

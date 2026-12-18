@@ -622,16 +622,16 @@ vertices of a convex polygon and of a polygon that is not convex.
     polygon is convex: $\overline P$ is the intersection of the five closed
     half-planes bounded by the lines of its edges, on the side of $P$, so
     $\overline P$ is a convex set (Proposition~\ref{prop:mconvexsets}~(i))
-    that contains the vertices, and it contains their hull. Conversely,
+    that contains the vertices, hence their hull. Conversely,
     every point of $\overline P$ lies in one of the triangles with vertices
     $V_1$, $V_i$, $V_{i+1}$, so it is a convex combination of the vertices,
     in the hull (Proposition~\ref{prop:mconvexsets}~(ii)). Hence the hull
-    is $\overline P$. (b) The polygon is not convex: the segment $[V_3,
-    V_5]$ (dashed, blue) joins two points of $\overline P$ but leaves
-    $\overline P$. The hull is still made of the convex combinations of the
-    vertices, and it is the closure of the polygon with vertices $V_1, V_2,
-    V_3, V_5$: $\overline P$ together with the triangle with vertices $V_3,
-    V_4, V_5$ (blue), so the hull is larger than $\overline P$.}
+    is $\overline P$. (b) The polygon is not convex: the segment $[V_3, V_5]$ (dashed,
+    blue) joins two points of $\overline P$ but leaves $\overline P$. The
+    hull, made of the convex combinations of the vertices, is the union of
+    $\overline P$ (green) and of the closed triangle with vertices $V_3,
+    V_4, V_5$ (blue). This union, larger than $\overline P$, is the closure
+    of another polygon: the convex quadrilateral $V_1V_2V_3V_5$.}
   \label{fig:mpolyhull}
 \end{figure}
 

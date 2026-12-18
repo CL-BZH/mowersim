@@ -346,7 +346,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   intersection is the union of the complements, and the complement of a
   union the intersection of the complements.
 
-  (iii) \emph{The closed disc.} Its complement is $\{Z : |Z - Y_0| >
+  (iii) \emph{The closed disc} (Figure~\ref{fig:mcloseddisc}). Its
+  complement is $\{Z : |Z - Y_0| >
   \rho\}$. Let $Y$ be a point with $|Y - Y_0| > \rho$, and $\rho_1 = |Y -
   Y_0| - \rho > 0$. For $Z \in B(Y, \rho_1)$, that is $|Z - Y| < \rho_1$,
   Proposition~\ref{prop:mtriangle}~(iii) gives $|Y - Y_0| - |Z - Y_0| \le
@@ -354,10 +355,48 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   \[
     |Z - Y_0| \ge |Y - Y_0| - |Z - Y| > |Y - Y_0| - \rho_1 = \rho .
   \]
-  So $B(Y, \rho_1)$ lies in the complement, which is open
-  (Proposition~\ref{prop:mdiscs}~(ii)), and $\bar B(Y_0, \rho)$ is closed
-  (Proposition~\ref{prop:mdiscs}~(iii)). The
-  complement of a closed half-plane $\{Z \cdot \bm e \le c\}$ is the open
+  So $B(Y, \rho_1)$ lies in the complement. Every point of the complement
+  is thus the centre of an open disc contained in it, so the complement is
+  open (Proposition~\ref{prop:mdiscs}~(ii)), and $\bar B(Y_0, \rho)$ is
+  closed (Proposition~\ref{prop:mdiscs}~(iii)).
+
+  \begin{figure}[H]
+    \begin{minipage}[c]{0.45\textwidth}
+    \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+      \coordinate (Y0) at (0,0);
+      \coordinate (Y) at (2.4,0.9);
+      \coordinate (T) at ($(Y0)!1.2cm!(Y)$);
+      \fill[green!15] (Y0) circle (1.2);
+      \draw[thick, green!40!black] (Y0) circle (1.2);
+      \fill[blue!20] (Y) circle (1.3632);
+      \draw[densely dashed, blue!70!black] (Y) circle (1.3632);
+      \draw (Y0) -- (T);
+      \draw[blue!70!black] (T) -- (Y);
+      \fill (Y0) circle (0.03) node[below left=-1pt] {$Y_0$};
+      \fill (T) circle (0.03);
+      \fill[blue!70!black] (Y) circle (0.03);
+      \node[blue!70!black, above=1pt] at (Y) {$Y$};
+      \node[font=\footnotesize, above=1pt] at ($(Y0)!0.5!(T)$) {$\rho$};
+      \node[blue!70!black, font=\footnotesize, below right=-2pt] at
+        ($(T)!0.5!(Y)$) {$\rho_1$};
+      \fill[violet] (2.75,0.25) circle (0.03) node[below=1pt] {$Z$};
+      \node[green!40!black] at (-0.2,-0.6) {$\bar B(Y_0, \rho)$};
+      \node[blue!70!black, font=\footnotesize] at (2.55,1.75)
+        {$B(Y, \rho_1)$};
+    \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.5\textwidth}
+    \caption{Proof of Proposition~\ref{prop:mclosed}~(iii). For a point
+      $Y$ outside the closed disc $\bar B(Y_0, \rho)$ (green, with its
+      circle), the open disc $B(Y, \rho_1)$ of radius $\rho_1 = |Y - Y_0|
+      - \rho$ (blue, its circle dashed) touches that circle from outside,
+      so every point $Z$ of it is outside $\bar B(Y_0, \rho)$.}
+    \label{fig:mcloseddisc}
+    \end{minipage}
+  \end{figure}
+
+  \emph{Half-planes, lines and segments.} The complement of a closed
+  half-plane $\{Z \cdot \bm e \le c\}$ is the open
   half-plane $\{Z \cdot (-\bm e) < -c\}$. A line $\{Z : Z \cdot \bm e =
   c\}$ is the intersection of the closed half-planes $\{Z \cdot \bm e \le
   c\}$ and $\{Z \cdot (-\bm e) \le -c\}$. For a segment $[A_0, A_1]$, $A_0

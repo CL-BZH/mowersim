@@ -483,18 +483,22 @@ space.)
   vector perpendicular to $\bm u_0$. Since $(\bm u_0, \bm e)$ is an
   orthonormal basis, every point is
   \[
-    Z = A_0 + s\,\bm u_0 + s_\perp\,\bm e , \qquad s = (Z - A_0) \cdot \bm
+    Z = A_0 + s_\parallel\,\bm u_0 + s_\perp\,\bm e , \qquad s_\parallel = (Z -
+    A_0) \cdot \bm
     u_0 , \quad s_\perp = (Z - A_0) \cdot \bm e .
   \]
   The points of the segment are $(1 - t)A_0 + tA_1 = A_0 + t\,\ell_{01}\,
-  \bm u_0$, $t \in [0, 1]$, that is, the points with $s_\perp = 0$ and $s =
+  \bm u_0$, $t \in [0, 1]$, that is, the points with $s_\perp = 0$ and
+  $s_\parallel =
   t\,\ell_{01} \in [0, \ell_{01}]$. Hence
   \[
-    [A_0, A_1] = \{Z : s_\perp = 0\} \cap \{Z : s \ge 0\} \cap \{Z : s \le
+    [A_0, A_1] = \{Z : s_\perp = 0\} \cap \{Z : s_\parallel \ge 0\} \cap \{Z :
+    s_\parallel \le
     \ell_{01}\} .
   \]
   With $Z \cdot \bm v = (Z - O) \cdot \bm v$ (Section~\ref{sec:mdist}), $s_\perp
-  = Z \cdot \bm e - A_0 \cdot \bm e$ and $s = Z \cdot \bm u_0 - A_0 \cdot
+  = Z \cdot \bm e - A_0 \cdot \bm e$ and $s_\parallel = Z \cdot \bm u_0 - A_0
+  \cdot
   \bm u_0$. So the first set is the line $\{Z \cdot \bm e = A_0 \cdot \bm
   e\}$, the second is the closed half-plane $\{Z \cdot (-\bm u_0) \le -A_0
   \cdot \bm u_0\}$ and the third the closed half-plane $\{Z \cdot \bm u_0
@@ -521,18 +525,21 @@ space.)
         node[left] {$\bm e$};
       \fill (A0) circle (0.04) node[below left=-1pt] {$A_0$};
       \fill (A1) circle (0.04) node[above left=-1pt] {$A_1$};
-      \node[green!40!black, font=\footnotesize] at (0.45,-1.75) {$s = 0$};
+      \node[green!40!black, font=\footnotesize] at (0.45,-1.75) {$s_\parallel =
+      0$};
       \node[green!40!black, font=\footnotesize] at (3.65,-0.75)
-        {$s = \ell_{01}$};
+        {$s_\parallel = \ell_{01}$};
       \node[blue!70!black, font=\footnotesize, anchor=west] at
         ($(A0)!1.25!(A1)$) {$s_\perp = 0$};
     \end{tikzpicture}
     \end{minipage}\hfill
     \begin{minipage}[c]{0.5\textwidth}
     \caption{The segment $[A_0, A_1]$ (red) is the part of the line
-      $s_\perp = 0$ (dashed blue) between the lines $s = 0$ and $s =
+      $s_\perp = 0$ (dashed blue) between the lines $s_\parallel = 0$ and
+      $s_\parallel =
       \ell_{01}$ (dashed green), that is, the intersection of that line with
-      the closed half-planes $s \ge 0$ and $s \le \ell_{01}$, whose common
+      the closed half-planes $s_\parallel \ge 0$ and $s_\parallel \le
+      \ell_{01}$, whose common
       part is the green strip.}
     \label{fig:msegment}
     \end{minipage}

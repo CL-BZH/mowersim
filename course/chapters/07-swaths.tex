@@ -565,10 +565,12 @@ narrowest is therefore a good choice.
   Write $\bn = \bn(\theta)$, and let $\mathcal H$ be the convex hull of
   the vertices $V_1, \dots, V_n$ of $P$.
 
-  \emph{Step 1: the extreme values over $P$ are reached at vertices.} Each
-  edge $[V_i, V_{i+1}]$ lies in $\mathcal H$, which is convex
-  (Proposition~\ref{prop:mconvexsets}~(i) and~(ii)), so $\partial P \subset
-  \mathcal H$. Let $X \in P$ and $\bm e$ a unit vector. Each of the two
+  \emph{Step 1: the extreme values over $P$ are reached at vertices.} By
+  Proposition~\ref{prop:mconvexsets}~(ii), $\mathcal H$ is the set of the
+  convex combinations of the vertices; therefore each edge $[V_i,
+  V_{i+1}]$, made of the convex combinations $(1 - t)V_i + tV_{i+1}$, $t
+  \in [0, 1]$, lies in $\mathcal H$, and $\partial P \subset \mathcal H$. Let
+  $X \in P$ and $\bm e$ a unit vector. Each of the two
   half-lines $\{X + \tau\bm e : \tau \ge 0\}$ and $\{X - \tau\bm e : \tau
   \ge 0\}$ is connected (Theorem~\ref{thm:mconnected}~(i) and~(ii)),
   contains $X \in P$ and, $P$ being bounded, points outside $P$; so it
@@ -606,9 +608,10 @@ narrowest is therefore a good choice.
   where $\gamma$ is the direction for which $\bn(\gamma)$ points along
   $V_a - V_b$ (the cosine of the angle between two unit vectors
   $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
-  positive on the interval ($P$ is open and not empty, so it contains a disc
-  $B(Y, r)$, and its width, which is that of $\mathcal R$ by Step~2, is at
-  least $2r$ in every direction), so $\theta -
+  positive on the interval ($P$ is open and not empty, so $P$ contains a disc
+  $B(Y, r)$; therefore the width of $P$ is at least $2r$ in every
+  direction, and, by Step~2, the width of $\mathcal R$ is that of $P$), so
+  $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its ends
   (Proposition~\ref{prop:mconvexfn}). The ends are the directions where $V_a$

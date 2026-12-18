@@ -295,7 +295,8 @@ space.)
       of closed sets is closed, and so is the union of finitely many.
     \item The closed disc $\bar B(Y_0, \rho)$, the closed half-plane $\{Z :
       Z \cdot \bm e \le c\}$, lines and segments are closed; so are closed
-            polygonal lines (Definition~\ref{def:polygon}), which are finite unions
+            polygonal lines (Definition~\ref{def:polygon}), which are finite
+            unions
       of segments.
     \item The closure $\overline{\mathcal A}$ of any set $\mathcal A$ is
       closed. In particular, the closure $\overline P$ of a simple polygon
@@ -314,7 +315,8 @@ space.)
   \]
   so $Z \in B(Y_0, \rho)$: $B(Y, \rho_1) \subset B(Y_0, \rho)$. Every
   point of $B(Y_0, \rho)$ is thus the centre of an open disc contained in
-  it, and $B(Y_0, \rho)$ is open by Proposition~\ref{prop:mdiscs}~(ii).
+  $B(Y_0, \rho)$; therefore, by Proposition~\ref{prop:mdiscs}~(ii),
+  $B(Y_0, \rho)$ is open.
 
 
   \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
@@ -324,8 +326,10 @@ space.)
     Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
     + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
   \]
-  so $B(Y, \rho_1)$ lies in the half-plane, which is open by
-  Proposition~\ref{prop:mdiscs}~(ii).
+  so $B(Y, \rho_1)$ lies in the half-plane. Every point of the half-plane
+  is thus the centre of an open disc contained in the half-plane;
+  therefore, by Proposition~\ref{prop:mdiscs}~(ii), the half-plane is
+  open.
 
   \begin{figure}[H]
     \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
@@ -391,10 +395,14 @@ space.)
   \emph{Intersections of finitely many open sets.} Let $Y$ be a point of
   $\mathcal A_1 \cap \dots \cap \mathcal A_m$, the $\mathcal A_j$ being
   open. For each $j$, some open disc $B(Y, \rho_j)$ lies in $\mathcal A_j$.
-  Let $\rho = \min(\rho_1, \dots, \rho_m)$, which is positive as the
-  smallest of finitely many positive numbers. Then $B(Y, \rho) \subset B(Y,
+  Let $\rho = \min(\rho_1, \dots, \rho_m)$. The number $\rho$ is the
+  smallest of finitely many positive numbers; therefore $\rho > 0$. Then $B(Y,
+  \rho) \subset B(Y,
   \rho_j) \subset \mathcal A_j$ for every $j$, so $B(Y, \rho)$ lies in the
-  intersection, which is therefore open. (For infinitely many sets, the
+  intersection. Every point of the intersection is thus the centre of an
+  open disc contained in the intersection; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), the intersection is open. (For infinitely
+  many sets, the
   radii $\rho_j$ could have the infimum $0$: the open discs $B(Y_0, 1/j)$,
   $j \ge 1$, have the intersection $\{Y_0\}$, which is not open.)
 
@@ -406,16 +414,19 @@ space.)
     \R^2 \setminus \bigcap_j \mathcal F_j = \bigcup_j \bigl(\R^2 \setminus
     \mathcal F_j\bigr) ,
   \]
-  a union of open sets, which is open; so $\bigcap_j \mathcal F_j$ is
-  closed. A point is outside $\mathcal F_1 \cup \dots \cup \mathcal F_m$
+  a union of open sets. By the first part of (ii), this union is open;
+  therefore, by Proposition~\ref{prop:mdiscs}~(iii), $\bigcap_j \mathcal
+  F_j$ is closed. A point is outside $\mathcal F_1 \cup \dots \cup \mathcal F_m$
   exactly when it is outside every $\mathcal F_j$, so
   \[
     \R^2 \setminus (\mathcal F_1 \cup \dots \cup \mathcal F_m) =
     \bigl(\R^2 \setminus \mathcal F_1\bigr) \cap \dots \cap \bigl(\R^2
     \setminus \mathcal F_m\bigr) ,
   \]
-  an intersection of finitely many open sets, which is open; so $\mathcal
-  F_1 \cup \dots \cup \mathcal F_m$ is closed.
+  an intersection of finitely many open sets. By the first part of (ii),
+  this intersection is open; therefore, by
+  Proposition~\ref{prop:mdiscs}~(iii), $\mathcal F_1 \cup \dots \cup
+  \mathcal F_m$ is closed.
 
   (iii) \emph{The closed disc} (Figure~\ref{fig:mcloseddisc}). Its
   complement is $\{Z : |Z - Y_0| >
@@ -427,9 +438,10 @@ space.)
     |Z - Y_0| \ge |Y - Y_0| - |Z - Y| > |Y - Y_0| - \rho_1 = \rho .
   \]
   So $B(Y, \rho_1)$ lies in the complement. Every point of the complement
-  is thus the centre of an open disc contained in it, so the complement is
-  open (Proposition~\ref{prop:mdiscs}~(ii)), and $\bar B(Y_0, \rho)$ is
-  closed (Proposition~\ref{prop:mdiscs}~(iii)).
+  is thus the centre of an open disc contained in the complement;
+  therefore, by Proposition~\ref{prop:mdiscs}~(ii), the complement is
+  open, and, by Proposition~\ref{prop:mdiscs}~(iii), $\bar B(Y_0, \rho)$ is
+  closed.
 
   \begin{figure}[H]
     \begin{minipage}[c]{0.45\textwidth}
@@ -471,9 +483,9 @@ space.)
   \[
     \{Z : Z \cdot \bm e > c\} = \{Z : Z \cdot (-\bm e) < -c\} ,
   \]
-  the open half-plane of the unit vector $-\bm e$ and the number $-c$,
-  which is open by (i). So the closed half-plane is closed
-  (Proposition~\ref{prop:mdiscs}~(iii)).
+  the open half-plane of the unit vector $-\bm e$ and the number $-c$. By
+  (i), this complement is open; therefore, by
+  Proposition~\ref{prop:mdiscs}~(iii), the closed half-plane is closed.
 
   \emph{The line.} A point $Z$ has $Z \cdot \bm e = c$ exactly when $Z
   \cdot \bm e \le c$ and $Z \cdot (-\bm e) \le -c$, so
@@ -481,7 +493,8 @@ space.)
     \{Z : Z \cdot \bm e = c\} = \{Z : Z \cdot \bm e \le c\} \cap \{Z : Z
     \cdot (-\bm e) \le -c\} ,
   \]
-  an intersection of two closed half-planes, which is closed by (ii).
+  an intersection of two closed half-planes. These half-planes are
+  closed, as just shown; therefore, by (ii), the line is closed.
 
   \emph{The segment} (Figure~\ref{fig:msegment}). Let $A_0 \ne A_1$, $\ell_{01}
   = |A_1 - A_0|$, $\bm u_0 = (A_1 - A_0)/\ell_{01}$, and $\bm e$ a unit
@@ -551,7 +564,8 @@ space.)
   \end{figure}
 
     \emph{Closed polygonal lines.} A closed polygonal line is the union of
-  its finitely many edges, which are segments, so it is closed by (ii).
+  its finitely many edges. These edges are segments, which are closed, as
+  just shown; therefore, by (ii), the closed polygonal line is closed.
 
   (iv) If $\mathcal A$ is empty or the whole plane, $\overline{\mathcal A}
   = \mathcal A$ is closed (Definition~\ref{def:mboundary}). Otherwise, let
@@ -569,12 +583,15 @@ space.)
   $\mathcal A$, and $\operatorname{dist}(Z, \mathcal A) \ge \rho_Z > 0$ by
   Definition~\ref{def:minf}~(b). Hence $Z \notin \mathcal A$ and $Z \notin
   \partial\mathcal A$: $Z \notin \overline{\mathcal A}$. So $B(Y, \rho)$
-  lies in $\R^2 \setminus \overline{\mathcal A}$, which is open by
-  Proposition~\ref{prop:mdiscs}~(ii), and $\overline{\mathcal A}$ is closed
-  by Proposition~\ref{prop:mdiscs}~(iii). For a simple polygon $P$, the
+  lies in $\R^2 \setminus \overline{\mathcal A}$. Every point of $\R^2
+  \setminus \overline{\mathcal A}$ is thus the centre of an open disc
+  contained in $\R^2 \setminus \overline{\mathcal A}$; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), $\R^2 \setminus \overline{\mathcal
+  A}$ is open, and, by Proposition~\ref{prop:mdiscs}~(iii),
+  $\overline{\mathcal A}$ is closed. For a simple polygon $P$, the
   line $\partial P$ is the boundary of $P$ (Definition~\ref{def:polygon}),
-  so $\overline P = P \cup \partial P$ is the closure of $P$, which is
-  closed.
+  so $\overline P = P \cup \partial P$ is the closure of $P$; therefore,
+  by the first part of (iv), $\overline P$ is closed.
 \end{proof}
 
 \section{Convex sets and convex functions}
@@ -605,6 +622,24 @@ space.)
 A polygon $P$ (Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a
 convex set. Figure~\ref{fig:mpolyhull} compares the convex hull of the
 vertices of a convex polygon and of a polygon that is not convex.
+
+\begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
+  \begin{enumerate}[label=(\roman*)]
+    \item Discs (open or closed), half-planes, lines and segments are
+      convex, and so is any intersection of convex sets. In particular
+      $\operatorname{conv}\mathcal A$ is convex: it is the smallest convex
+      set that contains $\mathcal A$.
+    \item The convex hull of finitely many points $V_1, \dots, V_n$ is the
+      set of their convex combinations.
+    \item For every vector $\bm v$, the largest and the smallest value of
+      $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
+      reached at some of the points $V_i$.
+    \item The interior of a convex set is convex.
+    \item A convex set $\mathcal A$ meets a line $\{A_0 + \tau\,\bm e :
+      \tau \in \R\}$ in the points of parameters $\tau$ in an interval of
+      $\R$.
+  \end{enumerate}
+\end{proposition}
 
 \begin{figure}[H]
   \begin{tikzpicture}[scale=1.0, font=\small]
@@ -652,7 +687,8 @@ vertices of a convex polygon and of a polygon that is not convex.
     every point of $\overline P$ lies in one of the triangles with vertices
     $V_1$, $V_i$, $V_{i+1}$, so it is a convex combination of the vertices,
     in the hull (Proposition~\ref{prop:mconvexsets}~(ii)). Hence the hull
-    is $\overline P$. (b) The polygon is not convex: the segment $[V_3, V_5]$ (dashed,
+    is $\overline P$. (b) The polygon is not convex: the segment $[V_3, V_5]$
+    (dashed,
     blue) joins two points of $\overline P$ but leaves $\overline P$. The
     hull, made of the convex combinations of the vertices, is the union of
     $\overline P$ (green) and of the closed triangle with vertices $V_3,
@@ -660,24 +696,6 @@ vertices of a convex polygon and of a polygon that is not convex.
     of another polygon: the convex quadrilateral $V_1V_2V_3V_5$.}
   \label{fig:mpolyhull}
 \end{figure}
-
-\begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
-  \begin{enumerate}[label=(\roman*)]
-    \item Discs (open or closed), half-planes, lines and segments are
-      convex, and so is any intersection of convex sets. In particular
-      $\operatorname{conv}\mathcal A$ is convex: it is the smallest convex
-      set that contains $\mathcal A$.
-    \item The convex hull of finitely many points $V_1, \dots, V_n$ is the
-      set of their convex combinations.
-    \item For every vector $\bm v$, the largest and the smallest value of
-      $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
-      reached at some of the points $V_i$.
-    \item The interior of a convex set is convex.
-    \item A convex set $\mathcal A$ meets a line $\{A_0 + \tau\,\bm e :
-      \tau \in \R\}$ in the points of parameters $\tau$ in an interval of
-      $\R$.
-  \end{enumerate}
-\end{proposition}
 
 \begin{proof}
   (i) Let $B(Y_0, \rho)$ be an open disc, $X, Y \in B(Y_0, \rho)$ and $t \in
@@ -1029,8 +1047,10 @@ boundary}{mmissboundary}
   Theorem~\ref{thm:mconnected}~(v), and its only component is the plane).
   The disc is convex, hence connected (Proposition~\ref{prop:mconvexsets}
   and Theorem~\ref{thm:mconnected}~(v)), so by (i) it lies in one
-  component, which contains $Y$ and is therefore $\mathcal K$. So $\mathcal
-  K$ is open by Proposition~\ref{prop:mdiscs}~(ii).
+  component, which contains $Y$ and is therefore $\mathcal K$. Every point of
+  $\mathcal K$ is thus the centre of an open disc contained in $\mathcal
+  K$; therefore, by Proposition~\ref{prop:mdiscs}~(ii), $\mathcal K$ is
+  open.
 
   (iii) Let $X$, $Y$ be outside the disc and $R = \max(|X - Y_0|, |Y -
   Y_0|) > \rho$. The radial segment from $X$ to $X_R = Y_0 + R\,(X - Y_0)/|X
@@ -1190,8 +1210,9 @@ B(Y_0, \rho)$. Hence $\overline P$ is compact.
   \in \partial\Omega$ by Proposition~\ref{prop:mdiscs}~(i).
 
   \emph{A point $Y$ of $\partial P_i$, $i \ge 1$, is on $\partial\Omega$.}
-  $Y \in \overline{P_i} \subset P_0$, which is open, so some disc $B(Y,
-  \rho_0)$ lies in $P_0$. For $j \ge 1$, $j
+  $Y \in \overline{P_i} \subset P_0$, and $P_0$ is open; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), some disc $B(Y, \rho_0)$ lies in
+  $P_0$. For $j \ge 1$, $j
   \ne i$, $Y \notin \overline{P_j}$ (the closures of the holes are disjoint),
   so $\rho_j = \operatorname{dist}(Y, \overline{P_j}) > 0$. Let
   $r > 0$ and $r_1$ the smallest of $r$, $\rho_0$ and these $\rho_j$. Since $Y$

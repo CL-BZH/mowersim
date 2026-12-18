@@ -557,12 +557,19 @@ space.)
   two of its points: $(1 - t)X + tY \in \mathcal A$ for all $X, Y \in
   \mathcal A$ and $t \in [0, 1]$. A \emph{convex combination} of points
   $V_1, \dots, V_n$ is a point $\sum_i t_i V_i$ with weights $t_i \ge 0$
-  and $\sum_i t_i = 1$. The \emph{convex hull} $\operatorname{conv}\mathcal
+  and $\sum_i t_i = 1$.\footnotemark{} The \emph{convex hull} $\operatorname{conv}\mathcal
   A$ of a set $\mathcal A$ is the intersection of all the convex sets that
   contain $\mathcal A$. An \emph{interval} of $\R$ is a set $\mathcal J$
   that contains every number between two of its elements, that is, a
   convex subset of $\R$.
 \end{definition}
+\footnotetext{A convex combination is an affine combination (see the
+  beginning of this appendix) whose weights are also non-negative. It is
+  then a weighted average of the points, and it lies among them. For two
+  points, the convex combinations $(1 - t)X + tY = X + t(Y - X)$, $t \in
+  [0, 1]$, trace the segment $[X, Y]$; the affine combinations, with any
+  $t \in \R$, trace the whole line through $X$ and $Y$, beyond $X$ for $t <
+  0$ and beyond $Y$ for $t > 1$.}
 
 \begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
   \begin{enumerate}[label=(\roman*)]

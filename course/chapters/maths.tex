@@ -242,6 +242,20 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   \notin B(Y, \rho)$.
 \end{proof}
 
+Definition~\ref{def:mnorm} calls $B(Y_0, \rho)$ \emph{open} and $\bar
+B(Y_0, \rho)$ \emph{closed}, and the half-planes defined by a strict or a
+wide inequality are called open and closed in the same way. These names
+come from the inequalities ($<$ leaves the circle or the line out, $\le$
+keeps it), whereas being an open or a closed set is a property defined by
+the boundary (Definition~\ref{def:mboundary}). The next proposition checks
+that the names are right, and shows that the other sets the book uses ---
+lines, segments, closed polygonal lines --- are closed. (The check is not
+empty: in a general metric space a closed ball is still a closed set, but
+it need not be the closure of the open ball; with the distance equal to $1$
+between any two distinct points, the open ball of radius $1$ is a single
+point, a closed set, and the closed ball of radius $1$ is the whole
+space.)
+
 \begin{proposition}[unbreakable]{Open and closed sets of the book}{mclosed}
   Let $Y_0$ be a point, $\rho > 0$, $\bm e$ a unit vector and $c$ a
   number.
@@ -336,15 +350,40 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   so $B(Y, \rho_1)$ lies in the half-plane, which is open by
   Proposition~\ref{prop:mdiscs}~(ii).
 
-  (ii) A point of a union of open sets lies in one of them, and an open disc
-  about it lies in that set (Proposition~\ref{prop:mdiscs}~(ii)), so in the
-  union. A point $Y$ of the intersection of open sets $\mathcal A_1, \dots,
-  \mathcal A_m$ is the centre of discs $B(Y, \rho_j) \subset \mathcal A_j$;
-  the disc of radius $\min_j \rho_j > 0$ lies in all of them. The
-  statements on closed sets follow by
-  Proposition~\ref{prop:mdiscs}~(iii), since the complement of an
-  intersection is the union of the complements, and the complement of a
-  union the intersection of the complements.
+  (ii) \emph{Unions of open sets.} Let $Y$ be a point of a union of open
+  sets. It lies in one of them, $\mathcal A_j$, and some open disc $B(Y,
+  \rho)$ lies in $\mathcal A_j$ (Proposition~\ref{prop:mdiscs}~(ii)), hence
+  in the union. Every point of the union is thus the centre of an open disc
+  contained in it, and the union is open.
+
+  \emph{Intersections of finitely many open sets.} Let $Y$ be a point of
+  $\mathcal A_1 \cap \dots \cap \mathcal A_m$, the $\mathcal A_j$ being
+  open. For each $j$, some open disc $B(Y, \rho_j)$ lies in $\mathcal A_j$.
+  Let $\rho = \min(\rho_1, \dots, \rho_m)$, which is positive as the
+  smallest of finitely many positive numbers. Then $B(Y, \rho) \subset B(Y,
+  \rho_j) \subset \mathcal A_j$ for every $j$, so $B(Y, \rho)$ lies in the
+  intersection, which is therefore open. (For infinitely many sets, the
+  radii $\rho_j$ could have the infimum $0$: the open discs $B(Y_0, 1/j)$,
+  $j \ge 1$, have the intersection $\{Y_0\}$, which is not open.)
+
+  \emph{Closed sets.} Let $\mathcal F_j$ be closed sets, so that their
+  complements $\R^2 \setminus \mathcal F_j$ are open
+  (Proposition~\ref{prop:mdiscs}~(iii)). A point is outside $\bigcap_j
+  \mathcal F_j$ exactly when it is outside one of the $\mathcal F_j$, so
+  \[
+    \R^2 \setminus \bigcap_j \mathcal F_j = \bigcup_j \bigl(\R^2 \setminus
+    \mathcal F_j\bigr) ,
+  \]
+  a union of open sets, which is open; so $\bigcap_j \mathcal F_j$ is
+  closed. A point is outside $\mathcal F_1 \cup \dots \cup \mathcal F_m$
+  exactly when it is outside every $\mathcal F_j$, so
+  \[
+    \R^2 \setminus (\mathcal F_1 \cup \dots \cup \mathcal F_m) =
+    \bigl(\R^2 \setminus \mathcal F_1\bigr) \cap \dots \cap \bigl(\R^2
+    \setminus \mathcal F_m\bigr) ,
+  \]
+  an intersection of finitely many open sets, which is open; so $\mathcal
+  F_1 \cup \dots \cup \mathcal F_m$ is closed.
 
   (iii) \emph{The closed disc} (Figure~\ref{fig:mcloseddisc}). Its
   complement is $\{Z : |Z - Y_0| >
@@ -395,20 +434,85 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
     \end{minipage}
   \end{figure}
 
-  \emph{Half-planes, lines and segments.} The complement of a closed
-  half-plane $\{Z \cdot \bm e \le c\}$ is the open
-  half-plane $\{Z \cdot (-\bm e) < -c\}$. A line $\{Z : Z \cdot \bm e =
-  c\}$ is the intersection of the closed half-planes $\{Z \cdot \bm e \le
-  c\}$ and $\{Z \cdot (-\bm e) \le -c\}$. For a segment $[A_0, A_1]$, $A_0
-  \ne A_1$, let $\bm u_0 = (A_1 - A_0)/|A_1 - A_0|$ and $\bm e$ a unit
-  vector perpendicular to it. Since $(\bm u_0, \bm e)$ is an orthonormal
-  basis, every point is $Z = A_0 + ((Z - A_0) \cdot \bm u_0)\,\bm u_0 + ((Z
-  - A_0) \cdot \bm e)\,\bm e$. The points of the segment are $(1 - t)A_0 + tA_1
-  = A_0 + t\,|A_1 - A_0|\,
-  \bm u_0$, $t \in [0, 1]$, so $Z \in [A_0, A_1]$ exactly when $(Z - A_0)
-  \cdot \bm e = 0$ and $0 \le (Z - A_0) \cdot \bm u_0 \le |A_1 - A_0|$: the
-  segment is the intersection of a line and two closed half-planes. All these
-  sets are closed by (ii).
+  \emph{The closed half-plane.} Since $Z \cdot (-\bm e) = -\,Z \cdot \bm
+  e$, the complement of $\{Z : Z \cdot \bm e \le c\}$ is
+  \[
+    \{Z : Z \cdot \bm e > c\} = \{Z : Z \cdot (-\bm e) < -c\} ,
+  \]
+  the open half-plane of the unit vector $-\bm e$ and the number $-c$,
+  which is open by (i). So the closed half-plane is closed
+  (Proposition~\ref{prop:mdiscs}~(iii)).
+
+  \emph{The line.} A point $Z$ has $Z \cdot \bm e = c$ exactly when $Z
+  \cdot \bm e \le c$ and $Z \cdot (-\bm e) \le -c$, so
+  \[
+    \{Z : Z \cdot \bm e = c\} = \{Z : Z \cdot \bm e \le c\} \cap \{Z : Z
+    \cdot (-\bm e) \le -c\} ,
+  \]
+  an intersection of two closed half-planes, which is closed by (ii).
+
+  \emph{The segment} (Figure~\ref{fig:msegment}). Let $A_0 \ne A_1$, $\ell_{01}
+  = |A_1 - A_0|$, $\bm u_0 = (A_1 - A_0)/\ell_{01}$, and $\bm e$ a unit
+  vector perpendicular to $\bm u_0$. Since $(\bm u_0, \bm e)$ is an
+  orthonormal basis, every point is
+  \[
+    Z = A_0 + s\,\bm u_0 + s_\perp\,\bm e , \qquad s = (Z - A_0) \cdot \bm
+    u_0 , \quad s_\perp = (Z - A_0) \cdot \bm e .
+  \]
+  The points of the segment are $(1 - t)A_0 + tA_1 = A_0 + t\,\ell_{01}\,
+  \bm u_0$, $t \in [0, 1]$, that is, the points with $s_\perp = 0$ and $s =
+  t\,\ell_{01} \in [0, \ell_{01}]$. Hence
+  \[
+    [A_0, A_1] = \{Z : s_\perp = 0\} \cap \{Z : s \ge 0\} \cap \{Z : s \le
+    \ell_{01}\} .
+  \]
+  With $Z \cdot \bm v = (Z - O) \cdot \bm v$ (Section~\ref{sec:mdist}), $s_\perp
+  = Z \cdot \bm e - A_0 \cdot \bm e$ and $s = Z \cdot \bm u_0 - A_0 \cdot
+  \bm u_0$. So the first set is the line $\{Z \cdot \bm e = A_0 \cdot \bm
+  e\}$, the second is the closed half-plane $\{Z \cdot (-\bm u_0) \le -A_0
+  \cdot \bm u_0\}$ and the third the closed half-plane $\{Z \cdot \bm u_0
+  \le A_0 \cdot \bm u_0 + \ell_{01}\}$. These are closed, and so is their
+  intersection, by (ii).
+
+  \begin{figure}[H]
+    \begin{minipage}[c]{0.45\textwidth}
+    \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+      \coordinate (A0) at (0,0);
+      \coordinate (A1) at (3.2,1.0);
+      \fill[green!12] ($(A0)+(-0.45,1.44)$) -- ($(A1)+(-0.45,1.44)$) --
+        ($(A1)+(0.45,-1.44)$) -- ($(A0)+(0.45,-1.44)$) -- cycle;
+      \draw[densely dashed, green!40!black] ($(A0)+(-0.45,1.44)$) --
+        ($(A0)+(0.45,-1.44)$);
+      \draw[densely dashed, green!40!black] ($(A1)+(-0.45,1.44)$) --
+        ($(A1)+(0.45,-1.44)$);
+      \draw[densely dashed, blue!70!black] ($(A0)!-0.25!(A1)$) --
+        ($(A0)!1.25!(A1)$);
+      \draw[very thick, red!70!black] (A0) -- (A1);
+      \draw[->, thick] (A0) -- ($(A0)!0.3!(A1)$);
+      \node[below right=-2pt] at ($(A0)!0.25!(A1)$) {$\bm u_0$};
+      \draw[->, thick] (A0) -- ($(A0)+(-0.286,0.916)$)
+        node[left] {$\bm e$};
+      \fill (A0) circle (0.04) node[below left=-1pt] {$A_0$};
+      \fill (A1) circle (0.04) node[above left=-1pt] {$A_1$};
+      \node[green!40!black, font=\footnotesize] at (0.45,-1.75) {$s = 0$};
+      \node[green!40!black, font=\footnotesize] at (3.65,-0.75)
+        {$s = \ell_{01}$};
+      \node[blue!70!black, font=\footnotesize, anchor=west] at
+        ($(A0)!1.25!(A1)$) {$s_\perp = 0$};
+    \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.5\textwidth}
+    \caption{The segment $[A_0, A_1]$ (red) is the part of the line
+      $s_\perp = 0$ (dashed blue) between the lines $s = 0$ and $s =
+      \ell_{01}$ (dashed green), that is, the intersection of that line with
+      the closed half-planes $s \ge 0$ and $s \le \ell_{01}$, whose common
+      part is the green strip.}
+    \label{fig:msegment}
+    \end{minipage}
+  \end{figure}
+
+  \emph{Closed polygonal lines.} A closed polygonal line is the union of
+  its finitely many edges, which are segments, so it is closed by (ii).
 \end{proof}
 
 \section{Convex sets and convex functions}
@@ -891,7 +995,7 @@ B(Y_0, \rho)$. Hence $\overline P$ is compact.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
     \fill[green!15] (0,0) -- (5,0) -- (5.5,2.5) -- (2.5,3.2) -- (0,2.2) --
       cycle;
     \fill[white] (2,1) rectangle (3,1.8);
@@ -903,7 +1007,8 @@ B(Y_0, \rho)$. Hence $\overline P$ is compact.
     \node[green!40!black] at (0.75,1.5) {$\Omega$};
     \node[green!40!black, right] at (5.3,1.3) {$\partial P_0$};
     \node[green!40!black, left] at (2,1.6) {$\partial P_1$};
-    \node[fill=white, inner sep=1pt] at (2.45,1.4) {$\overline{P_1}$};
+    \node[fill=white, inner sep=0.5pt, font=\footnotesize] at (2.36,1.4)
+    {$\overline{P_1}$};
     % a point of P0 and a point of P1, with discs
     \draw[dashed, red!70!black] (3.9,0) circle (0.45);
     \fill[red!70!black] (3.9,0) circle (0.05);

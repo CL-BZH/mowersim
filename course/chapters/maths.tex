@@ -619,6 +619,64 @@ space.)
   Both weights are non-negative exactly when $t \in [0, 1]$: the convex
   combinations trace only the segment $[X, Y]$.}
 
+Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    % (a) a convex set
+    \fill[green!15] (1.2,1.2) ellipse (1.25 and 0.95);
+    \draw[thick, green!40!black] (1.2,1.2) ellipse (1.25 and 0.95);
+    \draw[blue!70!black, thick] (0.4,0.8) -- (1.9,1.75);
+    \fill[blue!70!black] (0.4,0.8) circle (0.05) node[below left=-1pt] {$X$}
+      (1.9,1.75) circle (0.05) node[above right=-1pt] {$Y$};
+    \node at (1.2,-0.6) {(a) convex};
+    % (b) a set that is not convex
+    \begin{scope}[xshift=3.6cm]
+      \fill[green!15] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) -- (0.8,0.9) --
+        (0.8,2.2) -- (0,2.2) -- cycle;
+      \draw[thick, green!40!black] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) --
+        (0.8,0.9) -- (0.8,2.2) -- (0,2.2) -- cycle;
+      \draw[blue!70!black, thick] (0.4,1.9) -- (0.8,1.6);
+      \draw[red!70!black, thick, densely dashed] (0.8,1.6) -- (1.6,1.0);
+      \draw[blue!70!black, thick] (1.6,1.0) -- (2.0,0.7);
+      \fill[blue!70!black] (0.4,1.9) circle (0.05) node[left] {$X$}
+        (2.0,0.7) circle (0.05) node[below] {$Y$};
+      \node at (1.2,-0.6) {(b) not convex};
+    \end{scope}
+    % (c) the convex hull of eight points
+    \begin{scope}[xshift=7.4cm]
+      \coordinate (V1) at (0,0.4);
+      \coordinate (V2) at (1.6,0);
+      \coordinate (V3) at (2.6,0.9);
+      \coordinate (V4) at (1.9,2.1);
+      \coordinate (V5) at (0.4,1.8);
+      \fill[green!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+      \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+        cycle;
+      \foreach \p in {(V1),(V2),(V3),(V4),(V5),(1.2,0.9),(1.7,1.3),
+          (0.8,1.3)}
+        \fill \p circle (0.05);
+      \node[below left=-2pt] at (V1) {$V_1$};
+      \node[right] at (V2) {$V_2$};
+      \node[right] at (V3) {$V_3$};
+      \node[right] at (V4) {$V_4$};
+      \node[above left=-2pt] at (V5) {$V_5$};
+      
+      \node at (1.3,-0.6) {(c) convex hull};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{(a) A convex set contains the segment between any two of its
+    points. (b) A set that is not convex: part of the segment from $X$ to
+    $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
+    closure $\overline P$ (green, with its edges) of the polygon $P$
+    (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
+    of these points: the three other points lie in $\overline P$, and the
+    polygon is convex, so the hull is $\overline P$ (the argument is given
+    with Figure~\ref{fig:mpolyhull}~(a) below).}
+  \label{fig:mconvex}
+\end{figure}
+
 A polygon $P$ (Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a
 convex set. Figure~\ref{fig:mpolyhull} compares the convex hull of the
 vertices of a convex polygon and of a polygon that is not convex.
@@ -733,13 +791,139 @@ vertices of a convex polygon and of a polygon that is not convex.
   Hence $\mathcal H \subset \mathcal C_0$ for every such $\mathcal C_0$,
   and $\mathcal H \subset \operatorname{conv}\{V_i\}$.
 
-  (iii) By (ii), a point of the hull is $X = \sum_i t_i V_i$, and with $M =
-  \max_j V_j \cdot \bm v$,
+  (iii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
+  (ii), every point $X \in \mathcal H$ is a convex combination
   \[
-    X \cdot \bm v = \sum_i t_i\, V_i \cdot \bm v \le \sum_i t_i\, M = M ,
+    X = \sum_{i=1}^n t_i V_i , \qquad t_i \ge 0 \text{ for every } i,
+    \qquad \sum_{i=1}^n t_i = 1 .
   \]
-  a value reached at the $V_j$ that gives $M$. The smallest value is
-  treated in the same way.
+  With the origin $O$ as reference point, this means $X - O =
+  \sum_{i=1}^n t_i (V_i - O)$ (beginning of this appendix). The $n$
+  numbers $V_1 \cdot \bm v, \dots, V_n \cdot \bm v$ are finitely many, so
+  they have a largest and a smallest element:
+  \[
+    M_+ = \max_{1 \le i \le n} V_i \cdot \bm v , \qquad
+    M_- = \min_{1 \le i \le n} V_i \cdot \bm v .
+  \]
+
+  \emph{Largest value.} By the linearity of the dot product, then because
+  $V_i \cdot \bm v \le M_+$ and $t_i \ge 0$ for every $i$,
+  \[
+    X \cdot \bm v = (X - O) \cdot \bm v
+    = \sum_{i=1}^n t_i\, (V_i - O) \cdot \bm v
+    = \sum_{i=1}^n t_i\, V_i \cdot \bm v
+    \le \sum_{i=1}^n t_i\, M_+ = M_+ \sum_{i=1}^n t_i = M_+ .
+  \]
+  Moreover $M_+ = V_{i^*} \cdot \bm v$ for at least one index $i^*$, and
+  $V_{i^*} \in \mathcal H$ (the weight $1$ on $V_{i^*}$ and $0$ on the
+  others). Hence the largest value of $X \cdot \bm v$ over $\mathcal H$
+  exists, is $M_+$, and is reached at the point $V_{i^*}$.
+
+  \emph{Smallest value.} In the same way, because $V_i \cdot \bm v \ge M_-$
+  and $t_i \ge 0$ for every $i$,
+  \[
+    X \cdot \bm v = \sum_{i=1}^n t_i\, V_i \cdot \bm v
+    \ge \sum_{i=1}^n t_i\, M_- = M_- \sum_{i=1}^n t_i = M_- ,
+  \]
+  and $M_- = V_{j^*} \cdot \bm v$ for at least one index $j^*$, with
+  $V_{j^*} \in \mathcal H$. Hence the smallest value of $X \cdot \bm v$
+  over $\mathcal H$ is $M_-$, reached at the point $V_{j^*}$.
+
+  This is what makes the width of a polygon across a direction computable
+  from its vertices alone: the proof of Theorem~\ref{thm:minwidth} uses
+  (iii) to replace the supremum and the infimum over the infinitely many
+  points of the polygon by a maximum and a minimum over its $n$
+  vertices. Figure~\ref{fig:msweep} shows the two extreme values for two
+  directions $\bm v$.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \coordinate (V1) at (0,0.4);
+    \coordinate (V2) at (1.6,0);
+    \coordinate (V3) at (2.6,0.9);
+    \coordinate (V4) at (1.9,2.1);
+    \coordinate (V5) at (0.4,1.8);
+    \fill[green!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \begin{scope}[rotate=60]
+      \draw[gray, densely dashed, thin] (0.692,-2.15) -- (0.692,0.90);
+      \draw[gray, densely dashed, thin] (1.038,-2.15) -- (1.038,0.90);
+      \draw[gray, densely dashed, thin] (1.385,-2.15) -- (1.385,0.90);
+      \draw[gray, densely dashed, thin] (1.731,-2.15) -- (1.731,0.90);
+      \draw[gray, densely dashed, thin] (2.077,-2.15) -- (2.077,0.90);
+      \draw[gray, densely dashed, thin] (2.423,-2.15) -- (2.423,0.90);
+      \draw[blue!70!black, thick] (0.346,-2.15) -- (0.346,0.90);
+      \draw[red!70!black, thick] (2.769,-2.15) -- (2.769,0.90);
+      \coordinate (Lm) at (0.346,-2.15); \coordinate (Lp) at (2.769,0.90);
+      \draw[->, thick] (-0.654,1.25) -- ++(0.7,0) node[pos=0.5,
+        below right] {$\bm v$};
+    \end{scope}
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \foreach \p in {(V1),(V2),(V3),(V4),(V5),(1.2,0.9),(1.7,1.3),(0.8,1.3)}
+      \fill \p circle (0.05);
+    \fill[red!70!black] (V4) circle (0.08); \fill[blue!70!black] (V1) circle
+    (0.08);
+    \node[below left=-2pt] at (V1) {$V_1$};
+    \node[below right=-2pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[above right=-2pt] at (V4) {$V_4$};
+    \node[above left=-2pt] at (V5) {$V_5$};
+    \node[red!70!black, anchor=south west, font=\footnotesize] at (Lp) {$X
+    \cdot \bm v = M_+$};
+    \node[blue!70!black, anchor=north, font=\footnotesize] at (Lm) {$X \cdot
+    \bm v = M_-$};
+    \node at (1.3,-1.5) {(a) a generic direction $\bm v$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \coordinate (V1) at (0,0.4);
+    \coordinate (V2) at (1.6,0);
+    \coordinate (V3) at (2.6,0.9);
+    \coordinate (V4) at (1.9,2.1);
+    \coordinate (V5) at (0.4,1.8);
+    \fill[green!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \begin{scope}[rotate=-48.01]
+      \draw[gray, densely dashed, thin] (-0.764,-0.08) -- (-0.764,3.17);
+      \draw[gray, densely dashed, thin] (-0.459,-0.08) -- (-0.459,3.17);
+      \draw[gray, densely dashed, thin] (-0.153,-0.08) -- (-0.153,3.17);
+      \draw[gray, densely dashed, thin] (0.153,-0.08) -- (0.153,3.17);
+      \draw[gray, densely dashed, thin] (0.459,-0.08) -- (0.459,3.17);
+      \draw[gray, densely dashed, thin] (0.765,-0.08) -- (0.765,3.17);
+      \draw[blue!70!black, thick] (-1.070,-0.08) -- (-1.070,3.17);
+      \draw[red!70!black, thick] (1.070,-0.08) -- (1.070,3.17);
+      \coordinate (Lm) at (-1.070,-0.08); \coordinate (Lp) at (1.070,3.17);
+      \draw[->, thick] (-2.070,2.82) -- ++(0.7,0) node[pos=0.5,
+        above right] {$\bm v$};
+    \end{scope}
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \foreach \p in {(V1),(V2),(V3),(V4),(V5),(1.2,0.9),(1.7,1.3),(0.8,1.3)}
+      \fill \p circle (0.05);
+    \draw[red!70!black, line width=1.6pt] (V2) -- (V3); \fill[red!70!black]
+    (V2) circle (0.08); \fill[red!70!black] (V3) circle (0.08);
+    \fill[blue!70!black] (V5) circle (0.08);
+    \node[below left=-2pt] at (V1) {$V_1$};
+    \node[below right=-2pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[above right=-2pt] at (V4) {$V_4$};
+    \node[above left=-2pt] at (V5) {$V_5$};
+    \node[red!70!black, anchor=south west, font=\footnotesize] at (Lp) {$X
+    \cdot \bm v = M_+$};
+    \node[blue!70!black, anchor=north east, font=\footnotesize] at (Lm) {$X
+    \cdot \bm v = M_-$};
+    \node at (1.3,-1.5) {(b) $\bm v$ perpendicular to $[V_2, V_3]$};
+  \end{tikzpicture}
+  \caption{Proposition~\ref{prop:mconvexsets}~(iii) on the hull of the eight
+    points of Figure~\ref{fig:mconvex}~(c) (green). The lines $\{X : X
+    \cdot \bm v = c\}$ are perpendicular to $\bm v$; as $c$ grows, they
+    sweep across the hull in the direction of $\bm v$ (dashed, grey). The
+    first line that meets the hull is $X \cdot \bm v = M_-$ (blue), the last
+    one is $X \cdot \bm v = M_+$ (red), and each touches the hull at
+    vertices. (a) The largest value $M_+$ is reached at $V_4$ only, the
+    smallest value $M_-$ at $V_1$ only. (b) Here $\bm v$ is perpendicular to
+    the edge $[V_2, V_3]$: the largest value is reached at $V_2$ and at
+    $V_3$, and along the whole edge between them (red); the smallest value
+    is reached at $V_5$.}
+  \label{fig:msweep}
+\end{figure}
+
 
   (iv) Let $X$, $Y$ be interior points of a convex set $\mathcal A$:
   there is $\rho > 0$ with $B(X, \rho) \subset \mathcal A$ and $B(Y, \rho)
@@ -761,68 +945,6 @@ vertices of a convex polygon and of a polygon that is not convex.
   $\mathcal A$: $\tau \in \mathcal J$. So $\mathcal J$ contains every
   number between two of its elements: it is an interval.
 \end{proof}
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
-    % (a) a convex set
-    \fill[green!15] (1.2,1.2) ellipse (1.25 and 0.95);
-    \draw[thick, green!40!black] (1.2,1.2) ellipse (1.25 and 0.95);
-    \draw[blue!70!black, thick] (0.4,0.8) -- (1.9,1.75);
-    \fill[blue!70!black] (0.4,0.8) circle (0.05) node[below left=-1pt] {$X$}
-      (1.9,1.75) circle (0.05) node[above right=-1pt] {$Y$};
-    \node at (1.2,-0.6) {(a) convex};
-    % (b) a set that is not convex
-    \begin{scope}[xshift=3.6cm]
-      \fill[green!15] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) -- (0.8,0.9) --
-        (0.8,2.2) -- (0,2.2) -- cycle;
-      \draw[thick, green!40!black] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) --
-        (0.8,0.9) -- (0.8,2.2) -- (0,2.2) -- cycle;
-      \draw[blue!70!black, thick] (0.4,1.9) -- (0.8,1.6);
-      \draw[red!70!black, thick, densely dashed] (0.8,1.6) -- (1.6,1.0);
-      \draw[blue!70!black, thick] (1.6,1.0) -- (2.0,0.7);
-      \fill[blue!70!black] (0.4,1.9) circle (0.05) node[left] {$X$}
-        (2.0,0.7) circle (0.05) node[below] {$Y$};
-      \node at (1.2,-0.6) {(b) not convex};
-    \end{scope}
-    % (c) the convex hull of points and the largest value of X . v
-    \begin{scope}[xshift=7.4cm]
-      \coordinate (V1) at (0,0.4);
-      \coordinate (V2) at (1.6,0);
-      \coordinate (V3) at (2.6,0.9);
-      \coordinate (V4) at (1.9,2.1);
-      \coordinate (V5) at (0.4,1.8);
-      \fill[green!15] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
-      \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
-        cycle;
-      \foreach \p in {(V1),(V2),(V3),(V4),(V5),(1.2,0.9),(1.7,1.3),
-          (0.8,1.3)}
-        \fill \p circle (0.05);
-      \node[below left=-2pt] at (V1) {$V_1$};
-      \node[right] at (V2) {$V_2$};
-      \node[right] at (V3) {$V_3$};
-      \node[right] at (V4) {$V_4$};
-      \node[above left=-2pt] at (V5) {$V_5$};
-      % v points up and to the right; the line of largest value through V4
-      \draw[->, thick] (3.0,1.3) -- ++(60:0.7) node[right] {$\bm v$};
-      \draw[red!70!black, dashed] ($(V4)+(150:1.3)$) -- ($(V4)+(-30:1.1)$);
-      \node[red!70!black, font=\footnotesize, anchor=south] at
-        ($(V4)+(150:1.3)$) {largest $X \cdot \bm v$};
-      \node at (1.3,-0.6) {(c) convex hull};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{(a) A convex set contains the segment between any two of its
-    points. (b) A set that is not convex: part of the segment from $X$ to
-    $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
-    closure $\overline P$ (green, with its edges) of the polygon $P$
-    (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
-    of these points: the three other points lie in $\overline P$, and the
-    polygon is convex, so the hull is $\overline P$, as in
-    Figure~\ref{fig:mpolyhull}~(a). The largest value of $X \cdot \bm v$
-    over the hull is reached at a vertex, here $V_4$, on
-    the line perpendicular to $\bm v$ (dashed) that touches the hull.}
-  \label{fig:mconvex}
-\end{figure}
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if

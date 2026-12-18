@@ -53,7 +53,7 @@ unit vector.
 \section{Distances}
 \label{sec:mdist}
 
-\begin{definition}[unbreakable]{Norm, distance, discs}{mnorm}
+\begin{definition}[unbreakable]{Norm, distance, discs, half-planes}{mnorm}
   For vectors $\bm v = (v_1, v_2)$ and $\bm w = (w_1, w_2)$, the
   \emph{dot product} is $\bm v \cdot \bm w = v_1 w_1 + v_2 w_2$ and the
   \emph{norm} is $|\bm v| = \sqrt{\bm v \cdot \bm v}$. The
@@ -63,6 +63,13 @@ unit vector.
   \[
     B(Y, \rho) = \{\, Z : |Z - Y| < \rho \,\}, \qquad
     \bar B(Y, \rho) = \{\, Z : |Z - Y| \le \rho \,\}.
+  \]
+  For a unit vector $\bm e$ and a number $c$, the \emph{open half-plane},
+  the \emph{closed half-plane} and the \emph{line} of $\bm e$ and $c$ are
+  \[
+    \{\, Z : Z \cdot \bm e < c \,\}, \qquad
+    \{\, Z : Z \cdot \bm e \le c \,\}, \qquad
+    \{\, Z : Z \cdot \bm e = c \,\}.
   \]
   A set of points is \emph{bounded} if it lies in some disc.
 \end{definition}
@@ -263,8 +270,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 \end{proof}
 
 Definition~\ref{def:mnorm} calls $B(Y_0, \rho)$ \emph{open} and $\bar
-B(Y_0, \rho)$ \emph{closed}, and the half-planes defined by a strict or a
-wide inequality are called open and closed in the same way. These names
+B(Y_0, \rho)$ \emph{closed}, and calls the half-plane of a strict
+inequality open and that of a wide inequality closed. These names
 come from the inequalities ($<$ leaves the circle or the line out, $\le$
 keeps it), whereas being an open or a closed set is a property defined by
 the boundary (Definition~\ref{def:mboundary}). The next proposition checks

@@ -711,11 +711,17 @@ space.)
   \caption{(a) A convex set contains the segment between any two of its
     points. (b) A set that is not convex: part of the segment from $X$ to
     $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
-    closure $\overline P$
-    (green, with its edges) of the polygon $P$ (Definition~\ref{def:polygon})
-    whose vertices $V_1, \dots, V_5$ are five of these points; the largest
-    value of $X \cdot \bm v$
-    over it is reached at a vertex, here $V_4$, on
+    closure $\overline P$ (green, with its edges) of the polygon $P$
+    (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
+    of these points. This holds because the polygon is convex: $\overline P$
+    is the intersection of the five closed half-planes bounded by the lines
+    of its edges, on the side of $P$, so $\overline P$ is a convex set that
+    contains the eight points, and it contains their hull; conversely, every
+    point of $\overline P$ lies in one of the triangles with vertices $V_1$,
+    $V_i$, $V_{i+1}$, so it is a convex combination of the vertices, in the
+    hull (Proposition~\ref{prop:mconvexsets}). For a polygon that is not
+    convex, the hull is larger than $\overline P$. The largest value of $X \cdot \bm v$
+    over the hull is reached at a vertex, here $V_4$, on
     the line perpendicular to $\bm v$ (dashed) that touches the hull.}
   \label{fig:mconvex}
 \end{figure}

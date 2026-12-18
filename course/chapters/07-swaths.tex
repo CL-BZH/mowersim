@@ -522,9 +522,14 @@ while the number of turns follows the width $W(\theta)$ through
 Proposition~\ref{prop:passcount}. The direction that makes the interior
 narrowest is therefore a good choice.
 
-\begin{theorem}{Minimum width}{minwidth}
-  The smallest width $\min_\theta W(\theta)$ of a polygon with non-empty
-  interior is reached at the direction of an edge of its convex hull
+\begin{theorem}[unbreakable]{Minimum width}{minwidth}
+  Let $P$ be a simple polygon (Definition~\ref{def:polygon}) and $\mathcal
+  R$ the region left when the closures of finitely many holes inside $P$
+  are removed from it, such as a lawn or its interior. The width of
+  $\mathcal R$ across $\theta$ is $W(\theta) = \sup_{X \in \mathcal R} X
+  \cdot \bn(\theta) - \inf_{X \in \mathcal R} X \cdot \bn(\theta)$. Its
+  smallest value $\min_\theta W(\theta)$ is reached at the direction of an
+  edge of the convex hull of the vertices of $P$
   (Figure~\ref{fig:minwidth}).
 \end{theorem}
 
@@ -557,13 +562,41 @@ narrowest is therefore a good choice.
 \end{figure}
 
 \begin{proof}
-  The width only depends on the extreme values of $X \cdot \bn(\theta)$ over
-  the polygon. These are reached at vertices of the convex hull
-  (Proposition~\ref{prop:mconvexsets}~(iii)): every point of the hull is an
-  average of its vertices with non-negative weights
-  (Proposition~\ref{prop:mconvexsets}~(ii)), so
-  $X \cdot \bn(\theta)$ there is the same average of its values at the
-  vertices, at most their largest and at least their smallest. Over
+  Write $\bn = \bn(\theta)$, and let $\mathcal H$ be the convex hull of
+  the vertices $V_1, \dots, V_n$ of $P$.
+
+  \emph{Step 1: the extreme values over $P$ are reached at vertices.} Each
+  edge $[V_i, V_{i+1}]$ lies in $\mathcal H$, which is convex
+  (Proposition~\ref{prop:mconvexsets}~(i) and~(ii)), so $\partial P \subset
+  \mathcal H$. Let $X \in P$ and $\bm e$ a unit vector. Each of the two
+  half-lines $\{X + \tau\bm e : \tau \ge 0\}$ and $\{X - \tau\bm e : \tau
+  \ge 0\}$ is connected (Theorem~\ref{thm:mconnected}~(i) and~(ii)),
+  contains $X \in P$ and, $P$ being bounded, points outside $P$; so it
+  meets $\partial P$ (Proposition~\ref{prop:mmissboundary}), at points
+  $X_+$ and $X_-$. Then $X$ lies on the segment $[X_-, X_+]$ between two
+  points of $\mathcal H$, so $X \in \mathcal H$. By
+  Proposition~\ref{prop:mconvexsets}~(iii), $X \cdot \bn \le \max_i V_i
+  \cdot \bn$ for every $X \in P$. Let $V_a$ be a vertex where this maximum
+  is reached. It is on $\partial P$, so for every $\varepsilon > 0$ the
+  disc $B(V_a, \varepsilon)$ contains a point $X$ of $P$
+  (Proposition~\ref{prop:mdiscs}~(i)), and $X \cdot \bn \ge V_a \cdot \bn -
+  |X - V_a| > V_a \cdot \bn - \varepsilon$ by the Cauchy--Schwarz
+  inequality. Hence $\sup_{X \in P} X \cdot \bn = V_a \cdot \bn$, and in the
+  same way $\inf_{X \in P} X \cdot \bn = V_b \cdot \bn$ for a vertex $V_b$
+  where $\min_i V_i \cdot \bn$ is reached.
+
+  \emph{Step 2: the holes do not change the width.} Since $\mathcal R
+  \subset P$, the supremum over $\mathcal R$ is at most $V_a \cdot \bn$.
+  The closures of the holes lie in $P$, which does not meet $\partial P$,
+  so $V_a$ is in none of them; their union is closed
+  (Proposition~\ref{prop:mclosed}~(ii)), so $V_a$ is at a distance $\rho >
+  0$ from it (Proposition~\ref{prop:mdiscs}~(iv)). For $0 < \varepsilon <
+  \rho$, the point $X$ of Step~1 is then in no hole, so $X \in \mathcal R$,
+  with $X \cdot \bn > V_a \cdot \bn - \varepsilon$. Hence $\sup_{X \in
+  \mathcal R} X \cdot \bn = V_a \cdot \bn$, and in the same way the
+  infimum is $V_b \cdot \bn$: $W(\theta) = (V_a - V_b) \cdot \bn$.
+
+  \emph{Step 3: the smallest width.} Over
   an interval of directions where the same vertex $V_a$ gives the largest
   value and the same vertex $V_b$ the smallest,
   \[
@@ -573,8 +606,9 @@ narrowest is therefore a good choice.
   where $\gamma$ is the direction for which $\bn(\gamma)$ points along
   $V_a - V_b$ (the cosine of the angle between two unit vectors
   $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
-  positive on the interval (the polygon has a non-empty interior, so its
-  width is positive in every direction), so $\theta -
+  positive on the interval ($P$ is open and not empty, so it contains a disc
+  $B(Y, r)$, and its width, which is that of $\mathcal R$ by Step~2, is at
+  least $2r$ in every direction), so $\theta -
   \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
   concave on the interval and its smallest value there is at one of its ends
   (Proposition~\ref{prop:mconvexfn}). The ends are the directions where $V_a$
@@ -681,7 +715,6 @@ shows it on the rectangle with both orders and on the L-shape with the
 lateral order; the table below gives the four combinations.
 
 
-
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
   \toprule
@@ -706,6 +739,22 @@ lateral order; the table below gives the four combinations.
 \end{tabular}
 \end{center}
 
+On the rectangle the order with jumps saves \cnum{patsaving}\% of the
+time (\SI{\cnum{patrectangleskiptime}}{\minute} against
+\SI{\cnum{patrectangleadjacenttime}}{\minute}), with
+\cnum{patrectangleskipchanges} changes of direction instead of
+\cnum{patrectangleadjacentchanges}. One of its turns, the outermost, does not
+fit forward near the boundary: the planner takes the next
+fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape
+the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
+the same line, but
+here the passes of the two arms end in different places, and the jumps send the
+mower from one arm to the other. The uncut \cnum{patuncutmin} to
+\SI{\cnum{patuncutmax}}{\percent} is the strip
+along the boundary and the corners of the lawn left by the headland
+(Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
+passes.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/patterns}
@@ -722,22 +771,6 @@ lateral order; the table below gives the four combinations.
     missed).}
   \label{fig:patterns}
 \end{figure}
-
-On the rectangle the order with jumps saves \cnum{patsaving}\% of the
-time (\SI{\cnum{patrectangleskiptime}}{\minute} against
-\SI{\cnum{patrectangleadjacenttime}}{\minute}), with
-\cnum{patrectangleskipchanges} changes of direction instead of
-\cnum{patrectangleadjacentchanges}. One of its turns, the outermost, does not
-fit forward near the boundary: the planner takes the next
-fastest word, with a reverse leg (Section~\ref{sec:noturn}). On the L-shape
-the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
-the same line, but
-here the passes of the two arms end in different places, and the jumps send the
-mower from one arm to the other. The uncut \cnum{patuncutmin} to
-\SI{\cnum{patuncutmax}}{\percent} is the strip
-along the boundary and the corners of the lawn left by the headland
-(Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
-passes.
 
 \begin{inwords}[unbreakable]
   Parallel passes cost one turn each, so they run across the smallest width

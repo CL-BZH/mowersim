@@ -576,6 +576,65 @@ space.)
   Both weights are non-negative exactly when $t \in [0, 1]$: the convex
   combinations trace only the segment $[X, Y]$.}
 
+A polygon $P$ (Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a
+convex set. Figure~\ref{fig:mpolyhull} compares the convex hull of the
+vertices of a convex polygon and of a polygon that is not convex.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.0, font=\small]
+    \coordinate (V1) at (0,0.3);   \coordinate (V2) at (3.2,0);
+    \coordinate (V3) at (4.4,2.0); \coordinate (V4) at (2.8,3.3);
+    \coordinate (V5) at (0.5,2.9);
+    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+      cycle;
+    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
+    \node[below left=-1pt] at (V1) {$V_1$};
+    \node[below right=-1pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[above right=-1pt] at (V4) {$V_4$};
+    \node[above left=-1pt] at (V5) {$V_5$};
+    \node[green!35!black] at (2.2,1.6) {$\overline P$};
+    \node at (2.2,-0.8) {(a) convex: $\operatorname{conv}\{V_1, \dots,
+      V_5\} = \overline P$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.0, font=\small]
+    \coordinate (V1) at (0,0);     \coordinate (V2) at (3.6,0.4);
+    \coordinate (V3) at (4.4,2.6); \coordinate (V4) at (2.2,1.7);
+    \coordinate (V5) at (0.6,3.2);
+    \fill[blue!15] (V3) -- (V4) -- (V5) -- cycle;
+    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+      cycle;
+    \draw[thick, dashed, blue!70!black] (V3) -- (V5);
+    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
+    \node[below left=-1pt] at (V1) {$V_1$};
+    \node[below right=-1pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[below=1pt] at (V4) {$V_4$};
+    \node[above left=-1pt] at (V5) {$V_5$};
+    \node[green!35!black] at (1.6,1.0) {$\overline P$};
+    \node at (2.2,-0.8) {(b) not convex: $\overline P \subsetneq
+      \operatorname{conv}\{V_1, \dots, V_5\}$};
+  \end{tikzpicture}
+  \caption{Two polygons $P$ with five vertices, the closure $\overline P$
+    (green, with its edges) and the convex hull of the vertices. (a) The
+    polygon is convex: $\overline P$ is the intersection of the five closed
+    half-planes bounded by the lines of its edges, on the side of $P$, so
+    $\overline P$ is a convex set (Proposition~\ref{prop:mconvexsets}~(i))
+    that contains the vertices, and it contains their hull. Conversely,
+    every point of $\overline P$ lies in one of the triangles with vertices
+    $V_1$, $V_i$, $V_{i+1}$, so it is a convex combination of the vertices,
+    in the hull (Proposition~\ref{prop:mconvexsets}~(ii)). Hence the hull
+    is $\overline P$. (b) The polygon is not convex: the segment $[V_3,
+    V_5]$ (dashed, blue) joins two points of $\overline P$ but leaves
+    $\overline P$. The hull is still made of the convex combinations of the
+    vertices, and it is the closure of the polygon with vertices $V_1, V_2,
+    V_3, V_5$: $\overline P$ together with the triangle with vertices $V_3,
+    V_4, V_5$ (blue), so the hull is larger than $\overline P$.}
+  \label{fig:mpolyhull}
+\end{figure}
+
 \begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
   \begin{enumerate}[label=(\roman*)]
     \item Discs (open or closed), half-planes, lines and segments are
@@ -713,14 +772,9 @@ space.)
     $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
     closure $\overline P$ (green, with its edges) of the polygon $P$
     (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
-    of these points. This holds because the polygon is convex: $\overline P$
-    is the intersection of the five closed half-planes bounded by the lines
-    of its edges, on the side of $P$, so $\overline P$ is a convex set that
-    contains the eight points, and it contains their hull; conversely, every
-    point of $\overline P$ lies in one of the triangles with vertices $V_1$,
-    $V_i$, $V_{i+1}$, so it is a convex combination of the vertices, in the
-    hull (Proposition~\ref{prop:mconvexsets}). For a polygon that is not
-    convex, the hull is larger than $\overline P$. The largest value of $X \cdot \bm v$
+    of these points: the three other points lie in $\overline P$, and the
+    polygon is convex, so the hull is $\overline P$, as in
+    Figure~\ref{fig:mpolyhull}~(a). The largest value of $X \cdot \bm v$
     over the hull is reached at a vertex, here $V_4$, on
     the line perpendicular to $\bm v$ (dashed) that touches the hull.}
   \label{fig:mconvex}

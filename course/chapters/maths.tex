@@ -276,8 +276,8 @@ come from the inequalities ($<$ leaves the circle or the line out, $\le$
 keeps it), whereas being an open or a closed set is a property defined by
 the boundary (Definition~\ref{def:mboundary}). The next proposition checks
 that the names are right, and shows that the other sets the book uses ---
-lines, segments, closed polygonal lines (Definition~\ref{def:polygon}) --- are
-closed. (The check is not
+lines, segments, closed polygonal lines (Definition~\ref{def:polygon}),
+closures --- are closed. (The check is not
 empty: in a general metric space a closed ball is still a closed set, but
 it need not be the closure of the open ball; with the distance equal to $1$
 between any two distinct points, the open ball of radius $1$ is a single
@@ -295,8 +295,11 @@ space.)
       of closed sets is closed, and so is the union of finitely many.
     \item The closed disc $\bar B(Y_0, \rho)$, the closed half-plane $\{Z :
       Z \cdot \bm e \le c\}$, lines and segments are closed; so are closed
-      polygonal lines (Definition~\ref{def:polygon}), which are finite unions
+            polygonal lines (Definition~\ref{def:polygon}), which are finite unions
       of segments.
+    \item The closure $\overline{\mathcal A}$ of any set $\mathcal A$ is
+      closed. In particular, the closure $\overline P$ of a simple polygon
+      $P$ (Definition~\ref{def:polygon}) is closed.
   \end{enumerate}
 \end{proposition}
 
@@ -547,8 +550,31 @@ space.)
     \end{minipage}
   \end{figure}
 
-  \emph{Closed polygonal lines.} A closed polygonal line is the union of
+    \emph{Closed polygonal lines.} A closed polygonal line is the union of
   its finitely many edges, which are segments, so it is closed by (ii).
+
+  (iv) If $\mathcal A$ is empty or the whole plane, $\overline{\mathcal A}
+  = \mathcal A$ is closed (Definition~\ref{def:mboundary}). Otherwise, let
+  $Y \notin \overline{\mathcal A}$. Then $Y \notin \mathcal A$, so
+  $\operatorname{dist}(Y, \R^2 \setminus \mathcal A) = 0$; and $Y \notin
+  \partial\mathcal A$, so $\rho = \operatorname{dist}(Y, \mathcal A) > 0$.
+  Let $Z \in B(Y, \rho)$ and $\rho_Z = \rho - |Z - Y| > 0$; the picture is
+  that of Figure~\ref{fig:mopendisc}~(a), with $Y$ and $Z$ in place of $Y_0$
+  and $Y$. For every $X \in \mathcal A$, by the triangle inequality and
+  Definition~\ref{def:minf}~(a),
+  \[
+    |X - Z| \ge |X - Y| - |Z - Y| \ge \rho - |Z - Y| = \rho_Z ,
+  \]
+  so $\rho_Z$ is a lower bound of the distances from $Z$ to the points of
+  $\mathcal A$, and $\operatorname{dist}(Z, \mathcal A) \ge \rho_Z > 0$ by
+  Definition~\ref{def:minf}~(b). Hence $Z \notin \mathcal A$ and $Z \notin
+  \partial\mathcal A$: $Z \notin \overline{\mathcal A}$. So $B(Y, \rho)$
+  lies in $\R^2 \setminus \overline{\mathcal A}$, which is open by
+  Proposition~\ref{prop:mdiscs}~(ii), and $\overline{\mathcal A}$ is closed
+  by Proposition~\ref{prop:mdiscs}~(iii). For a simple polygon $P$, the
+  line $\partial P$ is the boundary of $P$ (Definition~\ref{def:polygon}),
+  so $\overline P = P \cup \partial P$ is the closure of $P$, which is
+  closed.
 \end{proof}
 
 \section{Convex sets and convex functions}
@@ -1091,8 +1117,8 @@ For a simple polygon $P$ (Definition~\ref{def:polygon}), the curve is the
 line $\partial P$ and the inside is $P$. The line $\partial P$ is closed
 (Proposition~\ref{prop:mclosed}), so $P$ and the outside are open
 (Proposition~\ref{prop:mcomponents}). The closure $\overline P = P \cup
-\partial P$ is the complement of the outside, which is open, so it is
-closed (Proposition~\ref{prop:mdiscs}~(iii)). It is also bounded:
+\partial P$ is the complement of the outside, and it is closed
+(Proposition~\ref{prop:mclosed}~(iv)). It is also bounded:
 $\partial P$ lies in some closed disc $\bar B(Y_0, \rho)$, whose outside is
 connected (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet
 $\partial P$, so it lies in one component of $\R^2 \setminus \partial P$,

@@ -674,7 +674,7 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
     of these points: the three other points lie in $\overline P$, and the
     polygon is convex, so the hull is $\overline P$ (the argument is given
-    after the proof of Proposition~\ref{prop:mconvexsets}~(ii)).}
+    after the proof of Proposition~\ref{prop:mhull}~(i)).}
   \label{fig:mconvex}
 \end{figure}
 
@@ -684,11 +684,6 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
       convex, and so is any intersection of convex sets. In particular
       $\operatorname{conv}\mathcal A$ is convex: it is the smallest convex
       set that contains $\mathcal A$.
-    \item The convex hull of finitely many points $V_1, \dots, V_n$ is the
-      set of their convex combinations.
-    \item For every vector $\bm v$, the largest and the smallest value of
-      $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
-      reached at some of the points $V_i$.
     \item The interior of a convex set is convex.
     \item A convex set $\mathcal A$ meets a line $\{A_0 + \tau\,\bm e :
       \tau \in \R\}$ in the points of parameters $\tau$ in an interval of
@@ -763,7 +758,65 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   $\operatorname{conv}\mathcal A \subset \mathcal C_0$: no convex set that
   contains $\mathcal A$ is smaller than $\operatorname{conv}\mathcal A$.
 
-  (ii) Let $\mathcal H$ be the set of the convex combinations $\sum_i t_i
+  (ii) Let $\mathcal A$ be a convex set, $X$ and $Y$ interior points of
+  $\mathcal A$, $t \in [0, 1]$ and $Z = (1 - t)X + tY$. We show that $Z$ is
+  an interior point.
+
+  By Proposition~\ref{prop:mdiscs}~(ii), there are $\rho_X > 0$ and $\rho_Y
+  > 0$ with $B(X, \rho_X) \subset \mathcal A$ and $B(Y, \rho_Y) \subset
+  \mathcal A$. Let $\rho = \min(\rho_X, \rho_Y) > 0$; then $B(X, \rho)
+  \subset B(X, \rho_X) \subset \mathcal A$, and likewise $B(Y, \rho)
+  \subset \mathcal A$.
+
+  Let $W \in B(Z, \rho)$ and $\bm v = W - Z$, so that $|\bm v| < \rho$.
+  The point $X + \bm v$ is at the distance $|\bm v| < \rho$ from $X$, so
+  $X + \bm v \in B(X, \rho) \subset \mathcal A$; likewise $Y + \bm v \in
+  \mathcal A$. With $O$ as reference point,
+  \[
+    (1 - t)(X + \bm v - O) + t(Y + \bm v - O) = (1 - t)(X - O) + t(Y - O)
+    + \bm v = (Z - O) + \bm v = W - O ,
+  \]
+  so $W = (1 - t)(X + \bm v) + t(Y + \bm v)$ is a point of the segment
+  between two points of $\mathcal A$. Since $\mathcal A$ is convex, $W \in
+  \mathcal A$. Hence $B(Z, \rho) \subset \mathcal A$; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), $Z$ is an interior point of
+  $\mathcal A$, and the interior of $\mathcal A$ is convex.
+
+  (iii) Let $\mathcal J = \{\tau \in \R : A_0 + \tau\,\bm e \in \mathcal
+  A\}$. By Definition~\ref{def:mconvex}, $\mathcal J$ is an interval if it
+  contains every number between two of its elements. Let $\tau_1 < \tau_2$
+  be in $\mathcal J$ and $\tau \in [\tau_1, \tau_2]$, and set
+  \[
+    t = \frac{\tau - \tau_1}{\tau_2 - \tau_1} .
+  \]
+  Since $0 \le \tau - \tau_1 \le \tau_2 - \tau_1$, $t \in [0, 1]$, and
+  $(1 - t)\tau_1 + t\tau_2 = \tau_1 + t(\tau_2 - \tau_1) = \tau$. With
+  $A_0$ as reference point,
+  \[
+    (1 - t)\bigl((A_0 + \tau_1\bm e) - A_0\bigr) + t\bigl((A_0 +
+    \tau_2\bm e) - A_0\bigr) = \bigl((1 - t)\tau_1 + t\tau_2\bigr)\bm e =
+    \tau\,\bm e ,
+  \]
+  so $A_0 + \tau\,\bm e = (1 - t)(A_0 + \tau_1\bm e) + t(A_0 + \tau_2\bm
+  e)$ is a point of the segment between two points of $\mathcal A$. Since
+  $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
+  $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
+\end{proof}
+
+\begin{proposition}[unbreakable]{Convex hull of finitely many
+points}{mhull}
+  Let $V_1, \dots, V_n$ be points.
+  \begin{enumerate}[label=(\roman*)]
+    \item The convex hull $\operatorname{conv}\{V_1, \dots, V_n\}$ is the
+      set of the convex combinations of $V_1, \dots, V_n$.
+    \item For every vector $\bm v$, the largest and the smallest value of
+      $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
+      reached at some of the points $V_i$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $\mathcal H$ be the set of the convex combinations $\sum_i t_i
   V_i$ ($t_i \ge 0$, $\sum_i t_i = 1$). We show $\operatorname{conv}\{V_1,
   \dots, V_n\} \subset \mathcal H$, then $\mathcal H \subset
   \operatorname{conv}\{V_1, \dots, V_n\}$.
@@ -780,7 +833,9 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   products of non-negative numbers, and $\sum_i c_i = (1 - t)\sum_i a_i +
   t\sum_i b_i = (1 - t) + t = 1$. So $(1 - t)X + tY = \sum_i c_i V_i$ is in
   $\mathcal H$. Hence $\mathcal H$ is a convex set that contains the $V_i$;
-  therefore, by (i), $\operatorname{conv}\{V_1, \dots, V_n\} \subset
+  therefore, by
+  Proposition~\ref{prop:mconvexsets}~(i), $\operatorname{conv}\{V_1, \dots,
+  V_n\} \subset
   \mathcal H$.
 
   \emph{$\mathcal H$ lies in the hull.} Let $\mathcal C_0$ be a convex set
@@ -812,20 +867,23 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   C_0$ that contains the $V_i$, and so $\mathcal H$ lies in their
   intersection, $\operatorname{conv}\{V_1, \dots, V_n\}$.
 
-  \emph{Application to polygons.} Items (i) and (ii) compare the closure
+  \emph{Application to polygons.} Proposition~\ref{prop:mconvexsets}~(i) and
+  item (i) compare the closure
   of a polygon with the convex hull of its vertices
   (Figure~\ref{fig:mpolyhull}). In Figure~\ref{fig:mpolyhull}~(a), the
   polygon $P$ is convex: $\overline P$ is the intersection of the five
   closed half-planes bounded by the lines of its edges, on the side of
-  $P$; therefore, by (i), $\overline P$ is a convex set. It contains the
-  vertices, hence, by (i), it contains their hull. Conversely, every point
+  $P$; therefore, by Proposition~\ref{prop:mconvexsets}~(i), $\overline P$ is a
+  convex set. It contains the
+  vertices, hence, by Proposition~\ref{prop:mconvexsets}~(i), it contains their
+  hull. Conversely, every point
   of $\overline P$ lies in one of the closed triangles with vertices $V_1$,
-  $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by (ii), it is a convex combination of
+  $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by (i), it is a convex combination of
   these three vertices, hence of $V_1, \dots, V_5$ (with the weight $0$ on
   the other two), and it lies in the hull. So the hull is $\overline P$.
   In Figure~\ref{fig:mpolyhull}~(b), the polygon is not convex: the segment
   $[V_3, V_5]$ joins two points of $\overline P$ but leaves $\overline P$.
-  By (ii), the hull is still the set of the convex combinations of the
+  By (i), the hull is still the set of the convex combinations of the
   vertices; it is the union of $\overline P$ and of the closed triangle
   with vertices $V_3, V_4, V_5$. This union, larger than $\overline P$, is
   the closure of another polygon: the convex quadrilateral
@@ -877,8 +935,8 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   \label{fig:mpolyhull}
 \end{figure}
 
-  (iii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
-  (ii), every point $X \in \mathcal H$ is a convex combination
+  (ii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
+  (i), every point $X \in \mathcal H$ is a convex combination
   \[
     X = \sum_{i=1}^n t_i V_i , \qquad t_i \ge 0 \text{ for every } i,
     \qquad \sum_{i=1}^n t_i = 1 .
@@ -914,13 +972,14 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   and $M_- = V_{j^*} \cdot \bm v$ for at least one index $j^*$, with
   $V_{j^*} \in \mathcal H$. Hence the smallest value of $X \cdot \bm v$
   over $\mathcal H$ is $M_-$, reached at the point $V_{j^*}$.
+\end{proof}
 
-  This is what makes the width of a polygon across a direction computable
-  from its vertices alone: the proof of Theorem~\ref{thm:minwidth} uses
-  (iii) to replace the supremum and the infimum over the infinitely many
-  points of the polygon by a maximum and a minimum over its $n$
-  vertices. Figure~\ref{fig:msweep} shows the two extreme values for two
-  directions $\bm v$.
+Proposition~\ref{prop:mhull}~(ii) is what makes the width of a polygon
+across a direction computable from its vertices alone: the proof of
+Theorem~\ref{thm:minwidth} uses it to replace the supremum and the infimum
+over the infinitely many points of the polygon by a maximum and a minimum
+over its $n$ vertices. Figure~\ref{fig:msweep} shows the two extreme values for two
+directions $\bm v$.
 
 \begin{figure}[H]
   \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
@@ -996,7 +1055,7 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     \cdot \bm v = M_-$};
     \node at (1.3,-1.5) {(b) $\bm v$ perpendicular to $[V_2, V_3]$};
   \end{tikzpicture}
-  \caption{Proposition~\ref{prop:mconvexsets}~(iii) on the hull of the eight
+  \caption{Proposition~\ref{prop:mhull}~(ii) on the hull of the eight
     points of Figure~\ref{fig:mconvex}~(c) (green). The lines $\{X : X
     \cdot \bm v = c\}$ are perpendicular to $\bm v$; as $c$ grows, they
     sweep across the hull in the direction of $\bm v$ (dashed, grey). The
@@ -1009,52 +1068,6 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     is reached at $V_5$.}
   \label{fig:msweep}
 \end{figure}
-
-
-  (iv) Let $\mathcal A$ be a convex set, $X$ and $Y$ interior points of
-  $\mathcal A$, $t \in [0, 1]$ and $Z = (1 - t)X + tY$. We show that $Z$ is
-  an interior point.
-
-  By Proposition~\ref{prop:mdiscs}~(ii), there are $\rho_X > 0$ and $\rho_Y
-  > 0$ with $B(X, \rho_X) \subset \mathcal A$ and $B(Y, \rho_Y) \subset
-  \mathcal A$. Let $\rho = \min(\rho_X, \rho_Y) > 0$; then $B(X, \rho)
-  \subset B(X, \rho_X) \subset \mathcal A$, and likewise $B(Y, \rho)
-  \subset \mathcal A$.
-
-  Let $W \in B(Z, \rho)$ and $\bm v = W - Z$, so that $|\bm v| < \rho$.
-  The point $X + \bm v$ is at the distance $|\bm v| < \rho$ from $X$, so
-  $X + \bm v \in B(X, \rho) \subset \mathcal A$; likewise $Y + \bm v \in
-  \mathcal A$. With $O$ as reference point,
-  \[
-    (1 - t)(X + \bm v - O) + t(Y + \bm v - O) = (1 - t)(X - O) + t(Y - O)
-    + \bm v = (Z - O) + \bm v = W - O ,
-  \]
-  so $W = (1 - t)(X + \bm v) + t(Y + \bm v)$ is a point of the segment
-  between two points of $\mathcal A$. Since $\mathcal A$ is convex, $W \in
-  \mathcal A$. Hence $B(Z, \rho) \subset \mathcal A$; therefore, by
-  Proposition~\ref{prop:mdiscs}~(ii), $Z$ is an interior point of
-  $\mathcal A$, and the interior of $\mathcal A$ is convex.
-
-  (v) Let $\mathcal J = \{\tau \in \R : A_0 + \tau\,\bm e \in \mathcal
-  A\}$. By Definition~\ref{def:mconvex}, $\mathcal J$ is an interval if it
-  contains every number between two of its elements. Let $\tau_1 < \tau_2$
-  be in $\mathcal J$ and $\tau \in [\tau_1, \tau_2]$, and set
-  \[
-    t = \frac{\tau - \tau_1}{\tau_2 - \tau_1} .
-  \]
-  Since $0 \le \tau - \tau_1 \le \tau_2 - \tau_1$, $t \in [0, 1]$, and
-  $(1 - t)\tau_1 + t\tau_2 = \tau_1 + t(\tau_2 - \tau_1) = \tau$. With
-  $A_0$ as reference point,
-  \[
-    (1 - t)\bigl((A_0 + \tau_1\bm e) - A_0\bigr) + t\bigl((A_0 +
-    \tau_2\bm e) - A_0\bigr) = \bigl((1 - t)\tau_1 + t\tau_2\bigr)\bm e =
-    \tau\,\bm e ,
-  \]
-  so $A_0 + \tau\,\bm e = (1 - t)(A_0 + \tau_1\bm e) + t(A_0 + \tau_2\bm
-  e)$ is a point of the segment between two points of $\mathcal A$. Since
-  $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
-  $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
-\end{proof}
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if

@@ -566,11 +566,13 @@ space.)
 \end{definition}
 \footnotetext{A convex combination is an affine combination (see the
   beginning of this appendix) whose weights are also non-negative. It is
-  then a weighted average of the points, and it lies among them. For two
-  points, the convex combinations $(1 - t)X + tY = X + t(Y - X)$, $t \in
-  [0, 1]$, trace the segment $[X, Y]$; the affine combinations, with any
-  $t \in \R$, trace the whole line through $X$ and $Y$, beyond $X$ for $t <
-  0$ and beyond $Y$ for $t > 1$.}
+  then a weighted average of the points, and it lies among them. For two points
+  $X$ and $Y$, the weights $1 - t$ and $t$ have the sum $1$
+  for every $t \in \R$, so $(1 - t)X + tY = X + t(Y - X)$ is an affine
+  combination for every $t \in \R$, and these points trace the whole line
+  through $X$ and $Y$, beyond $X$ for $t < 0$ and beyond $Y$ for $t > 1$.
+  Both weights are non-negative exactly when $t \in [0, 1]$: the convex
+  combinations trace only the segment $[X, Y]$.}
 
 \begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
   \begin{enumerate}[label=(\roman*)]

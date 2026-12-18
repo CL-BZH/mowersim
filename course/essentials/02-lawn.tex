@@ -11,15 +11,16 @@ error grows like the perimeter times the cell size.}
 The edges $[V_i,V_{i+1}]$ through points $V_i=(x_i,y_i)$, $i=1,\dots,n$
 ($V_{n+1}=V_1$), form a simple closed polygonal line when only
 consecutive edges meet, at their common vertex. The \emph{simple
-polygon} $P$ is the bounded region inside that line (Jordan curve
-theorem); the line is its boundary $\partial P$, and $\overline
-P=P\cup\partial P$ is its closure. A \emph{lawn} is the region
+polygon} $P$ is the bounded region inside that line (Jordan curve theorem); the
+line is the boundary $\partial P$ of $P$, and $\overline P=P\cup\partial P$ is
+the closure of $P$. A \emph{lawn} is the region
 $\Omega=P_0\setminus(\overline{P_1}\cup\dots\cup\overline{P_k})$, where
 $P_0$ is a simple polygon, whose boundary $\partial P_0$ is the
 \emph{border}, and $P_1,\dots,P_k$ (the \emph{holes}: trees, flower beds,
 buildings) are simple polygons whose closures $\overline{P_i}$ lie in
-$P_0$ and are pairwise disjoint; its boundary is $\partial\Omega=\partial
-P_0\cup\dots\cup\partial P_k$. The mower must cut all of $\Omega$, and its body
+$P_0$ and are pairwise disjoint; the boundary of the lawn is
+$\partial\Omega=\partial P_0\cup\dots\cup\partial P_k$. The mower must cut all
+of $\Omega$, and its body
 must
 stay in $\Omega$.
 \end{essdef}

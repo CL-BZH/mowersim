@@ -576,8 +576,9 @@ space.)
       $X \cdot \bm v$ over $\operatorname{conv}\{V_1, \dots, V_n\}$ are
       reached at some of the points $V_i$.
     \item The interior of a convex set is convex.
-    \item A convex set meets a line $\{A_0 + s\,\bm u_0 : s \in \R\}$ in the
-      points of parameters $s$ in an interval of $\R$.
+    \item A convex set $\mathcal A$ meets a line $\{A_0 + \tau\,\bm e :
+      \tau \in \R\}$ in the points of parameters $\tau$ in an interval of
+      $\R$.
   \end{enumerate}
 \end{proposition}
 
@@ -634,10 +635,16 @@ space.)
   t)(X + \bm v) + t(Y + \bm v)$. So $B(Z, \rho) \subset \mathcal A$, and
   $Z$ is an interior point.
 
-  (v) If $A_0 + s_1 \bm u_0$ and $A_0 + s_2 \bm u_0$ are in the convex set,
-  so is $(1 - t)(A_0 + s_1 \bm u_0) + t(A_0 + s_2 \bm u_0) = A_0 + ((1 -
-  t)s_1 + t s_2)\,\bm u_0$, and $(1 - t)s_1 + t s_2$ runs through all the
-  numbers between $s_1$ and $s_2$.
+  (v) Let $\mathcal J = \{\tau : A_0 + \tau\,\bm e \in \mathcal A\}$, and
+  let $\tau_1 < \tau_2$ be in $\mathcal J$ and $\tau \in [\tau_1, \tau_2]$.
+  With $t = (\tau - \tau_1)/(\tau_2 - \tau_1) \in [0, 1]$, $\tau = (1 -
+  t)\tau_1 + t\tau_2$, and
+  \[
+    A_0 + \tau\,\bm e = (1 - t)(A_0 + \tau_1 \bm e) + t(A_0 + \tau_2 \bm e) ,
+  \]
+  a point of the segment between two points of $\mathcal A$, hence in
+  $\mathcal A$: $\tau \in \mathcal J$. So $\mathcal J$ contains every
+  number between two of its elements: it is an interval.
 \end{proof}
 
 \begin{figure}[H]

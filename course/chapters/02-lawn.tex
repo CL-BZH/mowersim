@@ -11,8 +11,9 @@ the fine raster on which the cut grass will be measured.
 \begin{definition}{Simple polygon}{polygon}
   Let $V_1, \dots, V_n$ be $n \ge 3$ points, $V_i = (x_i, y_i)$, and
   $V_{n+1} = V_1$. The \emph{closed polygonal line} through them is the
-  union of the \emph{edges} $[V_i, V_{i+1}]$, $i = 1, \dots, n$. It is
-  \emph{simple} if two edges meet only when they are consecutive, and then
+  union of the \emph{edges} $[V_i, V_{i+1}]$, $i = 1, \dots, n$. The closed
+  polygonal line is \emph{simple} if two edges meet only when they are
+  consecutive, and then
   only at their common vertex. By the Jordan curve theorem
   (Theorem~\ref{thm:mjordan}), the complement of a simple closed polygonal
   line has exactly two components, one bounded and one unbounded, and the
@@ -161,8 +162,8 @@ convention is convenient.
   \[
     A_s \;=\; \frac12 \sum_{i=1}^{n} \bigl(x_i\,y_{i+1} - x_{i+1}\,y_i\bigr).
   \]
-  It equals the area of the polygon if it is counter-clockwise, and minus that
-  area if it is clockwise.
+  $A_s$ equals the area of the polygon if the polygon is counter-clockwise, and
+  minus that area if it is clockwise.
 \end{proposition}
 
 \begin{proof}
@@ -224,12 +225,14 @@ convention is convenient.
     \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}
     = x_i\,y_{i+1} - x_{i+1}\,y_i ,
   \]
-  the wedge product $V_i \wedge V_{i+1}$ (the points seen as vectors from
-  the origin $O$), which is the signed area of the parallelogram built on
+  the wedge product $(V_i - O) \wedge (V_{i+1} - O)$ of the vectors from the
+  origin $O$ to the two vertices, which is the signed area of the parallelogram
+  built on
   $V_i$ and $V_{i+1}$; half of it is the signed area of the triangle
-  $O V_i V_{i+1}$ (Figure~\ref{fig:shoelace}). It is
-  positive when $V_{i+1}$ is counter-clockwise from $V_i$, as seen from $O$.
-  (It is also the third component of the cross product of $(x_i, y_i, 0)$
+  $O V_i V_{i+1}$ (Figure~\ref{fig:shoelace}). The determinant is positive when
+  $V_{i+1}$ is counter-clockwise from $V_i$, as seen from $O$.
+  (The determinant is also the third component of the cross product of $(x_i,
+  y_i, 0)$
   and $(x_{i+1}, y_{i+1}, 0)$, whence the name ``cross product'' sometimes
   given to it in the plane.)
 \end{inwords}

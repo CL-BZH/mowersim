@@ -276,7 +276,8 @@ come from the inequalities ($<$ leaves the circle or the line out, $\le$
 keeps it), whereas being an open or a closed set is a property defined by
 the boundary (Definition~\ref{def:mboundary}). The next proposition checks
 that the names are right, and shows that the other sets the book uses ---
-lines, segments, closed polygonal lines --- are closed. (The check is not
+lines, segments, closed polygonal lines (Definition~\ref{def:polygon}) --- are
+closed. (The check is not
 empty: in a general metric space a closed ball is still a closed set, but
 it need not be the closure of the open ball; with the distance equal to $1$
 between any two distinct points, the open ball of radius $1$ is a single
@@ -294,7 +295,8 @@ space.)
       of closed sets is closed, and so is the union of finitely many.
     \item The closed disc $\bar B(Y_0, \rho)$, the closed half-plane $\{Z :
       Z \cdot \bm e \le c\}$, lines and segments are closed; so are closed
-      polygonal lines, which are finite unions of segments.
+      polygonal lines (Definition~\ref{def:polygon}), which are finite unions
+      of segments.
   \end{enumerate}
 \end{proposition}
 
@@ -710,8 +712,9 @@ space.)
     points. (b) A set that is not convex: part of the segment from $X$ to
     $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
     closure $\overline P$
-    (green, with its edges) of the polygon $P$ whose vertices $V_1, \dots,
-    V_5$ are five of these points; the largest value of $X \cdot \bm v$
+    (green, with its edges) of the polygon $P$ (Definition~\ref{def:polygon})
+    whose vertices $V_1, \dots, V_5$ are five of these points; the largest
+    value of $X \cdot \bm v$
     over it is reached at a vertex, here $V_4$, on
     the line perpendicular to $\bm v$ (dashed) that touches the hull.}
   \label{fig:mconvex}
@@ -969,8 +972,8 @@ boundary}{mmissboundary}
   theorem~\cite[Example~7.13.2 and Theorem~12.6.1]{osearcoid2007metric}.)
 \end{definition}
 
-Segments, closed discs, closed polygonal lines, and finite unions of them are
-compact
+Segments, closed discs, closed polygonal lines (Definition~\ref{def:polygon}),
+and finite unions of them are compact
 (Proposition~\ref{prop:mclosed}); so is the intersection of a compact set
 with a closed set, since it is closed and lies in the same disc.
 
@@ -1018,7 +1021,8 @@ meet only at their shared ends, is one.
 
 \begin{proof}
   Veblen~\cite{veblen1905theory} gave the first proof accepted as rigorous;
-  for closed polygonal lines, which are the curves of this book, Courant and
+  for closed polygonal lines (Definition~\ref{def:polygon}), which are the
+  curves of this book, Courant and
   Robbins~\cite{courant1996what} give an elementary one (see also the aside
   of Section~\ref{sec:inside}).
 \end{proof}
@@ -1151,7 +1155,8 @@ properties, which are taken as known:
 \end{enumerate}
 The area of a region bounded by a piecewise smooth simple closed curve is
 also given by Green's theorem (Apostol~\cite{apostol1969calculus},
-Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons.
+Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons
+(Definition~\ref{def:polygon}).
 
 \begin{proposition}[unbreakable]{Monotone and subadditive}{marea}
   \begin{enumerate}[label=(\roman*)]

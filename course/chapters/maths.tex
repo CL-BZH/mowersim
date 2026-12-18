@@ -619,7 +619,8 @@ space.)
   Both weights are non-negative exactly when $t \in [0, 1]$: the convex
   combinations trace only the segment $[X, Y]$.}
 
-Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}.
+Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
+(Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a convex set.
 
 \begin{figure}[H]
   \centering
@@ -673,7 +674,7 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}.
     (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
     of these points: the three other points lie in $\overline P$, and the
     polygon is convex, so the hull is $\overline P$ (the argument is given
-    with Figure~\ref{fig:mpolyhull}~(a) below).}
+    after the proof of Proposition~\ref{prop:mconvexsets}~(ii)).}
   \label{fig:mconvex}
 \end{figure}
 
@@ -810,6 +811,71 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}.
   Hence $\mathcal H \subset \mathcal C_0$ for every convex set $\mathcal
   C_0$ that contains the $V_i$, and so $\mathcal H$ lies in their
   intersection, $\operatorname{conv}\{V_1, \dots, V_n\}$.
+
+  \emph{Application to polygons.} Items (i) and (ii) compare the closure
+  of a polygon with the convex hull of its vertices
+  (Figure~\ref{fig:mpolyhull}). In Figure~\ref{fig:mpolyhull}~(a), the
+  polygon $P$ is convex: $\overline P$ is the intersection of the five
+  closed half-planes bounded by the lines of its edges, on the side of
+  $P$; therefore, by (i), $\overline P$ is a convex set. It contains the
+  vertices, hence, by (i), it contains their hull. Conversely, every point
+  of $\overline P$ lies in one of the closed triangles with vertices $V_1$,
+  $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by (ii), it is a convex combination of
+  these three vertices, hence of $V_1, \dots, V_5$ (with the weight $0$ on
+  the other two), and it lies in the hull. So the hull is $\overline P$.
+  In Figure~\ref{fig:mpolyhull}~(b), the polygon is not convex: the segment
+  $[V_3, V_5]$ joins two points of $\overline P$ but leaves $\overline P$.
+  By (ii), the hull is still the set of the convex combinations of the
+  vertices; it is the union of $\overline P$ and of the closed triangle
+  with vertices $V_3, V_4, V_5$. This union, larger than $\overline P$, is
+  the closure of another polygon: the convex quadrilateral
+  $V_1V_2V_3V_5$.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.0, font=\small]
+    \coordinate (V1) at (0,0.3);   \coordinate (V2) at (3.2,0);
+    \coordinate (V3) at (4.4,2.0); \coordinate (V4) at (2.8,3.3);
+    \coordinate (V5) at (0.5,2.9);
+    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+      cycle;
+    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
+    \node[below left=-1pt] at (V1) {$V_1$};
+    \node[below right=-1pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[above right=-1pt] at (V4) {$V_4$};
+    \node[above left=-1pt] at (V5) {$V_5$};
+    \node[green!35!black] at (2.2,1.6) {$\overline P$};
+    \node at (2.2,-0.8) {(a) convex: $\operatorname{conv}\{V_1, \dots,
+      V_5\} = \overline P$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.0, font=\small]
+    \coordinate (V1) at (0,0);     \coordinate (V2) at (3.6,0.4);
+    \coordinate (V3) at (4.4,2.6); \coordinate (V4) at (2.2,1.7);
+    \coordinate (V5) at (0.6,3.2);
+    \fill[blue!15] (V3) -- (V4) -- (V5) -- cycle;
+    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
+      cycle;
+    \draw[thick, dashed, blue!70!black] (V3) -- (V5);
+    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
+    \node[below left=-1pt] at (V1) {$V_1$};
+    \node[below right=-1pt] at (V2) {$V_2$};
+    \node[right] at (V3) {$V_3$};
+    \node[below=1pt] at (V4) {$V_4$};
+    \node[above left=-1pt] at (V5) {$V_5$};
+    \node[green!35!black] at (1.6,1.0) {$\overline P$};
+    \node at (2.2,-0.8) {(b) not convex: $\overline P \subsetneq
+      \operatorname{conv}\{V_1, \dots, V_5\}$};
+  \end{tikzpicture}
+  \caption{Two polygons $P$ with five vertices, the closure $\overline P$
+    (green, with its edges) and the convex hull of the vertices. (a) A
+    convex polygon: the hull is $\overline P$. (b) A polygon that is not
+    convex: the segment $[V_3, V_5]$ (dashed, blue) leaves $\overline P$,
+    and the hull is $\overline P$ together with the triangle with vertices
+    $V_3, V_4, V_5$ (blue).}
+  \label{fig:mpolyhull}
+\end{figure}
 
   (iii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
   (ii), every point $X \in \mathcal H$ is a convex combination
@@ -989,66 +1055,6 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}.
   $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
   $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
 \end{proof}
-
-A polygon $P$ (Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a
-convex set. Figure~\ref{fig:mpolyhull} compares the convex hull of the
-vertices of a convex polygon and of a polygon that is not convex.
-
-\begin{figure}[H]
-  \begin{tikzpicture}[scale=1.0, font=\small]
-    \coordinate (V1) at (0,0.3);   \coordinate (V2) at (3.2,0);
-    \coordinate (V3) at (4.4,2.0); \coordinate (V4) at (2.8,3.3);
-    \coordinate (V5) at (0.5,2.9);
-    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
-    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
-      cycle;
-    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
-    \node[below left=-1pt] at (V1) {$V_1$};
-    \node[below right=-1pt] at (V2) {$V_2$};
-    \node[right] at (V3) {$V_3$};
-    \node[above right=-1pt] at (V4) {$V_4$};
-    \node[above left=-1pt] at (V5) {$V_5$};
-    \node[green!35!black] at (2.2,1.6) {$\overline P$};
-    \node at (2.2,-0.8) {(a) convex: $\operatorname{conv}\{V_1, \dots,
-      V_5\} = \overline P$};
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.0, font=\small]
-    \coordinate (V1) at (0,0);     \coordinate (V2) at (3.6,0.4);
-    \coordinate (V3) at (4.4,2.6); \coordinate (V4) at (2.2,1.7);
-    \coordinate (V5) at (0.6,3.2);
-    \fill[blue!15] (V3) -- (V4) -- (V5) -- cycle;
-    \fill[green!20] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
-    \draw[thick, green!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) --
-      cycle;
-    \draw[thick, dashed, blue!70!black] (V3) -- (V5);
-    \foreach \v in {V1,V2,V3,V4,V5} \fill (\v) circle (0.05);
-    \node[below left=-1pt] at (V1) {$V_1$};
-    \node[below right=-1pt] at (V2) {$V_2$};
-    \node[right] at (V3) {$V_3$};
-    \node[below=1pt] at (V4) {$V_4$};
-    \node[above left=-1pt] at (V5) {$V_5$};
-    \node[green!35!black] at (1.6,1.0) {$\overline P$};
-    \node at (2.2,-0.8) {(b) not convex: $\overline P \subsetneq
-      \operatorname{conv}\{V_1, \dots, V_5\}$};
-  \end{tikzpicture}
-  \caption{Two polygons $P$ with five vertices, the closure $\overline P$
-    (green, with its edges) and the convex hull of the vertices. (a) The
-    polygon is convex: $\overline P$ is the intersection of the five closed
-    half-planes bounded by the lines of its edges, on the side of $P$, so
-    $\overline P$ is a convex set (Proposition~\ref{prop:mconvexsets}~(i))
-    that contains the vertices, hence their hull. Conversely,
-    every point of $\overline P$ lies in one of the triangles with vertices
-    $V_1$, $V_i$, $V_{i+1}$, so it is a convex combination of the vertices,
-    in the hull (Proposition~\ref{prop:mconvexsets}~(ii)). Hence the hull
-    is $\overline P$. (b) The polygon is not convex: the segment $[V_3, V_5]$
-    (dashed,
-    blue) joins two points of $\overline P$ but leaves $\overline P$. The
-    hull, made of the convex combinations of the vertices, is the union of
-    $\overline P$ (green) and of the closed triangle with vertices $V_3,
-    V_4, V_5$ (blue). This union, larger than $\overline P$, is the closure
-    of another polygon: the convex quadrilateral $V_1V_2V_3V_5$.}
-  \label{fig:mpolyhull}
-\end{figure}
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if

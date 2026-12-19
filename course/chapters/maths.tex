@@ -71,8 +71,135 @@ unit vector.
     \{\, Z : Z \cdot \bm e \le c \,\}, \qquad
     \{\, Z : Z \cdot \bm e = c \,\}.
   \]
-  A set of points is \emph{bounded} if it lies in some disc.
+    A set of points is \emph{bounded} if it lies in some disc.
 \end{definition}
+
+The names of the last three sets are justified by the next proposition: in
+the frame of $\bm e$ and of the vector $\bm e^\perp$ obtained by turning
+$\bm e$ a quarter turn counter-clockwise, the number $Z \cdot \bm e$ is
+the first coordinate of $Z$ (Figure~\ref{fig:mlines}).
+
+\begin{proposition}[unbreakable]{Lines and half-planes}{mlines}
+  Let $\bm e = (e_1, e_2)$ be a unit vector, $\bm e^\perp = (-e_2, e_1)$,
+  $c$ a number and $A_0 = O + c\,\bm e$.
+  \begin{enumerate}[label=(\roman*)]
+    \item Every point $Z$ is $Z = O + s\,\bm e + \tau\,\bm e^\perp$ for
+      exactly one pair of numbers $(s, \tau)$, namely $s = Z \cdot \bm e$
+      and $\tau = Z \cdot \bm e^\perp$.
+    \item The line $\{Z : Z \cdot \bm e = c\}$ is $\{A_0 + \tau\,\bm e^\perp
+      : \tau \in \R\}$: the line through $A_0$ perpendicular to $\bm e$.
+      Its point closest to $O$ is $A_0$, at the distance $|c|$.
+    \item The open half-plane $\{Z : Z \cdot \bm e < c\}$ is the set of the
+      points $(A_0 + \tau\,\bm e^\perp) - d\,\bm e$ with $\tau \in \R$ and
+      $d > 0$: the points reached from the line by moving against $\bm e$.
+      The closed half-plane is the same set with $d \ge 0$, that is, the
+      open half-plane together with the line.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) The vectors $\bm e$ and $\bm e^\perp$ are unit vectors, since
+  $|\bm e^\perp|^2 = e_2^2 + e_1^2 = 1$, and they are perpendicular, since
+  $\bm e \cdot \bm e^\perp = -e_1e_2 + e_2e_1 = 0$. Let $\bm w = Z - O =
+  (w_1, w_2)$, $s = \bm w \cdot \bm e = w_1e_1 + w_2e_2$ and $\tau = \bm w
+  \cdot \bm e^\perp = -w_1e_2 + w_2e_1$. The components of $s\,\bm e +
+  \tau\,\bm e^\perp$ are
+  \begin{align*}
+    s e_1 - \tau e_2 &= (w_1e_1 + w_2e_2)e_1 + (w_1e_2 - w_2e_1)e_2
+      = w_1(e_1^2 + e_2^2) = w_1 , \\
+    s e_2 + \tau e_1 &= (w_1e_1 + w_2e_2)e_2 + (-w_1e_2 + w_2e_1)e_1
+      = w_2(e_1^2 + e_2^2) = w_2 ,
+  \end{align*}
+  so $Z - O = s\,\bm e + \tau\,\bm e^\perp$. Conversely, if $Z - O =
+  s'\bm e + \tau'\bm e^\perp$, the dot product with $\bm e$ gives $Z \cdot
+  \bm e = s'$, because $\bm e \cdot \bm e = 1$ and $\bm e^\perp \cdot \bm e
+  = 0$; likewise the dot product with $\bm e^\perp$ gives $Z \cdot \bm
+  e^\perp = \tau'$. Hence the pair is unique.
+
+  (ii) By (i), $Z \cdot \bm e = c$ if and only if $s = c$, that is, $Z = O
+  + c\,\bm e + \tau\,\bm e^\perp = A_0 + \tau\,\bm e^\perp$ for some
+  number $\tau$. These points form the line through $A_0$ with the
+  direction $\bm e^\perp$, which is perpendicular to $\bm e$. For such a
+  point, since $\bm e \cdot \bm e^\perp = 0$ and both vectors are unit
+  vectors,
+  \[
+    |Z - O|^2 = |c\,\bm e + \tau\,\bm e^\perp|^2 = c^2 + 2c\tau\,\bm e
+    \cdot \bm e^\perp + \tau^2 = c^2 + \tau^2 \ge c^2 ,
+  \]
+  with equality only for $\tau = 0$, that is, at $Z = A_0$. Hence $A_0$ is
+  the point of the line closest to $O$, at the distance $|c|$.
+
+  (iii) By (i), $Z \cdot \bm e < c$ if and only if $s < c$. Writing $d = c
+  - s$, this reads $d > 0$, and $Z = O + (c - d)\,\bm e + \tau\,\bm e^\perp
+  = (A_0 + \tau\,\bm e^\perp) - d\,\bm e$. In the same way, $Z \cdot \bm e
+  \le c$ if and only if $d \ge 0$, and $d = 0$ gives the points of the
+  line by (ii).
+\end{proof}
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+    \begin{scope}
+      \clip (-1.6,-0.7) rectangle (2.6,2.9);
+      \draw[thick, black, rotate=60] (1.5,-4) -- (1.5,4);
+    \end{scope}
+    \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
+    \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
+    \draw[->, thick, red!70!black] (0,0) -- (60:1)
+      node[pos=0.65, right] {$\bm e$};
+    \draw[->, thick, orange!80!black] (0,0) -- (150:1)
+      node[pos=0.75, below left=-1pt] {$\bm e^\perp$};
+    \coordinate (A0) at (0.7500,1.2990);
+    \coordinate (Z) at (-0.2892,1.8990);
+    \draw[densely dotted] (60:1) -- (A0);
+    \draw[->, thick, blue!70!black] (0,0) -- (Z);
+    \draw[->, thick, violet] (A0) -- (Z)
+      node[pos=0.5, above right=-1pt] {$\tau\bm e^\perp$};
+    \draw ($(A0)+(240:0.2)$) -- ++(330:0.2) -- ++(60:0.2);
+    \fill (A0) circle (0.05) node[above right=1pt] {$A_0$};
+    \fill (Z) circle (0.05) node[left=2pt] {$Z$};
+    \node[anchor=north east, font=\footnotesize] at (2.55,0.1)
+      {$Z \cdot \bm e = c$};
+    \node at (0.5,-1.1) {(a) the line};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+    \begin{scope}
+      \clip (-1.6,-0.7) rectangle (2.6,2.9);
+      \fill[green!20, rotate=60] (-4,-5) rectangle (1.5,5);
+      \draw[thick, densely dashed, green!40!black, rotate=60] (1.5,-4) --
+      (1.5,4);
+    \end{scope}
+    \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
+    \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
+    \draw[->, thick, red!70!black] (0,0) -- (60:1)
+      node[pos=0.65, right] {$\bm e$};
+    \node[green!35!black] at (-0.75,0.9) {$Z \cdot \bm e < c$};
+    \node at (1.75,2.35) {$Z \cdot \bm e > c$};
+    \node at (0.5,-1.1) {(b) the open half-plane};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+    \begin{scope}
+      \clip (-1.6,-0.7) rectangle (2.6,2.9);
+      \fill[green!20, rotate=60] (-4,-5) rectangle (1.5,5);
+      \draw[thick, green!40!black, rotate=60] (1.5,-4) -- (1.5,4);
+    \end{scope}
+    \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
+    \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
+    \draw[->, thick, red!70!black] (0,0) -- (60:1)
+      node[pos=0.65, right] {$\bm e$};
+    \node[green!35!black] at (-0.75,0.9) {$Z \cdot \bm e \le c$};
+    \node at (1.75,2.35) {$Z \cdot \bm e > c$};
+    \node at (0.5,-1.1) {(c) the closed half-plane};
+  \end{tikzpicture}
+  \caption{The line and the half-planes of a unit vector $\bm e$ and a
+    number $c > 0$ (Proposition~\ref{prop:mlines}). (a) The line is
+    perpendicular to $\bm e$ and passes through $A_0 = O + c\,\bm e$; a
+    point $Z$ of the line is $A_0 + \tau\,\bm e^\perp$ (violet), so that $Z -
+    O = c\,\bm e + \tau\,\bm e^\perp$ (blue), and moving along
+    $\bm e^\perp$ does not change $Z \cdot \bm e$. (b) The open half-plane
+    (green) is the side of the line opposite to $\bm e$, without the line
+    (dashed). (c) The closed half-plane is the same side with the line.}
+  \label{fig:mlines}
+\end{figure}
 
 \begin{proposition}[unbreakable]{Cauchy--Schwarz and triangle
 inequalities}{mtriangle}

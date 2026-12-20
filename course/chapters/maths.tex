@@ -47,7 +47,8 @@ are:
 The letters of this appendix are local to it:
 $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
-interval of $\R$, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors and $\bm e$ a
+interval of $\R$, $\gamma$ a path, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors
+and $\bm e$ a
 unit vector.
 
 \section{Distances}
@@ -1255,9 +1256,15 @@ values for two directions $\bm v$.
   - f(X)| < \varepsilon$ for every $Y \in \mathcal A$ with $|Y - X| <
   \delta$; it is \emph{continuous} if it is continuous at every point. It
   is \emph{Lipschitz with constant} $k$ if $|f(Y) - f(X)| \le k\,|Y - X|$
-  for all $X$, $Y$; it is then continuous (take $\delta = \varepsilon/k$).
-  A \emph{path} is a continuous function from an interval of $\R$ to
-  $\R^2$; it \emph{joins} its values at the ends of the interval.
+  for all $X$, $Y$; it is then continuous (take $\delta = \varepsilon/k$ if $k
+  > 0$; if
+  $k = 0$, $f$ is constant and any $\delta$ works).
+  A \emph{path} is a continuous function $\gamma$ from an interval
+  $\mathcal J$ of $\R$ to $\R^2$; it is a path \emph{in} a set $\mathcal B$
+  of points if all its values $\gamma(\tau)$ are in $\mathcal B$. When
+  $\mathcal J = [a,
+  b]$ is a closed bounded interval, the path \emph{joins} the points
+  $\gamma(a)$ and $\gamma(b)$.
 \end{definition}
 
 \begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
@@ -1338,8 +1345,12 @@ values for two directions $\bm v$.
 \begin{proof}
   These are Corollary~11.3.2, Theorem~11.3.1, Corollary~11.3.3,
   Corollary~11.4.2, Theorem~11.8.4 and Theorem~11.5.3 of Ó
-  Searcóid~\cite{osearcoid2007metric}. In (v), the segment $t \mapsto (1 -
-  t)X + tY$ joins two points of a convex set inside it.
+  Searcóid~\cite{osearcoid2007metric}. In (v), if $X$ and $Y$ are in a convex
+  set $\mathcal B$,
+  the segment $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
+  (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and it
+  is a path in $\mathcal B$ by the definition of a convex set
+  (Definition~\ref{def:mconvex}).
 \end{proof}
 
 \begin{proposition}[unbreakable]{A connected set that misses the

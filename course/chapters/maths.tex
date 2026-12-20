@@ -1343,14 +1343,130 @@ values for two directions $\bm v$.
 \end{theorem}
 
 \begin{proof}
-  These are Corollary~11.3.2, Theorem~11.3.1, Corollary~11.3.3,
-  Corollary~11.4.2, Theorem~11.8.4 and Theorem~11.5.3 of Ó
-  Searcóid~\cite{osearcoid2007metric}. In (v), if $X$ and $Y$ are in a convex
-  set $\mathcal B$,
-  the segment $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
+  See also Ó Searcóid~\cite{osearcoid2007metric}, Corollary~11.3.2,
+  Theorem~11.3.1, Corollary~11.3.3, Corollary~11.4.2, Theorem~11.8.4 and
+  Theorem~11.5.3. On $\R$, the distance between two numbers $x$ and $y$ is
+  $|x - y|$, and Definitions~\ref{def:minf} and~\ref{def:mconnected} and
+  Proposition~\ref{prop:mapprox} apply in the same way, with the intervals
+  $(y - \rho, y + \rho)$ in place of the discs. Definition~\ref{def:mconnected}
+  is symmetric in $\mathcal B$ and $\mathcal A \setminus \mathcal B$: a
+  boundary point of one relative to $\mathcal A$ is a boundary point of
+  the other.
+
+  (i) \emph{A set that is not an interval is not connected.} If a
+  non-empty set $\mathcal A \subset \R$ is not an interval, there are
+  $a < c < b$ with $a, b \in \mathcal A$ and $c \notin \mathcal A$. Let
+  $\mathcal B = \{x \in \mathcal A : x < c\}$; it contains $a$ and not
+  $b$, so it is neither empty nor $\mathcal A$, and $\mathcal A \setminus
+  \mathcal B = \{x \in \mathcal A : x > c\}$ because $c \notin \mathcal
+  A$. Let $Y \in \mathcal A$; then $Y \ne c$. If $Y < c$, every point of
+  $\mathcal A \setminus \mathcal B$ is at the distance more than $c - Y$
+  from $Y$, so $\operatorname{dist}(Y, \mathcal A \setminus \mathcal B)
+  \ge c - Y > 0$; if $Y > c$, likewise $\operatorname{dist}(Y, \mathcal B)
+  \ge Y - c > 0$. Hence $\mathcal B$ has no boundary point relative to
+  $\mathcal A$, and $\mathcal A$ is not connected.
+
+  \emph{An interval is connected.} Let $\mathcal J$ be an interval and
+  $\mathcal B \subset \mathcal J$, neither empty nor $\mathcal J$. Take $b
+  \in \mathcal B$ and $a \in \mathcal J \setminus \mathcal B$. By the
+  symmetry noted above, we may exchange $\mathcal B$ and $\mathcal J
+  \setminus \mathcal B$ if needed, so that $b < a$. Let
+  \[
+    \mathcal T = \{x \in [b, a] : x \notin \mathcal B\} ,
+  \]
+  which contains $a$ and has the lower bound $b$, and let $s = \inf
+  \mathcal T$, so that $b \le s \le a$. Since $\mathcal J$ is an interval,
+  $[b, a] \subset \mathcal J$, so $s \in \mathcal J$ and $\mathcal T
+  \subset \mathcal J \setminus \mathcal B$. By
+  Proposition~\ref{prop:mapprox}, for every $\varepsilon > 0$ some $x \in
+  \mathcal T$ has $s \le x < s + \varepsilon$; therefore
+  $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) = 0$. If $s =
+  b$, then $s \in \mathcal B$ and $\operatorname{dist}(s, \mathcal B) = 0$.
+  If $s > b$, every $x \in [b, s)$ is in $[b, a]$ and below the infimum of
+  $\mathcal T$, so $x \notin \mathcal T$, that is, $x \in \mathcal B$;
+  these points come as close to $s$ as we like, so again
+  $\operatorname{dist}(s, \mathcal B) = 0$. Hence $s$ is a boundary point
+  of $\mathcal B$ relative to $\mathcal J$, and $\mathcal J$ is connected.
+
+  (ii) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$, $\mathcal
+  C = f(\mathcal A)$, and $\mathcal B \subset \mathcal C$, neither empty
+  nor $\mathcal C$. The set $f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X)
+  \in \mathcal B\}$ is neither empty nor $\mathcal A$, so it has a boundary
+  point $Y \in \mathcal A$ relative to $\mathcal A$:
+  $\operatorname{dist}(Y, f^{-1}(\mathcal B)) = 0$ and $\operatorname{dist}(Y,
+  \mathcal A \setminus f^{-1}(\mathcal B)) = 0$. Let $\varepsilon > 0$, and let
+  $\delta > 0$ be given by the continuity of $f$ at $Y$
+  (Definition~\ref{def:mcontinuous}). By Proposition~\ref{prop:mapprox},
+  some $X \in f^{-1}(\mathcal B)$ has $|X - Y| < \delta$, so $f(X) \in \mathcal
+  B$ and $|f(X) - f(Y)| < \varepsilon$; therefore
+  $\operatorname{dist}(f(Y), \mathcal B) < \varepsilon$. In the same way,
+  some $X \in \mathcal A \setminus f^{-1}(\mathcal B)$ has $|X - Y| < \delta$,
+  and $f(X) \in \mathcal C \setminus \mathcal B$, so
+  $\operatorname{dist}(f(Y), \mathcal C \setminus \mathcal B) <
+  \varepsilon$. Both distances are below every $\varepsilon > 0$, so both
+  are $0$, and $f(Y) \in \mathcal C$ is a boundary point of $\mathcal B$
+  relative to $\mathcal C$. Hence $\mathcal C$ is connected.
+
+  (iii) By (ii), $f(\mathcal A)$ is a connected subset of $\R$; it is not
+  empty, so by (i) it is an interval. Since $f(X)$ and $f(Y)$ are in
+  $f(\mathcal A)$, every number between them is in $f(\mathcal A)$
+  (Definition~\ref{def:mconvex}), that is, it is a value of $f$.
+
+  (iv) Let $(\mathcal A_j)$ be connected sets that all contain the point
+  $P$, $\mathcal U = \bigcup_j \mathcal A_j$, and $\mathcal B \subset
+  \mathcal U$, neither empty nor $\mathcal U$. Suppose first that some
+  $\mathcal A_j$ meets both $\mathcal B$ and $\mathcal U \setminus
+  \mathcal B$. Then $\mathcal B \cap \mathcal A_j$ is neither empty nor
+  $\mathcal A_j$, and $\mathcal A_j$ is connected, so some $Y \in \mathcal
+  A_j$ has $\operatorname{dist}(Y, \mathcal B \cap \mathcal A_j) = 0$ and
+  $\operatorname{dist}(Y, \mathcal A_j \setminus \mathcal B) = 0$. Since
+  $\mathcal B \cap \mathcal A_j \subset \mathcal B$ and $\mathcal A_j
+  \setminus \mathcal B \subset \mathcal U \setminus \mathcal B$,
+  Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \mathcal B)
+  = 0$ and $\operatorname{dist}(Y, \mathcal U \setminus \mathcal B) = 0$:
+  $Y \in \mathcal U$ is a boundary point of $\mathcal B$ relative to
+  $\mathcal U$. Otherwise, every $\mathcal A_j$ lies in $\mathcal B$ or in
+  $\mathcal U \setminus \mathcal B$. If $P \in \mathcal B$, no $\mathcal
+  A_j$ lies in $\mathcal U \setminus \mathcal B$, since each contains $P$;
+  so all lie in $\mathcal B$, and $\mathcal B = \mathcal U$, which is
+  excluded. If $P \notin \mathcal B$, all lie in $\mathcal U \setminus
+  \mathcal B$, and $\mathcal B = \emptyset$, which is excluded too. Hence
+  $\mathcal U$ is connected.
+
+  (v) Let $\mathcal A$ be a set in which any two points are joined by a
+  path in $\mathcal A$, and $\mathcal B \subset \mathcal A$, neither empty
+  nor $\mathcal A$. Take $X \in \mathcal B$ and $Z \in \mathcal A
+  \setminus \mathcal B$, and a path $\gamma$ in $\mathcal A$ on $[a, b]$
+  with $\gamma(a) = X$ and $\gamma(b) = Z$. The interval $[a, b]$ is
+  connected by (i); therefore, by (ii), its image $\Gamma_0 = \gamma([a,
+  b])$ is connected. The set $\mathcal B \cap \Gamma_0$ contains $X$ and
+  not $Z$, so it is neither empty nor $\Gamma_0$, and some $Y \in
+  \Gamma_0$ has $\operatorname{dist}(Y, \mathcal B \cap \Gamma_0) = 0$ and
+  $\operatorname{dist}(Y, \Gamma_0 \setminus \mathcal B) = 0$. As in (iv),
+  Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \mathcal B)
+  = 0$ and $\operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0$,
+  with $Y \in \Gamma_0 \subset \mathcal A$. Hence $\mathcal A$ is
+  connected. If $X$ and $Y$ are in a convex set $\mathcal B$, the segment
+  $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
   (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and it
-    is a path in $\mathcal B$ by the definition of a convex set
-  (Definition~\ref{def:mconvex}).
+  is a path in $\mathcal B$ by the definition of a convex set
+  (Definition~\ref{def:mconvex}); so every convex set is connected.
+
+  (vi) A set $\{P\}$ with one point is connected: its only subsets are
+  $\emptyset$ and $\{P\}$, so there is no subset to check. Let $P \in
+  \mathcal A$, and let $\mathcal K_P$ be the union of all the connected
+  subsets of $\mathcal A$ that contain $P$, among them $\{P\}$. By (iv),
+  $\mathcal K_P$ is connected, and it contains $P$. If $\mathcal C$ is a
+  connected subset of $\mathcal A$ that contains $\mathcal K_P$, then
+  $\mathcal C$ contains $P$, so $\mathcal C$ is one of the sets of the
+  union and $\mathcal C \subset \mathcal K_P$: $\mathcal C = \mathcal
+  K_P$. Hence $\mathcal K_P$ is a component, and every point of $\mathcal
+  A$ is in a component. Let $\mathcal K_1$ and $\mathcal K_2$ be components
+  with a common point $P$. By (iv), $\mathcal K_1 \cup \mathcal K_2$ is
+  connected; it contains $\mathcal K_1$, so it equals $\mathcal K_1$ by the
+  definition of a component, that is, $\mathcal K_2 \subset \mathcal K_1$;
+  in the same way, $\mathcal K_1 \subset \mathcal K_2$. Hence two different
+  components are disjoint.
 \end{proof}
 
 \emph{Examples.} Let $Q_1$ and $Q_2$ be two points at the distance $\ell =

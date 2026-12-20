@@ -1349,9 +1349,114 @@ values for two directions $\bm v$.
   set $\mathcal B$,
   the segment $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
   (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and it
-  is a path in $\mathcal B$ by the definition of a convex set
+    is a path in $\mathcal B$ by the definition of a convex set
   (Definition~\ref{def:mconvex}).
 \end{proof}
+
+\emph{Examples.} Let $Q_1$ and $Q_2$ be two points at the distance $\ell =
+|Q_1 - Q_2|$, let $\rho > 0$, and let $\mathcal D_1$, $\mathcal D_2$ be two
+discs of radius $\rho$ and centres $Q_1$, $Q_2$, both open or both closed
+(Figure~\ref{fig:mconnex}). For a point $Y$ of $\mathcal D_1$ and a point
+$Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
+|Y - Z| + |Z - Q_2|$, that is,
+\[
+  |Y - Z| \ge \ell - |Y - Q_1| - |Z - Q_2| . \tag{$*$}
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Two closed discs apart}, $\ell > 2\rho$. By $(*)$, $|Y - Z|
+    \ge \ell - 2\rho$, so every point of $\mathcal D_1$ is at the distance
+    at least $\ell - 2\rho > 0$ from $\mathcal D_2$, and every point of
+    $\mathcal D_2$ at least as far from $\mathcal D_1$. In particular the
+    discs are disjoint. Let $\mathcal A = \mathcal D_1 \cup \mathcal D_2$
+    and $\mathcal B = \mathcal D_1$, so that $\mathcal A \setminus \mathcal
+    B = \mathcal D_2$. No point $Y \in \mathcal A$ has
+    $\operatorname{dist}(Y, \mathcal D_1) = 0$ and $\operatorname{dist}(Y,
+    \mathcal D_2) = 0$; therefore $\mathcal B$ has no boundary point
+    relative to $\mathcal A$, and $\mathcal A$ is not connected.
+  \item \emph{Two closed discs that touch}, $\ell = 2\rho$. The midpoint
+    $T = \frac12 Q_1 + \frac12 Q_2$ is at the distance $\rho$ from both
+    centres, so it is in both discs. Each disc is convex
+    (Proposition~\ref{prop:mconvexsets}~(i)), hence connected
+    (Theorem~\ref{thm:mconnected}~(v)), and both contain $T$; therefore,
+    by Theorem~\ref{thm:mconnected}~(iv), $\mathcal A = \mathcal D_1 \cup
+    \mathcal D_2$ is connected. For $\mathcal B = \mathcal D_1$, the point
+    $T$ is the boundary point that the definition asks for: $T \in
+    \mathcal B$, so $\operatorname{dist}(T, \mathcal B) = 0$; and with
+    $\bm u = (Q_2 - Q_1)/\ell$, the points $T + s\,\bm u$, $0 < s \le
+    \rho$, are at the distance $\rho - s$ from $Q_2$ and $\rho + s$ from
+    $Q_1$, so they are in $\mathcal A \setminus \mathcal B$, at the
+    distance $s$ from $T$, and $\operatorname{dist}(T, \mathcal A \setminus
+    \mathcal B) = 0$.
+  \item \emph{Two open discs that touch}, $\ell = 2\rho$. Now $T$ is in
+    neither disc. For $Y \in \mathcal D_1$ and $Z \in \mathcal D_2$, $(*)$
+    and $|Z - Q_2| < \rho$ give $|Y - Z| > \rho - |Y - Q_1|$, so
+    $\operatorname{dist}(Y, \mathcal D_2) \ge \rho - |Y - Q_1| > 0$; in the
+    same way, every point of $\mathcal D_2$ is at a positive distance from
+    $\mathcal D_1$. As in (a), $\mathcal B = \mathcal D_1$ has no boundary
+    point relative to $\mathcal A$, and $\mathcal A$ is not connected. The
+    only candidate would be $T$, which is not in $\mathcal A$: this is why
+    the definition asks for a boundary point in $\mathcal A$.
+\end{enumerate}
+In (a) and (c), the components of $\mathcal A$ are $\mathcal D_1$ and
+$\mathcal D_2$. Indeed, $\mathcal D_1$ is connected, as in (b). Let
+$\mathcal C$ be a connected subset of $\mathcal A$ that contains $\mathcal
+D_1$ and a point of $\mathcal D_2$, and take $\mathcal B = \mathcal D_1$,
+neither empty nor $\mathcal C$. A boundary point $Y \in \mathcal C$ of
+$\mathcal B$ relative to $\mathcal C$ would have $\operatorname{dist}(Y,
+\mathcal D_1) = 0$ and $\operatorname{dist}(Y, \mathcal D_2) \le
+\operatorname{dist}(Y, \mathcal C \setminus \mathcal D_1) = 0$
+(Proposition~\ref{prop:mapprox}, since $\mathcal C \setminus \mathcal D_1
+\subset \mathcal D_2$), which the bounds above exclude. So no connected
+subset of $\mathcal A$ is larger than $\mathcal D_1$, and $\mathcal D_1$ is
+a component; likewise $\mathcal D_2$. On the real line, the same reasoning
+shows that $[0, 1] \cup [2, 3]$ is not connected, which agrees with
+Theorem~\ref{thm:mconnected}~(i) since this set is not an interval, and
+that its components are $[0, 1]$ and $[2, 3]$.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (2.4,0) circle (0.9);
+    \draw[thick, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, green!40!black] (2.4,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (2.4,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \node[blue!60!black] at (0,0.38) {$\mathcal B$};
+    \node[green!40!black, font=\footnotesize] at (2.4,0.38)
+      {$\mathcal A \setminus \mathcal B$};
+    \node at (1.2,-1.45) {(a) not connected};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
+    \draw[thick, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, green!40!black] (1.8,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \fill (0.9,0) circle (0.06);
+    \node[above=2pt] at (0.9,0.9) {$T \in \mathcal A$};
+    \draw (0.9,0.08) -- (0.9,0.95);
+    \node at (0.9,-1.45) {(b) connected};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
+    \draw[thick, densely dashed, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, densely dashed, green!40!black] (1.8,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \filldraw[fill=white] (0.9,0) circle (0.06);
+    \node[above=2pt] at (0.9,0.9) {$T \notin \mathcal A$};
+    \draw (0.9,0.08) -- (0.9,0.95);
+    \node at (0.9,-1.45) {(c) not connected};
+  \end{tikzpicture}
+  \caption{Two discs $\mathcal D_1$ (blue) and $\mathcal D_2$ (green) of the
+    same radius, closed (solid edges) or open (dashed edges), and $\mathcal
+    A = \mathcal D_1 \cup \mathcal D_2$. (a) Closed discs apart: $\mathcal
+    B = \mathcal D_1$ has no boundary point relative to $\mathcal A$. (b)
+    Closed discs that touch at $T$: $T$ is a boundary point of $\mathcal B
+    = \mathcal D_1$ relative to $\mathcal A$, and $\mathcal A$ is
+    connected. (c) Open discs that touch: $T$ (hollow) is not in $\mathcal
+    A$, and $\mathcal A$ is not connected.}
+  \label{fig:mconnex}
+\end{figure}
 
 \begin{proposition}[unbreakable]{A connected set that misses the
 boundary}{mmissboundary}

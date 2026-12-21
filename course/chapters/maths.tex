@@ -1307,7 +1307,7 @@ values for two directions $\bm v$.
   coordinates are~\cite[Theorem~8.8.2]{osearcoid2007metric}.
 \end{proof}
 
-\begin{definition}[unbreakable]{Connected set, component}{mconnected}
+\begin{definition}[unbreakable]{Connected set}{mconnected}
     Let $\mathcal B$ be a subset of a set $\mathcal A$. The \emph{boundary of
   $\mathcal B$ relative to $\mathcal A$} is the set
   \[
@@ -1328,8 +1328,12 @@ values for two directions $\bm v$.
   non-empty sets that are open in $\mathcal A$, where a set $\mathcal U
   \subset \mathcal A$ is open in $\mathcal A$ if every point of $\mathcal
   U$ is the centre of an open disc whose points in $\mathcal A$ all lie in
-  $\mathcal U$.) A \emph{component} of $\mathcal A$ is a connected subset
-  of $\mathcal A$ that is not contained in any larger connected subset of
+    $\mathcal U$.)
+\end{definition}
+
+\begin{definition}[unbreakable]{Component}{mcomponent}
+  A \emph{component} of a set $\mathcal A$ is a connected subset of
+  $\mathcal A$ that is not contained in any larger connected subset of
   $\mathcal A$.
 \end{definition}
 
@@ -1474,7 +1478,8 @@ values for two directions $\bm v$.
   A$ is in a component. Let $\mathcal K_1$ and $\mathcal K_2$ be components
   with a common point $P$. By (iv), $\mathcal K_1 \cup \mathcal K_2$ is
   connected; it contains $\mathcal K_1$, so it equals $\mathcal K_1$ by the
-  definition of a component, that is, $\mathcal K_2 \subset \mathcal K_1$;
+  definition of a component (Definition~\ref{def:mcomponent}), that is,
+  $\mathcal K_2 \subset \mathcal K_1$;
   in the same way, $\mathcal K_1 \subset \mathcal K_2$. Hence two different
   components are disjoint.
 \end{proof}
@@ -1656,7 +1661,8 @@ boundary}{mmissboundary}
   (Theorem~\ref{thm:mconnected}~(vi)). The union $\mathcal C \cup \mathcal
   K$ is connected, by Theorem~\ref{thm:mconnected}~(iv) (both contain
   $Y$), and contains $\mathcal K$, so it is $\mathcal K$, by the
-  definition of a component: $\mathcal C \subset \mathcal K$. The
+  definition of a component (Definition~\ref{def:mcomponent}): $\mathcal C
+  \subset \mathcal K$. The
   components being disjoint, $\mathcal C$ is in no other.
 
   (ii) Let $Y$ be a point of a component $\mathcal K$. Then $Y \notin

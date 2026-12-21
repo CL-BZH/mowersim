@@ -1216,14 +1216,15 @@ values for two directions $\bm v$.
     \coordinate (Fb) at (3.8,{0.35*(3.8-1.6)^2 + 0.6});
     \draw[dashed] (Fa) -- (Fb);
     \draw[densely dotted] (0,{0.35*(3.8-1.6)^2 + 0.6}) -- (Fb);
-    \node[left] at (0,{0.35*(3.8-1.6)^2 + 0.6}) {$\max$};
+    \node[left, font=\footnotesize] at (0,{0.35*(3.8-1.6)^2 + 0.6})
+      {$\max(f(a), f(b))$};
     \foreach \x/\l in {0.5/a, 2.6/u, 3.8/b}
       \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
     \draw[densely dotted] (0.5,0) -- (Fa) (3.8,0) -- (Fb);
     \draw[densely dotted] (2.6,0) -- (2.6,{0.35*(2.6-1.6)^2 + 0.6});
     \fill[blue!70!black] (2.6,{0.35*(2.6-1.6)^2 + 0.6}) circle (0.05)
       node[below right=-1pt] {$f(u)$};
-    \node[blue!70!black] at (1.05,1.45) {$f$};
+    \node[blue!70!black] at (1.6,0.32) {$f$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
@@ -1307,14 +1308,21 @@ values for two directions $\bm v$.
 \end{proof}
 
 \begin{definition}[unbreakable]{Connected set, component}{mconnected}
-  A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
-  $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a boundary
-  point in $\mathcal A$ relative to $\mathcal A$: a point $Y \in \mathcal A$
-  with
+    Let $\mathcal B$ be a subset of a set $\mathcal A$. The \emph{boundary of
+  $\mathcal B$ relative to $\mathcal A$} is the set
   \[
-    \operatorname{dist}(Y, \mathcal B) = 0 \quad\text{and}\quad
-    \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0 .
+    \partial_{\mathcal A}\mathcal B = \{Y \in \mathcal A :
+    \operatorname{dist}(Y, \mathcal B) = 0 \text{ and }
+    \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0\} ;
   \]
+  its points are the \emph{boundary points of $\mathcal B$ relative to
+  $\mathcal A$}. It differs from the boundary $\partial\mathcal B$
+  (Definition~\ref{def:mboundary}) in two ways: only points of $\mathcal A$
+  count, and the complement of $\mathcal B$ is taken in $\mathcal A$, not
+  in the plane. A set $\mathcal A$ is \emph{connected} if every subset
+  $\mathcal B$ of $\mathcal A$, other than $\emptyset$ and $\mathcal A$,
+  has a non-empty boundary relative to $\mathcal A$: $\partial_{\mathcal
+  A}\mathcal B \ne \emptyset$.
   A \emph{component} of $\mathcal A$ is a connected subset of $\mathcal A$
   that is not contained in any larger connected subset of $\mathcal A$.
   (This is the boundary criterion of Ó
@@ -1487,8 +1495,13 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     and $\mathcal B = \mathcal D_1$, so that $\mathcal A \setminus \mathcal
     B = \mathcal D_2$. No point $Y \in \mathcal A$ has
     $\operatorname{dist}(Y, \mathcal D_1) = 0$ and $\operatorname{dist}(Y,
-    \mathcal D_2) = 0$; therefore $\mathcal B$ has no boundary point
-    relative to $\mathcal A$, and $\mathcal A$ is not connected.
+    \mathcal D_2) = 0$; therefore $\partial_{\mathcal A}\mathcal B =
+    \emptyset$, and $\mathcal A$ is not connected. Yet the circle of
+    $\mathcal D_1$ is part of the boundary $\partial\mathcal B$ and lies in
+    $\mathcal A$: its points are at the distance $0$ from $\R^2 \setminus
+    \mathcal B$, but at a positive distance from $\mathcal A \setminus
+    \mathcal B = \mathcal D_2$. This is why the complement is taken in
+    $\mathcal A$.
   \item \emph{Two closed discs that touch}, $\ell = 2\rho$. The midpoint
     $T = \frac12 Q_1 + \frac12 Q_2$ is at the distance $\rho$ from both
     centres, so it is in both discs. Each disc is convex

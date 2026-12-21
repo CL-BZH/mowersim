@@ -960,11 +960,9 @@ points}{mhull}
   The weights $c_i = (1 - t)a_i + tb_i$ are non-negative, as sums of
   products of non-negative numbers, and $\sum_i c_i = (1 - t)\sum_i a_i +
   t\sum_i b_i = (1 - t) + t = 1$. So $(1 - t)X + tY = \sum_i c_i V_i$ is in
-  $\mathcal H$. Hence $\mathcal H$ is a convex set that contains the $V_i$;
-  therefore, by
-  Proposition~\ref{prop:mconvexsets}~(i), $\operatorname{conv}\{V_1, \dots,
-  V_n\} \subset
-  \mathcal H$.
+  $\mathcal H$. Hence $\mathcal H$ is one of the convex sets that contain the
+  $V_i$, and their intersection $\operatorname{conv}\{V_1, \dots, V_n\}$
+  (Definition~\ref{def:mconvex}) lies in $\mathcal H$.
 
   \emph{$\mathcal H$ lies in the hull.} Let $\mathcal C_0$ be a convex set
   that contains $V_1, \dots, V_n$. We show by induction on $m$ that every
@@ -1003,8 +1001,9 @@ points}{mhull}
   closed half-planes bounded by the lines of its edges, on the side of
   $P$; therefore, by Proposition~\ref{prop:mconvexsets}~(i), $\overline P$ is a
   convex set. It contains the
-  vertices, hence, by Proposition~\ref{prop:mconvexsets}~(i), it contains their
-  hull. Conversely, every point
+  vertices, so it is one of the convex sets whose intersection is their
+  hull (Definition~\ref{def:mconvex}), and it contains the hull. Conversely,
+  every point
   of $\overline P$ lies in one of the closed triangles with vertices $V_1$,
   $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by (i), it is a convex combination of
   these three vertices, hence of $V_1, \dots, V_5$ (with the weight $0$ on

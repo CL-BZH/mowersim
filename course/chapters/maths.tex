@@ -1598,6 +1598,29 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     \mathcal B$, but at a positive distance from $\mathcal A \setminus
     \mathcal B = \mathcal D_2$. This is why the complement is taken in
     $\mathcal A$.
+
+    In general, for $\mathcal B \subset \mathcal A$ other than $\emptyset$
+    and $\mathcal A$, $\partial_{\mathcal A}\mathcal B \subset
+    \partial\mathcal B \cap \mathcal A$: since $\mathcal A \setminus
+    \mathcal B \subset \R^2 \setminus \mathcal B$,
+    Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \R^2
+    \setminus \mathcal B) \le \operatorname{dist}(Y, \mathcal A \setminus
+    \mathcal B)$, so a point at the distance $0$ from $\mathcal A \setminus
+    \mathcal B$ is at the distance $0$ from $\R^2 \setminus \mathcal B$.
+    Here the inclusion is strict. If $\mathcal A$ is open, such as the lawn
+    (Proposition~\ref{prop:mlawnboundary}), the two sets are equal. Let $Y
+    \in \partial\mathcal B \cap \mathcal A$, and let $B(Y, r) \subset
+    \mathcal A$ be an open disc (Proposition~\ref{prop:mdiscs}~(ii)). Since
+    $\operatorname{dist}(Y, \R^2 \setminus \mathcal B) = 0$, every open disc
+    $B(Y, \varepsilon)$ with $0 < \varepsilon \le r$ contains a point $W
+    \notin \mathcal B$ (Proposition~\ref{prop:mapprox}); this point lies in
+    $B(Y, r) \subset \mathcal A$, so $W \in \mathcal A \setminus \mathcal
+    B$. Every open disc of centre $Y$ contains such a disc $B(Y,
+    \varepsilon)$, hence a point of $\mathcal A \setminus \mathcal B$;
+    therefore, by Proposition~\ref{prop:mapprox}, $\operatorname{dist}(Y,
+    \mathcal A \setminus \mathcal B) = 0$. Since also
+    $\operatorname{dist}(Y, \mathcal B) = 0$, as $Y \in \partial\mathcal
+    B$, the point $Y$ is in $\partial_{\mathcal A}\mathcal B$.
   \item \emph{Two closed discs that touch}, $\ell = 2\rho$. The midpoint
     $T = \frac12 Q_1 + \frac12 Q_2$ is at the distance $\rho$ from both
     centres, so it is in both discs. Each disc is convex

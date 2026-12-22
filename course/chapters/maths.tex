@@ -1269,13 +1269,13 @@ values for two directions $\bm v$.
 
 \begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
   \begin{enumerate}[label=(\roman*)]
-    \item For a point $Y_0$, a number $\rho > 0$, a unit vector $\bm e$ and a
-    non-empty set $\mathcal A$, the functions $X \mapsto |X - Y_0|$, $X \mapsto
-    X \cdot
-      \bm e$ and $X \mapsto \operatorname{dist}(X, \mathcal A)$ are
-      Lipschitz with constant $1$.
-    \item Sums, products and composites of continuous functions are
-      continuous~\cite[Example~8.3.6 and
+    \item For a point $Y_0$, a number $\rho > 0$, a unit vector $\bm e$
+      and a non-empty set $\mathcal A$, the functions $X \mapsto |X -
+      Y_0|$, $X \mapsto X \cdot \bm e$ and $X \mapsto
+      \operatorname{dist}(X, \mathcal A)$ are Lipschitz with constant
+      $1$.
+    \item Sums and composites of continuous functions, and products of
+      continuous real functions, are continuous~\cite[Example~8.3.6 and
       Theorem~8.5.1]{osearcoid2007metric}, and so are the largest and the
       smallest of finitely many continuous real functions.
     \item The half-line $\tau \mapsto X + \tau\,\bm e$, the segment $t \mapsto
@@ -1285,25 +1285,97 @@ values for two directions $\bm v$.
 \end{proposition}
 
 \begin{proof}
-  (i) The first is Proposition~\ref{prop:mtriangle}~(iii). For the second,
-  $|Y \cdot \bm e - X \cdot \bm e| = |(Y - X) \cdot \bm e| \le |Y - X|$ by
-  the Cauchy--Schwarz inequality. For the third, let $Z \in \mathcal A$.
-  Then $\operatorname{dist}(X, \mathcal A) \le |X - Z| \le |X - Y| + |Y -
-  Z|$, so $\operatorname{dist}(X, \mathcal A) - |X - Y|$ is a lower bound
-  of the distances $|Y - Z|$, $Z \in \mathcal A$, and is at most
-  $\operatorname{dist}(Y, \mathcal A)$ by Definition~\ref{def:minf}~(b).
-  Exchanging $X$ and $Y$ gives the other inequality.
+  By Definition~\ref{def:mcontinuous}, a function $f$ is Lipschitz with
+  constant $1$ if $|f(X) - f(Y)| \le |X - Y|$ for all $X$ and $Y$, and a
+  Lipschitz function is continuous.
 
-  (ii) For two functions, $\max(f, g) = \frac12(f + g + |f - g|)$ and
-  $\min(f, g) = \frac12(f + g - |f - g|)$ are sums and composites of
-  continuous functions, the absolute value being continuous by (i) in
-  $\R$; for more functions, $\max(f_1, \dots, f_m) = \max(\max(f_1, \dots,
-  f_{m - 1}), f_m)$, by induction on $m$.
+  (i) \emph{Distance to a point.} By the triangle inequality
+  (Proposition~\ref{prop:mtriangle}~(ii)), $|X - Y_0| \le |X - Y| + |Y -
+  Y_0|$, so $|X - Y_0| - |Y - Y_0| \le |X - Y|$. Exchanging $X$ and $Y$
+  gives $|Y - Y_0| - |X - Y_0| \le |X - Y|$. A number $a$ with $a \le |X -
+  Y|$ and $-a \le |X - Y|$ has $|a| \le |X - Y|$; therefore $\bigl|\,|X -
+  Y_0| - |Y - Y_0|\,\bigr| \le |X - Y|$.
 
-  (iii) The first two are Lipschitz, with constants $|\bm e| = 1$ and $|Y
-  - X|$. The third has the continuous coordinates $\rho\cos\varphi$ and
-  $\rho\sin\varphi$, and a function into $\R^2$ is continuous when its two
-  coordinates are~\cite[Theorem~8.8.2]{osearcoid2007metric}.
+  \emph{Dot product with $\bm e$.} With $O$ as reference point, $Y \cdot
+  \bm e - X \cdot \bm e = (Y - O) \cdot \bm e - (X - O) \cdot \bm e = (Y -
+  X) \cdot \bm e$, by the linearity of the dot product and $(Y - O) - (X -
+  O) = Y - X$. By the Cauchy--Schwarz inequality
+  (Proposition~\ref{prop:mtriangle}~(i)), $|(Y - X) \cdot \bm e| \le |Y -
+  X|\,|\bm e| = |Y - X|$.
+
+  \emph{Distance to a set.} Let $Z \in \mathcal A$. By
+  Definition~\ref{def:minf}~(a) and the triangle inequality,
+  \[
+    \operatorname{dist}(X, \mathcal A) \le |X - Z| \le |X - Y| + |Y - Z| ,
+  \]
+  so $\operatorname{dist}(X, \mathcal A) - |X - Y| \le |Y - Z|$ for every
+  $Z \in \mathcal A$: the number $\operatorname{dist}(X, \mathcal A) - |X -
+  Y|$ is a lower bound of the distances from $Y$ to the points of
+  $\mathcal A$. By Definition~\ref{def:minf}~(b), it is at most their
+  infimum: $\operatorname{dist}(X, \mathcal A) - \operatorname{dist}(Y,
+  \mathcal A) \le |X - Y|$. Exchanging $X$ and $Y$ gives
+  $\operatorname{dist}(Y, \mathcal A) - \operatorname{dist}(X, \mathcal A)
+  \le |X - Y|$, and the two inequalities together give
+  $|\operatorname{dist}(X, \mathcal A) - \operatorname{dist}(Y, \mathcal
+  A)| \le |X - Y|$.
+
+  (ii) Let $f$ and $g$ be continuous at $X_0$, and $\varepsilon > 0$.
+
+  \emph{Sums.} There are $\delta_1, \delta_2 > 0$ with $|f(X) - f(X_0)| <
+  \varepsilon/2$ when $|X - X_0| < \delta_1$, and $|g(X) - g(X_0)| <
+  \varepsilon/2$ when $|X - X_0| < \delta_2$. For $|X - X_0| < \delta =
+  \min(\delta_1, \delta_2)$, the triangle inequality gives
+  \[
+    |(f + g)(X) - (f + g)(X_0)| \le |f(X) - f(X_0)| + |g(X) - g(X_0)| <
+    \varepsilon .
+  \]
+
+  \emph{Products} (of real functions). Write
+  \[
+    f(X)g(X) - f(X_0)g(X_0) = \bigl(f(X) - f(X_0)\bigr)g(X) +
+    f(X_0)\bigl(g(X) - g(X_0)\bigr) .
+  \]
+  Let $M = |g(X_0)| + 1$ and $N = |f(X_0)| + 1$. Choose $\delta > 0$ such
+  that, for $|X - X_0| < \delta$: $|g(X) - g(X_0)| < 1$, so $|g(X)| < M$;
+  $|f(X) - f(X_0)| < \varepsilon/(2M)$; and $|g(X) - g(X_0)| <
+  \varepsilon/(2N)$ (take the smallest of the three values of $\delta$
+  given by continuity). Then
+  \[
+    |f(X)g(X) - f(X_0)g(X_0)| < \frac{\varepsilon}{2M}\,M + N\,
+    \frac{\varepsilon}{2N} = \varepsilon .
+  \]
+
+  \emph{Composites.} Let $h$ be continuous at $f(X_0)$. There is $\eta >
+  0$ with $|h(W) - h(f(X_0))| < \varepsilon$ when $|W - f(X_0)| < \eta$,
+  and $\delta > 0$ with $|f(X) - f(X_0)| < \eta$ when $|X - X_0| <
+  \delta$. For $|X - X_0| < \delta$, take $W = f(X)$:
+  $|h(f(X)) - h(f(X_0))| < \varepsilon$.
+
+  \emph{Largest and smallest.} The absolute value on $\R$ is Lipschitz with
+  constant $1$, by (i) on the real line with $Y_0 = 0$. For two real
+  functions, $\max(f, g) = \frac12(f + g + |f - g|)$ and $\min(f, g) =
+  \frac12(f + g - |f - g|)$ are built from $f$ and $g$ by sums, products
+  by constants and composites with the absolute value; therefore they are
+  continuous. For $m \ge 3$ functions, $\max(f_1, \dots, f_m) =
+  \max(\max(f_1, \dots, f_{m - 1}), f_m)$, and the same holds for $\min$;
+  by induction on $m$, these functions are continuous.
+
+  (iii) \emph{Half-line.} $|(X + \tau\,\bm e) - (X + \sigma\,\bm e)| =
+  |(\tau - \sigma)\,\bm e| = |\tau - \sigma|$, so the function is
+  Lipschitz with constant $1$. \emph{Segment.} With $X$ as reference
+  point, $(1 - t)X + tY = X + t(Y - X)$, so the difference of the values at
+  $t$ and $s$ is $(t - s)(Y - X)$, of norm $|t - s|\,|Y - X|$: the function
+  is Lipschitz with constant $|Y - X|$. \emph{Arc.} By the mean value
+  theorem (Theorem~\ref{thm:mmeanvalue}), $|\cos a - \cos b| = |\sin c|\,|a
+  - b| \le |a - b|$ for some $c$ between $a$ and $b$, and likewise $|\sin a
+  - \sin b| \le |a - b|$. Hence
+  \[
+    \bigl|\rho(\cos\varphi, \sin\varphi) - \rho(\cos\psi, \sin\psi)\bigr|
+    = \rho\sqrt{(\cos\varphi - \cos\psi)^2 + (\sin\varphi - \sin\psi)^2}
+    \le \rho\sqrt2\,|\varphi - \psi| ,
+  \]
+  and the arc is Lipschitz with constant $\sqrt2\,\rho$. Each of the three
+  functions is continuous, so each is a path.
 \end{proof}
 
 \begin{definition}[unbreakable]{Connected set}{mconnected}

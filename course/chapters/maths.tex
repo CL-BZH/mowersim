@@ -1400,8 +1400,9 @@ values for two directions $\bm v$.
 set}{mrelative}
   Let $\mathcal B$ and $\mathcal U$ be subsets of a set $\mathcal A$.
   \begin{enumerate}[label=(\alph*)]
-    \item The \emph{boundary of $\mathcal B$ relative to $\mathcal A$} is
-      the set
+    \item If $\mathcal B$ is neither empty nor $\mathcal A$, the
+      \emph{boundary of $\mathcal B$ relative to $\mathcal A$} is the
+      set
       \[
         \partial_{\mathcal A}\mathcal B = \{Y \in \mathcal A :
         \operatorname{dist}(Y, \mathcal B) = 0 \text{ and }
@@ -1417,9 +1418,12 @@ set}{mrelative}
   \end{enumerate}
 \end{definition}
 
-Both notions look only at the points of $\mathcal A$. The relative
-boundary differs from the boundary $\partial\mathcal B$
-(Definition~\ref{def:mboundary}) in two ways: only points of $\mathcal A$
+Definition~\ref{def:mrelative} generalises Definition~\ref{def:mboundary}:
+with $\mathcal A = \R^2$, (a) is the boundary $\partial\mathcal B$, and (b)
+says that $\mathcal U$ is open (Proposition~\ref{prop:mdiscs}~(ii)). For
+another set $\mathcal A$, both notions look only at the points of
+$\mathcal A$. The relative boundary differs from $\partial\mathcal B$ in
+two ways: only points of $\mathcal A$
 count, and the complement of $\mathcal B$ is taken in $\mathcal A$, not in
 the plane. In (b), the disc may stick out of $\mathcal A$; only its points
 in $\mathcal A$ must lie in $\mathcal U$. For instance, a closed disc is

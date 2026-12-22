@@ -1303,20 +1303,24 @@ values for two directions $\bm v$.
   (Proposition~\ref{prop:mtriangle}~(i)), $|(Y - X) \cdot \bm e| \le |Y -
   X|\,|\bm e| = |Y - X|$.
 
-  \emph{Distance to a set.} Let $m = \operatorname{dist}(X, \mathcal A) -
-  |X - Y|$, and let $Z \in \mathcal A$. By Definition~\ref{def:minf}~(a),
-  $\operatorname{dist}(X, \mathcal A) \le |X - Z|$, and by the triangle
-  inequality $|X - Z| \le |X - Y| + |Y - Z|$; so
+  \emph{Distance to a set.} We show first that $\operatorname{dist}(X,
+  \mathcal A) \le |X - Y| + \operatorname{dist}(Y, \mathcal A)$: to reach
+  $\mathcal A$ from $X$, one can go to $Y$ first and then from $Y$ to
+  $\mathcal A$. Let $Z \in \mathcal A$. By Definition~\ref{def:minf}~(a)
+  and the triangle inequality,
   \[
-    \operatorname{dist}(X, \mathcal A) \le |X - Y| + |Y - Z| , \quad
-    \text{that is,} \quad m \le |Y - Z| .
+    \operatorname{dist}(X, \mathcal A) \le |X - Z| \le |X - Y| + |Y - Z| ,
   \]
-  This holds for every $Z \in \mathcal A$, so $m$ is a lower bound of the
-  set $\mathcal T = \{|Y - Z| : Z \in \mathcal A\}$. The infimum of
-  $\mathcal T$ is $\operatorname{dist}(Y, \mathcal A)$, and by
-  Definition~\ref{def:minf}~(b) every lower bound of $\mathcal T$ is at
-  most this infimum: $m \le \operatorname{dist}(Y, \mathcal A)$. Writing
-  out $m$ and moving the terms,
+  and subtracting $|X - Y|$,
+  \[
+    \operatorname{dist}(X, \mathcal A) - |X - Y| \le |Y - Z| .
+  \]
+  The left side does not depend on $Z$, and the inequality holds for every
+  $Z \in \mathcal A$: the left side is a lower bound of the set
+  $\{|Y - Z| : Z \in \mathcal A\}$. The infimum of this set is
+  $\operatorname{dist}(Y, \mathcal A)$, and by
+  Definition~\ref{def:minf}~(b) every lower bound is at most the infimum;
+  therefore
   \[
     \operatorname{dist}(X, \mathcal A) - |X - Y| \le
     \operatorname{dist}(Y, \mathcal A) , \quad \text{that is,} \quad
@@ -1326,7 +1330,7 @@ values for two directions $\bm v$.
   The same reasoning with $X$ and $Y$ exchanged gives
   $\operatorname{dist}(Y, \mathcal A) - \operatorname{dist}(X, \mathcal A)
   \le |X - Y|$. A number $a$ with $a \le |X - Y|$ and $-a \le |X - Y|$ has
-  $|a| \le |X - Y|$; therefore $|\operatorname{dist}(X, \mathcal A) -
+  $|a| \le |X - Y|$; hence $|\operatorname{dist}(X, \mathcal A) -
   \operatorname{dist}(Y, \mathcal A)| \le |X - Y|$.
 
   (ii) Let $f$ and $g$ be continuous at $X_0$, and $\varepsilon > 0$.

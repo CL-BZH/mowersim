@@ -1278,9 +1278,11 @@ values for two directions $\bm v$.
       continuous real functions, are continuous~\cite[Example~8.3.6 and
       Theorem~8.5.1]{osearcoid2007metric}, and so are the largest and the
       smallest of finitely many continuous real functions.
-    \item The half-line $\tau \mapsto X + \tau\,\bm e$, the segment $t \mapsto
-      (1 - t)X + tY$ and the arc $\varphi \mapsto Y_0 + \rho\,(\cos\varphi,
-      \sin\varphi)$ are paths.
+    \item The half-line $\tau \mapsto X + \tau\,\bm e$, $\tau \in [0,
+      \infty)$ (the other half-line is that of $-\bm e$), the segment $t
+      \mapsto (1 - t)X + tY$, $t \in [0, 1]$, and the arc $\varphi \mapsto
+      Y_0 + \rho\,(\cos\varphi, \sin\varphi)$, $\varphi$ in an interval
+      of $\R$, are paths.
   \end{enumerate}
 \end{proposition}
 
@@ -1374,7 +1376,9 @@ values for two directions $\bm v$.
   \max(\max(f_1, \dots, f_{m - 1}), f_m)$, and the same holds for $\min$;
   by induction on $m$, these functions are continuous.
 
-  (iii) \emph{Half-line.} $|(X + \tau\,\bm e) - (X + \sigma\,\bm e)| =
+  (iii) Each of the three bounds below holds for all real values of the
+  parameter, hence on the interval where the function is defined.
+  \emph{Half-line.} $|(X + \tau\,\bm e) - (X + \sigma\,\bm e)| =
   |(\tau - \sigma)\,\bm e| = |\tau - \sigma|$, so the function is
   Lipschitz with constant $1$. \emph{Segment.} With $X$ as reference
   point, $(1 - t)X + tY = X + t(Y - X)$, so the difference of the values at

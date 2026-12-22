@@ -1396,29 +1396,46 @@ values for two directions $\bm v$.
   functions is continuous, so each is a path.
 \end{proof}
 
-\begin{definition}[unbreakable]{Connected set}{mconnected}
-    Let $\mathcal B$ be a subset of a set $\mathcal A$. The \emph{boundary of
-  $\mathcal B$ relative to $\mathcal A$} is the set
-  \[
-    \partial_{\mathcal A}\mathcal B = \{Y \in \mathcal A :
-    \operatorname{dist}(Y, \mathcal B) = 0 \text{ and }
-    \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0\} ;
-  \]
-  its points are the \emph{boundary points of $\mathcal B$ relative to
-  $\mathcal A$}. It differs from the boundary $\partial\mathcal B$
-  (Definition~\ref{def:mboundary}) in two ways: only points of $\mathcal A$
-  count, and the complement of $\mathcal B$ is taken in $\mathcal A$, not
-  in the plane. A set $\mathcal A$ is \emph{connected} if every subset
-  $\mathcal B$ of $\mathcal A$, other than $\emptyset$ and $\mathcal A$,
-  has a non-empty boundary relative to $\mathcal A$: $\partial_{\mathcal
-  A}\mathcal B \ne \emptyset$. (This is the boundary criterion of Ó
-  Searcóid~\cite[Theorem~11.1.1]{osearcoid2007metric}, equivalent to the
-  usual definition: $\mathcal A$ is not the union of two disjoint
-  non-empty sets that are open in $\mathcal A$, where a set $\mathcal U
-  \subset \mathcal A$ is open in $\mathcal A$ if every point of $\mathcal
-  U$ is the centre of an open disc whose points in $\mathcal A$ all lie in
-    $\mathcal U$.)
+\begin{definition}[unbreakable]{Boundary relative to a set, open in a
+set}{mrelative}
+  Let $\mathcal B$ and $\mathcal U$ be subsets of a set $\mathcal A$.
+  \begin{enumerate}[label=(\alph*)]
+    \item The \emph{boundary of $\mathcal B$ relative to $\mathcal A$} is
+      the set
+      \[
+        \partial_{\mathcal A}\mathcal B = \{Y \in \mathcal A :
+        \operatorname{dist}(Y, \mathcal B) = 0 \text{ and }
+        \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0\} ;
+      \]
+      its points are the \emph{boundary points of $\mathcal B$ relative
+      to $\mathcal A$}.
+    \item The set $\mathcal U$ is \emph{open in $\mathcal A$} if every
+      point $Y \in \mathcal U$ has an open disc $B(Y, r)$ with
+      \[
+        B(Y, r) \cap \mathcal A \subset \mathcal U .
+      \]
+  \end{enumerate}
 \end{definition}
+
+Both notions look only at the points of $\mathcal A$. The relative
+boundary differs from the boundary $\partial\mathcal B$
+(Definition~\ref{def:mboundary}) in two ways: only points of $\mathcal A$
+count, and the complement of $\mathcal B$ is taken in $\mathcal A$, not in
+the plane. In (b), the disc may stick out of $\mathcal A$; only its points
+in $\mathcal A$ must lie in $\mathcal U$. For instance, a closed disc is
+open in itself, although no open disc centred on its circle lies in it.
+
+\begin{definition}[unbreakable]{Connected set}{mconnected}
+  A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
+  $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a non-empty
+  boundary relative to $\mathcal A$ (Definition~\ref{def:mrelative}):
+  $\partial_{\mathcal A}\mathcal B \ne \emptyset$.
+\end{definition}
+
+This is the boundary criterion of Ó
+Searcóid~\cite[Theorem~11.1.1]{osearcoid2007metric}, equivalent to the
+usual definition: $\mathcal A$ is not the union of two disjoint non-empty
+sets that are open in $\mathcal A$.
 
 \begin{definition}[unbreakable]{Component}{mcomponent}
   A \emph{component} of a set $\mathcal A$ is a connected subset of
@@ -1449,12 +1466,14 @@ values for two directions $\bm v$.
   See also Ó Searcóid~\cite{osearcoid2007metric}, Corollary~11.3.2,
   Theorem~11.3.1, Corollary~11.3.3, Corollary~11.4.2, Theorem~11.8.4 and
   Theorem~11.5.3. On $\R$, the distance between two numbers $x$ and $y$ is
-  $|x - y|$, and Definitions~\ref{def:minf} and~\ref{def:mconnected} and
-  Proposition~\ref{prop:mapprox} apply in the same way, with the intervals
-  $(y - \rho, y + \rho)$ in place of the discs. Definition~\ref{def:mconnected}
-  is symmetric in $\mathcal B$ and $\mathcal A \setminus \mathcal B$: a
-  boundary point of one relative to $\mathcal A$ is a boundary point of
-  the other.
+  $|x - y|$, and Definitions~\ref{def:minf}, \ref{def:mrelative}
+  and~\ref{def:mconnected} and Proposition~\ref{prop:mapprox} apply in the
+  same way, with the intervals $(y - \rho, y + \rho)$ in place of the
+  discs. The relative boundary (Definition~\ref{def:mrelative}~(a)) is
+  symmetric in $\mathcal B$ and $\mathcal A \setminus \mathcal B$, since
+  $\mathcal A \setminus (\mathcal A \setminus \mathcal B) = \mathcal B$:
+  $\partial_{\mathcal A}\mathcal B = \partial_{\mathcal A}(\mathcal A
+  \setminus \mathcal B)$.
 
   (i) \emph{A set that is not an interval is not connected.} If a
   non-empty set $\mathcal A \subset \R$ is not an interval, there are
@@ -1582,6 +1601,50 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
 \[
   |Y - Z| \ge \ell - |Y - Q_1| - |Z - Q_2| . \tag{$*$}
 \]
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (2.4,0) circle (0.9);
+    \draw[thick, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, green!40!black] (2.4,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (2.4,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \node[blue!60!black] at (0,0.38) {$\mathcal B$};
+    \node[green!40!black, font=\footnotesize] at (2.4,0.38)
+      {$\mathcal A \setminus \mathcal B$};
+    \node at (1.2,-1.45) {(a) not connected};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
+    \draw[thick, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, green!40!black] (1.8,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \fill (0.9,0) circle (0.06);
+    \node[above=2pt] at (0.9,0.9) {$T \in \mathcal A$};
+    \draw (0.9,0.08) -- (0.9,0.95);
+    \node at (0.9,-1.45) {(b) connected};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.85, font=\small]
+    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
+    \draw[thick, densely dashed, blue!60!black] (0,0) circle (0.9);
+    \draw[thick, densely dashed, green!40!black] (1.8,0) circle (0.9);
+    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
+    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
+    \filldraw[fill=white] (0.9,0) circle (0.06);
+    \node[above=2pt] at (0.9,0.9) {$T \notin \mathcal A$};
+    \draw (0.9,0.08) -- (0.9,0.95);
+    \node at (0.9,-1.45) {(c) not connected};
+  \end{tikzpicture}
+  \caption{Two discs $\mathcal D_1$ (blue) and $\mathcal D_2$ (green) of the
+    same radius, closed (solid edges) or open (dashed edges), and $\mathcal
+    A = \mathcal D_1 \cup \mathcal D_2$. (a) Closed discs apart: $\mathcal
+    B = \mathcal D_1$ has no boundary point relative to $\mathcal A$. (b)
+    Closed discs that touch at $T$: $T$ is a boundary point of $\mathcal B
+    = \mathcal D_1$ relative to $\mathcal A$, and $\mathcal A$ is
+    connected. (c) Open discs that touch: $T$ (hollow) is not in $\mathcal
+    A$, and $\mathcal A$ is not connected.}
+  \label{fig:mconnex}
+\end{figure}
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Two closed discs apart}, $\ell > 2\rho$. By $(*)$, $|Y - Z|
     \ge \ell - 2\rho$, so every point of $\mathcal D_1$ is at the distance
@@ -1661,51 +1724,6 @@ a component; likewise $\mathcal D_2$. On the real line, the same reasoning
 shows that $[0, 1] \cup [2, 3]$ is not connected, which agrees with
 Theorem~\ref{thm:mconnected}~(i) since this set is not an interval, and
 that its components are $[0, 1]$ and $[2, 3]$.
-
-\begin{figure}[H]
-  \begin{tikzpicture}[scale=0.85, font=\small]
-    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (2.4,0) circle (0.9);
-    \draw[thick, blue!60!black] (0,0) circle (0.9);
-    \draw[thick, green!40!black] (2.4,0) circle (0.9);
-    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
-    \fill (2.4,0) circle (0.04) node[below=1pt] {$Q_2$};
-    \node[blue!60!black] at (0,0.38) {$\mathcal B$};
-    \node[green!40!black, font=\footnotesize] at (2.4,0.38)
-      {$\mathcal A \setminus \mathcal B$};
-    \node at (1.2,-1.45) {(a) not connected};
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=0.85, font=\small]
-    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
-    \draw[thick, blue!60!black] (0,0) circle (0.9);
-    \draw[thick, green!40!black] (1.8,0) circle (0.9);
-    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
-    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
-    \fill (0.9,0) circle (0.06);
-    \node[above=2pt] at (0.9,0.9) {$T \in \mathcal A$};
-    \draw (0.9,0.08) -- (0.9,0.95);
-    \node at (0.9,-1.45) {(b) connected};
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=0.85, font=\small]
-    \fill[blue!20] (0,0) circle (0.9); \fill[green!20] (1.8,0) circle (0.9);
-    \draw[thick, densely dashed, blue!60!black] (0,0) circle (0.9);
-    \draw[thick, densely dashed, green!40!black] (1.8,0) circle (0.9);
-    \fill (0,0) circle (0.04) node[below=1pt] {$Q_1$};
-    \fill (1.8,0) circle (0.04) node[below=1pt] {$Q_2$};
-    \filldraw[fill=white] (0.9,0) circle (0.06);
-    \node[above=2pt] at (0.9,0.9) {$T \notin \mathcal A$};
-    \draw (0.9,0.08) -- (0.9,0.95);
-    \node at (0.9,-1.45) {(c) not connected};
-  \end{tikzpicture}
-  \caption{Two discs $\mathcal D_1$ (blue) and $\mathcal D_2$ (green) of the
-    same radius, closed (solid edges) or open (dashed edges), and $\mathcal
-    A = \mathcal D_1 \cup \mathcal D_2$. (a) Closed discs apart: $\mathcal
-    B = \mathcal D_1$ has no boundary point relative to $\mathcal A$. (b)
-    Closed discs that touch at $T$: $T$ is a boundary point of $\mathcal B
-    = \mathcal D_1$ relative to $\mathcal A$, and $\mathcal A$ is
-    connected. (c) Open discs that touch: $T$ (hollow) is not in $\mathcal
-    A$, and $\mathcal A$ is not connected.}
-  \label{fig:mconnex}
-\end{figure}
 
 \begin{proposition}[unbreakable]{A connected set that misses the
 boundary}{mmissboundary}

@@ -1534,9 +1534,15 @@ sets that are open in $\mathcal A$.
 
   (ii) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$, $\mathcal
   C = f(\mathcal A)$, and $\mathcal B \subset \mathcal C$, neither empty
-  nor $\mathcal C$. The set $f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X)
-  \in \mathcal B\}$ is neither empty nor $\mathcal A$, so it has a boundary
-  point $Y \in \mathcal A$ relative to $\mathcal A$:
+  nor $\mathcal C$. Let $f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X) \in
+  \mathcal B\}$. This set is not empty: take $W \in \mathcal B$; since
+  $\mathcal B \subset f(\mathcal A)$, $W = f(X)$ for some $X \in \mathcal
+  A$, and this $X$ is in $f^{-1}(\mathcal B)$. It is not $\mathcal A$:
+  since $\mathcal B \ne \mathcal C$, some $W \in \mathcal C \setminus
+  \mathcal B$ is $f(X)$ for some $X \in \mathcal A$, and $f(X) \notin
+  \mathcal B$, so $X \notin f^{-1}(\mathcal B)$. Since $\mathcal A$ is
+  connected, $f^{-1}(\mathcal B)$ has a boundary point $Y \in \mathcal A$
+  relative to $\mathcal A$:
   $\operatorname{dist}(Y, f^{-1}(\mathcal B)) = 0$ and $\operatorname{dist}(Y,
   \mathcal A \setminus f^{-1}(\mathcal B)) = 0$. Let $\varepsilon > 0$, and let
   $\delta > 0$ be given by the continuity of $f$ at $Y$

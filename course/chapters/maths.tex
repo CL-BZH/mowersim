@@ -1501,14 +1501,17 @@ sets that are open in $\mathcal A$.
   $\mathcal B \subset \mathcal J$, neither empty nor $\mathcal J$. Take $b
   \in \mathcal B$ and $a \in \mathcal J \setminus \mathcal B$. By the
   symmetry noted above, we may exchange $\mathcal B$ and $\mathcal J
-  \setminus \mathcal B$ if needed, so that $b < a$. Let
+  \setminus \mathcal B$ if needed, so that $b < a$. Since $\mathcal J$ is an
+  interval, $[b, a] \subset \mathcal J$, so a point of $[b, a]$ that is not
+  in $\mathcal B$ is in $\mathcal J \setminus \mathcal B$. Let
   \[
-    \mathcal T = \{x \in [b, a] : x \notin \mathcal B\} ,
+    \mathcal T = \{x \in [b, a] : x \notin \mathcal B\} = \{x \in [b, a]
+    : x \in \mathcal J \setminus \mathcal B\} = [b, a] \cap (\mathcal J
+    \setminus \mathcal B) ,
   \]
   which contains $a$ and has the lower bound $b$, and let $s = \inf
-  \mathcal T$, so that $b \le s \le a$. Since $\mathcal J$ is an interval,
-  $[b, a] \subset \mathcal J$, so $s \in \mathcal J$ and $\mathcal T
-  \subset \mathcal J \setminus \mathcal B$. By
+  \mathcal T$, so that $b \le s \le a$; hence $s \in [b, a] \subset
+  \mathcal J$. By
   Proposition~\ref{prop:mapprox}, for every $\varepsilon > 0$ some $x \in
   \mathcal T$ has $s \le x < s + \varepsilon$; therefore
   $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) = 0$. If $s =

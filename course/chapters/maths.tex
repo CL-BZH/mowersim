@@ -264,7 +264,10 @@ inequalities}{mtriangle}
 
 \begin{proposition}[unbreakable]{Approaching an infimum}{mapprox}
   For every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
-  \mathcal T + \varepsilon$. In particular, $\operatorname{dist}(Y,
+  \mathcal T + \varepsilon$. Hence, with the distance $|x - y|$ between two
+  numbers, $\operatorname{dist}(\inf \mathcal T, \mathcal T) = 0$: the
+  infimum is at the distance $0$ from the set, whether or not it belongs
+  to it. In particular, $\operatorname{dist}(Y,
   \mathcal A) = 0$ if and only if every open disc of centre $Y$ contains a
   point of $\mathcal A$. If $\mathcal A \subset \mathcal B$, then
   $\operatorname{dist}(Y, \mathcal B) \le \operatorname{dist}(Y,
@@ -275,6 +278,12 @@ inequalities}{mtriangle}
   If no $s \in \mathcal T$ had $s < \inf \mathcal T + \varepsilon$, then
   $\inf \mathcal T + \varepsilon$ would be a lower bound of $\mathcal T$,
   larger than $\inf \mathcal T$, against Definition~\ref{def:minf}~(b).
+  Let $m = \inf \mathcal T$. For every $\varepsilon > 0$, the first part
+  gives $s \in \mathcal T$ with $s < m + \varepsilon$, and $s \ge m$ since
+  $m$ is a lower bound of $\mathcal T$; so $\operatorname{dist}(m, \mathcal
+  T) \le |s - m| < \varepsilon$. A non-negative number below every
+  $\varepsilon > 0$ is $0$; hence $\operatorname{dist}(m, \mathcal T) = 0$.
+
 
   If $\operatorname{dist}(Y, \mathcal A) = 0$ and $\rho > 0$, the first
   part, with $\varepsilon = \rho$, gives $Z \in \mathcal A$ with $|Y - Z| <
@@ -1511,15 +1520,10 @@ sets that are open in $\mathcal A$.
   \]
   which contains $a$ and has the lower bound $b$, and let $s = \inf
   \mathcal T$, so that $b \le s \le a$; hence $s \in [b, a] \subset
-  \mathcal J$. First,
-  $\operatorname{dist}(s, \mathcal T) = 0$: by
-  Proposition~\ref{prop:mapprox}, for every $\varepsilon > 0$ some $x \in
-  \mathcal T$ has $x < s + \varepsilon$, and $x \ge s$ since $s$ is a lower
-  bound of $\mathcal T$, so $\operatorname{dist}(s, \mathcal T) \le |x -
-  s| < \varepsilon$; a non-negative number below every $\varepsilon > 0$
-  is $0$. Since $\mathcal T
-  \subset \mathcal J \setminus \mathcal B$, Proposition~\ref{prop:mapprox}
-  then gives $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) \le
+  \mathcal J$. By Proposition~\ref{prop:mapprox},
+  $\operatorname{dist}(s, \mathcal T) = 0$, and since $\mathcal T \subset
+  \mathcal J \setminus \mathcal B$, the same proposition gives
+  $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) \le
   \operatorname{dist}(s, \mathcal T) = 0$. If $s =
   b$, then $s \in \mathcal B$ and $\operatorname{dist}(s, \mathcal B) = 0$.
   If $s > b$, every $x \in [b, s)$ is in $[b, a]$ and below the infimum of

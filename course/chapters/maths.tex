@@ -1511,10 +1511,16 @@ sets that are open in $\mathcal A$.
   \]
   which contains $a$ and has the lower bound $b$, and let $s = \inf
   \mathcal T$, so that $b \le s \le a$; hence $s \in [b, a] \subset
-  \mathcal J$. By
+  \mathcal J$. First,
+  $\operatorname{dist}(s, \mathcal T) = 0$: by
   Proposition~\ref{prop:mapprox}, for every $\varepsilon > 0$ some $x \in
-  \mathcal T$ has $s \le x < s + \varepsilon$; therefore
-  $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) = 0$. If $s =
+  \mathcal T$ has $x < s + \varepsilon$, and $x \ge s$ since $s$ is a lower
+  bound of $\mathcal T$, so $\operatorname{dist}(s, \mathcal T) \le |x -
+  s| < \varepsilon$; a non-negative number below every $\varepsilon > 0$
+  is $0$. Since $\mathcal T
+  \subset \mathcal J \setminus \mathcal B$, Proposition~\ref{prop:mapprox}
+  then gives $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) \le
+  \operatorname{dist}(s, \mathcal T) = 0$. If $s =
   b$, then $s \in \mathcal B$ and $\operatorname{dist}(s, \mathcal B) = 0$.
   If $s > b$, every $x \in [b, s)$ is in $[b, a]$ and below the infimum of
   $\mathcal T$, so $x \notin \mathcal T$, that is, $x \in \mathcal B$;

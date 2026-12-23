@@ -2156,7 +2156,7 @@ of the deck.
   half-circle, front side, outer half-circle). On the boundary, its
   smallest value is $\rho_1 - r$ and its largest $\rho_2 + r$, and, being
   continuous along the boundary, it takes every value in between (intermediate
-  value theorem, Theorem~\ref{thm:mconnected}~(iii), on each of these pieces of
+  value theorem, Theorem~\ref{thm:mconnected}~(ii), on each of these pieces of
   the boundary, which are paths).
 
   Now let $X$ be any point of $K$. First, $C \notin K$: every point of
@@ -2188,10 +2188,11 @@ of the deck.
       $N_{\mathrm{out}}$, the distance to $C$ is continuous and strictly
       monotone from $\rho_1 - r$ to $\rho_2 + r$, so it takes the value $\rho$
       exactly once (intermediate value theorem,
-      Theorem~\ref{thm:mconnected}~(iii)).
+      Theorem~\ref{thm:mconnected}~(ii)).
     \item \emph{Each of the two open arcs of $\Gamma$ between $Y_1$ and
       $Y_2$ lies entirely in $K$ or entirely outside it.} Such an arc is
-      connected (Theorem~\ref{thm:mconnected}~(i) and~(ii)) and contains no
+      connected (Theorems~\ref{thm:mconnint} and~\ref{thm:mconnected}~(i)) and
+      contains no
       point of the boundary of $K$, so it cannot contain both a point of $K$
       and a point outside $K$ (Proposition~\ref{prop:mmissboundary}).
     \item \emph{Not both arcs are in $K$.} Otherwise $\Gamma \subset K$, and
@@ -2199,11 +2200,11 @@ of the deck.
       points of $\Gamma$, which is $C$; but $C \notin K$.
     \item \emph{One arc is in $K$.} The interior of $K$ is convex
     (Proposition~\ref{prop:mconvexsets}~(ii)), hence connected
-    (Theorem~\ref{thm:mconnected}~(v)), and contains points as close as we like
+    (Theorem~\ref{thm:mconnected}~(iv)), and contains points as close as we like
     to $N_{\mathrm{in}}$ and to
       $N_{\mathrm{out}}$, so the continuous function $X \mapsto |X - C|$
       takes on it every value strictly between $\rho_1 - r$ and $\rho_2 + r$
-      (Theorem~\ref{thm:mconnected}~(iii)), in particular $\rho$, at an
+      (Theorem~\ref{thm:mconnected}~(ii)), in particular $\rho$, at an
       interior point $Z$. Then $Z \in
       \Gamma \cap K$ and $Z \ne Y_1, Y_2$ (these are on the boundary), so
       the open arc containing $Z$ is in $K$.
@@ -2724,7 +2725,7 @@ at the distance $|G - C| = \rho_1 + r$ from $C$, with $\rho_1 = |U_1 - C|$
   $\rho_2 - r \le \rho \le \rho_1 + r$. The overlap is the intersection of two
   closed discs, so it is convex, hence connected, and closed and bounded, that
   is compact (Propositions~\ref{prop:mconvexsets} and~\ref{prop:mclosed},
-  Theorem~\ref{thm:mconnected}~(v)). The distance to $C$ is continuous
+  Theorem~\ref{thm:mconnected}~(iv)). The distance to $C$ is continuous
   (Proposition~\ref{prop:mcontfns}), so on the overlap it takes exactly the
   values of an interval $[\rho_-, \rho_+]$
   (Proposition~\ref{prop:mcompactconnected}), and

@@ -1461,29 +1461,14 @@ sets that are open in $\mathcal A$.
   $\mathcal A$.
 \end{definition}
 
-\begin{theorem}[unbreakable]{Connected sets}{mconnected}
-  \begin{enumerate}[label=(\roman*)]
-    \item A non-empty subset of $\R$ is connected if and only if it is an
-      interval.
-    \item The image of a connected set by a continuous function is
-      connected.
-    \item (\emph{Intermediate value theorem.}) If $\mathcal A$ is connected,
-      $f\colon \mathcal A \to \R$ is continuous and $X, Y \in \mathcal A$,
-      then $f$ takes every value between $f(X)$ and $f(Y)$ at some point of
-      $\mathcal A$.
-    \item A union of connected sets that all contain one same point is
-      connected.
-    \item A set in which any two points are joined by a path in the set is
-      connected; in particular every convex set is connected.
-    \item The components of a set are pairwise disjoint, and every point of
-      the set is in one of them.
-  \end{enumerate}
+\begin{theorem}[unbreakable]{Connected subsets of the real line}{mconnint}
+  A non-empty subset of $\R$ is connected if and only if it is an
+  interval.
 \end{theorem}
 
 \begin{proof}
-  See also Ó Searcóid~\cite{osearcoid2007metric}, Corollary~11.3.2,
-  Theorem~11.3.1, Corollary~11.3.3, Corollary~11.4.2, Theorem~11.8.4 and
-  Theorem~11.5.3. On $\R$, the distance between two numbers $x$ and $y$ is
+  See also Ó Searcóid~\cite{osearcoid2007metric}, Corollary~11.3.2. On $\R$,
+  the distance between two numbers $x$ and $y$ is
   $|x - y|$, and Definitions~\ref{def:minf}, \ref{def:mrelative}
   and~\ref{def:mconnected} and Proposition~\ref{prop:mapprox} apply in the
   same way, with the intervals $(y - \rho, y + \rho)$ in place of the
@@ -1493,7 +1478,7 @@ sets that are open in $\mathcal A$.
   $\partial_{\mathcal A}\mathcal B = \partial_{\mathcal A}(\mathcal A
   \setminus \mathcal B)$.
 
-  (i) \emph{A set that is not an interval is not connected.} If a
+  \emph{A set that is not an interval is not connected.} If a
   non-empty set $\mathcal A \subset \R$ is not an interval, there are
   $a < c < b$ with $a, b \in \mathcal A$ and $c \notin \mathcal A$. Let
   $\mathcal B = \{x \in \mathcal A : x < c\}$; it contains $a$ and not
@@ -1531,8 +1516,28 @@ sets that are open in $\mathcal A$.
   these points come as close to $s$ as we like, so again
   $\operatorname{dist}(s, \mathcal B) = 0$. Hence $s$ is a boundary point
   of $\mathcal B$ relative to $\mathcal J$, and $\mathcal J$ is connected.
+\end{proof}
 
-  (ii) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$, $\mathcal
+\begin{theorem}[unbreakable]{Connected sets}{mconnected}
+  \begin{enumerate}[label=(\roman*)]
+    \item The image of a connected set by a continuous function is
+      connected.
+    \item (\emph{Intermediate value theorem.}) If $\mathcal A$ is connected,
+      $f\colon \mathcal A \to \R$ is continuous and $X, Y \in \mathcal A$,
+      then $f$ takes every value between $f(X)$ and $f(Y)$ at some point of
+      $\mathcal A$.
+    \item A union of connected sets that all contain one same point is
+      connected.
+    \item A set in which any two points are joined by a path in the set is
+      connected; in particular every convex set is connected.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  See also Ó Searcóid~\cite{osearcoid2007metric}, Theorem~11.3.1,
+  Corollary~11.3.3, Corollary~11.4.2 and Theorem~11.8.4.
+
+  (i) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$, $\mathcal
   C = f(\mathcal A)$, and $\mathcal B \subset \mathcal C$, neither empty
   nor $\mathcal C$. Let $f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X) \in
   \mathcal B\}$. This set is not empty: take $W \in \mathcal B$; since
@@ -1557,12 +1562,13 @@ sets that are open in $\mathcal A$.
   are $0$, and $f(Y) \in \mathcal C$ is a boundary point of $\mathcal B$
   relative to $\mathcal C$. Hence $\mathcal C$ is connected.
 
-  (iii) By (ii), $f(\mathcal A)$ is a connected subset of $\R$; it is not
-  empty, so by (i) it is an interval. Since $f(X)$ and $f(Y)$ are in
+  (ii) By (i), $f(\mathcal A)$ is a connected subset of $\R$; it is not
+  empty, so by Theorem~\ref{thm:mconnint} it is an interval. Since $f(X)$ and
+  $f(Y)$ are in
   $f(\mathcal A)$, every number between them is in $f(\mathcal A)$
   (Definition~\ref{def:mconvex}), that is, it is a value of $f$.
 
-  (iv) Let $(\mathcal A_j)$ be connected sets that all contain the point
+  (iii) Let $(\mathcal A_j)$ be connected sets that all contain the point
   $P$, $\mathcal U = \bigcup_j \mathcal A_j$, and $\mathcal B \subset
   \mathcal U$, neither empty nor $\mathcal U$. Suppose first that some
   $\mathcal A_j$ meets both $\mathcal B$ and $\mathcal U \setminus
@@ -1583,16 +1589,17 @@ sets that are open in $\mathcal A$.
   \mathcal B$, and $\mathcal B = \emptyset$, which is excluded too. Hence
   $\mathcal U$ is connected.
 
-  (v) Let $\mathcal A$ be a set in which any two points are joined by a
+  (iv) Let $\mathcal A$ be a set in which any two points are joined by a
   path in $\mathcal A$, and $\mathcal B \subset \mathcal A$, neither empty
   nor $\mathcal A$. Take $X \in \mathcal B$ and $Z \in \mathcal A
   \setminus \mathcal B$, and a path $\gamma$ in $\mathcal A$ on $[a, b]$
   with $\gamma(a) = X$ and $\gamma(b) = Z$. The interval $[a, b]$ is
-  connected by (i); therefore, by (ii), its image $\Gamma_0 = \gamma([a,
+  connected by Theorem~\ref{thm:mconnint}; therefore, by (i), its image
+  $\Gamma_0 = \gamma([a,
   b])$ is connected. The set $\mathcal B \cap \Gamma_0$ contains $X$ and
   not $Z$, so it is neither empty nor $\Gamma_0$, and some $Y \in
   \Gamma_0$ has $\operatorname{dist}(Y, \mathcal B \cap \Gamma_0) = 0$ and
-  $\operatorname{dist}(Y, \Gamma_0 \setminus \mathcal B) = 0$. As in (iv),
+  $\operatorname{dist}(Y, \Gamma_0 \setminus \mathcal B) = 0$. As in (iii),
   Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \mathcal B)
   = 0$ and $\operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0$,
   with $Y \in \Gamma_0 \subset \mathcal A$. Hence $\mathcal A$ is
@@ -1601,18 +1608,28 @@ sets that are open in $\mathcal A$.
   (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and it
   is a path in $\mathcal B$ by the definition of a convex set
   (Definition~\ref{def:mconvex}); so every convex set is connected.
+\end{proof}
 
-  (vi) A set $\{P\}$ with one point is connected: its only subsets are
+\begin{proposition}[unbreakable]{Components}{mcomppart}
+  The components of a set are pairwise disjoint, and every point of the
+  set is in one of them.
+\end{proposition}
+
+\begin{proof}
+  See also Ó Searcóid~\cite{osearcoid2007metric}, Theorem~11.5.3.
+  A set $\{P\}$ with one point is connected: its only subsets are
   $\emptyset$ and $\{P\}$, so there is no subset to check. Let $P \in
   \mathcal A$, and let $\mathcal K_P$ be the union of all the connected
-  subsets of $\mathcal A$ that contain $P$, among them $\{P\}$. By (iv),
+  subsets of $\mathcal A$ that contain $P$, among them $\{P\}$. By
+  Theorem~\ref{thm:mconnected}~(iii),
   $\mathcal K_P$ is connected, and it contains $P$. If $\mathcal C$ is a
   connected subset of $\mathcal A$ that contains $\mathcal K_P$, then
   $\mathcal C$ contains $P$, so $\mathcal C$ is one of the sets of the
   union and $\mathcal C \subset \mathcal K_P$: $\mathcal C = \mathcal
   K_P$. Hence $\mathcal K_P$ is a component, and every point of $\mathcal
   A$ is in a component. Let $\mathcal K_1$ and $\mathcal K_2$ be components
-  with a common point $P$. By (iv), $\mathcal K_1 \cup \mathcal K_2$ is
+  with a common point $P$. By Theorem~\ref{thm:mconnected}~(iii), $\mathcal K_1
+  \cup \mathcal K_2$ is
   connected; it contains $\mathcal K_1$, so it equals $\mathcal K_1$ by the
   definition of a component (Definition~\ref{def:mcomponent}), that is,
   $\mathcal K_2 \subset \mathcal K_1$;
@@ -1717,8 +1734,8 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     $T = \frac12 Q_1 + \frac12 Q_2$ is at the distance $\rho$ from both
     centres, so it is in both discs. Each disc is convex
     (Proposition~\ref{prop:mconvexsets}~(i)), hence connected
-    (Theorem~\ref{thm:mconnected}~(v)), and both contain $T$; therefore,
-    by Theorem~\ref{thm:mconnected}~(iv), $\mathcal A = \mathcal D_1 \cup
+    (Theorem~\ref{thm:mconnected}~(iv)), and both contain $T$; therefore,
+    by Theorem~\ref{thm:mconnected}~(iii), $\mathcal A = \mathcal D_1 \cup
     \mathcal D_2$ is connected. For $\mathcal B = \mathcal D_1$, the point
     $T$ is the boundary point that the definition asks for: $T \in
     \mathcal B$, so $\operatorname{dist}(T, \mathcal B) = 0$; and with
@@ -1750,7 +1767,7 @@ $\mathcal B$ relative to $\mathcal C$ would have $\operatorname{dist}(Y,
 subset of $\mathcal A$ is larger than $\mathcal D_1$, and $\mathcal D_1$ is
 a component; likewise $\mathcal D_2$. On the real line, the same reasoning
 shows that $[0, 1] \cup [2, 3]$ is not connected, which agrees with
-Theorem~\ref{thm:mconnected}~(i) since this set is not an interval, and
+Theorem~\ref{thm:mconnint} since this set is not an interval, and
 that its components are $[0, 1]$ and $[2, 3]$.
 
 \begin{proposition}[unbreakable]{A connected set that misses the
@@ -1817,8 +1834,8 @@ boundary}{mmissboundary}
 \begin{proof}
   (i) Let $\mathcal C$ be a non-empty connected subset, $Y \in \mathcal C$,
   and $\mathcal K$ the component that contains $Y$
-  (Theorem~\ref{thm:mconnected}~(vi)). The union $\mathcal C \cup \mathcal
-  K$ is connected, by Theorem~\ref{thm:mconnected}~(iv) (both contain
+  (Proposition~\ref{prop:mcomppart}). The union $\mathcal C \cup \mathcal
+  K$ is connected, by Theorem~\ref{thm:mconnected}~(iii) (both contain
   $Y$), and contains $\mathcal K$, so it is $\mathcal K$, by the
   definition of a component (Definition~\ref{def:mcomponent}): $\mathcal C
   \subset \mathcal K$. The
@@ -1828,9 +1845,9 @@ boundary}{mmissboundary}
   \mathcal F$, so $\rho = \operatorname{dist}(Y, \mathcal F) > 0$ and $B(Y,
   \rho)$ does not meet $\mathcal F$ (Proposition~\ref{prop:mdiscs}~(iv);
   if $\mathcal F$ is empty, the plane is connected by
-  Theorem~\ref{thm:mconnected}~(v), and its only component is the plane).
+  Theorem~\ref{thm:mconnected}~(iv), and its only component is the plane).
   The disc is convex, hence connected (Proposition~\ref{prop:mconvexsets}
-  and Theorem~\ref{thm:mconnected}~(v)), so by (i) it lies in one
+  and Theorem~\ref{thm:mconnected}~(iv)), so by (i) it lies in one
   component, which contains $Y$ and is therefore $\mathcal K$. Every point of
   $\mathcal K$ is thus the centre of an open disc contained in $\mathcal
   K$; hence, by Proposition~\ref{prop:mdiscs}~(ii), $\mathcal K$ is
@@ -1844,12 +1861,13 @@ boundary}{mmissboundary}
   from $X_R$ to $Y_R$ is at the distance $R > \rho$. Each of these three
   pieces is the image of an interval by a path
   (Proposition~\ref{prop:mcontfns}~(iii)), so connected by
-  Theorem~\ref{thm:mconnected}~(i) and~(ii). The first two share $X_R$, so
+  Theorems~\ref{thm:mconnint} and~\ref{thm:mconnected}~(i). The first two share
+  $X_R$, so
   their union is connected; with the third, which shares $Y_R$, the union
-  $\mathcal C_{XY}$ is connected (Theorem~\ref{thm:mconnected}~(iv)), lies
+  $\mathcal C_{XY}$ is connected (Theorem~\ref{thm:mconnected}~(iii)), lies
   outside the disc and contains $X$ and $Y$. Fixing $X$, the outside is the
   union of the sets $\mathcal C_{XY}$ over all $Y$, which all contain $X$:
-  it is connected by Theorem~\ref{thm:mconnected}~(iv).
+  it is connected by Theorem~\ref{thm:mconnected}~(iii).
 \end{proof}
 
 \section{Compact sets}
@@ -1889,7 +1907,7 @@ set}{mcompactconnected}
 \begin{proof}
   By Theorem~\ref{thm:mextreme}, every value lies in $[f(X_-), f(X_+)]$,
   and both ends are values. By the intermediate value theorem
-  (Theorem~\ref{thm:mconnected}~(iii)), every number between $f(X_-)$ and
+  (Theorem~\ref{thm:mconnected}~(ii)), every number between $f(X_-)$ and
   $f(X_+)$ is a value.
 \end{proof}
 
@@ -2425,8 +2443,8 @@ weights}{mridgeball}
 
   \emph{Radii.} Let $0 < r < g(0)$, and take $a > 0$ with $|\bm
   d|/\sqrt a < r$, so that $g(a) < r < g(0)$. The interval $[0, a]$ is
-  connected (Theorem~\ref{thm:mconnected}~(i)); therefore, by the
-  intermediate value theorem (Theorem~\ref{thm:mconnected}~(iii)),
+  connected (Theorem~\ref{thm:mconnint}); therefore, by the
+  intermediate value theorem (Theorem~\ref{thm:mconnected}~(ii)),
   $g(\alpha_{\mathrm r}) = r$ for some $\alpha_{\mathrm r} \in [0, a]$, and
   $\alpha_{\mathrm r} > 0$ because $g(0) > r$. By (i),
   $\hat{\bm\beta}(\alpha_{\mathrm r})$ is the only minimiser over the ball.

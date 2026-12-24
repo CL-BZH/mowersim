@@ -1533,23 +1533,28 @@ open in itself, although no open disc centred on its circle lies in it.
   \rho)$.
 \end{proof}
 
-\emph{Example} (Figure~\ref{fig:mrelbound}). Let $\mathcal A = [0, 2] \times
-[0, 1]$, a closed rectangle, and let $\mathcal B = [0, 1] \times [0, 1]$ be its
-left half. The boundary $\partial\mathcal B$ is made of the four sides of
-$\mathcal B$, and all of them lie in $\mathcal A$. But only the side $\{1\}
-\times [0, 1]$ is at the distance $0$ from $\mathcal A \setminus \mathcal B =
-(1, 2] \times [0, 1]$: a point $(x, y)$ of $\mathcal B$ is at the distance $1 -
-x$ from this set. So $\partial_{\mathcal A}\mathcal B = \{1\} \times [0, 1]$,
-and the inclusion~(i) is strict. The three other sides of $\mathcal B$ have on
-their other side only points outside $\mathcal A$, which the relative boundary
-ignores.
+When $\mathcal A$ is not open, the inclusion~(i) can be strict: a point of
+$\mathcal A$ can be on the boundary of $\mathcal B$ without being on the
+boundary of $\mathcal B$ relative to $\mathcal A$. Here is an example
+(Figure~\ref{fig:mrelbound}, a). Let $\mathcal A = [0, 2] \times [0, 1]$, a
+closed rectangle, and let $\mathcal B = [0, 1] \times [0, 1]$ be the left half
+of
+$\mathcal A$. The boundary $\partial\mathcal B$ is made of the four sides of
+$\mathcal B$, and all of them lie in $\mathcal A$; so $\partial\mathcal B \cap
+\mathcal A$ is the four sides. But a point $(x, y)$ of $\mathcal B$ is at the
+distance $1 - x$ from $\mathcal A \setminus \mathcal B = (1, 2] \times [0, 1]$,
+and this distance is $0$ only for $x = 1$. So $\partial_{\mathcal A}\mathcal B =
+\{1\} \times [0, 1]$ is one side only, and the inclusion is strict. Beyond the
+three other sides there are only points outside $\mathcal A$, which the relative
+boundary ignores.
 
-Now remove the edge of the rectangle: $\mathcal A = (0, 2) \times (0, 1)$ is
+The same rectangle without its edge shows the equality~(ii)
+(Figure~\ref{fig:mrelbound}, b). Now $\mathcal A = (0, 2) \times (0, 1)$ is
 open, and $\mathcal B = (0, 1] \times (0, 1)$. The three other sides are no
 longer in $\mathcal A$, and $\partial_{\mathcal A}\mathcal B = \partial\mathcal
-B \cap \mathcal A = \{1\} \times (0, 1)$, as~(ii) says. The lawn $\Omega$ is
-open too (Proposition~\ref{prop:mlawnboundary}): for a part of the lawn, the
-relative boundary is the part of the ordinary boundary that lies in $\Omega$.
+B \cap \mathcal A = \{1\} \times (0, 1)$. The lawn $\Omega$ is open too
+(Proposition~\ref{prop:mlawnboundary}): for a part of the lawn, the relative
+boundary is the part of the ordinary boundary that lies in $\Omega$.
 
 \begin{figure}[H]
   \begin{tikzpicture}[scale=2.6, font=\small]

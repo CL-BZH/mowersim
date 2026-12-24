@@ -1531,77 +1531,221 @@ sets that are open in $\mathcal A$.
   See also Ó Searcóid~\cite{osearcoid2007metric}, Theorem~11.3.1,
   Corollary~11.3.3, Corollary~11.4.2 and Theorem~11.8.4.
 
-  (i) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$, $\mathcal
-  C = f(\mathcal A)$, and $\mathcal B \subset \mathcal C$, neither empty
-  nor $\mathcal C$. Let $f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X) \in
-  \mathcal B\}$. This set is not empty: take $W \in \mathcal B$; since
-  $\mathcal B \subset f(\mathcal A)$, $W = f(X)$ for some $X \in \mathcal
-  A$, and this $X$ is in $f^{-1}(\mathcal B)$. It is not $\mathcal A$:
-  since $\mathcal B \ne \mathcal C$, some $W \in \mathcal C \setminus
-  \mathcal B$ is $f(X)$ for some $X \in \mathcal A$, and $f(X) \notin
-  \mathcal B$, so $X \notin f^{-1}(\mathcal B)$. Since $\mathcal A$ is
-  connected, $f^{-1}(\mathcal B)$ has a boundary point $Y \in \mathcal A$
-  relative to $\mathcal A$:
-  $\operatorname{dist}(Y, f^{-1}(\mathcal B)) = 0$ and $\operatorname{dist}(Y,
-  \mathcal A \setminus f^{-1}(\mathcal B)) = 0$. Let $\varepsilon > 0$, and let
-  $\delta > 0$ be given by the continuity of $f$ at $Y$
-  (Definition~\ref{def:mcontinuous}). By Proposition~\ref{prop:mapprox},
-  some $X \in f^{-1}(\mathcal B)$ has $|X - Y| < \delta$, so $f(X) \in \mathcal
-  B$ and $|f(X) - f(Y)| < \varepsilon$; therefore
-  $\operatorname{dist}(f(Y), \mathcal B) < \varepsilon$. In the same way,
-  some $X \in \mathcal A \setminus f^{-1}(\mathcal B)$ has $|X - Y| < \delta$,
-  and $f(X) \in \mathcal C \setminus \mathcal B$, so
-  $\operatorname{dist}(f(Y), \mathcal C \setminus \mathcal B) <
-  \varepsilon$. Both distances are below every $\varepsilon > 0$, so both
-  are $0$, and $f(Y) \in \mathcal C$ is a boundary point of $\mathcal B$
-  relative to $\mathcal C$. Hence $\mathcal C$ is connected.
+  (i) Let $\mathcal A$ be connected, $f$ continuous on $\mathcal A$ and
+  $\mathcal C = f(\mathcal A)$. Let $\mathcal B \subset \mathcal C$ be
+  neither empty nor $\mathcal C$. We have to find a boundary point of
+  $\mathcal B$ relative to $\mathcal C$ (Definition~\ref{def:mconnected}).
+  The idea is to pull $\mathcal B$ back to $\mathcal A$, to take a boundary
+  point $Y$ there, and to show that $f(Y)$ is the point we want
+  (Figure~\ref{fig:mimage}).
 
-  (ii) By (i), $f(\mathcal A)$ is a connected subset of $\R$; it is not
-  empty, so by Theorem~\ref{thm:mconnint} it is an interval. Since $f(X)$ and
-  $f(Y)$ are in
-  $f(\mathcal A)$, every number between them is in $f(\mathcal A)$
-  (Definition~\ref{def:mconvex}), that is, it is a value of $f$.
+  \emph{Step 1: two parts of $\mathcal A$.} Let
+  \[
+    f^{-1}(\mathcal B) = \{X \in \mathcal A : f(X) \in \mathcal B\} , \qquad
+    f^{-1}(\mathcal C \setminus \mathcal B) = \{X \in \mathcal A : f(X) \in
+    \mathcal C \setminus \mathcal B\} .
+  \]
+  For every $X \in \mathcal A$, the value $f(X)$ is in $\mathcal C$, so
+  $f(X)$ is either in $\mathcal B$ or in $\mathcal C \setminus \mathcal
+  B$. Hence each point of $\mathcal A$ is in exactly one of the two parts:
+  $f^{-1}(\mathcal C \setminus \mathcal B) = \mathcal A \setminus
+  f^{-1}(\mathcal B)$.
+
+  \emph{Step 2: neither part is empty.} Every point of $\mathcal C =
+  f(\mathcal A)$ is a value of $f$. Since $\mathcal B$ is not empty, it
+  contains a point $f(X)$, and this $X$ is in $f^{-1}(\mathcal B)$. Since
+  $\mathcal B \ne \mathcal C$, the set $\mathcal C \setminus \mathcal B$
+  contains a point $f(X)$, and this $X$ is in $f^{-1}(\mathcal C \setminus
+  \mathcal B)$. So $f^{-1}(\mathcal B)$ is neither empty nor $\mathcal A$.
+
+  \emph{Step 3: a boundary point in $\mathcal A$.} Since $\mathcal A$ is
+  connected, $f^{-1}(\mathcal B)$ has a boundary point $Y$ relative to
+  $\mathcal A$: a point $Y \in \mathcal A$ with
+  \[
+    \operatorname{dist}\bigl(Y, f^{-1}(\mathcal B)\bigr) = 0
+    \quad\text{and}\quad
+    \operatorname{dist}\bigl(Y, f^{-1}(\mathcal C \setminus \mathcal
+    B)\bigr) = 0 .
+  \]
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.6, baseline=(base), font=\small]
+    \coordinate (base) at (1.500,0.900);
+    \fill[blue!20] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({1.5 + 0.22*sin(126.05*(\t - 0.9))}, \t)
+      -- plot[domain=85.44:265.44, samples=50, variable=\t]
+        ({1.5 + 1.75*cos(\t)}, {0.9 + 1.12*sin(\t)})
+      -- cycle;
+    \fill[green!20] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({1.5 + 0.22*sin(126.05*(\t - 0.9))}, \t)
+      -- plot[domain=85.44:-94.56, samples=50, variable=\t]
+        ({1.5 + 1.75*cos(\t)}, {0.9 + 1.12*sin(\t)})
+      -- cycle;
+    \draw[thick, black!60] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({1.5 + 0.22*sin(126.05*(\t - 0.9))}, \t);
+    \draw[red!70!black, densely dashed] (1.500,0.900) circle (0.5);
+    \draw[blue!60!black, thin] (1.170,0.780) -- (0.8,0.36)
+      node[below left=-2pt] {$X_1$};
+    \draw[green!40!black, thin] (1.830,1.020) -- (2.2,1.44)
+      node[above right=-2pt] {$X_2$};
+    \fill[blue!60!black] (1.170,0.780) circle (0.04);
+    \fill[green!40!black] (1.830,1.020) circle (0.04);
+    \fill[red!70!black] (1.500,0.900) circle (0.045)
+      node[below right=0pt] {$Y$};
+    \node[blue!60!black, font=\footnotesize] at (0.5,0.98)
+      {$f^{-1}(\mathcal B)$};
+    \node[green!40!black, font=\footnotesize] at (2.62,0.9)
+      {$f^{-1}(\mathcal C \setminus \mathcal B)$};
+    \node at (1.5,-0.55) {(a) the set $\mathcal A$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[baseline=(base), font=\small]
+    \coordinate (base) at (0,0);
+    \draw[-{Stealth[length=6pt]}, thick] (0,0) -- (1.3,0)
+      node[midway, above] {$f$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.6, baseline=(base), font=\small]
+    \coordinate (base) at (0.000,1.708);
+    \fill[blue!20] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({(1.15 + 0.62*\t)*cos(90 - 9.533*sin(126.05*(\t - 0.9)))},
+        {(1.15 + 0.62*\t)*sin(90 - 9.533*sin(126.05*(\t - 0.9)))})
+      -- plot[domain=85.44:265.44, samples=50, variable=\t]
+        ({(1.708 + 0.694*sin(\t))*cos(90 - 75.833*cos(\t))},
+        {(1.708 + 0.694*sin(\t))*sin(90 - 75.833*cos(\t))})
+      -- cycle;
+    \fill[green!20] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({(1.15 + 0.62*\t)*cos(90 - 9.533*sin(126.05*(\t - 0.9)))},
+        {(1.15 + 0.62*\t)*sin(90 - 9.533*sin(126.05*(\t - 0.9)))})
+      -- plot[domain=85.44:-94.56, samples=50, variable=\t]
+        ({(1.708 + 0.694*sin(\t))*cos(90 - 75.833*cos(\t))},
+        {(1.708 + 0.694*sin(\t))*sin(90 - 75.833*cos(\t))})
+      -- cycle;
+    \draw[thick, black!60] plot[domain=-0.22:2.02, samples=50, variable=\t]
+        ({(1.15 + 0.62*\t)*cos(90 - 9.533*sin(126.05*(\t - 0.9)))},
+        {(1.15 + 0.62*\t)*sin(90 - 9.533*sin(126.05*(\t - 0.9)))});
+    \draw[red!70!black, densely dashed] (0.000,1.708) circle (0.69);
+    \draw[blue!60!black, thin] (-0.403,1.583) -- (-0.8,1.42)
+      node[left=-1pt] {$f(X_1)$};
+    \draw[green!40!black, thin] (0.440,1.727) -- (0.8,1.64)
+      node[right=-1pt] {$f(X_2)$};
+    \fill[blue!60!black] (-0.403,1.583) circle (0.04);
+    \fill[green!40!black] (0.440,1.727) circle (0.04);
+    \fill[red!70!black] (0.000,1.708) circle (0.045)
+      node[below right=0pt] {$f(Y)$};
+    \node[blue!60!black, font=\footnotesize] at (-1.5,0.95)
+      {$\mathcal B$};
+    \node[green!40!black, font=\footnotesize] at (1.5,0.8)
+      {$\mathcal C \setminus \mathcal B$};
+    \node at (0,0.3) {(b) its image $\mathcal C = f(\mathcal A)$};
+  \end{tikzpicture}
+  \caption{The proof of Theorem~\ref{thm:mconnected}~(i). A subset
+    $\mathcal B$ of the image (b, blue) is pulled back to $f^{-1}(\mathcal
+    B)$ (a, blue). Since $\mathcal A$ is connected, some $Y \in \mathcal A$
+    has points $X_1$ of $f^{-1}(\mathcal B)$ and $X_2$ of $f^{-1}(\mathcal C
+    \setminus \mathcal B)$ in every disc $B(Y, \delta)$ (a, dashed). By
+    continuity, their images are in the disc $B(f(Y), \varepsilon)$ (b,
+    dashed): one is in $\mathcal B$ (blue), the other in $\mathcal C
+    \setminus \mathcal B$ (green).}
+  \label{fig:mimage}
+\end{figure}
+
+  \emph{Step 4: $f(Y)$ is a boundary point of $\mathcal B$ relative to
+  $\mathcal C$.} First, $f(Y) \in \mathcal C$. Let $\varepsilon > 0$. Since
+  $f$ is continuous at $Y$, there is $\delta > 0$ such that $|f(X) - f(Y)| <
+  \varepsilon$ for every $X \in \mathcal A$ with $|X - Y| < \delta$
+  (Definition~\ref{def:mcontinuous}). By Step~3 and
+  Proposition~\ref{prop:mapprox}, each of the two parts has a point at a
+  distance less than $\delta$ from $Y$:
+  \begin{itemize}
+    \item a point $X_1 \in f^{-1}(\mathcal B)$ with $|X_1 - Y| < \delta$.
+      Then $f(X_1) \in \mathcal B$ and $|f(X_1) - f(Y)| < \varepsilon$, so
+      $\operatorname{dist}(f(Y), \mathcal B) < \varepsilon$;
+    \item a point $X_2 \in f^{-1}(\mathcal C \setminus \mathcal B)$ with
+      $|X_2 - Y| < \delta$. Then $f(X_2) \in \mathcal C \setminus \mathcal
+      B$ and $|f(X_2) - f(Y)| < \varepsilon$, so
+      $\operatorname{dist}(f(Y), \mathcal C \setminus \mathcal B) <
+      \varepsilon$.
+  \end{itemize}
+  This holds for every $\varepsilon > 0$, and a non-negative number below
+  every $\varepsilon > 0$ is $0$. Therefore $\operatorname{dist}(f(Y),
+  \mathcal B) = 0$ and $\operatorname{dist}(f(Y), \mathcal C \setminus
+  \mathcal B) = 0$: the point $f(Y)$ is in $\partial_{\mathcal C}\mathcal
+  B$, and $\mathcal C$ is connected.
+
+  \emph{Two examples.} The circle of centre $Y_0$ and radius $\rho$ is the
+  image of the interval $[0, 2\pi]$ by the arc $\varphi \mapsto Y_0 +
+  \rho\,(\cos\varphi, \sin\varphi)$, a continuous function
+  (Proposition~\ref{prop:mcontfns}~(iii)); hence the circle is connected.
+  Without continuity, Step~4 fails: let $f(x) = 0$ for $0 \le x < 1$ and
+  $f(x) = 1$ for $1 \le x \le 2$. The interval $[0, 2]$ is connected, but
+  its image $\{0, 1\}$ is not. With $\mathcal B = \{0\}$, the two parts are
+  $[0, 1)$ and $[1, 2]$, and Step~3 gives $Y = 1$; but $f(1) = 1$ is at the
+  distance $1$ from $\mathcal B$, because the points $x < 1$, however close
+  to $1$, have the value $0$.
+
+  (ii) By (i), the set $f(\mathcal A) \subset \R$ is connected, and
+  $f(\mathcal A)$ is not empty; therefore, by Theorem~\ref{thm:mconnint},
+  $f(\mathcal A)$ is an interval. The numbers $f(X)$ and $f(Y)$ are in
+  $f(\mathcal A)$, so every number between them is in $f(\mathcal A)$
+  (Definition~\ref{def:mconvex}), that is, every such number is the value of
+  $f$ at some point of $\mathcal A$.
 
   (iii) Let $(\mathcal A_j)$ be connected sets that all contain the point
-  $P$, $\mathcal U = \bigcup_j \mathcal A_j$, and $\mathcal B \subset
-  \mathcal U$, neither empty nor $\mathcal U$. Suppose first that some
-  $\mathcal A_j$ meets both $\mathcal B$ and $\mathcal U \setminus
-  \mathcal B$. Then $\mathcal B \cap \mathcal A_j$ is neither empty nor
-  $\mathcal A_j$, and $\mathcal A_j$ is connected, so some $Y \in \mathcal
-  A_j$ has $\operatorname{dist}(Y, \mathcal B \cap \mathcal A_j) = 0$ and
-  $\operatorname{dist}(Y, \mathcal A_j \setminus \mathcal B) = 0$. Since
-  $\mathcal B \cap \mathcal A_j \subset \mathcal B$ and $\mathcal A_j
-  \setminus \mathcal B \subset \mathcal U \setminus \mathcal B$,
-  Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \mathcal B)
-  = 0$ and $\operatorname{dist}(Y, \mathcal U \setminus \mathcal B) = 0$:
-  $Y \in \mathcal U$ is a boundary point of $\mathcal B$ relative to
-  $\mathcal U$. Otherwise, every $\mathcal A_j$ lies in $\mathcal B$ or in
-  $\mathcal U \setminus \mathcal B$. If $P \in \mathcal B$, no $\mathcal
-  A_j$ lies in $\mathcal U \setminus \mathcal B$, since each contains $P$;
-  so all lie in $\mathcal B$, and $\mathcal B = \mathcal U$, which is
-  excluded. If $P \notin \mathcal B$, all lie in $\mathcal U \setminus
-  \mathcal B$, and $\mathcal B = \emptyset$, which is excluded too. Hence
-  $\mathcal U$ is connected.
+  $P$, and let $\mathcal U = \bigcup_j \mathcal A_j$. Let $\mathcal B
+  \subset \mathcal U$ be neither empty nor $\mathcal U$. We have to find a
+  boundary point of $\mathcal B$ relative to $\mathcal U$.
+
+  \emph{Step 1: some $\mathcal A_j$ has points in $\mathcal B$ and points in
+  $\mathcal U \setminus \mathcal B$.} Suppose first that $P \in \mathcal B$.
+  Since $\mathcal B \ne \mathcal U$, there is a point $Z \in \mathcal U
+  \setminus \mathcal B$, and $Z$ is in some $\mathcal A_j$. This $\mathcal
+  A_j$ contains $P \in \mathcal B$ and $Z \notin \mathcal B$. Suppose now
+  that $P \notin \mathcal B$. Since $\mathcal B$ is not empty, there is a
+  point $Z \in \mathcal B$, and $Z$ is in some $\mathcal A_j$. This
+  $\mathcal A_j$ contains $Z \in \mathcal B$ and $P \notin \mathcal B$.
+
+  \emph{Step 2: a boundary point in $\mathcal A_j$.} By Step~1, the subset
+  $\mathcal B \cap \mathcal A_j$ of $\mathcal A_j$ is neither empty nor
+  $\mathcal A_j$. Since $\mathcal A_j$ is connected, there is a point $Y \in
+  \mathcal A_j$ with
+  \[
+    \operatorname{dist}(Y, \mathcal B \cap \mathcal A_j) = 0
+    \quad\text{and}\quad
+    \operatorname{dist}(Y, \mathcal A_j \setminus \mathcal B) = 0 .
+  \]
+
+  \emph{Step 3: $Y$ is a boundary point of $\mathcal B$ relative to
+  $\mathcal U$.} The distance to a larger set is not larger
+  (Proposition~\ref{prop:mapprox}). Since $\mathcal B \cap \mathcal A_j
+  \subset \mathcal B$ and $\mathcal A_j \setminus \mathcal B \subset
+  \mathcal U \setminus \mathcal B$,
+  \[
+    \operatorname{dist}(Y, \mathcal B) \le \operatorname{dist}(Y, \mathcal B
+    \cap \mathcal A_j) = 0 , \qquad
+    \operatorname{dist}(Y, \mathcal U \setminus \mathcal B) \le
+    \operatorname{dist}(Y, \mathcal A_j \setminus \mathcal B) = 0 .
+  \]
+  Moreover $Y \in \mathcal A_j \subset \mathcal U$. Hence $Y \in
+  \partial_{\mathcal U}\mathcal B$, and $\mathcal U$ is connected.
 
   (iv) Let $\mathcal A$ be a set in which any two points are joined by a
-  path in $\mathcal A$, and $\mathcal B \subset \mathcal A$, neither empty
-  nor $\mathcal A$. Take $X \in \mathcal B$ and $Z \in \mathcal A
-  \setminus \mathcal B$, and a path $\gamma$ in $\mathcal A$ on $[a, b]$
-  with $\gamma(a) = X$ and $\gamma(b) = Z$. The interval $[a, b]$ is
-  connected by Theorem~\ref{thm:mconnint}; therefore, by (i), its image
-  $\Gamma_0 = \gamma([a,
-  b])$ is connected. The set $\mathcal B \cap \Gamma_0$ contains $X$ and
-  not $Z$, so it is neither empty nor $\Gamma_0$, and some $Y \in
-  \Gamma_0$ has $\operatorname{dist}(Y, \mathcal B \cap \Gamma_0) = 0$ and
-  $\operatorname{dist}(Y, \Gamma_0 \setminus \mathcal B) = 0$. As in (iii),
-  Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \mathcal B)
-  = 0$ and $\operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0$,
-  with $Y \in \Gamma_0 \subset \mathcal A$. Hence $\mathcal A$ is
-  connected. If $X$ and $Y$ are in a convex set $\mathcal B$, the segment
-  $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
-  (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and it
-  is a path in $\mathcal B$ by the definition of a convex set
-  (Definition~\ref{def:mconvex}); so every convex set is connected.
+  path in $\mathcal A$. If $\mathcal A$ is empty, there is no subset to
+  check. Otherwise, fix a point $P \in \mathcal A$. For each $Z \in
+  \mathcal A$, let $\gamma_Z \colon [a, b] \to \mathcal A$ be a path with
+  $\gamma_Z(a) = P$ and $\gamma_Z(b) = Z$ (the interval $[a, b]$ may depend
+  on $Z$), and let $\Gamma_Z =
+  \gamma_Z([a, b])$ be its image. The interval $[a, b]$ is connected
+  (Theorem~\ref{thm:mconnint}); hence, by (i), $\Gamma_Z$ is connected.
+  Every $\Gamma_Z$ contains $P$, so by (iii) the union $\bigcup_{Z \in
+  \mathcal A} \Gamma_Z$ is connected. This union is $\mathcal A$: each
+  $\Gamma_Z$ lies in $\mathcal A$, and each point $Z \in \mathcal A$ is in
+  $\Gamma_Z$. Hence $\mathcal A$ is connected.
+
+  \emph{Convex sets.} Let $X$ and $Y$ be points of a convex set $\mathcal
+  A$. The segment $t \mapsto (1 - t)X + tY$, $t \in [0, 1]$, is a path
+  (Proposition~\ref{prop:mcontfns}~(iii)) that joins $X$ and $Y$, and all
+  its points are in $\mathcal A$ by the definition of a convex set
+  (Definition~\ref{def:mconvex}). So any two points of $\mathcal A$ are
+  joined by a path in $\mathcal A$, and $\mathcal A$ is connected.
 \end{proof}
 
 \begin{definition}[unbreakable]{Component}{mcomponent}

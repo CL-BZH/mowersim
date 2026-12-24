@@ -1760,25 +1760,37 @@ sets that are open in $\mathcal A$.
 \end{proposition}
 
 \begin{proof}
-  See also Ó Searcóid~\cite{osearcoid2007metric}, Theorem~11.5.3.
-  A set $\{P\}$ with one point is connected: its only subsets are
-  $\emptyset$ and $\{P\}$, so there is no subset to check. Let $P \in
-  \mathcal A$, and let $\mathcal K_P$ be the union of all the connected
-  subsets of $\mathcal A$ that contain $P$, among them $\{P\}$. By
-  Theorem~\ref{thm:mconnected}~(iii),
-  $\mathcal K_P$ is connected, and it contains $P$. If $\mathcal C$ is a
-  connected subset of $\mathcal A$ that contains $\mathcal K_P$, then
-  $\mathcal C$ contains $P$, so $\mathcal C$ is one of the sets of the
-  union and $\mathcal C \subset \mathcal K_P$: $\mathcal C = \mathcal
-  K_P$. Hence $\mathcal K_P$ is a component, and every point of $\mathcal
-  A$ is in a component. Let $\mathcal K_1$ and $\mathcal K_2$ be components
-  with a common point $P$. By Theorem~\ref{thm:mconnected}~(iii), $\mathcal K_1
-  \cup \mathcal K_2$ is
-  connected; it contains $\mathcal K_1$, so it equals $\mathcal K_1$ by the
-  definition of a component (Definition~\ref{def:mcomponent}), that is,
-  $\mathcal K_2 \subset \mathcal K_1$;
-  in the same way, $\mathcal K_1 \subset \mathcal K_2$. Hence two different
-  components are disjoint.
+  See also Ó Searcóid~\cite{osearcoid2007metric}, Theorem~11.5.3. Let
+  $\mathcal A$ be the set.
+
+  \emph{Every point $P$ of $\mathcal A$ is in a component.} Let $\mathcal
+  K_P$ be the union of all the connected subsets of $\mathcal A$ that
+  contain $P$. We show that $\mathcal K_P$ is a component that contains
+  $P$.
+  \begin{itemize}
+    \item \emph{$\mathcal K_P$ contains $P$.} The set $\{P\}$ is connected:
+      its only subsets are $\emptyset$ and $\{P\}$, so
+      Definition~\ref{def:mconnected} asks for nothing. Hence $\{P\}$ is one
+      of the sets of the union.
+    \item \emph{$\mathcal K_P$ is connected.} It is a union of connected
+      sets that all contain $P$ (Theorem~\ref{thm:mconnected}~(iii)).
+    \item \emph{No connected subset of $\mathcal A$ is larger.} Let
+      $\mathcal C$ be a connected subset of $\mathcal A$ with $\mathcal K_P
+      \subset \mathcal C$. Then $P \in \mathcal C$, so $\mathcal C$ is one
+      of the sets of the union, and $\mathcal C \subset \mathcal K_P$. Hence
+      $\mathcal C = \mathcal K_P$.
+  \end{itemize}
+
+  \emph{Two components with a common point are equal.} Let $\mathcal K_1$
+  and $\mathcal K_2$ be components of $\mathcal A$ that both contain a point
+  $P$. By Theorem~\ref{thm:mconnected}~(iii), the union $\mathcal K_1 \cup
+  \mathcal K_2$ is connected. It is a connected subset of $\mathcal A$ that
+  contains the component $\mathcal K_1$, so, by
+  Definition~\ref{def:mcomponent}, it is not larger than $\mathcal K_1$:
+  $\mathcal K_1 \cup \mathcal K_2 = \mathcal K_1$. The union also contains
+  the component $\mathcal K_2$, so $\mathcal K_1 \cup \mathcal K_2 =
+  \mathcal K_2$. Therefore $\mathcal K_1 = \mathcal K_2$. So two different
+  components have no common point.
 \end{proof}
 
 \emph{Examples.} Let $Q_1$ and $Q_2$ be two points at the distance $\ell =
@@ -1889,11 +1901,13 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     distance $s$ from $T$, and $\operatorname{dist}(T, \mathcal A \setminus
     \mathcal B) = 0$.
   \item \emph{Two open discs that touch}, $\ell = 2\rho$. Now $T$ is in
-    neither disc. For $Y \in \mathcal D_1$ and $Z \in \mathcal D_2$, $(*)$
-    and $|Z - Q_2| < \rho$ give $|Y - Z| > \rho - |Y - Q_1|$, so
-    $\operatorname{dist}(Y, \mathcal D_2) \ge \rho - |Y - Q_1| > 0$; in the
-    same way, every point of $\mathcal D_2$ is at a positive distance from
-    $\mathcal D_1$. As in (a), $\mathcal B = \mathcal D_1$ has no boundary
+    neither disc. Let $Y \in \mathcal D_1$ and $Z \in \mathcal
+    D_2$. By $(*)$ and $|Z - Q_2| < \rho$, $|Y - Z| > 2\rho - |Y - Q_1| -
+    \rho = \rho - |Y - Q_1|$; this holds for every $Z \in \mathcal D_2$, so
+    $\operatorname{dist}(Y, \mathcal D_2) \ge \rho - |Y - Q_1| > 0$. By
+    $(*)$ and $|Y - Q_1| < \rho$, $|Y - Z| > \rho - |Z - Q_2|$ for every $Y
+    \in \mathcal D_1$, so $\operatorname{dist}(Z, \mathcal D_1) \ge \rho -
+    |Z - Q_2| > 0$. As in (a), $\mathcal B = \mathcal D_1$ has no boundary
     point relative to $\mathcal A$, and $\mathcal A$ is not connected. The
     only candidate would be $T$, which is not in $\mathcal A$: this is why
     the definition asks for a boundary point in $\mathcal A$.
@@ -1923,24 +1937,35 @@ boundary}{mmissboundary}
 \end{proposition}
 
 \begin{proof}
-  Let $\mathcal B = \mathcal C \cap \mathcal A$, and suppose that it is
-  neither empty nor all of $\mathcal C$. By
-  Definition~\ref{def:mconnected}, some $Y \in \mathcal C$ has
+  Let $\mathcal B = \mathcal C \cap \mathcal A$ be the part of $\mathcal C$
+  in $\mathcal A$; the rest of $\mathcal C$ is $\mathcal C \setminus
+  \mathcal B = \mathcal C \cap (\R^2 \setminus \mathcal A)$. If $\mathcal B
+  = \emptyset$, then $\mathcal C$ is outside $\mathcal A$. If $\mathcal B =
+  \mathcal C$, then $\mathcal C$ is in $\mathcal A$. We show that no other
+  case is possible.
+
+  Suppose that $\mathcal B$ is neither empty nor $\mathcal C$. Since
+  $\mathcal C$ is connected, there is a point $Y \in \mathcal C$ with
   $\operatorname{dist}(Y, \mathcal B) = 0$ and $\operatorname{dist}(Y,
-  \mathcal C \setminus \mathcal B) = 0$. Since $\mathcal B \subset \mathcal
-  A$ and $\mathcal C \setminus \mathcal B \subset \R^2 \setminus \mathcal
-  A$, Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y,
-  \mathcal A) = 0$ and $\operatorname{dist}(Y, \R^2 \setminus \mathcal A)
-  = 0$: $Y$ is a point of $\partial\mathcal A$ in $\mathcal C$, which
-  contradicts the hypothesis. So $\mathcal B = \emptyset$, and $\mathcal C$
-  is outside $\mathcal A$, or $\mathcal B = \mathcal C$, and $\mathcal C$ is
-  in $\mathcal A$.
+  \mathcal C \setminus \mathcal B) = 0$ (Definition~\ref{def:mconnected}).
+  The distance to a larger set is not larger
+  (Proposition~\ref{prop:mapprox}); since $\mathcal B \subset \mathcal A$
+  and $\mathcal C \setminus \mathcal B \subset \R^2 \setminus \mathcal A$,
+  \[
+    \operatorname{dist}(Y, \mathcal A) \le \operatorname{dist}(Y, \mathcal
+    B) = 0 , \qquad
+    \operatorname{dist}(Y, \R^2 \setminus \mathcal A) \le
+    \operatorname{dist}(Y, \mathcal C \setminus \mathcal B) = 0 .
+  \]
+  So $Y \in \partial\mathcal A$ (Definition~\ref{def:mboundary}). But $Y \in
+  \mathcal C$, and $\mathcal C$ contains no point of $\partial\mathcal A$: a
+  contradiction.
 \end{proof}
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
     \fill[green!15] (0,0) rectangle (3.2,2.2);
     \draw[thick, green!40!black] (0,0) rectangle (3.2,2.2);
     \node[green!40!black] at (0.35,1.9) {$\mathcal A$};
@@ -1967,8 +1992,8 @@ boundary}{mmissboundary}
 \begin{proposition}[unbreakable]{Outside a closed set}{mcomponents}
   Let $\mathcal F$ be a closed set.
   \begin{enumerate}[label=(\roman*)]
-    \item Every connected subset of $\R^2 \setminus \mathcal F$ lies in a
-      single component of $\R^2 \setminus \mathcal F$.
+    \item Every non-empty connected subset of $\R^2 \setminus \mathcal F$ lies
+      in a single component of $\R^2 \setminus \mathcal F$.
     \item Every component of $\R^2 \setminus \mathcal F$ is open.
     \item For a point $Y_0$ and $\rho > 0$, the outside $\{Z : |Z - Y_0| >
     \rho\}$ of the closed disc $\bar B(Y_0, \rho)$ is connected.
@@ -1976,42 +2001,101 @@ boundary}{mmissboundary}
 \end{proposition}
 
 \begin{proof}
-  (i) Let $\mathcal C$ be a non-empty connected subset, $Y \in \mathcal C$,
-  and $\mathcal K$ the component that contains $Y$
-  (Proposition~\ref{prop:mcomppart}). The union $\mathcal C \cup \mathcal
-  K$ is connected, by Theorem~\ref{thm:mconnected}~(iii) (both contain
-  $Y$), and contains $\mathcal K$, so it is $\mathcal K$, by the
-  definition of a component (Definition~\ref{def:mcomponent}): $\mathcal C
-  \subset \mathcal K$. The
-  components being disjoint, $\mathcal C$ is in no other.
+  (i) Let $\mathcal C$ be a non-empty connected subset of $\R^2 \setminus
+  \mathcal F$. Take a point $Y \in \mathcal C$, and let $\mathcal K$ be the
+  component of $\R^2 \setminus \mathcal F$ that contains $Y$
+  (Proposition~\ref{prop:mcomppart}). Both $\mathcal C$ and $\mathcal K$ are
+  connected and contain $Y$; therefore, by
+  Theorem~\ref{thm:mconnected}~(iii), $\mathcal C \cup \mathcal K$ is
+  connected. This union contains the component $\mathcal K$, so it is not
+  larger than $\mathcal K$ (Definition~\ref{def:mcomponent}): $\mathcal C
+  \cup \mathcal K = \mathcal K$, that is, $\mathcal C \subset \mathcal K$.
+  The other components are disjoint from $\mathcal K$, so $\mathcal C$ lies
+  in none of them.
 
-  (ii) Let $Y$ be a point of a component $\mathcal K$. Then $Y \notin
-  \mathcal F$, so $\rho = \operatorname{dist}(Y, \mathcal F) > 0$ and $B(Y,
-  \rho)$ does not meet $\mathcal F$ (Proposition~\ref{prop:mdiscs}~(iv);
-  if $\mathcal F$ is empty, the plane is connected by
-  Theorem~\ref{thm:mconnected}~(iv), and its only component is the plane).
-  The disc is convex, hence connected (Proposition~\ref{prop:mconvexsets}
-  and Theorem~\ref{thm:mconnected}~(iv)), so by (i) it lies in one
-  component, which contains $Y$ and is therefore $\mathcal K$. Every point of
-  $\mathcal K$ is thus the centre of an open disc contained in $\mathcal
-  K$; hence, by Proposition~\ref{prop:mdiscs}~(ii), $\mathcal K$ is
-  open.
+  (ii) If $\mathcal F$ is empty, $\R^2 \setminus \mathcal F$ is the whole
+  plane, which is convex, hence connected
+  (Theorem~\ref{thm:mconnected}~(iv)); its only component is the plane,
+  which is open. Suppose now that $\mathcal F$ is not empty. Let $\mathcal
+  K$ be a component of $\R^2 \setminus \mathcal F$ and $Y \in \mathcal K$.
+  \begin{itemize}
+    \item Since $\mathcal F$ is closed and $Y \notin \mathcal F$, the number
+      $\rho = \operatorname{dist}(Y, \mathcal F)$ is positive and the disc
+      $B(Y, \rho)$ does not meet $\mathcal F$
+      (Proposition~\ref{prop:mdiscs}~(iv)).
+    \item The disc is convex (Proposition~\ref{prop:mconvexsets}~(i)), hence
+      connected (Theorem~\ref{thm:mconnected}~(iv)). By (i), it lies in one
+      component of $\R^2 \setminus \mathcal F$. This component contains the
+      centre $Y$, so it is $\mathcal K$.
+  \end{itemize}
+  So every point $Y$ of $\mathcal K$ is the centre of an open disc contained
+  in $\mathcal K$; hence, by Proposition~\ref{prop:mdiscs}~(ii), $\mathcal
+  K$ is open.
 
-  (iii) Let $X$, $Y$ be outside the disc and $R = \max(|X - Y_0|, |Y -
-  Y_0|) > \rho$. The radial segment from $X$ to $X_R = Y_0 + R\,(X - Y_0)/|X
-  - Y_0|$ consists of the points $Y_0 + s\,(X - Y_0)/|X - Y_0|$ with $s$
-  between $|X - Y_0|$ and $R$, all at the distance $s > \rho$ from $Y_0$;
-  the same holds from $Y$ to $Y_R$; and the arc of radius $R$ about $Y_0$
-  from $X_R$ to $Y_R$ is at the distance $R > \rho$. Each of these three
-  pieces is the image of an interval by a path
-  (Proposition~\ref{prop:mcontfns}~(iii)), so connected by
-  Theorems~\ref{thm:mconnint} and~\ref{thm:mconnected}~(i). The first two share
-  $X_R$, so
-  their union is connected; with the third, which shares $Y_R$, the union
-  $\mathcal C_{XY}$ is connected (Theorem~\ref{thm:mconnected}~(iii)), lies
-  outside the disc and contains $X$ and $Y$. Fixing $X$, the outside is the
-  union of the sets $\mathcal C_{XY}$ over all $Y$, which all contain $X$:
-  it is connected by Theorem~\ref{thm:mconnected}~(iii).
+  (iii) The idea is to join any two points $X$ and $Y$ outside the disc by
+  a connected set that goes round the disc (Figure~\ref{fig:moutside}). Let
+  $R = \max(|X - Y_0|, |Y - Y_0|)$, so that
+  $R > \rho$, and write, with polar angles $\varphi_X$ and $\varphi_Y$ about
+  $Y_0$,
+  \[
+    X = Y_0 + |X - Y_0|\,(\cos\varphi_X, \sin\varphi_X) , \qquad
+    Y = Y_0 + |Y - Y_0|\,(\cos\varphi_Y, \sin\varphi_Y) .
+  \]
+  Let $X_R = Y_0 + R\,(\cos\varphi_X, \sin\varphi_X)$ and $Y_R = Y_0 +
+  R\,(\cos\varphi_Y, \sin\varphi_Y)$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    \fill[gray!25] (0,0) circle (0.85);
+    \draw[thick] (0,0) circle (0.85);
+    \draw[gray, densely dotted] (0,0) circle (1.9);
+    \draw[thin] (0,0) -- (270:0.85) node[pos=0.55, right=-1pt] {$\rho$};
+    \draw[thin] (0,0) -- (320:1.9) node[pos=0.72, below left=-2pt] {$R$};
+    \fill (0,0) circle (0.045) node[above=1pt] {$Y_0$};
+    \draw[very thick, blue!70!black] (165:1.25) -- (165:1.9)
+      arc[start angle=165, end angle=40, radius=1.9];
+    \fill[blue!70!black] (165:1.25) circle (0.06) node[below=2pt] {$X$};
+    \fill[blue!70!black] (165:1.9) circle (0.06) node[left=1pt] {$X_R$};
+    \fill[blue!70!black] (40:1.9) circle (0.06)
+      node[above right=-1pt] {$Y = Y_R$};
+    \node[blue!70!black, above] at (100:1.9) {$\mathcal C_{XY}$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{Proposition~\ref{prop:mcomponents}~(iii). The set $\mathcal
+    C_{XY}$ (blue) joins $X$ and $Y$ outside the disc (grey): a radial
+    segment from $X$ to the circle of radius $R$ (dotted), then an arc of
+    this circle, then a radial segment to $Y$. Here $Y$ is the farther of
+    the two points from $Y_0$, so $Y$ is already on the circle and the last
+    segment is reduced to a point.}
+  \label{fig:moutside}
+  \end{minipage}
+\end{figure}
+
+  Consider three pieces:
+  \begin{itemize}
+    \item the radial segment from $X$ to $X_R$: its points are at distances
+      from $Y_0$ between $|X - Y_0|$ and $R$, all larger than $\rho$;
+    \item the arc of centre $Y_0$ and radius $R$ from $X_R$ to $Y_R$: its
+      points are at the distance $R > \rho$ from $Y_0$;
+    \item the radial segment from $Y_R$ to $Y$: its points are at distances
+      between $|Y - Y_0|$ and $R$, all larger than $\rho$.
+  \end{itemize}
+  So the three pieces lie outside the disc. Each piece is the image of an
+  interval by a path (Proposition~\ref{prop:mcontfns}~(iii)). An interval is
+  connected (Theorem~\ref{thm:mconnint}), so each piece is connected
+  (Theorem~\ref{thm:mconnected}~(i)). The first segment and the arc share
+  $X_R$, so their union is connected (Theorem~\ref{thm:mconnected}~(iii));
+  this union and the second segment share $Y_R$, so the union $\mathcal
+  C_{XY}$ of the three pieces is connected, for the same reason.
+
+  Now fix $X$. For every $Y$ outside the disc, $\mathcal C_{XY}$ is
+  connected, contains $X$ and $Y$, and lies outside the disc. So the outside
+  of the disc is the union of the sets $\mathcal C_{XY}$ over all these $Y$,
+  and all these sets contain $X$; therefore, by
+  Theorem~\ref{thm:mconnected}~(iii), the outside is connected.
 \end{proof}
 
 \section{Compact sets}
@@ -2024,10 +2108,12 @@ boundary}{mmissboundary}
   theorem~\cite[Example~7.13.2 and Theorem~12.6.1]{osearcoid2007metric}.)
 \end{definition}
 
-Segments, closed discs, closed polygonal lines (Definition~\ref{def:polygon}),
-and finite unions of them are compact
-(Proposition~\ref{prop:mclosed}); so is the intersection of a compact set
-with a closed set, since it is closed and lies in the same disc.
+Segments, closed discs, closed polygonal lines (Definition~\ref{def:polygon})
+and finite unions of them are compact: they are closed
+(Proposition~\ref{prop:mclosed}) and bounded. The intersection of a compact
+set with a closed set is compact too: the intersection is closed, by
+Proposition~\ref{prop:mclosed}~(ii), and lies in the same disc as the
+compact set.
 
 \begin{theorem}[unbreakable]{Extreme values}{mextreme}
   A continuous real function $f$ on a non-empty compact set $\mathcal A$
@@ -2036,23 +2122,134 @@ with a closed set, since it is closed and lies in the same disc.
 \end{theorem}
 
 \begin{proof}
-  Ó Searcóid~\cite[Theorem~12.1.3~(x)]{osearcoid2007metric}, with the
-  definition of compactness by open covers, which applies by
-  Definition~\ref{def:mcompact}.
+  See also Ó Searcóid~\cite[Theorem~12.1.3~(x)]{osearcoid2007metric}. We
+  prove the theorem for the smallest value and for $\mathcal A \subset
+  \R^2$. For the largest value, apply the result to $-f$. For $\mathcal A
+  \subset \R$, replace the squares below by intervals, cut into two halves
+  instead of four quarters.
+
+  Let us say that a subset $\mathcal B$ of $\mathcal A$ \emph{goes as low as}
+  $\mathcal A$ if for every $X \in \mathcal A$ there is $W \in \mathcal B$
+  with $f(W) \le f(X)$. The idea is to close in on $X_-$ with smaller and
+  smaller squares whose part of $\mathcal A$ goes as low as $\mathcal A$
+  (Figure~\ref{fig:mextreme}).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.42\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \draw[thick] (0,0) rectangle (4,4);
+    \fill[green!20] (1.3,2.25) circle (0.9);
+    \fill[green!20] (3.1,2.9) circle (0.65);
+    \draw[thick, green!40!black] (1.3,2.25) circle (0.9);
+    \draw[thick, green!40!black] (3.1,2.9) circle (0.65);
+    \node[green!40!black] at (1.3,2.5) {$\mathcal A$};
+    \node[green!40!black] at (3.1,2.9) {$\mathcal A$};
+    \draw[thick, blue!70!black] (0,0) rectangle (2,2);
+    \draw[thick, blue!70!black] (1,1) rectangle (2,2);
+    \draw[thick, blue!70!black] (1,1) rectangle (1.5,1.5);
+    \node[anchor=south west] at (0,4) {$\mathcal S_0$};
+    \node[blue!70!black, anchor=south west] at (0.03,0.03) {$\mathcal S_1$};
+    \draw[blue!70!black, thin] (2,1.25) -- (2.5,1.25)
+      node[right] {$\mathcal S_2$};
+    \draw[blue!70!black, thin] (1.4,1) -- (1.55,0.62)
+      node[below=-1pt] {$\mathcal S_3$};
+    \fill[red!70!black] (1.3,1.35) circle (0.055);
+    \draw[red!70!black, thin] (1.3,1.35) -- (0.72,0.98)
+      node[below=-1pt] {$X_-$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.54\textwidth}
+  \caption{The proof of Theorem~\ref{thm:mextreme}. In this example,
+    $\mathcal A$ is the union of two closed discs (green), and $f(X)$ is the
+    height of $X$ in the drawing. Each square is a quarter of the one
+    before, chosen so that its part of $\mathcal A$ goes as low as $\mathcal
+    A$. The squares $\mathcal S_1$, $\mathcal S_2$, $\mathcal S_3$ (blue)
+    close in on the lowest point $X_-$ (red).}
+  \label{fig:mextreme}
+  \end{minipage}
+\end{figure}
+
+  \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
+  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, and cut
+  $\mathcal S$ into four closed quarters $\mathcal S^{(1)}, \dots, \mathcal
+  S^{(4)}$. We show that $\mathcal A \cap \mathcal S^{(i)}$ goes as low as
+  $\mathcal A$ for at least one $i$. Suppose that this is false. Then for
+  each $i$ there is a point $X_i \in \mathcal A$ with
+  \[
+    f(W) > f(X_i) \qquad \text{for every } W \in \mathcal A \cap \mathcal
+    S^{(i)} .
+  \]
+  Let $X_j$ be the one of these four points with the smallest value of $f$.
+  Since $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, there is $W
+  \in \mathcal A \cap \mathcal S$ with $f(W) \le f(X_j)$. This $W$ is in one
+  of the quarters, $\mathcal S^{(i)}$ say, so $f(W) > f(X_i) \ge f(X_j)$: a
+  contradiction.
+
+  \emph{Step 2: a sequence of squares.} The set $\mathcal A$ is bounded, so
+  it lies in a closed square $\mathcal S_0$, of side $L$; and $\mathcal A
+  \cap \mathcal S_0 = \mathcal A$ goes as low as $\mathcal A$ (take $W =
+  X$). Applying Step~1 again and again gives closed squares $\mathcal S_0
+  \supset \mathcal S_1 \supset \mathcal S_2 \supset \cdots$, where $\mathcal
+  S_n$ has the side $L/2^n$ and $\mathcal A \cap \mathcal S_n$ goes as low as
+  $\mathcal A$.
+
+  \emph{Step 3: a point common to all the squares.} Let $[a_n, b_n]$ be the
+  interval of the first coordinates of the points of $\mathcal S_n$. The
+  squares are nested, so $a_n \le b_m$ for all $n$ and $m$: each $a_n$ is a
+  lower bound of the set of all the numbers $b_m$. Let $x_- = \inf\{b_m : m
+  \ge 0\}$. By Definition~\ref{def:minf}~(b), $a_n \le x_-$, and by~(a), $x_-
+  \le b_n$; so $x_- \in [a_n, b_n]$ for every $n$. The second coordinates
+  give a number $y_-$ in the same way, and the point $X_- = (x_-, y_-)$ is in
+  every $\mathcal S_n$.
+
+  \emph{Step 4: $X_-$ is in $\mathcal A$.} Two points of $\mathcal S_n$ are
+  at a distance at most the diagonal $\sqrt2\,L/2^n$. Let $\delta > 0$, and
+  take $n$ with $\sqrt2\,L/2^n < \delta$; then $\mathcal S_n \subset B(X_-,
+  \delta)$. The set $\mathcal A \cap \mathcal S_n$ is not empty, because it
+  goes as low as the non-empty set $\mathcal A$; so $B(X_-, \delta)$ contains
+  a point of $\mathcal A$. This holds for every $\delta > 0$; therefore, by
+  Proposition~\ref{prop:mapprox}, $\operatorname{dist}(X_-, \mathcal A) =
+  0$. If $X_-$ were not in $\mathcal A$, this distance would be positive,
+  since $\mathcal A$ is closed (Proposition~\ref{prop:mdiscs}~(iv)). Hence
+  $X_- \in \mathcal A$.
+
+  \emph{Step 5: $f(X_-)$ is the smallest value.} Suppose that some $X \in
+  \mathcal A$ has $f(X) < f(X_-)$, and let $\varepsilon = f(X_-) - f(X) >
+  0$. Since $f$ is continuous at $X_-$, there is $\delta > 0$ such that
+  every $W \in \mathcal A$ with $|W - X_-| < \delta$ has $|f(W) - f(X_-)| <
+  \varepsilon$, hence
+  \[
+    f(W) > f(X_-) - \varepsilon = f(X) .
+  \]
+  Take $n$ with $\mathcal S_n \subset B(X_-, \delta)$, as in Step~4. Then
+  $f(W) > f(X)$ for every $W \in \mathcal A \cap \mathcal S_n$, so $\mathcal
+  A \cap \mathcal S_n$ does not go as low as $\mathcal A$: a contradiction.
+  Hence $f(X_-) \le f(X)$ for every $X \in \mathcal A$.
 \end{proof}
+
+\emph{Both conditions are needed.} On the interval $(0, 1]$, which is bounded
+but not closed, the continuous function $f(x) = x$ has no smallest value:
+for every $x$ in the interval, $x/2$ is in the interval and gives a smaller
+value. On $\R$, which is closed but not bounded, $f(x) = x$ has no smallest
+value either.
 
 \begin{proposition}[unbreakable]{Values on a compact connected
 set}{mcompactconnected}
-  If $\mathcal A$ is non-empty, compact and connected, and $f$ is a
-  continuous real function on $\mathcal A$, the values of $f$ on $\mathcal
-  A$ are exactly the numbers of the interval $[f(X_-), f(X_+)]$.
+  Let $\mathcal A$ be non-empty, compact and connected, and $f$ a
+  continuous real function on $\mathcal A$. Let $f(X_-)$ and $f(X_+)$ be the
+  smallest and the largest value of $f$ (Theorem~\ref{thm:mextreme}). Then
+  the values of $f$ on $\mathcal A$ are exactly the numbers of the interval
+  $[f(X_-), f(X_+)]$.
 \end{proposition}
 
 \begin{proof}
-  By Theorem~\ref{thm:mextreme}, every value lies in $[f(X_-), f(X_+)]$,
-  and both ends are values. By the intermediate value theorem
-  (Theorem~\ref{thm:mconnected}~(ii)), every number between $f(X_-)$ and
-  $f(X_+)$ is a value.
+  \emph{Every value is in the interval:} for every $X \in \mathcal A$,
+  $f(X_-) \le f(X) \le f(X_+)$ by Theorem~\ref{thm:mextreme}. \emph{Every
+  number of the interval is a value:} the ends are the values at $X_-$ and
+  $X_+$, and since $\mathcal A$ is connected and $f$ is continuous, every
+  number between $f(X_-)$ and $f(X_+)$ is a value, by the intermediate value
+  theorem (Theorem~\ref{thm:mconnected}~(ii)).
 \end{proof}
 
 \section{Simple closed curves and lawns}
@@ -2080,16 +2277,27 @@ meet only at their shared ends, is one.
 \end{proof}
 
 For a simple polygon $P$ (Definition~\ref{def:polygon}), the curve is the
-line $\partial P$ and the inside is $P$. The line $\partial P$ is closed
-(Proposition~\ref{prop:mclosed}), so $P$ and the outside are open
-(Proposition~\ref{prop:mcomponents}). The closure $\overline P = P \cup
-\partial P$ is the complement of the outside, and it is closed
-(Proposition~\ref{prop:mclosed}~(iv)). It is also bounded:
-$\partial P$ lies in some closed disc $\bar B(Y_0, \rho)$, whose outside is
-connected (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet
-$\partial P$, so it lies in one component of $\R^2 \setminus \partial P$,
-which is unbounded, hence the outside of $P$; so $\overline P \subset \bar
-B(Y_0, \rho)$. Hence $\overline P$ is compact.
+line $\partial P$ and the inside is $P$. Three facts follow:
+\begin{itemize}
+  \item \emph{$P$ and its outside are open.} The line $\partial P$ is closed
+    (Proposition~\ref{prop:mclosed}~(iii)), and $P$ and the outside are the
+    components of $\R^2 \setminus \partial P$; hence, by
+    Proposition~\ref{prop:mcomponents}~(ii), they are open.
+  \item \emph{$\overline P$ is the complement of the outside.} Each point of
+    the plane is in exactly one of the three sets $P$, $\partial P$ and the
+    outside, and $\overline P = P \cup \partial P$.
+  \item \emph{$\overline P$ is compact.} The closure $\overline P$ is closed
+    (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is
+    bounded, take a closed disc $\bar B(Y_0, \rho)$ that contains the line
+    $\partial P$. The outside of this disc is connected
+    (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $\partial
+    P$; therefore, by Proposition~\ref{prop:mcomponents}~(i), the outside of
+    the disc lies in one component of $\R^2 \setminus \partial P$. This
+    component is unbounded, since the outside of the disc is; so it is the
+    outside of $P$, and not $P$, which is bounded. Hence every point of
+    $\overline P$, which is not in the outside of $P$, is not in the outside
+    of the disc either: $\overline P \subset \bar B(Y_0, \rho)$.
+\end{itemize}
 
 \begin{proposition}[unbreakable]{Boundary of a lawn}{mlawnboundary}
   Let $\Omega = P_0 \setminus (\overline{P_1} \cup \dots \cup
@@ -2138,50 +2346,81 @@ B(Y_0, \rho)$. Hence $\overline P$ is compact.
 \end{figure}
 
 \begin{proof}
-  Write $\mathcal E_i$ for the outside of $P_i$, which is the complement of
-  $\overline{P_i}$, so that $\Omega = P_0 \cap \mathcal E_1 \cap \dots \cap
-  \mathcal E_k$. The sets $P_i$ and $\mathcal E_i$ are open, and each
-  $\overline{P_i}$ is closed (above).
+  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
+  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
+  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
+  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
+  \overline{P_k}$, so
+  \[
+    \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
+  \]
 
-  \emph{A point $Y$ of $\partial P_0$ is on $\partial\Omega$.} For $i \ge 1$,
-  $\overline{P_i}$ lies in $P_0$, which does not meet $\partial P_0$ ($P_0$
-  is open), so $Y \notin \overline{P_i}$ and $\rho_i = \operatorname{dist}(Y,
-  \overline{P_i}) > 0$ (Proposition~\ref{prop:mdiscs}~(iv)). Let $r > 0$
-  and $r_1 = \min(r, \rho_1, \dots, \rho_k)$. Since $Y \in \partial P_0$, the
-  disc $B(Y, r_1)$ contains a point $Z$ of
-  $P_0$
-  (Proposition~\ref{prop:mdiscs}~(i)); as $|Z - Y| < \rho_i$, $Z \notin
-  \overline{P_i}$, so $Z \in \Omega$, and $Z \in B(Y, r)$. The disc $B(Y,
-  r)$ also contains $Y \notin \Omega$. This holds for every $r > 0$, so $Y
-  \in \partial\Omega$ by Proposition~\ref{prop:mdiscs}~(i).
+  \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
+  open sets (Proposition~\ref{prop:mclosed}~(ii)).
 
-  \emph{A point $Y$ of $\partial P_i$, $i \ge 1$, is on $\partial\Omega$.}
-  $Y \in \overline{P_i} \subset P_0$, and $P_0$ is open, so, by
-  Proposition~\ref{prop:mdiscs}~(ii), some disc $B(Y, \rho_0)$ lies in
-  $P_0$. For $j \ge 1$, $j
-  \ne i$, $Y \notin \overline{P_j}$ (the closures of the holes are disjoint),
-  so $\rho_j = \operatorname{dist}(Y, \overline{P_j}) > 0$. Let
-  $r > 0$ and $r_1$ the smallest of $r$, $\rho_0$ and these $\rho_j$. Since $Y$
-  is on the boundary of $\mathcal E_i$
-  (Theorem~\ref{thm:mjordan}, with $\Gamma = \partial P_i$), $B(Y,
-  r_1)$ contains a point $Z$ of $\mathcal E_i$; it is in $P_0$ and in every
-  $\mathcal E_j$, so $Z \in \Omega$.
-  As before, $B(Y, r)$ contains $Z \in \Omega$ and $Y \notin \Omega$.
+  \emph{Step 2: every point $Y$ of $\partial P_0$ is in $\partial\Omega$.} By
+  Proposition~\ref{prop:mdiscs}~(i), we have to show that every disc $B(Y,
+  r)$, $r > 0$, contains a point outside $\Omega$ and a point of $\Omega$.
+  \begin{itemize}
+    \item \emph{A point outside $\Omega$:} $Y$ itself. Since $P_0$ is open,
+      $P_0$ contains no point of $\partial P_0$
+      (Definition~\ref{def:mboundary}); so $Y \notin P_0$, and $\Omega
+      \subset P_0$.
+    \item \emph{A point of $\Omega$.} For $i \ge 1$, $\overline{P_i} \subset
+      P_0$ (Definition~\ref{def:lawn}) and $Y \notin P_0$, so $Y \notin
+      \overline{P_i}$. Since $\overline{P_i}$ is closed, $\rho_i =
+      \operatorname{dist}(Y, \overline{P_i}) > 0$, and $B(Y, \rho_i)$ does
+      not meet $\overline{P_i}$ (Proposition~\ref{prop:mdiscs}~(iv)). Let
+      $r_1 = \min(r, \rho_1, \dots, \rho_k) > 0$. Since $Y \in \partial
+      P_0$, the disc $B(Y, r_1)$ contains a point $Z$ of $P_0$
+      (Proposition~\ref{prop:mdiscs}~(i)). For each $i \ge 1$, $Z \in B(Y,
+      \rho_i)$, so $Z \notin \overline{P_i}$. Hence $Z \in \Omega$, and $Z
+      \in B(Y, r_1) \subset B(Y, r)$.
+  \end{itemize}
 
-  \emph{A point $Y$ on none of the lines $\partial P_i$ is not on
-  $\partial\Omega$.} Each line $\partial P_i$ is closed and does not contain
-  $Y$, so a disc about $Y$ misses $\partial P_i$; this disc is connected, so
-  it lies, with $Y$, in one component of $\R^2 \setminus \partial P_i$
-  (Proposition~\ref{prop:mcomponents}): in $P_i$ or in its outside. Take the
-  smallest of these $k + 1$ discs. All its points are in the same sets,
-  $P_0$ or the outside of $P_0$, and $P_i$ or $\mathcal E_i$, as $Y$, so they
-  are all in $\Omega$ if $Y$ is, and all
-  outside $\Omega$ if $Y$ is not. By Proposition~\ref{prop:mdiscs}~(i), $Y
-  \notin \partial\Omega$.
+  \emph{Step 3: every point $Y$ of $\partial P_i$, with $i \ge 1$, is in
+  $\partial\Omega$.} Let $r > 0$.
+  \begin{itemize}
+    \item \emph{A point outside $\Omega$ in $B(Y, r)$:} $Y$ itself, since $Y
+      \in \partial P_i \subset \overline{P_i}$.
+    \item \emph{A point of $\Omega$ in $B(Y, r)$.} First, $Y \in
+      \overline{P_i} \subset P_0$ and $P_0$ is open, so some disc $B(Y,
+      \rho_0)$ lies in $P_0$ (Proposition~\ref{prop:mdiscs}~(ii)). Next, for
+      $j \ge 1$ and $j \ne i$, the closures $\overline{P_i}$ and
+      $\overline{P_j}$ are disjoint (Definition~\ref{def:lawn}), so $Y \notin
+      \overline{P_j}$; as in Step~2, $\rho_j = \operatorname{dist}(Y,
+      \overline{P_j}) > 0$, and $B(Y, \rho_j)$ does not meet
+      $\overline{P_j}$. Let $r_1 > 0$ be the smallest of $r$, $\rho_0$ and
+      these numbers $\rho_j$. The line $\partial P_i$ is the boundary of the
+      outside $\mathcal E_i$ (Theorem~\ref{thm:mjordan}), so $B(Y, r_1)$
+      contains a point $Z$ of $\mathcal E_i$. This point is in $B(Y, \rho_0)
+      \subset P_0$, in $\mathcal E_i$, and in $\mathcal E_j$ for every other
+      $j$, since $Z \in B(Y, \rho_j)$. Hence $Z \in \Omega$.
+  \end{itemize}
 
-  Finally no line $\partial P_i$ meets $\Omega$: $\partial P_0$ does not
-  meet the open set $P_0$, and $\partial P_i \subset \overline{P_i}$. So $\Omega
-  \cap \partial\Omega = \emptyset$, and $\Omega$ is open.
+  \emph{Step 4: a point $Y$ on none of the lines $\partial P_0, \dots,
+  \partial P_k$ is not in $\partial\Omega$.} For each $i$ from $0$ to $k$,
+  the line $\partial P_i$ is closed and does not contain $Y$, so $r_i =
+  \operatorname{dist}(Y, \partial P_i) > 0$, and $B(Y, r_i)$ does not meet
+  $\partial P_i$. Let $r$ be the smallest of $r_0, \dots, r_k$. The disc
+  $B(Y, r)$ is connected, because it is convex, and it meets none of the
+  lines. So, for each $i$, the disc lies in one component of $\R^2 \setminus
+  \partial P_i$ (Proposition~\ref{prop:mcomponents}~(i)): all of it is in
+  $P_i$, or all of it is in $\mathcal E_i$. Two cases remain:
+  \begin{itemize}
+    \item $Y \in \Omega$: then $Y$ is in $P_0$ and in $\mathcal E_1, \dots,
+      \mathcal E_k$; so the whole disc is in these sets, that is, in
+      $\Omega$, and $B(Y, r)$ does not meet the complement of $\Omega$;
+    \item $Y \notin \Omega$: then $Y$ is in $\mathcal E_0$, or in some $P_i$
+      with $i \ge 1$; so the whole disc is in this set, which does not meet
+      $\Omega$, and $B(Y, r)$ does not meet $\Omega$.
+  \end{itemize}
+  In both cases, by Proposition~\ref{prop:mdiscs}~(i), $Y \notin
+  \partial\Omega$.
+
+  Steps~2 and~3 give $\partial P_0 \cup \dots \cup \partial P_k \subset
+  \partial\Omega$, and Step~4 gives $\partial\Omega \subset \partial P_0 \cup
+  \dots \cup \partial P_k$.
 \end{proof}
 
 \section{Area}
@@ -2225,27 +2464,54 @@ Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons
 \end{proposition}
 
 \begin{proof}
-  (i) $\mathcal B$ is the union of the disjoint sets $\mathcal A$ and
-  $\mathcal B \setminus \mathcal A$, so by (b) and (a)
-  $\operatorname{area}(\mathcal B) = \operatorname{area}(\mathcal A) +
-  \operatorname{area}(\mathcal B \setminus \mathcal A) \ge
-  \operatorname{area}(\mathcal A)$.
+  (i) Every point of $\mathcal B$ is either in $\mathcal A$ or in $\mathcal B
+  \setminus \mathcal A$, and these two sets are disjoint. By (b), then by
+  (a),
+  \[
+    \operatorname{area}(\mathcal B) = \operatorname{area}(\mathcal A) +
+    \operatorname{area}(\mathcal B \setminus \mathcal A) \ge
+    \operatorname{area}(\mathcal A) .
+  \]
 
-  (ii) For two sets, $\mathcal A_1 \cup \mathcal A_2$ is the union of the
-  disjoint sets $\mathcal A_1$ and $\mathcal A_2 \setminus \mathcal A_1$,
-  so its area is $\operatorname{area}(\mathcal A_1) +
-  \operatorname{area}(\mathcal A_2 \setminus \mathcal A_1) \le
-  \operatorname{area}(\mathcal A_1) + \operatorname{area}(\mathcal A_2)$ by
-  (i); for more sets, by induction on $m$.
+  (ii) \emph{Two sets.} The union $\mathcal A_1 \cup \mathcal A_2$ is made of
+  the two disjoint sets $\mathcal A_1$ and $\mathcal A_2 \setminus \mathcal
+  A_1$. By (b), then by (i) with $\mathcal A_2 \setminus \mathcal A_1 \subset
+  \mathcal A_2$,
+  \[
+    \operatorname{area}(\mathcal A_1 \cup \mathcal A_2) =
+    \operatorname{area}(\mathcal A_1) + \operatorname{area}(\mathcal A_2
+    \setminus \mathcal A_1) \le \operatorname{area}(\mathcal A_1) +
+    \operatorname{area}(\mathcal A_2) .
+  \]
+  \emph{More sets,} by induction on $m$. Suppose that the inequality holds
+  for $m - 1$ sets, and let $\mathcal U = \mathcal A_1 \cup \dots \cup
+  \mathcal A_{m - 1}$. Then, by the case of two sets,
+  \[
+    \operatorname{area}(\mathcal U \cup \mathcal A_m) \le
+    \operatorname{area}(\mathcal U) + \operatorname{area}(\mathcal A_m) \le
+    \operatorname{area}(\mathcal A_1) + \dots + \operatorname{area}(\mathcal
+    A_{m - 1}) + \operatorname{area}(\mathcal A_m) .
+  \]
 
-  (iii) Let $\operatorname{area}(\mathcal N) = 0$. By (i) and (ii),
-  $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal A \cup
-  \mathcal N) \le \operatorname{area}(\mathcal A) + 0$, and
-  $\operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal A
-  \setminus \mathcal N) + \operatorname{area}(\mathcal A \cap \mathcal N)
-  \le \operatorname{area}(\mathcal A \setminus \mathcal N) + 0 \le
-  \operatorname{area}(\mathcal A)$. Finitely many segments have the area
-  $0$ by (ii) and (d).
+  (iii) Let $\operatorname{area}(\mathcal N) = 0$. \emph{Adding $\mathcal
+  N$:} by (i), then by (ii),
+  \[
+    \operatorname{area}(\mathcal A) \le \operatorname{area}(\mathcal A \cup
+    \mathcal N) \le \operatorname{area}(\mathcal A) +
+    \operatorname{area}(\mathcal N) = \operatorname{area}(\mathcal A) .
+  \]
+  \emph{Removing $\mathcal N$:} $\mathcal A$ is made of the disjoint sets
+  $\mathcal A \setminus \mathcal N$ and $\mathcal A \cap \mathcal N$. By (a)
+  and (i), $0 \le \operatorname{area}(\mathcal A \cap \mathcal N) \le
+  \operatorname{area}(\mathcal N) = 0$, so by (b)
+  \[
+    \operatorname{area}(\mathcal A) = \operatorname{area}(\mathcal A
+    \setminus \mathcal N) + \operatorname{area}(\mathcal A \cap \mathcal N) =
+    \operatorname{area}(\mathcal A \setminus \mathcal N) .
+  \]
+  \emph{Finitely many segments:} each segment has the area $0$ by (d), so by
+  (ii) the area of their union is at most $0 + \dots + 0 = 0$, and by (a) it
+  is $0$.
 \end{proof}
 
 \section{Derivatives}
@@ -2264,9 +2530,81 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 \end{theorem}
 
 \begin{proof}
-  Pugh~\cite[Chapter~3, Theorem~3 and Corollary~5]{pugh2015real}. For the
-  last claim, if $f' > 0$ and $u_1 < u_2$, then $f(u_2) - f(u_1) =
-  f'(\vartheta)(u_2 - u_1) > 0$.
+  See also Pugh~\cite[Chapter~3, Theorem~3 and Corollary~5]{pugh2015real}.
+  Let $m = (f(b) - f(a))/(b - a)$ be the slope of the chord
+  (Figure~\ref{fig:mmeanvalue}). We look for $\vartheta \in (a, b)$ with
+  $f'(\vartheta) = m$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \draw[->] (-0.2,0) -- (4.1,0) node[below] {$u$};
+    \draw[->] (0,-0.2) -- (0,2.9);
+    \draw[thick, blue!70!black, domain=0.5:3.3, samples=50]
+      plot (\x, {0.4 + 1.9*\x - 0.45*\x*\x});
+    \draw[thick, green!40!black] (0.5,1.2375) -- (3.3,1.7695);
+    \draw[thick, red!70!black] (0.9,2.1955) -- (2.9,2.5755);
+    \draw[densely dotted] (0.5,0) -- (0.5,1.2375);
+    \draw[densely dotted] (3.3,0) -- (3.3,1.7695);
+    \draw[densely dotted] (1.9,0) -- (1.9,2.3855);
+    \fill (0.5,1.2375) circle (0.045);
+    \fill (3.3,1.7695) circle (0.045);
+    \fill[red!70!black] (1.9,2.3855) circle (0.05);
+    \node[below] at (0.5,0) {$a$};
+    \node[below] at (1.9,0) {$\vartheta$};
+    \node[below] at (3.3,0) {$b$};
+    \node[blue!70!black] at (3.38,2.08) {$f$};
+    \node[green!40!black, font=\footnotesize] at (2.65,1.34) {slope $m$};
+    \node[red!70!black, font=\footnotesize, right] at (2.9,2.62)
+      {slope $f'(\vartheta)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{The mean value theorem. The chord between the ends of the graph
+    of $f$ (green) has the slope $m$. At $\vartheta$, where the height of the
+    graph (blue) above the chord is the largest, the tangent (red) is
+    parallel to the chord: $f'(\vartheta) = m$.}
+  \label{fig:mmeanvalue}
+  \end{minipage}
+\end{figure}
+
+  \emph{Step 1: subtracting the chord.} Let
+  \[
+    g(u) = f(u) - f(a) - m\,(u - a) , \qquad u \in [a, b] .
+  \]
+  The function $g$ is continuous on $[a, b]$
+  (Proposition~\ref{prop:mcontfns}~(ii)) and differentiable on $(a, b)$, with
+  $g'(u) = f'(u) - m$. Moreover $g(a) = 0$ and $g(b) = f(b) - f(a) - m\,(b -
+  a) = 0$.
+
+  \emph{Step 2: an extreme value inside the interval.} The interval $[a, b]$
+  is compact, so $g$ reaches a smallest and a largest value on $[a, b]$
+  (Theorem~\ref{thm:mextreme}). If one of them is reached at a point of $(a,
+  b)$, let $\vartheta$ be this point. Otherwise both are reached at $a$ or
+  $b$, where $g = 0$; so $0 \le g(u) \le 0$ for every $u$, $g$ is constant,
+  and we take $\vartheta = (a + b)/2$. In all cases, $\vartheta \in (a, b)$
+  and $g(\vartheta)$ is the largest or the smallest value of $g$.
+
+  \emph{Step 3: $g'(\vartheta) = 0$.} Suppose that $g(\vartheta)$ is the
+  largest value; if it is the smallest, apply the argument to $-g$. For $h
+  \ne 0$ small enough, $\vartheta + h \in [a, b]$ and $g(\vartheta + h) -
+  g(\vartheta) \le 0$, so
+  \[
+    \frac{g(\vartheta + h) - g(\vartheta)}{h} \le 0 \text{ if } h > 0 ,
+    \qquad
+    \frac{g(\vartheta + h) - g(\vartheta)}{h} \ge 0 \text{ if } h < 0 .
+  \]
+  Both quotients tend to $g'(\vartheta)$ when $h$ tends to $0$. The first
+  gives $g'(\vartheta) \le 0$ and the second $g'(\vartheta) \ge 0$; hence
+  $g'(\vartheta) = 0$, that is, $f'(\vartheta) = m$.
+
+  \emph{Consequences.} Let $u_1 < u_2$ be two points of an interval on which
+  $f$ is differentiable. The first part, on $[u_1, u_2]$, gives $\vartheta
+  \in (u_1, u_2)$ with $f(u_2) - f(u_1) = f'(\vartheta)(u_2 - u_1)$. If $f' =
+  0$ on the interval, then $f(u_2) = f(u_1)$: $f$ is constant. If $f' > 0$ on
+  the interval, then $f(u_2) > f(u_1)$, since $u_2 - u_1 > 0$: $f$ is
+  increasing.
 \end{proof}
 
 \begin{proposition}[unbreakable]{Zero second derivative}{mzerosecond}
@@ -2275,9 +2613,11 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 \end{proposition}
 
 \begin{proof}
-  The derivative of $f'$ is $0$, so $f'$ is the constant $f'(0)$
-  (Theorem~\ref{thm:mmeanvalue}). Then $g(s) = f(s) - f'(0)\,s$ has $g' =
-  f' - f'(0) = 0$, so $g$ is the constant $g(0) = f(0)$.
+  The derivative of $f'$ is $f'' = 0$ on the interval; hence, by
+  Theorem~\ref{thm:mmeanvalue}, $f'$ is constant there: $f'(s) = f'(0)$ for
+  every $s$. Let $g(s) = f(s) - f'(0)\,s$. Then $g'(s) = f'(s) - f'(0) = 0$,
+  so $g$ is constant, by the same theorem: $g(s) = g(0) = f(0)$. Therefore
+  $f(s) = g(s) + f'(0)\,s = f(0) + f'(0)\,s$.
 \end{proof}
 
 \begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
@@ -2393,12 +2733,68 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   $e^{-z^2/2}/\sqrt{2\pi} > 0$, so $\Phi_{\mathcal N}$ is increasing
   (Theorem~\ref{thm:mmeanvalue}).
 
-  (iii) Independent normal numbers form a normal vector, and a linear
-  image of a normal vector is normal
-  (Billingsley~\cite[Section~29, normal distributions in
-  $\R^k$]{billingsley1995probability}). Its mean is $a_1\bar\xi_1 +
-  a_2\bar\xi_2$ by the linearity of the expectation, and its variance, for
-  independent numbers, is $a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
+  (iii) See also Billingsley~\cite[Section~29, normal distributions in
+  $\R^k$]{billingsley1995probability}.
+
+  \emph{Step 1: one number.} Let $\xi$ be $\mathcal N(\bar\xi, \sigma^2)$ and
+  $a \ne 0$. We show that $a\xi$ is $\mathcal N(a\bar\xi, a^2\sigma^2)$. In
+  the integral of Definition~\ref{def:mnormal}, substitute $u = v/a$, $du =
+  dv/a$; then $(u - \bar\xi)^2/\sigma^2 = (v - a\bar\xi)^2/(a^2\sigma^2)$. If
+  $a > 0$,
+  \[
+    \Pr(a\xi \le x) = \Pr(\xi \le x/a) = \int_{-\infty}^{x}
+    \frac{1}{a\sigma\sqrt{2\pi}}\, e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}\,dv .
+  \]
+  If $a < 0$, dividing by $a$ turns the inequality round, and the limits $u =
+  x/a$ and $u = \infty$ become $v = x$ and $v = -\infty$:
+  \[
+    \Pr(a\xi \le x) = \Pr(\xi \ge x/a) = \int_{x}^{-\infty}
+    \frac{e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}}{\sigma\sqrt{2\pi}}\,
+    \frac{dv}{a} = \int_{-\infty}^{x} \frac{1}{|a|\sigma\sqrt{2\pi}}\,
+    e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}\,dv .
+  \]
+  This settles (iii) when one of $a_1$, $a_2$ is $0$.
+
+  \emph{Step 2: two numbers.} Let $a_1$ and $a_2$ both be different from
+  $0$. By Step~1, $a_i\xi_i$ is $\mathcal N(a_i\bar\xi_i, s_i^2)$ with $s_i =
+  |a_i|\sigma_i$. Let $\zeta_i = a_i\xi_i - a_i\bar\xi_i$; the substitution
+  $u = v + a_i\bar\xi_i$ in the integral shows that $\zeta_i$ is $\mathcal
+  N(0, s_i^2)$. We show that $\zeta_1 + \zeta_2$ is $\mathcal N(0, s_+^2)$
+  with $s_+^2 = s_1^2 + s_2^2$. The density of the sum of two independent
+  numbers is the integral of the product of their
+  densities~\cite[Section~20, convolution]{billingsley1995probability}: at
+  $x$, the density of $\zeta_1 + \zeta_2$ is
+  \[
+    q(x) = \int_{-\infty}^{\infty} \frac{1}{2\pi s_1 s_2}\,
+    \exp\Bigl(-\frac{(x - v)^2}{2s_1^2} - \frac{v^2}{2s_2^2}\Bigr)\,dv .
+  \]
+  Completing the square in $v$,
+  \[
+    \frac{(x - v)^2}{s_1^2} + \frac{v^2}{s_2^2} =
+    \frac{s_+^2 v^2 - 2 s_2^2 x v + s_2^2 x^2}{s_1^2 s_2^2} =
+    \frac{s_+^2}{s_1^2 s_2^2} \Bigl(v - \frac{s_2^2}{s_+^2}\,x\Bigr)^2 +
+    \frac{x^2}{s_+^2} ,
+  \]
+  because the term in $x^2$ that remains is
+  \[
+    \frac{x^2}{s_1^2} - \frac{s_+^2}{s_1^2 s_2^2} \cdot
+    \frac{s_2^4\,x^2}{s_+^4} = \frac{x^2}{s_1^2}\Bigl(1 -
+    \frac{s_2^2}{s_+^2}\Bigr) = \frac{x^2}{s_1^2} \cdot
+    \frac{s_1^2}{s_+^2} = \frac{x^2}{s_+^2} .
+  \]
+  Let $s_\star = s_1 s_2/s_+$. The density of $\mathcal N(s_2^2 x/s_+^2,
+  s_\star^2)$ has the integral $1$, so
+  \[
+    \int_{-\infty}^{\infty} \exp\Bigl(-\frac{1}{2s_\star^2}\Bigl(v -
+    \frac{s_2^2}{s_+^2}\,x\Bigr)^2\Bigr)\,dv = s_\star\sqrt{2\pi} ,
+    \qquad
+    q(x) = \frac{s_\star\sqrt{2\pi}}{2\pi s_1 s_2}\,e^{-x^2/(2s_+^2)} =
+    \frac{1}{s_+\sqrt{2\pi}}\,e^{-x^2/(2s_+^2)} .
+  \]
+  So $\zeta_1 + \zeta_2$ is $\mathcal N(0, s_+^2)$. Adding the constant
+  $a_1\bar\xi_1 + a_2\bar\xi_2$ to $\zeta_1 + \zeta_2$ gives $a_1\xi_1 +
+  a_2\xi_2$; hence $a_1\xi_1 + a_2\xi_2$ is normal, with this constant as mean
+  and the variance $s_+^2 = a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
 
   (iv) This is Tonelli's theorem, for the product of the probability and of
   the length on $[0, \ell]$ (\cite[Theorem~18.3]{billingsley1995probability}).
@@ -2467,17 +2863,36 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
       \bm q - \alpha_{\mathrm r} \hat{\bm\beta}\bigr) + |\mathsf F
       \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 .
   \end{align*}
-  Here $\mathsf F^{\mathsf T} \bm q - \alpha_{\mathrm r} \hat{\bm\beta} =
-  \mathsf F^{\mathsf T} \bm d - (\mathsf F^{\mathsf T}\mathsf F +
-  \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0$, so $J(\hat{\bm\beta} +
-  \bm\delta) = J(\hat{\bm\beta}) + |\mathsf F \bm\delta|^2 +
-  \alpha_{\mathrm r} |\bm\delta|^2 \ge J(\hat{\bm\beta})$. If
-  $\alpha_{\mathrm r} > 0$ and $\bm\delta \ne \bm 0$, the inequality is
-  strict, so no other vector gives the minimum; and if $(\mathsf F^{\mathsf
-  T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta = \bm 0$, then $0 = \bm\delta
-  \cdot (\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta =
-  |\mathsf F\bm\delta|^2 + \alpha_{\mathrm r}|\bm\delta|^2$, so $\bm\delta =
-  \bm 0$: the matrix is invertible.
+  The vector in the parentheses is $\bm 0$: since $\bm q = \bm d - \mathsf
+  F\hat{\bm\beta}$,
+  \[
+    \mathsf F^{\mathsf T} \bm q - \alpha_{\mathrm r} \hat{\bm\beta} =
+    \mathsf F^{\mathsf T} \bm d - (\mathsf F^{\mathsf T}\mathsf F +
+    \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0
+  \]
+  by the hypothesis on $\hat{\bm\beta}$. Therefore
+  \[
+    J(\hat{\bm\beta} + \bm\delta) = J(\hat{\bm\beta}) + |\mathsf F
+    \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 \ge J(\hat{\bm\beta}) .
+    \tag{$**$}
+  \]
+  Every vector of weights is $\hat{\bm\beta} + \bm\delta$ for some
+  $\bm\delta$, so $\hat{\bm\beta}$ minimises $J$.
+
+  Suppose now that $\alpha_{\mathrm r} > 0$. \emph{The minimiser is unique:}
+  if $\bm\delta \ne \bm 0$, then $\alpha_{\mathrm r}|\bm\delta|^2 > 0$, and
+  by $(**)$ $J(\hat{\bm\beta} + \bm\delta) > J(\hat{\bm\beta})$. \emph{The
+  matrix is invertible:} a square matrix is invertible if it sends no vector
+  other than $\bm 0$ to $\bm 0$. Let $(\mathsf F^{\mathsf T}\mathsf F +
+  \alpha_{\mathrm r} I)\bm\delta = \bm 0$. Taking the dot product with
+  $\bm\delta$,
+  \[
+    0 = \bm\delta \cdot \mathsf F^{\mathsf T}\mathsf F\bm\delta +
+    \alpha_{\mathrm r}\,\bm\delta \cdot \bm\delta = |\mathsf F\bm\delta|^2 +
+    \alpha_{\mathrm r}|\bm\delta|^2 .
+  \]
+  Both terms are non-negative, so both are $0$, and $\bm\delta = \bm 0$ since
+  $\alpha_{\mathrm r} > 0$.
 \end{proof}
 
 With $\alpha_{\mathrm r} = 0$ these are the normal equations of least
@@ -2536,24 +2951,29 @@ weights}{mridgeball}
     F\hat{\bm\beta}|^2 .
   \]
   So $\hat{\bm\beta}$, which lies in the ball, minimises the error over the
-  ball. If $\bm\beta$ gives the same error, both inequalities are
-  equalities: $|\bm\beta| = r$, and then $J(\bm\beta) = J(\hat{\bm\beta})$,
-  so $\bm\beta = \hat{\bm\beta}$ by the uniqueness in
-  Proposition~\ref{prop:mridge}.
+  ball. Suppose that $\bm\beta$, in the ball, gives the same
+  error as $\hat{\bm\beta}$. Then the first and the last terms of the last
+  display are equal, so both inequalities are equalities. The second one
+  gives $\alpha_{\mathrm r}(r^2 - |\bm\beta|^2) = 0$, that is, $|\bm\beta| =
+  r = |\hat{\bm\beta}|$. The errors and the norms are the same, so
+  $J(\bm\beta) = J(\hat{\bm\beta})$; hence $\bm\beta = \hat{\bm\beta}$, by the
+  uniqueness in Proposition~\ref{prop:mridge}.
 
   (ii) \emph{Existence.} Let $\alpha_{\mathrm r} \ge 0$. If $(\mathsf
-  F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta = \bm 0$, then
-  $0 = \bm\delta \cdot (\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r}
-  I)\bm\delta = |\mathsf F\bm\delta|^2 + \alpha_{\mathrm r}|\bm\delta|^2$,
-  so $\mathsf F\bm\delta = \bm 0$ and $\bm\delta = \bm 0$. Therefore the
-  matrix is invertible, and the equation has exactly one solution
+  F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\bm\delta = \bm 0$, then, as
+  in the proof of Proposition~\ref{prop:mridge}, $|\mathsf F\bm\delta|^2 +
+  \alpha_{\mathrm r}|\bm\delta|^2 = 0$. Both terms are non-negative, so
+  $\mathsf F\bm\delta = \bm 0$, and $\bm\delta = \bm 0$ by the hypothesis on
+  $\mathsf F$. Therefore the matrix is invertible, and the equation has exactly
+  one solution
   $\hat{\bm\beta}(\alpha_{\mathrm r}) = (\mathsf F^{\mathsf T}\mathsf F +
   \alpha_{\mathrm r} I)^{-1}\mathsf F^{\mathsf T}\bm d$. For
-  $\alpha_{\mathrm r} = 0$, the proof of Proposition~\ref{prop:mridge}
-  gives $J(\hat{\bm\beta}(0) + \bm\delta) = J(\hat{\bm\beta}(0)) +
-  |\mathsf F\bm\delta|^2$, which is larger than $J(\hat{\bm\beta}(0))$ for
-  $\bm\delta \ne \bm 0$: $\hat{\bm\beta}(0)$ is the only minimiser of the
-  error over all weights.
+  $\alpha_{\mathrm r} = 0$, $J(\bm\beta)$ is the error $|\bm d - \mathsf
+  F\bm\beta|^2$, and $(**)$ reads $J(\hat{\bm\beta}(0) + \bm\delta) =
+  J(\hat{\bm\beta}(0)) + |\mathsf F\bm\delta|^2$. If $\bm\delta \ne \bm 0$,
+  then $\mathsf F\bm\delta \ne \bm 0$, and this number is larger than
+  $J(\hat{\bm\beta}(0))$. Hence $\hat{\bm\beta}(0)$ is the only minimiser of
+  the error over all weights.
 
   \emph{No increase.} Let $0 \le \alpha_1 < \alpha_2$, $\bm\beta_1 =
   \hat{\bm\beta}(\alpha_1)$ and $\bm\beta_2 = \hat{\bm\beta}(\alpha_2)$.
@@ -2571,19 +2991,25 @@ weights}{mridgeball}
   $\alpha_2 - \alpha_1 > 0$, it follows that $|\bm\beta_2| \le
   |\bm\beta_1|$.
 
-  \emph{Limit.} For $\alpha_{\mathrm r} > 0$, $J(\hat{\bm\beta}(\alpha_{\mathrm
-  r})) \le J(\bm 0) = |\bm d|^2$, so $\alpha_{\mathrm
-  r}|\hat{\bm\beta}(\alpha_{\mathrm r})|^2 \le |\bm d|^2$ and
-  $|\hat{\bm\beta}(\alpha_{\mathrm r})| \le |\bm d|/\sqrt{\alpha_{\mathrm
-  r}}$, which tends to $0$.
+  \emph{Limit.} Let $\alpha_{\mathrm r} > 0$. The two terms of $J$ are
+  non-negative, and $\hat{\bm\beta}(\alpha_{\mathrm r})$ minimises $J$, so
+  \[
+    \alpha_{\mathrm r}|\hat{\bm\beta}(\alpha_{\mathrm r})|^2 \le
+    J(\hat{\bm\beta}(\alpha_{\mathrm r})) \le J(\bm 0) = |\bm d|^2 .
+  \]
+  Hence $|\hat{\bm\beta}(\alpha_{\mathrm r})| \le |\bm
+  d|/\sqrt{\alpha_{\mathrm r}}$, and this bound tends to $0$ when
+  $\alpha_{\mathrm r}$ grows.
 
   \emph{Continuity.} By Cramer's rule, each entry of $(\mathsf F^{\mathsf
   T}\mathsf F + \alpha_{\mathrm r} I)^{-1}$ is a polynomial in
   $\alpha_{\mathrm r}$ divided by $\det(\mathsf F^{\mathsf T}\mathsf F +
   \alpha_{\mathrm r} I)$, a polynomial in $\alpha_{\mathrm r}$ that does
   not vanish on $[0, \infty)$. Hence each component of
-  $\hat{\bm\beta}(\alpha_{\mathrm r})$ is continuous in $\alpha_{\mathrm r}$,
-  and so is $g(\alpha_{\mathrm r}) = |\hat{\bm\beta}(\alpha_{\mathrm r})|$.
+  $\hat{\bm\beta}(\alpha_{\mathrm r})$ is continuous in $\alpha_{\mathrm r}$.
+  The norm $g(\alpha_{\mathrm r}) = |\hat{\bm\beta}(\alpha_{\mathrm r})|$ is
+  the square root of the sum of the squares of these components, so $g$ is
+  continuous too (Proposition~\ref{prop:mcontfns}~(ii)).
 
   \emph{Radii.} Let $0 < r < g(0)$, and take $a > 0$ with $|\bm
   d|/\sqrt a < r$, so that $g(a) < r < g(0)$. The interval $[0, a]$ is
@@ -2592,9 +3018,10 @@ weights}{mridgeball}
   $g(\alpha_{\mathrm r}) = r$ for some $\alpha_{\mathrm r} \in [0, a]$, and
   $\alpha_{\mathrm r} > 0$ because $g(0) > r$. By (i),
   $\hat{\bm\beta}(\alpha_{\mathrm r})$ is the only minimiser over the ball.
-  Finally, if $r \ge g(0)$, then $\hat{\bm\beta}(0)$ lies in the ball and
-  is the only minimiser of the error over all weights, hence the only one
-  over the ball.
+  Now let $r \ge g(0)$. Then $|\hat{\bm\beta}(0)| \le r$, so
+  $\hat{\bm\beta}(0)$ lies in the ball. Every other vector of weights, in the
+  ball or not, gives a larger error (see \emph{Existence}); hence
+  $\hat{\bm\beta}(0)$ is the only minimiser over the ball.
 \end{proof}
 
 \begin{figure}[H]

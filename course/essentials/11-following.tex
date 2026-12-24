@@ -62,9 +62,9 @@ the path of the closest point. Then
   \frac{de_\theta}{ds}=\kappa-\kappa_{\mathrm{ref}}\frac{\cos e_\theta}
   {1-\kappa_{\mathrm{ref}}e_y},
 \]
-so to first order in the errors $d\tau/ds\approx1$,
-$de_y/ds\approx e_\theta$ and $de_\theta/ds\approx\kappa-
-\kappa_{\mathrm{ref}}$.
+so to first order in the errors $de_y/ds\approx e_\theta$,
+$d\tau/ds\approx1+\kappa_{\mathrm{ref}}e_y$ and $de_\theta/ds\approx\kappa-
+\kappa_{\mathrm{ref}}-\kappa_{\mathrm{ref}}^2e_y$.
 \esswords{the lateral error grows with the heading error, and the heading
 error with the difference of curvatures: steering the curvature acts on
 $e_y$ through two integrations.}
@@ -78,31 +78,37 @@ With a settling distance $\ell_s>0$, the control
 \]
 gives, for small errors, if the mower drives the commanded curvature (the
 steering fast enough and not at full lock) from an exact estimate of its
-pose,
+pose, on a straight stretch of the path ($\kappa_{\mathrm{ref}}=0$),
 \[
   e_y(s)=\bigl(e_{y,0}+(e_{y,0}/\ell_s+e_{\theta,0})\,s\bigr)e^{-s/\ell_s},
 \]
-$e_{y,0}$ and $e_{\theta,0}$ the errors at $s=0$. A short $\ell_s$ corrects
+$e_{y,0}$ and $e_{\theta,0}$ the errors at $s=0$. On an arc, the bracket
+becomes $e_{y,0}\cos(\kappa_{\mathrm{ref}}s)+
+(e_{y,0}/\ell_s+e_{\theta,0})\sin(\kappa_{\mathrm{ref}}s)/
+\kappa_{\mathrm{ref}}$. A short $\ell_s$ corrects
 fast but asks the steering for changes its rate limit cannot follow, and
 amplifies the noise of the estimate; the code uses $\ell_s=\SI{1}{\metre}$.
 The same law holds in reverse, every quantity counted along the
 direction of travel (the steering angle for a curvature then changes
 sign). The error dies out over a
-few $\ell_s$, crossing zero at most once, and not at all when $e_{y,0}$ and
+few $\ell_s$; on a straight stretch it crosses zero at most once, and not at
+all when $e_{y,0}$ and
 $e_{y,0}/\ell_s+e_{\theta,0}$ have the same sign or the latter is $0$ (for a
 mower that starts parallel to the path, for instance).
 \esswords{feedforward $\kappa_{\mathrm{ref}}$ follows the path; the
-feedback makes $e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$, a double
-root $-1/\ell_s$.}
+feedback makes $e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$ on a
+straight stretch, a double root $-1/\ell_s$.}
 \end{essthm}
 
 \begin{essproof}[3]{A linear equation with a double root}{prop:feedback}
 To first order, $e_y'=e_\theta$ and $e_\theta'=\kappa-\kappa_{\mathrm{ref}}
-=-e_y/\ell_s^2-2e_\theta/\ell_s$, so
-$e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=0$. For
-$f(s)=e_y(s)e^{s/\ell_s}$ this reads
+-\kappa_{\mathrm{ref}}^2e_y$, so
+$e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y=-\kappa_{\mathrm{ref}}^2e_y$.
+For $f(s)=e_y(s)e^{s/\ell_s}$ this reads
 $f''=\bigl(e_y''+\frac2{\ell_s}e_y'+\frac1{\ell_s^2}e_y\bigr)e^{s/\ell_s}
-=0$, so $f(s)=f(0)+f'(0)s$ with $f(0)=e_{y,0}$ and
+=-\kappa_{\mathrm{ref}}^2f$. On an arc $f$ is a combination of
+$\cos(\kappa_{\mathrm{ref}}s)$ and $\sin(\kappa_{\mathrm{ref}}s)$. On a
+straight stretch $f''=0$, so $f(s)=f(0)+f'(0)s$ with $f(0)=e_{y,0}$ and
 $f'(0)=e_{\theta,0}+e_{y,0}/\ell_s$. A linear $f$ vanishes at most once, and
 $e_y$ has its sign.
 \end{essproof}
@@ -122,7 +128,8 @@ $e_y$ has its sign.
     \draw[thick, \c] (3.4,\y) -- (3.8,\y) node[right] {\t};
   }
 \end{tikzpicture}}{The lateral error under the critically damped
-control, from \SI{0.3}{\metre} to the left of the path with $\ell_s=1$,
+control on a straight stretch, \SI{0.3}{\metre} to the left of the path with
+$\ell_s=1$,
 for three initial heading errors: it crosses zero at most once and dies
 out within a few $\ell_s$.}
 

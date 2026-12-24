@@ -394,45 +394,54 @@ the area to mow is simply the sum of all signed areas:
   the parameters of these
   points, and $Y_j = Y(\tau_j)$. Since $X \notin \partial P$, $\tau_1 > 0$.
 
-  \emph{Step 2: at each crossing, the component changes.} The point $Y_j$
-  lies on an edge $S$ of $P$ and is not a vertex. Let $F$ be the union of
-  the other edges of $P$. Since $P$ is simple, the edges meet only at their
-  common vertices, and $Y_j$ is not a vertex, so $Y_j \notin F$. The set $F$ is
-  closed (a finite union of segments, Proposition~\ref{prop:mclosed}), so
-  $\rho_j = \operatorname{dist}(Y_j, F) > 0$, and the open disc $B$ of centre
-  $Y_j$ and radius $\rho_j$ does not meet $F$
-  (Proposition~\ref{prop:mdiscs}~(iv)). So
+  \emph{Step 2: at each crossing, the component changes.} We show that just
+  before and just after $Y_j$, the ray is in different components.
+
+  \emph{2a. Near $Y_j$, $\partial P$ is a single straight line.} The point
+  $Y_j$ lies on an edge $S$ of $P$ and is not a vertex. Let $F$ be the union
+  of the other edges of $P$. Since $P$ is simple, the edge $S$ meets the
+  other edges only at vertices, so $Y_j \notin F$. The set $F$ is closed (a
+  finite union of segments, Proposition~\ref{prop:mclosed}); therefore, by
+  Proposition~\ref{prop:mdiscs}~(iv), $\rho_j = \operatorname{dist}(Y_j, F) >
+  0$, and the open disc $B$ of centre $Y_j$ and radius $\rho_j$ does not meet
+  $F$. So the points of $\partial P$ in $B$ are those of $S$:
   \[
-    B \cap \partial P = B \cap S ,
+    B \cap \partial P = B \cap S .
   \]
-  the points of $\partial P$ in $B$ are those of $S$ (infinitely many), and no
-  others. The two ends of $S$ are vertices shared with the neighbouring
-  edges, so they are in $F$, at a distance at least $\rho_j$ from $Y_j$:
-  they are not in $B$, and $B \cap S$ is a whole diameter of $B$. This
-  diameter cuts $B$ into two open half-discs $B^+$ and $B^-$. Each half-disc is
-  convex, hence connected (Theorem~\ref{thm:mconnected}~(iv)), and disjoint from
-  $\partial P$, so each lies in one component
-  (Proposition~\ref{prop:mcomponents}~(i)).
-  They
-  lie in different components: if both lay in $P$, then $B \setminus S \subset
-  P$, so $B$ would contain no point of $E$, and $\operatorname{dist}(Y_j, E)
-  \ge \rho_j > 0$: $Y_j$ would not be on the boundary of $E$
-  (Definition~\ref{def:mboundary}), whereas $\partial P$ is that boundary (and
-  similarly with $P$ and $E$ exchanged). Now let $\tau_j^\pm = \tau_j \pm
-  \tfrac12\min(\rho_j,
-  \tau_j)$, so that
-  $0 < \tau_j^- < \tau_j < \tau_j^+$, and $Y_j^\pm = Y(\tau_j^\pm)$. Since
-  $|\bm e| = 1$, these two points are at the distance
-  $\tfrac12\min(\rho_j, \tau_j) < \rho_j$ from $Y_j$, so in $B$. The ray is not
-  along
-  $S$, so it crosses the line of $S$ only at $Y_j$, and $Y_j^-$ and $Y_j^+$,
-  on either side of $Y_j$ along the ray, are on either side of that line:
-  one is in $B^+$, the other in $B^-$, hence they are in different
-  components. The segment of the ray from $Y_j^-$ to $Y_j^+$ lies in $B$
-  and meets $\partial P$ only at $Y_j$, so $\tau_{j-1} < \tau_j^-$ and
-  $\tau_j^+ <
-  \tau_{j+1}$ (when these
-  crossings exist).
+  The two ends of $S$ are vertices, shared with the neighbouring edges, so
+  they are in $F$, and not in $B$. Hence $S$ crosses $B$ from side to side:
+  $B \cap S$ is a whole diameter of $B$. This diameter cuts $B$ into two open
+  half-discs $B^+$ and $B^-$.
+
+  \emph{2b. The two half-discs lie in different components.} Each half-disc
+  is convex, hence connected (Theorem~\ref{thm:mconnected}~(iv)), and does
+  not meet $\partial P$; so each lies in one component
+  (Proposition~\ref{prop:mcomponents}~(i)). Suppose that both lie in $P$.
+  Then every point of $B$ is in $P$ or on $S$, and $B$ contains no point of
+  $E$; so $\operatorname{dist}(Y_j, E) \ge \rho_j > 0$, and $Y_j$ is not on
+  the boundary of $E$ (Definition~\ref{def:mboundary}). But $Y_j \in \partial
+  P$, and $\partial P$ is the boundary of $E$: a contradiction. If both lie
+  in $E$, then $\operatorname{dist}(Y_j, P) \ge \rho_j > 0$, and $Y_j$ is not
+  on the boundary of $P$: again a contradiction. So one half-disc lies in $P$
+  and the other in $E$.
+
+  \emph{2c. The ray goes from one half-disc to the other.} Take a point of
+  the ray just before $Y_j$ and one just after:
+  \[
+    Y_j^- = Y(\tau_j^-) , \quad Y_j^+ = Y(\tau_j^+) , \qquad
+    \tau_j^\pm = \tau_j \pm \tfrac12\min(\rho_j, \tau_j) ,
+  \]
+  so that $0 < \tau_j^- < \tau_j < \tau_j^+$. Since $|\bm e| = 1$, both
+  points are at the distance $\tfrac12\min(\rho_j, \tau_j) < \rho_j$ from
+  $Y_j$, so both are in $B$. By Step~1, the ray meets $S$ in a single point,
+  so it is not along the line of $S$ and crosses this line only at $Y_j$.
+  Hence $Y_j^-$ and $Y_j^+$ are on either side of the line of $S$: one is in
+  $B^+$ and the other in $B^-$. By~2b, they are in different components.
+
+  \emph{2d. No other crossing lies between these two points.} The segment of
+  the ray from $Y_j^-$ to $Y_j^+$ lies in $B$, and meets $\partial P$ only at
+  $Y_j$. So $\tau_{j-1} < \tau_j^-$ and $\tau_j^+ < \tau_{j+1}$, when these
+  crossings exist.
 
   \emph{Step 3: between crossings, the component does not change.} Let
   $\mathcal J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
@@ -539,6 +548,16 @@ with small square cells and works cell by cell
   cells.
 \end{definition}
 
+The default resolution is $h = \SI{\cnum{hcm}}{\centi\metre}$: a cell is
+about the size of a grass tuft. A blade cuts a cell when the cell's centre
+is within the blade's radius $r = \SI{\cnum{rcm}}{\centi\metre}$ of its axis
+(Chapter~\ref{ch:mower}), so the disc of one blade covers about as many
+cells as its area holds:
+\[
+  \frac{\pi r^2}{h^2} = \frac{\pi \times \cnum{mr}^2}{\cnum{hm}^2} \approx
+  \cnum{disccells} .
+\]
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/raster}
@@ -558,15 +577,6 @@ with small square cells and works cell by cell
   \label{fig:raster}
 \end{figure}
 
-The default resolution is $h = \SI{\cnum{hcm}}{\centi\metre}$: a cell is
-about the size of a grass tuft. A blade cuts a cell when the cell's centre
-is within the blade's radius $r = \SI{\cnum{rcm}}{\centi\metre}$ of its axis
-(Chapter~\ref{ch:mower}), so the disc of one blade covers about as many
-cells as its area holds:
-\[
-  \frac{\pi r^2}{h^2} = \frac{\pi \times \cnum{mr}^2}{\cnum{hm}^2} \approx
-  \cnum{disccells} .
-\]
 The exact count depends on where the disc sits on the grid. The raster is
 fixed on the lawn, and the blade moves over it, so the disc is not attached
 to the grid: the cell centres form a regular grid of points $h$ apart, and
@@ -575,14 +585,33 @@ enter or leave it (Figure~\ref{fig:disccells}). Centred on a cell centre,
 the disc contains \cnum{disccentre} centres, \cnum{disconcircle} of them
 exactly on its circle; on a cell corner, \cnum{disccorner}; at the middle of
 a side of a cell, \cnum{discside}; at other positions, as few as
-\cnum{discmin}. Averaged over the positions of the disc's centre $Z$ in one
-cell $Q$ (uniformly), the count is exactly $\pi r^2/h^2$: a cell centre
-$G$ is in the disc when $Z$ is in the disc of radius $r$ about $G$, which
-happens for the fraction $\operatorname{area}(Q \cap D(G, r))/h^2$ of the
-positions, where $D(G, r)$ is the disc of radius $r$ about $G$; and the sum
-of these areas over all $G$ is $\pi r^2$, since the translates $Q - G$ of
-the cell tile the plane and $\operatorname{area}(Q \cap D(G, r)) =
-\operatorname{area}((Q - G) \cap D(O, r))$ ($O$ the origin). In one dimension,
+\cnum{discmin}. On average, however, the count is exactly $\pi r^2/h^2$.
+
+To see this, let the centre $Z$ of the disc take every position in one cell
+$Q$, uniformly, and write $D(G, r)$ for the disc of radius $r$ about a cell
+centre $G$.
+\begin{itemize}
+  \item \emph{One cell centre.} The centre $G$ is in the disc about $Z$ when
+    $|G - Z| \le r$, that is, when $Z \in D(G, r)$. This happens for the
+    fraction $\operatorname{area}(Q \cap D(G, r))/h^2$ of the positions of
+    $Z$ in $Q$.
+  \item \emph{All the cell centres.} The average count is the sum of these
+    fractions over all $G$. Translate each piece by the vector $O - G$, which
+    brings $G$ to the origin $O$: the disc $D(G, r)$ becomes $D(O, r)$, and
+    the cell $Q$ becomes another square $Q_G$ of side $h$. The area does not
+    change, so
+    \[
+      \text{average count} = \frac{1}{h^2} \sum_G \operatorname{area}(Q \cap
+      D(G, r)) = \frac{1}{h^2} \sum_G \operatorname{area}(Q_G \cap D(O, r)) .
+    \]
+  \item \emph{The sum.} The centres $G$ form a grid of step $h$, so the
+    squares $Q_G$ are the cells of a grid of side $h$: they cover the plane
+    and overlap only along their edges. The pieces $Q_G \cap D(O, r)$
+    therefore cut the disc $D(O, r)$ into parts, and the sum of their areas
+    is $\pi r^2$.
+\end{itemize}
+
+In one dimension,
 the same happens
 to a segment of length
 $2r = \cnum{twoRh}\,h$ on a row of points $h$ apart: it contains
@@ -728,7 +757,6 @@ Figure~\ref{fig:lens}.
   \]
 \end{proof}
 
-
 For the default mower, the blades have the radius $r =
 \SI{\cnum{mr}}{\metre}$ and their centres are $c = \SI{\cnum{mc}}{\metre}$
 apart, so $c/(2r) = \cnum{lratio}$, $2r^2 =
@@ -760,7 +788,6 @@ cells at once (between
 the grid, depending on its position, and from about \cnum{deckothermin} to
 \cnum{deckothermax} at other headings).
 
-
 \begin{theorem}{Error of the raster area}{rastererror}
   Let $A$ be the area of $\Omega$, and let its boundary (border and holes,
   Proposition~\ref{prop:mlawnboundary}) be made of $n$ segments of total length
@@ -772,30 +799,48 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 \end{theorem}
 
 \begin{proof}
-  Write the error as a sum over the cells $Q$:
+  The error comes only from the cells that meet the boundary; the proof bounds
+  their total area.
+
+  \emph{Step 1: a sum over the cells.} The raster area is $h^2$ times the
+  number of cells whose centre is in $\Omega$, and $A$ is the sum of the areas
+  of the pieces $Q \cap \Omega$ over all the cells $Q$. Hence
   \[
-    A_{\mathrm{raster}} - A
-    = \sum_Q \Bigl(h^2\,\mathbf 1[\text{centre of } Q \in \Omega]
-      - \operatorname{area}(Q \cap \Omega)\Bigr).
+    A_{\mathrm{raster}} - A = \sum_Q e_Q , \qquad
+    e_Q = h^2\,\mathbf 1[\text{centre of } Q \in \Omega] -
+    \operatorname{area}(Q \cap \Omega) ,
   \]
-  The boundary of $\Omega$ is made of the border and of the edges of the holes
-  (Proposition~\ref{prop:mlawnboundary}). A cell that does not meet it is
-  entirely inside or entirely outside $\Omega$, since it is convex, hence
-  connected (Proposition~\ref{prop:mmissboundary} and
-  Theorem~\ref{thm:mconnected}~(iv)), so its centre is classified
-  correctly and its term is $0$. A cell that meets the boundary has a term
-  between $-h^2$ and $h^2$. Hence $|A_{\mathrm{raster}} - A|$ is at most $h^2$
-  times the number of cells that meet the boundary, that is, at most the
-  total area of these cells.
+  where $\mathbf 1[\,\cdot\,]$ is $1$ if the condition holds and $0$ if not.
 
-  Each of these cells contains a point of the boundary, and its diameter is
-  $\sqrt2\,h$, so all its points are within distance $\varepsilon =
-  \sqrt2\,h$ of the boundary. The cells overlap only along their edges, which
-  have no area, so their total area is at most the area of the set
-  $T_\varepsilon$ of points within distance $\varepsilon$ of the boundary,
-  which contains them (Proposition~\ref{prop:marea}).
+  \emph{Step 2: the cells that do not meet the boundary.} Let $Q$ be such a
+  cell. It is convex, hence connected (Theorem~\ref{thm:mconnected}~(iv)), and
+  contains no point of $\partial\Omega$; therefore, by
+  Proposition~\ref{prop:mmissboundary}, $Q$ is entirely in $\Omega$ or
+  entirely outside $\Omega$. In the first case, its centre is in $\Omega$ and
+  $e_Q = h^2 - h^2 = 0$; in the second case, $e_Q = 0 - 0 = 0$.
 
-  Number the segments of the boundary $1, \dots, n$, the border and all the
+  \emph{Step 3: the cells that meet the boundary.} Both terms of $e_Q$ are
+  between $0$ and $h^2$, so $|e_Q| \le h^2$, the area of the cell. By Steps~1
+  and~2, $|A_{\mathrm{raster}} - A|$ is at most the total area of the cells
+  that meet the boundary.
+
+  \emph{Step 4: these cells lie in a thin band.} Let $Q$ meet the boundary at
+  a point $Y$. Two points of $Q$ are at most a diagonal apart, so every point
+  of $Q$ is at a distance at most $\varepsilon = \sqrt2\,h$ from $Y$. Hence
+  $Q$ lies in the set $T_\varepsilon$ of the points within distance
+  $\varepsilon$ of the boundary. The cells overlap only along their edges,
+  which have no area, so their total area is the area of their union, which
+  is at most $\operatorname{area}(T_\varepsilon)$
+  (Proposition~\ref{prop:marea}). So far,
+  \[
+    \bigl|A_{\mathrm{raster}} - A\bigr| \le
+    \operatorname{area}(T_\varepsilon) .
+  \]
+
+  \emph{Step 5: the area of the band.} The boundary of $\Omega$ is made of
+  the border and of the edges of the holes
+  (Proposition~\ref{prop:mlawnboundary}). Number the segments of the boundary
+  $1, \dots, n$, the border and all the
   holes together, as in the statement (for the garden of
   Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
   let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +

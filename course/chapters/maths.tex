@@ -275,30 +275,37 @@ inequalities}{mtriangle}
 \end{proposition}
 
 \begin{proof}
-  If no $s \in \mathcal T$ had $s < \inf \mathcal T + \varepsilon$, then
-  $\inf \mathcal T + \varepsilon$ would be a lower bound of $\mathcal T$,
-  larger than $\inf \mathcal T$, against Definition~\ref{def:minf}~(b).
-  Let $m = \inf \mathcal T$. For every $\varepsilon > 0$, the first part
-  gives $s \in \mathcal T$ with $s < m + \varepsilon$, and $s \ge m$ since
-  $m$ is a lower bound of $\mathcal T$; so $\operatorname{dist}(m, \mathcal
-  T) \le |s - m| < \varepsilon$. A non-negative number below every
-  $\varepsilon > 0$ is $0$; hence $\operatorname{dist}(m, \mathcal T) = 0$.
+  \emph{A number of $\mathcal T$ below $\inf \mathcal T + \varepsilon$.} Suppose
+  that no $s \in \mathcal T$ has $s < \inf \mathcal T + \varepsilon$. Then
+  every $s \in \mathcal T$ has $s \ge \inf \mathcal T + \varepsilon$, so $\inf
+  \mathcal T + \varepsilon$ is a lower bound of $\mathcal T$. This lower bound
+  is larger than $\inf \mathcal T$, against Definition~\ref{def:minf}~(b).
 
+  \emph{The infimum is at the distance $0$ from $\mathcal T$.} Let $m = \inf
+  \mathcal T$ and $\varepsilon > 0$. By the first part, some $s \in \mathcal T$
+  has $s < m + \varepsilon$. Also $s \ge m$, since $m$ is a lower bound of
+  $\mathcal T$. So $0 \le s - m < \varepsilon$, and $0 \le
+  \operatorname{dist}(m,
+  \mathcal T) \le |s - m| < \varepsilon$. This holds for every $\varepsilon >
+  0$, and a non-negative number below every $\varepsilon > 0$ is $0$; hence
+  $\operatorname{dist}(m, \mathcal T) = 0$.
 
-  If $\operatorname{dist}(Y, \mathcal A) = 0$ and $\rho > 0$, the first
-  part, with $\varepsilon = \rho$, gives $Z \in \mathcal A$ with $|Y - Z| <
-  \rho$, that is $Z \in B(Y, \rho)$. Conversely, if every disc $B(Y, \rho)$
-  contains a point $Z$ of $\mathcal A$, then $\operatorname{dist}(Y,
-  \mathcal A) \le |Y - Z| < \rho$ by Definition~\ref{def:minf}~(a), for
-  every $\rho > 0$, so $\operatorname{dist}(Y, \mathcal A) \le 0$; and $0
-  \le \operatorname{dist}(Y, \mathcal A)$ by~(b), since $0$ is a lower
-  bound.
+  \emph{Distance $0$ and discs.} Suppose that $\operatorname{dist}(Y, \mathcal
+  A) = 0$, and let $\rho > 0$. Apply the first part to the set of the distances
+  $|Y - Z|$, $Z \in \mathcal A$, whose infimum is $0$, with $\varepsilon =
+  \rho$: some $Z \in \mathcal A$ has $|Y - Z| < \rho$, that is, $Z \in B(Y,
+  \rho)$. Conversely, suppose that every disc $B(Y, \rho)$ contains a point $Z$
+  of $\mathcal A$. Then $\operatorname{dist}(Y, \mathcal A) \le |Y - Z| <
+  \rho$ by Definition~\ref{def:minf}~(a). This holds for every $\rho > 0$, and
+  $\operatorname{dist}(Y, \mathcal A) \ge 0$; so $\operatorname{dist}(Y,
+  \mathcal A) = 0$.
 
-  For the last claim, $\operatorname{dist}(Y, \mathcal B) \le |Y - Z|$ for
-  every $Z \in \mathcal B$ by (a), so in particular for every $Z \in
-  \mathcal A$: $\operatorname{dist}(Y, \mathcal B)$ is a lower bound of the
-  distances from $Y$ to the points of $\mathcal A$, and by (b) it is at most
-  $\operatorname{dist}(Y, \mathcal A)$.
+  \emph{A larger set is not farther.} Let $\mathcal A \subset \mathcal B$, and
+  let $Z \in \mathcal A$. Then $Z \in \mathcal B$, so $\operatorname{dist}(Y,
+  \mathcal B) \le |Y - Z|$ by Definition~\ref{def:minf}~(a). So
+  $\operatorname{dist}(Y, \mathcal B)$ is a lower bound of the distances from
+  $Y$ to the points of $\mathcal A$; hence, by Definition~\ref{def:minf}~(b),
+  $\operatorname{dist}(Y, \mathcal B) \le \operatorname{dist}(Y, \mathcal A)$.
 \end{proof}
 
 \section{Boundary, open and closed sets}
@@ -327,8 +334,8 @@ The definition is symmetric in $\mathcal A$ and its complement, so
 $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 
 \begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+  \begin{minipage}[c]{0.46\textwidth}
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
     \coordinate (A1) at (0,0);
     \coordinate (A2) at (3,-0.2);
     \coordinate (A3) at (3.4,1.6);
@@ -358,6 +365,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
     \node[violet, font=\footnotesize, above=1pt, fill=white, inner sep=1pt]
       at ($(Y3)!0.5!(Z3)$) {$\operatorname{dist}$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
   \caption{A set $\mathcal A$ (green, with its edges). $Y_1$ is an interior
     point: a disc about it (dashed) lies in $\mathcal A$. $Y_2$ is a
     boundary point: every disc about it meets $\mathcal A$ and its
@@ -366,6 +375,7 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
     the open disc of that radius about $Y_3$ (dashed) does not meet
     $\mathcal A$.}
   \label{fig:mboundary}
+  \end{minipage}
 \end{figure}
 
 \begin{proposition}[unbreakable]{Discs and the boundary}{mdiscs}
@@ -386,29 +396,51 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 \end{proposition}
 
 \begin{proof}
-  (i) This is Definition~\ref{def:mboundary} with
-  Proposition~\ref{prop:mapprox} applied to $\mathcal A$ and to its
-  complement.
+  If $\mathcal A$ is empty or the whole plane, $\mathcal A$ has no boundary
+  point, and (i) to (iv) are immediate. Suppose that $\mathcal A$ is neither.
 
-  (ii) If $Y \in \mathcal A^\circ$, then $Y \in \mathcal A$ and $Y \notin
-  \partial\mathcal A$, so by (i) some disc $B(Y, \rho)$ misses $\mathcal A$
-  or misses its complement. It contains $Y$, a point of $\mathcal A$, so it
-  misses the complement: it lies in $\mathcal A$. Conversely, if $B(Y,
-  \rho) \subset \mathcal A$, then $Y \in \mathcal A$, and this disc does not
-  meet the complement, so $Y \notin \partial\mathcal A$ by (i): $Y \in
-  \mathcal A^\circ$. The second sentence follows, since $\mathcal A$ is
-  open exactly when $\mathcal A = \mathcal A^\circ$.
+  (i) By Definition~\ref{def:mboundary}, $Y \in \partial\mathcal A$ if and only
+  if $\operatorname{dist}(Y, \mathcal A) = 0$ and $\operatorname{dist}(Y, \R^2
+  \setminus \mathcal A) = 0$. By Proposition~\ref{prop:mapprox}, the first
+  equality says that every open disc of centre $Y$ meets $\mathcal A$, and the
+  second that every such disc meets the complement.
 
-  (iii) Since $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$,
-  the inclusion $\partial\mathcal A \subset \mathcal A$ says that no point of
-  $\partial(\R^2 \setminus \mathcal A)$ is in $\R^2 \setminus \mathcal A$.
+  (ii) \emph{From an interior point to a disc.} Let $Y \in \mathcal A^\circ$,
+  that is, $Y \in \mathcal A$ and $Y \notin \partial\mathcal A$. By (i), some
+  disc $B(Y, \rho)$ does not meet both $\mathcal A$ and its complement. This
+  disc meets $\mathcal A$, since $Y$ is in both; so it does not meet the
+  complement, that is, $B(Y, \rho) \subset \mathcal A$.
 
-  (iv) Since $\partial\mathcal A \subset \mathcal A$ and $Y \notin \mathcal
-  A$, $Y \notin \partial\mathcal A$. But $\operatorname{dist}(Y, \R^2
-  \setminus \mathcal A) = 0$, since $Y$ itself is in the complement; so
-  $\operatorname{dist}(Y, \mathcal A) \ne 0$, that is $\rho > 0$. For $Z \in
-  \mathcal A$, $|Y - Z| \ge \rho$ by Definition~\ref{def:minf}~(a), so $Z
-  \notin B(Y, \rho)$.
+  \emph{From a disc to an interior point.} Let $B(Y, \rho) \subset \mathcal A$.
+  Then $Y \in \mathcal A$, and the disc $B(Y, \rho)$ does not meet the
+  complement; hence, by (i), $Y \notin \partial\mathcal A$. So $Y \in \mathcal
+  A^\circ$.
+
+  \emph{Open sets.} By Definition~\ref{def:mboundary}, $\mathcal A$ is open
+  when no point of $\mathcal A$ is a boundary point, that is, when every point
+  of $\mathcal A$ is an interior point. By the two parts above, this means that
+  every point of $\mathcal A$ is the centre of an open disc contained in
+  $\mathcal A$.
+
+  (iii) Write $\mathcal A_{\mathrm c} = \R^2 \setminus \mathcal A$ for the
+  complement, so
+  that $\partial\mathcal A_{\mathrm c} = \partial\mathcal A$. The set $\mathcal
+  A$ is
+  closed when every point of $\partial\mathcal A$ is in $\mathcal A$. This is
+  the same as saying that no point of $\partial\mathcal A$ is in $\mathcal
+  A_{\mathrm c}$,
+  that is, $\mathcal A_{\mathrm c} \cap \partial\mathcal A_{\mathrm c} =
+  \emptyset$: $\mathcal A_{\mathrm c}$ is
+  open.
+
+  (iv) Let $\mathcal A$ be closed and $Y \notin \mathcal A$. Since
+  $\partial\mathcal A \subset \mathcal A$, $Y \notin \partial\mathcal A$; so
+  the two distances of Definition~\ref{def:mboundary} are not both $0$. The
+  point $Y$ is in the complement, so $\operatorname{dist}(Y, \R^2 \setminus
+  \mathcal A) = 0$. Therefore the other one is not $0$: $\rho =
+  \operatorname{dist}(Y, \mathcal A) > 0$. Finally, every $Z \in \mathcal A$
+  has $|Y - Z| \ge \rho$ by Definition~\ref{def:minf}~(a), so $Z \notin B(Y,
+  \rho)$: the disc $B(Y, \rho)$ does not meet $\mathcal A$.
 \end{proof}
 
 Definition~\ref{def:mnorm} calls $B(Y_0, \rho)$ \emph{open} and $\bar
@@ -459,7 +491,6 @@ space.)
   point of $B(Y_0, \rho)$ is thus the centre of an open disc contained in
   $B(Y_0, \rho)$; therefore, by Proposition~\ref{prop:mdiscs}~(ii),
   $B(Y_0, \rho)$ is open.
-
 
   \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
   and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
@@ -709,31 +740,42 @@ space.)
   its finitely many edges. These edges are segments, which are closed, as
   just shown; hence, by (ii), the closed polygonal line is closed.
 
-  (iv) If $\mathcal A$ is empty or the whole plane, $\overline{\mathcal A}
-  = \mathcal A$ is closed (Definition~\ref{def:mboundary}). Otherwise, let
-  $Y \notin \overline{\mathcal A}$. Then $Y \notin \mathcal A$, so
-  $\operatorname{dist}(Y, \R^2 \setminus \mathcal A) = 0$; and $Y \notin
-  \partial\mathcal A$, so $\rho = \operatorname{dist}(Y, \mathcal A) > 0$.
-  Let $Z \in B(Y, \rho)$ and $\rho_Z = \rho - |Z - Y| > 0$; the picture is
-  that of Figure~\ref{fig:mopendisc}~(a), with $Y$ and $Z$ in place of $Y_0$
-  and $Y$. For every $X \in \mathcal A$, by the triangle inequality and
-  Definition~\ref{def:minf}~(a),
+  (iv) If $\mathcal A$ is empty or the whole plane, $\overline{\mathcal A} =
+  \mathcal A$ is closed (Definition~\ref{def:mboundary}). Otherwise, we show
+  that the complement of $\overline{\mathcal A}$ is open, by finding a disc
+  about each of its points that does not meet $\overline{\mathcal A}$. The
+  picture is that of Figure~\ref{fig:mopendisc}~(a), with $Y$ and $Z$ in place
+  of $Y_0$ and $Y$.
+
+  \emph{A point outside $\overline{\mathcal A}$ is at a positive distance from
+  $\mathcal A$.} Let $Y \notin \overline{\mathcal A} = \mathcal A \cup
+  \partial\mathcal A$. Since $Y \notin \mathcal A$, $\operatorname{dist}(Y,
+  \R^2 \setminus \mathcal A) = 0$. Since $Y \notin \partial\mathcal A$, the
+  other distance is not $0$: $\rho = \operatorname{dist}(Y, \mathcal A) > 0$.
+
+  \emph{So is every point of $B(Y, \rho)$.} Let $Z \in B(Y, \rho)$ and $\rho_Z =
+  \rho - |Z - Y| > 0$. For every $X \in \mathcal A$, by the triangle inequality
+  and Definition~\ref{def:minf}~(a),
   \[
-    |X - Z| \ge |X - Y| - |Z - Y| \ge \rho - |Z - Y| = \rho_Z ,
+    |X - Z| \ge |X - Y| - |Z - Y| \ge \rho - |Z - Y| = \rho_Z .
   \]
-  so $\rho_Z$ is a lower bound of the distances from $Z$ to the points of
-  $\mathcal A$, and $\operatorname{dist}(Z, \mathcal A) \ge \rho_Z > 0$ by
-  Definition~\ref{def:minf}~(b). Hence $Z \notin \mathcal A$ and $Z \notin
-  \partial\mathcal A$: $Z \notin \overline{\mathcal A}$. So $B(Y, \rho)$
-  lies in $\R^2 \setminus \overline{\mathcal A}$. Every point of $\R^2
-  \setminus \overline{\mathcal A}$ is thus the centre of an open disc
-  contained in $\R^2 \setminus \overline{\mathcal A}$; therefore, by
-  Proposition~\ref{prop:mdiscs}~(ii), $\R^2 \setminus \overline{\mathcal
-  A}$ is open, and, by Proposition~\ref{prop:mdiscs}~(iii),
-  $\overline{\mathcal A}$ is closed. For a simple polygon $P$, the
-  line $\partial P$ is the boundary of $P$ (Definition~\ref{def:polygon}),
-  so $\overline P = P \cup \partial P$ is the closure of $P$. It follows,
-  by the first part of (iv), that $\overline P$ is closed.
+  So $\rho_Z$ is a lower bound of the distances from $Z$ to the points of
+  $\mathcal A$; hence, by Definition~\ref{def:minf}~(b),
+  $\operatorname{dist}(Z, \mathcal A) \ge \rho_Z > 0$. The points of $\mathcal
+  A$ and of $\partial\mathcal A$ are at the distance $0$ from $\mathcal A$, so
+  $Z \notin \overline{\mathcal A}$.
+
+  \emph{Conclusion.} The disc $B(Y, \rho)$ lies in $\R^2 \setminus
+  \overline{\mathcal A}$. Every point of $\R^2 \setminus \overline{\mathcal A}$
+  is thus the centre of an open disc contained in this set; therefore, by
+  Proposition~\ref{prop:mdiscs}~(ii), $\R^2 \setminus \overline{\mathcal A}$ is
+  open, and, by Proposition~\ref{prop:mdiscs}~(iii), $\overline{\mathcal A}$ is
+  closed.
+
+  \emph{The closure of a simple polygon $P$.} The line $\partial P$ is the
+  boundary of $P$ (Definition~\ref{def:polygon}), so $\overline P = P \cup
+  \partial P$ is the closure of $P$. It follows, by what precedes, that
+  $\overline P$ is closed.
 \end{proof}
 
 \section{Convex sets and convex functions}

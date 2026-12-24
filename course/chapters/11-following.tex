@@ -125,122 +125,193 @@ travel; Figure~\ref{fig:errors}).
     \frac{de_\theta}{ds} = \kappa - \kappa_{\mathrm{ref}}\,
       \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
   \]
-  so that, to first order in the errors, $d\tau/ds \approx 1$ (the
-  distance driven and the distance along the path agree), $de_y/ds
-  \approx e_\theta$ and $de_\theta/ds \approx \kappa - \kappa_{\mathrm{ref}}$.
+  and, to first order in the errors,
+  \[
+    \frac{de_y}{ds} \approx e_\theta, \qquad
+    \frac{d\tau}{ds} \approx 1 + \kappa_{\mathrm{ref}}\,e_y, \qquad
+    \frac{de_\theta}{ds} \approx \kappa - \kappa_{\mathrm{ref}} -
+      \kappa_{\mathrm{ref}}^2\,e_y .
+  \]
 \end{proposition}
 
 \begin{proof}
-  Write $Q(\tau)$ for the point of the path at the distance $\tau$
-  along it, $\bm t(\tau)$ for its unit tangent and $\bn(\tau) =
-  J\bm t(\tau)$ for its unit normal to the left ($J$ the rotation by $+90°$
-  of Theorem~\ref{thm:bicycle}). At the closest point
-  the vector $P - Q$ is perpendicular to the path, so $P = Q(\tau) +
-  e_y\,\bn(\tau)$. This closest point is followed along the path as $P$ moves
-  (the code
-  searches it forward, near the previous one), and it depends smoothly on
-  $P$. Indeed, for a point $P$ and a distance $\tilde\tau$ along the path,
-  let $g(P, \tilde\tau) = \frac12|P - Q(\tilde\tau)|^2$. Since $dQ/d\tilde\tau
-  = \bm t(\tilde\tau)$ (below), its partial derivative in $\tilde\tau$ is
+  The idea is to write $P$ from the closest point of the path, and to
+  differentiate this expression as the mower drives.
+
+  \emph{Step 1: notation.} Let $Q(\tau)$ be the point of the path at the
+  distance $\tau$ along the path, $\bm t(\tau)$ the unit tangent there, and
+  $\bn(\tau) = J\bm t(\tau)$ the unit normal to the left, where $J$ is the
+  rotation by $+90°$ (Theorem~\ref{thm:bicycle}). Then
   \[
-    \Psi(P, \tilde\tau) = \frac{\partial g}{\partial\tilde\tau}
-    = -\bigl(P - Q(\tilde\tau)\bigr)\cdot\bm t(\tilde\tau) ,
+    \frac{dQ}{d\tau} = \bm t, \qquad
+    \frac{d\bm t}{d\tau} = \kappa_{\mathrm{ref}}\,\bn, \qquad
+    \frac{d\bn}{d\tau} = J\,\frac{d\bm t}{d\tau} =
+      \kappa_{\mathrm{ref}}\,J\bn = -\kappa_{\mathrm{ref}}\,\bm t .
   \]
-  which vanishes at $\tilde\tau = \tau$, and, with $d\bm t/d\tilde\tau =
-  \kappa_{\mathrm{ref}}\,\bn$ (below) and $P - Q(\tau) = e_y\,\bn(\tau)$,
+  The second formula says that the tangent turns to the left at the rate
+  $\kappa_{\mathrm{ref}}$; the third uses $J\bn = J^2\bm t = -\bm t$.
+
+  \emph{Step 2: $P$ from the closest point.} At the closest point $Q(\tau)$,
+  the vector from $Q(\tau)$ to $P$ is perpendicular to the path, and its
+  length, counted positive to the left, is $e_y$. So
+  \begin{equation*}
+    P = Q(\tau) + e_y\,\bn(\tau) . \tag{$*$}
+  \end{equation*}
+
+  \emph{Step 3: $\tau$ and $e_y$ can be differentiated.} When $P$ moves, the
+  closest point moves along the path. We check that $\tau$ depends smoothly on
+  $P$. For a distance $\tilde\tau$ along the path, half the squared distance
+  $\frac12|P - Q(\tilde\tau)|^2$ has the derivative in $\tilde\tau$
+  \[
+    \Psi(P, \tilde\tau) = -\bigl(P - Q(\tilde\tau)\bigr) \cdot \bm
+    t(\tilde\tau) ,
+  \]
+  and the closest point is where this derivative vanishes: $\Psi(P, \tau) =
+  0$. The derivative of $\Psi$ in $\tilde\tau$, at $\tilde\tau = \tau$, is
   \[
     \frac{\partial\Psi}{\partial\tilde\tau}(P, \tau)
-    = \bm t\cdot\bm t - (P - Q)\cdot\frac{d\bm t}{d\tilde\tau}
-    = 1 - e_y\,\bn\cdot\kappa_{\mathrm{ref}}\,\bn
-    = 1 - \kappa_{\mathrm{ref}}\,e_y > 0,
+    = \bm t \cdot \bm t - (P - Q) \cdot \frac{d\bm t}{d\tau}
+    = 1 - e_y\,\bn \cdot \kappa_{\mathrm{ref}}\,\bn
+    = 1 - \kappa_{\mathrm{ref}}\,e_y ,
   \]
-  since $|e_y| < 1/|\kappa_{\mathrm{ref}}|$. So $\tau$ is a non-degenerate
-  local minimum of $g(P, \cdot)$, and, where the curvature of the path is
-  continuous (so that $\Psi$ has continuous partial derivatives), the
-  implicit function theorem (Theorem~\ref{thm:mimplicit}, applied to
-  $\Psi(P, \tilde\tau) = 0$) makes $\tau$ a continuously differentiable
-  function of $P$ near the current one. Along the
-  path, $dQ/d\tau = \bm t$, and the tangent turns to the left at the rate
-  $\kappa_{\mathrm{ref}}$: $d\bm t/d\tau = \kappa_{\mathrm{ref}}\,\bn$. Hence
-  $d\bn/d\tau = J\,d\bm t/d\tau = \kappa_{\mathrm{ref}}\,J\bn =
-  -\kappa_{\mathrm{ref}}\,\bm t$, since $J\bn = J^2\bm t = -\bm t$.
-  Differentiating in the distance $s$ that
-  $P$ drives, whose derivative $dP/ds$ is the unit vector $\bu$ of the
-  heading, the chain rule applied to $P = Q(\tau) + e_y\,\bn(\tau)$ gives
+  which is positive since $|\kappa_{\mathrm{ref}}\,e_y| < 1$. Where the
+  curvature of the path is continuous, $\Psi$ has continuous partial
+  derivatives; hence, by the implicit function theorem
+  (Theorem~\ref{thm:mimplicit}), $\tau$ is a continuously differentiable
+  function of $P$. So is $e_y = (P - Q(\tau)) \cdot \bn(\tau)$, by~$(*)$.
+
+  \emph{Step 4: differentiate $(*)$ in the distance $s$ driven.} The
+  derivative $dP/ds$ is the unit vector $\bu$ of the heading. By the chain
+  rule and Step~1,
   \[
     \bu = \frac{d\tau}{ds}\,\bm t + \frac{de_y}{ds}\,\bn
       - e_y\,\kappa_{\mathrm{ref}}\,\frac{d\tau}{ds}\,\bm t
     = \frac{d\tau}{ds}\bigl(1 - \kappa_{\mathrm{ref}}\,e_y\bigr)\,\bm t
       + \frac{de_y}{ds}\,\bn .
   \]
-  The heading makes the angle $e_\theta$ with $\bm t$, so $\bu \cdot \bm t =
-  \cos e_\theta$ and $\bu \cdot \bn = \sin e_\theta$. Since $\bm t$ and
-  $\bn$ are orthonormal, the component along $\bn$ gives $de_y/ds = \sin
-  e_\theta$, and the component along $\bm t$ gives $(d\tau/ds)(1 -
-  \kappa_{\mathrm{ref}}\,e_y) = \cos e_\theta$; since $|e_y| <
-  1/|\kappa_{\mathrm{ref}}|$, $1 - \kappa_{\mathrm{ref}}\,e_y > 0$, and
-  dividing by it gives the second formula. The heading of the path changes at
-  the rate
-  $\kappa_{\mathrm{ref}}$ per unit of $\tau$ and that of the mower at the
-  rate $\kappa$ per unit of $s$, so $de_\theta/ds = \kappa -
-  \kappa_{\mathrm{ref}}\,d\tau/ds$, which is the
-  third formula. To first order in $e_y$ and
-  $e_\theta$, $\cos e_\theta \approx 1$, $\sin e_\theta \approx e_\theta$
-  and $1 - \kappa_{\mathrm{ref}}\,e_y \approx 1$.
+  The heading makes the angle $e_\theta$ with $\bm t$, so also $\bu = \cos
+  e_\theta\,\bm t + \sin e_\theta\,\bn$. We compare the two components:
+  \begin{itemize}
+    \item along $\bn$: $de_y/ds = \sin e_\theta$, the first formula;
+    \item along $\bm t$: $(d\tau/ds)(1 - \kappa_{\mathrm{ref}}\,e_y) = \cos
+      e_\theta$, and dividing by $1 - \kappa_{\mathrm{ref}}\,e_y > 0$ gives the
+      second.
+  \end{itemize}
+
+  \emph{Step 5: the heading error.} When $s$ grows by $ds$, the heading of the
+  mower turns by $\kappa\,ds$, and that of the path by
+  $\kappa_{\mathrm{ref}}\,d\tau$. The difference is $de_\theta = \kappa\,ds -
+  \kappa_{\mathrm{ref}}\,d\tau$; dividing by $ds$ and using the second formula
+  gives the third.
+
+  \emph{Step 6: small errors.} To first order in $e_y$ and $e_\theta$, $\sin
+  e_\theta \approx e_\theta$, $\cos e_\theta \approx 1$ and $1/(1 -
+  \kappa_{\mathrm{ref}}\,e_y) \approx 1 + \kappa_{\mathrm{ref}}\,e_y$. Hence
+  $d\tau/ds \approx 1 + \kappa_{\mathrm{ref}}\,e_y$ and $de_\theta/ds \approx
+  \kappa - \kappa_{\mathrm{ref}}(1 + \kappa_{\mathrm{ref}}\,e_y)$.
 \end{proof}
 
-\begin{proposition}{A critically damped correction}{feedback}
-  The control
-  \[
-    \kappa = \kappa_{\mathrm{ref}} - \frac{e_y}{\ell_s^2}
-      - \frac{2 \sin e_\theta}{\ell_s}
-  \]
-  gives, for small errors, if the mower drives the commanded curvature
-  (the steering fast enough and not at full lock) from an exact estimate of
-  its pose, $e_y(s) = \bigl(e_{y,0} + (e_{y,0}/\ell_s +
-  e_{\theta,0})\,s\bigr)
-  e^{-s/\ell_s}$, where $e_{y,0} = e_y(0)$ and $e_{\theta,0} = e_\theta(0)$ are
-  the
-  errors at $s = 0$ ($e_{\theta,0}$ is also, to first order, the slope
-  $de_y/ds$ there): the error dies
-  out over a few times the distance $\ell_s$, crossing
-  zero at most once, and not at all when $e_{y,0}$ and $e_{y,0}/\ell_s +
-  e_{\theta,0}$
-  have the same sign or when $e_{y,0}/\ell_s + e_{\theta,0} = 0$ (in particular
-  for a mower that starts parallel to the path).
+The controller asks for a curvature made of three terms:
+\[
+  \kappa = \kappa_{\mathrm{ref}} - \frac{e_y}{\ell_s^2}
+    - \frac{2 \sin e_\theta}{\ell_s} .
+\]
+The first (\emph{feedforward}) steers the curvature of the path before any
+error appears; the two others (\emph{feedback}) correct the lateral error and
+the heading error. The distance $\ell_s$ sets how firmly: a short $\ell_s$
+corrects fast but asks the steering for quick changes that its rate limit
+cannot follow, and amplifies the noise of the estimate; the code uses $\ell_s =
+\SI{1}{\metre}$. The next proposition explains the coefficients $1/\ell_s^2$
+and $2/\ell_s$: with them, the error dies out without oscillating around a
+straight path.
+
+\begin{proposition}[unbreakable]{A critically damped correction}{feedback}
+  Suppose that the mower drives the curvature $\kappa =
+  \kappa_{\mathrm{ref}} - e_y/\ell_s^2 - 2\sin e_\theta/\ell_s$ (the steering
+  is fast
+  enough and not at full lock) from an exact estimate of its pose. Let
+  $e_{y,0}$ and $e_{\theta,0}$ be the errors at $s = 0$, and $e_* =
+  e_{y,0}/\ell_s + e_{\theta,0}$. To first order in the errors:
+  \begin{enumerate}[label=(\roman*)]
+    \item on a straight stretch of the path ($\kappa_{\mathrm{ref}} = 0$),
+      \[
+        e_y(s) = (e_{y,0} + e_*\,s)\, e^{-s/\ell_s} ;
+      \]
+      the error crosses zero at most once, and not at all if $e_{y,0}$ and
+      $e_*$ have the same sign or if $e_* = 0$ (in particular, for a
+      mower that starts parallel to the path);
+    \item on an arc of the path ($\kappa_{\mathrm{ref}} \ne 0$ constant),
+      \[
+        e_y(s) = \Bigl(e_{y,0}\cos(\kappa_{\mathrm{ref}}\,s) +
+        \frac{e_*}{\kappa_{\mathrm{ref}}}
+        \sin(\kappa_{\mathrm{ref}}\,s)\Bigr)\, e^{-s/\ell_s} .
+      \]
+  \end{enumerate}
+  In both cases the error dies out over a few times the distance $\ell_s$.
 \end{proposition}
 
 \begin{proof}
-  By Proposition~\ref{prop:errordyn}, $de_y/ds = \sin e_\theta$ exactly.
-  Differentiating it, $d^2e_y/ds^2 = \cos e_\theta\; de_\theta/ds$. To
-  first order in the errors, $\cos e_\theta \approx 1$ and $de_\theta/ds
-  \approx \kappa - \kappa_{\mathrm{ref}}$, so $d^2e_y/ds^2 \approx \kappa -
-  \kappa_{\mathrm{ref}}$. Substituting the control, in which $\sin e_\theta
-  = de_y/ds$, the linearised error satisfies
-  \[
-    \frac{d^2 e_y}{ds^2} = \kappa - \kappa_{\mathrm{ref}}
-    = -\frac{e_y}{\ell_s^2} - \frac{2}{\ell_s}\frac{de_y}{ds}.
-  \]
-  Let $f(s) = e_y(s)\,e^{s/\ell_s}$. Then
+  \emph{Step 1: an equation for $e_y$ alone.} By
+  Proposition~\ref{prop:errordyn}, $de_y/ds = \sin e_\theta$. Differentiating,
+  $d^2e_y/ds^2 = \cos e_\theta\,(de_\theta/ds)$, which is, to first order,
+  $\kappa - \kappa_{\mathrm{ref}} - \kappa_{\mathrm{ref}}^2\,e_y$. In the
+  control, replace $\sin e_\theta$ by $de_y/ds$: $\kappa -
+  \kappa_{\mathrm{ref}} = -e_y/\ell_s^2 - (2/\ell_s)(de_y/ds)$. Hence
+  \begin{equation*}
+    \frac{d^2 e_y}{ds^2} + \frac{2}{\ell_s}\frac{de_y}{ds} +
+    \frac{e_y}{\ell_s^2} = -\kappa_{\mathrm{ref}}^2\,e_y . \tag{$*$}
+  \end{equation*}
+
+  \emph{Step 2: take the exponential out.} Let $f(s) = e_y(s)\,e^{s/\ell_s}$,
+  that is, $e_y = f\,e^{-s/\ell_s}$. Differentiating twice,
   \[
     f' = \Bigl(\frac{de_y}{ds} + \frac{e_y}{\ell_s}\Bigr) e^{s/\ell_s},
     \qquad
     f'' = \Bigl(\frac{d^2e_y}{ds^2} + \frac{2}{\ell_s}\frac{de_y}{ds} +
-      \frac{e_y}{\ell_s^2}\Bigr) e^{s/\ell_s} = 0
+      \frac{e_y}{\ell_s^2}\Bigr) e^{s/\ell_s} .
   \]
-  by the equation above, so $f$ is linear: $f(s) = f(0) + f'(0)\,s$
-  (Proposition~\ref{prop:mzerosecond}), with
-  $f(0) = e_{y,0}$ and $f'(0) = e_{\theta,0} + e_{y,0}/\ell_s$ (the slope of
-  $e_y$ at
-  $0$ is $\sin e_{\theta,0} \approx
-  e_{\theta,0}$). Multiplying by $e^{-s/\ell_s}$ gives the formula.
-  Since $e^{-s/\ell_s} > 0$, $e_y$ has the sign of $f$. If $f'(0) = 0$, $f$
-  is the constant $e_{y,0}$ and does not vanish (for $e_{y,0} \ne 0$). Otherwise
-  $f$ vanishes only at $s = -e_{y,0}/f'(0)$, which is positive only when
-  $e_{y,0}$
-  and $f'(0)$ have opposite signs: the error crosses zero at most once, and
-  not at all when they have the same sign (Figure~\ref{fig:damped}).
+  The bracket of $f''$ is the left-hand side of $(*)$, so $f'' =
+  -\kappa_{\mathrm{ref}}^2\,e_y\,e^{s/\ell_s} = -\kappa_{\mathrm{ref}}^2\,f$.
+  At $s = 0$, $f(0) = e_{y,0}$, and $f'(0) = e_{\theta,0} + e_{y,0}/\ell_s =
+  e_*$, since the slope of $e_y$ is $\sin e_{\theta,0} \approx
+  e_{\theta,0}$.
+
+  \emph{Step 3: straight stretch.} Here $f'' = 0$; therefore, by
+  Proposition~\ref{prop:mzerosecond}, $f(s) = f(0) + f'(0)\,s = e_{y,0} +
+  e_*\,s$, which gives the formula of~(i). Since $e^{-s/\ell_s} > 0$,
+  $e_y$ has the sign of $f$:
+  \begin{itemize}
+    \item if $e_* = 0$, $f$ is the constant $e_{y,0}$ and does not vanish
+      (for $e_{y,0} \ne 0$);
+    \item if $e_* \ne 0$, $f$ vanishes only at $s = -e_{y,0}/e_*$,
+      which is positive only when $e_{y,0}$ and $e_*$ have opposite signs.
+  \end{itemize}
+  So the error crosses zero at most once, and not at all when $e_{y,0}$ and
+  $e_*$ have the same sign (Figure~\ref{fig:damped}).
+
+  \emph{Step 4: arc.} Let $f_1(s) = e_{y,0}\cos(\kappa_{\mathrm{ref}}\,s) +
+  (e_*/\kappa_{\mathrm{ref}})\sin(\kappa_{\mathrm{ref}}\,s)$. This
+  function satisfies $f_1'' = -\kappa_{\mathrm{ref}}^2\,f_1$, $f_1(0) =
+  e_{y,0}$ and $f_1'(0) = e_*$, like $f$. We show that $f = f_1$. The
+  difference $f_2 = f - f_1$ satisfies $f_2'' = -\kappa_{\mathrm{ref}}^2\,f_2$
+  and $f_2(0) = f_2'(0) = 0$, so
+  \[
+    \bigl(f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}\bigr)' =
+    2f_2'\,f_2'' + 2\kappa_{\mathrm{ref}}^2\,f_2\,f_2' = 2f_2'\,\bigl(f_2'' +
+    \kappa_{\mathrm{ref}}^2\,f_2\bigr) = 0 .
+  \]
+  The sum of squares $f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}$ is
+  therefore constant, equal to its value $0$ at $s = 0$. Hence $f_2 = 0$ and
+  $f = f_1$, which gives the formula of~(ii).
 \end{proof}
+
+On an arc the error can cross zero more than once, but this does not matter in
+practice. Two crossings are $\pi/|\kappa_{\mathrm{ref}}|$ apart, half a turn of
+the circle; the path has curvature at most $\kmax$, so this distance is at
+least $\pi\Rmin$, and over it the factor $e^{-s/\ell_s}$ has made the error
+negligible ($e^{-\pi\Rmin/\ell_s} \approx
+\fpeval{round(exp(-pi*\cnum{flR}), 4)}$ for the default mower, with $\ell_s =
+\SI{1}{\metre}$).
 
 \begin{figure}[H]
   \centering
@@ -265,19 +336,15 @@ travel; Figure~\ref{fig:errors}).
     \node[red!70!black, right] at (3.5,-0.2)
       {$e_{\theta,0} = -2e_{y,0}/\ell_s$: one crossing};
   \end{tikzpicture}
-  \caption{The error under the control of Proposition~\ref{prop:feedback},
-    from \SI{0.3}{\metre} to the left of the path ($\ell_s = 1$), for three
+  \caption{The error on a straight stretch, under the control of
+  Proposition~\ref{prop:feedback}~(i), from \SI{0.3}{\metre} to the left of the
+  path ($\ell_s = 1$), for three
     initial slopes: it crosses zero at most once and dies out within a
     few~$\ell_s$.}
   \label{fig:damped}
 \end{figure}
 
-The term $\kappa_{\mathrm{ref}}$ (\emph{feedforward}) steers the curvature
-of the path before any error appears; the two others (\emph{feedback})
-correct the errors. The distance $\ell_s$ sets how firmly: a short $\ell_s$
-corrects fast but asks the steering for quick changes that its rate limit
-cannot follow, and amplifies the noise of the estimate; the code uses
-$\ell_s = \SI{1}{\metre}$. The same law holds in reverse, with every quantity
+The same law holds in reverse, with every quantity
 counted along the
 direction of travel, as above: Propositions~\ref{prop:errordyn}
 and~\ref{prop:feedback} only concern the path of $P$. Only the steering
@@ -517,44 +584,47 @@ passes; a simple model estimates them.
 \end{figure}
 
 \begin{proof}
-  Measure lateral positions across the passes, and let the two passes be
-  planned at $\varpi$ and $\varpi + \lambda$, with $\lambda = w - o$. Driven
-  with
-  the lateral errors $\xi_1$ and $\xi_2$, they cut the bands
+  \emph{Step 1: when a gap opens.} Measure the lateral positions across the
+  passes. Let the two passes be planned at $\varpi$ and $\varpi + \lambda$,
+  with $\lambda = w - o$, and driven with the lateral errors $\xi_1$ and
+  $\xi_2$. They cut the bands
   \[
     \bigl[\varpi + \xi_1 - \tfrac w2,\ \varpi + \xi_1 + \tfrac w2\bigr]
     \quad\text{and}\quad
-    \bigl[\varpi + \lambda + \xi_2 - \tfrac w2,\ \varpi + \lambda + \xi_2 +
-      \tfrac w2\bigr].
+    \bigl[\varpi + \lambda + \xi_2 - \tfrac w2,\
+      \varpi + \lambda + \xi_2 + \tfrac w2\bigr].
   \]
-  A gap opens between them if and only if the second band starts after the
-  first ends:
+  A gap opens if and only if the second band starts after the first ends:
   \[
     \varpi + \lambda + \xi_2 - \tfrac w2 > \varpi + \xi_1 + \tfrac w2
     \iff \xi_2 - \xi_1 > w - \lambda = o .
   \]
-  If $\xi_1, \xi_2$ are independent and $\mathcal N(0, \sigma_e^2)$, then
-  $\xi_2 -
-  \xi_1 \sim \mathcal N(0, 2\sigma_e^2)$ (Proposition~\ref{prop:mnormal}~(iii),
-  with $a_1 = -1$ and $a_2 = 1$), so $Z = (\xi_2 - \xi_1)/(\sqrt2\, \sigma_e)$
-  is standard normal (Proposition~\ref{prop:mnormal}~(i)) and
+
+  \emph{Step 2: the probability of a gap at one point.} The errors are
+  independent, with the law $\mathcal N(0, \sigma_e^2)$. So $\xi_2 - \xi_1$ has
+  the law $\mathcal N(0, 2\sigma_e^2)$ (Proposition~\ref{prop:mnormal}~(iii),
+  with $a_1 = -1$ and $a_2 = 1$), and $Z = (\xi_2 - \xi_1)/(\sqrt2\,
+  \sigma_e)$ is standard normal (Proposition~\ref{prop:mnormal}~(i)). By the
+  symmetry of the standard normal law (Proposition~\ref{prop:mnormal}~(ii)),
   \[
-    p = \Pr(\xi_2 - \xi_1 > o) = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
-    = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) ,
+    p = \Pr(\xi_2 - \xi_1 > o)
+      = \Pr\Bigl(Z > \frac{o}{\sqrt2\,\sigma_e}\Bigr)
+      = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt2\,\sigma_e}\Bigr) .
   \]
-  by the symmetry of the standard normal distribution
-  (Proposition~\ref{prop:mnormal}~(ii)). This is the probability
-  of a gap at each point along the passes;
-  integrating it along them (the expectation of an integral is the integral of
-  the expectation, Proposition~\ref{prop:mnormal}~(iv)), the expected length of
-  the gaps is $p$
-  times the length of the passes. Since $\Phi_{\mathcal N}$ is increasing
-  (Proposition~\ref{prop:mnormal}~(ii)), $p \le p_{\max} = \Phi_{\mathcal
-  N}(-z)$ if and only if $o/(\sqrt2\,\sigma_e) \ge z$, that is $o \ge
-  \sqrt2\,\sigma_e z$.
+
+  \emph{Step 3: the expected fraction of the length.} The probability of a gap
+  is $p$ at every point along the passes. The expected length of the gaps is
+  the integral of this probability along the passes
+  (Proposition~\ref{prop:mnormal}~(iv)), that is, $p$ times the length of the
+  passes.
+
+  \emph{Step 4: the overlap.} We want $p \le p_{\max} = \Phi_{\mathcal N}(-z)$.
+  Since $\Phi_{\mathcal N}$ is increasing
+  (Proposition~\ref{prop:mnormal}~(ii)), this holds if and only if
+  $-o/(\sqrt2\,\sigma_e) \le -z$, that is, $o \ge \sqrt2\,\sigma_e\,z$.
 \end{proof}
 
-\begin{example}{The overlap the errors need}{overlap}
+\begin{example}[unbreakable]{The overlap the errors need}{overlap}
   The band is cut by the deck, $d$ ahead of the rear axle, so its lateral
   error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes, where
   the gaps of Proposition~\ref{prop:gaps} open, the simulation gives an rms

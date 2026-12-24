@@ -155,32 +155,59 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{proposition}
 
 \begin{proof}
-  For a single cell, the only order mows $i$ in the way $a$ after the
-  transfer from $q_{\mathrm h}$, which gives $T^*(\{i\}, i, a)$. Let $j \notin
-  S$.
-  \begin{itemize}
-    \item ($\ge$) Let $\sigma$ be an order of $S \cup \{j\}$ ending with
-      $(j, b)$, and $\sigma'$ the order of $S$ obtained by removing its last
-      cell. Then $\sigma'$ ends with some $(i, a)$, $i \in S$. Then
-      \[
-        T_{\mathrm{ord}}(\sigma) = T_{\mathrm{ord}}(\sigma') +
-        T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a),
-        \mathrm{entry}(j, b)\bigr) + t(j, b)
-        \ge T^*(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j, b) ,
-      \]
-      which is at least the right-hand side of the recursion. This holds for
-      every such $\sigma$, so it holds for the least cost
-      $T^*(S \cup \{j\}, j, b)$.
-    \item ($\le$) For any $i \in S$ and way $a$, appending $(j, b)$ to an
-      order of $S$ of cost $T^*(S, i, a)$ gives an order of $S \cup \{j\}$
-      ending with $(j, b)$ of cost $T^*(S, i, a) + T_{\mathrm{tr}}(\dots) + t(j,
-      b)$. Hence
-      $T^*(S \cup \{j\}, j, b)$ is at most the minimum of these.
-  \end{itemize}
-  Every order of all the cells ends with some $(i, a)$, so the best one
-  costs $\min_{i,a} T^*(\{1, \dots, n\}, i, a)$. There are $2^n$ sets $S$,
-  $n k$ last steps $(j, b)$, and the minimum runs over $n k$ pairs $(i, a)$,
-  hence $O(2^n n^2 k^2)$ operations.
+  \emph{Step 1: one cell.} The only order of the set $\{i\}$ that ends with $i$
+  mowed in the way $a$ makes the transfer from $q_{\mathrm h}$ to the entry of
+  $(i, a)$, then mows the cell. Its cost is the first formula.
+
+  \emph{Step 2: the cost of adding a cell.} Let $j \notin S$. Take an order
+  $\sigma$ of the cells of $S$ that ends with $(i, a)$, and append $(j, b)$ to
+  $\sigma$. The new order $\sigma^+$ makes one more transfer and mows one more
+  cell, so
+  \[
+    T_{\mathrm{ord}}(\sigma^+) = T_{\mathrm{ord}}(\sigma) +
+    T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a), \mathrm{entry}(j, b)\bigr) +
+    t(j, b) . \tag{$*$}
+  \]
+  Every order of $S \cup \{j\}$ that ends with $(j, b)$ is obtained in this
+  way: $\sigma$ is what is left when the last cell is removed. We compare the
+  two sides of the recursion with $(*)$.
+
+  \emph{Step 3: the left-hand side is at least the right-hand side.} Let
+  $\sigma^+$ be an order of $S \cup \{j\}$ that ends with $(j, b)$ and has the
+  least cost, $T^*(S \cup \{j\}, j, b)$, and let $(i, a)$ be the end of
+  $\sigma$. The order $\sigma$ mows the cells of $S$ and ends with $(i, a)$,
+  so $T_{\mathrm{ord}}(\sigma) \ge T^*(S, i, a)$ by the definition of $T^*$.
+  With $(*)$,
+  \[
+    T^*(S \cup \{j\}, j, b) \ge T^*(S, i, a) +
+    T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a), \mathrm{entry}(j, b)\bigr) +
+    t(j, b) .
+  \]
+  The minimum over all $i$ and $a$ is at most the value for this pair $(i,
+  a)$; hence the left-hand side is at least the right-hand side of the
+  recursion.
+
+  \emph{Step 4: the left-hand side is at most the right-hand side.} Let $i \in
+  S$ and let $a$ be a way. Take for $\sigma$ an order of $S$ that ends with
+  $(i, a)$ and costs $T^*(S, i, a)$. The order $\sigma^+$ mows $S \cup \{j\}$
+  and ends with $(j, b)$, so its cost is at least $T^*(S \cup \{j\}, j, b)$;
+  with $(*)$,
+  \[
+    T^*(S \cup \{j\}, j, b) \le T^*(S, i, a) +
+    T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a), \mathrm{entry}(j, b)\bigr) +
+    t(j, b) .
+  \]
+  This holds for every pair $(i, a)$, so it holds for the pair that gives the
+  minimum.
+
+  \emph{Step 5: the best order.} Every order of all the cells ends with some
+  pair $(i, a)$. Hence the least cost of all is the smallest of the numbers
+  $T^*(\{1, \dots, n\}, i, a)$.
+
+  \emph{Step 6: the number of operations.} There are $2^n$ sets $S$. For each
+  of them there are at most $nk$ pairs $(j, b)$ to append, and for each of
+  these the minimum runs over at most $nk$ pairs $(i, a)$. This makes at most
+  $2^n (nk)^2 = 2^n n^2 k^2$ operations, up to a constant factor.
 \end{proof}
 
 \begin{example}{The garden}{gardendp}
@@ -434,8 +461,6 @@ that join them.
 Figure~\ref{fig:final} shows the plans on the three example lawns, and the
 table below their numbers.
 
-
-
 \begin{center}
 \begin{tabular}{@{}lrrrrrr@{}}
   \toprule
@@ -472,7 +497,6 @@ shows, so for them it is only a reference.
     \code{\cnum{fingardenpattern}} on the garden.}
   \label{fig:final}
 \end{figure}
-
 
 The order of the cells changes little, and the estimates of the transfers
 are its weak point. Against a greedy order that takes each time the cell and

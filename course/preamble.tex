@@ -80,3 +80,8 @@
 \@for\cnum@group:=defaults,ch2-5,ch6,ch7,ch8,ch9,ch10,ch11,ch12\do{%
   \InputIfFileExists{figures/numbers-\cnum@group}{}{}}
 \makeatother
+
+% never leave the title of a description item alone at the bottom of a page
+\makeatletter
+\AddToHook{env/description/begin}{\@clubpenalty=10000 \clubpenalty=10000 }
+\makeatother

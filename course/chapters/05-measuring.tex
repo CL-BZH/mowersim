@@ -302,7 +302,11 @@ the last sample before the stop and the stop itself
 \end{figure}
 
 \begin{proof}
-  \emph{Speed of a blade point.} Let $Q$ be a point of a blade disc, and
+  The first three steps prove~(i): a point of the blade discs moves a little
+  faster than $P$, by a factor that we bound. The last three prove~(ii), with
+  the same factor over half a sampling step.
+
+  \emph{Step 1: speed of a blade point.} Let $Q$ be a point of a blade disc, and
   let the mower drive on an arc of radius $R$ about $C$, with $P$ at the
   speed $|v|$. By Proposition~\ref{prop:icr}, $Q$ moves at the speed
   $|\omega|\,|Q - C|$, and so does $P$: $|v| = |\omega|\,|P - C| =
@@ -311,7 +315,7 @@ the last sample before the stop and the stop itself
     |v_Q| = \frac{|Q - C|}{R}\,|v| .
   \]
 
-  \emph{Bound on $|Q - C|$.} By the triangle inequality
+  \emph{Step 2: bound on $|Q - C|$.} By the triangle inequality
   (Proposition~\ref{prop:mtriangle}),
   $|Q - C| \le |Q - P| + |P - C|$. Here $|P - C| = R$, and
   $|Q - P| \le \rho_{\mathrm{tip}}$ by the definition of
@@ -327,7 +331,8 @@ the last sample before the stop and the stop itself
   segment every point moves like $P$, $|v_Q| = |v|$, which satisfies the
   same bound.
 
-  \emph{Distance moved between two samples} (Figure~\ref{fig:samplestep}).
+  \emph{Step 3: distance moved between two samples}
+  (Figure~\ref{fig:samplestep}).
   Between two samples $P$ drives the distance $\int |v|\,dt \le
   \Delta s$. The distance $Q$ moves is
   at most the length of its path, $\int |v_Q|\,dt$, so at most
@@ -338,48 +343,46 @@ the last sample before the stop and the stop itself
       \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
     = \frac h2 ,
   \]
-  which is the first claim.
+  which is~(i).
 
-  \emph{Nearest sample.} Take a moment $t$ between two samples, at the
-  moments $t_k$ and $t_{k+1}$, and let
+  \emph{Step 4: the nearest sample is at most $\Delta s/2$ away.} Take a moment
+  $t$ between two samples, at the moments $t_k$ and $t_{k+1}$, and let
   \[
     s_- = \int_{t_k}^{t} |v|\,dt, \qquad s_+ = \int_{t}^{t_{k+1}} |v|\,dt
   \]
-  be the distances $P$ drives from $t_k$ to $t$ and from $t$ to
-  $t_{k+1}$. Let $t_*$ be $t_k$ if $s_- \le s_+$ and $t_{k+1}$ otherwise:
-  the sample nearest to $t$ in distance driven. Then $s_- + s_+ \le \Delta
-  s$, so $\min(s_-, s_+) \le \Delta s/2$: $P$ drives at most $\Delta s/2$
-  between $t$ and $t_*$
-  (Figure~\ref{fig:nearestsample}). Between $t$ and $t_*$, a point $Q$ of the
-  blade discs moves at most the
-  length of its path, $\int |v_Q|\,dt$, the integral now running from $t$
-  to $t_*$. The
-  speed bound $|v_Q| \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,|v|$ of
-  the first step holds at every moment, so
+  be the distances $P$ drives from $t_k$ to $t$ and from $t$ to $t_{k+1}$.
+  Let $t_*$ be the sample nearest to $t$ in distance driven: $t_* = t_k$ if
+  $s_- \le s_+$, and $t_* = t_{k+1}$ otherwise. Between $t$ and $t_*$, $P$
+  drives the distance $\min(s_-, s_+)$. The sum $s_- + s_+$ is the distance
+  between the two samples, at most $\Delta s$, and the smaller of two numbers
+  is at most half their sum; hence $\min(s_-, s_+) \le \Delta s/2$
+  (Figure~\ref{fig:nearestsample}).
+
+  \emph{Step 5: a blade point moves at most $h/4$ between $t$ and $t_*$.}
+  This is Step~3 with $\Delta s/2$ in place of $\Delta s$. The speed bound of
+  Step~2 holds at every moment, so, with integrals from $t$ to $t_*$ (taken as
+  positive distances),
   \[
-    \int |v_Q|\,dt
-    \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \int |v|\,dt
+    \int |v_Q|\,dt \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \int |v|\,dt
     \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac{\Delta s}2
     = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac h4\,
-      \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}
-    = \frac h4 ,
+    \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}} = \frac h4 .
   \]
-  since $\int |v|\,dt$ is the distance $P$ drives from $t$ to $t_*$, at most
-  $\Delta s/2$, and $\Delta s/2 = \frac h4
-  \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}}$ by the choice of $\Delta s$.
-  This is the computation of the previous step with $\Delta s/2$ in place
-  of $\Delta s$. In particular the centre $U$ of the blade
-  (Proposition~\ref{prop:blades})
-  is at $U(t)$ at the moment $t$ and at $U(t_*)$ at the sample, with
-  $|U(t_*) - U(t)| \le h/4$. If the blade covers $X$ at the moment $t$, $X$
-  is at most the blade radius $r$ from $U(t)$, so
+
+  \emph{Step 6: the point $X$ at the nearest sample.} Let $X$ be covered at
+  the moment $t$ by the blade of centre $U$ (Proposition~\ref{prop:blades}),
+  so that $|X - U(t)| \le r$. The centre $U$ is a point of the blade disc, so
+  $|U(t) - U(t_*)| \le h/4$ by Step~5. By the triangle inequality,
   \[
     |X - U(t_*)| \le |X - U(t)| + |U(t) - U(t_*)| \le r + \frac h4 .
   \]
-  If $|X - U(t_*)| \le r$, $X$ is inside the blade disc at the sample (a point
-  near the axis of the blade, for instance). Otherwise, its distance to that
-  disc is $|X - U(t_*)| - r \le h/4$. Only a point near the edge of the disc at
-  the moment $t$ can be outside the disc at the sample.
+  Two cases are possible:
+  \begin{itemize}
+    \item $|X - U(t_*)| \le r$: the same blade still covers $X$ at the sample;
+    \item $|X - U(t_*)| > r$: then $X$ is outside the blade disc at the sample,
+      and its distance to the disc is $|X - U(t_*)| - r \le h/4$.
+  \end{itemize}
+  This is~(ii).
 \end{proof}
 
 \begin{figure}[H]
@@ -712,7 +715,10 @@ length of any path that cuts the whole lawn.
   $K$ has covered, up to the moment $t$, while the blades were engaged.
   The blade discs lie in $K$, so everything the blades cut up to the
   moment $t$ lies in $S(t)$. Write $|S(t)|$ for its area. It starts at
-  $0$, and it changes only while the blades are engaged.
+  $0$, and it changes only while the blades are engaged. We bound what $S$
+  gains when the blades are engaged (Step~1) and in a short step of the drive
+  (Step~2), then add these gains over one run of the blades (Step~3) and over
+  the whole trajectory (Step~4).
 
 \begin{figure}[H]
   \centering
@@ -807,13 +813,15 @@ length of any path that cuts the whole lawn.
   \label{fig:sweptproof}
 \end{figure}
 
-  \emph{Each engagement.} When the blades are engaged for the $i$-th time,
+  \emph{Step 1: each engagement.} When the blades are engaged for the $i$-th
+  time,
   at the moment $t$, $S$ gains the points of the lawn in $K(t)$ that it did
   not have yet: by definition, an area $k_i$. It is at most
   $|K(t)| = a_K$, and less if part of $K(t)$ was covered before or is off
   the lawn.
 
-  \emph{Each step with the blades engaged.} Let $P$ drive from the moment
+  \emph{Step 2: a short step with the blades engaged.} Let $P$ drive from the
+  moment
   $t$ to $t + dt$ on a segment of curvature $\kappa$, travelling the
   distance $|ds|$. The points that $S$ gains are those that $K$ covers
   during the step and that are not already in $S(t)$. Since the points of the
@@ -835,40 +843,41 @@ length of any path that cuts the whole lawn.
   \]
   At a cusp the mower stops ($ds = 0$) and $S$ gains nothing.
 
-  \emph{Adding up.} Let the $i$-th run of the blades go from the moment
-  $t_i$ (the engagement) to the moment $t_i'$, and let $\ell^{(i)}$ be
-  the distance $P$ drives during it, so that $\ell^{(1)} + \dots +
-  \ell^{(n)} = \ell_{\mathrm{mow}}$. Cut $[t_i, t_i']$ into steps $t_i =
-  t_{i,0} < t_{i,1} < \dots < t_{i,m} = t_i'$, each within one segment of
-  the trajectory and short enough for the bound above, and let $\Delta
-  s_j$ be the distance driven from $t_{i,j-1}$ to $t_{i,j}$. The bound of each
-  step uses only $K(t_{i,j-1}) \cap \Omega \subset
-  S(t_{i,j-1})$, which holds whatever happened before, so for every $j$
+  \emph{Step 3: one run of the blades.} Let the $i$-th run of the blades go from
+  the moment $t_i$ (the engagement) to the moment $\bar t_i$, and let
+  $\ell^{(i)}$ be the distance that $P$ drives during this run. Cut the run
+  into short steps, at the moments $t_i = t_{i,0} < t_{i,1} < \dots < t_{i,m} =
+  \bar t_i$, each within one segment of the trajectory. Let $\Delta s_j$ be the
+  distance driven from $t_{i,j-1}$ to $t_{i,j}$. By Step~2,
   \[
-    |S(t_{i,j})| - |S(t_{i,j-1})| \le w_{\max}\,\Delta s_j .
+    |S(t_{i,j})| - |S(t_{i,j-1})| \le w_{\max}\,\Delta s_j , \qquad j = 1,
+    \dots, m .
   \]
-  Summing over $j$, the left-hand sides telescope:
+  Add these $m$ inequalities. On the left, each $|S(t_{i,j})|$ with $0 < j < m$
+  appears once with the sign $+$ and once with the sign $-$, so only the first
+  and the last remain; on the right, the $\Delta s_j$ add up to $\ell^{(i)}$:
   \[
-    |S(t_i')| - |S(t_i)| \le w_{\max} \sum_{j=1}^m \Delta s_j = w_{\max}\,
-    \ell^{(i)} .
+    |S(\bar t_i)| - |S(t_i)| \le w_{\max}\,\ell^{(i)} .
   \]
-  Between runs $S$ does not change, and at the engagement $t_i$ it grows
-  by $k_i$, so $|S(t_i)| = |S(t_{i-1}')| + k_i$ (with $|S(t_0')| = 0$).
-  Adding these $n$ jumps and $n$ inequalities, the area at the end
-  $t_{\mathrm{end}}$ of the trajectory satisfies
+
+  \emph{Step 4: all the runs.} Between two runs $S$ does not change, and at the
+  engagement $t_i$ it grows by $k_i$ (Step~1). So, from the end of a run to the
+  end of the next one, $S$ gains at most $k_i + w_{\max}\,\ell^{(i)}$.
+  Starting from $0$, after the $n$ runs, at the end $t_{\mathrm{end}}$ of the
+  trajectory,
   \[
     |S(t_{\mathrm{end}})| \le \sum_{i=1}^{n} \bigl(k_i +
     w_{\max}\,\ell^{(i)}\bigr)
     = \sum_{i=1}^{n} k_i + w_{\max}\,\ell_{\mathrm{mow}}
     \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}} ,
   \]
-  the last step because each $k_i \le a_K$. The area cut lies in
-  $S(t_{\mathrm{end}})$, which gives the first inequality
-  (Proposition~\ref{prop:marea}~(i)). If the whole lawn is cut, $A \le
-  |S(t_{\mathrm{end}})| \le
-  n\,a_K +
-  w_{\max}\,\ell_{\mathrm{mow}}$. Subtracting $n\,a_K$ and dividing by
-  $w_{\max} > 0$ gives the second inequality.
+  since $\ell^{(1)} + \dots + \ell^{(n)} = \ell_{\mathrm{mow}}$ and each $k_i
+  \le a_K$. The points cut lie in $S(t_{\mathrm{end}})$; therefore, by
+  Proposition~\ref{prop:marea}~(i), their area satisfies the first inequality.
+
+  \emph{Step 5: a trajectory that cuts the whole lawn.} Then the area cut is
+  $A$, so $A \le n\,a_K + w_{\max}\,\ell_{\mathrm{mow}}$. Subtracting $n\,a_K$
+  and dividing by $w_{\max} > 0$ gives the second inequality.
 \end{proof}
 
 \begin{example}[unbreakable]{The rectangle}{boundrect}
@@ -903,13 +912,12 @@ default mower $\weff(\kmax) = \SI{\cnum{weff}}{\metre} > w$
 $P$ than a straight line: the band it sweeps is narrower than $w$, but the
 deck is ahead of the rear axle, so the middle of the band is farther from
 $C$ than $P$ is and moves faster, and this wins (Figure~\ref{fig:weff}). So the
-bound cannot use $w$: a
-trajectory that turns at full lock sweeps up to $\weff(\kmax)\,|ds| >
-w\,|ds|$ per step, and $n\,a_K + w\,\ell_{\mathrm{mow}}$ can then be
-smaller than the area it cuts: a long S-shaped path at full lock over
-uncut grass, with one engagement, sweeps nearly $a_K + \weff(\kmax)\,\ell$
-over the length $\ell$, more than $a_K + w\,\ell$ once
-$(\weff(\kmax) - w)\,\ell > a_K$.
+bound cannot use $w$. For example, take a long S-shaped
+path at full lock over uncut grass, of length $\ell$, with the blades engaged
+once. The deck hull sweeps nearly $a_K + \weff(\kmax)\,\ell$, while the bound
+with $w$ would allow only $a_K + w\,\ell$. The difference, about
+$(\weff(\kmax) - w)\,\ell$, grows with $\ell$: for a long enough path, the
+bound with $w$ is false.
 
 A trajectory that drives straight part of the time sweeps only $w$ per
 metre there. The proof gives the sharper bound
@@ -1105,8 +1113,6 @@ measures.
     pass.}
   \label{fig:turnroom}
 \end{figure}
-
-
 
 \begin{figure}[H]
   \centering

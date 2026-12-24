@@ -149,67 +149,85 @@ simplest case is the U-turn at full lock.
 \end{figure}
 
 \begin{proof}
-  Parametrise by the distance $s$ and write $\gamma_{\mathrm r}(s)$, $s \in [0,
-  \ell_c]$, for the ramp: its curvature is $\mu s$, so its heading is
-  $\theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \mu s^2/2$ and
-  $\theta_{\mathrm r}(\ell_c)
-  = \mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
+  We describe the three parts one after the other, and check at the two joins
+  that the position, the heading and the curvature agree.
 
-  \emph{The arc.} At $\gamma_{\mathrm r}(\ell_c) = (x_c, y_c)$ the curvature is
-  $\kmax$, so the arc has its centre $\Rmin$ to the left of the heading:
-  $M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c)$. A point of a left
-  arc of centre $M$ with heading $\theta$ is $M + \Rmin(\sin\theta,
-  -\cos\theta)$. For $\theta = \theta_c$ this is $(x_c, y_c)$, and for
-  $\theta = \pi - \theta_c$ it is $M + \Rmin(\sin\theta_c, \cos\theta_c) =
-  (x_c,\, 2M_y - y_c)$. The arc turns by $\pi - 2\theta_c \ge 0$, on the
-  length $\Rmin(\pi - 2\theta_c)$.
-
-  \emph{The second ramp.} Let $\mathcal R_M(x, y) = (x, 2M_y - y)$ be the
-  reflection in $y = M_y$, and $\gamma_{\mathrm m}(u) = \mathcal
-  R_M\bigl(\gamma_{\mathrm r}(\ell_c
-  - u)\bigr)$, $u \in [0, \ell_c]$. The map $\mathcal R_M$ is affine, with the
-  linear part $(x, y) \mapsto (x,
-  -y)$. The derivative of $u \mapsto \gamma_{\mathrm r}(\ell_c - u)$ is
-  $-\gamma_{\mathrm r}'(\ell_c - u) = \bigl(-\cos\theta_{\mathrm r}(\ell_c -
-  u),\
-  -\sin\theta_{\mathrm r}(\ell_c - u)\bigr)$, so by the chain rule the tangent
-  of
-  $\gamma_{\mathrm m}$ is that vector with its second coordinate negated:
+  \emph{Step 1: the first ramp.} Write $\gamma_{\mathrm r}(s)$, $s \in [0,
+  \ell_c]$, for the ramp, where $s$ is the distance driven. Its curvature is
+  $\mu s$, so its heading is
   \[
-    \gamma_{\mathrm m}'(u) = \bigl(-\cos\theta_{\mathrm r}(\ell_c - u),\
-    \sin\theta_{\mathrm r}(\ell_c -
-    u)\bigr)
-    = \bigl(\cos\theta_{\mathrm m}(u), \sin\theta_{\mathrm m}(u)\bigr)
+    \theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \frac{\mu s^2}{2} .
   \]
-  with $\theta_{\mathrm m}(u) = \pi - \theta_{\mathrm r}(\ell_c - u)$, a unit
-  vector: $u$ is the
-  distance along $\gamma_{\mathrm m}$. Its curvature is $\theta_{\mathrm m}'(u)
-  =
-  \theta_{\mathrm r}'(\ell_c - u) = \mu(\ell_c - u)$, which falls from $\kmax$
-  to $0$.
-  At $u = 0$, $\gamma_{\mathrm m}(0) = \mathcal R_M(x_c, y_c)$ and
-  $\theta_{\mathrm m}(0) = \pi -
-  \theta_c$: the end point and heading of the arc, and the curvature
-  $\kmax$ of the arc, so position, heading and curvature are continuous there.
-  At the start of the arc, the ramp ends at $(x_c, y_c)$ with heading
-  $\theta_c$ and curvature $\mu\ell_c = \kmax$, which are the start point,
-  heading and curvature of the arc.
-  At $u = \ell_c$, $\gamma_{\mathrm m} = \mathcal R_M(0, 0) = (0, 2M_y)$ and
-  $\theta_{\mathrm m} =
-  \pi - 0 = \pi$.
+  At its end $(x_c, y_c)$, the curvature is $\mu\ell_c = \kmax$ and the
+  heading is $\mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
 
-  \emph{Reach and length.} On the arc, $x = M_x + \Rmin\sin\theta$ for
-  $\theta \in [\theta_c, \pi - \theta_c] \ni \pi/2$, largest, $M_x + \Rmin$,
-  at $\theta = \pi/2$. On the first ramp $x' = \cos\theta_{\mathrm r} \ge 0$
-  ($0 \le \theta_{\mathrm r} \le \theta_c \le \pi/2$), so $x \le x_c = M_x +
-  \Rmin\sin\theta_c \le M_x + \Rmin$. The points of $\gamma_{\mathrm m}$ have
-  the same
-  $x$ coordinates as
-  those of the first ramp. The length is $\ell_c + \Rmin(\pi - 2\theta_c) +
-  \ell_c$.
+  \emph{Step 2: the arc.} The arc starts at $(x_c, y_c)$ with the heading
+  $\theta_c$, and its centre is at the distance $\Rmin$ on the left of the
+  heading:
+  \[
+    M = (x_c, y_c) + \Rmin(-\sin\theta_c, \cos\theta_c) .
+  \]
+  At a later moment, when the heading is $\theta$, the point of the arc is
+  $M - \Rmin(-\sin\theta, \cos\theta) = M + \Rmin(\sin\theta, -\cos\theta)$.
+  The arc ends at the heading $\pi - \theta_c$, at the point
+  \[
+    M + \Rmin(\sin\theta_c, \cos\theta_c) = (x_c,\ M_y + \Rmin\cos\theta_c) =
+    (x_c,\ 2M_y - y_c) ,
+  \]
+  since $M_x + \Rmin\sin\theta_c = x_c$ and $\Rmin\cos\theta_c = M_y - y_c$.
+  This is the mirror image of $(x_c, y_c)$ in the line $y = M_y$. The arc
+  turns by $\pi - 2\theta_c \ge 0$, on the length $\Rmin(\pi - 2\theta_c)$.
+
+  \emph{Step 3: the second ramp.} The reflection in the line $y = M_y$ is
+  $\mathcal R_M(x, y) = (x, 2M_y - y)$. The last part of the path is the image
+  of the first ramp, driven from its end to its start:
+  \[
+    \gamma_{\mathrm m}(u) = \mathcal R_M\bigl(\gamma_{\mathrm r}(\ell_c -
+    u)\bigr), \qquad u \in [0, \ell_c] .
+  \]
+  We compute its heading and its curvature.
+  \begin{itemize}
+    \item Driving the ramp backwards reverses its direction: the derivative of
+      $u \mapsto \gamma_{\mathrm r}(\ell_c - u)$ is $\bigl(-\cos\theta_{\mathrm
+      r}(\ell_c - u),\ -\sin\theta_{\mathrm r}(\ell_c - u)\bigr)$.
+    \item The reflection changes the sign of the second coordinate of a
+      direction. So
+      \[
+        \gamma_{\mathrm m}'(u) = \bigl(-\cos\theta_{\mathrm r}(\ell_c - u),\
+        \sin\theta_{\mathrm r}(\ell_c - u)\bigr) =
+        \bigl(\cos\theta_{\mathrm m}(u), \sin\theta_{\mathrm m}(u)\bigr) ,
+        \qquad \theta_{\mathrm m}(u) = \pi - \theta_{\mathrm r}(\ell_c - u) .
+      \]
+      This is a unit vector: $u$ is the distance driven and $\theta_{\mathrm
+      m}$ the heading.
+    \item The curvature is $\theta_{\mathrm m}'(u) = \theta_{\mathrm r}'(\ell_c
+      - u) = \mu(\ell_c - u)$. It falls from $\kmax$ to $0$ at the rate $\mu$.
+  \end{itemize}
+
+  \emph{Step 4: the joins and the end.} At the first join, the ramp and the
+  arc have the same point $(x_c, y_c)$, the same heading $\theta_c$ and the
+  same curvature $\kmax$ (Steps~1 and~2). At the second join, $u = 0$:
+  $\gamma_{\mathrm m}(0) = \mathcal R_M(x_c, y_c) = (x_c, 2M_y - y_c)$ and
+  $\theta_{\mathrm m}(0) = \pi - \theta_c$ are the point and the heading at
+  the end of the arc, and the curvature is $\mu\ell_c = \kmax$ on both sides.
+  So the curvature is continuous along the whole path. The path ends at $u =
+  \ell_c$, at the point $\mathcal R_M(0, 0) = (0, 2M_y)$ with the heading $\pi
+  - \theta_{\mathrm r}(0) = \pi$.
+
+  \emph{Step 5: the reach.} On the arc, $x = M_x + \Rmin\sin\theta \le M_x +
+  \Rmin$, with equality at $\theta = \pi/2$, a heading that the arc goes
+  through since $\theta_c \le \pi/2 \le \pi - \theta_c$. On the first ramp,
+  $0 \le \theta_{\mathrm r} \le \theta_c \le \pi/2$, so $x$ has the derivative
+  $\cos\theta_{\mathrm r} \ge 0$ and is the largest at the end of the ramp:
+  $x \le x_c = M_x + \Rmin\sin\theta_c \le M_x + \Rmin$. The second ramp has
+  the same $x$ coordinates as the first. Hence the largest $x$ of the whole
+  path is $M_x + \Rmin$.
+
+  \emph{Step 6: the length} is that of the three parts, $\ell_c + \Rmin(\pi -
+  2\theta_c) + \ell_c$.
 \end{proof}
 
-\begin{example}{The cost of the ramps}{ccnumbers}
+\begin{example}[unbreakable]{The cost of the ramps}{ccnumbers}
   With $\ell_c = \SI{\cnum{lc}}{\metre}$ and $\mu =
   \SI{\cnum{mu}}{\per\metre\squared}$, numerical integration gives $x_c =
   \cnum{xc}$, $y_c = \cnum{yc}$ and $\theta_c = \cnum{thc}$

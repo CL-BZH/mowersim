@@ -111,20 +111,26 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \end{proposition}
 
 \begin{proof}
-  The first and the last positions are
-  $(\varpi_{\max} - w/2 + o) - (\varpi_{\min} + w/2 - o) = W - w + 2o$ apart.
-  If $N_g$
-  gaps, each at most $\lambda$, cover this distance, then $N_g\lambda \ge W -
-  w + 2o$, so $N_g \ge (W - w + 2o)/\lambda$. The smallest such integer is
-  $N_g = \lceil (W - w + 2o)/\lambda \rceil$, and there is one more pass than
-  gaps. These $N_g$ gaps suffice: placing the passes $\lambda$ apart from the
-  first, the pass number $N_g$ (counting from $0$) would be at or beyond the
-  last position, and moving it back onto $\varpi_{\max} - w/2 + o$ makes the
-  last
-  gap at most
-  $\lambda$. This last gap is positive: by the choice of $N_g$ as the
-  smallest such integer, $(N_g - 1)\lambda < W - w + 2o$, so the pass number
-  $N_g - 1$ is before the last position.
+  Let $D$ be the distance between the first and the last positions:
+  \[
+    D = \Bigl(\varpi_{\max} - \frac w2 + o\Bigr) - \Bigl(\varpi_{\min} + \frac
+    w2 - o\Bigr) = W - w + 2o \ge 0 .
+  \]
+
+  \emph{Step 1: how many gaps are needed.} Two neighbouring passes may be at
+  most $\lambda$ apart. If $N_g$ gaps, each at most $\lambda$, fill the
+  distance $D$, then $N_g\lambda \ge D$, that is, $N_g \ge D/\lambda$. The
+  smallest such whole number is $N_g = \lceil D/\lambda \rceil$. There is one
+  more pass than gaps, so at least $N = 1 + N_g$ passes are needed.
+
+  \emph{Step 2: these passes suffice.} Place the passes number $0, 1, \dots,
+  N_g - 1$ at $\lambda$ from one another, from the first position on, and the
+  last one, number $N_g$, at the last position. All the gaps are $\lambda$,
+  except the last one, which is $D - (N_g - 1)\lambda$. This gap is at most
+  $\lambda$, because $D \le N_g\lambda$. It is positive if $D > 0$: $N_g$ is
+  the smallest whole number with $N_g\lambda \ge D$, so $(N_g - 1)\lambda <
+  D$. (If $D = 0$, the first and the last positions are the same, $N_g = 0$
+  and one pass is enough.)
 \end{proof}
 
 \begin{example}{The interior of the rectangle}{rectinterior}
@@ -191,7 +197,7 @@ the end of the pass, the room that the headland must leave.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/shift}
+  \includegraphics[width=0.84\textwidth]{figures/shift}
   \caption{The end of a pass (start, green arrow: the rear axle) and the
     start of the next one driven the other way (goal, violet arrow), with
     the mower drawn at both poses: the decks are on the same line (green:
@@ -271,30 +277,32 @@ called the \emph{jump}.
 \end{figure}
 
 \begin{proof}
-  Turning left from $(0, 0, 0)$, the rear axle goes round the centre
-  $C_1 = (0, R)$. Arriving at $(2d, \Delta)$ with heading $\pi$ while
-  turning left, it goes round the centre
-  $C_2 = (2d, \Delta) + R(0, -1) = (2d, \Delta - R)$, since the centre is on the
-  left of the heading ($C_1 \ne C_2$, since $d > 0$). On the straight line
-  between the two arcs the heading is constant, $\theta_S$ say, and at the
-  point where the mower leaves an arc driven counter-clockwise, or joins
-  one, the centre of that arc is at the distance $R$ to its left, in the
-  direction $(-\sin\theta_S, \cos\theta_S)$. The two ends of the line are
-  therefore
-  $E_1 = C_1 + R(\sin\theta_S,
-  -\cos\theta_S)$ and $E_2 = C_2 + R(\sin\theta_S, -\cos\theta_S)$, so
+  \emph{Step 1: the two centres.} When the mower turns left at the radius $R$,
+  the centre of the arc is at the distance $R$ on the left of the heading.
+  From $(0, 0, 0)$, the left is the direction $(0, 1)$, so $C_1 = (0, R)$. At
+  $(2d, \Delta)$ with the heading $\pi$, the left is $(0, -1)$, so $C_2 = (2d,
+  \Delta - R)$. Since $d > 0$, $C_1 \ne C_2$.
+
+  \emph{Step 2: the ends of the straight line.} The heading is constant along
+  the line; call it $\theta_S$. Its left is the direction $\bn_S =
+  (-\sin\theta_S, \cos\theta_S)$. The line leaves the first arc at a point
+  $E_1$ and joins the second at a point $E_2$, where the centres are on the
+  left at the distance $R$: $C_1 = E_1 + R\,\bn_S$ and $C_2 = E_2 +
+  R\,\bn_S$. Subtracting,
   \[
     E_2 - E_1 = C_2 - C_1 = (2d, \Delta - 2R) .
   \]
-  The length of the line is thus $|C_2 - C_1| = \sqrt{(2d)^2 + (\Delta -
-  2R)^2}$. The mower drives from $E_1$ to $E_2$ with the heading $\theta_S$,
-  so $(\cos\theta_S, \sin\theta_S)$ is the direction of $E_2 - E_1$:
-  $\theta_S = \operatorname{atan2}(\Delta - 2R, 2d)$, which is in $[0, \pi/2)$
-  since $2d > 0$ and $\Delta - 2R \ge 0$. The first arc turns the heading from
-  $0$ to $\theta_S$, the
-  second from $\theta_S$ to $\pi$: together they turn by $\pi$ and their length
-  is
-  $\pi R$.
+
+  \emph{Step 3: the length of the line} is $|E_2 - E_1| = \sqrt{(2d)^2 +
+  (\Delta - 2R)^2}$.
+
+  \emph{Step 4: the length of the arcs.} The mower drives from $E_1$ to $E_2$,
+  so $\theta_S$ is the direction of $E_2 - E_1$: $\theta_S =
+  \operatorname{atan2}(\Delta - 2R, 2d)$. Since $2d > 0$ and $\Delta - 2R \ge
+  0$, $\theta_S \in [0, \pi/2)$. The first arc turns the heading from $0$ to
+  $\theta_S$ and the second from $\theta_S$ to $\pi$, both to the left. So the
+  arcs turn by $\theta_S$ and $\pi - \theta_S$, by $\pi$ in all, and their
+  total length is $\pi R$.
 \end{proof}
 
 When $\Delta < 2R$, the angle $\theta_S$ is negative and the first arc would
@@ -565,75 +573,109 @@ narrowest is therefore a good choice.
   Write $\bn = \bn(\theta)$, and let $\mathcal H$ be the convex hull of
   the vertices $V_1, \dots, V_n$ of $P$.
 
-  \emph{Step 1: the extreme values over $P$ are reached at vertices.} By
-  Proposition~\ref{prop:mhull}~(i), $\mathcal H$ is the set of the
-  convex combinations of the vertices; hence each edge $[V_i,
-  V_{i+1}]$, made of the convex combinations $(1 - t)V_i + tV_{i+1}$, $t
-  \in [0, 1]$, lies in $\mathcal H$, and $\partial P \subset \mathcal H$. Let
-  $X \in P$ and $\bm e$ a unit vector. Each of the two
-  half-lines $\{X + \tau\bm e : \tau \ge 0\}$ and $\{X - \tau\bm e : \tau
-  \ge 0\}$ is connected (Theorems~\ref{thm:mconnint}
-  and~\ref{thm:mconnected}~(i)),
-  contains $X \in P$ and, $P$ being bounded, points outside $P$; so it
-  meets $\partial P$ (Proposition~\ref{prop:mmissboundary}), at points
-  $X_+$ and $X_-$. Then $X$ lies on the segment $[X_-, X_+]$ between two
-  points of $\mathcal H$, so $X \in \mathcal H$. By
-  Proposition~\ref{prop:mhull}~(ii), $X \cdot \bn \le \max_i V_i
-  \cdot \bn$ for every $X \in P$. Let $V_a$ be a vertex where this maximum
-  is reached. It is on $\partial P$, so for every $\varepsilon > 0$ the
-  disc $B(V_a, \varepsilon)$ contains a point $X$ of $P$
-  (Proposition~\ref{prop:mdiscs}~(i)), and $X \cdot \bn \ge V_a \cdot \bn -
-  |X - V_a| > V_a \cdot \bn - \varepsilon$ by the Cauchy--Schwarz
-  inequality. Hence $\sup_{X \in P} X \cdot \bn = V_a \cdot \bn$, and in the
-  same way $\inf_{X \in P} X \cdot \bn = V_b \cdot \bn$ for a vertex $V_b$
-  where $\min_i V_i \cdot \bn$ is reached.
+  \emph{Step 1: $P$ lies in $\mathcal H$.} First, the edges lie in $\mathcal
+  H$: a point of the edge $[V_i, V_{i+1}]$ is $(1 - t)V_i + tV_{i+1}$ with $t
+  \in [0, 1]$, a convex combination of vertices, and $\mathcal H$ is the set
+  of these combinations (Proposition~\ref{prop:mhull}~(i)). So $\partial P
+  \subset \mathcal H$. Now let $X \in P$, and let $\bm e$ be a unit vector.
+  The half-line $\{X + \tau\bm e : \tau \ge 0\}$ is connected
+  (Theorems~\ref{thm:mconnint} and~\ref{thm:mconnected}~(i)). It contains $X
+  \in P$ and, since $P$ is bounded, points outside $P$; therefore, by
+  Proposition~\ref{prop:mmissboundary}, it contains a point $X_+$ of $\partial
+  P$. The opposite half-line contains a point $X_-$ of $\partial P$ in the
+  same way. The point $X$ lies on the segment $[X_-, X_+]$, whose ends are in
+  the convex set $\mathcal H$; hence $X \in \mathcal H$.
 
-  \emph{Step 2: the holes do not change the width.} Since $\mathcal R
-  \subset P$, the supremum over $\mathcal R$ is at most $V_a \cdot \bn$.
-  The closures of the holes lie in $P$, which does not meet $\partial P$,
-  so $V_a$ is in none of them; their union is closed
-  (Proposition~\ref{prop:mclosed}~(ii)), so $V_a$ is at a distance $\rho >
-  0$ from it (Proposition~\ref{prop:mdiscs}~(iv)). For $0 < \varepsilon <
-  \rho$, the point $X$ of Step~1 is then in no hole, so $X \in \mathcal R$,
-  with $X \cdot \bn > V_a \cdot \bn - \varepsilon$. Hence $\sup_{X \in
-  \mathcal R} X \cdot \bn = V_a \cdot \bn$, and in the same way the
-  infimum is $V_b \cdot \bn$: $W(\theta) = (V_a - V_b) \cdot \bn$.
+  \emph{Step 2: the extreme values over $P$ are those at the vertices.} Let
+  $V_a$ be a vertex where $V_i \cdot \bn$ is the largest. We show that
+  $\sup_{X \in P} X \cdot \bn = V_a \cdot \bn$.
+  \begin{itemize}
+    \item \emph{No point of $P$ gives more.} If $X \in P$, then $X \in
+      \mathcal H$ by Step~1, so $X \cdot \bn \le V_a \cdot \bn$
+      (Proposition~\ref{prop:mhull}~(ii)).
+    \item \emph{Points of $P$ come as close as we like.} Let $\varepsilon >
+      0$. Since $V_a \in \partial P$, the disc $B(V_a, \varepsilon)$ contains
+      a point $X$ of $P$ (Proposition~\ref{prop:mdiscs}~(i)), and by the
+      Cauchy--Schwarz inequality
+      \[
+        X \cdot \bn = V_a \cdot \bn + (X - V_a) \cdot \bn \ge V_a \cdot \bn -
+        |X - V_a| > V_a \cdot \bn - \varepsilon .
+      \]
+  \end{itemize}
+  In the same way, $\inf_{X \in P} X \cdot \bn = V_b \cdot \bn$, where $V_b$ is
+  a vertex where $V_i \cdot \bn$ is the smallest.
 
-  \emph{Step 3: the smallest width.} Over
-  an interval of directions where the same vertex $V_a$ gives the largest
-  value and the same vertex $V_b$ the smallest,
+  \emph{Step 3: the holes do not change the width.} Since $\mathcal R \subset
+  P$, no point of $\mathcal R$ gives more than $V_a \cdot \bn$. We show that
+  points of $\mathcal R$ also come as close as we like. The closures of the
+  holes lie in $P$, and $V_a \in \partial P$ is not in $P$, so $V_a$ is in
+  none of them. Their union is closed (Proposition~\ref{prop:mclosed}~(ii)),
+  so $V_a$ is at a distance $\rho > 0$ from it
+  (Proposition~\ref{prop:mdiscs}~(iv)). For $\varepsilon < \rho$, the point
+  $X$ of Step~2 is at a distance less than $\rho$ from $V_a$, so it is in no
+  closed hole: $X \in \mathcal R$. Hence $\sup_{X \in \mathcal R} X \cdot \bn
+  = V_a \cdot \bn$. The infimum is $V_b \cdot \bn$ for the same reason, and
   \[
-    W(\theta) = (V_a - V_b) \cdot \bn(\theta) = |V_a - V_b| \cos(\theta -
-    \gamma)
+    W(\theta) = V_a \cdot \bn(\theta) - V_b \cdot \bn(\theta) = (V_a - V_b)
+    \cdot \bn(\theta) .
   \]
-  where $\gamma$ is the direction for which $\bn(\gamma)$ points along
-  $V_a - V_b$ (the cosine of the angle between two unit vectors
-  $\bn(\theta)$ and $\bn(\gamma)$ is $\cos(\theta - \gamma)$). This is
-  positive on the interval ($P$ is open and not empty, so $P$ contains a disc
-  $B(Y, r)$; therefore the width of $P$ is at least $2r$ in every
-  direction, and, by Step~2, the width of $\mathcal R$ is that of $P$), so
-  $\theta -
-  \gamma$ stays in $(-\pi/2, \pi/2)$, where the cosine is concave: $W$ is
-  concave on the interval and its smallest value there is at one of its ends
-  (Proposition~\ref{prop:mconvexfn}). The ends are the directions where $V_a$
-  or $V_b$ changes. Where the
-  largest value passes from a vertex $V$ to a vertex $V'$, both give it, so
-  $V \cdot \bn(\theta) = V' \cdot \bn(\theta)$: $\bn(\theta)$ is
-  perpendicular to $V' - V$, and every point $X$ of the hull has $X \cdot
-  \bn(\theta) \le V \cdot
-  \bn(\theta)$, so all the hull lies on one side of the line through $V$
-  and $V'$, along $\bu(\theta)$. Hence $[V, V']$ lies on an edge of the
-  hull, and $\theta$ is the direction of that edge (the same holds for the
-  smallest value). Two vertices $V \ne V'$ tie only where $\bn(\theta)$ is
-  perpendicular to $V' - V$, at two directions in $[0, 2\pi)$, and there
-  are finitely many pairs of vertices. So the vertices giving the largest
-  and the smallest value change only at finitely many directions, which
-  cut $[0, 2\pi)$ into finitely many intervals of the kind above.
-  $W$ is continuous (Proposition~\ref{prop:mcontfns}~(ii)), as the difference
-  between the largest and the smallest of finitely many continuous functions
-  $\theta \mapsto V \cdot
-  \bn(\theta)$, so its smallest value over all directions is reached at an
-  end of one of the intervals.
+  Moreover, $P$ is open and not empty, so it contains a disc of some radius
+  $r_0 > 0$, and $W(\theta) \ge 2r_0 > 0$ for every $\theta$.
+
+  \emph{Step 4: the critical directions are those of the edges of the hull.}
+  Call $\theta$ \emph{critical} if the largest value, or the smallest value,
+  of $V_i \cdot \bn(\theta)$ is reached at two different vertices. Suppose that
+  $V_a \ne V_c$ both give the largest value $M$. Then $V_a$ and $V_c$ are on
+  the line $\mathcal L = \{X : X \cdot \bn(\theta) = M\}$, and the whole hull
+  is on one side of this line, $X \cdot \bn(\theta) \le M$
+  (Proposition~\ref{prop:mhull}~(ii)). So $\mathcal L$ touches the hull along
+  an edge that contains $[V_a, V_c]$. The line $\mathcal L$ is perpendicular
+  to $\bn(\theta)$, so the direction of this edge is $\theta$. The same holds
+  for the smallest value.
+
+  \emph{Step 5: without a critical direction, the vertices do not change.}
+  Take an interval that contains no critical direction. For each $\theta$ in
+  this interval, the largest value is reached at a single vertex. Suppose that
+  this vertex is $V_a$ at one direction and not at
+  another one of the same interval. The function
+  \[
+    f(\theta) = V_a \cdot \bn(\theta) - \max_{i \ne a} V_i \cdot \bn(\theta)
+  \]
+  is continuous (Proposition~\ref{prop:mcontfns}~(ii)), positive at the first
+  direction and negative at the second; therefore, by the intermediate value
+  theorem (Theorem~\ref{thm:mconnected}~(ii)), $f(\theta) = 0$ somewhere
+  between them. There, two vertices give the largest value, and $\theta$ is
+  critical: a contradiction. The same holds for the smallest value.
+
+  \emph{Step 6: there are finitely many critical directions.} At a critical
+  direction, two vertices $V_i \ne V_j$ have $(V_i - V_j) \cdot \bn(\theta) =
+  0$. For one pair, this happens at two opposite directions in $[0, 2\pi)$,
+  and there are finitely many pairs. There is at least one critical direction:
+  otherwise the same vertex $V_a$ would give the largest value for every
+  $\theta$ (Step~5), but at $\theta + \pi$ the vector $\bn$ is reversed, and
+  the largest value is given by $V_b \ne V_a$. So the critical directions cut
+  the circle of directions into finitely many intervals.
+
+  \emph{Step 7: the smallest width.} Take an interval between two
+  neighbouring critical directions $\theta_- < \theta_+$. By Steps~3 and~5,
+  $W(\theta) = (V_a - V_b) \cdot \bn(\theta)$ with the same $V_a$ and $V_b$ on
+  the whole interval, and also at its ends, since both sides are continuous.
+  Let $\gamma$ be the direction for which $\bn(\gamma)$ points along $V_a -
+  V_b$. The angle between $\bn(\theta)$ and $\bn(\gamma)$ is $\theta -
+  \gamma$, so
+  \[
+    W(\theta) = |V_a - V_b| \cos(\theta - \gamma) , \qquad \theta_- \le \theta
+    \le \theta_+ .
+  \]
+  This number is positive (Step~3), so $\theta - \gamma$ stays between
+  $-\pi/2$ and $\pi/2$ (for a suitable choice of $\gamma$ among the values
+  that differ by $2\pi$). There, the cosine is concave, so $-W$ is convex, and
+  the largest value of $-W$ on $[\theta_-, \theta_+]$ is reached at one of the
+  ends (Proposition~\ref{prop:mconvexfn}). Hence the smallest value of $W$ on
+  each interval is reached at a critical direction. There are finitely many
+  intervals; so the smallest value of $W$ over all directions is reached at a
+  critical direction, which is, by Step~4, the direction of an edge of the
+  hull.
 \end{proof}
 
 Houle and Toussaint~\cite{houle1988computing} use this property to compute
@@ -718,7 +760,6 @@ Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
 shows it on the rectangle with both orders and on the L-shape with the
 lateral order; the table below gives the four combinations.
 
-
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
   \toprule
@@ -760,8 +801,10 @@ along the boundary and the corners of the lawn left by the headland
 passes.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\textwidth]{figures/patterns}
+  \begin{minipage}[c]{0.6\textwidth}
+  \includegraphics[width=\textwidth]{figures/patterns}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.37\textwidth}
   \caption{Complete plans: headland passes, then the interior (numbers: the
     order of the passes). Top: the rectangle with the lateral order,
     \cnum{patrectangleadjacenthl} headland passes, and
@@ -774,6 +817,7 @@ passes.
     mowed. Right: the grass cut (green once, orange twice or more, red
     missed).}
   \label{fig:patterns}
+  \end{minipage}
 \end{figure}
 
 \begin{inwords}[unbreakable]

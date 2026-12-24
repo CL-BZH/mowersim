@@ -120,38 +120,56 @@ share only a point are not).
 \end{figure}
 
 \begin{proof}
-  Let the two vertex lines be $y = y_-$ and $y = y_+$, $y_- < y_+$, and
-  $S = \{(x, y) : y_- < y < y_+\}$ the open strip. No vertex lies in $S$,
-  so an edge that meets $S$ has one end with $y \le y_-$ and the other with $y
-  \ge y_+$. On $[y_-, y_+]$ it is therefore the graph $x = x_e(y)$ of an affine
-  function. Let $e_1, \dots, e_m$ be these edges. The boundary does not
-  cross itself, so for $y \in (y_-, y_+)$ the numbers $x_{e_1}(y), \dots,
-  x_{e_m}(y)$ are distinct. Each is continuous in $y$, and two of them could
-  change order only by being equal at some $y$ (intermediate value theorem,
-  Theorem~\ref{thm:mconnected}~(ii), applied to their difference); so they
-  keep the same order for
-  all $y$, say $x_{e_1}(y) < \dots < x_{e_m}(y)$. On the
-  horizontal line at the height $y \in (y_-, y_+)$, the crossing rule
-  (Proposition~\ref{prop:crossing}) says that a point is inside the
-  polygon if and only if it has an odd number of these crossings on its right.
-  A point of the line to the left of all the crossings has all $m$ of
-  them on its right. It is outside the polygon, since the polygon is
-  bounded and the point can be taken as far to the left as we like. So
-  $m$ is even, and the inside is the union of the intervals
-  $\bigl(x_{e_{2j-1}}(y), x_{e_{2j}}(y)\bigr)$, $j = 1, \dots, m/2$. Piece
-  $j$ is therefore
+  Let the two vertex lines be $y = y_-$ and $y = y_+$, with $y_- < y_+$. We
+  follow the edges that cross the strip between them, from left to right, and
+  find the inside between them with the crossing rule.
+
+  \emph{Step 1: each edge that enters the strip crosses it.} No vertex lies in
+  the open strip $\{(x, y) : y_- < y < y_+\}$. So an edge that meets this
+  strip has one end with $y \le y_-$ and the other with $y \ge y_+$. Between
+  the two lines, the edge is therefore the graph $x = x_e(y)$ of an affine
+  function $x_e$ of $y \in [y_-, y_+]$. Let $e_1, \dots, e_m$ be these edges.
+
+  \emph{Step 2: the edges keep the same order from left to right.} The
+  boundary does not cross itself, so for each $y \in (y_-, y_+)$ the numbers
+  $x_{e_1}(y), \dots, x_{e_m}(y)$ are distinct. Suppose that two edges $e_i$
+  and $e_j$ changed order between two
+  heights. The difference $x_{e_i} - x_{e_j}$ would
+  be positive at one height and negative at the other; it is continuous, so,
+  by the intermediate value theorem (Theorem~\ref{thm:mconnected}~(ii)), it
+  would be $0$ at a height between them, and the two numbers would not be
+  distinct there. Hence the order is the same at every height. Number the
+  edges in this order: $x_{e_1}(y) < \dots < x_{e_m}(y)$.
+
+  \emph{Step 3: the inside is between the edges $1$ and $2$, $3$ and $4$, and
+  so on.} Take the horizontal line at the height $y \in (y_-, y_+)$. By the
+  crossing rule (Proposition~\ref{prop:crossing}), a point of this line that
+  is on no edge is inside the polygon if and only if the number of crossings
+  on its right is odd. A point far to the left has all the $m$ crossings on
+  its right, and is outside, since the polygon is bounded; so $m$ is even.
+  Going to the right, the number of crossings on the right falls by one at
+  each edge: $m$ (even, outside), then $m - 1$ (odd, inside) between $e_1$
+  and $e_2$, then $m - 2$ (even, outside) between $e_2$ and $e_3$, and so on.
+  Hence the inside is the union of the intervals $\bigl(x_{e_{2j-1}}(y),
+  x_{e_{2j}}(y)\bigr)$, $j = 1, \dots, m/2$.
+
+  \emph{Step 4: the shape of a piece.} Piece $j$ is therefore
   \[
-    \bigl\{ (x, y) : y_- \le y \le y_+,\
-      x_{e_{2j-1}}(y) \le x \le x_{e_{2j}}(y) \bigr\},
+    \bigl\{ (x, y) : y_- \le y \le y_+,\ x_{e_{2j-1}}(y) \le x \le
+    x_{e_{2j}}(y) \bigr\} .
   \]
-  bounded by two segments and two horizontal sides: a trapezoid, or a
-  triangle if $x_{e_{2j-1}} = x_{e_{2j}}$ at $y_-$ or $y_+$. It is the
-  intersection of the four half-planes $y \ge y_-$, $y \le y_+$, $x \ge
-  x_{e_{2j-1}}(y)$, $x \le x_{e_{2j}}(y)$ (the last two are half-planes
-  because $x_e$ is affine), so it is convex
-  (Proposition~\ref{prop:mconvexsets}~(i)), and a convex set meets every line
-  in one segment at most (Proposition~\ref{prop:mconvexsets}~(iii); the piece is
-  closed and bounded, so the interval contains its ends).
+  Its boundary is made of two edges and two horizontal sides: it is a
+  trapezoid, or a triangle if the two edges meet at $y_-$ or at $y_+$.
+
+  \emph{Step 5: a piece is convex and monotone.} The piece is the intersection
+  of the four sets $y \ge y_-$, $y \le y_+$, $x - x_{e_{2j-1}}(y) \ge 0$ and
+  $x - x_{e_{2j}}(y) \le 0$. Each of them is a closed half-plane, the last two
+  because $x_e$ is affine; hence, by
+  Proposition~\ref{prop:mconvexsets}~(i), the piece is convex. A convex set
+  meets every line in an interval of the line
+  (Proposition~\ref{prop:mconvexsets}~(iii)). The piece is closed and bounded,
+  so this interval is empty or a segment with its two ends: the piece is
+  monotone.
 \end{proof}
 
 \begin{proposition}{Merging keeps monotone cells}{merge}
@@ -175,26 +193,32 @@ The merge asks for more, that each be the only neighbour of the other:
 where a cell has two pieces above it, joining it to one of them would be an
 arbitrary choice, and the passes of the cell would end at the other.
 
-When does a piece below a line have two neighbours above it? Along the
-line, its top side is one segment. Two pieces above touch it only if, at
-some point of that segment, the region above the line stops while the
+When does a piece below a line have two neighbours above it? Along the line,
+the top side of the piece is one segment. Two pieces above touch it only if,
+at some point of that segment, the region above the line stops while the
 region below goes on: the boundary touches the line there from above. This
-happens at a vertex on the line whose two edges both go up, such as the
-lowest vertex of a hole (Figure~\ref{fig:criticalpoint}, b), or along a
-horizontal edge of the boundary that has the region below it and, above
-the line, the region on both sides of it, such as a horizontal bottom edge
-of a hole. A horizontal edge with the region below it and the region
-above the line on one side only, like the edge at the inner corner of the
-L-shape, does not do this: the piece below has a single neighbour above
-(Section~\ref{sec:endrule} deals with that case). The same
-holds upside down for a piece above with two neighbours below. Such a place
-is a \emph{critical point} of the sweep: there the number of segments in
-which a horizontal line meets the region changes. At every other vertex
-line, each piece has one neighbour across the line and is its only
-neighbour, so with the one-to-one rule alone all the other cut lines
-disappear in the merge (the next section adds a second rule). In
-Figure~\ref{fig:decomposition}, the eight pieces of the rectangle with a
-pond become four cells, and the cuts that remain go through the lowest
+happens in two cases:
+\begin{itemize}
+  \item at a vertex on the line whose two edges both go up, such as the lowest
+    vertex of a hole (Figure~\ref{fig:criticalpoint}, b);
+  \item along a horizontal edge of the boundary that has the region below the
+    edge and, above the line, on both sides of the edge, such as a horizontal
+    bottom edge of a hole.
+\end{itemize}
+The same holds upside down for a piece above with two neighbours below. Such
+a place is a \emph{critical point} of the sweep: there the number of segments
+in which a horizontal line meets the region changes.
+
+A horizontal edge that has the region below it, and above the line on one side
+only, is not a critical point. This is the case of the edge at the inner
+corner of the L-shape: the piece below has a single neighbour above
+(Section~\ref{sec:endrule} deals with that case).
+
+At every vertex line without a critical point, each piece has one neighbour
+across the line and is its only neighbour. So with the one-to-one rule alone,
+all the other cut lines disappear in the merge (the next section adds a second
+rule). In Figure~\ref{fig:decomposition}, the eight pieces of the rectangle
+with a pond become four cells, and the cuts that remain go through the lowest
 and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
 
 \begin{figure}[H]
@@ -231,23 +255,6 @@ and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
     piece below has two neighbours above, the merge stops, and the cut
     through this critical point remains.}
   \label{fig:criticalpoint}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/decomposition}
-  \caption{Top: a \SI{20}{\metre} by \SI{14}{\metre} region with a pond, cut
-    by the horizontal lines through its vertices (dashed red) into eight
-    trapezoids, then merged into four
-    monotone cells. The cuts left go through the critical points (red dots):
-    there, a horizontal line goes from meeting the region once to meeting
-    it twice. Bottom: the interior of the L-shape left by two headland
-    passes. Left: with $\theta = 0$, one-to-one merging alone would give a
-    single cell; the rule on the ends of the passes
-    (Section~\ref{sec:endrule}) keeps the two arms apart. Right: the
-    decomposition the planner keeps, the cut vertical and each cell with its
-    own direction (blue: the swaths).}
-  \label{fig:decomposition}
 \end{figure}
 
 \section{Keeping the ends of the passes in line}
@@ -299,16 +306,34 @@ $j_{\max}$, \SI{1}{\metre} by default.
   \end{minipage}
 \end{figure}
 
-The two sides are on the same line, and the part of one side that the
-other does not cover has the region on one side only (above it or below
-it, not both), so it is on the boundary. Their ends therefore differ only where
-the
-boundary lies along that line: the end jump is the length of the boundary on the
-line at the left end or at the right end, whichever is larger. On a curved
-boundary such edges are short or absent and the cells still
-merge; where the boundary has a long edge parallel to the passes, as at the
-inner corner of the L-shape, a new cell starts. The L-shape
-splits into its two arms.
+The end jump measures a length of boundary. The two sides are on the same
+line. Where one of them goes on and the other has stopped, the region is on
+one side of the line only (above or below, not both), so this part of the line
+is on the boundary. The ends therefore differ only where the boundary lies
+along the line, and the end jump is the length of boundary on the line at the
+left end or at the right end, whichever is larger.
+
+On a curved boundary such edges are short or absent, and the cells still
+merge. Where the boundary has a long edge parallel to the passes, as at the
+inner corner of the L-shape, a new cell starts: the L-shape splits into its
+two arms.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decomposition}
+  \caption{Top: a \SI{20}{\metre} by \SI{14}{\metre} region with a pond, cut
+    by the horizontal lines through its vertices (dashed red) into eight
+    trapezoids, then merged into four
+    monotone cells. The cuts left go through the critical points (red dots):
+    there, a horizontal line goes from meeting the region once to meeting
+    it twice. Bottom: the interior of the L-shape left by two headland
+    passes. Left: with $\theta = 0$, one-to-one merging alone would give a
+    single cell; the rule on the ends of the passes
+    (Section~\ref{sec:endrule}) keeps the two arms apart. Right: the
+    decomposition the planner keeps, the cut vertical and each cell with its
+    own direction (blue: the swaths).}
+  \label{fig:decomposition}
+\end{figure}
 
 \section{Choosing the cuts and the directions}
 \label{sec:cuts}
@@ -385,8 +410,6 @@ collision checker accepts it, and the blades, engaged in turns, cut some of
 that cell early (Figure~\ref{fig:cellplans}). The table gives the four
 plans.
 
-
-
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
   \toprule
@@ -426,7 +449,6 @@ lateral order (Figure~\ref{fig:cellplans}, bottom) and
 boundary, the patch at its
 sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
 thin gaps where cells meet the headland.
-
 
 \begin{figure}[H]
   \centering

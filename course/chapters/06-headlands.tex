@@ -198,45 +198,51 @@ up to their intersection, the \emph{mitred corner}.
 \end{proposition}
 
 \begin{proof}
-  Let $Y \in M$, say $Y \cdot \bn_1 \ge \zeta$, with $B(Y, \zeta) \subset B_0$.
-  For
-  $Z \in B(Y, \zeta)$, by the Cauchy--Schwarz inequality
-  (Proposition~\ref{prop:mtriangle}),
+  \emph{Step 1: the points of $M$ keep the clearance $\zeta$.} Let $Y \in M$
+  with $B(Y, \zeta) \subset B_0$. By the definition of $M$, $Y \cdot \bn_i \ge
+  \zeta$ for $i = 1$ or $i = 2$. Let $Z \in B(Y, \zeta)$. By the
+  Cauchy--Schwarz inequality (Proposition~\ref{prop:mtriangle}), $(Z - Y)
+  \cdot \bn_i \ge -|Z - Y|$, so
   \[
-    Z \cdot \bn_1 = Y \cdot \bn_1 + (Z - Y) \cdot \bn_1
-    \ge \zeta - |Z - Y| > 0 ,
+    Z \cdot \bn_i = Y \cdot \bn_i + (Z - Y) \cdot \bn_i \ge \zeta - |Z - Y| >
+    0 ,
   \]
-  so $Z \in H_1$. Hence $B(Y, \zeta) \subset H_1 \cap B_0 \subset \Omega$, and
-  $Y \in \Omega_\zeta$ by Proposition~\ref{prop:offsetdisc}. The case
-  $Y \cdot \bn_2 \ge \zeta$ is the same.
+  and $Z \in H_i$. Hence $B(Y, \zeta) \subset H_i \cap B_0 \subset \Omega$;
+  therefore, by Proposition~\ref{prop:offsetdisc}, $Y \in \Omega_\zeta$.
 
-  For the mitred corner, let $2\psi_0 \in (0, \pi)$ be the angle between
-  $\bn_1$ and $\bn_2$, and turn the axes so that the bisector of $\bn_1$
-  and $\bn_2$ is the $\ax{x}$ axis: $\bn_1 = (\cos\psi_0, \sin\psi_0)$, $\bn_2 =
-  (\cos\psi_0, -\sin\psi_0)$ and $\bb = (1, 0)$. The outside of $\Omega$
-  near the corner is $\{Y : Y \cdot \bn_1 < 0,\ Y \cdot \bn_2 < 0\}$, so a
-  direction from the corner points outside when its unit vector $\bm{z}$
-  has $\bm{z} \cdot \bn_1 < 0$ and $\bm{z} \cdot \bn_2 < 0$. For $\bm{z} =
-  (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$,
+  \emph{Step 2: the angle between the normals.} Let $2\psi_0 \in (0, \pi)$ be
+  the angle between $\bn_1$ and $\bn_2$. Turn the axes so that the bisector of
+  $\bn_1$ and $\bn_2$ is the $\ax{x}$ axis:
   \[
-    \bm{z} \cdot \bn_1 = \cos(\psi - \psi_0), \qquad
-    \bm{z} \cdot \bn_2 = \cos(\psi + \psi_0) .
+    \bn_1 = (\cos\psi_0, \sin\psi_0), \qquad \bn_2 = (\cos\psi_0,
+    -\sin\psi_0), \qquad \bb = (1, 0) .
   \]
-  The first is negative for $\psi \in (\pi/2 + \psi_0, 3\pi/2 + \psi_0)$, and
-  the second for $\psi \in (\pi/2 - \psi_0, 3\pi/2 - \psi_0)$. Both are
-  negative for $\psi \in (\pi/2 + \psi_0, 3\pi/2 - \psi_0)$, an interval of
-  length $\pi - 2\psi_0$. This is the angle $\gamma$ of the outside, so
-  $\gamma = \pi - 2\psi_0$, that is, $\psi_0 = (\pi - \gamma)/2$. Then
+  We express $\psi_0$ with the angle $\gamma$ of the outside. Near the corner,
+  the outside is $\{Y : Y \cdot \bn_1 < 0,\ Y \cdot \bn_2 < 0\}$. So a
+  direction $\bm{z} = (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$, points
+  outside when both dot products are negative:
+  \begin{itemize}
+    \item $\bm{z} \cdot \bn_1 = \cos(\psi - \psi_0) < 0$, that is, $\psi \in
+      (\pi/2 + \psi_0,\ 3\pi/2 + \psi_0)$;
+    \item $\bm{z} \cdot \bn_2 = \cos(\psi + \psi_0) < 0$, that is, $\psi \in
+      (\pi/2 - \psi_0,\ 3\pi/2 - \psi_0)$.
+  \end{itemize}
+  Both hold for $\psi \in (\pi/2 + \psi_0,\ 3\pi/2 - \psi_0)$, an interval of
+  length $\pi - 2\psi_0$. This length is the angle of the outside: $\gamma =
+  \pi - 2\psi_0$, that is, $\psi_0 = (\pi - \gamma)/2$. Hence
   \[
-    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\psi_0 = \cos\frac{\pi - \gamma}{2}
-    = \sin\frac{\gamma}{2} .
+    \bb \cdot \bn_1 = \bb \cdot \bn_2 = \cos\psi_0 = \cos\frac{\pi -
+    \gamma}{2} = \sin\frac{\gamma}{2} .
   \]
-  With $d_{\mathrm m} = \zeta/\sin(\gamma/2)$, the point $O + d_{\mathrm m}\bb$
-  satisfies $(O + d_{\mathrm m}\bb - O) \cdot \bn_i = d_{\mathrm m}\,\bb \cdot
-  \bn_i = d_{\mathrm m}\sin(\gamma/2) = \zeta$ for $i = 1$ and $i = 2$:
-  it is on
-  both offset lines. Two non-parallel lines meet in one point, so this
-  point is the mitred corner $M_0$.
+
+  \emph{Step 3: the mitred corner.} The point $O + d_{\mathrm m}\,\bb$ with
+  $d_{\mathrm m} = \zeta/\sin(\gamma/2)$ satisfies, for $i = 1$ and $i = 2$,
+  \[
+    (O + d_{\mathrm m}\bb) \cdot \bn_i = d_{\mathrm m}\,\bb \cdot \bn_i =
+    d_{\mathrm m}\sin\frac\gamma2 = \zeta ,
+  \]
+  so it is on both offset lines. These lines are not parallel, so they meet in
+  one point only; hence this point is the mitred corner $M_0$.
 \end{proof}
 
 Since $\sin(\gamma/2) \le 1$, $d_{\mathrm m} \ge \zeta$. For a very sharp
@@ -414,34 +420,44 @@ $R + b_{\max}$. The next proposition says by how much and when.
 \end{figure}
 
 \begin{proof}
-  Use the mower frame at the end of the arc (Definition~\ref{def:pose}):
-  $C = (0, R)$, and $\mathcal{D}$ is the line $b = -b_{\max}$.
-  When the mower still has to turn by $u$, its heading is $-u$: it is the
-  final mower rotated about $C$ by $-u$. A point whose vector from $C$ is
-  $\bm{z} = (z_1, z_2)$ at the end then has the vector from $C$
-  \[
-    \mathrm{Rot}_{-u}\,\bm{z} = \bigl(z_1\cos u + z_2\sin u,\;
-      -z_1\sin u + z_2\cos u\bigr).
-  \]
-  For our point, $\bm{z} = (a_f, -b_f - R)$, so its second coordinate, in
-  the final mower frame, is
+  We compute how far the point is beyond $\mathcal{D}$ when the mower still has
+  to turn by $u$, then find the largest value.
+
+  \emph{Step 1: the frame.} Use the mower frame at the end of the arc
+  (Definition~\ref{def:pose}): $C = (0, R)$, and $\mathcal{D}$ is the line $b
+  = -b_{\max}$. The mower has its right side towards the negative $b$, so a
+  point of second coordinate $b$ is beyond $\mathcal{D}$ by $-b_{\max} - b$.
+
+  \emph{Step 2: the position of the point.} At the end of the arc, the vector
+  from $C$ to the point is $(a_f, -b_f) - (0, R) = (a_f, -(R + b_f))$. When
+  the mower still has to turn by $u$, it is turned about $C$ by $-u$ from its
+  final position. The rotation by $-u$ takes a vector $(z_1, z_2)$ to
+  $(z_1\cos u + z_2\sin u,\; -z_1\sin u + z_2\cos u)$. So the vector from $C$
+  to the point then has the second coordinate $-a_f\sin u - (R + b_f)\cos u$,
+  and adding the second coordinate $R$ of $C$,
   \[
     b = R - a_f\sin u - (R + b_f)\cos u .
   \]
-  Since $a_f = \rho_f\sin\psi^*$ and $R + b_f = \rho_f\cos\psi^*$ (the right
-  triangle with legs $a_f$ and $R + b_f$ and hypotenuse $\rho_f$,
-  Figure~\ref{fig:swinggeom}),
+
+  \emph{Step 3: a single cosine.} In the right triangle with the legs $a_f$
+  and $R + b_f$ and the hypotenuse $\rho_f$ (Figure~\ref{fig:swinggeom}), the
+  angle at $C$ is $\psi^*$: $a_f = \rho_f\sin\psi^*$ and $R + b_f =
+  \rho_f\cos\psi^*$. Hence
   \[
-    a_f\sin u + (R + b_f)\cos u
-    = \rho_f(\sin\psi^*\sin u + \cos\psi^*\cos u)
+    a_f\sin u + (R + b_f)\cos u = \rho_f(\sin\psi^*\sin u + \cos\psi^*\cos u)
     = \rho_f\cos(u - \psi^*) ,
   \]
-  and the point is beyond $\mathcal{D}$, below the line $b = -b_{\max}$, by
+  so $b = R - \rho_f\cos(u - \psi^*)$, and the point is beyond $\mathcal{D}$
+  by
   \[
     -b_{\max} - b = \rho_f\cos(u - \psi^*) - (R + b_{\max}) .
   \]
-  This is largest, $\rho_f - (R + b_{\max})$, at $u = \psi^*$, a value that
-  $u$ goes through if the arc turns by at least $\psi^*$.
+
+  \emph{Step 4: the largest value.} The cosine is at most $1$, and is $1$ for
+  $u = \psi^*$. During the arc, $u$ decreases from the angle of the arc to
+  $0$, so it goes through $\psi^*$ if the arc turns by at least $\psi^*$. At
+  that moment, the point is beyond $\mathcal{D}$ by $\rho_f - (R +
+  b_{\max})$, the largest value.
 \end{proof}
 
 \begin{figure}[H]
@@ -458,7 +474,7 @@ $R + b_{\max}$. The next proposition says by how much and when.
   \label{fig:swing}
 \end{figure}
 
-\begin{example}{Swing-out of the default mower}{swingnum}
+\begin{example}[unbreakable]{Swing-out of the default mower}{swingnum}
   At full lock, $R = \SI{\cnum{flRtwo}}{\metre}$, and $b_{\max} =
   \SI{\cnum{bmax}}{\metre}$. The front right corner of the body is at $(a_f,
   -b_f) =
@@ -652,60 +668,81 @@ follow circular arcs tangent to its edges.
 \end{figure}
 
 \begin{proof}
-  Put the vertex $V$ at the origin, and let $\bu_1$ and $\bu_2$ be the unit
-  directions of the edges before and after it, with $\bu_2 =
-  \mathrm{Rot}_{\varphi}\,\bu_1$ and $0 < \varphi < \pi$ (a left turn;
-  a right turn is its mirror image). Let $J$ be the rotation by $+\pi/2$. An
-  arc of radius $\rho$ turning left, tangent to the first edge at
-  $T_1 = -\tau_1\bu_1$, has its centre at $C = T_1 + \rho J\bu_1$; if it is
-  also tangent to the second edge at $T_2 = \tau_2\bu_2$, then also $C = T_2 +
-  \rho J\bu_2$. Equating the two expressions of $C$,
+  \emph{Step 1: the setting.} Put the vertex $V$ at the origin, and let
+  $\bu_1$ and $\bu_2$ be the unit directions of the edges before and after
+  $V$. Suppose that the path turns left, by $0 < \varphi < \pi$; a right turn
+  is the mirror image. Let $J$ be the rotation by $+\pi/2$. The arc leaves the
+  first edge at $T_1 = -\tau_1\bu_1$, at the distance $\tau_1$ before $V$, and
+  joins the second edge at $T_2 = \tau_2\bu_2$, at the distance $\tau_2$ after
+  $V$. We look for $\tau_1$ and $\tau_2$.
+
+  \emph{Step 2: two expressions of the centre.} An arc that turns left has its
+  centre at the distance $\rho$ on the left of the path. At $T_1$ the path has
+  the direction $\bu_1$, and at $T_2$ the direction $\bu_2$, so the centre $C$
+  is
   \[
-    -\tau_1\bu_1 - \tau_2\bu_2 = \rho J(\bu_2 - \bu_1).
-    \tag{$*$}
+    C = T_1 + \rho J\bu_1 = -\tau_1\bu_1 + \rho J\bu_1
+    \qquad\text{and}\qquad
+    C = T_2 + \rho J\bu_2 = \tau_2\bu_2 + \rho J\bu_2 .
   \]
-  Take the dot product of $(*)$ with $\bu_1 - \bu_2$. The right-hand
-  side vanishes, since $J\bm{z} \cdot \bm{z} = 0$ for every vector
-  $\bm{z}$. On the left, with $\bu_1 \cdot \bu_2 = \cos\varphi$,
+  Subtracting the two expressions,
   \[
-    -\tau_1(1 - \cos\varphi) - \tau_2(\cos\varphi - 1) = 0 ,
+    -\tau_1\bu_1 - \tau_2\bu_2 = \rho J(\bu_2 - \bu_1). \tag{$*$}
   \]
-  and $\cos\varphi < 1$, so $\tau_1 = \tau_2 =: \tau$.
-  Then $(*)$ reads $-\tau(\bu_1 + \bu_2) = \rho J(\bu_2 - \bu_1)$. Turn the
-  axes so that $\bu_1 = (1, 0)$ and $\bu_2 = (\cos\varphi, \sin\varphi)$;
-  then $J(\bu_2 - \bu_1) = (-\sin\varphi, \cos\varphi - 1)$. With $1 +
-  \cos\varphi = 2\cos^2(\varphi/2)$, $1 - \cos\varphi = 2\sin^2(\varphi/2)$
-  and $\sin\varphi = 2\sin(\varphi/2)\cos(\varphi/2)$, the two sides are
+
+  \emph{Step 3: $\tau_1 = \tau_2$.} Take the dot product of $(*)$ with $\bu_1
+  - \bu_2$. A vector turned by $\pi/2$ is perpendicular to the vector itself,
+  so the right-hand side gives $0$. With $\bu_1 \cdot \bu_1 = \bu_2 \cdot
+  \bu_2 = 1$ and $\bu_1 \cdot \bu_2 = \cos\varphi$, the left-hand side gives
   \[
-    -\tau(\bu_1 + \bu_2) = -2\tau\cos\tfrac{\varphi}{2}\,
-      \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr), \qquad
-    \rho J(\bu_2 - \bu_1) = -2\rho\sin\tfrac{\varphi}{2}\,
-      \bigl(\cos\tfrac{\varphi}{2}, \sin\tfrac{\varphi}{2}\bigr) .
+    -\tau_1(1 - \cos\varphi) - \tau_2(\cos\varphi - 1) = (\tau_2 - \tau_1)(1 -
+    \cos\varphi) = 0 .
   \]
-  They are multiples of the same non-zero vector, so they are equal
-  exactly when $\tau\cos(\varphi/2) = \rho\sin(\varphi/2)$. Since $0 <
-  \varphi < \pi$, $\cos(\varphi/2) > 0$, and this is
+  Since $\cos\varphi < 1$, $\tau_1 = \tau_2$. Write $\tau$ for this common
+  value.
+
+  \emph{Step 4: the value of $\tau$.} Turn the axes so that $\bu_1 = (1, 0)$
+  and $\bu_2 = (\cos\varphi, \sin\varphi)$; then $J(\bu_2 - \bu_1) =
+  (-\sin\varphi, \cos\varphi - 1)$. With $1 + \cos\varphi =
+  2\cos^2(\varphi/2)$, $1 - \cos\varphi = 2\sin^2(\varphi/2)$ and $\sin\varphi
+  = 2\sin(\varphi/2)\cos(\varphi/2)$, the two sides of $(*)$ are
+  \begin{align*}
+    -\tau(\bu_1 + \bu_2) &= -\tau(1 + \cos\varphi, \sin\varphi) =
+      -2\tau\cos\tfrac{\varphi}{2}\, \bigl(\cos\tfrac{\varphi}{2},
+      \sin\tfrac{\varphi}{2}\bigr) , \\
+    \rho J(\bu_2 - \bu_1) &= \rho(-\sin\varphi, \cos\varphi - 1) =
+      -2\rho\sin\tfrac{\varphi}{2}\, \bigl(\cos\tfrac{\varphi}{2},
+      \sin\tfrac{\varphi}{2}\bigr) .
+  \end{align*}
+  They are multiples of the same unit vector, so they are equal exactly when
+  $\tau\cos(\varphi/2) = \rho\sin(\varphi/2)$. Since $0 < \varphi < \pi$,
+  $\cos(\varphi/2) > 0$, and this is
   \[
     \tau = \rho\tan\frac{\varphi}{2} .
   \]
-  Conversely, with $\tau_1 = \tau_2 = \tau$ given by this formula, $(*)$ holds,
-  so
-  the two expressions of $C$ agree, and the circle of centre $C$ and
-  radius $\rho$ is tangent to both edges.
+  Conversely, with this $\tau$, $(*)$ holds and the two expressions of $C$
+  agree: the circle of centre $C$ and radius $\rho$ is tangent to both edges.
 
-  The arcs at the two ends of an edge of length $\ell$ use lengths $\tau$ and
-  $\tau'$ of it, and they do not overlap if $\tau + \tau' \le \ell$, which holds
-  when $\tau \le \ell/2$ and $\tau' \le \ell/2$. At a vertex this requires
-  $\rho\tan(|\varphi|/2) \le \min(\ell_{\mathrm{prev}},
-  \ell_{\mathrm{next}})/2$, that is $\rho \le \rho_{\max}$.
+  \emph{Step 5: the largest radius.} Each vertex is allotted half of each of
+  its two edges, so that the arcs at the two ends of an edge cannot overlap.
+  This requires $\tau \le \ell_{\mathrm{prev}}/2$ and $\tau \le
+  \ell_{\mathrm{next}}/2$, that is,
+  \[
+    \rho\tan\frac{|\varphi|}{2} \le \frac{\min(\ell_{\mathrm{prev}},
+    \ell_{\mathrm{next}})}{2} ,
+  \]
+  and dividing by $\tan(|\varphi|/2) > 0$, $\rho \le \rho_{\max}$.
 \end{proof}
 
 The planner gives each vertex of the offset polygon the radius
 $\rho_{\max}$: on a finely sampled curve, consecutive arcs then meet and
 reproduce the curve. A vertex is a \emph{bend}, followed by its arc, if it
 turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
-\emph{corner}. The rings are walked with the lawn on their left, so the
-boundary is on the right of the mower. On a bend that turns left, the mower
+\emph{corner}.
+
+A bend may need more room than a straight line. The rings are walked with the
+lawn on their left, so the boundary is on the right of the mower. On a bend
+that turns left, the mower
 drives an arc of radius $\rho_{\max}$ about a centre on its left, and its
 outline reaches $e(\rho_{\max})$ farther from that centre than its right
 side does (Definition~\ref{def:swingout}): towards the boundary. Such a bend
@@ -717,11 +754,13 @@ vertices interact. The $k$-th ring has the clearance $\zeta_k = b_{\max} + m +
   \max\bigl(0,\; e(\rho_{\max}) + \SI{5}{\centi\metre} - \varepsilon
     - (k - 1)\lambda\bigr).
 \]
-The planner moves every vertex of the ring inwards by the largest
-shortfall within \SI{1.5}{\metre} of it along the ring, so that the pushed
+
+The planner makes up for this shortfall. It moves every vertex of the ring
+inwards by the largest shortfall within \SI{1.5}{\metre} of it along the ring,
+so that the pushed
 ring stays smooth; vertices near a left bend therefore move too, whatever
-their kind. It does this twice, since moving the vertices changes the
-edges, hence $\rho_{\max}$ and the swing-out: the second time, each vertex
+their kind. Moving the vertices changes the edges, hence $\rho_{\max}$ and the
+swing-out, so the planner does this twice: the second time, each vertex
 is moved only by what it still lacks, counting the clearance it gained the
 first time.
 
@@ -854,7 +893,7 @@ The small cusps left there between the circles are cut, if at all, by the
 forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 - 1)\lambda + w/2$ from the boundary.
 
-\begin{proposition}{Number of headland passes}{headlandcount}
+\begin{proposition}[unbreakable]{Number of headland passes}{headlandcount}
   Along a straight stretch of the boundary perpendicular to the main passes,
   the cut of the
   headland passes reaches the front of the blades at the end of the main
@@ -873,17 +912,24 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 \end{proposition}
 
 \begin{proof}
-  The headland passes cut bands side by side: the $k$-th pass, at the
-  clearance $\zeta_1 + (k - 1)\lambda$, cuts up to $\zeta_1 + (k - 1)\lambda +
-  w/2$
-  from the boundary, so the innermost of $n$ passes reaches $\zeta_1 + (n -
-  1)\lambda + w/2$, which gives the inequality. Writing $\Delta_h =
-  a_{\mathrm{turn}} + m - (d + r) - \zeta_1 - w/2$, it reads $n - 1 \ge
-  \Delta_h/\lambda$. The smallest integer $n - 1$ that satisfies it is $\lceil
-  \Delta_h/\lambda \rceil$ when $\Delta_h > 0$. When $\Delta_h \le 0$, every $n
-  \ge
-  1$ satisfies it, and there is at least one headland pass. Both cases are the
-  formula.
+  \emph{The inequality.} The headland passes cut bands side by side. The
+  $k$-th pass runs at the clearance $\zeta_1 + (k - 1)\lambda$ and cuts $w/2$
+  on each side, so it cuts up to $\zeta_1 + (k - 1)\lambda + w/2$ from the
+  boundary. The innermost of the $n$ passes ($k = n$) reaches $\zeta_1 + (n -
+  1)\lambda + w/2$. The main passes stop cutting at $a_{\mathrm{turn}} + m -
+  (d + r)$ from the boundary. The two cuts meet if the first number is at
+  least the second, which is the inequality.
+
+  \emph{The smallest $n$.} Let $\Delta_h = a_{\mathrm{turn}} + m - (d + r) -
+  \zeta_1 - w/2$. The inequality reads $(n - 1)\lambda \ge \Delta_h$, that is,
+  $n - 1 \ge \Delta_h/\lambda$.
+  \begin{itemize}
+    \item If $\Delta_h > 0$, the smallest whole number $n - 1$ that satisfies
+      it is $\lceil \Delta_h/\lambda \rceil \ge 1$.
+    \item If $\Delta_h \le 0$, every $n \ge 1$ satisfies it, and the smallest
+      is $n = 1$. Here $\lceil \Delta_h/\lambda \rceil \le 0$, so the maximum
+      in the formula gives $1$.
+  \end{itemize}
 \end{proof}
 
 Chapter~\ref{ch:swaths} places the main passes in an interior that

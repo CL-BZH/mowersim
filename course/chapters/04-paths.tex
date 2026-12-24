@@ -438,31 +438,44 @@ to the goal, and the straight line is a common tangent of these circles
 \end{figure}
 
 \begin{proof}
-  A left arc of radius 1 starting at the pose $(P, \theta)$ runs on the
-  circle of centre $P + \bn = P + (-\sin\theta, \cos\theta)$ (the centre of
-  rotation, Proposition~\ref{prop:icr}). For the start, that is $C_0 = (0,
-  1)$. For the goal, the last arc ends at $(x, y)$ with heading $\varphi$, so
-  it runs on the circle of centre $C_1 = (x - \sin\varphi, y + \cos\varphi)$.
+  \emph{Step 1: the centres of the two circles.} A left arc of radius $1$
+  starting at the pose $(P, \theta)$ runs on the circle of centre $P + \bn$,
+  with $\bn = (-\sin\theta, \cos\theta)$ (the centre of rotation,
+  Proposition~\ref{prop:icr}). For the start $(0, 0, 0)$, this is $C_0 = (0,
+  1)$. The last arc ends at $(x, y)$ with the heading $\varphi$, so it runs on
+  the circle of centre $C_1 = (x - \sin\varphi, y + \cos\varphi)$.
 
-  On a left circle of centre $C$, the mower at $P$ with the heading
-  $\theta$ has the centre on its left: $C = P + \bn$, that is $P = C -
-  \bn$. Along the straight line the heading does not change; call it
-  $\alpha$. The line leaves the first circle and joins the second with
-  this heading, so at the points $C_0 - \bn_\alpha$ and $C_1 -
-  \bn_\alpha$, with $\bn_\alpha = (-\sin\alpha, \cos\alpha)$. The vector
-  from the first point to the second is $(C_1 - \bn_\alpha) - (C_0 -
-  \bn_\alpha) = C_1 - C_0$, and it must point along the heading,
-  $(\cos\alpha, \sin\alpha)$: this is the definition of $\alpha$, and
-  the length of the segment is $\ell_2 = |C_1 - C_0|$. The first arc turns
-  the heading from $0$ to $\alpha$, an arc of length
-  $\ell_1 = \alpha \bmod 2\pi$; the last turns it from $\alpha$ to
-  $\varphi$, an arc of length $\ell_3 = (\varphi - \alpha) \bmod 2\pi$.
+  \emph{Step 2: the point of a left circle for a given heading.} On a left
+  circle of centre $C$, the mower at $P$ with the heading $\theta$ has $C = P
+  + \bn$, that is, $P = C - \bn$. So each heading is taken at one point of the
+  circle. For the heading $\alpha$, write $\bn_\alpha = (-\sin\alpha,
+  \cos\alpha)$: the point is $C_0 - \bn_\alpha$ on the first circle and $C_1 -
+  \bn_\alpha$ on the second.
 
-  Conversely, with these lengths the first arc ends at $C_0 - \bn_\alpha$
-  with heading $\alpha$, the straight line ends at $C_0 - \bn_\alpha +
-  (C_1 - C_0) = C_1 - \bn_\alpha$, a point of the goal's left circle with
-  the heading of that circle there, and the last arc turns the heading to
-  $\varphi$, which it reaches at $C_1 - \bn_\varphi = (x, y)$.
+  \emph{Step 3: driving the word.} We follow the three pieces with the lengths
+  of the statement, and check that they lead to the goal.
+  \begin{itemize}
+    \item The first arc turns the heading from $0$ by $\ell_1 = \alpha \bmod
+      2\pi$, to $\alpha$. By Step~2, it ends at the point $C_0 - \bn_\alpha$.
+    \item The straight line keeps the heading $\alpha$ and has the length
+      $\ell_2 = |C_1 - C_0|$. It moves the mower by the vector
+      $\ell_2\,(\cos\alpha, \sin\alpha) = C_1 - C_0$, by the definition of
+      $\alpha$. So it ends at
+      \[
+        (C_0 - \bn_\alpha) + (C_1 - C_0) = C_1 - \bn_\alpha ,
+      \]
+      which is, by Step~2, the point of the second circle where the heading
+      is $\alpha$.
+    \item The last arc therefore runs on the second circle. It turns the
+      heading from $\alpha$ by $\ell_3 = (\varphi - \alpha) \bmod 2\pi$, to
+      $\varphi$. By Step~2, it ends at the point of this circle where the
+      heading is $\varphi$, with $\bn_\varphi = (-\sin\varphi, \cos\varphi)$:
+      \[
+        C_1 - \bn_\varphi = (x - \sin\varphi + \sin\varphi,\; y +
+        \cos\varphi - \cos\varphi) = (x, y) .
+      \]
+  \end{itemize}
+  So the word ends at the pose $(x, y, \varphi)$.
 \end{proof}
 
 \begin{example}{$\pw{LSL}$ to $(4, 1.5, 60°)$}{lslnum}
@@ -844,6 +857,12 @@ $v_{\mathrm{turn}} = \SI{\cnum{mvturn}}{\metre\per\second}$,
 $v_{\mathrm{rev}} = \SI{\cnum{mvrev}}{\metre\per\second}$ and
 $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$.
 
+A shortest path is therefore not always a fast one, and the code has two
+functions: \code{shortest} returns a shortest path, and \code{fastest}
+returns, among all the Reeds--Shepp candidates, the one with the least time.
+The latter is not a time-optimal planner (the fastest path might be none of the
+candidates), but it is the right choice among them.
+
 \begin{example}[unbreakable]{Bulb turn or three-point turn?}{threepoint}
   The bulb turn $\pw{R}^+\pw{L}^+\pw{R}^+$ has arcs of
   \SI{\cnum{bulbone}}{\metre},
@@ -885,12 +904,6 @@ length,
     time (Definition~\ref{def:time}).}
   \label{fig:ties}
 \end{figure}
-
- This is why the code has two functions:
-\code{shortest} returns a shortest path, and \code{fastest} returns, among
-all the Reeds--Shepp candidates, the one with the least time. The latter is
-not a time-optimal planner (the fastest path might be none of the
-candidates), but it is the right choice among them.
 
 \begin{inwords}
   For a car-like mower, the closest next strip is the hardest to reach: it

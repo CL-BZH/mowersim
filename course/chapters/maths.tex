@@ -6,8 +6,20 @@ open and closed sets, convex sets, connected and compact sets, simple closed
 curves and area, together with a few results of calculus, of probability and
 of least squares. This appendix recalls them, each one before the facts that
 build on it, with a proof when it is short and a precise reference
-otherwise; the proofs in the chapters cite them. The definitions of the
-topology are those of Ó Searcóid~\cite{osearcoid2007metric}, which are
+otherwise; the proofs in the chapters cite them. 
+
+One question runs through the first part of the appendix. A mower, or a ray of
+the crossing rule, goes from a point inside the lawn to a point outside: must
+it cross the border? The answer is yes, of course, and any drawing shows it.
+But a proof has to say what the border is, what it means to go without jumping,
+and
+what it means for the inside to be in one piece. Sections~\ref{sec:mdist}
+to~\ref{sec:mjordan} build these notions one after the other, starting from the
+distance alone. The last sections collect what the chapters need on area,
+derivatives, normal distributions and least squares.
+
+The definitions of the topology are those of Ó
+Searcóid~\cite{osearcoid2007metric}, which are
 written with distances, as the rest of the book.
 
 The plane is an affine plane: its points are not vectors. Coordinates
@@ -58,6 +70,11 @@ unit vector.
 
 \section{Distances}
 \label{sec:mdist}
+
+Everything in the book is measured by distances: the clearance between a path
+and the border, the reach of a blade, the error between the planned and the
+driven path. This section fixes the words, and prepares the notion on which the
+rest is built, the distance from a point to a set.
 
 \begin{definition}[unbreakable]{Norm, distance, discs, half-planes}{mnorm}
   For vectors $\bm v = (v_1, v_2)$ and $\bm w = (w_1, w_2)$, the
@@ -207,6 +224,13 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
   \label{fig:mlines}
 \end{figure}
 
+We often need to bound a distance without computing it. Two inequalities do
+this. The first one says that the component of a vector along a
+direction is never longer than the vector; the second one, that a detour is
+never shorter than the direct way. The chapters use
+them, for instance, to bound how far a blade point can move between two samples
+(Proposition~\ref{prop:step}).
+
 \begin{proposition}[unbreakable]{Cauchy--Schwarz and triangle
 inequalities}{mtriangle}
   For all vectors $\bm v$, $\bm w$ and all points $X$, $Y$, $Z$:
@@ -243,6 +267,14 @@ inequalities}{mtriangle}
   has its absolute value at most $|X - Y|$.
 \end{proof}
 
+How far is a point from the border of the lawn? The natural answer is the
+distance to the nearest point of the border. But a set does not always have a
+nearest point. Take a point $Y$ outside an open disc of radius $\rho$ and centre
+$Y_0$: its distances to the points of the disc come as close as we like to $|Y -
+Y_0| - \rho$, and no point of the disc is at that distance, since the circle is
+not in the disc. The infimum gives a meaning to ``the smallest distance'' in
+this case too.
+
 \begin{definition}[unbreakable]{Infimum, distance to a set}{minf}
   A \emph{lower bound} of a set $\mathcal T$ of real numbers is a number $m$
   with $m \le s$ for every $s \in \mathcal T$. Every non-empty set of real
@@ -261,6 +293,11 @@ inequalities}{mtriangle}
   which exists since $0$ is a lower bound of these
   distances~\cite[Definition~2.2.1]{osearcoid2007metric}.
 \end{definition}
+
+The infimum of a set need not be in the set, but the set comes as close to it as
+we like. The next proposition says this precisely. It also translates ``at the
+distance $0$'' into ``every disc, however small, contains a point of the set'',
+the form in which most proofs of this appendix use it.
 
 \begin{proposition}[unbreakable]{Approaching an infimum}{mapprox}
   For every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
@@ -310,6 +347,14 @@ inequalities}{mtriangle}
 
 \section{Boundary, open and closed sets}
 \label{sec:mopen}
+
+The mower must cut the grass up to the border without crossing the border. To
+reason about this, we have to say what the border of a set is, for any set, and
+whether the set contains it. The idea is simple: a point $Y$ is on the border
+when there are points
+of the set as close to $Y$ as we like, and also points outside the set as close
+to $Y$ as we like. In terms of distances, $Y$ is at the distance $0$ from both
+sides.
 
 \begin{definition}[unbreakable]{Boundary, interior, closure, open and closed
   sets}{mboundary}
@@ -377,6 +422,11 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
   \label{fig:mboundary}
   \end{minipage}
 \end{figure}
+
+In practice, one does not compute these distances. One looks at small discs
+around the point: a disc that stays on one side shows that the point is not on
+the boundary. The next proposition justifies this. Its last item is the one the
+chapters use most: a point outside a closed set has some room around it.
 
 \begin{proposition}[unbreakable]{Discs and the boundary}{mdiscs}
   Let $\mathcal A$ be a set of points and $Y$ a point.
@@ -781,6 +831,11 @@ space.)
 \section{Convex sets and convex functions}
 \label{sec:mconvex}
 
+Discs, half-planes, the cells of the raster, the hull of the deck, the pieces of
+Chapter~\ref{ch:split}: most shapes of the book are convex. This makes them easy
+to handle, because what holds for two points holds for the whole segment between
+them.
+
 \begin{definition}[unbreakable]{Convex set, convex hull}{mconvex}
   A set $\mathcal A$ is \emph{convex} if it contains the segment between any
   two of its points: $(1 - t)X + tY \in \mathcal A$ for all $X, Y \in
@@ -861,6 +916,12 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     after the proof of Proposition~\ref{prop:mhull}).}
   \label{fig:mconvex}
 \end{figure}
+
+How do we recognise a convex set, and what do we gain? By the next proposition,
+a set cut out by several half-planes and discs is convex; and a line meets a
+convex set in one piece. The second fact is why a straight pass crosses a convex
+piece of lawn once, without leaving it and coming back
+(Chapter~\ref{ch:split}).
 
 \begin{proposition}[unbreakable]{Convex sets}{mconvexsets}
   \begin{enumerate}[label=(\roman*)]
@@ -986,6 +1047,11 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
   $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
   $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
 \end{proof}
+
+A hull has infinitely many points, but it is determined by finitely many. The
+next proposition says so in two ways: every point of the hull is a weighted
+average of the given points, and to find how far the hull reaches in a
+direction, it is enough to look at these points.
 
 \begin{proposition}[unbreakable]{Convex hull of finitely many
 points}{mhull}
@@ -1113,7 +1179,7 @@ points}{mhull}
   $V_1V_2V_3V_5$.
 
 \begin{figure}[H]
-  \begin{tikzpicture}[scale=1.0, font=\small]
+  \begin{tikzpicture}[scale=0.8, font=\small]
     \coordinate (V1) at (0,0.3);   \coordinate (V2) at (3.2,0);
     \coordinate (V3) at (4.4,2.0); \coordinate (V4) at (2.8,3.3);
     \coordinate (V5) at (0.5,2.9);
@@ -1130,7 +1196,7 @@ points}{mhull}
     \node at (2.2,-0.8) {(a) convex: $\operatorname{conv}\{V_1, \dots,
       V_5\} = \overline P$};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.0, font=\small]
+  \begin{tikzpicture}[scale=0.8, font=\small]
     \coordinate (V1) at (0,0);     \coordinate (V2) at (3.6,0.4);
     \coordinate (V3) at (4.4,2.6); \coordinate (V4) at (2.2,1.7);
     \coordinate (V5) at (0.6,3.2);
@@ -1166,7 +1232,7 @@ over its $n$ vertices. Figure~\ref{fig:msweep} shows the two extreme
 values for two directions $\bm v$.
 
 \begin{figure}[H]
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.92, >=Stealth, font=\small]
     \coordinate (V1) at (0,0.4);
     \coordinate (V2) at (1.6,0);
     \coordinate (V3) at (2.6,0.9);
@@ -1180,6 +1246,14 @@ values for two directions $\bm v$.
       \draw[gray, densely dashed, thin] (1.731,-2.15) -- (1.731,0.90);
       \draw[gray, densely dashed, thin] (2.077,-2.15) -- (2.077,0.90);
       \draw[gray, densely dashed, thin] (2.423,-2.15) -- (2.423,0.90);
+    \end{scope}
+    % the labels hide the dashed lines, not the solid ones
+    \node[fill=white, inner sep=0.8pt] at (-0.28,0.32) {$V_1$};
+    \node[fill=white, inner sep=0.8pt] at (1.70,-0.30) {$V_2$};
+    \node[fill=white, inner sep=0.8pt] at (2.93,0.90) {$V_3$};
+    \node[fill=white, inner sep=0.8pt] at (2.12,2.34) {$V_4$};
+    \node[fill=white, inner sep=0.8pt] at (0.20,2.04) {$V_5$};
+    \begin{scope}[rotate=60]
       \draw[blue!70!black, thick] (0.346,-2.15) -- (0.346,0.90);
       \draw[red!70!black, thick] (2.769,-2.15) -- (2.769,0.90);
       \coordinate (Lm) at (0.346,-2.15); \coordinate (Lp) at (2.769,0.90);
@@ -1191,18 +1265,13 @@ values for two directions $\bm v$.
       \fill \p circle (0.05);
     \fill[red!70!black] (V4) circle (0.08); \fill[blue!70!black] (V1) circle
     (0.08);
-    \node[below left=-2pt] at (V1) {$V_1$};
-    \node[below right=-2pt] at (V2) {$V_2$};
-    \node[right] at (V3) {$V_3$};
-    \node[above right=-2pt] at (V4) {$V_4$};
-    \node[above left=-2pt] at (V5) {$V_5$};
     \node[red!70!black, anchor=south west, font=\footnotesize] at (Lp) {$X
     \cdot \bm v = M_+$};
     \node[blue!70!black, anchor=north, font=\footnotesize] at (Lm) {$X \cdot
     \bm v = M_-$};
     \node at (1.3,-1.5) {(a) a generic direction $\bm v$};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.92, >=Stealth, font=\small]
     \coordinate (V1) at (0,0.4);
     \coordinate (V2) at (1.6,0);
     \coordinate (V3) at (2.6,0.9);
@@ -1216,6 +1285,14 @@ values for two directions $\bm v$.
       \draw[gray, densely dashed, thin] (0.153,-0.08) -- (0.153,3.17);
       \draw[gray, densely dashed, thin] (0.459,-0.08) -- (0.459,3.17);
       \draw[gray, densely dashed, thin] (0.765,-0.08) -- (0.765,3.17);
+    \end{scope}
+    % the labels hide the dashed lines, not the solid ones
+    \node[fill=white, inner sep=0.8pt] at (-0.30,0.40) {$V_1$};
+    \node[fill=white, inner sep=0.8pt] at (1.87,-0.20) {$V_2$};
+    \node[fill=white, inner sep=0.8pt] at (2.97,0.88) {$V_3$};
+    \node[fill=white, inner sep=0.8pt] at (2.15,2.32) {$V_4$};
+    \node[fill=white, inner sep=0.8pt] at (0.10,1.92) {$V_5$};
+    \begin{scope}[rotate=-48.01]
       \draw[blue!70!black, thick] (-1.070,-0.08) -- (-1.070,3.17);
       \draw[red!70!black, thick] (1.070,-0.08) -- (1.070,3.17);
       \coordinate (Lm) at (-1.070,-0.08); \coordinate (Lp) at (1.070,3.17);
@@ -1228,11 +1305,6 @@ values for two directions $\bm v$.
     \draw[red!70!black, line width=1.6pt] (V2) -- (V3); \fill[red!70!black]
     (V2) circle (0.08); \fill[red!70!black] (V3) circle (0.08);
     \fill[blue!70!black] (V5) circle (0.08);
-    \node[below left=-2pt] at (V1) {$V_1$};
-    \node[below right=-2pt] at (V2) {$V_2$};
-    \node[right] at (V3) {$V_3$};
-    \node[above right=-2pt] at (V4) {$V_4$};
-    \node[above left=-2pt] at (V5) {$V_5$};
     \node[red!70!black, anchor=south west, font=\footnotesize] at (Lp) {$X
     \cdot \bm v = M_+$};
     \node[blue!70!black, anchor=north east, font=\footnotesize] at (Lm) {$X
@@ -1240,18 +1312,19 @@ values for two directions $\bm v$.
     \node at (1.3,-1.5) {(b) $\bm v$ perpendicular to $[V_2, V_3]$};
   \end{tikzpicture}
   \caption{Proposition~\ref{prop:mhull}~(ii) on the hull of the eight
-    points of Figure~\ref{fig:mconvex}~(c) (green). The lines $\{X : X
-    \cdot \bm v = c\}$ are perpendicular to $\bm v$; as $c$ grows, they
-    sweep across the hull in the direction of $\bm v$ (dashed, grey). The
-    first line that meets the hull is $X \cdot \bm v = M_-$ (blue), the last
-    one is $X \cdot \bm v = M_+$ (red), and each touches the hull at
-    vertices. (a) The largest value $M_+$ is reached at $V_4$ only, the
-    smallest value $M_-$ at $V_1$ only. (b) Here $\bm v$ is perpendicular to
-    the edge $[V_2, V_3]$: the largest value is reached at $V_2$ and at
-    $V_3$, and along the whole edge between them (red); the smallest value
-    is reached at $V_5$.}
+    points of Figure~\ref{fig:mconvex}~(c) (green). As $c$ grows, the lines
+    $\{X : X \cdot \bm v = c\}$, perpendicular to $\bm v$ (dashed, grey),
+    sweep across the hull. They meet the hull first at $c = M_-$ (blue) and
+    last at $c = M_+$ (red). (a) The value $M_+$ is reached at $V_4$ only,
+    and $M_-$ at $V_1$ only. (b) Here $\bm v$ is perpendicular to the edge
+    $[V_2, V_3]$: $M_+$ is reached along the whole edge (red), and $M_-$ at
+    $V_5$ only.}
   \label{fig:msweep}
 \end{figure}
+
+For functions, too, convexity lets us look at the ends only. This is useful when
+we want the largest or the smallest value of a function on an interval, such as
+the width of the lawn between two directions (Theorem~\ref{thm:minwidth}).
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
@@ -1306,6 +1379,12 @@ values for two directions $\bm v$.
 \section{Continuity and connectedness}
 \label{sec:mconnected}
 
+We come to the question of the beginning: can something go from the inside to
+the outside without meeting the border? A point that jumps can do it, and so
+can a set
+made of two pieces, one on each side. So the answer needs two notions: a motion
+without jumps (continuity), and a set in one piece (connectedness).
+
 \begin{definition}[unbreakable]{Continuity, path}{mcontinuous}
   Let $\mathcal A$ be a subset of $\R$ or of $\R^2$. A function $f$ from
   $\mathcal A$ to $\R$ or to $\R^2$ is \emph{continuous at} $X \in \mathcal
@@ -1323,6 +1402,10 @@ values for two directions $\bm v$.
   b]$ is a closed bounded interval, the path \emph{joins} the points
   $\gamma(a)$ and $\gamma(b)$.
 \end{definition}
+
+We shall not come back to $\varepsilon$ and $\delta$ for each function. The next
+proposition covers, once and for all, those that the book uses: distances,
+coordinates, and the paths made of segments and arcs.
 
 \begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
   \begin{enumerate}[label=(\roman*)]
@@ -1458,6 +1541,12 @@ values for two directions $\bm v$.
   functions is continuous, so each is a path.
 \end{proof}
 
+Now for the sets in one piece. Cut a set $\mathcal A$ into two parts. If
+$\mathcal A$ is in one piece, the two parts must touch somewhere: some point of
+$\mathcal A$ is at the distance $0$ from both. This looks like a boundary point,
+except that we stay inside $\mathcal A$ and ignore the rest of the plane. Hence
+a boundary \emph{relative to} $\mathcal A$.
+
 \begin{definition}[unbreakable]{Boundary relative to a set, open in a
 set}{mrelative}
   Let $\mathcal B$ and $\mathcal U$ be subsets of a set $\mathcal A$.
@@ -1490,6 +1579,9 @@ count, and the complement of $\mathcal B$ is taken in $\mathcal A$, not in
 the plane. In (b), the disc may stick out of $\mathcal A$; only its points
 in $\mathcal A$ must lie in $\mathcal U$. For instance, a closed disc is
 open in itself, although no open disc centred on its circle lies in it.
+
+How does this boundary compare with the ordinary one? It can only be smaller,
+and it is the same, inside $\mathcal A$, when $\mathcal A$ is open.
 
 \begin{proposition}[unbreakable]{Relative boundary and boundary}{mrelbound}
   Let $\mathcal A$ be a set of points and $\mathcal B$ a subset of $\mathcal
@@ -1587,6 +1679,9 @@ boundary is the part of the ordinary boundary that lies in $\Omega$.
   \label{fig:mrelbound}
 \end{figure}
 
+We can now say what ``in one piece'' means: however the set is cut in two, the
+two parts touch at a point of the set.
+
 \begin{definition}[unbreakable]{Connected set}{mconnected}
   A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
   $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a non-empty
@@ -1598,6 +1693,9 @@ This is the boundary criterion of Ó
 Searcóid~\cite[Theorem~11.1.1]{osearcoid2007metric}, equivalent to the
 usual definition: $\mathcal A$ is not the union of two disjoint non-empty
 sets that are open in $\mathcal A$.
+
+Let us test the definition where we know the answer. On the real line, the sets
+in one piece should be the intervals, and they are.
 
 \begin{theorem}[unbreakable]{Connected subsets of the real line}{mconnint}
   A non-empty subset of $\R$ is connected if and only if it is an
@@ -1655,6 +1753,13 @@ sets that are open in $\mathcal A$.
   $\operatorname{dist}(s, \mathcal B) = 0$. Hence $s$ is a boundary point
   of $\mathcal B$ relative to $\mathcal J$, and $\mathcal J$ is connected.
 \end{proof}
+
+From the intervals we reach the sets of the plane. The next theorem gives three
+ways to show that a set is connected without cutting it in all possible ways: it
+is the image of a connected set~(i), it is made of connected sets with a common
+point~(iii), or any two of its points can be joined by a path~(iv). Item~(ii) is
+what we gain from it: a function that takes two values on a connected set takes
+all the values in between.
 
 \begin{theorem}[unbreakable]{Connected sets}{mconnected}
   \begin{enumerate}[label=(\roman*)]
@@ -1892,11 +1997,18 @@ sets that are open in $\mathcal A$.
   joined by a path in $\mathcal A$, and $\mathcal A$ is connected.
 \end{proof}
 
+A set that is not connected falls into pieces. The plane without the border of
+the lawn is the example that matters here: its pieces are the inside and the
+outside. A piece is a connected part that cannot be made larger.
+
 \begin{definition}[unbreakable]{Component}{mcomponent}
   A \emph{component} of a set $\mathcal A$ is a connected subset of
   $\mathcal A$ that is not contained in any larger connected subset of
   $\mathcal A$.
 \end{definition}
+
+The word ``pieces'' suggests that they do not overlap and that nothing is left
+over. This has to be checked.
 
 \begin{proposition}[unbreakable]{Components}{mcomppart}
   The components of a set are pairwise disjoint, and every point of the
@@ -2079,6 +2191,14 @@ point of $[2, 3]$ but not $\frac32$, so this subset is not an interval, and is
 not connected. The same argument, with $2$ and a point of $[0, 1]$, applies to
 $[2, 3]$.
 
+Here is the answer to the question of the beginning. A connected set cannot go
+from the inside to the outside without meeting the boundary. In the book, the
+connected set is a cell of the raster that the border does not meet, which is
+therefore all grass or all outside (Theorem~\ref{thm:rastererror}), an arc of a
+circle that does not meet the edge of the deck
+(Proposition~\ref{prop:hullarc}), or a half-line that leaves the lawn
+(Theorem~\ref{thm:minwidth}).
+
 \begin{proposition}[unbreakable]{A connected set that misses the
 boundary}{mmissboundary}
   Let $\mathcal A$ be a set of points and $\mathcal C$ a connected set that
@@ -2139,6 +2259,23 @@ boundary}{mmissboundary}
   \label{fig:mmissboundary}
   \end{minipage}
 \end{figure}
+
+Proposition~\ref{prop:mmissboundary} compares a connected set with one set
+$\mathcal A$. For the crossing rule we need a little more. There, a closed set
+is removed from the plane, the line
+$\partial P$ of the border, and a point moves along a ray through what
+remains. The next proposition describes what
+remains, with three facts that the proof of Proposition~\ref{prop:crossing} or
+the next sections use:
+\begin{itemize}
+  \item as long as the point does not meet the closed set, it stays in the same
+    component~(i): between two crossings, the ray does not change sides;
+  \item around each point of a component there is some room~(ii): this is why
+    the inside of a polygon is open (Section~\ref{sec:mjordan});
+  \item far away, there is only one component~(iii): the plane outside a large
+    disc is in one piece, so the ray ends in the outside, whatever its
+    direction.
+\end{itemize}
 
 \begin{proposition}[unbreakable]{Outside a closed set}{mcomponents}
   Let $\mathcal F$ be a closed set.
@@ -2252,6 +2389,12 @@ boundary}{mmissboundary}
 \section{Compact sets}
 \label{sec:mcompact}
 
+Definition~\ref{def:minf} started from a set without a nearest point. When can
+we be sure that a nearest point, or a farthest one, exists? A smallest value can
+be missed in two ways: the points that approach it lead to an edge that is not
+in the set, as in the open disc, or they go to infinity. The compact sets are
+those where neither can happen.
+
 \begin{definition}[unbreakable]{Compact set}{mcompact}
   A subset of $\R$ or of $\R^2$ is \emph{compact} if it is closed and
   bounded. (In a general metric space compactness is defined by open
@@ -2265,6 +2408,8 @@ and finite unions of them are compact: they are closed
 set with a closed set is compact too: the intersection is closed, by
 Proposition~\ref{prop:mclosed}~(ii), and lies in the same disc as the
 compact set.
+
+The next theorem is the reason for this definition.
 
 \begin{theorem}[unbreakable]{Extreme values}{mextreme}
   A continuous real function $f$ on a non-empty compact set $\mathcal A$
@@ -2284,6 +2429,22 @@ compact set.
   with $f(W) \le f(X)$. The idea is to close in on $X_-$ with smaller and
   smaller squares whose part of $\mathcal A$ goes as low as $\mathcal A$
   (Figure~\ref{fig:mextreme}).
+
+  \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
+  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, and cut
+  $\mathcal S$ into four closed quarters $\mathcal S^{(1)}, \dots, \mathcal
+  S^{(4)}$. We show that $\mathcal A \cap \mathcal S^{(i)}$ goes as low as
+  $\mathcal A$ for at least one $i$. Suppose that this is false. Then for
+  each $i$ there is a point $X_i \in \mathcal A$ with
+  \[
+    f(W) > f(X_i) \qquad \text{for every } W \in \mathcal A \cap \mathcal
+    S^{(i)} .
+  \]
+  Let $X_j$ be the one of these four points with the smallest value of $f$.
+  Since $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, there is $W
+  \in \mathcal A \cap \mathcal S$ with $f(W) \le f(X_j)$. This $W$ is in one
+  of the quarters, $\mathcal S^{(i)}$ say, so $f(W) > f(X_i) \ge f(X_j)$: a
+  contradiction.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
@@ -2320,22 +2481,6 @@ compact set.
   \label{fig:mextreme}
   \end{minipage}
 \end{figure}
-
-  \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
-  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, and cut
-  $\mathcal S$ into four closed quarters $\mathcal S^{(1)}, \dots, \mathcal
-  S^{(4)}$. We show that $\mathcal A \cap \mathcal S^{(i)}$ goes as low as
-  $\mathcal A$ for at least one $i$. Suppose that this is false. Then for
-  each $i$ there is a point $X_i \in \mathcal A$ with
-  \[
-    f(W) > f(X_i) \qquad \text{for every } W \in \mathcal A \cap \mathcal
-    S^{(i)} .
-  \]
-  Let $X_j$ be the one of these four points with the smallest value of $f$.
-  Since $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, there is $W
-  \in \mathcal A \cap \mathcal S$ with $f(W) \le f(X_j)$. This $W$ is in one
-  of the quarters, $\mathcal S^{(i)}$ say, so $f(W) > f(X_i) \ge f(X_j)$: a
-  contradiction.
 
   \emph{Step 2: a sequence of squares.} The set $\mathcal A$ is bounded, so
   it lies in a closed square $\mathcal S_0$, of side $L$; and $\mathcal A
@@ -2385,6 +2530,10 @@ for every $x$ in the interval, $x/2$ is in the interval and gives a smaller
 value. On $\R$, which is closed but not bounded, $f(x) = x$ has no smallest
 value either.
 
+If the set is also in one piece, the function takes all the values between the
+smallest and the largest. Appendix~\ref{ch:gaps} uses this for the distances
+from the centre of rotation to the points of the overlap of the two blade discs.
+
 \begin{proposition}[unbreakable]{Values on a compact connected
 set}{mcompactconnected}
   Let $\mathcal A$ be non-empty, compact and connected, and $f$ a
@@ -2405,6 +2554,10 @@ set}{mcompactconnected}
 
 \section{Simple closed curves and lawns}
 \label{sec:mjordan}
+
+The definition of a lawn (Definition~\ref{def:lawn}) speaks of the inside of a
+polygon. That a closed line has an inside and an outside seems obvious; it is
+nevertheless a theorem, and a hard one for general curves.
 
 A \emph{simple closed curve} $\Gamma$ is the image of a path $Y(\tau)$,
 $\tau \in [0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0
@@ -2450,6 +2603,9 @@ line $\partial P$ and the inside is $P$. Three facts follow:
     of the disc either: $\overline P \subset \bar B(Y_0, \rho)$.
 \end{itemize}
 
+A lawn is a polygon without its holes. The boundary of the lawn is what we
+expect, the border and the edges of the holes, and the lawn does not contain it.
+
 \begin{proposition}[unbreakable]{Boundary of a lawn}{mlawnboundary}
   Let $\Omega = P_0 \setminus (\overline{P_1} \cup \dots \cup
   \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then $\Omega$ is
@@ -2460,6 +2616,19 @@ line $\partial P$ and the inside is $P$. Three facts follow:
   \]
   (Figure~\ref{fig:mlawnboundary}).
 \end{proposition}
+
+\begin{proof}
+  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
+  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
+  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
+  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
+  \overline{P_k}$, so
+  \[
+    \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
+  \]
+
+  \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
+  open sets (Proposition~\ref{prop:mclosed}~(ii)).
 
 \begin{figure}[H]
   \centering
@@ -2495,19 +2664,6 @@ line $\partial P$ and the inside is $P$. Three facts follow:
     $\Omega$.}
   \label{fig:mlawnboundary}
 \end{figure}
-
-\begin{proof}
-  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
-  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
-  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
-  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
-  \overline{P_k}$, so
-  \[
-    \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
-  \]
-
-  \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
-  open sets (Proposition~\ref{prop:mclosed}~(ii)).
 
   \emph{Step 2: every point $Y$ of $\partial P_0$ is in $\partial\Omega$.} By
   Proposition~\ref{prop:mdiscs}~(i), we have to show that every disc $B(Y,
@@ -2601,6 +2757,9 @@ also given by Green's theorem (Apostol~\cite{apostol1969calculus},
 Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons
 (Definition~\ref{def:polygon}).
 
+The chapters compare areas more often than they compute them: the grass cut with
+the lawn, the lawn with the cells of the raster. Three rules are enough.
+
 \begin{proposition}[unbreakable]{Monotone and subadditive}{marea}
   \begin{enumerate}[label=(\roman*)]
     \item If $\mathcal A \subset \mathcal B$, then
@@ -2668,10 +2827,15 @@ Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons
 \section{Derivatives}
 \label{sec:mcalculus}
 
-Derivatives of sums, products and composites follow the usual rules; in
+Chapter~\ref{ch:following} studies how the errors of the mower evolve along the
+path, and does so through their derivatives. Derivatives of sums, products and
+composites follow the usual rules; in
 particular the chain rule $\frac{d}{dt} f(g(t)) = f'(g(t))\,g'(t)$ holds
 when $g$ is differentiable at $t$ and $f$ at $g(t)$
 (Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}).
+
+We also have to go back from the derivative to the function: if a quantity has
+the derivative $0$, does it stay constant? The mean value theorem says so.
 
 \begin{theorem}[unbreakable]{Mean value theorem}{mmeanvalue}
   If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is
@@ -2758,6 +2922,10 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   increasing.
 \end{proof}
 
+One step further, a function whose second derivative is $0$ is affine. This
+gives the formula of the lateral error on a straight stretch
+(Proposition~\ref{prop:feedback}).
+
 \begin{proposition}[unbreakable]{Zero second derivative}{mzerosecond}
   If $f'' = 0$ on an interval that contains $0$, then $f(s) = f(0) +
   f'(0)\,s$ on that interval.
@@ -2770,6 +2938,12 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   so $g$ is constant, by the same theorem: $g(s) = g(0) = f(0)$. Therefore
   $f(s) = g(s) + f'(0)\,s = f(0) + f'(0)\,s$.
 \end{proof}
+
+The last fact is about quantities that are known only through an equation. When
+the mower moves, the closest point of the path moves too, but no formula gives
+it: we only know the equation that it satisfies
+(Proposition~\ref{prop:errordyn}). The next theorem says when the solution of an
+equation is a smooth function of the data, so that it can be differentiated.
 
 \begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
   Let $\Psi(P, \tau)$ be a real function of a point $P$ and a number
@@ -2829,6 +3003,10 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 \section{Normal distributions}
 \label{sec:mnormal}
 
+The mower does not follow the planned path exactly, and its lateral errors
+differ from one moment to the next. Chapter~\ref{ch:following} describes them
+as random numbers, with the usual bell-shaped law.
+
 \begin{definition}[unbreakable]{Normal distribution}{mnormal}
   A random number $\xi$ has the \emph{normal distribution}
   $\mathcal N(\bar\xi, \sigma^2)$, of mean $\bar\xi$ and standard deviation
@@ -2842,6 +3020,11 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
   e^{-u^2/2}/\sqrt{2\pi}\,du$. The expectation of a random number is
   written $\mathbb E$.
 \end{definition}
+
+To find the probability of a gap between two passes
+(Proposition~\ref{prop:gaps}), we need the law of the difference of two errors,
+the probability that it exceeds the overlap, and the average length of the gaps.
+The four items below give these.
 
 \begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]
@@ -2981,6 +3164,12 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 
 \section{Least squares}
 \label{sec:mleastsquares}
+
+Section~\ref{sec:learning} predicts the time of a cell by a weighted sum of a
+few features, and chooses the weights that fit a list of examples best. ``Best''
+means that the sum of the squared errors is the smallest, with a small penalty
+on large weights. The next proposition turns this minimisation into a system of
+linear equations.
 
 \begin{proposition}[unbreakable]{Least squares with a ridge penalty}{mridge}
   Let $\mathsf F$ be a matrix with $n_{\mathrm{ex}}$ rows (one per example)

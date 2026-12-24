@@ -1491,6 +1491,97 @@ the plane. In (b), the disc may stick out of $\mathcal A$; only its points
 in $\mathcal A$ must lie in $\mathcal U$. For instance, a closed disc is
 open in itself, although no open disc centred on its circle lies in it.
 
+\begin{proposition}[unbreakable]{Relative boundary and boundary}{mrelbound}
+  Let $\mathcal A$ be a set of points and $\mathcal B$ a subset of $\mathcal
+  A$, neither empty nor $\mathcal A$.
+  \begin{enumerate}[label=(\roman*)]
+    \item $\partial_{\mathcal A}\mathcal B \subset \partial\mathcal B \cap
+      \mathcal A$.
+    \item If $\mathcal A$ is open, $\partial_{\mathcal A}\mathcal B =
+      \partial\mathcal B \cap \mathcal A$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $Y \in \partial_{\mathcal A}\mathcal B$. By
+  Definition~\ref{def:mrelative}~(a), $Y \in \mathcal A$,
+  $\operatorname{dist}(Y, \mathcal B) = 0$ and $\operatorname{dist}(Y,
+  \mathcal A \setminus \mathcal B) = 0$. Since $\mathcal A \setminus \mathcal
+  B \subset \R^2 \setminus \mathcal B$, Proposition~\ref{prop:mapprox} gives
+  \[
+    0 \le \operatorname{dist}(Y, \R^2 \setminus \mathcal B) \le
+    \operatorname{dist}(Y, \mathcal A \setminus \mathcal B) = 0 .
+  \]
+  So $Y$ is at the distance $0$ from $\mathcal B$ and from $\R^2 \setminus
+  \mathcal B$; hence, by Definition~\ref{def:mboundary}, $Y \in
+  \partial\mathcal B$.
+
+  (ii) By (i), it remains to show that $\partial\mathcal B \cap \mathcal A
+  \subset \partial_{\mathcal A}\mathcal B$. Let $Y \in \partial\mathcal B \cap
+  \mathcal A$. Then $Y \in \mathcal A$ and $\operatorname{dist}(Y, \mathcal B)
+  = 0$, so we only have to prove that $\operatorname{dist}(Y, \mathcal A
+  \setminus \mathcal B) = 0$. By Proposition~\ref{prop:mapprox}, this means
+  that every open disc $B(Y, \rho)$ contains a point of $\mathcal A \setminus
+  \mathcal B$.
+
+  Let $\rho > 0$. Since $\mathcal A$ is open, there is an open disc $B(Y, r)
+  \subset \mathcal A$ (Proposition~\ref{prop:mdiscs}~(ii)). Let $\varepsilon =
+  \min(\rho, r)$. Since $Y \in \partial\mathcal B$, the disc $B(Y,
+  \varepsilon)$ contains a point $W \notin \mathcal B$
+  (Proposition~\ref{prop:mdiscs}~(i)). This point is in $B(Y, r) \subset
+  \mathcal A$, so $W \in \mathcal A \setminus \mathcal B$, and $W$ is in $B(Y,
+  \rho)$.
+\end{proof}
+
+\emph{Example} (Figure~\ref{fig:mrelbound}). Let $\mathcal A = [0, 2] \times
+[0, 1]$, a closed rectangle, and let $\mathcal B = [0, 1] \times [0, 1]$ be its
+left half. The boundary $\partial\mathcal B$ is made of the four sides of
+$\mathcal B$, and all of them lie in $\mathcal A$. But only the side $\{1\}
+\times [0, 1]$ is at the distance $0$ from $\mathcal A \setminus \mathcal B =
+(1, 2] \times [0, 1]$: a point $(x, y)$ of $\mathcal B$ is at the distance $1 -
+x$ from this set. So $\partial_{\mathcal A}\mathcal B = \{1\} \times [0, 1]$,
+and the inclusion~(i) is strict. The three other sides of $\mathcal B$ have on
+their other side only points outside $\mathcal A$, which the relative boundary
+ignores.
+
+Now remove the edge of the rectangle: $\mathcal A = (0, 2) \times (0, 1)$ is
+open, and $\mathcal B = (0, 1] \times (0, 1)$. The three other sides are no
+longer in $\mathcal A$, and $\partial_{\mathcal A}\mathcal B = \partial\mathcal
+B \cap \mathcal A = \{1\} \times (0, 1)$, as~(ii) says. The lawn $\Omega$ is
+open too (Proposition~\ref{prop:mlawnboundary}): for a part of the lawn, the
+relative boundary is the part of the ordinary boundary that lies in $\Omega$.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=2.6, font=\small]
+    \fill[blue!12] (0,0) rectangle (1,1);
+    \fill[black!7] (1,0) rectangle (2,1);
+    \draw[thick] (1,0) -- (2,0) -- (2,1) -- (1,1);
+    \draw[blue!70!black, line width=1.6pt] (1,0) -- (0,0) -- (0,1) -- (1,1);
+    \draw[red!80!black, line width=1.6pt] (1,0) -- (1,1);
+    \node at (0.5,0.5) {$\mathcal B$};
+    \node at (1.55,0.5) {$\mathcal A \setminus \mathcal B$};
+    \node at (1,-0.2) {(a) $\mathcal A$ closed};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=2.6, font=\small]
+    \fill[blue!12] (0,0) rectangle (1,1);
+    \fill[black!7] (1,0) rectangle (2,1);
+    \draw[densely dashed] (0,0) rectangle (2,1);
+    \draw[red!80!black, line width=1.6pt] (1,0) -- (1,1);
+    \filldraw[fill=white, draw=red!80!black] (1,0) circle (0.022)
+      (1,1) circle (0.022);
+    \node at (0.5,0.5) {$\mathcal B$};
+    \node at (1.55,0.5) {$\mathcal A \setminus \mathcal B$};
+    \node at (1,-0.2) {(b) $\mathcal A$ open};
+  \end{tikzpicture}
+  \caption{A rectangle $\mathcal A$ and its left half $\mathcal B$ (light
+    blue). Red: the relative boundary $\partial_{\mathcal A}\mathcal B$. (a)
+    With its edge, $\mathcal A$ is closed; $\partial\mathcal B \cap \mathcal A$
+    is the red side and the three blue sides. (b) Without its edge (dashed),
+    $\mathcal A$ is open; $\partial\mathcal B \cap \mathcal A$ is the red side
+    only, without its two ends (hollow).}
+  \label{fig:mrelbound}
+\end{figure}
+
 \begin{definition}[unbreakable]{Connected set}{mconnected}
   A set $\mathcal A$ is \emph{connected} if every subset $\mathcal B$ of
   $\mathcal A$, other than $\emptyset$ and $\mathcal A$, has a non-empty
@@ -1905,35 +1996,9 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     $\operatorname{dist}(Y, \mathcal D_1) = 0$ and $\operatorname{dist}(Y,
     \mathcal D_2) = 0$; therefore $\partial_{\mathcal A}\mathcal B =
     \emptyset$, and $\mathcal A$ is not connected. Yet the circle of
-    $\mathcal D_1$ is part of the boundary $\partial\mathcal B$ and lies in
-    $\mathcal A$: its points are at the distance $0$ from $\R^2 \setminus
-    \mathcal B$, but at a positive distance from $\mathcal A \setminus
-    \mathcal B = \mathcal D_2$. This is why the complement is taken in
-    $\mathcal A$.
-
-    For every set $\mathcal A$ and every $\mathcal B \subset \mathcal A$
-    other than $\emptyset$ and $\mathcal A$, $\partial_{\mathcal
-    A}\mathcal B \subset \partial\mathcal B \cap \mathcal A$: since $\mathcal A
-    \setminus
-    \mathcal B \subset \R^2 \setminus \mathcal B$,
-    Proposition~\ref{prop:mapprox} gives $\operatorname{dist}(Y, \R^2
-    \setminus \mathcal B) \le \operatorname{dist}(Y, \mathcal A \setminus
-    \mathcal B)$, so a point at the distance $0$ from $\mathcal A \setminus
-    \mathcal B$ is at the distance $0$ from $\R^2 \setminus \mathcal B$.
-    Here the inclusion is strict. If $\mathcal A$ is open, such as the lawn
-    (Proposition~\ref{prop:mlawnboundary}), the two sets are equal. Let $Y
-    \in \partial\mathcal B \cap \mathcal A$, and let $B(Y, r) \subset
-    \mathcal A$ be an open disc (Proposition~\ref{prop:mdiscs}~(ii)). Since
-    $\operatorname{dist}(Y, \R^2 \setminus \mathcal B) = 0$, every open disc
-    $B(Y, \varepsilon)$ with $0 < \varepsilon \le r$ contains a point $W
-    \notin \mathcal B$ (Proposition~\ref{prop:mapprox}); this point lies in
-    $B(Y, r) \subset \mathcal A$, so $W \in \mathcal A \setminus \mathcal
-    B$. Every open disc of centre $Y$ contains such a disc $B(Y,
-    \varepsilon)$, hence a point of $\mathcal A \setminus \mathcal B$;
-    therefore, by Proposition~\ref{prop:mapprox}, $\operatorname{dist}(Y,
-    \mathcal A \setminus \mathcal B) = 0$. Since also
-    $\operatorname{dist}(Y, \mathcal B) = 0$, as $Y \in \partial\mathcal
-    B$, the point $Y$ is in $\partial_{\mathcal A}\mathcal B$.
+    $\mathcal D_1$ is part of $\partial\mathcal B$ and lies in $\mathcal A$:
+    this is a case where the inclusion of Proposition~\ref{prop:mrelbound}~(i)
+    is strict.
   \item \emph{Two closed discs that touch}, $\ell = 2\rho$. The midpoint
     $T = \frac12 Q_1 + \frac12 Q_2$ is at the distance $\rho$ from both
     centres, so it is in both discs. Each disc is convex

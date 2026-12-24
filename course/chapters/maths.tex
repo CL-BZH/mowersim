@@ -2010,14 +2010,22 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     (Proposition~\ref{prop:mconvexsets}~(i)), hence connected
     (Theorem~\ref{thm:mconnected}~(iv)), and both contain $T$; therefore,
     by Theorem~\ref{thm:mconnected}~(iii), $\mathcal A = \mathcal D_1 \cup
-    \mathcal D_2$ is connected. For $\mathcal B = \mathcal D_1$, the point
-    $T$ is the boundary point that the definition asks for: $T \in
-    \mathcal B$, so $\operatorname{dist}(T, \mathcal B) = 0$; and with
-    $\bm u = (Q_2 - Q_1)/\ell$, the points $T + s\,\bm u$, $0 < s \le
-    \rho$, are at the distance $\rho - s$ from $Q_2$ and $\rho + s$ from
-    $Q_1$, so they are in $\mathcal A \setminus \mathcal B$, at the
-    distance $s$ from $T$, and $\operatorname{dist}(T, \mathcal A \setminus
-    \mathcal B) = 0$.
+    \mathcal D_2$ is connected. For $\mathcal B = \mathcal D_1$, the point $T$
+    is the boundary point that
+    the definition asks for. First, $T \in \mathcal B$, so
+    $\operatorname{dist}(T, \mathcal B) = 0$. It remains to show that
+    $\operatorname{dist}(T, \mathcal A \setminus \mathcal B) = 0$. The point $T$
+    is in $\mathcal D_2$, but this is not enough: $T$ is also in $\mathcal B$,
+    so
+    $T \notin \mathcal A \setminus \mathcal B$. We need points of $\mathcal A
+    \setminus \mathcal B$ as close to $T$ as we like, and we take them on the
+    segment from $T$ to $Q_2$. Let $\bm u = (Q_2 - Q_1)/\ell$ and $X_s = T +
+    s\,\bm u$, with $0 < s \le \rho$. Then $|X_s - Q_2| = \rho - s < \rho$, so
+    $X_s \in \mathcal D_2$, and $|X_s - Q_1| = \rho + s > \rho$, so $X_s \notin
+    \mathcal D_1 = \mathcal B$. Hence $X_s \in \mathcal A \setminus \mathcal B$,
+    and $\operatorname{dist}(T, \mathcal A \setminus \mathcal B) \le |X_s - T| =
+    s$. This holds for every $s \in (0, \rho]$; therefore
+    $\operatorname{dist}(T, \mathcal A \setminus \mathcal B) = 0$.
   \item \emph{Two open discs that touch}, $\ell = 2\rho$. Now $T$ is in
     neither disc. Let $Y \in \mathcal D_1$ and $Z \in \mathcal
     D_2$. By $(*)$ and $|Z - Q_2| < \rho$, $|Y - Z| > 2\rho - |Y - Q_1| -

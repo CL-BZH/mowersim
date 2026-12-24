@@ -2038,21 +2038,46 @@ $Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
     only candidate would be $T$, which is not in $\mathcal A$: this is why
     the definition asks for a boundary point in $\mathcal A$.
 \end{enumerate}
-In (a) and (c), the components of $\mathcal A$ are $\mathcal D_1$ and
-$\mathcal D_2$. Indeed, $\mathcal D_1$ is connected, as in (b). Let
-$\mathcal C$ be a connected subset of $\mathcal A$ that contains $\mathcal
-D_1$ and a point of $\mathcal D_2$, and take $\mathcal B = \mathcal D_1$,
-neither empty nor $\mathcal C$. A boundary point $Y \in \mathcal C$ of
-$\mathcal B$ relative to $\mathcal C$ would have $\operatorname{dist}(Y,
-\mathcal D_1) = 0$ and $\operatorname{dist}(Y, \mathcal D_2) \le
-\operatorname{dist}(Y, \mathcal C \setminus \mathcal D_1) = 0$
-(Proposition~\ref{prop:mapprox}, since $\mathcal C \setminus \mathcal D_1
-\subset \mathcal D_2$), which the bounds above exclude. So no connected
-subset of $\mathcal A$ is larger than $\mathcal D_1$, and $\mathcal D_1$ is
-a component; likewise $\mathcal D_2$. On the real line, the same reasoning
-shows that $[0, 1] \cup [2, 3]$ is not connected, which agrees with
-Theorem~\ref{thm:mconnint} since this set is not an interval, and
-that its components are $[0, 1]$ and $[2, 3]$.
+
+\emph{The components in the three cases.} In (b), $\mathcal A$ is connected, so
+$\mathcal A$ has a single component, $\mathcal A$ itself. In (a) and (c), the
+components are the two discs $\mathcal D_1$ and $\mathcal D_2$. We prove that
+$\mathcal D_1$ is a component; for $\mathcal D_2$, exchange the two discs. By
+Definition~\ref{def:mcomponent}, there are two things to check.
+\begin{itemize}
+  \item \emph{$\mathcal D_1$ is connected.} A disc is convex
+    (Proposition~\ref{prop:mconvexsets}~(i)), hence connected
+    (Theorem~\ref{thm:mconnected}~(iv)).
+  \item \emph{No larger subset of $\mathcal A$ is connected.} Let $\mathcal C$
+    be a subset of $\mathcal A$ that contains $\mathcal D_1$ and is not equal to
+    $\mathcal D_1$. We show that $\mathcal D_1$ has no boundary point relative
+    to $\mathcal C$. The two discs are disjoint, so the rest $\mathcal C
+    \setminus \mathcal D_1$ lies in $\mathcal D_2$. Let $Y \in \mathcal C$.
+    \begin{itemize}
+      \item If $Y \in \mathcal D_1$, then, by Proposition~\ref{prop:mapprox} and
+        by the bounds of (a) and (c), $\operatorname{dist}(Y, \mathcal C
+        \setminus \mathcal D_1) \ge \operatorname{dist}(Y, \mathcal D_2) > 0$.
+      \item If $Y \in \mathcal C \setminus \mathcal D_1$, then $Y \in \mathcal
+        D_2$ and, by the same bounds, $\operatorname{dist}(Y, \mathcal D_1) >
+        0$.
+    \end{itemize}
+    In both cases $Y \notin \partial_{\mathcal C}\mathcal D_1$; so
+    $\partial_{\mathcal C}\mathcal D_1 = \emptyset$. Since $\mathcal D_1$ is
+    neither empty nor $\mathcal C$, it follows from
+    Definition~\ref{def:mconnected} that $\mathcal C$ is not connected.
+\end{itemize}
+There is no other component: every point of $\mathcal A$ is in $\mathcal D_1$ or
+in $\mathcal D_2$, and two different components have no common point
+(Proposition~\ref{prop:mcomppart}).
+
+\emph{The same on the real line.} Let $\mathcal A = [0, 1] \cup [2, 3]$. This
+set contains $1$ and $2$ but not $\frac32$, so $\mathcal A$ is not an interval;
+hence, by Theorem~\ref{thm:mconnint}, $\mathcal A$ is not connected. The
+components of $\mathcal A$ are $[0, 1]$ and $[2, 3]$. Indeed, $[0, 1]$ is an
+interval, hence connected. A larger subset of $\mathcal A$ contains $1$ and a
+point of $[2, 3]$ but not $\frac32$, so this subset is not an interval, and is
+not connected. The same argument, with $2$ and a point of $[0, 1]$, applies to
+$[2, 3]$.
 
 \begin{proposition}[unbreakable]{A connected set that misses the
 boundary}{mmissboundary}

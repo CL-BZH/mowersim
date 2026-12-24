@@ -196,8 +196,8 @@ square above it.
 Let $P$ be a simple polygon and $X$ a point not on $\partial P$. Take a
 ray (half-line) from $X$ that passes through no vertex of $P$. Then
 $X\in P$ if and only if the ray crosses the edges of $P$ an odd number
-of times. A point is on the lawn if it is in $P_0$ and neither in a hole
-nor on its edges.
+of times. For a lawn, the same holds with the crossings of the
+border and of the holes counted together (for a ray through no vertex).
 \end{essthm}
 
 \begin{essproof}[2]{Each crossing switches sides}{prop:crossing}
@@ -251,9 +251,9 @@ minus a triangle.}
 
 \begin{essthm}[2]{Error of the raster area}{thm:rastererror}
 Let $A$ be the area of $\Omega$, and let its boundary (border and holes)
-be made of $n$ segments of total length $\ell$. Then
+be made of $n$ segments of total length $\ell_\partial$. Then
 \[
-  \bigl|A_{\mathrm{raster}}-A\bigr|\le2\sqrt2\,h\,\ell+2\pi\,n\,h^2.
+  \bigl|A_{\mathrm{raster}}-A\bigr|\le2\sqrt2\,h\,\ell_\partial+2\pi\,n\,h^2.
 \]
 \esswords{only the cells cut by the boundary can be misclassified, so the
 error grows like the perimeter times the cell size; halving $h$ roughly
@@ -268,12 +268,12 @@ $\varepsilon=\sqrt2\,h$ (their diameter) of the boundary, so their total
 area is at most the area of that neighbourhood. Around a segment of
 length $\ell_i$ the neighbourhood is a stadium of area
 $2\varepsilon\ell_i+\pi\varepsilon^2$; adding over the $n$ segments gives
-$2\sqrt2\,h\,\ell+2\pi nh^2$.
+$2\sqrt2\,h\,\ell_\partial+2\pi nh^2$.
 \end{essproof}
 
 \begin{essex}[1]{The garden}{ex:gardenraster}
 The garden has $n=\cnum{gardensegments}$ boundary segments of total
-length $\ell=\SI{\cnum{gardenperimeter}}{\metre}$. With
+length $\ell_\partial=\SI{\cnum{gardenperimeter}}{\metre}$. With
 $h=\SI{\cnum{hm}}{\metre}$ the bound is about
 $\SI{\cnum{gardenbound}}{\metre\squared}$, \cnum{gardenboundpct}\% of the
 area $\SI{\cnum{gardenarea}}{\metre\squared}$, while the actual error is

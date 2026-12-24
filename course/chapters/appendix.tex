@@ -22,6 +22,8 @@
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
   $A_{\mathrm{raster}}$ & area of the lawn measured on the raster &
     Theorem~\ref{thm:rastererror} \\
+  $\ell_\partial$ & total length of the border and of the holes &
+    Theorem~\ref{thm:rastererror} \\
   $P$ & middle of the rear axle, the reference point & Chapter~\ref{ch:mower}
     \\
     $\mathcal{L}$, $(x, y)$ & lawn's frame and its coordinates &
@@ -53,6 +55,8 @@
     Theorem~\ref{thm:bicycle} \\
   $\kmax$, $\Rmin = 1/\kmax$ & largest curvature, minimum turning radius &
     Example~\ref{ex:fulllock} \\
+  $R = 1/|\kappa|$ & radius of the current turn & Proposition~\ref{prop:icr}
+    \\
   $C$ & instantaneous centre of rotation & Proposition~\ref{prop:icr} \\
   $d$, $r$, $w$ & deck offset, blade radius, cutting width &
     Figure~\ref{fig:mower} \\
@@ -71,6 +75,9 @@
     Theorem~\ref{thm:lowerbound} \\
   $a_B$ & area of the union of the blade discs &
     Section~\ref{sec:lowerbound} \\
+  $\rho_{\mathrm{tip}}$, $\rho_{\mathrm{body}}$ & largest distance from $P$
+    to a point of the blade discs, of the footprint &
+    Chapter~\ref{ch:measuring} \\
   $\Delta s$ & spacing of the samples & Proposition~\ref{prop:step} \\
   $A_{\mathrm{cut}}$ & cut area, counted in cells & Definition~\ref{def:cut}
     \\
@@ -95,9 +102,13 @@
   $\eta$ & efficiency & Definition~\ref{def:efficiency} \\
   $\zeta_k$, $\lambda$, $o$, $m$ & clearance of headland pass $k$, spacing,
     overlap, margin & Chapter~\ref{ch:headlands} \\
+  $\varepsilon$ & slack added to the first clearance (in proofs, any small
+    positive number) & Section~\ref{sec:border} \\
   $b_{\max}$ & half-width of the mower & Chapter~\ref{ch:headlands} \\
   $e(R)$ & swing-out on an arc of radius $R$ & Definition~\ref{def:swingout}
     \\
+  $g_b$ & distance from a corner at which a manoeuvre starts &
+    Section~\ref{sec:corners} \\
   $a_{\mathrm{turn}}$ & reach of a turn beyond the rear axle &
     Section~\ref{sec:howmany} \\
   $\varpi$ & lateral position of a swath & Definition~\ref{def:swath} \\
@@ -109,6 +120,9 @@
     \\
   $T_{\mathrm{ord}}$ & time of an order of the passes &
     Definition~\ref{def:passorder} \\
+  $g_p$, $g_n$ & lengths given up on the previous and on the next pass &
+    Section~\ref{sec:noturn} \\
+  $j_{\max}$ & largest end jump for a merge & Section~\ref{sec:endrule} \\
   $\dot\delta_{\max}$, $\mu$ & steering rate, largest rate of change
     of $\kappa$ & Proposition~\ref{prop:sharpness} \\
   $\ell_c$ & length of a ramp from $0$ to $\kmax$ &
@@ -117,7 +131,7 @@
     \\
   $T_{\mathrm{tr}}(q_1, q_2)$, $t(i, a)$ & time of a transfer, of a cell
     mowed in a way & Definition~\ref{def:cellorder} \\
-  $T_{\mathrm{ord}}$ & time of an order of the cells &
+  $T_{\mathrm{cells}}$ & time of an order of the cells &
     Definition~\ref{def:cellorder} \\
   $T^*(S, i, a)$ & least time of an order of the cells of $S$ ending with
     $(i, a)$ & Proposition~\ref{prop:heldkarp} \\
@@ -139,15 +153,18 @@
     distance & Proposition~\ref{prop:purepursuit} \\
   $\sigma_p$, $\sigma_\theta$, $\sigma_e$ & standard deviations of the
     position, heading and lateral errors & Chapter~\ref{ch:following} \\
+  $f_1, \dots, f_5$, $\beta_0, \dots, \beta_5$ & features of a cell, weights
+    of the learned estimate & Section~\ref{sec:learning} \\
 \end{longtable}
 
 Letters that serve inside a single proof, figure or example are defined
 there and are not listed: points such as $I$, $G$, $H$, $M$, $X$, $Y$,
 $Z$, sets such as $B$, $D$, $E$, $F$, $S$, and angles such as $\alpha$,
 $\gamma$, $\psi$, $\chi$. Counts and indices ($i$, $j$, $k$, $m$, $n$) are
-also defined where they are used. Two letters have a second meaning in one
-chapter: in Chapter~\ref{ch:lawn}, $P$, $P_0, \dots, P_k$ are polygons and
-$\ell$ is the length of the boundary; in Chapter~\ref{ch:following}, $\tau$
+also defined where they are used. Two letters have a second meaning: in
+Chapter~\ref{ch:lawn} and in Appendix~\ref{ch:maths}, $P$ is a polygon, and
+$P_0, \dots, P_k$ are the border and the holes of a lawn; in
+Chapter~\ref{ch:following}, $\tau$
 is the distance along the path of its closest point to the mower, and
 $\bm t$ and $\bn$ the unit tangent and normal of the path there.
 

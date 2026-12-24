@@ -101,12 +101,15 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
 \end{figure}
 
 \begin{proposition}{Number of passes}{passcount}
-  An interior of width $W \ge w - 2o$ across $\theta$ (so that the first
-  position is not beyond the last) needs
+  Let the interior have the width $W \ge w - 2o$ across $\theta$. The first
+  pass is at $\varpi_{\min} + w/2 - o$, the last one at $\varpi_{\max} - w/2 +
+  o$ (not before the first, since $W \ge w - 2o$), and two neighbouring passes
+  are at most $\lambda$ apart, so that their bands overlap by at least $o$. The
+  smallest possible number of passes is
   \[
-    N = 1 + \Bigl\lceil \frac{W - w + 2o}{\lambda} \Bigr\rceil
+    N = 1 + \Bigl\lceil \frac{W - w + 2o}{\lambda} \Bigr\rceil ,
   \]
-  passes, at the lateral positions $\varpi_{\min} + w/2 - o + i \lambda$ for
+  reached with the lateral positions $\varpi_{\min} + w/2 - o + i \lambda$ for
   $i = 0, \dots, N - 2$, and $\varpi_{\max} - w/2 + o$ for the last one.
 \end{proposition}
 
@@ -132,6 +135,9 @@ passes in between are $\lambda = w - o$ apart (Figure~\ref{fig:swathpositions}).
   D$. (If $D = 0$, the first and the last positions are the same, $N_g = 0$
   and one pass is enough.)
 \end{proof}
+
+A narrower interior, $W < w - 2o$, gets a single pass in its middle.
+
 
 \begin{example}{The interior of the rectangle}{rectinterior}
   With two headland passes ($\zeta_2 = \cnum{cone} + \cnum{lambda} =
@@ -197,7 +203,7 @@ the end of the pass, the room that the headland must leave.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.84\textwidth]{figures/shift}
+  \includegraphics[width=0.76\textwidth]{figures/shift}
   \caption{The end of a pass (start, green arrow: the rear axle) and the
     start of the next one driven the other way (goal, violet arrow), with
     the mower drawn at both poses: the decks are on the same line (green:
@@ -531,13 +537,13 @@ Proposition~\ref{prop:passcount}. The direction that makes the interior
 narrowest is therefore a good choice.
 
 \begin{theorem}[unbreakable]{Minimum width}{minwidth}
-  Let $P$ be a simple polygon (Definition~\ref{def:polygon}) and $\mathcal
-  R$ the region left when the closures of finitely many holes inside $P$
+  Let $P_0$ be a simple polygon (Definition~\ref{def:polygon}) and $\mathcal
+  R$ the region left when the closures of finitely many holes inside $P_0$
   are removed from it, such as a lawn or its interior. The width of
   $\mathcal R$ across $\theta$ is $W(\theta) = \sup_{X \in \mathcal R} X
   \cdot \bn(\theta) - \inf_{X \in \mathcal R} X \cdot \bn(\theta)$. Its
   smallest value $\min_\theta W(\theta)$ is reached at the direction of an
-  edge of the convex hull of the vertices of $P$
+  edge of the convex hull of the vertices of $P_0$
   (Figure~\ref{fig:minwidth}).
 \end{theorem}
 
@@ -571,44 +577,45 @@ narrowest is therefore a good choice.
 
 \begin{proof}
   Write $\bn = \bn(\theta)$, and let $\mathcal H$ be the convex hull of
-  the vertices $V_1, \dots, V_n$ of $P$.
+  the vertices $V_1, \dots, V_n$ of $P_0$.
 
-  \emph{Step 1: $P$ lies in $\mathcal H$.} First, the edges lie in $\mathcal
+  \emph{Step 1: $P_0$ lies in $\mathcal H$.} First, the edges lie in $\mathcal
   H$: a point of the edge $[V_i, V_{i+1}]$ is $(1 - t)V_i + tV_{i+1}$ with $t
   \in [0, 1]$, a convex combination of vertices, and $\mathcal H$ is the set
-  of these combinations (Proposition~\ref{prop:mhull}~(i)). So $\partial P
-  \subset \mathcal H$. Now let $X \in P$, and let $\bm e$ be a unit vector.
+  of these combinations (Proposition~\ref{prop:mhull}~(i)). So $\partial P_0
+  \subset \mathcal H$. Now let $X \in P_0$, and let $\bm e$ be a unit vector.
   The half-line $\{X + \tau\bm e : \tau \ge 0\}$ is connected
   (Theorems~\ref{thm:mconnint} and~\ref{thm:mconnected}~(i)). It contains $X
-  \in P$ and, since $P$ is bounded, points outside $P$; therefore, by
+  \in P_0$ and, since $P_0$ is bounded, points outside $P_0$; therefore, by
   Proposition~\ref{prop:mmissboundary}, it contains a point $X_+$ of $\partial
-  P$. The opposite half-line contains a point $X_-$ of $\partial P$ in the
+  P_0$. The opposite half-line contains a point $X_-$ of $\partial P_0$ in the
   same way. The point $X$ lies on the segment $[X_-, X_+]$, whose ends are in
   the convex set $\mathcal H$; hence $X \in \mathcal H$.
 
-  \emph{Step 2: the extreme values over $P$ are those at the vertices.} Let
+  \emph{Step 2: the extreme values over $P_0$ are those at the vertices.} Let
   $V_a$ be a vertex where $V_i \cdot \bn$ is the largest. We show that
-  $\sup_{X \in P} X \cdot \bn = V_a \cdot \bn$.
+  $\sup_{X \in P_0} X \cdot \bn = V_a \cdot \bn$.
   \begin{itemize}
-    \item \emph{No point of $P$ gives more.} If $X \in P$, then $X \in
+    \item \emph{No point of $P_0$ gives more.} If $X \in P_0$, then $X \in
       \mathcal H$ by Step~1, so $X \cdot \bn \le V_a \cdot \bn$
       (Proposition~\ref{prop:mhull}~(ii)).
-    \item \emph{Points of $P$ come as close as we like.} Let $\varepsilon >
-      0$. Since $V_a \in \partial P$, the disc $B(V_a, \varepsilon)$ contains
-      a point $X$ of $P$ (Proposition~\ref{prop:mdiscs}~(i)), and by the
+    \item \emph{Points of $P_0$ come as close as we like.} Let $\varepsilon >
+      0$. Since $V_a \in \partial P_0$, the disc $B(V_a, \varepsilon)$ contains
+      a point $X$ of $P_0$ (Proposition~\ref{prop:mdiscs}~(i)), and by the
       Cauchy--Schwarz inequality
       \[
         X \cdot \bn = V_a \cdot \bn + (X - V_a) \cdot \bn \ge V_a \cdot \bn -
         |X - V_a| > V_a \cdot \bn - \varepsilon .
       \]
   \end{itemize}
-  In the same way, $\inf_{X \in P} X \cdot \bn = V_b \cdot \bn$, where $V_b$ is
+  In the same way, $\inf_{X \in P_0} X \cdot \bn = V_b \cdot \bn$, where $V_b$
+  is
   a vertex where $V_i \cdot \bn$ is the smallest.
 
   \emph{Step 3: the holes do not change the width.} Since $\mathcal R \subset
-  P$, no point of $\mathcal R$ gives more than $V_a \cdot \bn$. We show that
+  P_0$, no point of $\mathcal R$ gives more than $V_a \cdot \bn$. We show that
   points of $\mathcal R$ also come as close as we like. The closures of the
-  holes lie in $P$, and $V_a \in \partial P$ is not in $P$, so $V_a$ is in
+  holes lie in $P_0$, and $V_a \in \partial P_0$ is not in $P_0$, so $V_a$ is in
   none of them. Their union is closed (Proposition~\ref{prop:mclosed}~(ii)),
   so $V_a$ is at a distance $\rho > 0$ from it
   (Proposition~\ref{prop:mdiscs}~(iv)). For $\varepsilon < \rho$, the point
@@ -619,7 +626,7 @@ narrowest is therefore a good choice.
     W(\theta) = V_a \cdot \bn(\theta) - V_b \cdot \bn(\theta) = (V_a - V_b)
     \cdot \bn(\theta) .
   \]
-  Moreover, $P$ is open and not empty, so it contains a disc of some radius
+  Moreover, $P_0$ is open and not empty, so it contains a disc of some radius
   $r_0 > 0$, and $W(\theta) \ge 2r_0 > 0$ for every $\theta$.
 
   \emph{Step 4: the critical directions are those of the edges of the hull.}
@@ -797,8 +804,15 @@ here the passes of the two arms end in different places, and the jumps send the
 mower from one arm to the other. The uncut \cnum{patuncutmin} to
 \SI{\cnum{patuncutmax}}{\percent} is the strip
 along the boundary and the corners of the lawn left by the headland
-(Chapter~\ref{ch:headlands}), plus small gaps where the rings meet the
-passes.
+(Chapter~\ref{ch:headlands}), plus
+small gaps where the rings meet the passes. On the rectangle with the lateral
+order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
+\cnum{rectW})}}{\metre} of border is \SI{\cnum{conestrip}}{\metre} wide, about
+\SI{\fpeval{round(2 * (\cnum{rectL} + \cnum{rectW}) * \cnum{conestrip},
+1)}}{\metre\squared}, half of the
+\SI{\fpeval{round((1 - \cnum{patrectangleadjacentcut} / 100) * \cnum{rectA},
+1)}}{\metre\squared} missed; nearly all the rest is at the four corners, about
+\SI{2}{\metre\squared} each, and the passes leave nothing between them.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.6\textwidth}
@@ -821,8 +835,10 @@ passes.
 \end{figure}
 
 \begin{inwords}[unbreakable]
-  Parallel passes cost one turn each, so they run across the smallest width
-  of the interior. A car-like mower cannot turn forward into the next pass
+  Between two parallel passes there is a turn, so the passes run in the
+  direction across which the interior is narrowest, along its long side: this
+  makes the fewest passes. A car-like mower cannot turn forward into the next
+  pass
   without a loop; a forward turn without a loop needs a pass about
   $2\Rmin$ away (three passes away for the default mower, with a short
   right arc first; the simple $\pw{L}^+\pw{S}^+\pw{L}^+$ from four); driving

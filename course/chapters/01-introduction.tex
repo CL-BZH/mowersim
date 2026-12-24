@@ -22,8 +22,16 @@ foundations: what a lawn is, how the mower moves, how to join two poses by the
 shortest drivable path, and how to measure a path. The second part
 (Chapters~\ref{ch:headlands} to~\ref{ch:search}) builds a planner on them,
 then makes its paths drivable by a real machine and asks what search and
-learning can add (Figure~\ref{fig:courseplan}). Each chapter
-derives its results completely, then shows where they are in the code.
+learning can add (Figure~\ref{fig:courseplan}). Each chapter derives its
+results, then shows where they are in the code. A few deep theorems are quoted
+with a reference instead of a proof: those of Dubins and of Reeds and Shepp on
+the shortest paths, and the Jordan curve theorem.
+
+The reader needs first-year calculus (derivatives, integrals, the chain rule),
+vectors and trigonometry in the plane. The facts of topology, convexity and
+probability that the proofs use are collected in Appendix~\ref{ch:maths}, with
+their own proofs; the chapters cite them where they serve, so the appendix can
+be read when a citation leads there, or skipped at first.
 
 \begin{description}
   \item[Chapter~\ref{ch:lawn}, the lawn.]
@@ -117,7 +125,7 @@ derives its results completely, then shows where they are in the code.
   \caption{The plan of the course. The four chapters on the left are the
     foundations used everywhere; the planner is built from the headlands to
     the order of the cells, then made drivable, followed with a
-    simulated controller, and improved by search and learning. Every plan is
+    simulated controller, and examined by search and learning. Every plan is
     judged by
     the measures of Chapter~\ref{ch:measuring}.}
   \label{fig:courseplan}
@@ -129,8 +137,10 @@ Everything in this course is implemented in the Python package
 \code{mowersim}, in the same repository. The figures that show trajectories
 and coverage maps are drawn by the code (\code{tools/course\_figures.py}), so
 they show what the code computes. A single function, \code{evaluate}, measures
-every trajectory, whatever produced it: two methods can then only differ by
-their paths, never by the way they are scored.
+every planned path, whatever produced it: two methods can then only differ by
+their paths, never by the way they are scored. (Chapter~\ref{ch:following},
+which simulates the drive itself, takes the time from the clock of the
+simulation.)
 
 \section{Conventions}
 

@@ -28,11 +28,13 @@ Let the interior be crossed at most once by every line along $\theta$,
 let $\varpi_{\min}$, $\varpi_{\max}$ be the extreme values of $X\cdot\bn$ over
 it,
 and $W=\varpi_{\max}-\varpi_{\min}$. With the cutting width $w$, the overlap $o$
-and the spacing $\lambda=w-o$, if $W\ge w-2o$ the interior needs
+and the spacing $\lambda=w-o$, if $W\ge w-2o$ and neighbouring passes are at
+most $\lambda$
+apart, the smallest number of passes is
 \[
   N=1+\Bigl\lceil\frac{W-w+2o}{\lambda}\Bigr\rceil
 \]
-passes, at the lateral positions $\varpi_{\min}+w/2-o+i\lambda$ for
+at the lateral positions $\varpi_{\min}+w/2-o+i\lambda$ for
 $i=0,\dots,N-2$, and $\varpi_{\max}-w/2+o$ for the last one.
 \esswords{the first and last bands reach $o$ beyond the edge of the
 interior, which itself lies $o$ inside the cut of the last ring: they
@@ -151,8 +153,9 @@ $X\cdot\bn(\theta)$ over it. The smallest width $\min_\theta W(\theta)$ of
 a simple polygon, with or without holes inside it, is reached at the direction
 of an edge
 of its convex hull.
-\esswords{parallel passes cost one turn each, so they run across the
-smallest width; only the directions of the hull's edges need to be
+\esswords{there is a turn between two passes, so they run in the direction
+across which the region is narrowest; only the directions of the hull's edges
+need to be
 tried.}
 \end{essthm}
 

@@ -87,7 +87,7 @@ next.
   $q_{\mathrm h}$
   the pose at the end of the headland, its cost is
   \[
-    T_{\mathrm{ord}} = T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i_1,
+    T_{\mathrm{cells}} = T_{\mathrm{tr}}\bigl(q_{\mathrm h}, \mathrm{entry}(i_1,
     a_1)\bigr)
       + \sum_{j=1}^{n-1} T_{\mathrm{tr}}\bigl(\mathrm{exit}(i_j, a_j),
         \mathrm{entry}(i_{j+1}, a_{j+1})\bigr)
@@ -164,7 +164,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   $\sigma$. The new order $\sigma^+$ makes one more transfer and mows one more
   cell, so
   \[
-    T_{\mathrm{ord}}(\sigma^+) = T_{\mathrm{ord}}(\sigma) +
+    T_{\mathrm{cells}}(\sigma^+) = T_{\mathrm{cells}}(\sigma) +
     T_{\mathrm{tr}}\bigl(\mathrm{exit}(i, a), \mathrm{entry}(j, b)\bigr) +
     t(j, b) . \tag{$*$}
   \]
@@ -176,7 +176,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   $\sigma^+$ be an order of $S \cup \{j\}$ that ends with $(j, b)$ and has the
   least cost, $T^*(S \cup \{j\}, j, b)$, and let $(i, a)$ be the end of
   $\sigma$. The order $\sigma$ mows the cells of $S$ and ends with $(i, a)$,
-  so $T_{\mathrm{ord}}(\sigma) \ge T^*(S, i, a)$ by the definition of $T^*$.
+  so $T_{\mathrm{cells}}(\sigma) \ge T^*(S, i, a)$ by the definition of $T^*$.
   With $(*)$,
   \[
     T^*(S \cup \{j\}, j, b) \ge T^*(S, i, a) +
@@ -415,8 +415,9 @@ A heuristic that never overestimates makes A* return an optimal path
 one may overestimate a little, and the bins drop poses that a finer
 search would have kept, so Hybrid A* gives a good path rather than the
 best one; it is also not guaranteed to find one, within its budget of 6000
-expansions, when one exists. It ends in one way only: every ten
-expansions it tries to finish with a direct collision-free Reeds--Shepp
+expansions, when one exists. Before the
+search, and then every ten expansions, it tries to finish with a direct
+collision-free Reeds--Shepp
 path to the goal, and stops when one exists, which happens as soon as the
 goal is in sight; this also makes it fast in open spaces
 (Figure~\ref{fig:hybrid}).
@@ -458,6 +459,14 @@ that join them.
   \item Plan the passes of each cell in the chosen way, the turns between
     them, and the transfer to its entry (direct, or by Hybrid A*).
 \end{enumerate}
+The first step compares the two plans by their time alone. The faster one may
+cut a little less: on the rectangle, \code{skip} takes
+\SI{\cnum{patrectangleskiptime}}{\minute} and cuts
+\cnum{patrectangleskipcut}\%, against
+\SI{\cnum{patrectangleadjacenttime}}{\minute} and
+\cnum{patrectangleadjacentcut}\% for \code{adjacent}. Whoever prefers the grass
+to the half-minute asks for the other plan (\code{-{}-pattern adjacent}).
+
 Figure~\ref{fig:final} shows the plans on the three example lawns, and the
 table below their numbers.
 
@@ -502,7 +511,7 @@ The order of the cells changes little, and the estimates of the transfers
 are its weak point. Against a greedy order that takes each time the cell and
 the way with the
 least transfer time plus mowing time (not quite the greedy rule of
-Chapter~\ref{ch:split}, which takes the cell whose first pass is closest,
+Chapter~\ref{ch:split}, which takes the cell with the closest outermost swath,
 so the times differ slightly), the optimal order of the cells gives:
 \begin{itemize}
   \item on the garden with the order with jumps,
@@ -560,9 +569,10 @@ arcs, these take \SI{\cnum{bdgardenarcsstops}}{\minute} out of
 \end{figure}
 
 \begin{inwords}
-  The cells are mowed in the order, and each in the way, that makes the
-  transfers between them and the cells themselves fastest, found exactly by
-  trying all orders in a clever way; the transfers themselves are planned by a
+  The cells are mowed in the order, and each in the way, for which the
+  estimated time of the transfers and of the cells is the least, found exactly
+  by comparing all orders in a clever way; the transfers themselves are planned
+  by a
   search that drives short arcs forward and in reverse, guided by an estimate of
   the remaining time. On these lawns the order hardly matters: the time is lost
   in turns, curves and stops, which the next chapters examine.

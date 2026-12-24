@@ -46,8 +46,10 @@ the steering towards the start of the next piece while standing. The
 forward only, over the next \SI{4}{\metre} from the previous one; a piece
 ends when the estimated pose passes its end, within its last
 \SI{0.5}{\metre}. The
-executed motion is again a list of short arcs, measured as any plan
-(Figure~\ref{fig:loop}).
+executed motion is again a list of short arcs, whose coverage and collisions are
+measured as those of a plan (Figure~\ref{fig:loop}). Its time is the clock of
+the simulation: Definition~\ref{def:time} would count as an arc, at the speed
+of arcs, every step of a straight pass on which the steering corrects a little.
 
 \begin{figure}[H]
   \centering
@@ -78,8 +80,10 @@ executed motion is again a list of short arcs, measured as any plan
 
 \section{Feedback with feedforward}
 
-Let $e_y$ be the signed distance from the middle $P$ of the rear axle to the
-closest point of the path (positive to the left of the direction of travel), and
+Let $e_y$ be the distance between the middle $P$ of the rear axle and the
+closest
+point of the path, counted positive when $P$ is to the left of the path (seen in
+the direction of travel) and negative when $P$ is to the right, and
 $e_\theta$ the direction of travel of the mower minus that of the path
 there (driving forward, the direction of travel is the heading); let
 $\kappa$ be the curvature the mower drives and $\kappa_{\mathrm{ref}}$
@@ -106,9 +110,9 @@ travel; Figure~\ref{fig:errors}).
     \node[blue!70!black, below] at (3.6,0.45) {planned path};
   \end{tikzpicture}
   \caption{The errors of the mower with respect to the path: $e_y$, the
-    signed distance from the middle $P$ of the rear axle to the closest point
-    of the path
-    (positive to the left), and $e_\theta$, the direction of travel of the
+    signed distance between the middle $P$ of the rear axle and the closest
+    point of the path (positive when $P$ is to the left of the path), and
+    $e_\theta$, the direction of travel of the
     mower (here forward, along its heading) minus that of the path at that
     point.}
   \label{fig:errors}
@@ -512,7 +516,13 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     of a short reverse piece of a manoeuvre its goal point runs past the
     end of the piece, and the mower leaves the piece with a heading error;
     when the next piece starts with arcs at full lock, the steering is
-    saturated there and cannot correct it, and the error grows.
+    saturated there and cannot correct it, and the error grows. Without errors,
+    and with errors of
+    \SI{2}{\centi\metre}, all the deviations of pure pursuit beyond
+    \SI{20}{\centi\metre} are at this one place of the plan. How large they
+    are depends on the heading with which the mower happens to arrive there, so
+    the runs with errors of \SI{2}{\centi\metre} can do better, by chance, than
+    the run without errors.
   \item[With satellite positioning with corrections]
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
@@ -530,8 +540,10 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     outline $m = \SI{\cnum{mgcm}}{\centi\metre}$ from the boundary, so in
     these runs it came $\cnum{mgcm} - (\cnum{folfb5clearv})$ and
     $\cnum{mgcm} - (\cnum{folfb10clearv})$ centimetres closer than
-    planned: about twice $\sigma_p$. The margin must grow accordingly,
-    which means a wider uncut strip along the boundary.
+    planned: about twice $\sigma_p$. To keep the outline on the lawn, the
+    margin must therefore be at least about $2\sigma_p$ (not only
+    \SI{\cnum{mgcm}}{\centi\metre}), which means a wider uncut strip along the
+    boundary.
 \end{description}
 
 The coverage hardly changes, and even grows a little: the wandering passes
@@ -539,7 +551,7 @@ cut some of the strip along the boundary that the plan leaves. The raster of
 \SI{\cnum{hcm}}{\centi\metre} cannot see the thinner gaps that open between two
 passes; a simple model estimates them.
 
-\begin{proposition}{Gaps between passes}{gaps}
+\begin{proposition}[unbreakable]{Gaps between passes}{gaps}
   If the lateral errors of two neighbouring passes are independent, normal,
   with mean $0$ and standard deviation $\sigma_e$, a gap opens between them
   where the errors move them apart by more than the overlap $o$, which
@@ -658,7 +670,14 @@ passes; a simple model estimates them.
 
 Errors at successive points of a pass are not independent (the controller
 smooths them over about $\ell_s$), so the gaps come in streaks rather than
-scattered points, but their total length follows the same fraction.
+scattered points, but their total length follows the same fraction. The
+simulation is
+kind on one point: it draws a new, independent error every \SI{0.1}{\second},
+and the controller averages these errors out. An error that lasts, such as the
+slow drift of a satellite position, is not averaged: the controller follows the
+estimate, so a shift of the estimate shifts the driven path by as much. Two
+neighbouring passes driven some minutes apart can then be shifted differently,
+and the overlaps above can be too small for such errors.
 Figure~\ref{fig:following} shows one of the runs with errors of
 \SI{5}{\centi\metre}.
 

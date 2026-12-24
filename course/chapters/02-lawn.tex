@@ -76,7 +76,8 @@ the fine raster on which the cut grass will be measured.
   disjoint. The boundary of the lawn is made of the border and of the edges
   of the holes: $\partial\Omega = \partial P_0 \cup \partial P_1 \cup \dots
   \cup \partial P_k$ (Proposition~\ref{prop:mlawnboundary}). The mower must
-  cut all of $\Omega$, and its body must stay in $\Omega$.
+  cut all of $\Omega$, and must stay in $\Omega$ entirely, body and deck housing
+  (the footprint of Section~\ref{sec:deck}).
 \end{definition}
 
 The two requirements pull against each other along the boundary: a mower
@@ -503,6 +504,32 @@ neither in a hole nor on its edges: by Definition~\ref{def:lawn},
   X \in \Omega \iff X \in P_0
   \text{ and } X \notin \overline{P_i} \text{ for } i = 1, \dots, k .
 \]
+The rule then holds for the whole boundary at once.
+
+\begin{proposition}{Crossing rule for a lawn}{crossinglawn}
+  Let $X$ be a point not on $\partial\Omega$, and take a half-line from $X$
+  that passes through no vertex of the border or of the holes. Then $X \in
+  \Omega$ if and only if the half-line crosses the edges of the border and of
+  the holes, all counted together, an odd number of times.
+\end{proposition}
+
+\begin{proof}
+  Let $n_0$ be the number of crossings with the border $\partial P_0$ and $n_i$
+  the number of crossings with the edges of the hole $P_i$. By
+  Proposition~\ref{prop:crossing}, $n_i$ is odd if and only if $X \in P_i$, for
+  $i = 0, \dots, k$. The closures of the holes are disjoint and lie in $P_0$
+  (Definition~\ref{def:lawn}), and $X$ is on no edge. Three cases are
+  possible:
+  \begin{itemize}
+    \item $X \in \Omega$: $n_0$ is odd and all the $n_i$, $i \ge 1$, are even,
+      so the sum is odd;
+    \item $X$ is in a hole: $n_0$ is odd, the number of this hole is odd and
+      those of the other holes are even, so the sum is even;
+    \item $X \notin P_0$: $X$ is in no hole either, so all the numbers are
+      even, and so is the sum.
+  \end{itemize}
+\end{proof}
+
 The code uses the crossing rule as implemented in Matplotlib
 (\code{Path.contains\_points}), applied to the border and to each hole.
 The rule does not depend on the orientation of the polygons, which only
@@ -529,7 +556,9 @@ answer is given.
   long and delicate. For a polygon it has an elementary proof (Courant and
   Robbins~\cite{courant1996what}, in their chapter on topology), which uses
   the parity of the number of crossings of a ray to define the two regions;
-  the proof above goes the other way and takes the theorem as known.
+  the proof of
+  Proposition~\ref{prop:crossing} goes the other way and takes the theorem as
+  known.
 \end{aside}
 
 \section{The raster}
@@ -791,10 +820,10 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 \begin{theorem}{Error of the raster area}{rastererror}
   Let $A$ be the area of $\Omega$, and let its boundary (border and holes,
   Proposition~\ref{prop:mlawnboundary}) be made of $n$ segments of total length
-  $\ell$. Then
+  $\ell_\partial$. Then
   \[
     \bigl|A_{\mathrm{raster}} - A\bigr|
-    \;\le\; 2\sqrt2\,h\,\ell \;+\; 2\pi\,n\,h^2 .
+    \;\le\; 2\sqrt2\,h\,\ell_\partial \;+\; 2\pi\,n\,h^2 .
   \]
 \end{theorem}
 
@@ -844,7 +873,8 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   holes together, as in the statement (for the garden of
   Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
   let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +
-  \ell_n = \ell$. The points within distance $\varepsilon$ of segment $i$
+  \ell_n = \ell_\partial$. The points within distance $\varepsilon$ of segment
+  $i$
   form a \emph{stadium} (Figure~\ref{fig:stadium}): the points whose
   closest point on the segment is inside it form a rectangle
   $\ell_i \times 2\varepsilon$, with $\varepsilon$ on each side; those
@@ -925,8 +955,8 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   \[
     \operatorname{area}(T_\varepsilon)
     \le \sum_{i=1}^n \bigl(2\varepsilon\,\ell_i + \pi \varepsilon^2\bigr)
-    = 2\varepsilon\,\ell + n\pi\varepsilon^2
-    = 2\sqrt2\,h\,\ell + 2\pi\,n\,h^2 .
+    = 2\varepsilon\,\ell_\partial + n\pi\varepsilon^2
+    = 2\sqrt2\,h\,\ell_\partial + 2\pi\,n\,h^2 .
   \]
 \end{proof}
 
@@ -941,10 +971,11 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 \begin{example}{The garden}{gardenraster}
   The garden of Figure~\ref{fig:lawns} has $n = \cnum{gardenborder} +
   \cnum{gardenhole1} + \cnum{gardenhole2} = \cnum{gardensegments}$ boundary
-  segments, of total length $\ell = \SI{\cnum{gardenperimeter}}{\metre}$.
+  segments, of total length $\ell_\partial =
+  \SI{\cnum{gardenperimeter}}{\metre}$.
   With $h = \SI{\cnum{hm}}{\metre}$ the bound is
   \[
-    2\sqrt2\,h\,\ell + 2\pi\,n\,h^2
+    2\sqrt2\,h\,\ell_\partial + 2\pi\,n\,h^2
     = 2\sqrt2 \times \cnum{hm} \times \cnum{gardenperimeter} + 2\pi \times
       \cnum{gardensegments} \times \cnum{hm}^2
     \approx \cnum{gardenboundA} + \cnum{gardenboundB}

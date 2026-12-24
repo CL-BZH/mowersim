@@ -110,8 +110,10 @@ $t_{\mathrm{shift}}\,\dot\delta_{\max}$. When this is at least
 $2\delta_{\max}$, from full lock on one side to full lock on the other, the
 curvature may still jump at a change of direction. For the default mower,
 $\SI{\cnum{mtshift}}{\second} \times \SI{\cnum{msteerrate}}{\degree\per\second}
-= \cnum{stopturn}°$, at least $2\delta_{\max} = \cnum{twodmax}°$, so the
-code allows the jump at every stop.
+= \cnum{stopturn}°$, at least $2\delta_{\max} = \cnum{twodmax}°$. The code
+allows the jump at every
+stop, without checking this condition: it must be checked by hand for another
+mower.
 
 \section{A turn with ramps}
 

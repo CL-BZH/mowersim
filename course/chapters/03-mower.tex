@@ -744,8 +744,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   the path between the two poses is given by the bicycle model.
 \end{aside}
 
-This is why the pose is the position of the middle of the rear axle. The
-point $Q = P + a\,\bu + b\,\bn$ has the velocity $\bv_Q = \bv_P +
+Why is the pose the position of the middle of the rear axle, and not of
+another point? The point $Q = P + a\,\bu + b\,\bn$ has the velocity $\bv_Q =
+\bv_P +
 \omega\,J(a\,\bu + b\,\bn) = (v - \omega b)\,\bu + \omega a\,\bn$, since
 $J\bu = \bn$ and $J\bn = -\bu$: it is along the heading for every $\omega$
 if and only if $a = 0$. So the points of the line of the rear axle are the
@@ -1559,6 +1560,26 @@ blades cut, $K$ has been over: a bound on the area that $K$ covers is also a
 bound on the grass cut. Why the discs themselves are not followed is
 explained at the end of the section.
 
+That $K$ is the set $V$ of the points within $r$ of the segment
+$[U_2, U_1]$ is checked in three steps.
+\begin{itemize}
+  \item $V$ is convex. Let $X_1$, $X_2$ be within $r$ of the points $Z_1$,
+    $Z_2$ of the segment, and $t \in [0, 1]$. The point $Z = t
+    Z_1 + (1 - t) Z_2$ is on the segment, and the point $X = t
+    X_1 + (1 - t) X_2$ has $X - Z = t (X_1 - Z_1) + (1 -
+    t)(X_2 - Z_2)$, so, by the triangle inequality,
+    \[
+      |X - Z| \le t |X_1 - Z_1| + (1 - t) |X_2 - Z_2| \le r :
+    \]
+    $X$ is in $V$.
+  \item $V$ contains the two discs, and $K$ is the smallest convex set
+    that contains them, so $K \subset V$.
+  \item Conversely, a point of $V$ is $Z + \bm{z}$ with $Z = t U_1 +
+    (1 - t) U_2$ on the segment and $|\bm{z}| \le r$. Then $Z +
+    \bm{z} = t (U_1 + \bm{z}) + (1 - t)(U_2 + \bm{z})$, where
+    $U_1 + \bm{z}$ and $U_2 + \bm{z}$ are in the discs, so it is in $K$.
+\end{itemize}
+
 \begin{figure}[H]
   \centering
   \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}
@@ -1663,33 +1684,14 @@ explained at the end of the section.
     \SI{1}{\metre}$ (dotted: the line of the rear axle and a radius $\rho$),
     tighter than full
     lock to make the gap visible; the box on the right enlarges the front
-    notch 9 times. The circle of radius $\rho = \SI{\cnum{hullrhotwo}}{\metre}$
+    notch 9 times. The circle of radius $\rho = \SI{\cnum{hullrho}}{\metre}$
     crosses the discs in two arcs (blue), with a gap of
     \SI{\cnum{hullgap}}{\centi\metre} in the notch (red) between them; it
     meets $K$ in a single arc (blue and red). At full lock the gaps are much
-    smaller (Figure~\ref{fig:gappoints}).}
+    smaller (Figure~\ref{fig:gappoints}). Arcs~1 and~2 serve at the end of this
+    section.}
   \label{fig:hull}
 \end{figure}
-
-That $K$ is the set $V$ of the points within $r$ of the segment
-$[U_2, U_1]$ is checked in three steps.
-\begin{itemize}
-  \item $V$ is convex. Let $X_1$, $X_2$ be within $r$ of the points $Z_1$,
-    $Z_2$ of the segment, and $\lambda \in [0, 1]$. The point $Z = \lambda
-    Z_1 + (1 - \lambda) Z_2$ is on the segment, and the point $X = \lambda
-    X_1 + (1 - \lambda) X_2$ has $X - Z = \lambda (X_1 - Z_1) + (1 -
-    \lambda)(X_2 - Z_2)$, so, by the triangle inequality,
-    \[
-      |X - Z| \le \lambda |X_1 - Z_1| + (1 - \lambda) |X_2 - Z_2| \le r :
-    \]
-    $X$ is in $V$.
-  \item $V$ contains the two discs, and $K$ is the smallest convex set
-    that contains them, so $K \subset V$.
-  \item Conversely, a point of $V$ is $Z + \bm{z}$ with $Z = \lambda U_1 +
-    (1 - \lambda) U_2$ on the segment and $|\bm{z}| \le r$. Then $Z +
-    \bm{z} = \lambda (U_1 + \bm{z}) + (1 - \lambda)(U_2 + \bm{z})$, where
-    $U_1 + \bm{z}$ and $U_2 + \bm{z}$ are in the discs, so it is in $K$.
-\end{itemize}
 
 Here is the idea of Proposition~\ref{prop:weff} below. In a turn of constant
 curvature, every
@@ -1720,6 +1722,25 @@ has not been over before: the annulus of Proposition~\ref{prop:blades},
 of area $\pi(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)$, over the
 distance $2\pi R$ of a full turn, but now on every short piece of the turn,
 not only on average.
+
+\begin{proposition}{Area swept per metre}{weff}
+  Let the mower drive on an arc of curvature $\kappa \neq 0$
+  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that the
+  distances from $C$ to the points of the deck hull $K$ fill the interval
+  $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$ of
+  Proposition~\ref{prop:blades}, and that every circle about $C$ meets $K$
+  in a single arc (or not at all). While
+  $P$ travels a distance $|ds|$, forward or in reverse, the area that $K$
+  covers for the first time is at most $\weff(\kappa)\,|ds|$, where
+  \[
+    \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
+      - \rho_{\mathrm{in}}^2}{2R}
+  \]
+  with equality when $K$ has not been over any of that area before and the
+  step is too short for $K$ to come back round to where it started.
+  Straight ahead, the same holds
+  with $\weff(0) = w$.
+\end{proposition}
 
 \begin{figure}[H]
   \centering
@@ -1832,25 +1853,6 @@ not only on average.
   \label{fig:sliding}
 \end{figure}
 
-\begin{proposition}{Area swept per metre}{weff}
-  Let the mower drive on an arc of curvature $\kappa \neq 0$
-  ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that the
-  distances from $C$ to the points of the deck hull $K$ fill the interval
-  $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$ of
-  Proposition~\ref{prop:blades}, and that every circle about $C$ meets $K$
-  in a single arc (or not at all). While
-  $P$ travels a distance $|ds|$, forward or in reverse, the area that $K$
-  covers for the first time is at most $\weff(\kappa)\,|ds|$, where
-  \[
-    \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
-      - \rho_{\mathrm{in}}^2}{2R}
-  \]
-  with equality when $K$ has not been over any of that area before and the
-  step is too short for $K$ to come back round to where it started.
-  Straight ahead, the same holds
-  with $\weff(0) = w$.
-\end{proposition}
-
 \begin{proof}
   The idea is the one of Figure~\ref{fig:sliding}: on each circle about $C$,
   the arc under $K$ slides along the circle, and only a short piece in front of
@@ -1928,7 +1930,7 @@ of the deck.
   Let the deck have two blades, with centres $U_1 = (d, y_1)$ and $U_2 =
   (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$; $K$ is the set of
   points within $r$ of the
-  segment $[U_2, U_1]$ (Section~\ref{sec:deck}). In a left turn of
+  segment $[U_2, U_1]$ (Figure~\ref{fig:hull}). In a left turn of
   radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |U_i - C|$
   as in Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
@@ -2260,16 +2262,16 @@ centres.
 
   \emph{$f$ is convex.} Each root in $f(u)$ is the norm of the vector
   $(du, 1 \mp y_1u) = \bm{g} + u\,\bm{h}$, with $\bm{g} = (0, 1)$ and
-  $\bm{h} = (d, \mp y_1)$. For $u$, $u_2$ in $[-1/y_1, 1/y_1]$ and $\lambda
+  $\bm{h} = (d, \mp y_1)$. For $u$, $u_2$ in $[-1/y_1, 1/y_1]$ and $t
   \in [0, 1]$,
   \[
-    \bm{g} + \bigl(\lambda u + (1 - \lambda)u_2\bigr)\bm{h}
-    = \lambda(\bm{g} + u\,\bm{h}) + (1 - \lambda)(\bm{g} + u_2\,\bm{h}),
+    \bm{g} + \bigl(t u + (1 - t)u_2\bigr)\bm{h}
+    = t(\bm{g} + u\,\bm{h}) + (1 - t)(\bm{g} + u_2\,\bm{h}),
   \]
   so, by the triangle inequality,
   \[
-    \bigl|\bm{g} + \bigl(\lambda u + (1 - \lambda)u_2\bigr)\bm{h}\bigr|
-    \le \lambda\,|\bm{g} + u\,\bm{h}| + (1 - \lambda)\,|\bm{g} +
+    \bigl|\bm{g} + \bigl(t u + (1 - t)u_2\bigr)\bm{h}\bigr|
+    \le t\,|\bm{g} + u\,\bm{h}| + (1 - t)\,|\bm{g} +
     u_2\,\bm{h}| :
   \]
   each root is a convex function of $u$, and so is $f$, a constant plus
@@ -2329,7 +2331,8 @@ centres.
 \end{inwords}
 
 \paragraph{Why the hull, and not the discs?}
-The integral above is exact for any shape that meets every circle about
+The integral that gives $\weff$ (Proposition~\ref{prop:weff}) is exact for any
+shape that meets every circle about
 $C$ in a single arc. The hull does; the two discs alone do not always: a
 circle about $C$ through the front notch can cross them in two separate
 arcs, arc~1 in one disc, a gap in the notch, then arc~2 in the other disc
@@ -2379,10 +2382,11 @@ at the distance $|G - C| = \rho_1 + r$ from $C$ (Figure~\ref{fig:gappoints}).
   \sqrt{r^2 - y_1^2}$, so that the front corner of the notch is $I = (d +
   \ell_I, 0)$, and let $G$ be
   the point of the inner disc farthest from $C$
-  (Figure~\ref{fig:gappoints}). A circle about $C$ crosses the two discs in two
-  separate arcs with a gap in
-  the front notch exactly when $G$ lies outside the outer disc, and then
-  for the radii $|I - C| < \rho \le |G - C|$. The point $G$ lies outside the
+  (Figure~\ref{fig:gappoints}). Some circles about $C$ cross the two discs in
+  two separate arcs, with
+  a gap in the front notch, exactly when $G$ lies outside the outer disc; they
+  are then those of radius $\rho$ with $|I - C| < \rho \le |G - C|$. The point
+  $G$ lies outside the
   outer disc exactly when
   \[
     R \;<\; R^* \;=\; y_1 + \frac{d\,y_1}{\ell_I},
@@ -3138,6 +3142,18 @@ The triangle $CH_\perp X_1$ is
   \label{fig:fslide}
 \end{figure}
 
+  Look at the circle of the inner disc from its centre $U_1$, and measure
+  each direction by its angle below the horizontal, forward
+  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\chi \in
+  [0, 90^\circ]$ is
+  $X = U_1 + r(\cos\chi, -\sin\chi) = (d + r\cos\chi, y_1 -
+  r\sin\chi)$. It is in the outer disc when $|X - U_2| \le r$, with
+  $X - U_2 = (r\cos\chi, 2y_1 - r\sin\chi)$:
+  \[
+    |X - U_2|^2 = r^2\cos^2\chi + 4y_1^2 - 4y_1r\sin\chi
+      + r^2\sin^2\chi = r^2 + 4y_1^2 - 4y_1r\sin\chi .
+  \]
+
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
@@ -3200,7 +3216,8 @@ The triangle $CH_\perp X_1$ is
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
     $\chi_G$
     below the horizontal (dotted), smaller than the angle $\chi_I$ of the
-    dashed line from $U_1$ through $I$, and $G$ falls in front of $I$, off
+    line from $U_1$ through $I$ (black, dashed beyond $I$), and $G$ falls in
+    front of $I$, off
     the blue arc, outside the outer disc. In a gentle turn
     ($R = \SI{3}{\metre}$, violet) the angle is larger than $\chi_I$, and
     $G$ falls on the blue arc, inside the outer disc.}
@@ -3208,17 +3225,6 @@ The triangle $CH_\perp X_1$ is
   \end{minipage}
 \end{figure}
 
-  Look at the circle of the inner disc from its centre $U_1$, and measure
-  each direction by its angle below the horizontal, forward
-  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\chi \in
-  [0, 90^\circ]$ is
-  $X = U_1 + r(\cos\chi, -\sin\chi) = (d + r\cos\chi, y_1 -
-  r\sin\chi)$. It is in the outer disc when $|X - U_2| \le r$, with
-  $X - U_2 = (r\cos\chi, 2y_1 - r\sin\chi)$:
-  \[
-    |X - U_2|^2 = r^2\cos^2\chi + 4y_1^2 - 4y_1r\sin\chi
-      + r^2\sin^2\chi = r^2 + 4y_1^2 - 4y_1r\sin\chi .
-  \]
   This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\chi$, that is,
   dividing by $4y_1r > 0$, when $\sin\chi \ge y_1/r$. Turning down from
   the horizontal (angle $0$, the front point of the circle) to the

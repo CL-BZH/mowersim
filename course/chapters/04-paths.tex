@@ -20,7 +20,8 @@ it can only drive forward, then when it can also reverse?
 \end{definition}
 
 \begin{proposition}{Normalisation}{normalise}
-  Let $q_0 = (x_0, y_0, \theta_0)$ and $q_g = (x_g, y_g, \theta_g)$, and
+  Let $R > 0$ (for the mower, $R = \Rmin$), let $q_0 = (x_0, y_0, \theta_0)$
+  and $q_g = (x_g, y_g, \theta_g)$ be two poses, and let
   \begin{align*}
     \hat x &= \frac{\cos\theta_0\,(x_g - x_0) + \sin\theta_0\,(y_g - y_0)}{R},
     \\
@@ -55,7 +56,8 @@ it can only drive forward, then when it can also reverse?
       \draw[->, black!50] (0,-0.3) -- (0,3.4);
       \draw[black!30, dashed] (0,1.5) circle (1.5);
       \draw[->, very thick, green!50!black] (0,0) -- (0.9,0);
-      \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
+      \fill[green!50!black] (0,0) circle (0.06)
+        node[below right=0pt and -8pt, font=\footnotesize] {$(0, 0, 0)$};
       \draw[->, very thick, violet] (3.015,0.222) -- ++(70:0.9);
       \fill[violet] (3.015,0.222) circle (0.06) node[right=2pt, yshift=2pt]
         {$(R \hat x, R \hat y, \varphi)$};
@@ -68,7 +70,8 @@ it can only drive forward, then when it can also reverse?
       \draw[->, black!50] (0,-0.3) -- (0,3.4);
       \draw[black!30, dashed] (0,1) circle (1);
       \draw[->, very thick, green!50!black] (0,0) -- (0.6,0);
-      \fill[green!50!black] (0,0) circle (0.06) node[below] {$0$};
+      \fill[green!50!black] (0,0) circle (0.06)
+        node[below right=0pt and -8pt, font=\footnotesize] {$(0, 0, 0)$};
       \draw[->, very thick, violet] (2.01,0.148) -- ++(70:0.6);
       \fill[violet] (2.01,0.148) circle (0.06) node[right=2pt, yshift=2pt]
         {$(\hat x, \hat y, \varphi)$};
@@ -682,7 +685,9 @@ them apart.
     the lengths of a word. (In the Reeds--Shepp list the code keeps the
     $\pw{LSL}$ formula only when $0 \le \alpha \le \pi$, without taking $\alpha$
     modulo $2\pi$ as Proposition~\ref{prop:lsl} does: with reverse allowed,
-    a first arc longer than a half turn is never part of a shortest path.
+    a first arc longer than a half turn is never part of a shortest path:
+    the arc of length $2\pi - \ell_1 < \ell_1$, driven in the other gear on the
+    same circle, ends at the same pose.
     Examples~\ref{ex:lslnum} and~\ref{ex:rsrfromlsl} use the Dubins form.) A
     word with its lengths
     \emph{is} a path: a list
@@ -769,16 +774,16 @@ things.
     (its letters and the directions of its segments) must pass step 3 at
     least once. A word formula with an error that makes it always fail
     would leave its word out.
-  \item \emph{The length behaves like a distance.} Write $d(a, b)$ for the
-    length of the path returned from the pose $a$ to the pose $b$. Then
-    $d(a, b) = d(b, a)$, since a path from $a$ to $b$ driven backwards, in
-    the opposite gear, goes from $b$ to $a$ with the same length;
-    $d(a, c) \le d(a, b) + d(b, c)$, since going from $a$ to $c$ through
-    $b$ is one path among others; and $d(a, b)$ is at least the
-    straight-line distance between the two positions. A lost word can
-    break these: if the planner misses the shortest path from $a$ to $c$
-    but finds good paths from $a$ to $b$ and from $b$ to $c$, the second
-    inequality fails.
+  \item \emph{The length behaves like a distance.} Write $\ell(q_1, q_2)$
+    for the length of the path returned from the pose $q_1$ to the pose $q_2$.
+    Then $\ell(q_1, q_2) = \ell(q_2, q_1)$, since a path from $q_1$ to $q_2$
+    driven backwards, in the opposite gear, goes from $q_2$ to $q_1$ with the
+    same length; $\ell(q_1, q_3) \le \ell(q_1, q_2) + \ell(q_2, q_3)$, since
+    going from $q_1$ to $q_3$ through $q_2$ is one path among others; and
+    $\ell(q_1, q_2)$ is at least the straight-line distance between the two
+    positions. A lost word can break these: if the planner misses the shortest
+    path from $q_1$ to $q_3$ but finds good paths from $q_1$ to $q_2$ and from
+    $q_2$ to $q_3$, the second inequality fails.
   \item \emph{It is never longer than an independent implementation.}
     When the library \code{rsplan} (written by others) is installed, its
     shortest path is compared with the planner's: the planner's must never

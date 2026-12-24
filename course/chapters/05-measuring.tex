@@ -631,8 +631,8 @@ needs
 a safety margin for its localisation error: the planner keeps the mower a
 margin $m$ away from the boundary (Section~\ref{sec:border}), and
 Section~\ref{sec:errors} measures how close to the boundary the mower
-comes for several sizes of the localisation error, which tells how large
-$m$ must be.
+comes for several sizes of the localisation error, and so by how much $m$ must
+grow with this error.
 
 \section{How short can a complete path be?}
 \label{sec:lowerbound}
@@ -908,10 +908,9 @@ $w_{\max} \ge \weff(0) = w$: $w_{\max}$ is never smaller than the cutting
 width. For a deck with two blades as in Proposition~\ref{prop:weffgrows},
 $\weff$ grows with $|\kappa|$, so $w_{\max} = \weff(\kmax)$, and for the
 default mower $\weff(\kmax) = \SI{\cnum{weff}}{\metre} > w$
-(Example~\ref{ex:weffnum}). A turn sweeps more area per metre driven by
-$P$ than a straight line: the band it sweeps is narrower than $w$, but the
-deck is ahead of the rear axle, so the middle of the band is farther from
-$C$ than $P$ is and moves faster, and this wins (Figure~\ref{fig:weff}). So the
+(Example~\ref{ex:weffnum}). A turn sweeps more area per metre driven than a
+straight line, because
+the deck is ahead of the rear axle (Figure~\ref{fig:weff}). So the
 bound cannot use $w$. For example, take a long S-shaped
 path at full lock over uncut grass, of length $\ell$, with the blades engaged
 once. The deck hull sweeps nearly $a_K + \weff(\kmax)\,\ell$, while the bound
@@ -953,9 +952,11 @@ $A_{\mathrm{cut}}$ counts the cut cells (Definition~\ref{def:cut}), and
 the two differ as $A_{\mathrm{raster}}$ and $A$ do in
 Theorem~\ref{thm:rastererror}. And $\eta \ge 0$. Only
 the area that $K$ covers \emph{for the first time} at an engagement is
-credited: engaging the blades over grass already covered, or engaging and
-disengaging them without moving, earns nothing and costs nothing, since
-$\ell_{\mathrm{mow}}$ does not change.
+credited: engaging the blades again over grass that $K$ has already covered
+earns
+nothing and costs nothing. Engaging them over new grass and disengaging them
+without moving earns nothing either; it even costs a little, the area of the
+notches, as we see now.
 
 \vspace{0pt plus 1fill}
 
@@ -1011,7 +1012,7 @@ engagements that cut nothing new.
 \newpage
 
 \begin{inwords}
-  The bound says: the blades cannot cut more than about one metre of width
+  The bound says: the blades cannot cut more than about one square metre
   per metre driven, so for the default mower a lawn of
   \SI{\cnum{rectA}}{\metre\squared}
   needs at

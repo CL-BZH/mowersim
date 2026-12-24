@@ -143,7 +143,8 @@ share only a point are not).
 
   \emph{Step 3: the inside is between the edges $1$ and $2$, $3$ and $4$, and
   so on.} Take the horizontal line at the height $y \in (y_-, y_+)$. By the
-  crossing rule (Proposition~\ref{prop:crossing}), a point of this line that
+  crossing rule for a polygon with holes (Proposition~\ref{prop:crossinglawn}),
+  a point of this line that
   is on no edge is inside the polygon if and only if the number of crossings
   on its right is odd. A point far to the left has all the $m$ crossings on
   its right, and is outside, since the polygon is bounded; so $m$ is even.
@@ -214,8 +215,10 @@ only, is not a critical point. This is the case of the edge at the inner
 corner of the L-shape: the piece below has a single neighbour above
 (Section~\ref{sec:endrule} deals with that case).
 
-At every vertex line without a critical point, each piece has one neighbour
-across the line and is its only neighbour. So with the one-to-one rule alone,
+At every vertex line without a critical point, each piece has at most one
+neighbour across the line, and is then the only neighbour of that piece (a
+piece has none where the region ends, at the top or the bottom of a bump of the
+border). So with the one-to-one rule alone,
 all the other cut lines disappear in the merge (the next section adds a second
 rule). In Figure~\ref{fig:decomposition}, the eight pieces of the rectangle
 with a pond become four cells, and the cuts that remain go through the lowest
@@ -398,10 +401,8 @@ order with jumps, the cell is then entered elsewhere, at an end of the
 first or the last pass of its order. Each cell is
 mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
 entry the mower reaches fastest, and the mower drives to the next cell
-with the blades off. The order of the cells is greedy here (each time the cell
-whose first
-pass is closest);
-Chapter~\ref{ch:order} chooses it by an exact method (which, on these
+with the blades off. This order of the cells is greedy; Chapter~\ref{ch:order}
+chooses the order by an exact method (which, on these
 lawns, changes little).
 
 A pass may now end on a cut, inside the lawn, rather than on the headland.

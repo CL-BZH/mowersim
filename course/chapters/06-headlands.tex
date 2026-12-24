@@ -165,8 +165,9 @@ two offset segments, extended, meet (a ``mitred join''): a corner then stays a
 single vertex, which the planner treats once. This
 removes from $\Omega_\zeta$ the small region between the arc and the sharp
 corner: the region the planner uses is a little smaller than
-$\Omega_\zeta$. The next proposition shows that it stays inside
-$\Omega_\zeta$, so that its points keep a clearance of at least $\zeta$
+$\Omega_\zeta$. The next proposition shows that, near a corner
+whose edges are long compared with $\zeta$, the region used stays inside
+$\Omega_\zeta$: its points keep a clearance of at least $\zeta$
 (Figure~\ref{fig:mitre}).
 
 Put the origin $O$ of the frame at the reflex corner (for a point $Y$, $Y \cdot
@@ -174,11 +175,12 @@ Put the origin $O$ of the frame at the reflex corner (for a point $Y$, $Y \cdot
 and $\bn_2$ be the unit
 normals of the two edges that meet there, pointing into the lawn, and
 \[
-  H_i = \{\, Y \in \R^2 : Y \cdot \bn_i \ge 0 \,\}, \qquad i = 1, 2,
+  H_i = \{\, Y \in \R^2 : Y \cdot \bn_i > 0 \,\}, \qquad i = 1, 2,
 \]
-the half-plane on the lawn's side of the line of edge $i$. Let $B_0$ be an
+the open half-plane on the lawn's side of the line of edge $i$. Let $B_0$ be an
 open disc about the corner, small enough that it meets no other edge; then
-$\Omega \cap B_0 = (H_1 \cup H_2) \cap B_0$. The \emph{mitred region} is
+$\Omega \cap B_0 = (H_1 \cup H_2) \cap B_0$ (the edges are not in $\Omega$,
+which is open). The \emph{mitred region} is
 \[
   M = \{\, Y : Y \cdot \bn_1 \ge \zeta \,\} \cup \{\, Y : Y \cdot \bn_2 \ge
   \zeta
@@ -218,16 +220,16 @@ up to their intersection, the \emph{mitred corner}.
     -\sin\psi_0), \qquad \bb = (1, 0) .
   \]
   We express $\psi_0$ with the angle $\gamma$ of the outside. Near the corner,
-  the outside is $\{Y : Y \cdot \bn_1 < 0,\ Y \cdot \bn_2 < 0\}$. So a
-  direction $\bm{z} = (\cos\psi, \sin\psi)$, $\psi \in [0, 2\pi)$, points
-  outside when both dot products are negative:
+  the outside, with the two edges, is $\{Y : Y \cdot \bn_1 \le 0,\ Y \cdot
+  \bn_2 \le 0\}$. So a direction $\bm{z} = (\cos\psi, \sin\psi)$, $\psi \in [0,
+  2\pi)$, points outside when neither dot product is positive:
   \begin{itemize}
-    \item $\bm{z} \cdot \bn_1 = \cos(\psi - \psi_0) < 0$, that is, $\psi \in
-      (\pi/2 + \psi_0,\ 3\pi/2 + \psi_0)$;
-    \item $\bm{z} \cdot \bn_2 = \cos(\psi + \psi_0) < 0$, that is, $\psi \in
-      (\pi/2 - \psi_0,\ 3\pi/2 - \psi_0)$.
+    \item $\bm{z} \cdot \bn_1 = \cos(\psi - \psi_0) \le 0$, that is, $\psi \in
+      [\pi/2 + \psi_0,\ 3\pi/2 + \psi_0]$;
+    \item $\bm{z} \cdot \bn_2 = \cos(\psi + \psi_0) \le 0$, that is, $\psi \in
+      [\pi/2 - \psi_0,\ 3\pi/2 - \psi_0]$.
   \end{itemize}
-  Both hold for $\psi \in (\pi/2 + \psi_0,\ 3\pi/2 - \psi_0)$, an interval of
+  Both hold for $\psi \in [\pi/2 + \psi_0,\ 3\pi/2 - \psi_0]$, an interval of
   length $\pi - 2\psi_0$. This length is the angle of the outside: $\gamma =
   \pi - 2\psi_0$, that is, $\psi_0 = (\pi - \gamma)/2$. Hence
   \[
@@ -244,6 +246,13 @@ up to their intersection, the \emph{mitred corner}.
   so it is on both offset lines. These lines are not parallel, so they meet in
   one point only; hence this point is the mitred corner $M_0$.
 \end{proof}
+
+On a finely sampled curve the edges are shorter than $\zeta$, and the
+proposition does not apply. Around a convex hole the conclusion still holds,
+for a simple reason: the whole hole lies on one side of the line of each of its
+edges, so a point at the distance $\zeta$ or more from one of these lines, on
+the other side, is at least as far from the hole. In every case the planner
+checks the paths themselves against the boundary (Section~\ref{sec:corners}).
 
 Since $\sin(\gamma/2) \le 1$, $d_{\mathrm m} \ge \zeta$. For a very sharp
 reflex corner
@@ -370,9 +379,10 @@ $R + b_{\max}$. The next proposition says by how much and when.
   When the mower still has to turn by $u$, the point is
   $\rho_f\cos(u - \psi^*) - (R + b_{\max})$ beyond $\mathcal{D}$. If the arc
   turns
-  by at least $\psi^*$, the point therefore crosses $\mathcal{D}$ by up to
-  $\rho_f - (R + b_{\max})$, when the heading still has $\psi^*$ to turn
-  (Figure~\ref{fig:swinggeom}).
+  by at least $\psi^*$, this distance is the largest, $\rho_f - (R +
+  b_{\max})$, when
+  the heading still has $\psi^*$ to turn; when this number is positive, the
+  point crosses $\mathcal{D}$ by that much (Figure~\ref{fig:swinggeom}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -745,15 +755,23 @@ lawn on their left, so the boundary is on the right of the mower. On a bend
 that turns left, the mower
 drives an arc of radius $\rho_{\max}$ about a centre on its left, and its
 outline reaches $e(\rho_{\max})$ farther from that centre than its right
-side does (Definition~\ref{def:swingout}): towards the boundary. Such a bend
-needs the clearance $b_{\max} + m + e(\rho_{\max})$, plus
-\SI{5}{\centi\metre} of tolerance, because the arcs of neighbouring
-vertices interact. The $k$-th ring has the clearance $\zeta_k = b_{\max} + m +
-\varepsilon + (k - 1)\lambda$, so the bend falls short by
+side does (Definition~\ref{def:swingout}): towards the boundary. The planner
+asks
+such a bend to keep the slack that the straight stretches keep, so the bend
+needs the clearance $\zeta_1 + e(\rho_{\max})$, plus \SI{5}{\centi\metre} of
+tolerance, because the arcs of neighbouring vertices interact. The $k$-th ring
+has the clearance $\zeta_k = \zeta_1 + (k - 1)\lambda$, so the bend falls short
+by
 \[
-  \max\bigl(0,\; e(\rho_{\max}) + \SI{5}{\centi\metre} - \varepsilon
-    - (k - 1)\lambda\bigr).
+  \max\bigl(0,\; e(\rho_{\max}) + \SI{5}{\centi\metre} - (k - 1)\lambda\bigr).
 \]
+A bend that turns right needs no more room than a straight line. There the
+boundary is on the side of the centre $C$, and a point $(a, -b_{\max})$ of the
+right side of the mower is at the distance $\sqrt{a^2 + (\rho_{\max} -
+b_{\max})^2} \ge \rho_{\max} - b_{\max}$ from $C$: the mower comes the closest
+to
+the boundary on the line of the rear axle, at $b_{\max}$ from $P$, as when it
+drives straight.
 
 The planner makes up for this shortfall. It moves every vertex of the ring
 inwards by the largest shortfall within \SI{1.5}{\metre} of it along the ring,

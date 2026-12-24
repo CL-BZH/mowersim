@@ -858,7 +858,7 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
     of these points: the three other points lie in $\overline P$, and the
     polygon is convex, so the hull is $\overline P$ (the argument is given
-    after the proof of Proposition~\ref{prop:mhull}~(i)).}
+    after the proof of Proposition~\ref{prop:mhull}).}
   \label{fig:mconvex}
 \end{figure}
 
@@ -1049,8 +1049,47 @@ points}{mhull}
   C_0$ that contains the $V_i$, and so $\mathcal H$ lies in their
   intersection, $\operatorname{conv}\{V_1, \dots, V_n\}$.
 
-  \emph{Application to polygons.} Proposition~\ref{prop:mconvexsets}~(i) and
-  item (i) compare the closure
+  (ii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
+  (i), every point $X \in \mathcal H$ is a convex combination
+  \[
+    X = \sum_{i=1}^n t_i V_i , \qquad t_i \ge 0 \text{ for every } i,
+    \qquad \sum_{i=1}^n t_i = 1 .
+  \]
+  With the origin $O$ as reference point, this means $X - O =
+  \sum_{i=1}^n t_i (V_i - O)$ (beginning of this appendix). The $n$
+  numbers $V_1 \cdot \bm v, \dots, V_n \cdot \bm v$ are finitely many, so
+  they have a largest and a smallest element:
+  \[
+    M_+ = \max_{1 \le i \le n} V_i \cdot \bm v , \qquad
+    M_- = \min_{1 \le i \le n} V_i \cdot \bm v .
+  \]
+
+  \emph{Largest value.} By the linearity of the dot product, then because
+  $V_i \cdot \bm v \le M_+$ and $t_i \ge 0$ for every $i$,
+  \[
+    X \cdot \bm v = (X - O) \cdot \bm v
+    = \sum_{i=1}^n t_i\, (V_i - O) \cdot \bm v
+    = \sum_{i=1}^n t_i\, V_i \cdot \bm v
+    \le \sum_{i=1}^n t_i\, M_+ = M_+ \sum_{i=1}^n t_i = M_+ .
+  \]
+  Moreover $M_+ = V_{i^*} \cdot \bm v$ for at least one index $i^*$, and
+  $V_{i^*} \in \mathcal H$ (the weight $1$ on $V_{i^*}$ and $0$ on the
+  others). Hence the largest value of $X \cdot \bm v$ over $\mathcal H$
+  exists, is $M_+$, and is reached at the point $V_{i^*}$.
+
+  \emph{Smallest value.} In the same way, because $V_i \cdot \bm v \ge M_-$
+  and $t_i \ge 0$ for every $i$,
+  \[
+    X \cdot \bm v = \sum_{i=1}^n t_i\, V_i \cdot \bm v
+    \ge \sum_{i=1}^n t_i\, M_- = M_- \sum_{i=1}^n t_i = M_- ,
+  \]
+  and $M_- = V_{j^*} \cdot \bm v$ for at least one index $j^*$, with
+  $V_{j^*} \in \mathcal H$. Hence the smallest value of $X \cdot \bm v$
+  over $\mathcal H$ is $M_-$, reached at the point $V_{j^*}$.
+\end{proof}
+
+\paragraph{Application to polygons.} Proposition~\ref{prop:mconvexsets}~(i) and
+  Proposition~\ref{prop:mhull}~(i) compare the closure
   of a polygon with the convex hull of its vertices
   (Figure~\ref{fig:mpolyhull}). In Figure~\ref{fig:mpolyhull}~(a), the
   polygon $P$ is convex: $\overline P$ is the intersection of the five
@@ -1061,12 +1100,13 @@ points}{mhull}
   hull (Definition~\ref{def:mconvex}), and it contains the hull. Conversely,
   every point
   of $\overline P$ lies in one of the closed triangles with vertices $V_1$,
-  $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by (i), it is a convex combination of
+  $V_i$, $V_{i+1}$ ($i = 2, 3, 4$); by Proposition~\ref{prop:mhull}~(i), it is
+  a convex combination of
   these three vertices, hence of $V_1, \dots, V_5$ (with the weight $0$ on
   the other two), and it lies in the hull. So the hull is $\overline P$.
   In Figure~\ref{fig:mpolyhull}~(b), the polygon is not convex: the segment
   $[V_3, V_5]$ joins two points of $\overline P$ but leaves $\overline P$.
-  By (i), the hull is still the set of the convex combinations of the
+  The hull is still the set of the convex combinations of the
   vertices; it is the union of $\overline P$ and of the closed triangle
   with vertices $V_3, V_4, V_5$. This union, larger than $\overline P$, is
   the closure of another polygon: the convex quadrilateral
@@ -1117,45 +1157,6 @@ points}{mhull}
     $V_3, V_4, V_5$ (blue).}
   \label{fig:mpolyhull}
 \end{figure}
-
-  (ii) Write $\mathcal H = \operatorname{conv}\{V_1, \dots, V_n\}$. By
-  (i), every point $X \in \mathcal H$ is a convex combination
-  \[
-    X = \sum_{i=1}^n t_i V_i , \qquad t_i \ge 0 \text{ for every } i,
-    \qquad \sum_{i=1}^n t_i = 1 .
-  \]
-  With the origin $O$ as reference point, this means $X - O =
-  \sum_{i=1}^n t_i (V_i - O)$ (beginning of this appendix). The $n$
-  numbers $V_1 \cdot \bm v, \dots, V_n \cdot \bm v$ are finitely many, so
-  they have a largest and a smallest element:
-  \[
-    M_+ = \max_{1 \le i \le n} V_i \cdot \bm v , \qquad
-    M_- = \min_{1 \le i \le n} V_i \cdot \bm v .
-  \]
-
-  \emph{Largest value.} By the linearity of the dot product, then because
-  $V_i \cdot \bm v \le M_+$ and $t_i \ge 0$ for every $i$,
-  \[
-    X \cdot \bm v = (X - O) \cdot \bm v
-    = \sum_{i=1}^n t_i\, (V_i - O) \cdot \bm v
-    = \sum_{i=1}^n t_i\, V_i \cdot \bm v
-    \le \sum_{i=1}^n t_i\, M_+ = M_+ \sum_{i=1}^n t_i = M_+ .
-  \]
-  Moreover $M_+ = V_{i^*} \cdot \bm v$ for at least one index $i^*$, and
-  $V_{i^*} \in \mathcal H$ (the weight $1$ on $V_{i^*}$ and $0$ on the
-  others). Hence the largest value of $X \cdot \bm v$ over $\mathcal H$
-  exists, is $M_+$, and is reached at the point $V_{i^*}$.
-
-  \emph{Smallest value.} In the same way, because $V_i \cdot \bm v \ge M_-$
-  and $t_i \ge 0$ for every $i$,
-  \[
-    X \cdot \bm v = \sum_{i=1}^n t_i\, V_i \cdot \bm v
-    \ge \sum_{i=1}^n t_i\, M_- = M_- \sum_{i=1}^n t_i = M_- ,
-  \]
-  and $M_- = V_{j^*} \cdot \bm v$ for at least one index $j^*$, with
-  $V_{j^*} \in \mathcal H$. Hence the smallest value of $X \cdot \bm v$
-  over $\mathcal H$ is $M_-$, reached at the point $V_{j^*}$.
-\end{proof}
 
 Proposition~\ref{prop:mhull}~(ii) is what makes the width of a polygon
 across a direction computable from its vertices alone: the proof of
@@ -1439,16 +1440,21 @@ values for two directions $\bm v$.
   Lipschitz with constant $1$. \emph{Segment.} With $X$ as reference
   point, $(1 - t)X + tY = X + t(Y - X)$, so the difference of the values at
   $t$ and $s$ is $(t - s)(Y - X)$, of norm $|t - s|\,|Y - X|$: the function
-  is Lipschitz with constant $|Y - X|$. \emph{Arc.} By the mean value
-  theorem (Theorem~\ref{thm:mmeanvalue}), $|\cos a - \cos b| = |\sin c|\,|a
-  - b| \le |a - b|$ for some $c$ between $a$ and $b$, and likewise $|\sin a
-  - \sin b| \le |a - b|$. Hence
+  is Lipschitz with constant $|Y - X|$. \emph{Arc.} The squared
+  distance between two points of the unit circle is, by the addition formula of
+  the cosine,
+  \[
+    (\cos\varphi - \cos\psi)^2 + (\sin\varphi - \sin\psi)^2 = 2 -
+    2\cos(\varphi - \psi) = 4\sin^2\frac{\varphi - \psi}2 .
+  \]
+  Since $|\sin s| \le |s|$ for every number $s$,
   \[
     \bigl|\rho(\cos\varphi, \sin\varphi) - \rho(\cos\psi, \sin\psi)\bigr|
-    = \rho\sqrt{(\cos\varphi - \cos\psi)^2 + (\sin\varphi - \sin\psi)^2}
-    \le \rho\sqrt2\,|\varphi - \psi| ,
+    = 2\rho\,\Bigl|\sin\frac{\varphi - \psi}2\Bigr| \le \rho\,|\varphi - \psi|
+    ,
   \]
-  and the arc is Lipschitz with constant $\sqrt2\,\rho$. Each of the three
+  and the arc is Lipschitz with constant $\rho$ (the chord is at most the
+  arc). Each of the three
   functions is continuous, so each is a path.
 \end{proof}
 

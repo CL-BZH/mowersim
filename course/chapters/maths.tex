@@ -9,11 +9,11 @@ build on it, with a proof when it is short and a precise reference
 otherwise; the proofs in the chapters cite them. 
 
 One question runs through the first part of the appendix. A mower, or a ray of
-the crossing rule, goes from a point inside the lawn to a point outside: must
+the crossing rule (Proposition~\ref{prop:crossing}), goes from a point inside
+the lawn to a point outside: must
 it cross the border? The answer is yes, of course, and any drawing shows it.
 But a proof has to say what the border is, what it means to go without jumping,
-and
-what it means for the inside to be in one piece. Sections~\ref{sec:mdist}
+and what it means for the inside to be in one piece. Sections~\ref{sec:mdist}
 to~\ref{sec:mjordan} build these notions one after the other, starting from the
 distance alone. The last sections collect what the chapters need on area,
 derivatives, normal distributions and least squares.
@@ -544,7 +544,8 @@ space.)
 
   \emph{The open half-plane.} Let $Y$ be a point with $Y \cdot \bm e < c$,
   and $\rho_1 = c - Y \cdot \bm e > 0$. For $Z \in
-  B(Y, \rho_1)$, by the Cauchy--Schwarz inequality,
+  B(Y, \rho_1)$, by the Cauchy--Schwarz inequality
+  (Proposition~\ref{prop:mtriangle}~(i)),
   \[
     Z \cdot \bm e = Y \cdot \bm e + (Z - Y) \cdot \bm e \le Y \cdot \bm e
     + |Z - Y| < Y \cdot \bm e + \rho_1 = c ,
@@ -805,7 +806,7 @@ space.)
 
   \emph{So is every point of $B(Y, \rho)$.} Let $Z \in B(Y, \rho)$ and $\rho_Z =
   \rho - |Z - Y| > 0$. For every $X \in \mathcal A$, by the triangle inequality
-  and Definition~\ref{def:minf}~(a),
+  (Proposition~\ref{prop:mtriangle}~(ii)) and Definition~\ref{def:minf}~(a),
   \[
     |X - Z| \ge |X - Y| - |Z - Y| \ge \rho - |Z - Y| = \rho_Z .
   \]
@@ -945,8 +946,9 @@ piece of lawn once, without leaving it and coming back
 
   \emph{Open disc.} Let $X, Y \in B(Y_0, \rho)$, that is, $|X - Y_0| <
   \rho$ and $|Y - Y_0| < \rho$. With $Y_0$ as reference point, $W - Y_0 =
-  (1 - t)(X - Y_0) + t(Y - Y_0)$ (beginning of this appendix). By the
-  triangle inequality, and because $|s\,\bm u| = s\,|\bm u|$ for every
+  (1 - t)(X - Y_0) + t(Y - Y_0)$ (beginning of this appendix). By the triangle
+  inequality (Proposition~\ref{prop:mtriangle}~(ii)), and because $|s\,\bm u| =
+  s\,|\bm u|$ for every
   number $s \ge 0$,
   \[
     |W - Y_0| \le (1 - t)|X - Y_0| + t|Y - Y_0| .
@@ -1448,8 +1450,8 @@ coordinates, and the paths made of segments and arcs.
   \emph{Distance to a set.} We show first that $\operatorname{dist}(X,
   \mathcal A) \le |X - Y| + \operatorname{dist}(Y, \mathcal A)$: to reach
   $\mathcal A$ from $X$, one can go to $Y$ first and then from $Y$ to
-  $\mathcal A$. Let $Z \in \mathcal A$. By Definition~\ref{def:minf}~(a)
-  and the triangle inequality,
+  $\mathcal A$. Let $Z \in \mathcal A$. By Definition~\ref{def:minf}~(a) and
+  the triangle inequality (Proposition~\ref{prop:mtriangle}~(ii)),
   \[
     \operatorname{dist}(X, \mathcal A) \le |X - Z| \le |X - Y| + |Y - Z| ,
   \]
@@ -2053,7 +2055,8 @@ over. This has to be checked.
 |Q_1 - Q_2|$, let $\rho > 0$, and let $\mathcal D_1$, $\mathcal D_2$ be two
 discs of radius $\rho$ and centres $Q_1$, $Q_2$, both open or both closed
 (Figure~\ref{fig:mconnex}). For a point $Y$ of $\mathcal D_1$ and a point
-$Z$ of $\mathcal D_2$, the triangle inequality gives $\ell \le |Q_1 - Y| +
+$Z$ of $\mathcal D_2$, the triangle inequality
+(Proposition~\ref{prop:mtriangle}~(ii)) gives $\ell \le |Q_1 - Y| +
 |Y - Z| + |Z - Q_2|$, that is,
 \[
   |Y - Z| \ge \ell - |Y - Q_1| - |Z - Q_2| . \tag{$*$}
@@ -2261,12 +2264,12 @@ boundary}{mmissboundary}
 \end{figure}
 
 Proposition~\ref{prop:mmissboundary} compares a connected set with one set
-$\mathcal A$. For the crossing rule we need a little more. There, a closed set
+$\mathcal A$. For the crossing rule (Proposition~\ref{prop:crossing}) we need a
+little more. In its proof, a closed set
 is removed from the plane, the line
 $\partial P$ of the border, and a point moves along a ray through what
 remains. The next proposition describes what
-remains, with three facts that the proof of Proposition~\ref{prop:crossing} or
-the next sections use:
+remains, with three facts that this proof or the next sections use:
 \begin{itemize}
   \item as long as the point does not meet the closed set, it stays in the same
     component~(i): between two crossings, the ray does not change sides;
@@ -2835,7 +2838,8 @@ when $g$ is differentiable at $t$ and $f$ at $g(t)$
 (Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}).
 
 We also have to go back from the derivative to the function: if a quantity has
-the derivative $0$, does it stay constant? The mean value theorem says so.
+the derivative $0$, does it stay constant? The mean value theorem
+(Theorem~\ref{thm:mmeanvalue}) says so.
 
 \begin{theorem}[unbreakable]{Mean value theorem}{mmeanvalue}
   If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is

@@ -530,10 +530,12 @@ The rule then holds for the whole boundary at once.
   \end{itemize}
 \end{proof}
 
-The code uses the crossing rule as implemented in Matplotlib
+The code uses the crossing rule (Propositions~\ref{prop:crossing}
+and~\ref{prop:crossinglawn}) as implemented in Matplotlib
 (\code{Path.contains\_points}), applied to the border and to each hole.
 The rule does not depend on the orientation of the polygons, which only
-matters for the signs of the shoelace formula. For a point exactly on an
+matters for the signs of the shoelace formula
+(Proposition~\ref{prop:shoelace}). For a point exactly on an
 edge, Matplotlib's answer is not specified; in the code this only concerns
 raster cells whose centre falls exactly on an edge (Section~\ref{sec:raster}).
 Such cells meet the boundary, so the bound of
@@ -994,8 +996,10 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 
 \begin{incode}
   \code{mowersim/geometry.py}: \code{Lawn.make(outer, holes)} orients the
-  polygons, \code{Lawn.area} is the shoelace formula, \code{Lawn.contains}
-  the crossing rule. Lawn files are JSON objects with the border
+  polygons, \code{Lawn.area} is the shoelace formula
+  (Proposition~\ref{prop:shoelace}), \code{Lawn.contains} the crossing rule
+  (Proposition~\ref{prop:crossinglawn}). Lawn files are JSON objects with the
+  border
   (\code{outer}), the holes and the start pose
   (\code{lawns/garden.json}); \code{tools/make\_lawns.py} writes the
   examples. \code{mowersim/coverage.py}: \code{Raster.of(lawn, res)} builds

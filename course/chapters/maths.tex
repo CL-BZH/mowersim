@@ -2401,11 +2401,53 @@ things can prevent this:
 \begin{itemize}
   \item the points where $f$ takes smaller and smaller values approach a point
   of
-    the boundary that is not in the set, as in the open disc;
+    the boundary that is not in the set, as in the open disc
+    (Figure~\ref{fig:mmissmin}~(a));
   \item these points go to infinity: on the half-line $[1, \infty)$, the
     function $f(x) = 1/x$ takes values as close to $0$ as we like, but never
-    the value~$0$.
+    the value~$0$ (Figure~\ref{fig:mmissmin}~(b)).
 \end{itemize}
+\begin{figure}[H]
+  \begin{minipage}[b]{0.46\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\footnotesize]
+    \fill[green!25] (3.3,0) circle (1.1);
+    \draw[gray] (0,0) -- (2.9,0);
+    \fill (0,0) circle (0.045) node[above] {$Y$};
+    \foreach \x in {2.9,2.6,2.42,2.31} \fill[blue!70!black] (\x,0) circle
+    (0.04);
+    \draw[red!70!black, fill=white, thick] (2.2,0) circle (0.055);
+    \draw[thin, red!70!black] (2.16,-0.06) -- (1.85,-0.6)
+      node[below, align=center] {not in\\the disc};
+    \node[below] at (2.2,-1.45) {(a) the points approach the edge};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize]
+    \draw[->] (-0.1,0) -- (6.1,0) node[below] {$x$};
+    \draw[->] (0,-0.1) -- (0,2.3);
+    \draw[thick, blue!70!black, domain=1:7.6, samples=50]
+      plot ({0.77*\x}, {1.9/\x});
+    \foreach \x in {1,2,3.5,5.5,7.4} {
+      \draw[densely dotted] ({0.77*\x},0) -- ({0.77*\x},{1.9/\x});
+      \fill[blue!70!black] ({0.77*\x},{1.9/\x}) circle (0.045);
+    }
+    \draw (0.77,0.05) -- (0.77,-0.05) node[below] {$1$};
+    \draw (0.05,1.9) -- (-0.05,1.9) node[left] {$1$};
+    \node[left] at (0,0) {$0$};
+    \node[blue!70!black] at (2.2,1.5) {$f(x) = 1/x$};
+    \node[below] at (3.0,-0.5) {(b) the points go to infinity};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Two ways to miss the smallest value. (a) The distance to $Y$ on an
+    open disc (green): the blue points are closer and closer to $Y$, and
+    approach the red point of the circle, which is not in the disc. (b) The
+    function $1/x$ on $[1, \infty)$: the values approach $0$, and the points go
+    to infinity.}
+  \label{fig:mmissmin}
+\end{figure}
+
 The first is impossible when the set is closed, the second when the set is
 bounded. Hence the following definition.
 
@@ -2626,10 +2668,37 @@ boundary of a lawn.
   = P \cup \partial P$. So the points that are not in $\overline P$ are those
   of $\mathcal E$.
 
+\begin{figure}[H]
+  \begin{minipage}[c]{0.46\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize]
+    \fill[orange!40] (-3.3,-2.35) rectangle (3.3,2.35);
+    \draw[thick, fill=orange!12] (0,0) circle (2);
+    \draw[very thick, blue!70!black, fill=green!25] (-1.5,-0.9) -- (0.2,-1.5)
+      -- (1.6,-0.6) -- (0.7,0.1) -- (1.4,1.2) -- (-0.3,0.7) -- (-1.2,1.4)
+      -- cycle;
+    \node at (-0.65,-0.55) {$P$};
+    \node[blue!70!black] at (1.42,0.3) {$\partial P$};
+    \fill (0,0) circle (0.05) node[below right=-2pt] {$Y_0$};
+    \draw[->] (0,0) -- (98:2) node[pos=0.62, right=-1pt] {$\rho$};
+    \node[orange!60!black] at (2.65,1.9) {$\mathcal E$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{Proof of Proposition~\ref{prop:mpolygon}~(iii). The closed disc $\bar
+    B(Y_0, \rho)$ contains the line $\partial P$ (blue). The outside of the
+    disc (dark orange) is connected, does not meet $\partial P$ and is not
+    bounded: so this set lies in $\mathcal E$ (light and dark orange). The
+    polygon $P$ (green) has to be in the disc.}
+  \label{fig:mpolygon}
+  \end{minipage}
+\end{figure}
+
   (iii) The closure $\overline P$ is closed
   (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is bounded,
-  take a closed disc $\bar B(Y_0, \rho)$ that contains the line $\partial P$,
-  which is made of finitely many segments. The outside of this disc is connected
+  take a closed disc $\bar B(Y_0, \rho)$ that contains the line $\partial P$
+  (Figure~\ref{fig:mpolygon}), which is made of finitely many segments. The
+  outside of this disc is connected
   (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $\partial P$;
   therefore, by Proposition~\ref{prop:mcomponents}~(i), the outside of the disc
   lies in one component of $\R^2 \setminus \partial P$. This component is
@@ -3251,6 +3320,55 @@ d\tau)$ with
 that is, the line perpendicular to the vector $(\partial\Psi/\partial x,
 \partial\Psi/\partial\tau)$. For the circle, this vector is $(2x, 2\tau)$, along
 the radius: the tangent is perpendicular to the radius, as we know.
+There are two
+cases (Figure~\ref{fig:mtangent}):
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.5\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\footnotesize]
+    % curve (2 cos t, 1.3 sin t); point t = 60 : (1, 1.126),
+    % tangent of slope -0.375, normal (0.351, 0.936)
+    \draw[thick, blue!70!black, domain=8:125, samples=60]
+      plot ({2*cos(\x)}, {1.3*sin(\x)});
+    \draw[thick, green!50!black] (-0.3,1.6135) -- (2.6,0.526);
+    \draw[thin] (1.094,1.091) -- (1.129,1.185) -- (1.035,1.220);
+    \draw[->, thick, orange!85!black] (1,1.126) -- (1.30,1.93)
+      node[right=-1pt] {$\bigl(\frac{\partial\Psi}{\partial x},
+        \frac{\partial\Psi}{\partial\tau}\bigr)$};
+    \draw[densely dotted, thick] (1,1.126) -- (1,0.676) -- (2.2,0.676);
+    \node[left=-1pt] at (1,0.88) {$d\tau$};
+    \node[below=-1pt] at (1.5,0.676) {$dx$};
+    \fill (1,1.126) circle (0.04);
+    \node[blue!70!black] at (-1.0,0.75) {$\Psi = 0$};
+    \draw[->] (-1.5,-0.1) -- (-0.9,-0.1) node[right] {$x$};
+    \draw[->] (-1.5,-0.1) -- (-1.5,0.5) node[above] {$\tau$};
+    \node[below] at (0.6,-0.25) {(a) $\partial\Psi/\partial\tau \ne 0$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.44\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\footnotesize]
+    \draw[thick, blue!70!black, domain=-62:62, samples=60]
+      plot ({2*cos(\x)}, {1.3*sin(\x)});
+    \draw[thick, green!50!black] (2,-1.0) -- (2,1.0);
+    \draw[thin] (2.1,0) -- (2.1,0.1) -- (2,0.1);
+    \draw[->, thick, orange!85!black] (2,0) -- (2.86,0)
+      node[right=-1pt] {$\bigl(\frac{\partial\Psi}{\partial x}, 0\bigr)$};
+    \fill (2,0) circle (0.04);
+    \node[blue!70!black] at (0.75,0.75) {$\Psi = 0$};
+    \node[green!50!black, right=-1pt] at (2,0.75) {$dx = 0$};
+    \node[below] at (2.1,-1.25) {(b) $\partial\Psi/\partial\tau = 0$};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{The tangent (green) to the curve $\Psi = 0$ (blue) is perpendicular
+  to
+    the vector of the derivatives of $\Psi$ (orange). (a) If this vector is not
+    horizontal, the tangent is not vertical: each $dx$ has one $d\tau$. (b) If
+    this vector is horizontal, the tangent is vertical: $dx = 0$.}
+  \label{fig:mtangent}
+\end{figure}
+
 \begin{itemize}
   \item If $\partial\Psi/\partial\tau \ne 0$, each $dx$ has exactly one $d\tau$,
     namely $d\tau = -\dfrac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau}
@@ -3386,7 +3504,73 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
   \varepsilon)$, and these two signs remain the same when $P_1$ is replaced by a
   point $P$ close enough to $P_1$. For such a $P$, as in Step~3, the solution is
   between $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$: $|\tau_\star(P) -
-  \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is continuous at $P_1$.
+  \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is continuous at $P_1$
+  (Figure~\ref{fig:msteps45}~(a)).
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.49\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\footnotesize]
+    % curve tau = 1.5 - 0.35 (x - 2) - 0.06 (x - 2)^2, P_1 = 2, tau_1 = 1.5
+    % eps = 0.55; P within 0.9 of P_1 : curve between 1.136 and 1.766
+    \draw[dashed] (0.3,0) rectangle (3.9,3.0);
+    \fill[yellow!45] (1.1,0.95) rectangle (2.9,2.05);
+    \draw[thin] (1.1,0.95) rectangle (2.9,2.05);
+    \draw[very thick, red!70!black, domain=0.3:3.9, samples=40]
+      plot (\x, {1.5 - 0.35*(\x-2) - 0.06*(\x-2)^2});
+    \draw[densely dotted] (2,-0.3) -- (2,2.05);
+    \fill (2,1.5) circle (0.045);
+    \fill[orange!75!black] (2,2.05) circle (0.05);
+    \fill[blue!70!black] (2,0.95) circle (0.05);
+    \node[orange!60!black, above=-1pt] at (2,2.05) {$\Psi > 0$};
+    \node[blue!70!black, below right=-1pt] at (2,0.95) {$\Psi < 0$};
+    \draw[->] (-0.05,-0.3) -- (4.4,-0.3) node[below] {$P$};
+    \draw[->] (-0.05,-0.3) -- (-0.05,3.3) node[left] {$\tau$};
+    \draw (2,-0.25) -- (2,-0.35) node[below] {$P_1$};
+    \foreach \y/\t in {0.95/{\tau_1 - \varepsilon}, 1.5/{\tau_1},
+        2.05/{\tau_1 + \varepsilon}}
+      \draw (0,\y) -- (-0.1,\y) node[left] {$\t$};
+    \node[below] at (2.1,-0.8) {(a) Step 4};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.47\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\footnotesize]
+    % curve through (0.8,0.6) and (3.4,2.2)
+    \draw[very thick, red!70!black, domain=0.3:3.95, samples=40]
+      plot (\x, {0.6 + 0.6154*(\x-0.8) - 0.12*(\x-0.8)*(\x-3.4)});
+    \draw[thick, blue!70!black, ->] (0.8,0.6) -- (0.8,2.14);
+    \draw[thick, orange!80!black, ->] (0.8,2.2) -- (3.33,2.2);
+    \fill (0.8,0.6) circle (0.05) (0.8,2.2) circle (0.05)
+      (3.4,2.2) circle (0.05);
+    \fill[blue!70!black] (0.8,1.3) circle (0.05);
+    \fill[orange!80!black] (2.2,2.2) circle (0.05);
+    \node[below right=-1pt] at (0.8,0.6) {$(P, \tau)$};
+    \node[above=1pt] at (0.8,2.2) {$(P, \tau + k)$};
+    \node[above=1pt] at (3.2,2.2) {$(P_h, \tau + k)$};
+    \draw[densely dotted] (-0.05,0.6) -- (0.8,0.6) (-0.05,2.2) -- (0.8,2.2)
+      (-0.05,1.3) -- (0.8,1.3);
+    \draw[densely dotted] (0.8,-0.3) -- (0.8,0.6) (3.4,-0.3) -- (3.4,2.2)
+      (2.2,-0.3) -- (2.2,2.2);
+    \draw[->] (-0.05,-0.3) -- (4.2,-0.3);
+    \draw[->] (-0.05,-0.3) -- (-0.05,3.1);
+    \foreach \x/\t in {0.8/{x}, 2.2/{x_h}, 3.4/{x + h}}
+      \draw (\x,-0.25) -- (\x,-0.35) node[below] {$\t$};
+    \foreach \y/\t in {0.6/{\tau}, 1.3/{\tau_h}, 2.2/{\tau + k}}
+      \draw (0,\y) -- (-0.1,\y) node[left] {$\t$};
+    \node[below] at (2.0,-0.8) {(b) Step 5};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{The last two steps of the proof; the curve $\Psi = 0$ is red. (a) In
+  a
+    box around $(P_1, \tau_1)$ (yellow), as low as we like, $\Psi$ is negative
+    at the bottom and positive at the top if the box is narrow enough: the curve
+    stays between the two heights. (b) For a fixed $y$, from $(P, \tau)$ to
+    $(P_h, \tau + k)$ in two moves: first only $\tau$ changes (blue), then only
+    $x$ (orange). The
+    mean value theorem gives a point on each move.}
+  \label{fig:msteps45}
+\end{figure}
 
   \emph{Step 5: the derivative in $x$.} Let $P = (x, y) \in \mathcal U$, and let
   $P_h = (x + h, y)$ be another point of $\mathcal U$, with $h \ne 0$. Write
@@ -3396,7 +3580,8 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
     0 = \bigl[\Psi(P_h, \tau + k) - \Psi(P, \tau + k)\bigr] + \bigl[\Psi(P, \tau
       + k) - \Psi(P, \tau)\bigr] .
   \]
-  Only $x$ changes in the first bracket, and only $\tau$ in the second. By the
+  Only $x$ changes in the first bracket, and only $\tau$ in the second
+  (Figure~\ref{fig:msteps45}~(b)). By the
   mean value theorem (Theorem~\ref{thm:mmeanvalue}), applied to each bracket,
   there are $x_h$ between $x$ and $x + h$, and $\tau_h$ between $\tau$ and $\tau
   + k$ ($\tau_h = \tau$ if $k = 0$), such that

@@ -84,4 +84,6 @@
 % never leave the title of a description item alone at the bottom of a page
 \makeatletter
 \AddToHook{env/description/begin}{\@clubpenalty=10000 \clubpenalty=10000 }
+% the same for the first line of a proof
+\AddToHook{env/proof/begin}{\@clubpenalty=10000 \clubpenalty=10000 }
 \makeatother

@@ -579,6 +579,19 @@ narrowest is therefore a good choice.
   Write $\bn = \bn(\theta)$, and let $\mathcal H$ be the convex hull of
   the vertices $V_1, \dots, V_n$ of $P_0$.
 
+  The proof has three parts:
+  \begin{itemize}
+    \item \emph{Steps~1 to~3:} the width depends only on the vertices,
+    $W(\theta)
+      = (V_a - V_b) \cdot \bn(\theta)$, where $V_a$ is the farthest vertex in
+      the direction $\bn(\theta)$ and $V_b$ the farthest in the opposite one.
+    \item \emph{Steps~4 to~6:} $V_a$ and $V_b$ only change at the directions of
+      the edges of the hull. These directions cut the circle of directions into
+      finitely many intervals.
+    \item \emph{Step~7:} on each interval, $W$ is a piece of a cosine, and the
+      smallest value is reached at an end of the interval.
+  \end{itemize}
+
   \emph{Step 1: $P_0$ lies in $\mathcal H$.} First, the edges lie in $\mathcal
   H$: a point of the edge $[V_i, V_{i+1}]$ is $(1 - t)V_i + tV_{i+1}$ with $t
   \in [0, 1]$, a convex combination of vertices, and $\mathcal H$ is the set

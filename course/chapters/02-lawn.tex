@@ -379,6 +379,11 @@ the area to mow is simply the sum of all signed areas:
 \end{figure}
 
 \begin{proof}
+  We follow the ray. The crossings are finitely many (Step~1). The ray changes
+  sides at each crossing (Step~2), does not change sides between two crossings
+  (Step~3), and ends outside (Step~4). Counting the changes from the far end
+  back to $X$ then tells on which side $X$ is.
+
   Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
   $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}, and
   the aside
@@ -500,7 +505,7 @@ the area to mow is simply the sum of all signed areas:
     \item if $k$ is even, $\mathcal C_0 = \mathcal C_k = E$, and $X$ is
       outside;
     \item if $k$ is odd, $\mathcal C_0 \ne \mathcal C_k = E$, so $\mathcal
-      C_0 = P$, and $X$ is in $P$.
+      C_0 = P$, and $X$ is in $P$. \qedhere
   \end{itemize}
 \end{proof}
 
@@ -532,7 +537,7 @@ The rule then holds for the whole boundary at once.
     \item $X$ is in a hole: $n_0$ is odd, the number of this hole is odd and
       those of the other holes are even, so the sum is even;
     \item $X \notin P_0$: $X$ is in no hole either, so all the numbers are
-      even, and so is the sum.
+      even, and so is the sum. \qedhere
   \end{itemize}
 \end{proof}
 
@@ -790,7 +795,7 @@ Figure~\ref{fig:lens}.
   lens, made of two such segments, has area
   \[
     2r^2\alpha - \frac c2\sqrt{4r^2 - c^2}
-    = 2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} .
+    = 2r^2\arccos\frac{c}{2r} - \frac c2\sqrt{4r^2 - c^2} . \qedhere
   \]
 \end{proof}
 
@@ -964,7 +969,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
     \operatorname{area}(T_\varepsilon)
     \le \sum_{i=1}^n \bigl(2\varepsilon\,\ell_i + \pi \varepsilon^2\bigr)
     = 2\varepsilon\,\ell_\partial + n\pi\varepsilon^2
-    = 2\sqrt2\,h\,\ell_\partial + 2\pi\,n\,h^2 .
+    = 2\sqrt2\,h\,\ell_\partial + 2\pi\,n\,h^2 . \qedhere
   \]
 \end{proof}
 

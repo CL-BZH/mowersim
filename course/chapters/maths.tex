@@ -2489,6 +2489,11 @@ The next theorem confirms that these two conditions are enough.
   S_0$, of side $L$, and $\mathcal A \cap \mathcal S_0 = \mathcal A$ goes as
   low as $\mathcal A$ (take $W = X$).
 
+  Step~1 shows that one quarter of such a square is again of this kind, and
+  Step~2 repeats the cut. Step~3 finds the point $X_-$ common to all the
+  squares. Steps~4 and~5 show that $X_-$ is in $\mathcal A$, and that $f(X_-)$
+  is the smallest value.
+
   \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
   that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, for
   example $\mathcal S_0$, and cut
@@ -2772,6 +2777,10 @@ is in the lawn.
   \[
     \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
   \]
+
+  Step~1 shows that $\Omega$ is open. Steps~2 and~3 show that the points of the
+  border and of the edges of the holes are in $\partial\Omega$, and Step~4 that
+  no other point is.
 
   \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
   open sets (Proposition~\ref{prop:mclosed}~(ii)).
@@ -3424,9 +3433,18 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
 \begin{proof}
   See also Pugh~\cite[Chapter~5, Theorem~22]{pugh2015real}. We may suppose that
   $\partial\Psi/\partial\tau > 0$ at $(P_0, \tau_0)$: otherwise we replace
-  $\Psi$ by $-\Psi$, which has the same solutions. The idea is that $\Psi(P,
-  \tau)$ increases with $\tau$, from a negative to a positive value, so it
-  is $0$ exactly once (Figure~\ref{fig:mimplicit}).
+  $\Psi$ by $-\Psi$, which has the same solutions. The proof has two parts:
+  \begin{itemize}
+    \item \emph{Finding the solution} (Steps~1 to~3,
+    Figure~\ref{fig:mimplicit}).
+      In a small box around $(P_0, \tau_0)$, $\Psi$ increases with $\tau$
+      (Step~1), from a negative to a positive value (Step~2), so $\Psi$ is $0$
+      exactly once (Step~3). This is~(i).
+    \item \emph{Differentiating the solution} (Steps~4 and~5,
+      Figure~\ref{fig:msteps45}). When $P$ moves a little, so does the solution
+      (Step~4). The quotient of the two moves gives the derivative (Step~5).
+      This is~(ii).
+  \end{itemize}
 
   \emph{Step 1: a box where $\Psi$ increases with $\tau$.} The derivative
   $\partial\Psi/\partial\tau$ is continuous and positive at $(P_0, \tau_0)$, so
@@ -3452,9 +3470,9 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[xscale=1.1, yscale=0.75, >=Stealth, font=\footnotesize]
     % curve tau = 1.4 - 0.45 (x - 2) - 0.08 (x - 2)^2 in the box
-    % x in [0.4, 3.6], tau in [0, 2.8]; at x = 2.9 : tau = 0.930
+    % x in [0.4, 3.6], tau in [0, 2.8]; at x = 3.3 : tau = 0.680
     \begin{scope}
       \clip (0.4,0) rectangle (3.6,2.8);
       \fill[orange!25] (0.4,0) rectangle (3.6,2.8);
@@ -3465,19 +3483,19 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
     \draw[very thick, red!70!black, domain=0.4:3.6, samples=40]
       plot (\x, {1.4 - 0.45*(\x-2) - 0.08*(\x-2)^2});
     \fill (2,1.4) circle (0.05);
-    \draw[thin] (2,1.45) -- (1.95,1.8) node[above=-2pt] {$(P_0, \tau_0)$};
-    \draw[densely dotted, thick, ->] (2.9,0) -- (2.9,2.75);
-    \fill[red!70!black] (2.9,0.930) circle (0.05);
-    \draw[densely dotted] (2.9,0.930) -- (0,0.930);
+    \node[above right=-2pt] at (2,1.4) {$(P_0, \tau_0)$};
+    \draw[densely dotted, thick, ->] (3.3,0) -- (3.3,2.75);
+    \fill[red!70!black] (3.3,0.680) circle (0.05);
+    \draw[densely dotted] (3.3,0.680) -- (0,0.680);
     \draw[->] (0,-0.5) -- (4.2,-0.5) node[right] {$P$};
     \draw[->] (0,-0.5) -- (0,3.3) node[above] {$\tau$};
     \draw (2,-0.44) -- (2,-0.56) node[below] {$P_0$};
-    \draw (2.9,-0.44) -- (2.9,-0.56) node[below] {$P$};
+    \draw (3.3,-0.44) -- (3.3,-0.56) node[below] {$P$};
     \draw (0.06,0) -- (-0.06,0) node[left] {$\tau_0 - \delta_\tau$};
     \draw (0.06,1.4) -- (-0.06,1.4) node[left] {$\tau_0$};
-    \draw (0.06,0.930) -- (-0.06,0.930) node[left] {$\tau_\star(P)$};
+    \draw (0.06,0.680) -- (-0.06,0.680) node[left] {$\tau_\star(P)$};
     \draw (0.06,2.8) -- (-0.06,2.8) node[left] {$\tau_0 + \delta_\tau$};
-    \node[orange!60!black] at (1.1,2.45) {$\Psi > 0$};
+    \node[orange!60!black] at (1.0,2.5) {$\Psi > 0$};
     \node[blue!70!black] at (1.1,0.35) {$\Psi < 0$};
   \end{tikzpicture}
   \end{minipage}\hfill

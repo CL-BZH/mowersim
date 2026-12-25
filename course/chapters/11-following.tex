@@ -140,7 +140,9 @@ travel; Figure~\ref{fig:errors}).
 
 \begin{proof}
   The idea is to write $P$ from the closest point of the path, and to
-  differentiate this expression as the mower drives.
+  differentiate this expression as the mower drives. This gives the first two
+  formulas (Steps~1 to~4). The third one compares how fast the mower and the
+  path turn (Step~5), and Step~6 keeps the first order.
 
   \emph{Step 1: notation.} Let $Q(\tau)$ be the point of the path at the
   distance $\tau$ along the path, $\bm t(\tau)$ the unit tangent there, and
@@ -258,6 +260,10 @@ straight path.
 \end{proposition}
 
 \begin{proof}
+  We first find an equation for $e_y$ alone (Step~1). Multiplying $e_y$ by
+  $e^{s/\ell_s}$ makes this equation simpler (Step~2), and we solve it on a
+  straight stretch (Step~3), then on an arc (Step~4).
+
   \emph{Step 1: an equation for $e_y$ alone.} By
   Proposition~\ref{prop:errordyn}, $de_y/ds = \sin e_\theta$. Differentiating,
   $d^2e_y/ds^2 = \cos e_\theta\,(de_\theta/ds)$, which is, to first order,
@@ -599,6 +605,10 @@ passes; a simple model estimates them.
 \end{figure}
 
 \begin{proof}
+  We say when the two errors open a gap (Step~1), compute the probability of a
+  gap at one point (Step~2), pass from one point to the whole length (Step~3),
+  and find the overlap that keeps the gaps rare enough (Step~4).
+
   \emph{Step 1: when a gap opens.} Measure the lateral positions across the
   passes. Let the two passes be planned at $\varpi$ and $\varpi + \lambda$,
   with $\lambda = w - o$, and driven with the lateral errors $\xi_1$ and

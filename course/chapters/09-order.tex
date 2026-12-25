@@ -155,6 +155,11 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \end{proposition}
 
 \begin{proof}
+  Step~1 gives the cost of one cell, and Step~2 the cost of adding a cell to an
+  order. The recursion then follows from two inequalities (Steps~3 and~4).
+  Step~5
+  finds the best order, and Step~6 counts the operations.
+
   \emph{Step 1: one cell.} The only order of the set $\{i\}$ that ends with $i$
   mowed in the way $a$ makes the transfer from $q_{\mathrm h}$ to the entry of
   $(i, a)$, then mows the cell. Its cost is the first formula.

@@ -48,7 +48,13 @@
 \newtcolorbox{aside}[2][]{enhanced, breakable, colback=black!3,
   colframe=black!45, fonttitle=\bfseries, title={#2}, #1}
 
-\newenvironment{proof}{\par\textit{Proof.}\ }{\hfill$\square$\par}
+% \qedhere puts the square at the end of a last item or of a last formula,
+% instead of alone on the next line
+\newif\ifqeddone
+\newenvironment{proof}{\par\global\qeddonefalse\textit{Proof.}\ }
+  {\ifqeddone\else\hfill$\square$\fi\par}
+\newcommand{\qedhere}{\global\qeddonetrue
+  \ifmmode\tag*{$\square$}\else\hfill$\square$\fi}
 
 % ------------------------------------------------------------- notation
 \newcommand{\R}{\mathbb{R}}

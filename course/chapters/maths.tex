@@ -2392,11 +2392,20 @@ remains, with three facts that this proof or the next sections use:
 \section{Compact sets}
 \label{sec:mcompact}
 
-Definition~\ref{def:minf} started from a set without a nearest point. When can
-we be sure that a nearest point, or a farthest one, exists? A smallest value can
-be missed in two ways: the points that approach it lead to an edge that is not
-in the set, as in the open disc, or they go to infinity. The compact sets are
-those where neither can happen.
+We saw in Section~\ref{sec:mdist} that an open disc has no point nearest to a
+point $Y$ outside the disc: the distance to $Y$ takes values on the disc as
+close as we like to its infimum, but never the infimum. The same question arises
+for every continuous function $f$ on a set: does $f$ reach a smallest value? Two
+things can prevent this:
+\begin{itemize}
+  \item the points where $f$ takes smaller and smaller values approach a point of
+    the boundary that is not in the set, as in the open disc;
+  \item these points go to infinity: on the half-line $[1, \infty)$, the
+    function $f(x) = 1/x$ takes values as close to $0$ as we like, but never
+    the value~$0$.
+\end{itemize}
+The first is impossible when the set is closed, the second when the set is
+bounded. Hence the following definition.
 
 \begin{definition}[unbreakable]{Compact set}{mcompact}
   A subset of $\R$ or of $\R^2$ is \emph{compact} if it is closed and
@@ -2412,7 +2421,7 @@ set with a closed set is compact too: the intersection is closed, by
 Proposition~\ref{prop:mclosed}~(ii), and lies in the same disc as the
 compact set.
 
-The next theorem is the reason for this definition.
+The next theorem confirms that these two conditions are enough.
 
 \begin{theorem}[unbreakable]{Extreme values}{mextreme}
   A continuous real function $f$ on a non-empty compact set $\mathcal A$

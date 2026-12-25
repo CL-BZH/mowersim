@@ -2274,7 +2274,7 @@ remains, with three facts that this proof or the next sections use:
   \item as long as the point does not meet the closed set, it stays in the same
     component~(i): between two crossings, the ray does not change sides;
   \item around each point of a component there is some room~(ii): this is why
-    the inside of a polygon is open (Section~\ref{sec:mjordan});
+    the inside of a polygon is open (Proposition~\ref{prop:mpolygon}~(i));
   \item far away, there is only one component~(iii): the plane outside a large
     disc is connected, so the ray ends in the outside, whatever its
     direction.
@@ -2601,27 +2601,42 @@ meet only at their shared ends, is one.
 \end{proof}
 
 For a simple polygon $P$ (Definition~\ref{def:polygon}), the curve is the
-line $\partial P$ and the inside is $P$. Three facts follow:
-\begin{itemize}
-  \item \emph{$P$ and its outside are open.} The line $\partial P$ is closed
-    (Proposition~\ref{prop:mclosed}~(iii)), and $P$ and the outside are the
-    components of $\R^2 \setminus \partial P$; hence, by
-    Proposition~\ref{prop:mcomponents}~(ii), they are open.
-  \item \emph{$\overline P$ is the complement of the outside.} Each point of
-    the plane is in exactly one of the three sets $P$, $\partial P$ and the
-    outside, and $\overline P = P \cup \partial P$.
-  \item \emph{$\overline P$ is compact.} The closure $\overline P$ is closed
-    (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is
-    bounded, take a closed disc $\bar B(Y_0, \rho)$ that contains the line
-    $\partial P$. The outside of this disc is connected
-    (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $\partial
-    P$; therefore, by Proposition~\ref{prop:mcomponents}~(i), the outside of
-    the disc lies in one component of $\R^2 \setminus \partial P$. This
-    component is unbounded, since the outside of the disc is; so it is the
-    outside of $P$, and not $P$, which is bounded. Hence every point of
-    $\overline P$, which is not in the outside of $P$, is not in the outside
-    of the disc either: $\overline P \subset \bar B(Y_0, \rho)$.
-\end{itemize}
+line $\partial P$ and the inside is $P$. The next proposition says which of the
+sets around this line are open, closed or bounded. We need this to find the
+boundary of a lawn.
+
+\begin{proposition}[unbreakable]{Inside and outside of a polygon}{mpolygon}
+  Let $P$ be a simple polygon and $\mathcal E$ its outside.
+  \begin{enumerate}[label=(\roman*)]
+    \item $P$ and $\mathcal E$ are open.
+    \item $\mathcal E$ is the complement of $\overline P$.
+    \item $\overline P$ is compact.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) The line $\partial P$ is closed (Proposition~\ref{prop:mclosed}~(iii)),
+  and $P$ and $\mathcal E$ are the components of $\R^2 \setminus \partial P$
+  (Theorem~\ref{thm:mjordan}); hence, by
+  Proposition~\ref{prop:mcomponents}~(ii), $P$ and $\mathcal E$ are open.
+
+  (ii) Each point of the plane is in exactly one of the three sets $P$,
+  $\partial P$ and $\mathcal E$ (Theorem~\ref{thm:mjordan}), and $\overline P
+  = P \cup \partial P$. So the points that are not in $\overline P$ are those
+  of $\mathcal E$.
+
+  (iii) The closure $\overline P$ is closed
+  (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is bounded,
+  take a closed disc $\bar B(Y_0, \rho)$ that contains the line $\partial P$,
+  which is made of finitely many segments. The outside of this disc is connected
+  (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $\partial P$;
+  therefore, by Proposition~\ref{prop:mcomponents}~(i), the outside of the disc
+  lies in one component of $\R^2 \setminus \partial P$. This component is
+  unbounded, since the outside of the disc is; so this component is $\mathcal
+  E$, and not $P$, which is bounded. By (ii), a point of $\overline P$ is not in
+  $\mathcal E$, so this point is not in the outside of the disc: $\overline P
+  \subset \bar B(Y_0, \rho)$.
+\end{proof}
 
 A lawn is what remains of a polygon $P_0$ when the holes, which are smaller
 polygons with their edges, are removed (Definition~\ref{def:lawn}). The next
@@ -2641,8 +2656,9 @@ is in the lawn.
 \end{proposition}
 
 \begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
     \fill[green!15] (0,0) -- (5,0) -- (5.5,2.5) -- (2.5,3.2) -- (0,2.2) --
       cycle;
     \fill[white] (2,1) rectangle (3,1.8);
@@ -2665,21 +2681,23 @@ is in the lawn.
     \draw[thin, red!70!black] (3.05,1.45) -- (3.9,2.1)
       node[right] {$Y_{\mathrm h}$};
   \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
   \caption{A lawn $\Omega$ (green) with one hole, whose closure
     $\overline{P_1}$ is hatched. Every disc about a point $Y_{\mathrm b}$ of
     the border $\partial P_0$, or about a point $Y_{\mathrm h}$ of the edges
-    $\partial P_1$
-    of the hole (dashed red),
-    meets the lawn and its complement: these points are on the boundary of
-    $\Omega$.}
+    $\partial P_1$ of the hole (dashed red), meets the lawn and its complement:
+    these points are on the boundary of $\Omega$.}
   \label{fig:mlawnboundary}
+  \end{minipage}
 \end{figure}
 
 \begin{proof}
-  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
-  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
-  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
-  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
+  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$. By
+  Proposition~\ref{prop:mpolygon}, the sets $P_i$ and $\mathcal E_i$ are open,
+  $\mathcal E_i$ is the complement of $\overline{P_i}$, and $\overline{P_i}$ is
+  compact, hence closed. A point is in $\Omega$ when it is in $P_0$ and in none
+  of $\overline{P_1}, \dots,
   \overline{P_k}$, so
   \[
     \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .

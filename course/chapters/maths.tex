@@ -3203,7 +3203,8 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
     \node[blue!70!black, font=\footnotesize] at (-0.98,0.88) {$\Psi = 0$};
     % box about (0.6, 0.8): x in (0.42, 0.78), tau in (0.55, 1.05)
     \draw[red!70!black, dashed] (0.42,0.55) rectangle (0.78,1.05);
-    % tangents at the two points
+    % radius, and tangents at the two points
+    \draw[gray] (0,0) -- (0.6,0.8);
     \draw[thick, green!50!black] (0.24,1.07) -- (0.96,0.53);
     \draw[thick, green!50!black] (1,-0.45) -- (1,0.45);
     \draw[ultra thick, red!70!black] (38.74:1) arc (38.74:65.17:1);
@@ -3222,7 +3223,7 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
   \caption{The solutions of $x^2 + \tau^2 - 1 = 0$ (blue), and two tangents
-  (green). In the dashed box
+  (green), perpendicular to the radius (grey). In the dashed box
     about $(0.6, 0.8)$, each $x$ has exactly one solution $\tau$: the red arc is
     the graph of a function of $x$. Near $(1, 0)$, a vertical line meets the
     circle at two points (left dotted line) or at none (right dotted line): no
@@ -3233,34 +3234,38 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
 
 \emph{What makes the difference?} The tangent (Figure~\ref{fig:mcircle}, green):
 at $(1, 0)$ it is vertical, at $(0.6, 0.8)$ it is not. The derivatives of $\Psi$
-tell us which case we are in. Start from a solution $(x_0, \tau_0)$, and change
-$x_0$ by a small $dx$ and $\tau_0$ by a small $d\tau$. Since $\Psi(x_0, \tau_0)
-= 0$, to first order,
+tell us which case we are in. Let a point $(x(t), \tau(t))$ move along the curve
+$\Psi = 0$. Then $\Psi(x(t), \tau(t)) = 0$ at every time $t$, so the derivative
+with respect to $t$ is $0$ too; by the chain rule,
 \[
-  \Psi(x_0 + dx, \tau_0 + d\tau) \approx \frac{\partial\Psi}{\partial x}\,dx +
-    \frac{\partial\Psi}{\partial\tau}\,d\tau .
+  \frac{\partial\Psi}{\partial x}\,\frac{dx}{dt} +
+    \frac{\partial\Psi}{\partial\tau}\,\frac{d\tau}{dt} = 0 .
 \]
-The changes that keep $\Psi = 0$ to first order are those along the tangent. So
-the tangent is the line of the $(dx, d\tau)$ with
+The velocity $(dx/dt, d\tau/dt)$ is along the tangent. So, when the two
+derivatives of $\Psi$ are not both $0$, the tangent is the line of the $(dx,
+d\tau)$ with
 \[
   \frac{\partial\Psi}{\partial x}\,dx +
-    \frac{\partial\Psi}{\partial\tau}\,d\tau = 0 .
+    \frac{\partial\Psi}{\partial\tau}\,d\tau = 0 ,
 \]
+that is, the line perpendicular to the vector $(\partial\Psi/\partial x,
+\partial\Psi/\partial\tau)$. For the circle, this vector is $(2x, 2\tau)$, along
+the radius: the tangent is perpendicular to the radius, as we know.
 \begin{itemize}
   \item If $\partial\Psi/\partial\tau \ne 0$, each $dx$ has exactly one $d\tau$,
     namely $d\tau = -\dfrac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau}
     \,dx$: the tangent is not vertical, and this quotient is its slope.
   \item If $\partial\Psi/\partial\tau = 0$ and $\partial\Psi/\partial x \ne 0$,
-    the equation says $dx = 0$: the tangent is vertical. To first order, no
-    change of $\tau$ can make up for a change of $x$.
+    the equation says $dx = 0$: the tangent is vertical.
 \end{itemize}
-On the circle, $\partial\Psi/\partial x = 2x$ and $\partial\Psi/\partial\tau =
-2\tau$. At $(0.6, 0.8)$, the equation is $1.2\,dx + 1.6\,d\tau = 0$: the slope
+On the circle, at $(0.6, 0.8)$, the equation is $1.2\,dx + 1.6\,d\tau = 0$: the
+slope
 is $-0.75$, which is indeed the derivative $-x/\sqrt{1 - x^2}$ of $\sqrt{1 -
 x^2}$ at $x = 0.6$. At $(1, 0)$, the equation is $2\,dx = 0$: the tangent is
 vertical.
 
-The theorem says that this first-order reasoning is right. In the book, the
+The theorem says that $\partial\Psi/\partial\tau \ne 0$ is enough for the three
+answers to be yes. In the book, the
 given quantity is not a number $x$ but a point $P = (x, y)$, that is, two
 numbers; this changes nothing in the idea.
 

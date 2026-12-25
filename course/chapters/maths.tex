@@ -3119,23 +3119,25 @@ the derivative $0$, does it stay constant? The mean value theorem
   and $g(\vartheta)$ is an extreme value of $g$.
 
   \emph{Step 3: $g'(\vartheta) = 0$.} Suppose that $g(\vartheta)$ is the
-  largest value; if it is the smallest, apply the argument to $-g$. For $h
-  \ne 0$ small enough, $\vartheta + h \in [a, b]$ and $g(\vartheta + h) -
-  g(\vartheta) \le 0$, so
+  largest value; if it is the smallest, apply the argument to $-g$. Since $a <
+  \vartheta < b$, the point $\vartheta + h$ is in $[a, b]$ for every $h \ne 0$,
+  positive or negative, with $|h|$ small enough. Then $g(\vartheta + h) -
+  g(\vartheta) \le 0$, and dividing by $h$ gives
   \[
     \frac{g(\vartheta + h) - g(\vartheta)}{h} \le 0 \text{ if } h > 0 ,
     \qquad
     \frac{g(\vartheta + h) - g(\vartheta)}{h} \ge 0 \text{ if } h < 0 .
   \]
-  Both quotients tend to $g'(\vartheta)$ when $h$ tends to $0$. The first
-  gives $g'(\vartheta) \le 0$ and the second $g'(\vartheta) \ge 0$; hence
+  Since $g$ is differentiable at $\vartheta$, both quotients tend to
+  $g'(\vartheta)$ when $h$ tends to $0$. The first gives $g'(\vartheta) \le 0$
+  and the second $g'(\vartheta) \ge 0$; hence
   $g'(\vartheta) = 0$, that is, $f'(\vartheta) = m$.
 
   \emph{Consequences.} Let $u_1 < u_2$ in an interval on which $f$ is
   differentiable. The first part, on $[u_1, u_2]$, gives $\vartheta
   \in (u_1, u_2)$ with $f(u_2) - f(u_1) = f'(\vartheta)(u_2 - u_1)$. If $f' =
-  0$ on the interval, then $f(u_2) = f(u_1)$: $f$ is constant. If $f' > 0$ on
-  the interval, then $f(u_2) > f(u_1)$, since $u_2 - u_1 > 0$: $f$ is
+  0$ there, then $f(u_2) = f(u_1)$: $f$ is constant. If $f' > 0$ there, then
+  $f(u_2) > f(u_1)$, since $u_2 - u_1 > 0$: $f$ is
   increasing.
 \end{proof}
 

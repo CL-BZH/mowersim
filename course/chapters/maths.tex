@@ -3618,10 +3618,11 @@ this derivative for $\Psi$:
   \Psi(P, \tau) = \frac{d}{d\tau}\Bigl(\tfrac12\,|P - Q(\tau)|^2\Bigr) =
     -\bigl(P - Q(\tau)\bigr) \cdot \bm t(\tau) .
 \]
-So $\Psi(P, \tau) = 0$ says that a dot product is $0$: at the closest point, the
-vector from $Q(\tau)$ to $P$ is perpendicular to the path. The drawing shows it
-too (Figure~\ref{fig:mperp}): where the angle is not a right angle, a small move
-along the path brings us closer to $P$.
+So $\Psi(P, \tau) = 0$ says that a dot product is $0$: at the closest point,
+the vector from $Q(\tau)$ to $P$ is perpendicular to the tangent $\bm t(\tau)$
+of the path. The drawing shows it too (Figure~\ref{fig:mperp}): where the angle
+with the tangent is not a right angle, a small move along the path brings us
+closer to $P$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
@@ -3633,6 +3634,8 @@ along the path brings us closer to $P$.
       plot (\x, {0.12*\x*\x});
     \node[blue!70!black, below] at (2.35,0.55) {path};
     \draw[dashed, gray] (0.6,2) ++(225:1.921) arc (225:325:1.921);
+    % tangent at Q, of slope 0.26
+    \draw[thick, green!40!black] (0.503,-0.010) -- (1.663,0.292);
     \draw[thick, green!40!black] (0.6,2) -- (1.083,0.1408);
     \draw[thin] (1.044,0.291) -- (1.194,0.330) -- (1.233,0.180);
     \draw[thick, red!70!black] (0.6,2) -- (-1.2,0.1728);
@@ -3646,10 +3649,11 @@ along the path brings us closer to $P$.
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.48\textwidth}
-  \caption{The closest point $Q(\tau)$ (green): the vector to $P$ is
-    perpendicular to the path, and the path stays outside the dashed circle of
-    centre $P$. At another point (red), the angle is not a right angle, and
-    moving along the arrow shortens the distance to $P$.}
+  \caption{At the closest point $Q(\tau)$, the vector to $P$ (green) is
+    perpendicular to the tangent, and the path stays outside the dashed circle
+    of centre $P$. At another point (red), the angle between the vector to $P$
+    and the tangent (arrow) is not a right angle: moving along the path in the
+    direction of the arrow shortens the distance to $P$.}
   \label{fig:mperp}
   \end{minipage}
 \end{figure}

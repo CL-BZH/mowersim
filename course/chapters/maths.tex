@@ -3187,8 +3187,7 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
 \begin{itemize}
   \item \emph{Near the pair $(0.6, 0.8)$,} the three answers are yes: for $x$
     close to $0.6$, the only solution close to $0.8$ is $\tau = \sqrt{1 - x^2}$,
-    which has a derivative. The other solution, $-\sqrt{1 - x^2}$, is far away,
-    close to $-0.8$.
+    which has a derivative. The other solution, $-\sqrt{1 - x^2}$, is far away.
   \item \emph{Near the pair $(1, 0)$,} everything fails: for $x$ slightly
     smaller than $1$ there are two solutions close to $0$, $\sqrt{1 - x^2}$ and
     $-\sqrt{1 - x^2}$, and for $x > 1$ there is none.
@@ -3204,6 +3203,9 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
     \node[blue!70!black, font=\footnotesize] at (-0.98,0.88) {$\Psi = 0$};
     % box about (0.6, 0.8): x in (0.42, 0.78), tau in (0.55, 1.05)
     \draw[red!70!black, dashed] (0.42,0.55) rectangle (0.78,1.05);
+    % tangents at the two points
+    \draw[thick, green!50!black] (0.24,1.07) -- (0.96,0.53);
+    \draw[thick, green!50!black] (1,-0.45) -- (1,0.45);
     \draw[ultra thick, red!70!black] (38.74:1) arc (38.74:65.17:1);
     \fill[red!70!black] (0.6,0.8) circle (0.03);
     \draw[thin, red!70!black] (0.62,0.82) -- (0.95,1.1)
@@ -3219,7 +3221,8 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
-  \caption{The solutions of $x^2 + \tau^2 - 1 = 0$ (blue). In the dashed box
+  \caption{The solutions of $x^2 + \tau^2 - 1 = 0$ (blue), and two tangents
+  (green). In the dashed box
     about $(0.6, 0.8)$, each $x$ has exactly one solution $\tau$: the red arc is
     the graph of a function of $x$. Near $(1, 0)$, a vertical line meets the
     circle at two points (left dotted line) or at none (right dotted line): no
@@ -3228,28 +3231,34 @@ $(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
   \end{minipage}
 \end{figure}
 
-\emph{What makes the difference?} At $(1, 0)$, the tangent to the circle is
-vertical; at $(0.6, 0.8)$, it is not. In terms of $\Psi$, the derivative
-$\partial\Psi/\partial\tau = 2\tau$ is $1.6$ at $(0.6,
-0.8)$, and $0$ at $(1, 0)$. To see why this derivative decides, change $x_0$ by
-a small $dx$ and $\tau_0$ by a small $d\tau$. Since $\Psi(x_0, \tau_0) = 0$, to
-first order,
+\emph{What makes the difference?} The tangent (Figure~\ref{fig:mcircle}, green):
+at $(1, 0)$ it is vertical, at $(0.6, 0.8)$ it is not. The derivatives of $\Psi$
+tell us which case we are in. Start from a solution $(x_0, \tau_0)$, and change
+$x_0$ by a small $dx$ and $\tau_0$ by a small $d\tau$. Since $\Psi(x_0, \tau_0)
+= 0$, to first order,
 \[
   \Psi(x_0 + dx, \tau_0 + d\tau) \approx \frac{\partial\Psi}{\partial x}\,dx +
     \frac{\partial\Psi}{\partial\tau}\,d\tau .
 \]
-The first term is the effect of the change of $x$. To keep $\Psi = 0$, the
-second term must cancel the first:
+The changes that keep $\Psi = 0$ to first order are those along the tangent. So
+the tangent is the line of the $(dx, d\tau)$ with
+\[
+  \frac{\partial\Psi}{\partial x}\,dx +
+    \frac{\partial\Psi}{\partial\tau}\,d\tau = 0 .
+\]
 \begin{itemize}
-  \item if $\partial\Psi/\partial\tau \ne 0$, exactly one $d\tau$ does this:
-    \[
-      d\tau = -\frac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau}\,dx ;
-    \]
-  \item if $\partial\Psi/\partial\tau = 0$, a small change of $\tau$ has no
-    effect to first order, and cannot cancel anything.
+  \item If $\partial\Psi/\partial\tau \ne 0$, each $dx$ has exactly one $d\tau$,
+    namely $d\tau = -\dfrac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau}
+    \,dx$: the tangent is not vertical, and this quotient is its slope.
+  \item If $\partial\Psi/\partial\tau = 0$ and $\partial\Psi/\partial x \ne 0$,
+    the equation says $dx = 0$: the tangent is vertical. To first order, no
+    change of $\tau$ can make up for a change of $x$.
 \end{itemize}
-On the circle at $(0.6, 0.8)$, this gives $d\tau/dx = -1.2/1.6 = -0.75$, which
-is indeed the derivative $-x/\sqrt{1 - x^2}$ of $\sqrt{1 - x^2}$ at $x = 0.6$.
+On the circle, $\partial\Psi/\partial x = 2x$ and $\partial\Psi/\partial\tau =
+2\tau$. At $(0.6, 0.8)$, the equation is $1.2\,dx + 1.6\,d\tau = 0$: the slope
+is $-0.75$, which is indeed the derivative $-x/\sqrt{1 - x^2}$ of $\sqrt{1 -
+x^2}$ at $x = 0.6$. At $(1, 0)$, the equation is $2\,dx = 0$: the tangent is
+vertical.
 
 The theorem says that this first-order reasoning is right. In the book, the
 given quantity is not a number $x$ but a point $P = (x, y)$, that is, two
@@ -3266,8 +3275,8 @@ numbers; this changes nothing in the idea.
   Then there are an open disc $\mathcal U$ of centre $P_0$ and an open interval
   $\mathcal J$ of centre $\tau_0$ such that:
   \begin{enumerate}[label=(\roman*)]
-    \item for every $P \in \mathcal U$, the equation $\Psi(P, \tau) = 0$ has
-      exactly one solution in $\mathcal J$, written $\tau_\star(P)$;
+    \item for every $P \in \mathcal U$, $\Psi(P, \tau) = 0$ has exactly one
+    solution in $\mathcal J$, written $\tau_\star(P)$;
     \item the function $\tau_\star$ has continuous partial derivatives on
       $\mathcal U$,
       \[

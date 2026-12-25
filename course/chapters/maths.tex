@@ -2441,10 +2441,14 @@ The next theorem confirms that these two conditions are enough.
   $\mathcal A$ if for every $X \in \mathcal A$ there is $W \in \mathcal B$
   with $f(W) \le f(X)$. The idea is to close in on $X_-$ with smaller and
   smaller squares whose part of $\mathcal A$ goes as low as $\mathcal A$
-  (Figure~\ref{fig:mextreme}).
+  (Figure~\ref{fig:mextreme}). There is a first square of this kind, because
+  $\mathcal A$ is bounded: $\mathcal A$ lies in a closed square $\mathcal
+  S_0$, of side $L$, and $\mathcal A \cap \mathcal S_0 = \mathcal A$ goes as
+  low as $\mathcal A$ (take $W = X$).
 
   \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
-  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, and cut
+  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, for
+  example $\mathcal S_0$, and cut
   $\mathcal S$ into four closed quarters $\mathcal S^{(1)}, \dots, \mathcal
   S^{(4)}$. We show that $\mathcal A \cap \mathcal S^{(i)}$ goes as low as
   $\mathcal A$ for at least one $i$. Suppose that this is false. Then for
@@ -2495,10 +2499,9 @@ The next theorem confirms that these two conditions are enough.
   \end{minipage}
 \end{figure}
 
-  \emph{Step 2: a sequence of squares.} The set $\mathcal A$ is bounded, so
-  it lies in a closed square $\mathcal S_0$, of side $L$; and $\mathcal A
-  \cap \mathcal S_0 = \mathcal A$ goes as low as $\mathcal A$ (take $W =
-  X$). Applying Step~1 again and again gives closed squares $\mathcal S_0
+  \emph{Step 2: a sequence of squares.} Applying Step~1 to $\mathcal S_0$, then
+  to the quarter obtained, and so
+  on, gives closed squares $\mathcal S_0
   \supset \mathcal S_1 \supset \mathcal S_2 \supset \cdots$, where $\mathcal
   S_n$ has the side $L/2^n$ and $\mathcal A \cap \mathcal S_n$ goes as low as
   $\mathcal A$.

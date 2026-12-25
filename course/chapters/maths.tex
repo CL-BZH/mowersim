@@ -3757,10 +3757,11 @@ the overlap, and the mean length of the gaps.
       $a_2$ are numbers, not both $0$, then $a_1\xi_1 + a_2\xi_2$ is
       $\mathcal N(a_1\bar\xi_1 + a_2\bar\xi_2,\ a_1^2\sigma_1^2 +
       a_2^2\sigma_2^2)$.
-    \item If $h(s) \ge 0$ is a random quantity for each $s \in [0, \ell]$
-      (measurable in the pair of the chance and $s$), then $\mathbb E
-      \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$, where $\mathbb
-      E$ is the expectation (the mean).
+    \item If $h(s) \ge 0$ is a random number for each $s \in [0, \ell]$, then
+    $\mathbb E \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$, where
+    $\mathbb E$ is the expectation (the mean): the mean of the integral is the
+    integral of the means. (Technical condition: $h$ is measurable as a
+    function of two variables, $s$ and the outcome of chance.)
   \end{enumerate}
 \end{proposition}
 
@@ -3878,8 +3879,11 @@ the overlap, and the mean length of the gaps.
   a_2\xi_2$; hence $a_1\xi_1 + a_2\xi_2$ is normal, with this constant as mean
   and the variance $s_+^2 = a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
 
-  (iv) This is Tonelli's theorem, for the product of the probability and of
-  the length on $[0, \ell]$ (\cite[Theorem~18.3]{billingsley1995probability}).
+  (iv) The mean of a sum is the sum of the means, and an integral is a limit of
+  sums. The exact statement is Tonelli's theorem
+  (\cite[Theorem~18.3]{billingsley1995probability}): the mean is an integral
+  over the outcomes of chance, and the theorem allows us to exchange this
+  integral with the integral over $s$.
 \end{proof}
 
 \section{Least squares}

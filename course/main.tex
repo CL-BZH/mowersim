@@ -9,7 +9,11 @@
 
 \begin{document}
 \maketitle
-\tableofcontents
+% room for numbers such as A.10, and lines close enough for three pages
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{2.7em}}
+\makeatother
+{\linespread{0.95}\selectfont\tableofcontents}
 
 \include{chapters/01-introduction}
 \include{chapters/02-lawn}

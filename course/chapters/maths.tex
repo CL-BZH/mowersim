@@ -16,7 +16,8 @@ But a proof has to say what the border is, what it means to go without jumping,
 and what it means for the inside to be in one piece. Sections~\ref{sec:mdist}
 to~\ref{sec:mjordan} build these notions one after the other, starting from the
 distance alone. The last sections collect what the chapters need on area,
-derivatives, normal distributions and least squares.
+derivatives, quantities given by an equation, normal distributions and least
+squares.
 
 The definitions of the topology are those of Ó
 Searcóid~\cite{osearcoid2007metric}, which are
@@ -3161,63 +3162,291 @@ derivative is $0$.
   $f(s) = g(s) + f'(0)\,s = f(0) + f'(0)\,s$.
 \end{proof}
 
-The last fact is about quantities known only through an equation. For instance,
-no formula gives the point of the path closest to the mower, only an equation
-(Proposition~\ref{prop:errordyn}). The next theorem says when the solution of an
-equation is a differentiable function of the data.
+\section{Quantities given by an equation}
+\label{sec:mimplicit}
 
-\begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
-  Let $\Psi(P, \tau)$ be a real function of a point $P$ and a number
-  $\tau$, defined on an open subset of $\R^2 \times \R$, whose partial
-  derivatives up to the order $m \ge 1$ exist and are continuous. Let
-  $\Psi(P_0, \tau_0) = 0$ and $\partial\Psi/\partial\tau\,(P_0, \tau_0)
-  \ne 0$. Then there are an open set $\mathcal U$ of points containing
-  $P_0$, an open set $\mathcal V$ of pairs containing $(P_0, \tau_0)$, and
-  a function $\tau_\star$ on $\mathcal U$, with continuous derivatives up
-  to the order $m$ and $\tau_\star(P_0) = \tau_0$, such that the pairs
-  $(P, \tau)$ of $\mathcal V$ with $\Psi(P, \tau) = 0$ are exactly the
-  pairs $(P, \tau_\star(P))$, $P \in \mathcal U$
-  (Figure~\ref{fig:mimplicit}).
-\end{theorem}
+When the mower moves, the closest point of the path moves too. How does this
+closest point depend on the position $P$ of the mower? For a curved path there
+is in general no formula: we only know an equation that the closest point
+satisfies. Yet Chapter~\ref{ch:following} has to differentiate the position of
+the closest point (Proposition~\ref{prop:errordyn}). The implicit function
+theorem makes this possible. We first look at the question on an example.
 
-\begin{proof}
-  Pugh~\cite[Chapter~5, Theorem~22]{pugh2015real}, with $\R^n = \R^2$ for
-  $P$ and $\R^m = \R$ for $\tau$; the invertible matrix there is the
-  number $\partial\Psi/\partial\tau\,(P_0, \tau_0)$.
-\end{proof}
+\emph{The question.} Take an equation $\Psi(x, \tau) = 0$ between two numbers:
+$x$ is given, and $\tau$ is the unknown. Suppose that we know a solution
+$\tau_0$ for the value $x_0$, and that we change $x$ a little. We ask:
+\begin{itemize}
+  \item is there still a solution near $\tau_0$?
+  \item is it the only one near $\tau_0$?
+  \item does this solution have a derivative with respect to $x$?
+\end{itemize}
+
+\emph{An example: the circle.} Let $\Psi(x, \tau) = x^2 + \tau^2 - 1$. The pairs
+$(x, \tau)$ with $\Psi(x, \tau) = 0$ form the circle of radius $1$
+(Figure~\ref{fig:mcircle}).
+\begin{itemize}
+  \item \emph{Near the pair $(0.6, 0.8)$,} the three answers are yes: for $x$
+    close to $0.6$, the only solution close to $0.8$ is $\tau = \sqrt{1 - x^2}$,
+    which has a derivative. The other solution, $-\sqrt{1 - x^2}$, is far away,
+    close to $-0.8$.
+  \item \emph{Near the pair $(1, 0)$,} everything fails: for $x$ slightly
+    smaller than $1$ there are two solutions close to $0$, $\sqrt{1 - x^2}$ and
+    $-\sqrt{1 - x^2}$, and for $x > 1$ there is none.
+\end{itemize}
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
-    \draw[->] (-0.3,0) -- (3.3,0) node[below] {$P$};
-    \draw[->] (0,-1.2) -- (0,2.4) node[left] {$\tau$};
-    % the zero set P = (tau - 1)^2, folded at (0, 1)
-    \draw[thick, blue!70!black, domain=-1.0:2.6, samples=60]
-      plot ({(\x-1)^2}, \x);
-    \draw[red!70!black, dashed] (0.45,-0.45) rectangle (1.7,0.45);
-    \node[red!70!black, font=\footnotesize] at (0.27,-0.55) {$\mathcal V$};
-    \draw[very thick, red!70!black, domain={1-sqrt(1.7)}:{1-sqrt(0.45)},
-      samples=30] plot ({(\x-1)^2}, \x);
-    \fill[red!70!black] (1,0) circle (0.05);
-    \draw[thin, red!70!black] (1,0) -- (2.1,0.75)
-      node[right, font=\footnotesize] {$(P_0, \tau_0)$};
-    \draw[|-|, red!70!black] (0.45,-1.0) -- (1.7,-1.0)
-      node[midway, below, font=\footnotesize] {$\mathcal U$};
-    \fill (0,1) circle (0.05);
-    \draw[thin] (0,1) -- (0.7,1.45) node[right, font=\footnotesize]
-      {$\partial\Psi/\partial\tau = 0$};
-    \node[blue!70!black, font=\footnotesize] at (2.7,2.15) {$\Psi = 0$};
+  \begin{tikzpicture}[scale=1.9, >=Stealth, font=\small]
+    \draw[->] (-1.2,0) -- (1.75,0) node[below] {$x$};
+    \draw[->] (0,-1.2) -- (0,1.35) node[left] {$\tau$};
+    \draw[thick, blue!70!black] (0,0) circle (1);
+    \node[blue!70!black, font=\footnotesize] at (-0.98,0.88) {$\Psi = 0$};
+    % box about (0.6, 0.8): x in (0.42, 0.78), tau in (0.55, 1.05)
+    \draw[red!70!black, dashed] (0.42,0.55) rectangle (0.78,1.05);
+    \draw[ultra thick, red!70!black] (38.74:1) arc (38.74:65.17:1);
+    \fill[red!70!black] (0.6,0.8) circle (0.03);
+    \draw[thin, red!70!black] (0.62,0.82) -- (0.95,1.1)
+      node[right=-1pt, font=\footnotesize] {$(0.6, 0.8)$};
+    % the fold (1, 0): two solutions at x = 0.9, none at x = 1.5
+    \draw[densely dotted, thick] (0.9,-0.75) -- (0.9,0.48);
+    \draw[densely dotted, thick] (1.5,-0.75) -- (1.5,0.48);
+    \fill (0.9,0.4359) circle (0.03) (0.9,-0.4359) circle (0.03);
+    \fill (1,0) circle (0.03) node[above right=-1pt, font=\footnotesize]
+      {$(1, 0)$};
+    \node[below, font=\footnotesize] at (0.9,-0.75) {two};
+    \node[below, font=\footnotesize] at (1.5,-0.75) {none};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
-  \caption{The implicit function theorem, with a one-dimensional $P$ for
-    the drawing. Where $\partial\Psi/\partial\tau \ne 0$, the solutions of
-    $\Psi(P, \tau) = 0$ in a box $\mathcal V$ (dashed) form the graph of a
-    smooth function $\tau_\star$ over $\mathcal U$ (thick). At the fold,
-    where $\partial\Psi/\partial\tau = 0$, there are two solutions for $P$
-    on one side and none on the other.}
+  \caption{The solutions of $x^2 + \tau^2 - 1 = 0$ (blue). In the dashed box
+    about $(0.6, 0.8)$, each $x$ has exactly one solution $\tau$: the red arc is
+    the graph of a function of $x$. Near $(1, 0)$, a vertical line meets the
+    circle at two points (left dotted line) or at none (right dotted line): no
+    function of $x$ describes the circle there.}
+  \label{fig:mcircle}
+  \end{minipage}
+\end{figure}
+
+\emph{What makes the difference?} At $(1, 0)$ the circle is vertical. In terms
+of $\Psi$: the derivative $\partial\Psi/\partial\tau = 2\tau$ is $1.6$ at $(0.6,
+0.8)$, and $0$ at $(1, 0)$. To see why this derivative decides, change $x_0$ by
+a small $dx$ and $\tau_0$ by a small $d\tau$. Since $\Psi(x_0, \tau_0) = 0$, to
+first order,
+\[
+  \Psi(x_0 + dx, \tau_0 + d\tau) \approx \frac{\partial\Psi}{\partial x}\,dx +
+    \frac{\partial\Psi}{\partial\tau}\,d\tau .
+\]
+The first term is the effect of the change of $x$. To keep $\Psi = 0$, the
+second term must cancel the first:
+\begin{itemize}
+  \item if $\partial\Psi/\partial\tau \ne 0$, exactly one $d\tau$ does this:
+    \[
+      d\tau = -\frac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau}\,dx ;
+    \]
+  \item if $\partial\Psi/\partial\tau = 0$, a small change of $\tau$ has no
+    effect to first order, and cannot cancel anything.
+\end{itemize}
+On the circle at $(0.6, 0.8)$, this gives $d\tau/dx = -1.2/1.6 = -0.75$, which
+is indeed the derivative $-x/\sqrt{1 - x^2}$ of $\sqrt{1 - x^2}$ at $x = 0.6$.
+
+The theorem says that this first-order reasoning is right. In the book, the
+given quantity is not a number $x$ but a point $P = (x, y)$, that is, two
+numbers; this changes nothing in the idea.
+
+\begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
+  Let $\Psi(P, \tau)$ be a real function of a point $P = (x, y)$ and a number
+  $\tau$, defined for all the pairs close enough to a pair $(P_0, \tau_0)$, with
+  continuous partial derivatives. Suppose that
+  \[
+    \Psi(P_0, \tau_0) = 0 \qquad\text{and}\qquad
+    \frac{\partial\Psi}{\partial\tau}(P_0, \tau_0) \ne 0 .
+  \]
+  Then there are an open disc $\mathcal U$ of centre $P_0$ and an open interval
+  $\mathcal J$ of centre $\tau_0$ such that:
+  \begin{enumerate}[label=(\roman*)]
+    \item for every $P \in \mathcal U$, the equation $\Psi(P, \tau) = 0$ has
+      exactly one solution in $\mathcal J$, written $\tau_\star(P)$;
+    \item the function $\tau_\star$ has continuous partial derivatives on
+      $\mathcal U$,
+      \[
+        \frac{\partial\tau_\star}{\partial x} =
+          -\frac{\partial\Psi/\partial x}{\partial\Psi/\partial\tau} ,
+        \qquad
+        \frac{\partial\tau_\star}{\partial y} =
+          -\frac{\partial\Psi/\partial y}{\partial\Psi/\partial\tau} ,
+      \]
+      where the derivatives of $\Psi$ are taken at $(P, \tau_\star(P))$.
+  \end{enumerate}
+\end{theorem}
+
+Item~(i) answers the first two questions, and item~(ii) the third. The function
+$\tau_\star$ is called \emph{implicit}, because an equation defines it, and not
+a formula. The theorem is \emph{local}: there may be other solutions outside
+$\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
+
+\begin{proof}
+  See also Pugh~\cite[Chapter~5, Theorem~22]{pugh2015real}. We may suppose that
+  $\partial\Psi/\partial\tau > 0$ at $(P_0, \tau_0)$: otherwise we replace
+  $\Psi$ by $-\Psi$, which has the same solutions. The idea is that $\Psi(P,
+  \tau)$ increases with $\tau$, from a negative to a positive value, so it
+  is $0$ exactly once (Figure~\ref{fig:mimplicit}).
+
+  \emph{Step 1: a box where $\Psi$ increases with $\tau$.} The derivative
+  $\partial\Psi/\partial\tau$ is continuous and positive at $(P_0, \tau_0)$, so
+  it is positive at all the pairs close enough: there are $\delta_P > 0$ and
+  $\delta_\tau > 0$ such that $\partial\Psi/\partial\tau\,(P, \tau) > 0$ when
+  $|P - P_0| < \delta_P$ and $|\tau - \tau_0| \le \delta_\tau$. Hence, for each
+  such $P$, the function $\tau \mapsto \Psi(P, \tau)$ is increasing on $[\tau_0
+  - \delta_\tau, \tau_0 + \delta_\tau]$ (Theorem~\ref{thm:mmeanvalue}).
+
+  \emph{Step 2: the signs at the bottom and at the top of the box.} For $P =
+  P_0$, the function $\tau \mapsto \Psi(P_0, \tau)$ is increasing and is $0$ at
+  $\tau_0$, so
+  \[
+    \Psi(P_0, \tau_0 - \delta_\tau) < 0 < \Psi(P_0, \tau_0 + \delta_\tau) .
+  \]
+  Since $\Psi$ is continuous, these two signs remain the same when $P_0$ is
+  replaced by a point $P$ close enough to $P_0$. We take $\delta_P$ smaller if
+  necessary, so that this holds for every $P$ with $|P - P_0| < \delta_P$. Let
+  $\mathcal U = B(P_0, \delta_P)$ and $\mathcal J = (\tau_0 - \delta_\tau,
+  \tau_0
+  + \delta_\tau)$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize]
+    % curve tau = 1.4 - 0.45 (x - 2) - 0.08 (x - 2)^2 in the box
+    % x in [0.4, 3.6], tau in [0, 2.8]; at x = 2.9 : tau = 0.930
+    \begin{scope}
+      \clip (0.4,0) rectangle (3.6,2.8);
+      \fill[orange!25] (0.4,0) rectangle (3.6,2.8);
+      \fill[blue!12] (0.4,0) -- plot[domain=0.4:3.6, samples=40]
+        (\x, {1.4 - 0.45*(\x-2) - 0.08*(\x-2)^2}) -- (3.6,0) -- cycle;
+    \end{scope}
+    \draw[dashed] (0.4,0) rectangle (3.6,2.8);
+    \draw[very thick, red!70!black, domain=0.4:3.6, samples=40]
+      plot (\x, {1.4 - 0.45*(\x-2) - 0.08*(\x-2)^2});
+    \fill (2,1.4) circle (0.05);
+    \draw[thin] (2,1.45) -- (1.95,1.8) node[above=-2pt] {$(P_0, \tau_0)$};
+    \draw[densely dotted, thick, ->] (2.9,0) -- (2.9,2.75);
+    \fill[red!70!black] (2.9,0.930) circle (0.05);
+    \draw[densely dotted] (2.9,0.930) -- (0,0.930);
+    \draw[->] (0,-0.5) -- (4.2,-0.5) node[right] {$P$};
+    \draw[->] (0,-0.5) -- (0,3.3) node[above] {$\tau$};
+    \draw (2,-0.44) -- (2,-0.56) node[below] {$P_0$};
+    \draw (2.9,-0.44) -- (2.9,-0.56) node[below] {$P$};
+    \draw (0.06,0) -- (-0.06,0) node[left] {$\tau_0 - \delta_\tau$};
+    \draw (0.06,1.4) -- (-0.06,1.4) node[left] {$\tau_0$};
+    \draw (0.06,0.930) -- (-0.06,0.930) node[left] {$\tau_\star(P)$};
+    \draw (0.06,2.8) -- (-0.06,2.8) node[left] {$\tau_0 + \delta_\tau$};
+    \node[orange!60!black] at (1.1,2.45) {$\Psi > 0$};
+    \node[blue!70!black] at (1.1,0.35) {$\Psi < 0$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{The proof of Theorem~\ref{thm:mimplicit}, with $P$ on a line for the
+    drawing. In the box (dashed), $\Psi$ is negative at the bottom, positive at
+    the top, and increases along each vertical line. So the vertical line of $P$
+    (dotted) meets $\Psi = 0$ exactly once, at the height $\tau_\star(P)$. The
+    curve $\Psi = 0$ (red) is the graph of $\tau_\star$.}
   \label{fig:mimplicit}
+  \end{minipage}
+\end{figure}
+
+  \emph{Step 3: exactly one solution.} Let $P \in \mathcal U$. When $\tau$ goes
+  from $\tau_0 - \delta_\tau$ to $\tau_0 + \delta_\tau$, $\Psi(P, \tau)$ goes
+  from a negative to a positive value (Step~2); therefore, by the intermediate
+  value theorem (Theorem~\ref{thm:mconnected}~(ii)), $\Psi(P, \tau) = 0$ for
+  some $\tau \in \mathcal J$. There is only one, because $\Psi(P, \tau)$
+  increases with $\tau$ (Step~1). This is~(i).
+
+  \emph{Step 4: $\tau_\star$ is continuous.} Let $P_1 \in \mathcal U$ and
+  $\tau_1 = \tau_\star(P_1)$. Let $\varepsilon > 0$ be small enough for $\tau_1
+  - \varepsilon$ and $\tau_1 + \varepsilon$ to be in $\mathcal J$. As in
+  Step~2, $\Psi(P_1, \tau_1 - \varepsilon) < 0 < \Psi(P_1, \tau_1 +
+  \varepsilon)$, and these two signs remain the same when $P_1$ is replaced by a
+  point $P$ close enough to $P_1$. For such a $P$, as in Step~3, the solution is
+  between $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$: $|\tau_\star(P) -
+  \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is continuous at $P_1$.
+
+  \emph{Step 5: the derivative in $x$.} Let $P = (x, y) \in \mathcal U$, and let
+  $P_h = (x + h, y)$ be another point of $\mathcal U$, with $h \ne 0$. Write
+  $\tau = \tau_\star(P)$ and $\tau + k = \tau_\star(P_h)$. Both $\Psi(P, \tau)$
+  and $\Psi(P_h, \tau + k)$ are $0$, so
+  \[
+    0 = \bigl[\Psi(P_h, \tau + k) - \Psi(P, \tau + k)\bigr] + \bigl[\Psi(P, \tau
+      + k) - \Psi(P, \tau)\bigr] .
+  \]
+  Only $x$ changes in the first bracket, and only $\tau$ in the second. By the
+  mean value theorem (Theorem~\ref{thm:mmeanvalue}), applied to each bracket,
+  there are $x_h$ between $x$ and $x + h$, and $\tau_h$ between $\tau$ and $\tau
+  + k$ ($\tau_h = \tau$ if $k = 0$), such that
+  \[
+    0 = h\,\frac{\partial\Psi}{\partial x}\bigl((x_h, y), \tau + k\bigr) +
+      k\,\frac{\partial\Psi}{\partial\tau}(P, \tau_h) .
+  \]
+  The last derivative is positive (Step~1), so we can divide by it, and by $h$:
+  \[
+    \frac{\tau_\star(P_h) - \tau_\star(P)}{h} = \frac kh =
+      -\frac{\partial\Psi/\partial x\,\bigl((x_h, y), \tau +
+      k\bigr)}{\partial\Psi/\partial\tau\,(P, \tau_h)} .
+  \]
+  Let $h$ tend to $0$. Then $k$ tends to $0$ (Step~4), so $x_h$ tends to $x$,
+  and
+  $\tau + k$ and $\tau_h$ tend to $\tau$. Since the partial derivatives of
+  $\Psi$ are continuous, the right-hand side tends to
+  $-(\partial\Psi/\partial x)/(\partial\Psi/\partial\tau)$ at $(P, \tau)$, which
+  is the formula of~(ii). The derivative in $y$ is obtained in the same way.
+  Both
+  are continuous functions of $P$, since $\tau_\star$ and the partial
+  derivatives of $\Psi$ are continuous.
+\end{proof}
+
+\emph{For the mower.} The given point $P$ is the position of the mower, and the
+unknown $\tau$ is the distance along the path of the closest point $Q(\tau)$.
+The equation $\Psi(P, \tau) = 0$ says that the vector from $Q(\tau)$ to $P$ is
+perpendicular to the path. The proof of Proposition~\ref{prop:errordyn} finds
+$\partial\Psi/\partial\tau = 1 - \kappa_{\mathrm{ref}}\,e_y$, where
+$\kappa_{\mathrm{ref}}$ is the curvature of the path at $Q(\tau)$ and $e_y$ the
+distance from $Q(\tau)$ to $P$, counted positive to the left. This derivative is
+$0$ when $e_y = 1/\kappa_{\mathrm{ref}}$.
+
+Figure~\ref{fig:mclosest} shows what this means when the path is an arc of a
+circle of centre $C$ and radius $R$, driven with $C$ on the left:
+$\kappa_{\mathrm{ref}} = 1/R$, and the derivative is $0$ when $e_y = R$, that
+is, when $P$ is at $C$. All the points of the arc are then at the same distance
+from $P$: the closest point is not determined, and a small move of $P$ around
+$C$ makes the closest point jump along the path. Near the path, on the contrary,
+a small move of $P$ moves the closest point a little. This is why
+Proposition~\ref{prop:errordyn} supposes $|e_y| < 1/|\kappa_{\mathrm{ref}}|$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\footnotesize]
+    \draw[very thick, blue!70!black, ->] (195:2) arc (195:345:2);
+    \node[blue!70!black, left] at (200:2) {path};
+    % (b) two points near C, closest points far apart
+    \draw[red!70!black] (232:0.22) -- (232:2) (308:0.22) -- (308:2);
+    \fill[red!70!black] (232:0.22) circle (0.04) (308:0.22) circle (0.04)
+      (232:2) circle (0.05) (308:2) circle (0.05);
+    \fill (0,0) circle (0.04) node[above] {$C$};
+    \node[red!70!black] at (0,-0.62) {(b)};
+    % (a) two points near the path, closest points close to each other
+    \draw[green!40!black] (264:1.6) -- (264:2) (276:1.6) -- (276:2);
+    \fill[green!40!black] (264:1.6) circle (0.04) (276:1.6) circle (0.04)
+      (264:2) circle (0.05) (276:2) circle (0.05);
+    \node[green!40!black] at (0,-1.35) {(a)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{Two neighbouring positions of $P$ (small dots), each joined to its
+    closest point of a circular path (large dots). (a)~Near the path (green),
+    the two closest points are neighbours too. (b)~Near the centre $C$ (red),
+    they are far apart.}
+  \label{fig:mclosest}
   \end{minipage}
 \end{figure}
 

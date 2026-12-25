@@ -120,8 +120,8 @@ travel; Figure~\ref{fig:errors}).
 
 \begin{proposition}{How the errors change}{errordyn}
   Let the mower drive forward a distance $s$ near a path, with $|e_y| <
-  1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along the
-  path of the closest point. Then
+  1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along the path of
+  the closest point, supposed not to be an end of the path. Then
   \[
     \frac{de_y}{ds} = \sin e_\theta, \qquad
     \frac{d\tau}{ds} = \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
@@ -155,23 +155,26 @@ travel; Figure~\ref{fig:errors}).
   The second formula says that the tangent turns to the left at the rate
   $\kappa_{\mathrm{ref}}$; the third uses $J\bn = J^2\bm t = -\bm t$.
 
-  \emph{Step 2: $P$ from the closest point.} At the closest point $Q(\tau)$,
-  the vector from $Q(\tau)$ to $P$ is perpendicular to the path, and its
-  length, counted positive to the left, is $e_y$. So
+  \emph{Step 2: $P$ from the closest point.} For a distance $\tilde\tau$ along
+  the path, half the squared distance $\frac12|P
+  - Q(\tilde\tau)|^2$ has the derivative in $\tilde\tau$
+  \[
+    \Psi(P, \tilde\tau) = -\bigl(P - Q(\tilde\tau)\bigr) \cdot \bm
+    t(\tilde\tau) .
+  \]
+  At the closest point, $\tilde\tau = \tau$, the distance is the smallest. This
+  point is not an end of the path, so the derivative is $0$ there: $\Psi(P,
+  \tau) = 0$. In other words, the vector from $Q(\tau)$ to $P$ is perpendicular
+  to $\bm t(\tau)$ (Figure~\ref{fig:mperp}). The length of this vector, counted
+  positive to the left, is $e_y$. So
   \begin{equation*}
     P = Q(\tau) + e_y\,\bn(\tau) . \tag{$*$}
   \end{equation*}
 
   \emph{Step 3: $\tau$ and $e_y$ can be differentiated.} When $P$ moves, the
   closest point moves along the path. We check that $\tau$ depends smoothly on
-  $P$. For a distance $\tilde\tau$ along the path, half the squared distance
-  $\frac12|P - Q(\tilde\tau)|^2$ has the derivative in $\tilde\tau$
-  \[
-    \Psi(P, \tilde\tau) = -\bigl(P - Q(\tilde\tau)\bigr) \cdot \bm
-    t(\tilde\tau) ,
-  \]
-  and the closest point is where this derivative vanishes: $\Psi(P, \tau) =
-  0$. The derivative of $\Psi$ in $\tilde\tau$, at $\tilde\tau = \tau$, is
+  $P$, with the equation $\Psi(P, \tau) = 0$ of Step~2. The derivative of
+  $\Psi$ in $\tilde\tau$, at $\tilde\tau = \tau$, is
   \[
     \frac{\partial\Psi}{\partial\tilde\tau}(P, \tau)
     = \bm t \cdot \bm t - (P - Q) \cdot \frac{d\bm t}{d\tau}

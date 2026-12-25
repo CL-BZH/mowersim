@@ -2276,7 +2276,7 @@ remains, with three facts that this proof or the next sections use:
   \item around each point of a component there is some room~(ii): this is why
     the inside of a polygon is open (Section~\ref{sec:mjordan});
   \item far away, there is only one component~(iii): the plane outside a large
-    disc is in one piece, so the ray ends in the outside, whatever its
+    disc is connected, so the ray ends in the outside, whatever its
     direction.
 \end{itemize}
 
@@ -2546,8 +2546,12 @@ for every $x$ in the interval, $x/2$ is in the interval and gives a smaller
 value. On $\R$, which is closed but not bounded, $f(x) = x$ has no smallest
 value either.
 
-If the set is also in one piece, the function takes all the values between the
-smallest and the largest. Appendix~\ref{ch:gaps} uses this for the distances
+Suppose now that the compact set is also connected. The extreme value theorem
+gives two points $X_-$ and $X_+$ where $f$ takes its smallest and its largest
+value, and the intermediate value theorem
+(Theorem~\ref{thm:mconnected}~(ii)), applied to these two points, says that $f$
+takes all the values in between. Appendix~\ref{ch:gaps} uses this for the
+distances
 from the centre of rotation to the points of the overlap of the two blade discs.
 
 \begin{proposition}[unbreakable]{Values on a compact connected

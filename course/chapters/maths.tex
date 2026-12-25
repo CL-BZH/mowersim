@@ -2725,6 +2725,9 @@ is in the lawn.
       \rho_i)$, so $Z \notin \overline{P_i}$. Hence $Z \in \Omega$, and $Z
       \in B(Y, r_1) \subset B(Y, r)$ (Figure~\ref{fig:mlawnstep2}).
   \end{itemize}
+  This holds for every $r > 0$; therefore, by
+  Proposition~\ref{prop:mdiscs}~(i), $Y \in \partial\Omega$. Hence $\partial P_0
+  \subset \partial\Omega$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.53\textwidth}
@@ -2811,6 +2814,8 @@ is in the lawn.
       $j$, since $Z \in B(Y, \rho_j)$. Hence $Z \in \Omega$
       (Figure~\ref{fig:mlawnstep3}).
   \end{itemize}
+  As in Step~2, it follows that $Y \in \partial\Omega$. Hence $\partial P_i
+  \subset \partial\Omega$ for every $i \ge 1$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
@@ -2882,7 +2887,13 @@ is in the lawn.
       $\Omega$, and $B(Y, r)$ does not meet $\Omega$.
   \end{itemize}
   In both cases (Figure~\ref{fig:mlawnstep4}), by
-  Proposition~\ref{prop:mdiscs}~(i), $Y \notin \partial\Omega$.
+  Proposition~\ref{prop:mdiscs}~(i), $Y \notin \partial\Omega$. So a point on
+  none of the lines is never in $\partial\Omega$. In other words, every point of
+  $\partial\Omega$ is on at least one of the lines:
+  \[
+    \partial\Omega \subset \partial P_0 \cup \partial P_1 \cup \dots \cup
+    \partial P_k .
+  \]
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -2930,9 +2941,9 @@ is in the lawn.
   \end{minipage}
 \end{figure}
 
-  Steps~2 and~3 give $\partial P_0 \cup \dots \cup \partial P_k \subset
-  \partial\Omega$, and Step~4 gives $\partial\Omega \subset \partial P_0 \cup
-  \dots \cup \partial P_k$.
+  \emph{Conclusion.} Steps~2 and~3 give $\partial P_0 \cup \partial P_1 \cup
+  \dots \cup \partial P_k \subset \partial\Omega$, and Step~4 gives the opposite
+  inclusion; thus the two sets are equal.
 \end{proof}
 
 \section{Area}
@@ -3059,7 +3070,7 @@ the derivative $0$, does it stay constant? The mean value theorem
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
     \draw[->] (-0.2,0) -- (4.1,0) node[below] {$u$};
     \draw[->] (0,-0.2) -- (0,2.9);
     \draw[thick, blue!70!black, domain=0.5:3.3, samples=50]
@@ -3076,7 +3087,7 @@ the derivative $0$, does it stay constant? The mean value theorem
     \node[below] at (1.9,0) {$\vartheta$};
     \node[below] at (3.3,0) {$b$};
     \node[blue!70!black] at (3.38,2.08) {$f$};
-    \node[green!40!black, font=\footnotesize] at (2.65,1.34) {slope $m$};
+    \node[green!40!black, font=\footnotesize] at (2.6,1.25) {slope $m$};
     \node[red!70!black, font=\footnotesize, right] at (2.9,2.62)
       {slope $f'(\vartheta)$};
   \end{tikzpicture}
@@ -3145,11 +3156,10 @@ gives the formula of the lateral error on a straight stretch
   $f(s) = g(s) + f'(0)\,s = f(0) + f'(0)\,s$.
 \end{proof}
 
-The last fact is about quantities that are known only through an equation. When
-the mower moves, the closest point of the path moves too, but no formula gives
-it: we only know the equation that it satisfies
+The last fact is about quantities known only through an equation. For instance,
+no formula gives the point of the path closest to the mower, only an equation
 (Proposition~\ref{prop:errordyn}). The next theorem says when the solution of an
-equation is a smooth function of the data, so that it can be differentiated.
+equation is a differentiable function of the data.
 
 \begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
   Let $\Psi(P, \tau)$ be a real function of a point $P$ and a number
@@ -3174,7 +3184,7 @@ equation is a smooth function of the data, so that it can be differentiated.
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
     \draw[->] (-0.3,0) -- (3.3,0) node[below] {$P$};
     \draw[->] (0,-1.2) -- (0,2.4) node[left] {$\tau$};
     % the zero set P = (tau - 1)^2, folded at (0, 1)
@@ -3227,10 +3237,10 @@ as random numbers, with the usual bell-shaped law.
   written $\mathbb E$.
 \end{definition}
 
-To find the probability of a gap between two passes
-(Proposition~\ref{prop:gaps}), we need the law of the difference of two errors,
-the probability that it exceeds the overlap, and the average length of the gaps.
-The four items below give these.
+For the gaps between two passes (Proposition~\ref{prop:gaps}), we need the law
+of the
+difference of two errors, the probability that this difference exceeds the
+overlap, and the mean length of the gaps.
 
 \begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]

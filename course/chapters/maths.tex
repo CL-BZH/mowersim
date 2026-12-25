@@ -3874,8 +3874,8 @@ exceeds the overlap.
   and the variance $s_+^2 = a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
 \end{proof}
 
-The last fact is not about normal distributions. We know the probability of a
-gap at one point, and we want the mean of the total length of the gaps. The
+\paragraph{Mean length of the gaps.} We know the probability of a gap at one
+point, and we want the mean of the total length of the gaps. The
 errors are different each time the mower drives the passes. We call one such run
 an \emph{outcome}, written $\varsigma$, and $\mathfrak S$ is the set of all the
 outcomes. (The usual letters are $\omega$ and $\Omega$, which denote here the
@@ -3906,7 +3906,7 @@ Both ways measure the same red bars, so the results are equal.
 \begin{figure}[H]
   \begin{minipage}[c]{0.56\textwidth}
   \centering
-  \begin{tikzpicture}[x=0.68cm, y=0.5cm, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[x=0.68cm, y=0.44cm, >=Stealth, font=\footnotesize]
     % gaps: run 1 [1,3] [6,7]; run 2 [2,4]; run 3 [6.5,8.5]; run 4 [3,4]
     \foreach \y/\r in {6/1, 5/2, 4/3, 3/4} {
       \fill[green!30] (0,\y) rectangle (10,\y+0.6);

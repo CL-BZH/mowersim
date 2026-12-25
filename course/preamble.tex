@@ -52,7 +52,9 @@
 % instead of alone on the next line
 \newif\ifqeddone
 \newenvironment{proof}{\par\global\qeddonefalse\textit{Proof.}\ }
-  {\ifqeddone\else\hfill$\square$\fi\par}
+  {\ifqeddone\else\hfill$\square$\fi\par
+   % some space after the proof; a full page may take back most of it
+   \addvspace{6pt plus 1pt minus 6pt}}
 \newcommand{\qedhere}{\global\qeddonetrue
   \ifmmode\tag*{$\square$}\else\hfill$\square$\fi}
 

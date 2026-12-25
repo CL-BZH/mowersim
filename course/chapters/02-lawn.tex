@@ -217,32 +217,30 @@ convention is convenient.
 \end{proof}
 
 \begin{inwords}
-  Each edge contributes the signed area of the triangle it forms with the
-  origin. Edges seen counter-clockwise from the origin add area, the others
-  remove it, and what is left is exactly the polygon, wherever the origin is
-  (when the polygon is convex and the origin is in it,
-  every edge is seen counter-clockwise and only adds; in general, and always
-  when the origin is outside, the edges seen clockwise remove what the
-  others added beyond the polygon, Figure~\ref{fig:shoelace}): the term
-  $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$
-  is half the
-  determinant
-  \[
-    \det(V_i, V_{i+1}) =
-    \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}
-    = x_i\,y_{i+1} - x_{i+1}\,y_i ,
-  \]
-  the wedge product $(V_i - O) \wedge (V_{i+1} - O)$ of the vectors from the
-  origin $O$ to the two vertices, which is the signed area of the parallelogram
-  built on
-  $V_i$ and $V_{i+1}$; half of it is the signed area of the triangle
-  $O V_i V_{i+1}$ (Figure~\ref{fig:shoelace}). The determinant is positive when
-  $V_{i+1}$ is counter-clockwise from $V_i$, as seen from $O$.
-  (The determinant is also the third component of the cross product of $(x_i,
-  y_i, 0)$
-  and $(x_{i+1}, y_{i+1}, 0)$, whence the name ``cross product'' sometimes
-  given to it in the plane.)
+  Each edge forms a triangle with the origin, and contributes the signed area of
+  this triangle. The edges seen counter-clockwise from the origin add area, the
+  others remove area. What is left is exactly the polygon, wherever the origin
+  is (Figure~\ref{fig:shoelace}).
 \end{inwords}
+
+Here is why. The term $\frac12(x_i\,y_{i+1} - x_{i+1}\,y_i)$ is half the
+determinant
+\[
+  \det(V_i, V_{i+1}) =
+    \begin{vmatrix} x_i & x_{i+1} \\ y_i & y_{i+1} \end{vmatrix}
+  = x_i\,y_{i+1} - x_{i+1}\,y_i ,
+\]
+which is the signed area of the parallelogram built on the vectors $V_i - O$ and
+$V_{i+1} - O$ from the origin $O$ (their \emph{wedge product} $(V_i - O) \wedge
+(V_{i+1} - O)$). Half of this area is the signed area of the triangle $O V_i
+V_{i+1}$. The determinant is positive when $V_{i+1}$ is counter-clockwise from
+$V_i$, as seen from $O$. (The determinant is also the third component of the
+cross product of $(x_i, y_i, 0)$ and $(x_{i+1}, y_{i+1}, 0)$, whence the name
+``cross product'' sometimes given to this determinant.)
+
+When the polygon is convex and the origin is in the polygon, every edge adds
+area. When the origin is outside, some edges remove what the others have added
+beyond the polygon.
 
 \begin{figure}[H]
   \centering

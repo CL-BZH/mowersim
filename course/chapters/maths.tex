@@ -16,8 +16,7 @@ But a proof has to say what the border is, what it means to go without jumping,
 and what it means for the inside to be in one piece. Sections~\ref{sec:mdist}
 to~\ref{sec:mjordan} build these notions one after the other, starting from the
 distance alone. The last sections collect what the chapters need on area,
-derivatives, quantities given by an equation, normal distributions and least
-squares.
+derivatives, quantities given by an equation, random errors and least squares.
 
 The definitions of the topology are those of Ó
 Searcóid~\cite{osearcoid2007metric}, which are
@@ -3721,7 +3720,7 @@ Proposition~\ref{prop:errordyn} supposes $|e_y| < 1/|\kappa_{\mathrm{ref}}|$.
   \end{minipage}
 \end{figure}
 
-\section{Normal distributions}
+\section{Random errors}
 \label{sec:mnormal}
 
 The mower does not follow the planned path exactly, and its lateral errors
@@ -3742,8 +3741,8 @@ as random numbers, with the usual bell-shaped law.
 \end{definition}
 
 For the gaps between two passes (Proposition~\ref{prop:gaps}), we need the law
-of the difference of two errors, the probability that this difference exceeds
-the overlap, and the mean length of the gaps.
+of the difference of two errors, and the probability that this difference
+exceeds the overlap.
 
 \begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]
@@ -3757,11 +3756,6 @@ the overlap, and the mean length of the gaps.
       $a_2$ are numbers, not both $0$, then $a_1\xi_1 + a_2\xi_2$ is
       $\mathcal N(a_1\bar\xi_1 + a_2\bar\xi_2,\ a_1^2\sigma_1^2 +
       a_2^2\sigma_2^2)$.
-    \item If $h(s) \ge 0$ is a random number for each $s \in [0, \ell]$, then
-    $\mathbb E \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$, where
-    $\mathbb E$ is the expectation (the mean): the mean of the integral is the
-    integral of the means. (Technical condition: $h$ is measurable as a
-    function of two variables, $s$ and the outcome of chance.)
   \end{enumerate}
 \end{proposition}
 
@@ -3878,12 +3872,111 @@ the overlap, and the mean length of the gaps.
   $a_1\bar\xi_1 + a_2\bar\xi_2$ to $\zeta_1 + \zeta_2$ gives $a_1\xi_1 +
   a_2\xi_2$; hence $a_1\xi_1 + a_2\xi_2$ is normal, with this constant as mean
   and the variance $s_+^2 = a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
+\end{proof}
 
-  (iv) The mean of a sum is the sum of the means, and an integral is a limit of
-  sums. The exact statement is Tonelli's theorem
-  (\cite[Theorem~18.3]{billingsley1995probability}): the mean is an integral
-  over the outcomes of chance, and the theorem allows us to exchange this
-  integral with the integral over $s$.
+The last fact is not about normal distributions. We know the probability of a
+gap at one point, and we want the mean of the total length of the gaps. The
+errors are different each time the mower drives the passes. We call one such run
+an \emph{outcome}, written $\varsigma$, and $\mathfrak S$ is the set of all the
+outcomes. (The usual letters are $\omega$ and $\Omega$, which denote here the
+turning rate and the lawn.) A random number is a number that depends on
+$\varsigma$, and its mean over all the outcomes is written $\mathbb E$.
+
+At the distance $s$ along the passes, let
+\[
+  h(s, \varsigma) =
+  \begin{cases}
+    1 & \text{if there is a gap at } s \text{ in the run } \varsigma, \\
+    0 & \text{if not.}
+  \end{cases}
+\]
+In Figure~\ref{fig:mmeanlength}, there are four runs, equally likely. The mean
+length of the gaps can be computed in two ways:
+\begin{itemize}
+  \item \emph{by rows}, run after run: the gaps have the lengths $3$, $2$, $2$
+    and $1$, with the mean $(3 + 2 + 2 + 1)/4 = 2$;
+  \item \emph{by columns}, point after point: the fraction $p(s)$ of the runs
+    with a gap at $s$ is the probability of a gap at $s$, and the area under
+    $p$ is $1 \times \frac14 + 2 \times \frac12 + \frac12 \times \frac14 +
+    \frac12 \times \frac12 + \frac32 \times \frac14 = 2$.
+\end{itemize}
+Both ways measure the same red bars, so the results are equal.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.56\textwidth}
+  \centering
+  \begin{tikzpicture}[x=0.68cm, y=0.5cm, >=Stealth, font=\footnotesize]
+    % gaps: run 1 [1,3] [6,7]; run 2 [2,4]; run 3 [6.5,8.5]; run 4 [3,4]
+    \foreach \y/\r in {6/1, 5/2, 4/3, 3/4} {
+      \fill[green!30] (0,\y) rectangle (10,\y+0.6);
+      \node[left] at (0,\y+0.3) {$\varsigma_\r$};
+    }
+    \foreach \y/\a/\b in {6/1/3, 6/6/7, 5/2/4, 4/6.5/8.5, 3/3/4}
+      \fill[red!65] (\a,\y) rectangle (\b,\y+0.6);
+    \foreach \y/\t in {6/3, 5/2, 4/2, 3/1}
+      \node[right] at (10,\y+0.3) {$\t$};
+    \node[right] at (9.6,7.15) {length};
+    % one column
+    \draw[densely dotted, thick, blue!70!black] (2.5,0) -- (2.5,6.9);
+    % p(s), height 1 = 3 units
+    \fill[red!25] (1,0) -- (1,0.75) -- (2,0.75) -- (2,1.5) -- (4,1.5)
+      -- (4,0) -- cycle;
+    \fill[red!25] (6,0) -- (6,0.75) -- (6.5,0.75) -- (6.5,1.5) -- (7,1.5)
+      -- (7,0.75) -- (8.5,0.75) -- (8.5,0) -- cycle;
+    \draw[thick, red!70!black] (0,0) -- (1,0) -- (1,0.75) -- (2,0.75)
+      -- (2,1.5) -- (4,1.5) -- (4,0) -- (6,0) -- (6,0.75) -- (6.5,0.75)
+      -- (6.5,1.5) -- (7,1.5) -- (7,0.75) -- (8.5,0.75) -- (8.5,0) -- (10,0);
+    \draw[->] (0,0) -- (10.7,0) node[right=-1pt] {$s$};
+    \draw[->] (0,0) -- (0,2.3) node[left] {$p(s)$};
+    \draw (0.08,0.75) -- (-0.08,0.75) node[left] {$1/4$};
+    \draw (0.08,1.5) -- (-0.08,1.5) node[left] {$1/2$};
+    \foreach \x in {0,2,4,6,8,10}
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {$\x$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.41\textwidth}
+  \caption{Four runs $\varsigma_1, \dots, \varsigma_4$ along passes of length
+    $10$, with their gaps (red). By rows: the length of the gaps of each run
+    (right). By columns: the fraction $p(s)$ of the runs with a gap at $s$
+    (bottom); at $s = 2.5$ (dotted), two runs of four have a gap. The mean
+    length and the area under $p$ are both $2$.}
+  \label{fig:mmeanlength}
+  \end{minipage}
+\end{figure}
+
+\begin{proposition}[unbreakable]{Mean of an integral}{mmeanint}
+  Let $h(s, \varsigma) \ge 0$ be a number that depends on $s \in [0, \ell]$ and
+  on the outcome $\varsigma \in \mathfrak S$. Then the mean of the integral is
+  the integral of the means:
+  \[
+    \mathbb E \int_0^\ell h(s, \varsigma)\,ds =
+      \int_0^\ell \mathbb E\,h(s, \varsigma)\,ds .
+  \]
+  In particular, if there is a gap at $s$ with the probability $p(s)$, the mean
+  of the total length of the gaps is $\int_0^\ell p(s)\,ds$.
+\end{proposition}
+
+\begin{proof}
+  \emph{Finitely many outcomes.} Let the outcomes be $\varsigma_1, \dots,
+  \varsigma_m$, with the probabilities $p_1, \dots, p_m$. The mean is a sum,
+  and the integral of a sum is the sum of the integrals:
+  \[
+    \mathbb E \int_0^\ell h(s, \varsigma)\,ds =
+      \sum_{j=1}^m p_j \int_0^\ell h(s, \varsigma_j)\,ds =
+      \int_0^\ell \sum_{j=1}^m p_j\,h(s, \varsigma_j)\,ds =
+      \int_0^\ell \mathbb E\,h(s, \varsigma)\,ds .
+  \]
+
+  \emph{The general case.} The mean is then an integral over $\mathfrak S$, and
+  Tonelli's theorem (\cite[Theorem~18.3]{billingsley1995probability}) says that
+  the two integrals can be exchanged, since $h \ge 0$. ($h$ must be measurable
+  as a function of $s$ and $\varsigma$, a technical condition that we take as
+  satisfied.)
+
+  \emph{Gaps.} With $h = 1$ where there is a gap and $h = 0$ elsewhere,
+  $\int_0^\ell h(s, \varsigma)\,ds$ is the total length of the gaps in the run
+  $\varsigma$, and $\mathbb E\,h(s, \varsigma) = 1 \times p(s) + 0 \times (1 -
+  p(s)) = p(s)$.
 \end{proof}
 
 \section{Least squares}
@@ -3927,14 +4020,10 @@ linear equations.
       \bm q - \alpha_{\mathrm r} \hat{\bm\beta}\bigr) + |\mathsf F
       \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 .
   \end{align*}
-  The vector in the parentheses is $\bm 0$: since $\bm q = \bm d - \mathsf
-  F\hat{\bm\beta}$,
-  \[
-    \mathsf F^{\mathsf T} \bm q - \alpha_{\mathrm r} \hat{\bm\beta} =
-    \mathsf F^{\mathsf T} \bm d - (\mathsf F^{\mathsf T}\mathsf F +
-    \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0
-  \]
-  by the hypothesis on $\hat{\bm\beta}$. Therefore
+  The vector in the parentheses is $\mathsf F^{\mathsf T}\bm q -
+  \alpha_{\mathrm r}\hat{\bm\beta} = \mathsf F^{\mathsf T}\bm d - (\mathsf
+  F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0$, by the
+  hypothesis on $\hat{\bm\beta}$. Therefore
   \[
     J(\hat{\bm\beta} + \bm\delta) = J(\hat{\bm\beta}) + |\mathsf F
     \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 \ge J(\hat{\bm\beta}) .

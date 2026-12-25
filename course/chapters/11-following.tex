@@ -638,18 +638,10 @@ passes; a simple model estimates them.
   \]
 
   \emph{Step 3: the expected fraction of the length.} Let $\ell$ be the length
-  of the passes. For $s \in [0, \ell]$, let $h(s) = 1$ if
-  there is a gap at the distance $s$ along the passes, and $h(s) = 0$ if not.
-  Then $\int_0^\ell h(s)\,ds$ is the total length of the gaps, and the mean of
-  $h(s)$ is $1 \times p + 0 \times (1 - p) = p$, by Step~2. Therefore, by
-  Proposition~\ref{prop:mnormal}~(iv),
-  \[
-    \mathbb E \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds =
-      \int_0^\ell p\,ds = p\,\ell .
-  \]
-  So the gaps take the fraction $p$ of the length, on average. (The errors vary
-  continuously along the passes, so $h$ satisfies the technical condition of
-  this proposition.)
+  of the passes. By Step~2, the probability of a gap is
+  the same number $p$ at every point of the passes. Therefore, by
+  Proposition~\ref{prop:mmeanint}, the mean of the total length of the gaps is
+  $\int_0^\ell p\,ds = p\,\ell$, that is, the fraction $p$ of the length.
 
   \emph{Step 4: the overlap.} We want $p \le p_{\max} = \Phi_{\mathcal N}(-z)$.
   Since $\Phi_{\mathcal N}$ is increasing
@@ -692,27 +684,23 @@ passes; a simple model estimates them.
 Errors at successive points of a pass are not independent (the controller
 smooths them over about $\ell_s$), so the gaps come in streaks rather than
 scattered points, but their total length follows the same fraction. The
-simulation is
-kind on one point: it draws a new, independent error every \SI{0.1}{\second},
+simulation (Figure~\ref{fig:following}) is kind on one point: it draws a new,
+independent error every \SI{0.1}{\second},
 and the controller averages these errors out. An error that lasts, such as the
 slow drift of a satellite position, is not averaged: the controller follows the
 estimate, so a shift of the estimate shifts the driven path by as much. Two
 neighbouring passes driven some minutes apart can then be shifted differently,
 and the overlaps above can be too small for such errors.
-Figure~\ref{fig:following} shows one of the runs with errors of
-\SI{5}{\centi\metre}.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.84\textwidth]{figures/following}
+  \includegraphics[width=0.8\textwidth]{figures/following}
   \caption{The plan of the rectangle with ramps, driven by the feedback
     controller with localisation errors of \SI{5}{\centi\metre} and $1°$.
     Left: the executed path (blue forward, red reverse, grey blades off).
     Right: the grass cut (green once, orange twice or more, red missed). The
-    title
-    gives the coverage and the number of collision samples, where the
-    outline crosses the boundary; the passes wander by a few centimetres, too
-    little to be seen at this scale.}
+    title gives the coverage and the number of collision samples, where the
+    outline crosses the boundary.}
   \label{fig:following}
 \end{figure}
 

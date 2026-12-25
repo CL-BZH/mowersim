@@ -2640,19 +2640,6 @@ is in the lawn.
   (Figure~\ref{fig:mlawnboundary}).
 \end{proposition}
 
-\begin{proof}
-  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
-  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
-  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
-  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
-  \overline{P_k}$, so
-  \[
-    \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
-  \]
-
-  \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
-  open sets (Proposition~\ref{prop:mclosed}~(ii)).
-
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
@@ -2687,6 +2674,19 @@ is in the lawn.
     $\Omega$.}
   \label{fig:mlawnboundary}
 \end{figure}
+
+\begin{proof}
+  For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$, that is,
+  the complement of $\overline{P_i}$. As shown above, the sets $P_i$ and
+  $\mathcal E_i$ are open and the sets $\overline{P_i}$ are closed. A point
+  is in $\Omega$ when it is in $P_0$ and in none of $\overline{P_1}, \dots,
+  \overline{P_k}$, so
+  \[
+    \Omega = P_0 \cap \mathcal E_1 \cap \dots \cap \mathcal E_k .
+  \]
+
+  \emph{Step 1: $\Omega$ is open.} It is the intersection of finitely many
+  open sets (Proposition~\ref{prop:mclosed}~(ii)).
 
   \emph{Step 2: every point $Y$ of $\partial P_0$ is in $\partial\Omega$.} By
   Proposition~\ref{prop:mdiscs}~(i), we have to show that every disc $B(Y,

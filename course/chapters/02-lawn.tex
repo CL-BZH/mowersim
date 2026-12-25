@@ -63,6 +63,12 @@ the fine raster on which the cut grass will be measured.
   \label{fig:polygon}
 \end{figure}
 
+A polygon itself has no hole: $P$ is the whole region inside the line. To
+describe a tree or a flower bed in the lawn, we remove smaller polygons, with
+their edges, from $P$. The set that remains is called a \emph{polygon with
+holes}, although this
+set is no longer a polygon in the sense of Definition~\ref{def:polygon}.
+
 \begin{definition}[unbreakable]{Lawn}{lawn}
   A \emph{lawn} is the region
   \[

@@ -2705,8 +2705,53 @@ is in the lawn.
       P_0$, the disc $B(Y, r_1)$ contains a point $Z$ of $P_0$
       (Proposition~\ref{prop:mdiscs}~(i)). For each $i \ge 1$, $Z \in B(Y,
       \rho_i)$, so $Z \notin \overline{P_i}$. Hence $Z \in \Omega$, and $Z
-      \in B(Y, r_1) \subset B(Y, r)$.
+      \in B(Y, r_1) \subset B(Y, r)$ (Figure~\ref{fig:mlawnstep2}).
   \end{itemize}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize,
+      lab/.style={fill=white, inner sep=0.8pt}]
+    \fill[green!15] (0,0) rectangle (6,3.2);
+    \foreach \x/\y/\u/\v in {0.9/0.9/2.7/2.3, 3.7/1.2/4.9/2.2} {
+      \fill[white] (\x,\y) rectangle (\u,\v);
+      \fill[pattern=north east lines, pattern color=black!30]
+        (\x,\y) rectangle (\u,\v);
+    }
+    % Y = (3.1,0); rho_1 = |Y - (2.7,0.9)| = 0.985 = r_1,
+    % rho_2 = |Y - (3.7,1.2)| = 1.342, r = 1.2
+    \fill[orange!45] (3.1,0) circle (0.985);
+    \draw[thick, green!40!black] (0,0) rectangle (6,3.2);
+    \draw[thick, green!40!black] (0.9,0.9) rectangle (2.7,2.3);
+    \draw[thick, green!40!black] (3.7,1.2) rectangle (4.9,2.2);
+    \draw[thick, orange!80!black] (3.1,0) circle (0.985);
+    \draw[dashed, red!70!black] (3.1,0) circle (1.2);
+    \draw[blue!70!black] (3.1,0) -- (2.7,0.9);
+    \draw[blue!70!black] (3.1,0) -- (3.7,1.2);
+    \node[blue!70!black, left=-1pt] at (2.86,0.5) {$\rho_1$};
+    \node[blue!70!black, right=-1pt] at (3.4,0.55) {$\rho_2$};
+    \fill (3.1,0) circle (0.05) node[below=2pt] {$Y$};
+    \fill (3.03,0.62) circle (0.05) node[right=-1pt] {$Z$};
+    \draw[thin, orange!80!black] (2.35,-0.638) -- (1.75,-0.8)
+      node[left=-1pt] {$B(Y, r_1)$};
+    \draw[thin, red!70!black] (4.15,-0.58) -- (4.6,-0.8)
+      node[right=-1pt] {$B(Y, r)$};
+    \node[lab] at (1.8,1.6) {$\overline{P_1}$};
+    \node[lab] at (4.3,1.7) {$\overline{P_2}$};
+    \node[green!40!black] at (0.45,2.75) {$\Omega$};
+    \node[green!40!black, below] at (0.9,0) {$\partial P_0$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{Step~2, for a lawn with two holes (hatched). Here $\rho_1 < r <
+    \rho_2$, so $r_1 = \rho_1$. The disc $B(Y, r)$ (dashed) meets the hole
+    $\overline{P_1}$, but the smaller disc $B(Y, r_1)$ (orange) meets no
+    hole. Every point $Z$ of $P_0$ in the smaller disc is therefore in
+    $\Omega$.}
+  \label{fig:mlawnstep2}
+  \end{minipage}
+\end{figure}
 
   \emph{Step 3: every point $Y$ of $\partial P_i$, with $i \ge 1$, is in
   $\partial\Omega$.} Let $r > 0$.
@@ -2725,8 +2770,61 @@ is in the lawn.
       outside $\mathcal E_i$ (Theorem~\ref{thm:mjordan}), so $B(Y, r_1)$
       contains a point $Z$ of $\mathcal E_i$. This point is in $B(Y, \rho_0)
       \subset P_0$, in $\mathcal E_i$, and in $\mathcal E_j$ for every other
-      $j$, since $Z \in B(Y, \rho_j)$. Hence $Z \in \Omega$.
+      $j$, since $Z \in B(Y, \rho_j)$. Hence $Z \in \Omega$
+      (Figure~\ref{fig:mlawnstep3}).
   \end{itemize}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize,
+      lab/.style={fill=white, inner sep=0.8pt}]
+    \fill[green!15] (0,0) rectangle (6,3.2);
+    \foreach \x/\y/\u/\v in {0.9/0.9/2.7/2.3, 3.7/1.2/4.9/2.2} {
+      \fill[white] (\x,\y) rectangle (\u,\v);
+      \fill[pattern=north east lines, pattern color=black!30]
+        (\x,\y) rectangle (\u,\v);
+    }
+    % Y = (2.7,1.5); rho_0 = 1.5 (bottom edge), rho_2 = 1.0 = r_1, r = 1.25
+    \fill[orange!45] (2.7,1.5) circle (1.0);
+    \begin{scope}
+      \clip (0.9,0.9) rectangle (2.7,2.3);
+      \fill[pattern=north east lines, pattern color=black!30]
+        (0.9,0.9) rectangle (2.7,2.3);
+    \end{scope}
+    \draw[thick, green!40!black] (0,0) rectangle (6,3.2);
+    \draw[thick, green!40!black] (0.9,0.9) rectangle (2.7,2.3);
+    \draw[thick, green!40!black] (3.7,1.2) rectangle (4.9,2.2);
+    \draw[thick, orange!80!black] (2.7,1.5) circle (1.0);
+    \draw[dashed, red!70!black] (2.7,1.5) circle (1.25);
+    \draw[densely dotted, thick, blue!70!black] (2.7,1.5) circle (1.5);
+    \draw[blue!70!black] (2.7,1.5) -- (3.7,1.5);
+    \node[blue!70!black, below=-1pt] at (3.2,1.5) {$\rho_2$};
+    \draw[blue!70!black] (2.7,1.5) -- (2.7,0);
+    \node[blue!70!black, right=-1pt] at (2.7,0.75) {$\rho_0$};
+    \fill (2.7,1.5) circle (0.05) node[left=1pt, lab] {$Y$};
+    \fill (3.05,2.0) circle (0.05) node[right=-1pt] {$Z$};
+    \node[lab] at (1.12,2.05) {$\overline{P_1}$};
+    \node[lab] at (4.55,1.7) {$\overline{P_2}$};
+    \node[green!40!black] at (0.45,2.75) {$\Omega$};
+    \node[green!40!black, below] at (0.9,0) {$\partial P_0$};
+    \draw[thin, orange!80!black] (3.2,0.63) -- (4.35,0.75)
+      node[right=-1pt] {$B(Y, r_1)$};
+    \draw[thin, red!70!black] (3.38,0.45) -- (4.35,0.35)
+      node[right=-1pt] {$B(Y, r)$};
+    \draw[thin, blue!70!black] (3.9,2.4) -- (4.35,2.75)
+      node[right=-1pt] {$B(Y, \rho_0)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{Step~3, for a point $Y$ of $\partial P_1$ ($i = 1$, $j = 2$). The
+    disc $B(Y, \rho_0)$ (dotted) stays in $P_0$, and $B(Y, \rho_2)$ does not
+    meet $\overline{P_2}$. Here $\rho_2 < r < \rho_0$, so $r_1 = \rho_2$.
+    In $B(Y, r_1)$ (orange), a point is in $\Omega$ as soon as this point is
+    outside $\overline{P_1}$, as $Z$ is.}
+  \label{fig:mlawnstep3}
+  \end{minipage}
+\end{figure}
 
   \emph{Step 4: a point $Y$ on none of the lines $\partial P_0, \dots,
   \partial P_k$ is not in $\partial\Omega$.} For each $i$ from $0$ to $k$,
@@ -2745,8 +2843,54 @@ is in the lawn.
       with $i \ge 1$; so the whole disc is in this set, which does not meet
       $\Omega$, and $B(Y, r)$ does not meet $\Omega$.
   \end{itemize}
-  In both cases, by Proposition~\ref{prop:mdiscs}~(i), $Y \notin
-  \partial\Omega$.
+  In both cases (Figure~\ref{fig:mlawnstep4}), by
+  Proposition~\ref{prop:mdiscs}~(i), $Y \notin \partial\Omega$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\footnotesize,
+      lab/.style={fill=white, inner sep=0.8pt}]
+    \fill[green!15] (0,0) rectangle (6,3.2);
+    \foreach \x/\y/\u/\v in {0.9/0.9/2.7/2.3, 3.7/1.2/4.9/2.2} {
+      \fill[white] (\x,\y) rectangle (\u,\v);
+      \fill[pattern=north east lines, pattern color=black!30]
+        (\x,\y) rectangle (\u,\v);
+    }
+    % r = distance to the nearest line: 0.6, 0.65, 0.65
+    \fill[orange!45] (4.3,0.6) circle (0.6);
+    \fill[orange!45] (1.8,1.6) circle (0.7);
+    \fill[orange!45] (6.65,1.6) circle (0.65);
+    \draw[thick, green!40!black] (0,0) rectangle (6,3.2);
+    \draw[thick, green!40!black] (0.9,0.9) rectangle (2.7,2.3);
+    \draw[thick, green!40!black] (3.7,1.2) rectangle (4.9,2.2);
+    \draw[thick, orange!80!black] (4.3,0.6) circle (0.6);
+    \draw[thick, orange!80!black] (1.8,1.6) circle (0.7);
+    \draw[thick, orange!80!black] (6.65,1.6) circle (0.65);
+    \draw (4.3,0.6) -- node[right=-1pt] {$r$} (4.3,1.2);
+    \draw (1.8,1.6) -- node[right=-1pt] {$r$} (1.8,2.3);
+    \draw (6.65,1.6) -- node[above=-1pt] {$r$} (6,1.6);
+    \fill (4.3,0.6) circle (0.05) node[below=1pt] {$Y$};
+    \fill (1.8,1.6) circle (0.05) node[below=1pt] {$Y$};
+    \fill (6.65,1.6) circle (0.05) node[below=1pt] {$Y$};
+    \node at (5.2,0.45) {(a)};
+    \node at (1.8,0.65) {(b)};
+    \node at (6.65,0.7) {(c)};
+    \node[green!40!black] at (0.45,2.75) {$\Omega$};
+    \node[green!40!black, below] at (0.9,0) {$\partial P_0$};
+    \node[lab] at (4.3,1.7) {$P_2$};
+    \node[green!40!black, right=-1pt] at (2.7,1.6) {$\partial P_1$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+  \caption{Step~4: three positions of $Y$, on none of the lines. The radius
+    $r$ is the distance from $Y$ to the nearest line, so the disc $B(Y, r)$
+    (orange) meets no line. (a) $Y \in \Omega$: the whole disc is in
+    $\Omega$. (b) $Y$ is in the hole $P_1$, or (c) in the outside $\mathcal
+    E_0$ of $P_0$: the whole disc is outside $\Omega$.}
+  \label{fig:mlawnstep4}
+  \end{minipage}
+\end{figure}
 
   Steps~2 and~3 give $\partial P_0 \cup \dots \cup \partial P_k \subset
   \partial\Omega$, and Step~4 gives $\partial\Omega \subset \partial P_0 \cup
@@ -3091,6 +3235,34 @@ The four items below give these.
   $e^{-z^2/2}/\sqrt{2\pi} > 0$, so $\Phi_{\mathcal N}$ is increasing
   (Theorem~\ref{thm:mmeanvalue}).
 
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[xscale=1.05, yscale=5.0, >=Stealth, font=\small]
+    \def\zz{1.1}
+    \fill[red!30, domain=\zz:3.3, samples=40] (\zz,0) --
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (3.3,0) -- cycle;
+    \fill[red!30, domain=-3.3:-\zz, samples=40] (-3.3,0) --
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (-\zz,0) -- cycle;
+    \draw[->] (-3.5,0) -- (3.7,0);
+    \draw[thick, blue!70!black, domain=-3.3:3.3, samples=80]
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+    \foreach \x/\l in {-\zz/-z, 0/0, \zz/z}
+      \draw (\x,0.015) -- (\x,-0.015) node[below] {$\l$};
+    \draw[thin] (1.55,0.06) -- (2.0,0.2) node[above,
+      font=\footnotesize] {$\Pr(\xi_{\mathrm s} > z)$};
+    \draw[thin] (-1.55,0.06) -- (-2.0,0.2) node[above,
+      font=\footnotesize] {$\Phi_{\mathcal N}(-z)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+  \caption{The density $e^{-u^2/2}/\sqrt{2\pi}$ of the standard normal
+    distribution (blue) is even, so the two tails (red) have the same area:
+    $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$.}
+  \label{fig:mnormal}
+  \end{minipage}
+\end{figure}
+
   (iii) See also Billingsley~\cite[Section~29, normal distributions in
   $\R^k$]{billingsley1995probability}.
 
@@ -3157,34 +3329,6 @@ The four items below give these.
   (iv) This is Tonelli's theorem, for the product of the probability and of
   the length on $[0, \ell]$ (\cite[Theorem~18.3]{billingsley1995probability}).
 \end{proof}
-
-\begin{figure}[H]
-  \begin{minipage}[c]{0.5\textwidth}
-  \centering
-  \begin{tikzpicture}[xscale=1.05, yscale=5.0, >=Stealth, font=\small]
-    \def\zz{1.1}
-    \fill[red!30, domain=\zz:3.3, samples=40] (\zz,0) --
-      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (3.3,0) -- cycle;
-    \fill[red!30, domain=-3.3:-\zz, samples=40] (-3.3,0) --
-      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (-\zz,0) -- cycle;
-    \draw[->] (-3.5,0) -- (3.7,0);
-    \draw[thick, blue!70!black, domain=-3.3:3.3, samples=80]
-      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
-    \foreach \x/\l in {-\zz/-z, 0/0, \zz/z}
-      \draw (\x,0.015) -- (\x,-0.015) node[below] {$\l$};
-    \draw[thin] (1.55,0.06) -- (2.0,0.2) node[above,
-      font=\footnotesize] {$\Pr(\xi_{\mathrm s} > z)$};
-    \draw[thin] (-1.55,0.06) -- (-2.0,0.2) node[above,
-      font=\footnotesize] {$\Phi_{\mathcal N}(-z)$};
-  \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.47\textwidth}
-  \caption{The density $e^{-u^2/2}/\sqrt{2\pi}$ of the standard normal
-    distribution (blue) is even, so the two tails (red) have the same area:
-    $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$.}
-  \label{fig:mnormal}
-  \end{minipage}
-\end{figure}
 
 \section{Least squares}
 \label{sec:mleastsquares}

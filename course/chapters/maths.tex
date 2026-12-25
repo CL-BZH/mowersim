@@ -3738,14 +3738,12 @@ as random numbers, with the usual bell-shaped law.
   \]
   The \emph{standard} normal distribution is $\mathcal N(0, 1)$, and its
   distribution function is $\Phi_{\mathcal N}(z) = \int_{-\infty}^z
-  e^{-u^2/2}/\sqrt{2\pi}\,du$. The expectation of a random number is
-  written $\mathbb E$.
+  e^{-u^2/2}/\sqrt{2\pi}\,du$.
 \end{definition}
 
 For the gaps between two passes (Proposition~\ref{prop:gaps}), we need the law
-of the
-difference of two errors, the probability that this difference exceeds the
-overlap, and the mean length of the gaps.
+of the difference of two errors, the probability that this difference exceeds
+the overlap, and the mean length of the gaps.
 
 \begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]
@@ -3761,7 +3759,8 @@ overlap, and the mean length of the gaps.
       a_2^2\sigma_2^2)$.
     \item If $h(s) \ge 0$ is a random quantity for each $s \in [0, \ell]$
       (measurable in the pair of the chance and $s$), then $\mathbb E
-      \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$.
+      \int_0^\ell h(s)\,ds = \int_0^\ell \mathbb E\,h(s)\,ds$, where $\mathbb
+      E$ is the expectation (the mean).
   \end{enumerate}
 \end{proposition}
 

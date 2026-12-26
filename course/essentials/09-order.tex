@@ -175,8 +175,10 @@ $\eta=\cnum{fingardeneta}$; without any collision.
 \begin{tight}
   \item Hybrid A* is neither optimal nor complete: it may miss the best path,
         and it may find no path when one exists.
-  \item The order of the cells saves about half a minute at most on the three
-        example lawns; its weak point is the estimate of the transfers that are
+  \item On the three example lawns, the best order of the cells saves about half
+        a minute at most against the greedy order of this chapter (each time the
+        cell and the way with the least transfer time plus mowing time); its
+        weak point is the estimate of the transfers that are
         not direct, not the optimisation.
   \item Held--Karp is exponential in $n$: it is for a handful of cells.
 \end{tight}

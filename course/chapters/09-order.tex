@@ -247,7 +247,8 @@ to $q_2$ (Section~\ref{sec:nextpass}: the Reeds--Shepp and the Dubins words)
 that the collision checker accepts (Chapter~\ref{ch:headlands}): if
 there is one, the transfer is called \emph{direct}, and
 $T_{\mathrm{tr}}(q_1, q_2)$ is its time as a connection between the path that
-ends at $q_1$ and the one that starts at $q_2$ (Definition~\ref{def:conntime}). Otherwise the planner estimates
+ends at $q_1$ and the one that starts at $q_2$ (Definition~\ref{def:conntime}).
+Otherwise the planner estimates
 $T_{\mathrm{tr}}(q_1, q_2)$ by the larger of two times, each meant as
 optimistic, that is, as a time that the transfer cannot beat by much
 (Figure~\ref{fig:twoestimates}):
@@ -666,13 +667,12 @@ engagement can lower the bound by $a_K/(w_{\max}\,v_{\mathrm{mow}})$, less than
 and cut only part of the lawn, as the table
 shows, so for them the bound is only a reference.
 
-The order of the cells gains about half a minute at most on these lawns, and
-the estimates of the transfers are its weak point. Against a greedy order that
-takes each time the cell and
-the way with the
-least transfer time plus mowing time (not quite the greedy rule of
+On these lawns the optimal order of the cells gains about half a minute at most
+against the greedy order of this chapter, and the estimates of the transfers are
+its weak point. This greedy order takes each time the cell and the way with the
+least transfer time plus mowing time (not the greedy rule of
 Chapter~\ref{ch:split}, which takes the cell with the closest outermost swath,
-so the times differ slightly), the optimal order of the cells gives:
+so the times differ). Against it, the optimal order of the cells gives:
 \begin{itemize}
   \item on the garden with the order with jumps,
     \SI{\cnum{ordgardenskipestdiff}}{\second} \cnum{ordgardenskipestword} of
@@ -726,6 +726,43 @@ ahead when it joins the headland rings (Section~\ref{sec:joining}): it takes the
 fastest connection to each ring, even if the last ring then ends far from the
 first cell.
 
+\paragraph{One headland pass more.} The planner counts the least number of
+headland passes that the turns need (step~2). It can be faster to make one more.
+The table gives the plans with the least number and with one more, each time in
+the faster of the two orders of the passes.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+  \toprule
+  & \multicolumn{3}{c}{least number} & \multicolumn{3}{c}{one more} \\
+  lawn & headland & cut & time & headland & cut & time \\
+  \midrule
+  rectangle & \cnum{ringrectanglen} & \cnum{ringrectanglecutleast}\% &
+    \SI{\cnum{finrectangletime}}{\minute} & \cnum{ringrectanglemore} &
+    \cnum{ringrectanglecut}\% & \SI{\cnum{ringrectangletime}}{\minute} \\
+  L-shape & \cnum{ringl_shapen} & \cnum{ringl_shapecutleast}\% &
+    \SI{\cnum{finl_shapetime}}{\minute} & \cnum{ringl_shapemore} &
+    \cnum{ringl_shapecut}\% & \SI{\cnum{ringl_shapetime}}{\minute} \\
+  garden & \cnum{ringgardenn} & \cnum{ringgardencutleast}\% &
+    \SI{\cnum{fingardentime}}{\minute} & \cnum{ringgardenmore} &
+    \cnum{ringgardencut}\% & \SI{\cnum{ringgardentime}}{\minute} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+On the rectangle, the fourth ring takes the place of two main passes
+(\cnum{ringrectanglepassesmore} instead of \cnum{ringrectanglepassesleast}) and
+of the turns that lead to them, and shortens the other passes. A ring has only
+its corners and its connection to the next one, so the plan gains
+\SI{\fpeval{round(60 * (\cnum{finrectangletime} -
+\cnum{ringrectangletime}), 0)}}{\second}, and about as much on the L-shape. On
+the garden, whose rings are driven mostly at the speed of arcs, there is nothing
+to gain. (With one more pass, the faster order there is the lateral one, which
+needs two rings and is given \cnum{ringgardenmore}.) On the three lawns, one
+more ring cuts a little less grass. The gain is small and depends on the lawn,
+so the planner keeps the least number, which the turns need anyway; another
+number can be given to \code{plan} (\code{headland\_passes}).
+
 Figure~\ref{fig:breakdown} shows where the time goes. Driving forward
 with the blades off, between the rings and the cells, is
 only \cnum{bdtransfersmin} to \SI{\cnum{bdtransfersmax}}{\percent} of the
@@ -751,16 +788,17 @@ curved border makes the headland rings arcs, these take
   \label{fig:breakdown}
 \end{figure}
 
-\begin{inwords}
+\begin{inwords}[unbreakable]
   The cells are mowed in the order, and each in the way, for which the
   estimated time of the transfers and of the cells is the least, found exactly
   by comparing all orders in a clever way; the transfers themselves are planned
   by a
   search that drives short arcs forward and in reverse, guided by an estimate of
   the remaining time. When every transfer is a single word, the cost that is
-  minimised is the true time of the plan. On these lawns the order of the cells
-  gains about half a minute at most: most of the time is lost in turns,
-  curves and stops, which the next chapters examine.
+  minimised is the true time of the plan. On these lawns the best order of
+  the cells gains about half a minute at most against the greedy order of this
+  chapter: most of the time is lost in turns, curves and stops, which the next
+  chapters examine.
 \end{inwords}
 
 \begin{incode}

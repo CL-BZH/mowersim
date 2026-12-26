@@ -84,7 +84,7 @@ decomposition, the directions and the order of the cells), the number of
 combinations grows too fast to plan them all, and the estimates come back
 as the way to prune them.
 
-On the L-shape and on the garden, \cnum{srchverdict}. Planning every candidate
+We try search on the L-shape and on the garden. Planning every candidate
 direction of each of their cells (with the lawn's own
 boundary, and the lateral
 order of the passes; search ranks the directions with the lateral order
@@ -96,12 +96,19 @@ whatever the order of the plan) picks the directions
 \SI{\cnum{srchl_shapesearchtime}}{\minute} and
 \SI{\cnum{srchgardensearchtime}}{\minute} with search, against
 \SI{\cnum{srchl_shapeestimatetime}}{\minute} and
-\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. The cells of
+\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. On the L-shape,
+search changes nothing. On the garden, it changes the direction of one cell of
+the four, and this cell mowed alone takes only
+\SI{\cnum{srchcellgain}}{\second} less. The rest of the gain comes from the
+transfers: in the new direction the cell is entered and left at other places,
+and all the transfers of the new plan are direct, while the plan made with the
+estimate has one that is not (Section~\ref{sec:planner}). Search did not look
+for this: it does not count the transfers. The cells of
 the L-shape are rectangles, for which the estimate is nearly exact (at most
 \SI{\cnum{srchl_shapeerrmax}}{\percent} too low). The cells of the garden have
 curved and oblique sides: there the estimate is \cnum{srchgardenerrmin} to
 \SI{\cnum{srchgardenerrmax}}{\percent} too low, as on the random cells
-above, and it still picks the best candidate for each of them.
+above, and it still picks the best candidate for three of the four.
 
 \section{Learning a better estimate}
 \label{sec:learning}
@@ -251,8 +258,8 @@ checks.
     from circles and clothoids (Fraichard and
     Scheuer~\cite{fraichard2004reeds}), not the shortest either, but closer and
     closer to the Reeds--Shepp paths when the steering can turn faster and
-    faster, would avoid the numerical adjustment; whether the turns would be faster remains to be
-    measured.
+    faster, would avoid the numerical adjustment; whether the turns would be
+    faster remains to be measured.
   \item[Faster turns.]
     \leavevmode\\
     The turns are chosen among the words of Chapter~\ref{ch:paths}, and other

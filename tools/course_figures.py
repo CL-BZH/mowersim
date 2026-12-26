@@ -974,6 +974,31 @@ def numbers_order():
     put("waysmax", max(spreads), "{:.0f}")
 
 
+def numbers_more_rings():
+    """One headland pass more than the least number (section 9.5): the faster of the two
+    orders of the passes in each case, as for the plans of figure "final"."""
+    from mowersim.planning.planner import plan
+    for name in ("rectangle", "l_shape", "garden"):
+        lawn, traj, info, res = _final(name)
+        put(f"ring{name}n", info["headland_passes"], "{:d}")
+        best = None
+        for pattern, least in (("adjacent", 2), ("skip", 3)):
+            t, i = plan(lawn, M, pattern=pattern, headland_passes=least + 1)
+            r = evaluate(lawn, M, t)
+            assert i["failures"] == 0 and r.collisions == 0
+            print(name, pattern, least + 1, r.as_dict(), flush=True)
+            if best is None or r.time < best[0].time:
+                best = r, i
+        r, i = best
+        put(f"ring{name}pattern", i["pattern"])
+        put(f"ring{name}more", i["headland_passes"], "{:d}")
+        put(f"ring{name}time", r.time / 60)
+        put(f"ring{name}cut", 100 * r.coverage, "{:.2f}")
+        put(f"ring{name}cutleast", 100 * res.coverage, "{:.2f}")
+        for k, x, j in (("least", res, info), ("more", r, i)):
+            put(f"ring{name}passes{k}", j["passes"], "{:d}")
+
+
 def numbers_free():
     """The bulb turn can be faster than every Reeds-Shepp word (section 4.4), and the same
     loop with a straight line on each side of its middle arc faster than every candidate:
@@ -1293,6 +1318,23 @@ def numbers_smooth():
     run = follow(ramps, M, Follower(controller="feedback"))
     put("smgardenstray", 100 * np.max(run.errors), "{:.0f}")
     put("smgardenstraycoll", evaluate(lawn, M, run.trajectory).collisions, "{:d}")
+    # why the distance to the planned path is limited: the second ring round the tree
+    from mowersim.planning.headland import plan_headland
+    from mowersim.smooth import MAX_SHIFT, path_distance
+    ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
+
+    def reach(r):
+        s = r.trajectory.sample(0.1)
+        return float(np.hypot(s.x - tree[0], s.y - tree[1]).max())
+    ring = max((r for r in plan_headland(lawn, M, passes=3, checker=ck).rings
+                if r.closed and reach(r) < 4), key=reach)
+    far, _ = smooth(ring.trajectory, M, ck, max_shift=math.inf)
+    kept, stats = smooth(ring.trajectory, M, ck)
+    assert ck.free(far.start, far.segments) and stats.failed == 1
+    put("smlimit", MAX_SHIFT, "{:.1f}")
+    put("smtreelen", ring.trajectory.length, "{:.1f}")
+    put("smtreefar", far.length, "{:.1f}")
+    put("smtreedist", path_distance(ring.start, ring.segments, far.segments), "{:.1f}")
 
 
 # ---------------------------------------------------------------- chapter 11
@@ -1622,9 +1664,10 @@ def fig_search_plans():
     from mowersim.planning.planner import plan
     for name in ("l_shape", "garden"):
         lawn = example_lawns()[name]
-        checker = Checker(lawn, M, margin=0.05)
+        checker, cells = Checker(lawn, M, margin=0.05), {}
         for how in ("estimate", "search"):
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
+            cells[how] = info["cells"]
             r = evaluate(lawn, M, traj)
             dirs = [round(math.degrees(c.theta)) for c in info["cells"]]
             k = f"srch{name}{how}"
@@ -1639,10 +1682,17 @@ def fig_search_plans():
                 put(f"srch{name}errmax", max(errs), "{:.1f}")
             print(f"{name} {how}: directions {dirs}, cut {100 * r.coverage:.2f}%, "
                   f"{r.time / 60:.2f} min, collisions {r.collisions}", flush=True)
+    # what the text says: the same directions on the L-shape, one cell of the four of the
+    # garden turned, and all the transfers of the plan by search direct
     num = NUMS[_GROUP[0]]
-    same = all(num[f"srch{n}estimatedirs"] == num[f"srch{n}searchdirs"]
-               for n in ("l_shape", "garden"))
-    put("srchverdict", "search changes nothing" if same else "search changes some directions")
+    assert num["srchl_shapeestimatedirs"] == num["srchl_shapesearchdirs"]
+    turned = [(a, b) for a, b in zip(cells["estimate"], cells["search"])
+              if abs(a.theta - b.theta) > 1e-6]
+    assert len(cells["search"]) == 4 and len(turned) == 1
+    assert all(abs(t - g) < 1e-6 for g, t in info["transfers"])
+    (a, b), = turned
+    put("srchcellgain", cell_time(a.polygon, a.theta, M, checker=checker)
+        - cell_time(b.polygon, b.theta, M, checker=checker), "{:.1f}")
 
 
 # ------------------------------------------------------------ chapter 3 (bis)
@@ -2118,7 +2168,8 @@ FIGURES = {
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
-    "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order],
+    "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order,
+            numbers_more_rings],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,
              numbers_smooth],
     "ch11": [fig_controllers, fig_following],

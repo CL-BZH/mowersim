@@ -382,7 +382,26 @@ kept as planned.
     \SI{15}{\metre} long. A longer run that still fails is cut again at its
     straight segments of at least \SI{0.3}{\metre} and smoothed part by
     part.
+  \item[Staying near the path.]
+    \leavevmode\\
+    The adjustment only fixes the two ends of a run. For a turn or a transfer
+    this is enough, since any drivable path between these ends does the
+    work. But the other runs are stretches of the headland, and no other pass
+    cuts their grass. For these runs, a smoothed path is refused if its distance
+    to the planned one is more than \SI{\cnum{smlimit}}{\metre}, and the next
+    attempt is made, as when the path leaves the lawn. This distance is
+    the largest distance from a point of one of the two paths to the other path,
+    for the points of both: a path that skips a piece of a ring has all its
+    points near the ring, but the points of the piece are far from this path.
 \end{description}
+
+The last rule is needed on the garden. The second headland pass round the tree
+is a ring of \SI{\cnum{smtreelen}}{\metre}, made of short arcs. Without the
+rule, the adjustment ends on a path of \SI{\cnum{smtreefar}}{\metre} that the
+steering can follow and that stays on the lawn, but that goes as far as
+\SI{\cnum{smtreedist}}{\metre} from the ring and leaves a band of grass uncut
+round the tree. With the rule, no attempt succeeds, and the ring is kept as
+planned: it is cut, but the steering cannot follow it exactly.
 
 \begin{figure}[H]
   \centering
@@ -536,15 +555,15 @@ The ramps cost \SI{\cnum{smrectanglecost}}{\percent} of the time on the
 rectangle and \SI{\cnum{sml_shapecost}}{\percent} on the L-shape, and
 \cnum{smrectanglelost} and \cnum{sml_shapelost} points of coverage. The extra
 headland pass is not the cause. The table below gives, on the left, the plans
-without ramps but with as many headland passes as the plans with ramps: they
-take less time than those of Chapter~\ref{ch:order}, and cut nearly as much.
+without ramps but with as many headland passes as the plans with ramps, in the
+same order of the passes: they take less time than those of
+Chapter~\ref{ch:order} (the same time on the garden), and cut nearly as much.
 Compared with these plans, the ramps cost \cnum{smrectanglesamecost},
 \cnum{sml_shapesamecost} and \SI{\cnum{smgardensamecost}}{\percent} of the time
 on the three lawns. On the rectangle and the L-shape, most of the grass lost is
 at the corners of the lawn, which the first headland pass cuts shorter when it
-has ramps. On the garden, most of it is a band around the tree (red in
-Figure~\ref{fig:smoothplans}), where the adjustment ended on a path far from
-the headland pass that it should have followed.
+has ramps. On the garden the ramps lose almost no grass, because a large part of
+its headland is kept as planned, without ramps (see below).
 
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
@@ -573,9 +592,25 @@ afterwards. Smoothed without looking at the boundary, they leave the lawn
 (\cnum{smrectanglefreecoll}, \cnum{sml_shapefreecoll} and
 \cnum{smgardenfreecoll} collision samples); the numbers of the table are those
 of the smoothing that tests the collisions, and has none. Planning
-with the ramps from the start is faster on the rectangle and on the garden, not
-on the L-shape, and it cuts less on the L-shape and on the garden: neither way
-is the best on every lawn.
+with the ramps from the start is faster on the three lawns, and the two ways cut
+nearly the same share of the grass.
+
+The last column of the first table counts
+the places where the curvature still changes faster than the steering can
+follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
+all of them lie in \cnum{smgardenkeptparts} stretches of the path,
+\SI{\cnum{smgardenkeptshare}}{\percent} of its length, mostly on its
+curved headland, made of many short arcs. There the smoothed path pushed the
+mower into the margin or off the lawn, or strayed too far from the planned path,
+and the stretches were kept as planned.
+This is why the ramps seem to cost less on the garden: that part of its path
+has none. There the steering lags behind the
+plan: driven by the feedback controller of the next chapter, without any error
+of localisation, the mower strays from this plan by up to
+\SI{\cnum{smgardenstray}}{\centi\metre}, and its outline leaves the lawn at
+\cnum{smgardenstraycoll} samples. The method of this chapter leaves no jump in
+the plans of the rectangle and of the L-shape, but it does not yet make the plan
+of the garden one that the steering can follow.
 
 \begin{figure}[H]
   \centering
@@ -590,22 +625,6 @@ is the best on every lawn.
     or more, red missed).}
   \label{fig:smoothplans}
 \end{figure}
-
-The last column of the first table counts
-the places where the curvature still changes faster than the steering can
-follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
-all of them lie in \cnum{smgardenkeptparts} stretches of the path,
-\SI{\cnum{smgardenkeptshare}}{\percent} of its length, mostly on its
-curved headland, made of many short arcs. There the smoothed path pushed the
-mower into the margin or off the lawn, and the stretches were kept as planned.
-This is why the ramps seem to cost less on the garden: that part of its path
-has none. There the steering lags behind the
-plan: driven by the feedback controller of the next chapter, without any error
-of localisation, the mower strays from this plan by up to
-\SI{\cnum{smgardenstray}}{\centi\metre}, and its outline leaves the lawn at
-\cnum{smgardenstraycoll} samples. The method of this chapter leaves no jump in
-the plans of the rectangle and of the L-shape, but it does not yet make the plan
-of the garden one that the steering can follow.
 
 \begin{inwords}
   A steering that turns at a limited speed cannot follow the sudden changes

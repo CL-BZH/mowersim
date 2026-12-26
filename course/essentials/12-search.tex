@@ -38,10 +38,11 @@ median direction takes \cnum{rgmediandir}\% longer than the best one.
   \item Use the estimates only to prune when too many choices are made
         together (decomposition, directions and order of the cells).
 \end{steps}
-On the L-shape and on the garden \cnum{srchverdict}. The cells of the
-L-shape are rectangles, for which the estimate is nearly exact; those of
-the garden are not (the estimate is \cnum{srchgardenerrmin} to
-\cnum{srchgardenerrmax}\% too low), but it picks their best candidates too.
+On the L-shape search changes nothing: its cells are rectangles, for which the
+estimate is nearly exact. On the garden the estimate is \cnum{srchgardenerrmin}
+to \cnum{srchgardenerrmax}\% too low, and picks the best candidate for three
+cells of the four; search changes the direction of the fourth one, which gains
+\SI{\cnum{srchcellgain}}{\second}.
 \end{essmethod}
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}

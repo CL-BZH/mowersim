@@ -50,8 +50,8 @@ blades go in a turn, and how much grass they cut per metre.
     \draw[|<->|] (1.47,-0.475) -- (1.47,0.475);
     \node[left] at (1.47,0.12) {$W_{\mathrm{body}}$};
     % the deck margin, enlarged 5 times around Z = (0.55,-0.5)
-    \draw[black!60] (0.55,-0.5) circle (0.045);
-    \draw[black!60] (0.595,-0.505) -- (1.95,-0.55);
+    \draw[black!60] (0.55,-0.5) circle (0.04);
+    \draw[black!60] (0.59,-0.503) -- (1.95,-0.55);
     \begin{scope}
       \clip (2.15,-0.55) circle (0.2);
       \begin{scope}[shift={(2.15,-0.55)}, scale=5, shift={(-0.55,0.5)}]
@@ -230,7 +230,7 @@ tractor-style ride-on mower:
     \draw[->, very thick, blue!70!black] (P) -- (30:0.75)
       node[above left=-1pt] {$\bu$};
     \draw[->, very thick, blue!70!black] (P) -- (120:0.75)
-      node[left] {$\bn$};
+      node[above=-1pt] {$\bn$};
     \draw[->, thick, red!70!black] (P) -- (A)
       node[midway, above left=-1pt] {$a$};
     \draw[->, thick, red!70!black] (A) -- (M)
@@ -532,7 +532,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
       rectangle (1.6,0.55);
     \draw[black!50] (0,0) -- (1.2,0);
-    \fill (0,0) circle (0.035) node[below left=-1pt] {$P$};}
+    \fill (0,0) circle (0.035) node[above left=-1pt] {$P$};}
   \def\pts{1.2/0, 1.6/0.55, -0.45/-0.55, 0/0.55, 1.6/-0.55}
   \def\v{0.6}\def\w{0.4}
   \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
@@ -633,7 +633,7 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     }
     \draw[densely dotted] (C) -- (0,-1.6);
     \draw[->] (-0.7,0) arc[start angle=180, end angle=240, radius=0.7];
-    \node at (-0.75,-0.4) {$\omega$};
+    \node at (-0.8,-0.42) {$\omega$};
     \fill (C) circle (0.035) node[above] {$C$};
     % velocities: the speed of each point, along the mower
     \foreach \y/\sp/\lab in {-1.6/0.64/{$v - \tfrac T2\,\omega$},
@@ -1029,7 +1029,7 @@ wheels of Proposition~\ref{prop:ackermann} below (right).
       \pic[draw, "$\delta_r$", angle radius=0.95cm, angle eccentricity=1.3]
         {angle=FRx--FR--FRw};
       \pic[draw, angle radius=1.5cm] {angle=AL--C--FL};
-      \node at ($(C)+(-46:0.67)$) {$\delta_\ell$};
+      \node at ($(C)+(-49:0.73)$) {$\delta_\ell$};
       \pic[draw, "$\delta_r$", angle radius=0.75cm, angle eccentricity=1.45]
         {angle=AR--C--FR};
       \fill (C) circle (0.025);
@@ -1122,6 +1122,7 @@ that remains.
     = \frac{\cnum{mL}}{\cnum{flTan}} = \SI{\cnum{flR}}{\metre},
     \qquad \kmax = \frac1{\Rmin} = \SI{\cnum{flk}}{\per\metre}.
   \]
+  ($\kmax$ is computed from $\Rmin$ before rounding.)
   No turn is tighter: $|\kappa| = \tan|\delta|/L$ grows with $|\delta|$, so
   $|\delta| \le \delta_{\max}$ gives $|\kappa| \le \kmax$ and $R \ge \Rmin$.
   With $T = \SI{\cnum{mT}}{\metre}$, the radius $\Rmin$ is larger than $T/2 =
@@ -1230,20 +1231,7 @@ wheel $\cnum{lkout10}°$, $\cnum{lkout20}°$, $\cnum{lkout30}°$ and
 $\cnum{lkout40}°$ when the inner wheel is at $10°$, $20°$, $30°$ and $40°$,
 against $\cnum{lkack10}°$, $\cnum{lkack20}°$, $\cnum{lkack30}°$ and
 $\cnum{lkack40}°$ for exact Ackermann
-steering. In these Ackermann angles, and in
-Proposition~\ref{prop:cotmean} below, the track $T$ is replaced by the distance
-$T_K$ between the kingpins. The reason is that a wheel turns about its kingpin,
-which
-lies on the axis of the wheel (Figure~\ref{fig:linkage}): the line
-perpendicular to the wheel through its centre is also the one through its
-kingpin. This line must pass through $C$, so the formulas hold with the
-kingpins, at the lateral positions $\pm T_K/2$, in the place of the wheel
-centres. When the
-tie rod is in front of the axle, the arms point forwards and outwards
-instead, along the same lines. On some ride-on mowers the steering column
-turns a plate between the wheels, with one rod from the plate to each arm;
-the same idea, two arms angled inwards, can still make the inner wheel turn
-more.
+steering.
 
 \begin{figure}[H]
   \centering
@@ -1261,6 +1249,21 @@ more.
     exact Ackermann angle, $\cnum{lkack30}°$.}
   \label{fig:linkage}
 \end{figure}
+
+In the Ackermann angles of this example, and in
+Proposition~\ref{prop:cotmean} below, the track $T$ is replaced by the distance
+$T_K$ between the kingpins. The reason is that a wheel turns about its kingpin,
+which
+lies on the axis of the wheel (Figure~\ref{fig:linkage}): the line
+perpendicular to the wheel through its centre is also the one through its
+kingpin. This line must pass through $C$, so the formulas hold with the
+kingpins, at the lateral positions $\pm T_K/2$, in the place of the wheel
+centres. When the
+tie rod is in front of the axle, the arms point forwards and outwards
+instead, along the same lines. On some ride-on mowers the steering column
+turns a plate between the wheels, with one rod from the plate to each arm;
+the same idea, two arms angled inwards, can still make the inner wheel turn
+more.
 
 \begin{proposition}{Bicycle angle from the two wheel angles}{cotmean}
   Under Ackermann steering, in a left or a right turn ($\kappa \neq 0$, $R >
@@ -1374,8 +1377,8 @@ can be computed exactly.
       node[left] {$\cnum{omy}$};
     \fill (C) circle (0.025) node[above right] {$C$};
     \fill (P0) circle (0.025) node[below left] {$P_0$};
-    \fill (P1) circle (0.025) node[above=1pt] {$P(1)$};
-    \fill (P2) circle (0.025) node[above=1pt] {$P(-1)$};
+    \fill (P1) circle (0.025) node[below right=1pt] {$P(1)$};
+    \fill (P2) circle (0.025) node[below left=3pt] {$P(-1)$};
   \end{tikzpicture}
   \caption{Motion at constant curvature, drawn for Example~\ref{ex:onemetre}:
     from $P_0 = (0, 0)$ with $\theta_0 = 0$, at full lock to the left
@@ -1433,7 +1436,7 @@ can be computed exactly.
   $\theta = -\cnum{flk}$ ($-\cnum{omdeg}°$), $x = -\cnum{omx}$, $y =
   \cnum{omy}$: backing up with
   the wheels turned left, the mower goes back towards the left while its
-  nose swings to the right.
+  nose swings to the right (Figure~\ref{fig:arc}).
 \end{example}
 
 A trajectory made of arcs and straight lines is therefore computed exactly,
@@ -1500,10 +1503,10 @@ cuts all the grass under its disc at the moment when the disc comes over it.
         \fill (\d,\yy) circle (0.018);
       }
       \fill (C) circle (0.025) node[left] {$C$};
-      \node[green!40!black, fill=white, inner sep=1pt]
-        at ($(C)+(-118:1.0656)$) {$\rho_{\mathrm{in}}$};
-      \node[green!40!black, fill=white, inner sep=1pt]
-        at ($(C)+(-118:2.0036)$) {$\rho_{\mathrm{out}}$};}
+      \node[green!40!black, left, inner sep=2pt]
+        at ($(C)+(-125:1.0656)$) {$\rho_{\mathrm{in}}$};
+      \node[green!40!black, left, inner sep=2pt]
+        at ($(C)+(-125:2.0036)$) {$\rho_{\mathrm{out}}$};}
     % left: the turn with the axles and the wheels
     \begin{scope}
       \base
@@ -1547,9 +1550,9 @@ cuts all the grass under its disc at the moment when the disc comes over it.
       \draw[blue!60!black] (C) -- (\d,-\y);
       \draw[black!50, thin] (\d,\y) -- (\d+\r+0.02,\y)
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_1$};
-      \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y-0.14)
+      \draw[black!50, thin] (\d,-\y) -- (\d+\r+0.02,-\y+0.035)
         node[right, black, inner sep=1pt, font=\footnotesize] {$U_2$};
-      \node[blue!60!black, left, inner sep=1pt] at ($(C)!0.6!(\d,-\y)$)
+      \node[blue!60!black, left, inner sep=1pt] at ($(C)!0.47!(\d,-\y)$)
         {$\rho_2$};
       \node[left] at (0,\R/2) {$R$};
       \node at (-1.0,\R) {(b)};
@@ -1752,7 +1755,8 @@ themselves are not followed is explained at the end of the section.
   \end{itemize}
 \end{proof}
 
-For the default mower, $c = \SI{\cnum{mc}}{\metre}$ and
+For the default mower (Figure~\ref{fig:hull}, a), $c =
+\SI{\cnum{mc}}{\metre}$ and
 \[
   a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
   \cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared} .
@@ -2050,8 +2054,8 @@ not only on average.
       (\xo+\ds,\e) -- (\xo+\ds,0.58);
     \draw[<->, green!50!black] (\xo,0.56) -- node[above] {$|ds|$}
       (\xo+\ds,0.56);
-    \node[below left, inner sep=1pt] at (-\xo-0.05,\e) {$a_0$};
-    \node[below right, inner sep=1pt] at (\xo+0.035,\e) {$a_1$};
+    \node[below left, inner sep=2.5pt] at (-\xo-0.03,\e) {$a_0$};
+    \node[below right, inner sep=2.5pt] at (\xo+0.015,\e) {$a_1$};
     % width across the direction of travel
     \draw[<->] (0.62,{-\y-\r}) -- node[right] {$w$} (0.62,{\y+\r});
     \draw[densely dotted] (0.5,{-\y-\r}) -- (0.66,{-\y-\r})
@@ -2166,7 +2170,9 @@ of the deck.
     \draw[dashed, black!60, name path=ray] (C) -- ($(C)+(-76:2.25)$);
     \path[name intersections={of=ray and K, by={Xm,Xp}, sort by=ray}];
     \fill (Xm) circle (0.02) node[left, inner sep=3pt] {$X^-$};
-    \fill ($(Xm)!0.68!(Xp)$) circle (0.02) node[left, inner sep=2pt] {$X$};
+    \fill ($(Xm)!0.68!(Xp)$) circle (0.02);
+    \draw[black!60, thin] ($(Xm)!0.68!(Xp)$) -- ++(-0.2,0.04)
+      node[left, black, inner sep=1pt] {$X$};
     \fill (Xp) circle (0.02) node[below left, inner sep=1pt] {$X^+$};
     % points
     \fill (C) circle (0.025) node[left] {$C$};
@@ -2179,7 +2185,7 @@ of the deck.
       node[below right, inner sep=1pt] {$N_{\mathrm{out}}$};
     \fill (Y1) circle (0.025)
       node[below right, inner sep=1pt, xshift=2pt] {$Y_1$};
-    \fill (Y2) circle (0.025) node[left, inner sep=2pt] {$Y_2$};
+    \fill (Y2) circle (0.025) node[below left, inner sep=3pt] {$Y_2$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.57\textwidth}
@@ -2309,7 +2315,8 @@ of the deck.
 \end{figure}
 
   \emph{Step 4: along the two half-circles.} We only have to see how the angle
-  between $Q$ and $C$, seen from $U$, changes along each half-circle.
+  between $Q$ and $C$, seen from $U$ (Figure~\ref{fig:circledist}), changes
+  along each half-circle.
   \begin{itemize}
     \item \emph{About $U_1$.} The vector $C - U_1 = (-d, R - y_1)$ has a
       negative first coordinate and a second one $\ge 0$, so its angle
@@ -2682,11 +2689,11 @@ is, on $R$ (Figure~\ref{fig:fslide}).
       \node at (-0.7,1.4) {inner disc};
       \node at (1.4,-1.2) {outer disc};
       \node at (2.7,-0.3) {notch};
-      \draw[red!75!black] (0.9,0.33) -- (1.3,-0.35)
+      \draw[red!75!black] (0.9,0.33) -- (1.45,-0.1)
         node[below, inner sep=1pt] {gaps};
       \draw (-0.9,-0.40) -- (-0.6,-0.85) node[below, inner sep=1pt]
         {$\rho = |I - C|$};
-      \draw (3.1,1.36) -- (2.85,0.7) node[below, inner sep=1pt]
+      \draw (3.1,1.36) -- (2.75,0.7) node[below, inner sep=1pt]
         {$\rho = |G - C|$};
       \draw[<->] (-1.5,-1.75) -- (-0.5,-1.75)
         node[midway, below] {\SI{1}{\centi\metre}};
@@ -2710,8 +2717,8 @@ is, on $R$ (Figure~\ref{fig:fslide}).
   \centering
   \begin{tikzpicture}[>=Stealth, font=\small]
     \def\d{\cnum{md}}\def\y{\cnum{my}}\def\r{\cnum{mr}}\def\s{\cnum{gsigma}}
-    % (a) true scale, 1.65 cm per metre
-    \begin{scope}[scale=1.65]
+    % (a) true scale, 1.4 cm per metre
+    \begin{scope}[scale=1.4]
       \fill[green!25] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
       \draw[densely dotted] (0,-0.35) -- (0,3.1);
@@ -2753,11 +2760,11 @@ is, on $R$ (Figure~\ref{fig:fslide}).
         \draw[red!75!black, thick] (0.47,-0.10) rectangle (0.74,0.27);
         \node[left] at (\d,0.12) {$y_1$};
         \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\ell_I$};
-        \node[right] at (\d+0.045,0.13) {$r$};
+        \node at (\d+0.0475,0.065) {$r$};
         \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
         \fill (\d,0) circle (0.003) node[left] {$H$};
         \fill (\d+\s,0) circle (0.003);
-        \draw (\d+\s,0) -- (0.72,-0.025) node[right] {$I$};
+        \draw (\d+\s,0) -- (0.695,-0.02) node[right] {$I$};
         \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
         \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
           node[above, inner sep=1pt] {$G$};
@@ -2800,7 +2807,7 @@ is, on $R$ (Figure~\ref{fig:fslide}).
         = \cnum{my} + \cnum{gdy} = \SI{\cnum{Rstar}}{\metre}.
   \]
   In a gentler turn, $R > \SI{\cnum{Rstartwo}}{\metre}$, no circle has a
-  gap in the front notch. At full lock,
+  gap in the front notch (Figure~\ref{fig:fslide}). At full lock,
   $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \ell_I =
   \SI{\cnum{gds}}{\metre}$, and
   \[
@@ -2821,7 +2828,7 @@ when $R < d\,y_1/\ell_I - y_1$ (Proposition~\ref{prop:backgap}). For the
 default deck this is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$: no turn of
 this mower does.
 
-\enlargethispage{2\baselineskip}
+\enlargethispage{\baselineskip}
 
 The excess would thus be a few square millimetres each time the blades are
 engaged in a turn. With the hull, the bound of Theorem~\ref{thm:lowerbound}
@@ -2833,8 +2840,8 @@ under the deck: $a_K = \SI{\cnum{hlaK}}{\metre\squared}$, against
   \code{mowersim/mower.py}: \code{Mower} holds the dimensions
   (\code{min\_radius}, \code{max\_curvature}, \code{cutting\_width},
   \code{ackermann\_angles}), and refuses a mower with $\Rmin \le T/2$
-  (Proposition~\ref{prop:ackermann}). \code{mowersim/kinematics.py}: \code{advance}
-  is Proposition~\ref{prop:arc}. \code{mowersim/coverage.py}:
+  (Proposition~\ref{prop:ackermann}). \code{mowersim/kinematics.py}:
+  \code{advance} is Proposition~\ref{prop:arc}. \code{mowersim/coverage.py}:
   \code{effective\_width} is Proposition~\ref{prop:weff}. \code{python -m
   mowersim mower} draws the mower straight and at full lock.
 \end{incode}

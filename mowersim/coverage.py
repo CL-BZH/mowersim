@@ -67,7 +67,7 @@ class Raster:
 
 def effective_width(mower: Mower, curvature: float) -> float:
     """Area swept by the blades per metre driven by the rear-axle point, on an arc of
-    the given curvature (Proposition "swept area per metre" of the course).
+    the given curvature (Proposition "area swept per metre" of the course).
 
     Straight: the cutting width w. On an arc of radius R about the instantaneous
     centre of rotation C, the blade circles sweep the annulus between
@@ -83,7 +83,7 @@ def effective_width(mower: Mower, curvature: float) -> float:
     if abs(curvature) < 1e-12:
         return mower.cutting_width
     radius = 1.0 / abs(curvature)
-    centre = np.array([0.0, radius])                     # left turn; right is symmetric
+    centre = np.array([0.0, radius])                     # left turn; right: mirrored
     c = mower.blade_centres.copy()
     if curvature < 0:
         c[:, 1] = -c[:, 1]

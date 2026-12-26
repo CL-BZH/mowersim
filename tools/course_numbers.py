@@ -9,6 +9,8 @@ instead of typing them; ``tools/course_figures.py`` runs it as the group
 Each function takes the mower and ``put(key, value, fmt)``. Intermediate
 values that an example shows rounded are rounded the same way before they
 are used again, so that each line of an example follows from the one before.
+The comments name the results, examples and figures of the course by their LaTeX
+labels (``ex:uncut``), which do not change when the numbering does.
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
 
-# The steering trapezoid of Figure 3.10 (an illustration, not a parameter of
+# The steering trapezoid of Figure fig:linkage (an illustration, not a parameter of
 # the mower): distance between the kingpins and length of the arms (m).
 LINK_K, LINK_ARM = 0.60, 0.15
 
@@ -59,7 +61,7 @@ def mower_table(M, put):
 
 
 def full_lock(M, put):
-    """Chapter 3: Example 3.6 (full lock), the linkage and Proposition 3.7."""
+    """Chapter 3: full lock (ex:fulllock), the linkage (fig:linkage) and prop:cotmean."""
     L, T = M.wheelbase, M.track
     tan = math.tan(math.radians(M.max_steer_deg))
     put("flTan", tan, "{:.4f}")
@@ -73,7 +75,7 @@ def full_lock(M, put):
     put("flKdr", deg(math.atan(L / (R + LINK_K / 2))), "{:.1f}")
     put("lkK", LINK_K)
     put("lkarm", 100 * LINK_ARM, "{:.0f}")
-    # Proposition 3.7 on the rounded angles of the example
+    # prop:cotmean on the rounded angles of the example
     cl, cr = rnd(1 / math.tan(math.radians(rnd(dl, 1))), 3), \
         rnd(1 / math.tan(math.radians(rnd(dr, 1))), 3)
     put("cmcl", cl, "{:.3f}")
@@ -84,7 +86,7 @@ def full_lock(M, put):
     put("cmRL", R / L, "{:.3f}")
     put("cmdiff", cr - cl, "{:.3f}")
     put("cmTL", T / L, "{:.3f}")
-    # the trapezoid of Figure 3.10: outer wheel for the inner one at 10..40 degrees
+    # the trapezoid of fig:linkage: outer wheel for the inner one at 10..40 degrees
     import course_figures as cf
     for a in (10, 20, 30, 40):
         out = deg(cf.linkage_angle(math.radians(a), L, LINK_K, LINK_ARM))
@@ -107,7 +109,7 @@ def full_lock(M, put):
 
 
 def one_metre(M, put):
-    """Chapter 3: Example 3.9 (one metre at full lock) and Figure 3.9."""
+    """Chapter 3: one metre at full lock (ex:onemetre, fig:arc)."""
     k = M.max_curvature
     put("flRfour", 1 / k, "{:.4f}")
     put("flRtwo", 1 / k, "{:.2f}")
@@ -138,8 +140,8 @@ def _disc_arcs(d, y, r, R, rho):
 
 
 def blade_annulus(M, put):
-    """Chapter 3: Example 3.13 (the uncut circle), Figure 3.13, the deck hull,
-    Example 3.16 (effective width) and Figures 3.14 and 3.15."""
+    """Chapter 3: the uncut circle (ex:uncut, fig:turningcircle), the deck hull
+    (prop:hullshape, fig:hull) and the effective width (ex:weffnum, fig:weff)."""
     d, y, r = M.deck_offset, M.blade_lateral[0], M.blade_radius
     w = M.cutting_width
     R = rnd(M.min_radius, 4)
@@ -175,7 +177,7 @@ def blade_annulus(M, put):
     put("hlnotch", rnd(2 * c * r, 3) + rnd(math.pi * r * r, 3) - rnd(aB, 3), "{:.3f}")
     put("hlnotchlen", 100 * (rnd(2 * c * r, 3) + rnd(math.pi * r * r, 3) - rnd(aB, 3))
         / rnd(w, 2), "{:.1f}")
-    # Example 3.16
+    # ex:weffnum
     put("weoutsq", sout, "{:.4f}")
     put("weinsq", sin, "{:.4f}")
     put("wetwoR", 2 * R, "{:.4f}")
@@ -192,7 +194,7 @@ def blade_annulus(M, put):
     put("asytwo", -y + shift, "{:.3f}")
     put("asyleft", effective_width(A, A.max_curvature), "{:.3f}")
     put("asyright", effective_width(A, -A.max_curvature), "{:.3f}")
-    # Figure 3.14 (b): a turn of radius 1 m, and the circle 1.5 mm inside the
+    # fig:hull (b): a turn of radius 1 m, and the circle 1.5 mm inside the
     # outer edge of the inner disc
     Rb = 1.0
     rho = math.hypot(d, Rb - y) + r - 0.0015
@@ -205,8 +207,8 @@ def blade_annulus(M, put):
 
 
 def disc_gaps(M, put):
-    """Chapter 3: the gaps of the blade discs (Proposition 3.20, Example 3.22,
-    Figures 3.16 and 3.17)."""
+    """Chapter 3: the gaps of the blade discs (prop:discgaps, ex:gapsnum,
+    fig:gappoints and fig:fslide)."""
     d, y, r = M.deck_offset, M.blade_lateral[0], M.blade_radius
     R = rnd(M.min_radius, 4)
     r2, y2 = rnd(r * r, 4), rnd(y * y, 6)
@@ -246,7 +248,7 @@ def disc_gaps(M, put):
     put("gGI", 100 * np.linalg.norm(G - np.array([d + math.sqrt(r * r - y * y), 0.0])), "{:.0f}")
     put("gGx", G[0], "{:.5f}")
     put("gGy", G[1], "{:.4f}")
-    C3 = np.array([0.0, 3.0])                       # the gentle turn of Figure 3.16
+    C3 = np.array([0.0, 3.0])                       # the gentle turn of fig:fslide
     G3 = U1 + r * (U1 - C3) / np.linalg.norm(U1 - C3)
     put("gGxthree", G3[0], "{:.4f}")
     put("gGythree", G3[1], "{:.4f}")

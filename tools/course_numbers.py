@@ -451,6 +451,19 @@ def headland(M, put):
         Rk = k * M.min_radius
         put(f"swR{key}", Rk, "{:.2f}" if k < 8 else "{:.1f}")
         put(f"swe{key}", math.hypot(af, Rk + bf) - (Rk + b))
+    # the rear corner at the start of a turn (cm)
+    ar = M.rear_overhang
+    put("swrearcm", 100 * (math.hypot(ar, R + bf) - (R + b)), "{:.1f}")
+    # the least excess of the front corner in the last arc of a shift back, over
+    # the shifts and radii that solve_corner_shift tries
+    least = math.inf
+    for k in (2, 4, 8):
+        Rs = k * M.min_radius
+        rho, psi = math.hypot(af, Rs + bf), math.atan(af / (Rs + bf))
+        for i in range(1, 16):
+            alpha = math.acos(1 - 0.1 * i / (2 * Rs))
+            least = min(least, rho * math.cos(max(psi - alpha, 0.0)) - (Rs + b))
+    put("shiftleast", least, "{:.3f}")
     # the first clearance and the number of headland passes
     c1 = b + MARGIN + SLACK
     put("cone", c1, "{:.3f}")

@@ -444,6 +444,26 @@ def fig_corner():
     save(fig, "corner.pdf")
 
 
+def slack_totals(lawn, c1):
+    """The total area charged to the slack kept, and to the least slack with which
+    every corner of the first ring fits (Section 6.2)."""
+    from mowersim.planning.common import Checker, lawn_polygon
+    from mowersim.planning.headland import rings_at
+    ck, base = Checker(lawn, M, 0.05), lateral_half_width(M) + 0.05
+    border, s = lawn_polygon(lawn).boundary.length, M.cutting_width - 0.05
+    for slack in np.arange(0, 0.501, 0.05):
+        c = base + float(slack)
+        rings = rings_at(lawn, c, M, ck, c, False)
+        breaks = sum(r.failed + sum(not ck.free(*p) for p in r.pieces) for r in rings)
+        total = slack * border + 4 * breaks + s * sum(r.trimmed for r in rings)
+        if abs(c - c1) < 1e-9:
+            put("hlgardentotal", total, "{:.1f}")
+        if breaks == 0:
+            put("hlgardenfit", slack)
+            put("hlgardenfittotal", total, "{:.1f}")
+            return
+
+
 def fig_headlands():
     ratios = [np.ptp(example_lawns()[n].outer, axis=0) for n in ("rectangle", "l_shape",
                                                                    "garden")]
@@ -459,7 +479,9 @@ def fig_headlands():
         put(f"hl{name}cut", 100 * res.coverage, "{:.1f}")
         put(f"hl{name}coll", res.collisions, "{:d}")
         put(f"hl{name}time", res.time / 60)
-        put(f"hl{name}cutrings", sum(r.failed > 0 for r in h.rings), "{:d}")
+        put(f"hl{name}cutrings", sum(r.failed for r in h.rings), "{:d}")
+        if name == "garden":
+            slack_totals(lawn, h.first_offset)
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)

@@ -5,8 +5,10 @@ The experiment of Chapter~\ref{ch:measuring} showed the problem every mowing
 pattern must solve first: parallel passes need room to turn at their ends,
 and that room, a band along the boundary called the \emph{headland}, must
 itself be mowed. This chapter builds the headland passes: closed paths that
-follow the border of the lawn, and of each hole, at a fixed distance, and
-that the mower can drive without leaving the lawn.
+follow the border of the lawn, and each hole, at a fixed distance where the
+boundary is straight and a little farther where it bends, and that the mower
+can drive without leaving the lawn. At a corner where no path keeps the mower
+on the lawn, the pass is cut open.
 
 \section{Offsetting the lawn}
 
@@ -19,8 +21,8 @@ that the mower can drive without leaving the lawn.
     \Omega_\zeta = \{\, Y \in \Omega : \operatorname{dist}(Y, \R^2 \setminus
     \Omega) \ge \zeta \,\}.
   \]
-  In mathematical morphology it is the \emph{erosion} of $\Omega$ by the disc
-  of radius $\zeta$.
+  In mathematical morphology it is the \emph{erosion} of $\Omega$ by the open
+  disc of radius $\zeta$.
 \end{definition}
 
 Here $\operatorname{dist}(Y, \mathcal X) = \inf_{Z \in \mathcal X} |Y - Z|$ is
@@ -68,9 +70,8 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
 
 \begin{proposition}{Offset and discs}{offsetdisc}
   A point $Y$ of $\Omega$ is in $\Omega_\zeta$ if and only if the open disc
-  $B(Y, \zeta)$ lies in $\Omega$. So $\Omega_\zeta$ is the set of the centres
-  of the
-  open discs of radius $\zeta$ that fit in $\Omega$.
+  $B(Y, \zeta)$ lies in $\Omega$. So, for $\zeta > 0$, $\Omega_\zeta$ is the
+  set of the centres of the open discs of radius $\zeta$ that fit in $\Omega$.
 \end{proposition}
 
 \begin{proof}
@@ -112,16 +113,30 @@ radius $\zeta$ about $Y$ (Figure~\ref{fig:offsetdisc}).
   $\Omega$.)
 \end{proof}
 
-The boundary of $\Omega$ is made of segments (Definition~\ref{def:lawn}), so
-the distance from a point of
-$\Omega$ to the outside is its distance to the nearest edge or corner of the
-boundary. Near the middle of an edge it is the distance to the line of that
-edge, so the points at the distance $\zeta$ form a segment parallel to the edge;
-near a reflex corner (where the boundary juts into the lawn) it is the
-distance to the corner itself, so they form an arc of radius $\zeta$ around
-it. $\Omega_\zeta$ is therefore bounded by segments parallel to the edges of
-$\Omega$ at the distance $\zeta$, joined by arcs of radius $\zeta$ around the
-reflex
+For $\zeta = 0$ the disc is empty and $\Omega_0 = \Omega$; from now on, $\zeta
+> 0$.
+
+Which points are at the distance $\zeta$ from the outside? Let $Y$ be a point
+of $\Omega$. The outside is closed, since $\Omega$ is open
+(Proposition~\ref{prop:mlawnboundary}), so its part in a large closed disc
+about $Y$ is compact, and one of its points, $Z$, is the nearest to $Y$
+(Theorem~\ref{thm:mextreme}). This point is on the boundary $\partial\Omega$:
+otherwise a small disc about $Z$ would lie in the outside
+(Proposition~\ref{prop:mdiscs}~(ii)), and the points of that disc on the
+segment from $Z$ to $Y$ would be nearer to $Y$ than $Z$. The boundary is made
+of segments (Definition~\ref{def:lawn}); hence the distance from $Y$ to the
+outside is its distance to the nearest edge.
+
+Where the nearest point $Z$ is inside an edge, this distance is the distance to
+the line of that edge, so the points at the distance $\zeta$ form a segment
+parallel to the edge. Where $Z$ is the common end of two edges, the segment from
+$Z$ to $Y$ makes an angle of at least $90°$ with each of them, since an edge at
+an acute angle would have points nearer to $Y$; so the angle of the lawn at $Z$
+is at least $180°$. Then $Z$ is a \emph{reflex corner}, where the boundary juts
+into the lawn, $Y$ is between the perpendiculars to its two edges, and the
+points at the distance $\zeta$ form an arc of radius $\zeta$ around the corner.
+$\Omega_\zeta$ is therefore bounded by segments parallel to the edges of
+$\Omega$ at the distance $\zeta$ and by arcs of radius $\zeta$ around the reflex
 corners (Figure~\ref{fig:offsetgeom}).
 
 \begin{figure}[H]
@@ -160,16 +175,16 @@ corners (Figure~\ref{fig:offsetgeom}).
 \end{figure}
 
 The code uses the geometry library Shapely, whose \code{buffer}$(-\zeta)$
-computes $\Omega_\zeta$, and replaces each such arc by the sharp corner where
-the
+computes $\Omega_\zeta$, with each arc replaced by short segments. The planner
+asks for a sharp corner instead of each arc, the point where the
 two offset segments, extended, meet (a ``mitred join''): a corner then stays a
 single vertex, which the planner treats once. This
-removes from $\Omega_\zeta$ the small region between the arc and the sharp
-corner: the region the planner uses is a little smaller than
-$\Omega_\zeta$. The next proposition shows that, near a corner
-whose edges are long compared with $\zeta$, the region used stays inside
-$\Omega_\zeta$: its points keep a clearance of at least $\zeta$
-(Figure~\ref{fig:mitre}).
+removes from $\Omega_\zeta$ the region between the arc and the sharp
+corner: the region the planner uses is smaller than
+$\Omega_\zeta$, by little unless the corner is very sharp. The next proposition
+shows that, near a corner whose edges are long compared with $\zeta$, the region
+used stays inside $\Omega_\zeta$: its points keep a clearance of at least
+$\zeta$ (Figure~\ref{fig:mitre}).
 
 Put the origin $O$ of the frame at the reflex corner (for a point $Y$, $Y \cdot
 \bn_i$ below is $(Y - O) \cdot \bn_i$, Section~\ref{sec:mdist}). Let $\bn_1$
@@ -192,10 +207,10 @@ bounded by the two offset lines $Y \cdot \bn_1 = \zeta$ and $Y \cdot \bn_2 =
 up to their intersection, the \emph{mitred corner}.
 
 \begin{proposition}{Mitred joins keep the clearance}{mitre}
-  Let $\gamma \in (0, \pi)$ be the angle of the outside of $\Omega$ at the
-  corner. Every $Y \in M$ with $B(Y, \zeta) \subset B_0$ is in $\Omega_\zeta$.
-  The mitred corner is $M_0 = O + d_{\mathrm m}\,\bb$, where $\bb = (\bn_1 +
-  \bn_2)/|\bn_1 +
+  Let $\zeta > 0$, and let $\gamma \in (0, \pi)$ be the angle of the outside of
+  $\Omega$ at the corner. Every $Y \in M$ with $B(Y, \zeta) \subset B_0$ is in
+  $\Omega_\zeta$. The mitred corner is $M_0 = O + d_{\mathrm m}\,\bb$, where
+  $\bb = (\bn_1 + \bn_2)/|\bn_1 +
   \bn_2|$ is the unit vector of the bisector and $d_{\mathrm m} =
   \zeta/\sin(\gamma/2)$.
 \end{proposition}
@@ -213,8 +228,9 @@ up to their intersection, the \emph{mitred corner}.
   and $Z \in H_i$. Hence $B(Y, \zeta) \subset H_i \cap B_0 \subset \Omega$;
   therefore, by Proposition~\ref{prop:offsetdisc}, $Y \in \Omega_\zeta$.
 
-  \emph{Step 2: the angle between the normals.} Let $2\psi_0 \in (0, \pi)$ be
-  the angle between $\bn_1$ and $\bn_2$. Turn the axes so that the bisector of
+  \emph{Step 2: the angle between the normals.} Let $2\psi_0$ be the angle
+  between $\bn_1$ and $\bn_2$; the two edges are not on one line, so $0 <
+  2\psi_0 < \pi$. Turn the axes so that the bisector of
   $\bn_1$ and $\bn_2$ is the $\ax{x}$ axis:
   \[
     \bn_1 = (\cos\psi_0, \sin\psi_0), \qquad \bn_2 = (\cos\psi_0,
@@ -252,17 +268,20 @@ On a finely sampled curve the edges are shorter than $\zeta$, and the
 proposition does not apply. Around a convex hole the conclusion still holds,
 for a simple reason: the whole hole lies on one side of the line of each of its
 edges, so a point at the distance $\zeta$ or more from one of these lines, on
-the other side, is at least as far from the hole. In every case the planner
-checks the paths themselves against the boundary (Section~\ref{sec:corners}).
+the other side, is at least as far from the hole. In every case, what must stay
+on the lawn is the mower, and it is checked separately: the planner tests the
+outline of the mower along the manoeuvres at the corners
+(Section~\ref{sec:corners}) and along the first pass, and the simulator
+of Chapter~\ref{ch:measuring} tests it along the whole path.
 
 Since $\sin(\gamma/2) \le 1$, $d_{\mathrm m} \ge \zeta$. For a very sharp
 reflex corner
-($\gamma$ small) $d_{\mathrm m}$ is large, and Shapely cuts the mitred corner
-off by a
-straight line (a bevel). This
-gives back to $M$ part of the region between the arc and the mitred
-corner, which lies in $\Omega_\zeta$: the region used stays between $M$
-and $\Omega_\zeta$.
+($\gamma$ small) $d_{\mathrm m}$ is large. Where $d_{\mathrm m} > 10\,\zeta$,
+that is, $\gamma < 2\arcsin(1/10) \approx 11.5°$, Shapely cuts the mitred corner
+off by a straight line perpendicular to the bisector, at the distance
+$10\,\zeta$ from the reflex corner (a bevel). This gives back to $M$ part of the
+region between the arc and the mitred corner, which lies in $\Omega_\zeta$: the
+region used stays between $M$ and $\Omega_\zeta$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.42\textwidth}
@@ -308,24 +327,30 @@ and $\Omega_\zeta$.
 \end{figure}
 
 As $\zeta$ grows, the holes grow, and the region can pinch and split
-(Figure~\ref{fig:offsets}).
+(Figure~\ref{fig:offsets}). In the end it vanishes. For instance, let $\Omega$
+be a rectangle with the sides $\ell_1 \le \ell_2$. For $\zeta < \ell_1/2$,
+$\Omega_\zeta$ is a rectangle with the sides $\ell_1 - 2\zeta$ and $\ell_2 -
+2\zeta$; for $\zeta = \ell_1/2$ only a segment of the middle line is left (a
+point if $\ell_1 = \ell_2$); for $\zeta > \ell_1/2$, $\Omega_\zeta$ is empty.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/offsets}
   \caption{The garden of Figure~\ref{fig:lawns} offset by three distances
-    (blue: the boundary of $\Omega_\zeta$). At \SI{0.6}{\metre} the offset
-    follows the border and goes round the two holes; at \SI{1.8}{\metre} the
-    flower bed's ring has merged with the border's, through the narrow gap
-    between them; at \SI{3}{\metre} the region is about to split in two.}
+    (blue: the boundary of $\Omega_\zeta$, with mitred joins). At
+    \SI{0.6}{\metre} the offset follows the border and goes round the two holes;
+    at \SI{1.8}{\metre} the flower bed's ring has merged with the border's,
+    through the narrow gap between them; at \SI{3}{\metre} the region is about
+    to split in two.}
   \label{fig:offsets}
 \end{figure}
 
-The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$, with
+The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$ (with
+mitred joins), where
 \[
   \zeta_k = \zeta_1 + (k - 1)\,\lambda,
 \]
-where $\lambda = w - o$ is the spacing between passes, the cutting width
+and $\lambda = w - o$ is the spacing between passes, the cutting width
 $w$ minus a small overlap $o$ (for the default mower,
 $\lambda = \cnum{mw} - \cnum{om} = \SI{\cnum{lambda}}{\metre}$). Each boundary
 curve is
@@ -342,7 +367,7 @@ half-width of the mower: the largest $|b|$ over the points $(a, b)$ of its
 outline, in the mower frame. For the default mower the widest part is the
 deck housing, so $b_{\max} = w/2 + m_{\mathrm{deck}} =
 \SI{\cnum{bmax}}{\metre}$, and $m = \SI{\cnum{mgcm}}{\centi\metre}$. In a
-turn, the mower needs more room.
+turn, the mower can need more room.
 
 \begin{definition}{Swing-out}{swingout}
   On a left arc of radius $R$, every point of the mower turns about the
@@ -350,7 +375,8 @@ turn, the mower needs more room.
   Definition~\ref{def:pose}; Proposition~\ref{prop:icr}). The vector from $C$
   to a point
   $(a, b)$ of the mower is $(a, b - R)$, so the point stays at the distance
-  $\sqrt{a^2 + (R - b)^2}$ from $C$. When the mower drives straight, its
+  $\sqrt{a^2 + (R - b)^2}$ from $C$. Suppose that the mower is as wide on its
+  right as on its left, like the default one. When it drives straight, its
   right side runs along the line $b = -b_{\max}$ of the mower frame, at the
   distance $R + b_{\max}$ from $C$ (reached at the foot $(0, -b_{\max})$).
   The \emph{swing-out} is how much farther from $C$ than that line the
@@ -363,8 +389,8 @@ turn, the mower needs more room.
 
 The swing-out matters when the mower ends a turn parallel to a line on its
 right that it must not cross, such as the boundary: a point ahead of the rear
-axle crosses that line during the turn, by up to its excess over
-$R + b_{\max}$. The next proposition says by how much and when.
+axle that is farther than $R + b_{\max}$ from $C$ can cross that line during
+the turn. The next proposition says by how much and when.
 
 \begin{proposition}[unbreakable]{Where the swing-out happens}{swingwhen}
   A left arc of radius $R$ ends with the mower heading along a line
@@ -383,7 +409,9 @@ $R + b_{\max}$. The next proposition says by how much and when.
   by at least $\psi^*$, this distance is the largest, $\rho_f - (R +
   b_{\max})$, when
   the heading still has $\psi^*$ to turn; when this number is positive, the
-  point crosses $\mathcal{D}$ by that much (Figure~\ref{fig:swinggeom}).
+  point crosses $\mathcal{D}$ by that much (Figure~\ref{fig:swinggeom}). If the
+  arc turns by an angle $\alpha < \psi^*$ only, the largest distance is the one
+  at the start of the arc, $\rho_f\cos(\psi^* - \alpha) - (R + b_{\max})$.
 \end{proposition}
 
 \begin{figure}[H]
@@ -468,8 +496,24 @@ $R + b_{\max}$. The next proposition says by how much and when.
   $u = \psi^*$. During the arc, $u$ decreases from the angle of the arc to
   $0$, so it goes through $\psi^*$ if the arc turns by at least $\psi^*$. At
   that moment, the point is beyond $\mathcal{D}$ by $\rho_f - (R +
-  b_{\max})$, the largest value.
+  b_{\max})$, the largest value. If the arc turns by $\alpha < \psi^*$, then
+  $0 \le u \le \alpha$, so $|u - \psi^*| = \psi^* - u$ is between $\psi^* -
+  \alpha > 0$ and $\psi^* < \pi/2$. The cosine decreases on $[0, \pi/2]$;
+  therefore $\cos(u - \psi^*)$ is the largest for $u = \alpha$, at the start of
+  the arc.
 \end{proof}
+
+A right arc is the mirror image: the front left corner swings out to the left.
+An arc driven in reverse sweeps the same region as the same arc driven forward,
+so the front corner then crosses $\mathcal{D}$ when the mower \emph{leaves}
+$\mathcal{D}$. The tail swings out too, at the other end of the arc: when
+the mower drives forward and leaves a line on its right by a left arc, the
+rear right corner of the body, $(-L_{\mathrm{rear}}, -W_{\mathrm{body}}/2)$,
+crosses the line if its distance from $C$, $\sqrt{L_{\mathrm{rear}}^2 + (R +
+W_{\mathrm{body}}/2)^2}$, is more than $R + b_{\max}$. For the default mower at
+full lock the difference is \SI{\cnum{swrearcm}}{\centi\metre} only, because
+the body is short behind the rear axle. Figure~\ref{fig:swing} shows a quarter
+turn to the left, forward.
 
 \begin{figure}[H]
   \centering
@@ -485,6 +529,54 @@ $R + b_{\max}$. The next proposition says by how much and when.
   \label{fig:swing}
 \end{figure}
 
+On wider arcs the mower swings out less:
+
+\begin{proposition}[unbreakable]{Swing-out and radius}{swingradius}
+  Let the mower be as wide on its right as on its left.
+  \begin{enumerate}[label=(\roman*)]
+    \item The largest distance in the definition of $e(R)$ is reached at a
+      corner of the outline.
+    \item $e(R) \ge 0$ for every $R > 0$.
+    \item If $R < R_1$, then $e(R_1) \le e(R)$; and $e(R)$ tends to $0$ when $R$
+      tends to infinity.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) A point $X$ of a side of the outline, with the ends $X_1$ and $X_2$, is
+  $X = (1 - t)X_1 + tX_2$ with $0 \le t \le 1$, so $X - C = (1 - t)(X_1 - C) +
+  t(X_2 - C)$. By the triangle inequality
+  (Proposition~\ref{prop:mtriangle}),
+  \[
+    |X - C| \le (1 - t)|X_1 - C| + t|X_2 - C| \le \max(|X_1 - C|, |X_2 - C|)
+    .
+  \]
+  So no point of the side is farther from $C$ than both of its ends.
+
+  (ii) Some point $(a, -b_{\max})$ is on the outline. Its distance from $C$ is
+  $\sqrt{a^2 + (R + b_{\max})^2} \ge R + b_{\max}$; hence $e(R) \ge 0$.
+
+  (iii) Let $C = (0, R)$ and $C_1 = (0, R_1)$, so that $|C - C_1| = R_1 - R$.
+  For every point $X$ of the outline, by the triangle inequality,
+  \[
+    |X - C_1| - (R_1 + b_{\max}) \le |X - C| + (R_1 - R) - (R_1 + b_{\max})
+    = |X - C| - (R + b_{\max}) \le e(R) .
+  \]
+  The largest value of the left-hand side is $e(R_1)$; therefore $e(R_1) \le
+  e(R)$.
+
+  For the limit, let $R > b_{\max}$ and let $(a, b)$ be a point of the outline.
+  Then $R - b \ge R - b_{\max} > 0$. The square of $(R - b) + a^2/(2(R - b))$
+  is $(R - b)^2 + a^2 + a^4/(4(R - b)^2)$, at least $a^2 + (R - b)^2$, so
+  \[
+    \sqrt{a^2 + (R - b)^2} - (R + b_{\max}) \le (R - b) + \frac{a^2}{2(R - b)}
+    - (R + b_{\max}) \le \frac{a^2}{2(R - b_{\max})} ,
+  \]
+  because $-b - b_{\max} \le 0$. With $a_{\max}$ the largest $|a|$ over the
+  outline and (ii), $0 \le e(R) \le a_{\max}^2/(2(R - b_{\max}))$, which tends
+  to $0$.
+\end{proof}
+
 \begin{example}[unbreakable]{Swing-out of the default mower}{swingnum}
   At full lock, $R = \SI{\cnum{flRtwo}}{\metre}$, and $b_{\max} =
   \SI{\cnum{bmax}}{\metre}$. The front right corner of the body is at $(a_f,
@@ -495,10 +587,14 @@ $R + b_{\max}$. The next proposition says by how much and when.
     \rho_f = \sqrt{\cnum{af}^2 + (\cnum{flRtwo} + \cnum{bf})^2}
     = \sqrt{\cnum{swafsq} + \cnum{swbsq}} = \cnum{swroot}
   \]
-  from $C$. It is the point of the outline farthest from $C$: the front
+  from $C$. It is the point of the outline farthest from $C$. By
+  Proposition~\ref{prop:swingradius}~(i), only the corners count: the front
   right corner of the deck housing, at $(\cnum{deckfx}, -\cnum{bmax})$, is
   at $\sqrt{\cnum{deckfx}^2 + \cnum{swRb}^2} = \cnum{swdeck}$, and the
-  rear corners, with $|a| = L_{\mathrm{rear}} < a_f$, are nearer still. So
+  other corners are nearer. Indeed a rear corner of the body or of the housing
+  is nearer than the front corner of the same rectangle and side, whose $|a|$ is
+  larger, and a left corner, with $b > 0$, is nearer than the right corner $(a,
+  -b)$, since $R - b < R + b$. So
   \[
     e = \cnum{swroot} - (\cnum{flRtwo} + \cnum{bmax})
       = \cnum{swroot} - \cnum{swRb} = \SI{\cnum{swe}}{\metre},
@@ -512,21 +608,24 @@ $R + b_{\max}$. The next proposition says by how much and when.
 \end{example}
 
 \begin{inwords}
-  A car's front corner swings out in a turn, so following a fence round a
-  bend needs more clearance than driving straight along it, and a tight bend
-  needs much more. The same effect appears when the mower steers back onto a
-  line parallel to a wall: during the last arc its nose leads, and sticks
-  out by up to $e$ of that arc. This is why the outermost headland pass
-  cannot simply run at $b_{\max} + m$ from the boundary.
+  A car's front corner swings out in a turn. So driving with a fence on the
+  right round a bend to the left needs more clearance than driving straight
+  along it, and a tight bend needs much more. The same effect appears when the
+  mower steers back onto a line parallel to a wall: during the last arc its
+  nose leads, and sticks out by up to $e$ of that arc. This is why the
+  outermost headland pass cannot run at $b_{\max} + m$ from the boundary
+  everywhere: this clearance is enough along a straight edge, but not in the
+  bends to the left, nor at the corners.
 \end{inwords}
 
-The code therefore uses a first clearance
+The bends and the corners are treated in the next two sections, each with the
+room it needs. Along the straight edges, the code uses the clearance
 \[
   \zeta_1 = b_{\max} + m + \varepsilon,
 \]
-with an extra slack $\varepsilon \ge 0$. A larger slack moves the first
-ring away from the boundary, which costs some grass and saves some; the code
-counts each effect as an area left uncut:
+with a slack $\varepsilon \ge 0$, the same all along the ring. A larger slack
+moves the first ring away from the boundary, which costs some grass and saves
+some; the code counts each effect as an area left uncut:
 \begin{description}
   \item[The slack itself.]
     \leavevmode\\
@@ -539,9 +638,12 @@ counts each effect as an area left uncut:
     leaving the lawn (Section~\ref{sec:corners} shows how corners are
     driven), the ring is cut there, and a patch around the corner is left
     uncut; the code counts \SI{4}{\metre\squared} per break. A piece of the
-    ring whose outline still leaves the lawn also counts as a break; this
-    happens at $\varepsilon = 0$, where the side of the mower runs exactly
-    at the margin and grazes it. Let $F$ be the number of breaks.
+    ring along which the outline of the mower still comes closer than $m$ to
+    the boundary also counts as one break, but the piece is kept as it is. This
+    can happen at $\varepsilon = 0$, where the side of the mower runs exactly at
+    the margin and nothing is left for the errors: the raster of the collision
+    test, and the arcs that only follow the ring approximately. Let $F$ be the
+    number of breaks.
   \item[Trimming.]
     \leavevmode\\
     A ring that is cut becomes open pieces, whose ends are shortened until
@@ -554,20 +656,30 @@ The planner tries $\varepsilon = 0, \SI{5}{\centi\metre}, \dots,
 \[
   \varepsilon\,\ell_\partial + 4F + \lambda\,\ell_{\mathrm{trim}} .
 \]
-For the default mower, on the three example lawns, it keeps
-$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
+It stops at the first slack without a break: then $F = 0$ and
+$\ell_{\mathrm{trim}} = 0$, and a larger slack can only make the total larger.
+The total is an estimate of the area lost, not a proof that the mower stays on
+the lawn: a plan with a piece that comes too close is found out by the collision
+count of Chapter~\ref{ch:measuring}. For the default mower, on the three example
+lawns, it keeps $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
 \SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
 L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
-sharp tip, rather than a slack of \SI{0.5}{\metre} all along its
-\SI{\cnum{gardenperimeter}}{\metre} of border and holes. Along a straight
+sharp tip, for a total of \SI{\cnum{hlgardentotal}}{\metre\squared}. The
+garden needs a slack of \SI{\cnum{hlgardenfit}}{\metre} for every corner to
+fit; all along its \SI{\cnum{gardenperimeter}}{\metre} of border and holes,
+this slack would cost \SI{\cnum{hlgardenfittotal}}{\metre\squared}. Along a
+straight
 stretch of the
 boundary, a strip of width $\zeta_1 - w/2$
 (\SI{\cnum{conestrip}}{\metre} here) is out
 of reach of the blades: on a real lawn, the job of a string trimmer
 (Figure~\ref{fig:clearance}). Along a curved stretch of the boundary the strip
-is wider,
-because the arcs that follow the curve are pushed away from it (next
-section).
+is wider. Where the ring turns left, the arcs that follow the curve are pushed
+away from the boundary (next section). Where the ring turns right, round a
+convex hole for instance, the centre $C$ of the arc is on the side of the
+boundary, and the deck, ahead of the rear axle, is farther from $C$ than the
+axle: the blade centre nearest to the boundary, $(d, y_2)$ with $y_2 = -(w/2 -
+r)$, is at $\sqrt{d^2 + (R + y_2)^2} > R + y_2$ from $C$.
 
 \begin{figure}[H]
   \centering
@@ -627,13 +739,13 @@ section).
 A curved border is the boundary of a polygon with many vertices, each turning
 by a few degrees. The mower cannot follow the sharp angles of that line, but it
 can
-follow circular arcs tangent to its edges.
+follow circular arcs tangent to its edges, if their radius is at least $\Rmin$.
 
 \begin{proposition}[unbreakable]{Fillet}{fillet}
-  At a vertex where the path turns by the angle $\varphi$, an arc of radius
-  $\rho$ tangent to both edges starts and ends at the distance
-  $\tau = \rho\tan(|\varphi|/2)$ from the vertex. So that the arcs of two
-  consecutive vertices cannot overlap, each vertex is allotted half of each
+  At a vertex where the path turns by the angle $\varphi$, $0 < |\varphi| <
+  \pi$, an arc of radius $\rho$ tangent to both edges starts and ends at the
+  distance $\tau = \rho\tan(|\varphi|/2)$ from the vertex. So that the arcs of
+  two consecutive vertices cannot overlap, each vertex is allotted half of each
   adjacent edge: $\tau$ may not exceed half of either adjacent edge, and the
   largest radius allowed is
   \[
@@ -750,8 +862,11 @@ follow circular arcs tangent to its edges.
 \end{proof}
 
 The planner gives each vertex of the offset polygon the radius
-$\rho_{\max}$: on a finely sampled curve, consecutive arcs then meet and
-reproduce the curve. A vertex is a \emph{bend}, followed by its arc, if it
+$\rho_{\max}$. On a curve sampled finely and evenly, the edges have nearly the
+same length $\ell$, each arc starts and ends near the middles of its two edges,
+and consecutive arcs nearly meet: together they follow the curve closely. (With
+uneven edges, the shorter edge at each vertex makes $\rho_{\max}$ smaller than
+the radius of the curve.) A vertex is a \emph{bend}, followed by its arc, if it
 turns by at most $20°$ and $\rho_{\max} \ge \Rmin$; otherwise it is a
 \emph{corner}.
 
@@ -771,27 +886,31 @@ by
   \max\bigl(0,\; e(\rho_{\max}) + \SI{5}{\centi\metre} - (k - 1)\lambda\bigr).
 \]
 A bend that turns right needs no more room than a straight line. There the
-boundary is on the side of the centre $C$, and a point $(a, -b_{\max})$ of the
-right side of the mower is at the distance $\sqrt{a^2 + (\rho_{\max} -
-b_{\max})^2} \ge \rho_{\max} - b_{\max}$ from $C$: the mower comes the closest
-to
-the boundary on the line of the rear axle, at $b_{\max}$ from $P$, as when it
-drives straight.
+boundary is on the side of the centre, $C = (0, -\rho_{\max})$ in the mower
+frame. A point $(a, b)$ of the mower has $b \ge -b_{\max}$, and $\rho_{\max} \ge
+\Rmin$ is larger than $b_{\max}$ for the default mower, so its distance from $C$
+is
+\[
+  \sqrt{a^2 + (\rho_{\max} + b)^2} \ge \rho_{\max} + b \ge \rho_{\max} -
+  b_{\max} .
+\]
+No point of the mower comes nearer to $C$ than the circle of radius
+$\rho_{\max} - b_{\max}$, which is at $b_{\max}$ from the path of $P$: the
+clearance $\zeta_1$ is enough, as on a straight line.
 
 The planner makes up for this shortfall. It moves every vertex of the ring
 inwards by the largest shortfall within \SI{1.5}{\metre} of it along the ring,
 so that the pushed
 ring stays smooth; vertices near a left bend therefore move too, whatever
 their kind. Moving the vertices changes the edges, hence $\rho_{\max}$ and the
-swing-out, so the planner does this twice: the second time, each vertex
-is moved only by what it still lacks, counting the clearance it gained the
-first time.
+swing-out, so the planner does this twice: the second time, the shortfalls
+count the clearance that the vertices gained the first time.
 
 \section{Corners}
 \label{sec:corners}
 
 At a corner, the planner tries two manoeuvres, in this order, and keeps the
-first that fits.
+first that fits. If none does, it cuts the ring.
 
 \paragraph{Shift and turn.}
 Move inwards by a distance $\Delta y$ with an S-curve, turn with an arc of
@@ -856,27 +975,47 @@ $\alpha$, moves the mower sideways without changing its heading:
 The search tries $\Delta y$ from $0$ to \SI{1.5}{\metre} by steps of
 \SI{0.1}{\metre}, then $\rho \in \{\Rmin, \Rmin + 0.5, \Rmin + 1, \Rmin +
 2\}$ and $R_s \in \{2\Rmin, 4\Rmin, 8\Rmin\}$ (a wider S-curve swings out
-less), and keeps the first combination whose path keeps the whole mower on
-the lawn and fits in the edges around the corner.
+less, by Proposition~\ref{prop:swingradius}), and keeps the first combination
+whose path keeps the whole mower on the lawn and fits in the edges around the
+corner. For $\Delta y = 0$ there is no S-curve, and the manoeuvre is a plain arc
+of radius $\rho$ tangent to the edges.
+
+The shift back needs some slack, whether the corner turns left or right. The
+last arc of the manoeuvre turns left by $\alpha$, with the radius $R_s$, and
+ends on the ring, with the boundary on the right of the mower. Suppose that the
+boundary is straight there. By Proposition~\ref{prop:swingwhen}, with $R =
+R_s$, the front right corner of the body then sticks out beyond the line of the
+right side by $\rho_f - (R_s + b_{\max})$ if $\alpha \ge \psi^*$, and by
+$\rho_f\cos(\psi^* - \alpha) - (R_s + b_{\max})$ otherwise. For the default
+mower, the least of these values over the shifts $\Delta y > 0$ and the radii
+$R_s$ of the search is \SI{\cnum{shiftleast}}{\metre} (for $\Delta y =
+\SI{0.1}{\metre}$, $R_s = 8\Rmin$). On the first ring only the slack
+$\varepsilon$ is free on that side, and \SI{\cnum{hlgardenslack}}{\metre} is
+kept on the three example lawns; therefore no turn with a shift $\Delta y > 0$
+fits there along straight edges. On these lawns, the corners that are not cut
+are all plain arcs or manoeuvres with reverse. With a slack of
+\SI{0.1}{\metre}, more than $e(8\Rmin) = \SI{\cnum{sweeight}}{\metre}$, the
+shift back fits.
 
 \paragraph{Manoeuvre with reverse.}
 If no shifted turn fits, the planner stops at a distance $g_b$ before the
 corner on the incoming edge and joins the outgoing edge at $g_b$ after it
-with the fastest Reeds--Shepp path that stays on the lawn
-(Chapter~\ref{ch:paths}); $g_b$ grows from $0$ by steps of
-\SI{0.2}{\metre} (Figure~\ref{fig:corner}).
+with the fastest candidate Reeds--Shepp path that stays on the lawn
+(Chapter~\ref{ch:paths}), in general with a reverse leg; $g_b$ grows from $0$ by
+steps of \SI{0.2}{\metre} (Figure~\ref{fig:corner}).
 
 \paragraph{No manoeuvre.}
 At a sharp tip of the border (the left tip of the garden,
 Figure~\ref{fig:headlands}), or where the offset region pinches
 (Figure~\ref{fig:offsets}, middle), the ring can have a near-hairpin corner
-that nothing can follow. The ring is then cut there: it stops
+for which neither manoeuvre fits. The ring is then cut there: it stops
 \SI{1}{\metre} before and after the corner (less if the edges are
-shorter), becomes an open path, which the mower drives in whichever
-direction is easier to reach, and is trimmed at both ends to its longest
+shorter), becomes an open path, which the mower drives in the direction whose
+start it reaches faster, and is trimmed at both ends to its longest
 stretch where the mower's outline stays on the lawn. Two corners closer
 than \SI{2}{\metre} are first merged into one, at the meeting point of the
-edges before and after them, since no manoeuvre fits between them; this is
+edges before and after them, since there is little room for a manoeuvre between
+them; this is
 not done when those edges are parallel, or when the meeting point is more
 than \SI{4}{\metre} from either corner.
 
@@ -901,10 +1040,11 @@ than \SI{4}{\metre} from either corner.
 The main passes end where the mower must turn. A turn into the next pass
 sticks out by $a_{\mathrm{turn}}$ beyond the rear axle at the end of the pass
 (\SI{\cnum{aturntwo}}{\metre} for the fastest three-point turn of
-Section~\ref{sec:nextpass}, including the front of the mower and the
-shift of $2d$ between the ends of two passes explained in
-Section~\ref{sec:shift}), so a pass
-must end with its rear axle at $a_{\mathrm{turn}} + m$ from the boundary.
+Section~\ref{sec:nextpass}, with the shift of $2d$ between the ends of two
+passes explained in Section~\ref{sec:shift}). This is the reach of the whole
+outline of the mower: in this turn, a rear corner of the body goes the farthest,
+at the end of the reverse leg. So a pass must end with its rear axle at least
+$a_{\mathrm{turn}} + m$ from the boundary.
 Its blades cut up to $d + r$ ahead of the rear axle (on the axes of the two
 blades), so the strip between the front of the blades and the boundary, of
 depth $a_{\mathrm{turn}} + m - (d + r)$, is not cut by the main passes: the
@@ -935,13 +1075,14 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 \end{proposition}
 
 \begin{proof}
-  \emph{The inequality.} The headland passes cut bands side by side. The
-  $k$-th pass runs at the clearance $\zeta_1 + (k - 1)\lambda$ and cuts $w/2$
-  on each side, so it cuts up to $\zeta_1 + (k - 1)\lambda + w/2$ from the
-  boundary. The innermost of the $n$ passes ($k = n$) reaches $\zeta_1 + (n -
-  1)\lambda + w/2$. The main passes stop cutting at $a_{\mathrm{turn}} + m -
-  (d + r)$ from the boundary. The two cuts meet if the first number is at
-  least the second, which is the inequality.
+  \emph{The inequality.} Two neighbouring headland passes are $\lambda = w - o
+  \le w$ apart, so there is no gap between their bands. The $k$-th pass runs at
+  the clearance $\zeta_1 + (k - 1)\lambda$ and cuts $w/2$ on each side, so it
+  cuts up to $\zeta_1 + (k - 1)\lambda + w/2$ from the boundary. The innermost
+  of the $n$ passes ($k = n$) reaches $\zeta_1 + (n - 1)\lambda + w/2$. The main
+  passes stop cutting at $a_{\mathrm{turn}} + m - (d + r)$ from the boundary.
+  The two cuts meet if the first number is at least the second, which is the
+  inequality.
 
   \emph{The smallest $n$.} Let $\Delta_h = a_{\mathrm{turn}} + m - (d + r) -
   \zeta_1 - w/2$. The inequality reads $(n - 1)\lambda \ge \Delta_h$, that is,
@@ -958,7 +1099,11 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 Chapter~\ref{ch:swaths} places the main passes in an interior that
 overlaps the cut of the last ring by $o$, so the condition it needs is
 stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
-- (d + r)$. Section~\ref{sec:swaths} checks it for the default mower.
+- (d + r)$. The code counts the passes with the weaker condition of
+Proposition~\ref{prop:headlandcount}; Section~\ref{sec:swaths} checks the
+stronger one for the default mower. Where the stronger condition fails, the
+turns can lack up to $o$ of room, and the planner shortens the passes
+(Section~\ref{sec:noturn}).
 
 \begin{figure}[H]
   \centering
@@ -1010,17 +1155,17 @@ stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
 \end{example}
 
 Where the boundary is oblique, the turn needs more room, and
-Chapter~\ref{ch:swaths} shortens
-the passes until every turn is collision-free.
+Chapter~\ref{ch:swaths} shortens the passes, or looks for another path, until
+the turn is collision-free.
 
 \section{Joining the passes}
 \label{sec:joining}
 
 The planner drives the rings one after the other, outermost first. From the
 end of one ring it tries several entry points on the next (closest first),
-and keeps the fastest Reeds--Shepp connection that stays on the lawn, with
-the blades off. Where obstacles block every direct connection, it searches
-a path around them (Hybrid A*, Section~\ref{sec:hybrid};
+and keeps the fastest of the Reeds--Shepp connections found that stay on the
+lawn, with the blades off. Where obstacles block every direct connection, it
+searches a path around them (Hybrid A*, Section~\ref{sec:hybrid};
 Figure~\ref{fig:headlands}).
 
 \begin{figure}[H]

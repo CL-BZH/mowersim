@@ -1,10 +1,11 @@
 % Essentials of Chapter 6: Headlands
 \esschapter{ch:headlands}{Headlands}{The headland is mowed by rings that
-follow the boundary at increasing clearances. The first clearance must
-leave room for the swing-out of the mower's front corner in turns;
-curved borders are followed with fillets, sharp corners with an S-curve
-and a turn or a manoeuvre with reverse; and enough rings are driven for
-the turns at the ends of the main passes to stay on the lawn.}
+follow the boundary at increasing clearances. The first clearance is the
+half-width of the mower plus a margin and a slack; the bends to the left are
+pushed inwards, to leave room for the swing-out of the mower's front corner;
+curved borders are followed with fillets, sharp corners with an S-curve and a
+turn or a manoeuvre with reverse; and enough rings are driven for the turns at
+the ends of the main passes to stay on the lawn.}
 
 \esssection{Offsets and clearances}
 
@@ -17,11 +18,14 @@ the border, or in a hole):
   \zeta\}.
 \]
 In mathematical morphology, it is the \emph{erosion} of $\Omega$ by the
-disc of radius $\zeta$.
+open disc of radius $\zeta$. For $\zeta>0$ it is the set of the centres of the
+open discs of radius $\zeta$ that fit in $\Omega$ (course,
+Proposition~\bk{prop:offsetdisc}).
 \end{essdef}
 
 \begin{essdef}[3]{Headland rings}{fig:clearance}
-The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$, with
+The $k$-th headland pass follows the boundary of $\Omega_{\zeta_k}$ (with sharp
+corners instead of the arcs around the reflex corners), with
 $\zeta_k=\zeta_1+(k-1)\lambda$, where $\lambda=w-o$ is the spacing between
 passes, the cutting width $w$ less a small overlap $o$
 ($\lambda=\SI{\cnum{lambda}}{\metre}$ for the default mower). Each ring is
@@ -32,10 +36,9 @@ margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
 by the planner in steps of \SI{5}{\centi\metre}, minimising
 $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
 the length of the boundary, $F$ the breaks: corners without a collision-free
-path, or pieces of a
-ring whose outline leaves the lawn,
-counted \SI{4}{\metre\squared} each, $\ell_{\mathrm{trim}}$ the length
-trimmed off the rings). On the example lawns
+path, or pieces of a ring along which the mower comes closer than $m$ to the
+boundary, which are kept, counted \SI{4}{\metre\squared} each,
+$\ell_{\mathrm{trim}}$ the length trimmed off the rings). On the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
 $\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
 $\zeta_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
@@ -44,11 +47,12 @@ blades.
 
 \essfig[0.85\linewidth]{figures/offsets}{The garden offset by
 \SI{0.6}{\metre}, \SI{1.8}{\metre} and \SI{3}{\metre} (blue: the boundary
-of $\Omega_\zeta$): at \SI{1.8}{\metre} the flower bed's ring has merged with
-the border's; at \SI{3}{\metre} the region is about to split in two
-(course, Figure~\bk{fig:offsets}).}
+of $\Omega_\zeta$, with sharp corners): at \SI{1.8}{\metre} the flower bed's
+ring has merged with the border's; at \SI{3}{\metre} the region is about to
+split in two (course, Figure~\bk{fig:offsets}).}
 
 \begin{essthm}[3]{Swing-out}{prop:swingwhen}
+Let the mower be as wide on its right as on its left.
 On a left arc of radius $R$, every point $(a,b)$ of the mower (mower
 frame) stays at the distance $\sqrt{a^2+(R-b)^2}$ from the centre of
 rotation $C=(0,R)$. The right side of the mower, at $b=-b_{\max}$ when
@@ -62,11 +66,12 @@ $\psi^*=\arctan\bigl(a_f/(R+b_f)\bigr)$. On an arc that ends with the
 mower parallel to a line on its right, its right side on that line, the
 point is $\rho_f\cos(u-\psi^*)-(R+b_{\max})$ beyond the line when the
 heading still has $u$ to turn: farthest, by $\rho_f-(R+b_{\max})$, at
-$u=\psi^*$ (course, Definition~\bk{def:swingout} and
-Proposition~\bk{prop:swingwhen}).
-\esswords{a car's front corner swings out in a turn: following a fence
-round a bend, or steering back parallel to a wall, needs more clearance
-than driving straight along it.}
+$u=\psi^*$, if the arc turns by at least $\psi^*$. On wider arcs $e(R)$ is
+smaller, and it tends to $0$ when $R\to\infty$ (course,
+Definition~\bk{def:swingout}, Propositions~\bk{prop:swingwhen}
+and~\bk{prop:swingradius}). \esswords{a car's front corner swings out in a turn:
+driving with a fence on the right round a bend to the left, or steering back
+parallel to a wall, needs more clearance than driving straight along it.}
 \end{essthm}
 
 \begin{essex}[2]{Swing-out of the default mower}{ex:swingnum}
@@ -84,7 +89,8 @@ of its right side (course, Figure~\bk{fig:swing}).}
 \esssection{Bends and corners}
 
 \begin{essthm}[2]{Fillet}{prop:fillet}
-At a vertex where the path turns by the angle $\varphi$, an arc of
+At a vertex where the path turns by the angle $\varphi$, $0<|\varphi|<\pi$, an
+arc of
 radius $\rho$ tangent to both edges starts and ends at the distance
 $\tau=\rho\tan(|\varphi|/2)$ from the vertex. Allotting to each vertex half
 of each adjacent edge, so that the arcs of consecutive vertices cannot
@@ -145,11 +151,14 @@ changing its heading.}
         the two shifted edges, and shift back. Try $\Delta y$ from $0$
         upwards, then a few radii $\rho$ and $R_s$ (a wider S-curve swings
         out less); keep the first path that keeps the whole mower on the
-        lawn.
+        lawn. The last arc of the shift back swings out by
+        \SI{\cnum{shiftleast}}{\metre} or more for the default mower: with the
+        slack of \SI{\cnum{hlgardenslack}}{\metre}, on the first ring
+        and along straight edges, only $\Delta y=0$, a plain arc, can fit.
   \item Otherwise, a \emph{manoeuvre with reverse}: stop a distance $g_b$
         before the corner and join the outgoing edge $g_b$ after it with
-        the fastest Reeds--Shepp path that stays on the lawn, increasing
-        $g_b$ until one fits.
+        the fastest candidate Reeds--Shepp path that stays on the lawn,
+        increasing $g_b$ until one fits.
   \item Otherwise, cut the ring there and leave the patch uncut.
 \end{steps}
 \end{essmethod}
@@ -167,7 +176,7 @@ Let the border be straight and perpendicular to the main passes; let
 $\zeta_1$ be the clearance of the first ring, $\lambda=w-o$ the spacing of
 the rings, $m$ the safety margin, $d$ the distance from the rear axle to
 the blade centres and $r$ the blade radius. A main pass must end with its
-rear axle at $a_{\mathrm{turn}}+m$ from the border, where
+rear axle at least $a_{\mathrm{turn}}+m$ from the border, where
 $a_{\mathrm{turn}}$ is how far the turn at its end reaches beyond the
 rear axle; its blades cut up to $d+r$ ahead of the axle. The $k$-th ring
 cuts up to $\zeta_1+(k-1)\lambda+w/2$ from the border. The rings reach the
@@ -195,19 +204,21 @@ $n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
 \essfig[0.62\linewidth]{figures/headlands}{Two headland passes on the
 three example lawns: path of the rear axle (blue forward, red
 reverse, grey blades off) and grass cut. The rings are joined outermost
-first, by the fastest collision-free Reeds--Shepp connection with the
+first, by the fastest collision-free Reeds--Shepp connection found, with the
 blades off (Hybrid A* otherwise); they cut \cnum{hlrectanglecut}\%,
 \cnum{hll_shapecut}\% and \cnum{hlgardencut}\% of the three lawns (course,
 Figure~\bk{fig:headlands}).}
 
 \begin{esspitfall}
 \begin{tight}
-  \item The outermost ring cannot run at $b_{\max}+m$ from the border:
-        the swing-out of the front corner in bends and while steering back
-        parallel to the border needs more.
+  \item The outermost ring cannot run at $b_{\max}+m$ from the border
+        everywhere: this is enough along a straight edge, but the swing-out of
+        the front corner needs more in the bends to the left, and at the end of
+        a turn that brings the mower back parallel to the border.
   \item A larger slack $\varepsilon$ is not free: it leaves a strip of
         about $\varepsilon$ times the boundary length uncut.
   \item The number of rings depends on the turn used at the ends of the
-        main passes: forward turns reach farther and need more rings.
+        main passes: for the default mower,
+        forward turns reach farther and need more rings.
 \end{tight}
 \end{esspitfall}

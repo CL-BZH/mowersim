@@ -354,7 +354,7 @@ length added is exactly that of one ramp, $\ell_c$.
   \ell_c]$, for the ramp, where $s$ is the distance driven. Its curvature is
   $\mu s$, so its heading is
   \[
-    \theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \frac{\mu s^2}{2} .
+    \theta_{\mathrm r}(s) = \int_0^s \mu u\,du = \frac{\mu s^2}{2} .
   \]
   At its end $(x_c, y_c)$, the curvature is $\mu\ell_c = \kmax$ and the
   heading is $\mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
@@ -578,8 +578,8 @@ ends again at the anchor. Here is the smallest case.
   (computed with the unrounded values). Both are
   \SI{\cnum{adcm}}{\centi\metre} too large.
 
-  \emph{One step of the adjustment.} If $\ell_1$ becomes $h$ metres longer, all
-  that follows moves by $h$ along $x$; if $\ell_3$ does, the end moves by $h$
+  \emph{One step of the adjustment.} If $\ell_1$ becomes $u$ metres longer, all
+  that follows moves by $u$ along $x$; if $\ell_3$ does, the end moves by $u$
   along $y$. We want $-\SI{\cnum{aderr}}{\metre}$ in $x$ and in $y$, and nothing
   in the heading. So $\ell_1 = \ell_3 = 2 - \cnum{aderr} =
   \SI{\cnum{adnew}}{\metre}$, with the same arc, is a solution.
@@ -837,9 +837,9 @@ without ramps.
   \label{fig:smoothturns}
 \end{figure}
 
-The turns with ramps need more room: their reach $a_{\mathrm{turn}}$ is
-larger, and so may be the number of headland passes of
-Proposition~\ref{prop:headlandcount}.
+The turns with ramps need more room (Figure~\ref{fig:smoothturns}, right): their
+reach $a_{\mathrm{turn}}$ is larger, and so may be the number of headland passes
+of Proposition~\ref{prop:headlandcount}.
 
 \begin{example}[unbreakable]{Headland passes with ramps}{rampheadland}
   For the default mower, $a_{\mathrm{turn}} = \SI{\cnum{smahead3p}}{\metre}$

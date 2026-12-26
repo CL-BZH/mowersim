@@ -112,9 +112,9 @@ have costs $\ge0$. It keeps a list of nodes that wait, each with the cost $T_0$
 of the best path found to it, and expands the node with the smallest $T_0+H$,
 where the \emph{heuristic} $H$ estimates the cost that remains; it stops when it
 takes the goal out of the list. If the graph is finite, the goal can be reached,
-and $0\le H\le H^*+\varepsilon$, with $H^*$ the least cost that remains, the
-path found costs at most $\varepsilon$ more than a best one. If $H$ never
-overestimates ($\varepsilon=0$), the path is a best one (Hart, Nilsson and
+and $0\le H\le H^*+\varepsilon_H$, with $H^*$ the least cost that remains, the
+path found costs at most $\varepsilon_H$ more than a best one. If $H$ never
+overestimates ($\varepsilon_H=0$), the path is a best one (Hart, Nilsson and
 Raphael, 1968).
 \esswords{with $H=0$, A* is Dijkstra's algorithm, which spreads in all
 directions; a good $H$ leads the search to the goal. An $H$ that is too large

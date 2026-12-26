@@ -8,8 +8,8 @@ holes and without leaving the lawn. This chapter answers both, and puts
 together the complete planner, whose results end the chapter.
 
 The proofs of Propositions~\ref{prop:heldkarp}, \ref{prop:astar}
-and~\ref{prop:griddistance} can be skipped at a first reading: the later
-chapters use the plans of this chapter, not these results.
+and~\ref{prop:griddistance} can be skipped at a first reading: the rest of the
+book uses only the statements and the plans.
 
 \section{Four ways to mow a cell}
 
@@ -667,12 +667,12 @@ is always so, and an estimate that is never too large loses nothing:
 
 \begin{proposition}{What A* guarantees}{astar}
   Let a graph have finitely many nodes, and a path from the start to the goal.
-  Let $\varepsilon \ge 0$ be such that, at every node from which the goal can be
-  reached, $0 \le H \le H^* + \varepsilon$, where $H^*$ is the least cost from
-  this node to the goal. Then A* finds a path to the goal that costs at most
-  $\varepsilon$ more than a path of least cost. In particular, if $H$ never
-  overestimates the cost that remains ($\varepsilon = 0$), the path found has
-  the least cost (Hart, Nilsson and Raphael~\cite{hart1968formal}).
+  Let $\varepsilon_H \ge 0$ be such that, at every node from which the goal can
+  be reached, $0 \le H \le H^* + \varepsilon_H$, where $H^*$ is the least cost
+  from this node to the goal. Then A* finds a path to the goal that costs at
+  most $\varepsilon_H$ more than a path of least cost. In particular, if $H$
+  never overestimates the cost that remains ($\varepsilon_H = 0$), the path
+  found has the least cost (Hart, Nilsson and Raphael~\cite{hart1968formal}).
 \end{proposition}
 
 \begin{proof}
@@ -697,8 +697,8 @@ is always so, and an estimate that is never too large loses nothing:
   Hence $p_{i+1}$ waits in the list, with $T_0 \le c_{i+1}$, and its sum
   satisfies
   \[
-    T_0 + H(p_{i+1}) \le c_{i+1} + H^*(p_{i+1}) + \varepsilon
-    \le c_{i+1} + (C^* - c_{i+1}) + \varepsilon = C^* + \varepsilon .
+    T_0 + H(p_{i+1}) \le c_{i+1} + H^*(p_{i+1}) + \varepsilon_H
+    \le c_{i+1} + (C^* - c_{i+1}) + \varepsilon_H = C^* + \varepsilon_H .
   \]
 
   \emph{Step 2: the search takes the goal out.} By Step~1 the list is never
@@ -713,9 +713,9 @@ is always so, and an estimate that is never too large loses nothing:
   \emph{Step 3: the cost of the path found.} Let $C$ be the number $T_0$ of the
   goal when it is taken out. Its sum is $C + H(p_m) \ge C$, and it was the
   smallest of the list. By Step~1, some node was waiting with a sum of at most
-  $C^* + \varepsilon$. Therefore $C \le C + H(p_m) \le C^* + \varepsilon$. The
-  path read back from the goal costs at most $C$, since the numbers of its nodes
-  can only have decreased in the meantime.
+  $C^* + \varepsilon_H$. Therefore $C \le C + H(p_m) \le C^* + \varepsilon_H$.
+  The path read back from the goal costs at most $C$, since the numbers of its
+  nodes can only have decreased in the meantime.
 \end{proof}
 
 \paragraph{Hybrid A*.} A path on the grid turns on the spot, so the mower
@@ -1267,7 +1267,7 @@ curved border makes the headland rings arcs, these take
   minimised is the true time of the plan after the headland. On these lawns the
   best order of the cells gains about half a minute at most against the
   greedy order of this chapter: most of the time is lost in turns, curves and
-  stops, which the next chapters examine.
+  stops.
 \end{inwords}
 
 \begin{incode}

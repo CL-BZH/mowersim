@@ -827,8 +827,17 @@ def fig_cell_plans():
             put(k + "time", res.time / 60)
             put(k + "coll", res.collisions, "{:d}")
     for pattern in ("adjacent", "skip"):            # against one cell (chapter 7)
-        one = _plan("l_shape", pattern)[3].time / 60
-        put(f"cpsaving{pattern}", one - _cell_plan("l_shape", pattern)[3].time / 60)
+        one, two = (round(p("l_shape", pattern)[3].time / 60, 2) for p in (_plan, _cell_plan))
+        put(f"cpsaving{pattern}", one - two)        # of the times the text shows
+    # the grass left between the flower bed and the border, where the third rings do not
+    # fit, in the plan with jumps: its area and its largest width
+    _, traj, info, res = _cell_plan("garden", "skip")
+    r = res.raster
+    ny, nx = r.shape
+    x, y = (o + (np.arange(n) + 0.5) * r.res for o, n in ((r.x0, nx), (r.y0, ny)))
+    left = r.mask & (res.passes == 0) & ((x > 17) & (x < 25)) & ((y > 2.5) & (y < 5))[:, None]
+    put("cpneckarea", left.sum() * r.res ** 2, "{:.1f}")
+    put("cpneckwidth", left.sum(axis=0).max() * r.res, "{:.1f}")
     rows = (("l_shape", "skip"), ("garden", "adjacent"))
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.6), gridspec_kw={"height_ratios": [20, 21]})
     for row, (name, pattern) in enumerate(rows):

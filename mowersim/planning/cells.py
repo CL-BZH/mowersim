@@ -12,7 +12,9 @@ decomposition (Choset, 2000) cuts any polygon with holes into monotone cells:
    the other across the line between them.
 
 The cuts that survive step 3 are the ones through the *critical* vertices,
-where the number of segments on a line changes (course, chapter 8).
+where a segment on a line splits into two or two segments join into one, and,
+with the rule on the ends of the passes (``max_jump`` of ``decompose``), the
+ones along long edges parallel to theta (course, chapter 8).
 """
 from __future__ import annotations
 
@@ -84,8 +86,8 @@ def decompose(region, theta: float, min_area: float = 0.0,
     direction theta. Two pieces are not merged either where the ends of the
     passes would jump by more than ``max_jump`` from one side of the line to
     the other (None: merge whenever one to one). Cells smaller than
-    ``min_area`` are merged into the neighbour they share the longest boundary
-    with, if the union stays monotone."""
+    ``min_area`` are merged into the neighbour with the longest shared boundary
+    for which the union is one polygon and stays monotone (see is_monotone)."""
     strips = slices(region, theta)
     cells: list = []                      # merged pieces (rotated frame)
     last: list = []                       # the last piece added to each cell
@@ -126,7 +128,8 @@ def decompose(region, theta: float, min_area: float = 0.0,
 
 
 def is_monotone(poly, theta: float, step: float = 0.2) -> bool:
-    """Every line parallel to theta, ``step`` apart, meets the polygon at most once."""
+    """Every line parallel to theta, ``step`` apart, meets the polygon at most once.
+    A strip lower than ``step`` in which the lines meet it twice can escape the test."""
     g = _rotate(poly, theta)
     x0, y0, x1, y1 = g.bounds
     for y in np.arange(y0 + step / 2, y1, step):
@@ -168,7 +171,8 @@ def best_cell_direction(poly, mower: Mower, overlap: float = 0.05,
                         pattern: str = "adjacent", sweep: float | None = None) -> float:
     """Among the candidate directions in which the cell is monotone, the one with
     the smallest estimated time (chapter 7). If there is none, the direction of the
-    sweep that made the cell (in which it is monotone by construction)."""
+    sweep that made the cell (in which it is monotone, up to the test of is_monotone
+    if a small cell was merged into it)."""
     s = mower.cutting_width - overlap
     j = 1 if pattern == "adjacent" else min_forward_jump(mower, s)
     turn = turn_time(mower, j * s)
@@ -219,8 +223,9 @@ def plan_cells(lawn, mower: Mower, pattern: str = "adjacent", overlap: float = 0
                margin: float = 0.05, headland_passes: int | None = None,
                own_directions: bool = True):
     """Headland, decomposition of the interior, then the cells one after the other,
-    each time the cell whose first pass is closest (a greedy order; chapter 9
-    does better). Returns (trajectory, info)."""
+    each time the cell whose first or last swath (by lateral position) has an end
+    closest to the mower (a greedy order; chapter 9 chooses the order by an exact
+    method). Returns (trajectory, info)."""
     from .common import Checker
     from .headland import headland_passes_needed, link_rings, plan_headland
     from .swaths import plan_passes, turn_ahead

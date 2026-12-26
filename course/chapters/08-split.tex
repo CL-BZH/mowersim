@@ -3,8 +3,9 @@
 
 The passes of Chapter~\ref{ch:swaths} work best when they all run from one
 side of the region to the other, with their ends lined up. On the L-shape they
-did not: the passes of the upper arm, two thirds of
-them, stopped at the inner corner, and the order
+did not: the passes of the upper arm, 12 of
+\cnum{patl_shapeadjacentpasses} with the lateral order, stopped at the inner
+corner, and the order
 with jumps sent the mower from one arm to the other. Around a hole, some lines
 meet the region in two segments or more, and the turns of that chapter cannot
 join the passes on one side of the hole to those on the other side. This
@@ -383,7 +384,7 @@ two arms.
     \item \emph{Passes in another direction than the sweep.} The next section
       mows each cell in a direction of its own, and merges the smallest cells
       whatever their end jump. In Figure~\ref{fig:gardencells}, right, the
-      lowest passes of the cell $1$ run on below the headland of the flower
+      lowest pass of the cell $1$ runs on below the headland of the flower
       bed; the other ones stop on its left.
   \end{itemize}
   Such cells are still monotone and can be mowed, usually with longer turns.
@@ -433,10 +434,16 @@ them:
     \leavevmode\\
     Among the candidate directions of the cell in which it is monotone, the
     one with the smallest estimated time (the estimate of
-    Figure~\ref{fig:direction}); if there is none, the direction of the
+    Figure~\ref{fig:direction}; with the order with jumps, each turn is
+    counted as a turn over the smallest jump that the mower turns forward,
+    three passes for the default mower); if there is none, the direction of the
     sweep, in which the cell is monotone by Proposition~\ref{prop:merge} (up to
     the test on lines above, if a small cell has been merged into it). The
-    candidate directions are tested on lines \SI{0.2}{\metre} apart too.
+    candidate directions are tested on lines \SI{0.2}{\metre} apart too. A
+    strip lower than this, in which the lines meet the cell twice, can escape
+    the test: in Figure~\ref{fig:gardencells}, right, the horizontal lines
+    that cross the lowest few centimetres of the headland of the tree meet the
+    cell $3$ on both sides of this headland.
   \item[Estimates the time.]
     \leavevmode\\
     The sum of the estimates of the cells, plus \SI{30}{\second} per cell
@@ -444,7 +451,7 @@ them:
 \end{description}
 
 It keeps the decomposition with the smallest estimate. For the default
-mower, on the L-shape, it
+mower, on the L-shape with two headland passes, it
 cuts vertically: the upper arm and the part of the lower arm below it make
 one cell of \SI{\cnum{decvert}}{\metre\squared}, mowed with vertical
 passes, and the rest of the lower arm a cell of
@@ -478,14 +485,14 @@ first or the last pass of its order. Each cell is
 mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
 entry the mower reaches fastest, and the mower drives to the next cell
 with the blades off. This order of the cells is greedy; Chapter~\ref{ch:order}
-chooses the order by an exact method (which, on these
-lawns, saves about half a minute at most).
+chooses the order by an exact method.
 
 A pass may now end on a cut, inside the lawn, rather than on the headland.
 The turn there runs over the neighbouring cell, which is lawn: the
 collision checker accepts it, and the blades, engaged in turns, cut some of
 that cell early (Figure~\ref{fig:cellplans}). The table gives the four
-plans.
+plans, with two headland passes for the lateral order and three for the order
+with jumps.
 
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -521,11 +528,23 @@ Chapter~\ref{ch:swaths}. For the first time the planner has a plan for the
 garden, on all sides of its holes, with no collision, in
 \SI{\cnum{cpgardenadjacenttime}}{\minute} with the
 lateral order (Figure~\ref{fig:cellplans}, bottom) and
-\SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps; the
-\SI{\cnum{cpgardenskipmissed}}{\percent} missed are the strip along the
-boundary, the patch at its
-sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
-thin gaps where cells meet the headland.
+\SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps. On the garden
+the jumps do not pay with this greedy order of the cells; with the order and
+the ways of mowing the cells of Chapter~\ref{ch:order} they do, in
+\SI{\cnum{fingardentime}}{\minute}, which is
+\SI{\fpeval{round(\cnum{cpgardenskiptime} - \cnum{fingardentime},
+2)}}{\minute} less.
+
+In both plans of the garden, most of the grass missed is in the strip along the
+boundary and in the patch at the sharp tip of the border, where the first ring
+is cut (Section~\ref{sec:corners}); small gaps remain where cells meet the
+headland. The plan with jumps, which misses
+\SI{\cnum{cpgardenskipmissed}}{\percent}, also leaves
+\SI{\cnum{cpneckarea}}{\metre\squared} between the flower bed and the border
+below it. The passage there is narrower than twice the distance from the third
+headland pass to the boundary, so neither this pass nor the interior goes
+through it, and the first two passes along each side leave a band up to
+\SI{\cnum{cpneckwidth}}{\metre} wide between them.
 
 \begin{figure}[H]
   \centering

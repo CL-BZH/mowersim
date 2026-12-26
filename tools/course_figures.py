@@ -2399,15 +2399,6 @@ def _follow_table(name="rectangle"):
                   f"{st[:, 4].astype(int).tolist()}  {m[5]:.2f} min [{st[:, 5].min():.2f}, "
                   f"{st[:, 5].max():.2f}]  clearance {[round(100 * c, 1) for c in st[:, 6]]} cm"
                   f"  (plan {100 * res.coverage:.2f}%)", flush=True)
-    for pos, head in ((0.02, 0.5), (0.05, 1.0), (0.10, 2.0)):   # nine more runs of each
-        clear = [_clearance(lawn, follow(traj, M, Follower(
-            noise_pos=pos, noise_heading_deg=head, seed=seed)).trajectory)
-            for seed in range(3, 12)]
-        k = f"folfb{int(round(100 * pos))}"
-        worst = min(100 * min(clear), float(NUMS[_GROUP[0]][k + "clearv"]))
-        put(k + "clearall", worst, "{:.1f}")
-        put(k + "marginall", 100 * MARGIN - worst, "{:.0f}")
-        print(pos, "clearance of nine more runs", [round(100 * c, 1) for c in clear], flush=True)
     from scipy.stats import norm
     for p in (2, 5):                                # the example of the gaps
         s = float(NUMS[_GROUP[0]][f"folfb{p}rms"])

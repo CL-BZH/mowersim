@@ -1295,9 +1295,10 @@ to \SI{\cnum{followtimemax}}{\minute}.
     \SI{10}{\centi\metre}; negative: across the boundary).
 \end{description}
 
-In all these runs the outline comes closest to the boundary just after a corner
-of the first headland ring, where the errors are the largest. How large the
-margin must be is the subject of Section~\ref{sec:margin}.
+In the runs with errors of at most \SI{5}{\centi\metre}, the outline comes
+closest to the boundary just after a corner of the first headland ring, before
+the controller has reduced the errors made in the corner. How large the margin
+must be is the subject of Section~\ref{sec:margin}.
 
 \paragraph{The gaps between passes.} The coverage hardly changes. With the
 feedback controller and errors of at most \SI{5}{\centi\metre}, it is even a
@@ -1618,8 +1619,8 @@ precision) and slow down or stop.
 \begin{example}[unbreakable]{Where the default margin comes from}{marginsum}
   Take a mower with corrected positioning ($\sigma_p = \SI{2}{\centi\metre}$,
   $\sigma_\theta = 0.5°$), whose tilt is corrected to within $1°$, with an
-  antenna \SI{1.5}{\metre} high. The noise needs \SI{\cnum{mr2ninety}}{\centi\metre} in 95
-  runs of 100 (table above). We suppose \SI{3}{\centi\metre} for the slow drift
+  antenna \SI{1.5}{\metre} high. For the noise, \SI{\cnum{mr2ninety}}{\centi\metre} are
+  enough in 95 runs of 100 (table above). We suppose \SI{3}{\centi\metre} for the slow drift
   and \SI{3}{\centi\metre} for the map; the tilt that is left gives $1.5 \sin 1°
   \approx \SI{\cnum{mgtiltone}}{\centi\metre}$. If all of them push the mower
   towards the boundary at the same time, the margin must be
@@ -1627,7 +1628,11 @@ precision) and slow down or stop.
     \cnum{mr2ninety} + 3 + 3 + \cnum{mgtiltone} = \SI{\fpeval{\cnum{mr2ninety} +
     6 + \cnum{mgtiltone}}}{\centi\metre} .
   \]
-  SENTENCE
+  The default margin of \SI{\cnum{mgcm}}{\centi\metre} is this sum, rounded up.
+  With errors of \SI{5}{\centi\metre} and $1°$ the noise alone needs
+  \SI{\cnum{mr5ninety}}{\centi\metre}, and the same sum gives
+  \SI{\fpeval{round(\cnum{mr5ninety} + 6 + \cnum{mgtiltone}, 0)}}{\centi\metre}:
+  a poorer positioning needs twice the margin.
 \end{example}
 
 \paragraph{What a margin costs.} A larger margin costs grass, not time. The
@@ -1660,7 +1665,15 @@ plans of the three example lawns, made of arcs and lines
   \bottomrule
 \end{tabular}
 \end{center}
-COSTSENTENCE
+On the rectangle and on the L-shape, each \SI{10}{\centi\metre} of margin cost
+about two and a half points of coverage, and the time hardly changes. On the
+garden nearly all the loss comes between a margin of \SI{5}{\centi\metre} and one of
+\SI{15}{\centi\metre}. The reason is the tip on the left, which imposes a slack
+$\varepsilon$ of its own on the whole first ring (Example~\ref{ex:slackrun}):
+\SI{5}{\centi\metre} for $m = \SI{5}{\centi\metre}$, \SI{20}{\centi\metre} for
+$m = \SI{15}{\centi\metre}$ and \SI{10}{\centi\metre} for $m =
+\SI{25}{\centi\metre}$. With the two larger margins the sum $m + \varepsilon$ is
+the same, \SI{35}{\centi\metre}, and so is the strip.
 
 \paragraph{Measuring it on a real mower.} The sizes supposed in
 Example~\ref{ex:marginsum} are only a start. The best way to choose the margin

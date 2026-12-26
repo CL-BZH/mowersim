@@ -56,13 +56,13 @@ time once the passes and the turns are planned. What does the estimate miss?
   The two turns at the vertical side are the standard ones. The second turn
   joins two ends that are not side by side, and this costs less than
   \SI{0.1}{\second}. The fourth one also joins such ends. The same word would
-  take \SI{\cnum{ocfree}}{\second}, but its first arc is longer than that of the
-  standard turn (\SI{\cnum{ocfirst}}{\metre} against
+  take \SI{\cnum{ocfree}}{\second}, but its first arc is longer than that of
+  the standard turn (\SI{\cnum{ocfirst}}{\metre} against
   \SI{\cnum{ocfirstplain}}{\metre}), and the front of the mower would come
-  within \SI{\cnum{ocnear}}{\centi\metre} of the upper border, inside the margin of
-  \SI{\cnum{mgcm}}{\centi\metre} that the planner keeps
-  (Figure~\ref{fig:onecell}, right). The planner has to take another word, which
-  begins and ends in reverse, and to start the last pass
+  within \SI{\cnum{ocnear}}{\centi\metre} of the upper border, inside the
+  margin of \SI{\cnum{mgcm}}{\centi\metre} that the planner keeps
+  (Figure~\ref{fig:onecell}, right). The planner has to take another word,
+  which begins and ends in reverse, and to start the last pass
   \SI{\cnum{ocshort}}{\centi\metre} late (Section~\ref{sec:noturn}). The whole
   cell takes
   \[
@@ -283,31 +283,43 @@ cells are rectangles, and the estimate is nearly exact (at most
 
 \paragraph{The garden.} The cells have curved and oblique sides, and in the
 directions that it picks the estimate is \cnum{srchgardenerrmin} to
-\SI{\cnum{srchgardenerrmax}}{\percent} too low. The largest error is on the cell
-\cnum{srchtipnum}, at the left tip: one of its turns does not fit, as in
+\SI{\cnum{srchgardenerrmax}}{\percent} too low. The largest error is on the
+cell \cnum{srchtipnum}, at the left tip: one of its turns does not fit, as in
 Example~\ref{ex:onecell}, and a slower word takes its place
-(\SI{\cnum{srchtipslow}}{\second}). Yet search
-picks the same directions as the estimate, \cnum{srchgardenestimatedirs} for the
-five cells, and the plan does not change
-(\SI{\cnum{srchgardensearchtime}}{\minute} with the lateral order). In the cell
-\cnum{srchtipnum}, the direction picked takes \SI{\cnum{srchtipplan}}{\second}
-once planned, and the second best \SI{\cnum{srchtipnext}}{\second}: the
-difference between the two is larger than the error of the estimate.
+(\SI{\cnum{srchtipslow}}{\second}). Yet search picks the same directions as the
+estimate, \cnum{srchgardenestimatedirs} for the five cells, and the plan does
+not change (\SI{\cnum{srchgardensearchtime}}{\minute} with the lateral order).
+In the cell \cnum{srchtipnum}, the direction picked takes
+\SI{\cnum{srchtipplan}}{\second} once planned, and the second best
+\SI{\cnum{srchtipnext}}{\second}: the difference between the two is larger than
+the error of the estimate.
 
 \paragraph{The garden with a smaller margin.} Search changes the plan when the
-same garden is planned for a margin of \SI{5}{\centi\metre}
-(\code{margin=0.05} in the code). The headland is then closer to the boundary,
-and the interior is cut into four cells instead of five
-(Figure~\ref{fig:searchplans}). In the directions that it picks, the estimate is
-\cnum{srchgardenfiveerrmin} to \SI{\cnum{srchgardenfiveerrmax}}{\percent} too
-low. Search picks \cnum{srchgardenfivesearchdirs} for the four cells, against
-\cnum{srchgardenfiveestimatedirs}: only the cell \cnum{srchcellnum} changes. Its
-two directions have nearly the same estimate,
-\SI{\cnum{srchcellestold}}{\second}
-for the old one and \SI{\cnum{srchcellestnew}}{\second} for the new one; planned
-alone, the cell takes \SI{\cnum{srchcellold}}{\second} and
-\SI{\cnum{srchcellnew}}{\second}. This gain of
-\SI{\cnum{srchcellgain}}{\second} is all that the search was looking for.
+same garden is planned for a margin of \SI{5}{\centi\metre} (\code{margin=0.05}
+in the code). The headland is then closer to the boundary, and the interior is
+cut into four cells instead of five (Figure~\ref{fig:searchplans}). In the
+directions that it picks, the estimate is \cnum{srchgardenfiveerrmin} to
+\SI{\cnum{srchgardenfiveerrmax}}{\percent} too low. Search picks
+\cnum{srchgardenfivesearchdirs} for the four cells, against
+\cnum{srchgardenfiveestimatedirs}: only the cell \cnum{srchcellnum} changes.
+Its two directions have nearly the same estimate,
+\SI{\cnum{srchcellestold}}{\second} for the old one and
+\SI{\cnum{srchcellestnew}}{\second} for the new one; planned alone, the cell
+takes \SI{\cnum{srchcellold}}{\second} and \SI{\cnum{srchcellnew}}{\second}.
+This gain of \SI{\cnum{srchcellgain}}{\second} is all that the search was
+looking for.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/search_plans}
+  \caption{The transfers to the cells of the garden, planned for a margin of
+    \SI{5}{\centi\metre} (lateral order of the passes), when the directions
+    come from the estimate (left) and from the search (right). In each cell,
+    its number and the direction of its passes; above, the order of the cells.
+    Arrows: the transfers with their times, black when a single word is enough,
+    red for the one that needs Hybrid A*.}
+  \label{fig:searchplans}
+\end{figure}
 
 The whole plan gains much more: it takes
 \SI{\cnum{srchgardenfivesearchtime}}{\minute} instead of
@@ -324,18 +336,6 @@ transfers, in the order in which they are driven, take
     \cnum{stsearch3} + \cnum{stsearch4} =
     \SI{\cnum{srchgardenfivesearchtrans}}{\second} .
 \end{align*}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/search_plans}
-  \caption{The transfers to the cells of the garden, planned for a margin of
-    \SI{5}{\centi\metre} (lateral order of the passes), when the directions
-    come from the estimate (left) and from the search (right). In each cell,
-    its number and the direction of its passes; above, the order in which the
-    cells are mowed. Arrows: the transfers with their times, black when a
-    single word is enough, red for the one that needs Hybrid A*.}
-  \label{fig:searchplans}
-\end{figure}
 
 About half of the first sum is the last transfer, one of those that the planner
 underestimates (Section~\ref{sec:planner}): it had estimated this transfer at
@@ -569,17 +569,16 @@ word, and what could be tried.
 \begin{description}
   \item[Directions and order together.]
     \leavevmode\\
-    The direction of a cell is chosen before the order of the cells, without the
-    transfers, although on the garden with the margin of \SI{5}{\centi\metre}
-    the transfers decided the gain
+    The direction of a cell is chosen before the order of the cells, without
+    the transfers, although on the garden with the margin of
+    \SI{5}{\centi\metre} the transfers decided the gain
     (Section~\ref{sec:search}). The direction could become a part of the way of
     mowing a cell (Definition~\ref{def:way}): on the garden with the default
-    margin, $4 \times
-    \cnum{srchdirssum} = \cnum{srchways}$ ways for the five cells instead of
-    $4 \times 5 = 20$. The recursion of Proposition~\ref{prop:heldkarp} works in
-    the same way, but needs about \cnum{srchwaytransfers} transfer times instead
-    of $4 \times 5 + 16 \times 5 \times 4 = 340$ (the formula of
-    Example~\ref{ex:gardendp} for five cells).
+    margin, $4 \times \cnum{srchdirssum} = \cnum{srchways}$ ways for the five
+    cells instead of $4 \times 5 = 20$. The recursion of
+    Proposition~\ref{prop:heldkarp} works in the same way, but needs about
+    \cnum{srchwaytransfers} transfer times instead of $4 \times 5 + 16 \times 5
+    \times 4 = 340$ (the formula of Example~\ref{ex:gardendp} for five cells).
   \item[Better times for the transfers.]
     \leavevmode\\
     When no single word is free, the time of a transfer is estimated, and in the
@@ -607,13 +606,12 @@ word, and what could be tried.
     (Section~\ref{sec:border}), but the shifted turns need it only near the
     corners (Section~\ref{sec:corners}). On the rectangle, a slack of
     \SI{5}{\centi\metre} leaves about
-    \SI{\cnum{slrectanglestrip5}}{\metre\squared} uncut, besides the strip
-    that would be left without slack. On the garden the sharp tip on the left makes the
-    planner keep a slack of \SI{\fpeval{round(100 * \cnum{hlgardenslack},
+    \SI{\cnum{slrectanglestrip5}}{\metre\squared} uncut, besides the strip that
+    would be left without slack. On the garden the sharp tip on the left makes
+    the planner keep a slack of \SI{\fpeval{round(100 * \cnum{hlgardenslack},
     0)}}{\centi\metre} all along the boundary, which leaves about
-    \SI{\cnum{slgardenstrip20}}{\metre\squared}
-    (Example~\ref{ex:slackrun}). A slack that grows only near the corners could
-    leave less.
+    \SI{\cnum{slgardenstrip20}}{\metre\squared} (Example~\ref{ex:slackrun}). A
+    slack that grows only near the corners could leave less.
   \item[The corners.]
     \leavevmode\\
     The planner aims at covering the lawn and measures the result; it does not

@@ -3993,8 +3993,11 @@ integral gives the area under $p$.
 \section{Least squares}
 \label{sec:mleastsquares}
 
-Section~\ref{sec:learning} predicts the time of a cell by a weighted sum of a
-few features, and chooses the weights that fit a list of examples best. ``Best''
+A large lawn is cut into pieces, called \emph{cells}, that are mowed one after
+the other (Chapter~\ref{ch:split}). Section~\ref{sec:learning} predicts the
+time needed to mow a cell by a weighted sum of a few numbers that describe the
+cell (the \emph{features}, such as the number of passes), and chooses the
+weights that fit a list of examples best. ``Best''
 means that the sum of the squared errors is the smallest, with a small penalty
 on large weights. The next proposition turns this minimisation into a system of
 linear equations.

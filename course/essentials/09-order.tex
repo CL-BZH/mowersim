@@ -57,12 +57,12 @@ cell $j$.}
 \end{essthm}
 
 \begin{essex}[1]{The garden}{ex:gardendp}
-With $n=4$ cells and $k=4$ ways, at most $256$ table entries and $4096$
-steps; the $16$ transfers from the headland, the $192$ between cells and
-the $16$ ways must be timed first. Up to about ten cells the recursion
-takes under a second, and computing the transfer times takes longer;
-beyond, a greedy order improved by local moves, as for the passes, would
-have to replace it.
+With $n=4$ cells and $k=4$ ways, there are $4!\times4^4=6144$ orders, but only
+$128$ entries $T^*(S,i,a)$, computed in $768$ steps; the $16$ transfers from the
+headland, the $192$ between cells and the $16$ ways must be timed first. Up to
+about ten cells the recursion takes under a second, and computing the transfer
+times takes longer; beyond, a greedy order improved by local moves, as for the
+passes, would have to replace it.
 \end{essex}
 
 \esssection{Transfers}
@@ -105,7 +105,27 @@ $|Q_2-Q_1|/\cos(\pi/8)+\sqrt2\,h_{\mathrm g}$.
 diagonal step.}
 \end{essthm}
 
+\begin{essthm}[2]{A* and what it guarantees}{prop:astar}
+A* looks for a path of least cost from a start to a goal in a graph whose steps
+have costs $\ge0$. It keeps a list of nodes that wait, each with the cost $T_0$
+of the best path found to it, and expands the node with the smallest $T_0+H$,
+where the \emph{heuristic} $H$ estimates the cost that remains; it stops when it
+takes the goal out of the list. If the graph is finite, the goal can be reached,
+and $0\le H\le H^*+\varepsilon$, with $H^*$ the least cost that remains, the
+path found costs at most $\varepsilon$ more than a best one. If $H$ never
+overestimates ($\varepsilon=0$), the path is a best one (Hart, Nilsson and
+Raphael, 1968).
+\esswords{with $H=0$, A* is Dijkstra's algorithm, which spreads in all
+directions; a good $H$ leads the search to the goal. An $H$ that is too large
+can hide the good path.}
+\end{essthm}
+
+\essfig[0.4\linewidth]{figures/small_astar}{A* on a small grid with a wall: the
+sums $T_0+H$, and in red the order in which the squares are expanded (course,
+Figure~\bk{fig:smallastar}).}
+
 \begin{essmethod}[2]{Hybrid A* (Dolgov, Thrun, Montemerlo, Diebel)}{sec:hybrid}
+The same search on poses reached by driving:
 \begin{steps}
   \item \emph{Moves}: from a pose, drive \SI{0.6}{\metre} forward or in
         reverse on one of five arcs, of curvature $-\kmax$, $-\kmax/2$,
@@ -116,8 +136,8 @@ diagonal step.}
         best so far in its bin of a
         $\SI{0.3}{\metre}\times\SI{0.3}{\metre}\times5°$ grid over
         $(x,y,\theta)$.
-  \item \emph{A*}: expand the pose with the smallest $g+H$, $g$ the cost
-        so far and $H(q)=\max(\ell_{\mathrm{RS}},\allowbreak
+  \item \emph{Heuristic}: expand the pose with the smallest $T_0+H$, $T_0$ the
+        cost so far and $H(q)=\max(\ell_{\mathrm{RS}},\allowbreak
         \ell_{\mathrm{grid}})/v_{\max}$, where $q_g$ is the goal,
         $\ell_{\mathrm{RS}}$ the length of the shortest Reeds--Shepp path
         from the pose $q$ to $q_g$ ignoring obstacles, $\ell_{\mathrm{grid}}$
@@ -138,9 +158,9 @@ path from the pose $q$ to the pose $q_g$ (ignoring obstacles) and $v_{\max}$
 the highest
 speed, every drivable path from $q$ to $q_g$ takes at least
 $\ell_{\mathrm{RS}}(q,q_g)/v_{\max}$.
-\esswords{obstacles can only make the shortest path longer. A* returns a path
-of least cost in its graph when its heuristic never overestimates (Hart, Nilsson
-and Raphael, 1968). Hybrid A* gives a good path rather than the best one: it
+\esswords{obstacles can only make the shortest path longer.
+Proposition~\bk{prop:astar} compares paths of one graph; for the mower, Hybrid
+A* gives a good path rather than the best one: it
 drives a few arcs only, its bins drop poses, the grid part of $H$ is only
 nearly a lower bound, and it stops at the first direct path.}
 \end{essthm}
@@ -187,6 +207,6 @@ $\eta=\cnum{fingardeneta}$; without any collision.
 \end{tight}
 \end{esspitfall}
 
-\essfig[0.85\linewidth]{figures/final}{The complete planner on the three
+\essfig[0.58\linewidth]{figures/final}{The complete planner on the three
 example lawns: path and order of the cells (left), grass cut and
 efficiency (right) (course, Figure~\bk{fig:final}).}

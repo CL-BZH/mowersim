@@ -7,12 +7,19 @@ order to mow the cells, and how to drive from one to the next, around the
 holes and without leaving the lawn. This chapter answers both, and puts
 together the complete planner, whose results end the chapter.
 
+The proofs of Propositions~\ref{prop:heldkarp}, \ref{prop:astar}
+and~\ref{prop:griddistance} can be skipped at a first reading: the later
+chapters use the plans of this chapter, not these results.
+
 \section{Four ways to mow a cell}
 
-The passes of a cell, in the order of Chapter~\ref{ch:swaths}, can be driven
-from the first to the last or from the last to the first, and the first
-pass can be driven in either direction; every later pass is driven the
-other way from the one before.
+How far is the next cell? This depends on the corner where the mower ends the
+cell before, and on the corner where it begins the next one. So we first list
+what can be chosen inside one cell. The passes of a cell, in the order of
+Chapter~\ref{ch:swaths}, can be driven from the first to the last or from the
+last to the first, and the first pass can be driven in either direction. After
+that nothing is left to choose: every later pass is driven the other way from
+the one before.
 
 \begin{definition}{Way}{way}
   A \emph{way} of mowing a cell is a choice of the direction of its order
@@ -65,7 +72,9 @@ other way from the one before.
 
 The four ways mow the same passes, but their entries and exits differ: the
 entries are the two ends of the first pass of the order and the two ends of
-the last one, and so are the exits. (A cell with a single pass has only two
+the last one, and so are the exits. With an odd number of passes, the last pass
+is driven in the same direction as the first one, and the exit is at the other
+end of the passes. (A cell with a single pass has only two
 different ways, one for each direction of this pass.) On a rectangular
 cell with the same room for the turns at both ends, they also take the same
 time (the same turns, in mirror image). On a
@@ -79,6 +88,82 @@ time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
 next.
 
 \section{The order as a travelling salesman problem}
+\label{sec:cellorder}
+
+Is it enough to go each time to the cell that is done soonest? A case with round
+numbers, the two cells of Figure~\ref{fig:twocells}, shows that it is not.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=0.42cm, y=0.42cm, >=Stealth, font=\small]
+    \filldraw[fill=green!12, draw=green!40!black] (-1,0) rectangle (13,5.6);
+    \filldraw[fill=green!12, draw=green!40!black] (15,0) -- (29,0)
+      -- (29,4.6) -- (15,6.6) -- cycle;
+    \foreach \x/\u/\h in {0/1/5.2, 4/0/5.2, 8/1/5.2, 12/0/5.2,
+        16/1/6.0, 20/0/5.4, 24/1/4.9, 28/0/4.3} {
+      \ifnum\u=1
+        \draw[->, thick, blue!70!black] (\x,0.4) -- (\x,\h);
+      \else
+        \draw[->, thick, blue!70!black] (\x,\h) -- (\x,0.4);
+      \fi
+    }
+    \node at (6,2.6) {cell $1$};
+    \node at (22,2.6) {cell $2$};
+    \foreach \x in {0,16} \fill[green!50!black] (\x,0.2) circle (0.24);
+    \foreach \x in {12,28} \fill[violet] (\x,0.2) circle (0.24);
+    \foreach \x in {0,12,16,28}
+      \node[below, font=\footnotesize] at (\x,-0.1) {$\x$};
+    \fill (10,-2.2) circle (0.2) node[right] {$x = 10$: end of the headland};
+    \draw[->, thick, orange!80!black] (9.7,-2.2) -- (0.9,-2.2)
+      -- (0.05,-1.35);
+    \node[orange!80!black, below] at (5.2,-2.2) {\SI{10}{\second}};
+    \draw[->, thick, orange!80!black] (12.4,0.2) -- (15.6,0.2);
+    \node[orange!80!black, above] at (14,0.2) {\SI{4}{\second}};
+  \end{tikzpicture}
+  \caption{The best order of Example~\ref{ex:twocells}: the cell $1$ from left
+    to right, then the cell $2$ from left to right. Blue: the passes; orange:
+    the transfers; green dots: the entries; violet dots: the exits. The top of
+    the cell $2$ is oblique, which is why its two ways take different times.}
+  \label{fig:twocells}
+\end{figure}
+
+\begin{example}[unbreakable]{Two cells by hand}{twocells}
+  Two cells have vertical passes that begin and end on the same horizontal line
+  (Figure~\ref{fig:twocells}). The cell $1$ goes from $x = 0$ to $x = 12$, the
+  cell $2$ from $x = 16$ to $x = 28$ (in metres), and the mower ends the
+  headland at $x = 10$. We keep two ways for each cell: $\to$ enters at the left
+  end and leaves at the right end, $\leftarrow$ does the reverse. To keep the
+  numbers whole, a transfer takes one second per metre between its two ends. The
+  cell $1$ takes \SI{100}{\second} in both ways, the cell $2$
+  \SI{80}{\second} in the way $\to$ and \SI{75}{\second} in the way
+  $\leftarrow$. All the possible orders:
+  \begin{center}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    order & transfer & first cell & transfer & second cell & total (s) \\
+    \midrule
+    $1{\to}$, $2{\to}$ & $10$ & $100$ & $4$ & $80$ & $\mathbf{194}$ \\
+    $1{\to}$, $2{\leftarrow}$ & $10$ & $100$ & $16$ & $75$ & $201$ \\
+    $1{\leftarrow}$, $2{\to}$ & $2$ & $100$ & $16$ & $80$ & $198$ \\
+    $1{\leftarrow}$, $2{\leftarrow}$ & $2$ & $100$ & $28$ & $75$ & $205$ \\
+    $2{\to}$, $1{\to}$ & $6$ & $80$ & $28$ & $100$ & $214$ \\
+    $2{\to}$, $1{\leftarrow}$ & $6$ & $80$ & $16$ & $100$ & $202$ \\
+    $2{\leftarrow}$, $1{\to}$ & $18$ & $75$ & $16$ & $100$ & $209$ \\
+    $2{\leftarrow}$, $1{\leftarrow}$ & $18$ & $75$ & $4$ & $100$ & $197$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  The first cell that is done soonest is the cell $2$ in the way $\to$, after $6
+  + 80 = \SI{86}{\second}$. But the mower is then at $x = 28$, far from the cell
+  $1$, and the best order that begins so takes \SI{202}{\second}. The best order
+  of all takes \SI{194}{\second}. It even enters the cell $1$ by its farther
+  end, \SI{10}{\metre} away instead of \SI{2}{\metre}, because the mower then
+  leaves this cell next to the cell $2$.
+\end{example}
+
+In general there are $n$ cells with $k$ ways each, and the cost of an order is
+the sum of the same kinds of terms: a transfer from the end of the headland, a
+transfer between two cells that follow one another, and the time of each cell.
 
 \begin{definition}{Order of the cells}{cellorder}
   For $n$ cells with $k$ ways each, an \emph{order} is a sequence of $n$
@@ -100,12 +185,14 @@ next.
   cells.
 \end{definition}
 
-This is a \emph{generalised} travelling salesman problem: every cell is a
-group of $k$ ``cities'' (its ways), and the path must visit one city per
-group; the time of a city is added when it is visited. With a handful of cells,
-and for given values of the times $T_{\mathrm{tr}}$ and $t$,
-it can be solved exactly by dynamic programming over the subsets of cells, the
-method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
+In Example~\ref{ex:twocells}, $n = 2$, $k = 2$, and the last order of the table
+is $(i_1, a_1) = (2, \leftarrow)$, $(i_2, a_2) = (1, \leftarrow)$.
+
+To order the passes of one cell was a travelling salesman problem
+(Section~\ref{sec:passorder}). This one is a \emph{generalised} travelling
+salesman problem: every cell is a group of $k$ ``cities'' (its ways), and the
+path must visit one city per group; the time of a city is added when it is
+visited (Figure~\ref{fig:gtsp}).
 
 \begin{figure}[H]
   \centering
@@ -140,6 +227,21 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
     $q_{\mathrm h}$.}
   \label{fig:gtsp}
 \end{figure}
+
+With a handful of cells, and for given values of the times $T_{\mathrm{tr}}$ and
+$t$, the problem can be solved exactly by dynamic programming over the subsets
+of cells, the method of Held and Karp~\cite{held1962dynamic}. The idea is that
+of the table for the passes (Example~\ref{ex:passtable}): what comes next
+depends on the cells already mowed and on the place where the mower is, not on
+the way it came there. So of all the orders that mow the same cells and end at
+the same place, only the cheapest one has to be kept. Three things are new:
+\begin{itemize}
+  \item the first cell has a cost too, the transfer from the headland;
+  \item the place where the mower is depends on the last cell and on its way, so
+    the table has an entry for each way of the last cell;
+  \item the time to mow the cell that is added counts, because the ways of a
+    cell can take different times.
+\end{itemize}
 
 \begin{proposition}[unbreakable]{Dynamic programming over subsets}{heldkarp}
   For a non-empty set $S$ of cells, let $T^*(S, i, a)$ be the least cost of
@@ -221,12 +323,38 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   $2^n (nk)^2 = 2^n n^2 k^2$ operations, up to a constant factor.
 \end{proof}
 
+\begin{example}[unbreakable]{The table for the two cells}{celltable}
+  For the cells of Example~\ref{ex:twocells}, the sets of one cell give
+  \begin{align*}
+    T^*(\{1\}, 1, \to) &= 10 + 100 = 110, &
+    T^*(\{1\}, 1, \leftarrow) &= 2 + 100 = 102, \\
+    T^*(\{2\}, 2, \to) &= 6 + 80 = 86, &
+    T^*(\{2\}, 2, \leftarrow) &= 18 + 75 = 93.
+  \end{align*}
+  For the set $\{1, 2\}$, the last cell is $2$ after $1$, or $1$ after $2$:
+  \begin{align*}
+    T^*(\{1, 2\}, 2, \to) &= \min[110 + 4,\; 102 + 16] + 80 = 194, \\
+    T^*(\{1, 2\}, 2, \leftarrow) &= \min[110 + 16,\; 102 + 28] + 75 = 201, \\
+    T^*(\{1, 2\}, 1, \to) &= \min[86 + 28,\; 93 + 16] + 100 = 209, \\
+    T^*(\{1, 2\}, 1, \leftarrow) &= \min[86 + 16,\; 93 + 4] + 100 = 197.
+  \end{align*}
+  The least of the last four numbers is $194$, as in the list of all the orders.
+  Its minimum was reached with the entry $110$: the cell $1$ is mowed first, in
+  the way $\to$. This entry is larger than $102$, the one of the other way. Both
+  had to be kept, because the two ways end at different places. With a third
+  cell, the four numbers of the set $\{1, 2\}$ would be enough to go on, and the
+  eight orders behind them could be forgotten.
+\end{example}
+
 \begin{example}{The garden}{gardendp}
-  With $n = 4$ cells and $k = 4$ ways, the table has at most $2^4 \times 4
-  \times 4 = 256$ entries and the recursion makes at most $2^4 \times (4
-  \times 4)^2 = 4096$ steps (768, counting only the sets $S$ that contain
-  the cell $i$ and not the cell $j$). It needs the times of $4 \times 4 = 16$
-  transfers
+  With $n = 4$ cells and $k = 4$ ways, there are $4! \times 4^4 = 6144$ orders.
+  The table is much smaller. A cell $i$ belongs to $2^3 = 8$ of the sets $S$, so
+  there are $4 \times 8 \times 4 = 128$ entries $T^*(S, i, a)$. A step of the
+  recursion goes from a pair $(i, a)$ to a pair $(j, b)$ with $j \ne i$, for a
+  set $S$ that contains $i$ and not $j$: there are $(4 \times 3) \times 4^2
+  \times 2^2 = 768$ steps (the bound of Proposition~\ref{prop:heldkarp} gives
+  $2^4 \times 4^2 \times 4^2 = 4096$). The recursion needs the times of $4
+  \times 4 = 16$ transfers
   from the headland and $4 \times 3 \times 4^2 = 192$ between cells, and
   the times of the $4 \times 4 = 16$ ways. In general the recursion needs
   $k n$ transfer times from the headland and $k^2 n (n - 1)$ between cells.
@@ -240,9 +368,14 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 \section{The time of a transfer}
 \label{sec:transfer}
 
-Solving the problem needs $T_{\mathrm{tr}}(q_1, q_2)$ for every pair of ways,
-before any path
-is planned. The planner first tries the fastest candidate path from $q_1$
+Example~\ref{ex:twocells} took the times of the transfers as given. Where do
+they come from? The garden needs $16 + 192 = 208$ of them, for an order that
+uses only four. A path around a hole is found by a search that looks at hundreds
+of poses (Section~\ref{sec:hybrid}), too long to be done for each. So the
+planner takes a time that is quick to compute, exact when the way is free and
+estimated otherwise.
+
+The planner first tries the fastest candidate path from $q_1$
 to $q_2$ (Section~\ref{sec:nextpass}: the Reeds--Shepp and the Dubins words)
 that the collision checker accepts (Chapter~\ref{ch:headlands}): if
 there is one, the transfer is called \emph{direct}, and
@@ -262,8 +395,8 @@ optimistic, that is, as a time that the transfer cannot beat by much
     \leavevmode\\
     The length of the shortest path from $q_1$ to $q_2$ on a grid of
     \SI{25}{\centi\metre} squares over the lawn, divided by the mowing
-    speed: it goes
-    around the holes but turns on the spot (Figure~\ref{fig:twoestimates}).
+    speed. The path goes from square to square, each time to one of the eight
+    neighbours: it goes around the holes but turns on the spot.
 \end{description}
 
 \begin{figure}[H]
@@ -292,7 +425,70 @@ optimistic, that is, as a time that the transfer cannot beat by much
   \label{fig:twoestimates}
 \end{figure}
 
-Neither estimate is a lower bound. The free time is that of the fastest
+\paragraph{The grid distance.} How is the shortest path on the grid found? A
+step from the centre of a square to the centre of a neighbour has the length of
+the side of a square, or $\sqrt 2$ times this length if it is diagonal.
+\emph{Dijkstra's algorithm} writes in each square its distance to the goal
+$q_2$. The square of the goal gets $0$. Then one step is repeated: among
+the squares that have a number and are not yet settled, take the one with the
+least number and settle it; give to each of its neighbours the number of this
+square plus the length of the step, unless the neighbour already has a smaller
+number. A settled number is final. Any other path from the goal to this square
+leaves the settled squares through a square that is waiting; the number of that
+square is at least as large, and the steps still to make only add to it.
+
+\begin{example}{A wall by hand}{gridhand}
+  In Figure~\ref{fig:smallgrid} the squares have a side of \SI{1}{\metre}, to
+  keep the numbers simple. The square $(c, r)$ is in the column $c$ and the row
+  $r$. The transfer goes from $(3, 1)$, heading up, to $(6, 1)$, heading down,
+  and there is a wall between them.
+
+  \emph{The grid time.} The goal gets $0$. It gives $1$ to $(5, 1)$, $(7, 1)$
+  and $(6, 2)$, and $\sqrt 2 = 1.41$ to $(5, 2)$ and $(7, 2)$. The least number
+  is now $1$. The square $(6, 2)$, for instance, gives $1 + 1 = 2$ to $(6, 3)$
+  and $1 + 1.41 = 2.41$ to $(5, 3)$ and $(7, 3)$, but $(5, 2)$ keeps its $1.41$,
+  less than $1 + 1$. The numbers go on around the wall, up to
+  $\cnum{sgdist}$ in the square $(3, 1)$. The shortest path has
+  three side steps and three diagonal ones: $3 + 3\sqrt 2 =
+  \cnum{sgdist}$. At the mowing speed it takes $\cnum{sgdist}/\cnum{mvmow} =
+  \SI{\cnum{sgtime}}{\second}$.
+
+  \emph{The free time.} The two poses are \SI{3}{\metre} apart and opposite.
+  Since $3 \ge 2\Rmin = \SI{\cnum{twoR}}{\metre}$, a half-turn cut in two by a
+  straight line joins them (Section~\ref{sec:nextpass}): $\pi\Rmin =
+  \SI{\cnum{sgturn}}{\metre}$ of arcs and $3 - 2\Rmin =
+  \SI{\cnum{sgline}}{\metre}$ of line, in
+  \[
+    \frac{\cnum{sgturn}}{\cnum{mvturn}} + \frac{\cnum{sgline}}{\cnum{mvmow}} =
+    \SI{\cnum{sgfree}}{\second} .
+  \]
+  This path crosses the wall. Suppose that all the other words do too. Then the
+  transfer is not direct, and its estimate is the larger time,
+  \SI{\cnum{sgfree}}{\second}. If the wall were one square higher, the grid
+  distance would be \SI{\cnum{sghighdist}}{\metre} and the grid time
+  \SI{\cnum{sghightime}}{\second}: then the grid would decide.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}
+    \includegraphics[width=\linewidth]{figures/small_grid}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.44\textwidth}
+  \caption{The grid of Example~\ref{ex:gridhand}: columns $1$ to $8$, rows $1$
+    to $5$, squares of side \SI{1}{\metre}, a wall (brown). In each square, its
+    distance to the goal (violet), in metres, found by Dijkstra's algorithm. The
+    start is green.}
+  \label{fig:smallgrid}
+  \end{minipage}
+\end{figure}
+
+The planner keeps the squares of \SI{25}{\centi\metre} that touch the lawn
+(shrunk by the margin), whether or not the mower fits there. One run of the
+algorithm gives the distance from all the squares to one goal, so it is run once
+for every goal $q_2$ that has a transfer without a direct path.
+
+\paragraph{How good are the estimates?} Neither of them is a lower bound. The
+free time is that of the fastest
 candidate, and a path that is none of the words can be faster:
 
 \begin{example}{A path faster than every candidate}{loopwithlines}
@@ -333,7 +529,8 @@ stretch, and by up to the diagonal of a square ($\SI{25}{\centi\metre} \times
 \sqrt 2 \approx \SI{35}{\centi\metre}$) for the rounding of the two ends
 (Proposition~\ref{prop:griddistance}).
 
-For the direct transfers, the cost is not an estimate:
+For the direct transfers, the cost is not an estimate. If they are all direct,
+the least cost found by the recursion is a time that the mower really drives:
 
 \begin{proposition}{The cost is the time of the plan}{costistime}
   Let the plan drive the headland in the time $T_{\mathrm h}$, then the cells
@@ -353,51 +550,223 @@ For the direct transfers, the cost is not an estimate:
   times $t(i, a)$ of the cells, which is $T_{\mathrm h} + T_{\mathrm{cells}}$.
 \end{proof}
 
-The lengths have to be positive. When a cell is so small that its only pass is a
-point, the mower drives nothing between the two transfers. If the first transfer
-ends forward and the second one starts in reverse, the mower stops there, but no
-term of $T_{\mathrm{cells}}$ counts this stop: the time of a transfer compares
-its ends with the paths in the cells, not with the other transfer.
+Why must the lengths be positive? A stop between a transfer and the piece that
+follows it is counted in the time of the transfer, by comparing the directions
+of travel on the two sides (Definition~\ref{def:conntime}). A piece of length
+$0$ has no direction of travel. Take a cell so small that its only pass is a
+point. The mower arrives by one transfer, say forward, and leaves by the next
+one, in reverse. It stops once between the two, for the time
+$t_{\mathrm{shift}}$. But each transfer is compared with the pass, which has no
+direction, and not with the other transfer: neither counts this stop, and the
+plan takes $t_{\mathrm{shift}}$ longer than its cost. Of all the plans of this
+chapter, this happens in one only, with four headland passes on the garden (end
+of Section~\ref{sec:planner}).
 
-When a transfer is not direct, its estimated time in $T_{\mathrm{cells}}$ is to
-be replaced by the time of the path found by the search of the next section.
-
-The grid distance is computed once for every goal $q_2$ that has a transfer
-without a direct path, by Dijkstra's algorithm from $q_2$ over the squares that
-touch the lawn (shrunk by the margin), whether or not the mower fits there, with
-steps to the eight neighbours of a square, diagonal steps included. Only
-then are the transfers of the chosen order planned, with the search of the next
-section where no direct path exists.
+When a transfer is not direct, its time in $T_{\mathrm{cells}}$ is only an
+estimate. The transfers of the chosen order, and only these, are then planned,
+by the search of the next section where no direct path exists. The time of the
+path found replaces the estimate in the time of the plan.
 
 \section{Hybrid A*}
 \label{sec:hybrid}
 
-The planner has used a search for paths around obstacles since
-Chapter~\ref{ch:headlands}: \emph{Hybrid A*}, introduced by Dolgov, Thrun,
-Montemerlo and Diebel~\cite{dolgov2010path} for autonomous cars in car parks.
-It is the A* search on a graph whose nodes are poses reached by driving:
+When a hole lies between two poses, every single word may cross it. The path
+must then be made of several pieces, and there are too many ways of joining
+pieces to try them all. A search must choose where to look first. We begin with
+the search called \emph{A*} (read ``A star'') on the small grid of
+Figure~\ref{fig:smallgrid}, and then replace the squares by poses of the mower.
+
+\paragraph{A* on a grid.} A \emph{graph} is a set of \emph{nodes}, some of which
+are joined by \emph{steps}, each with a cost that is not negative. Here the
+nodes are the free squares, and a step leads to one of the eight neighbours and
+costs its length. We look for a path of least cost from a start to a goal. The
+search keeps a list of the nodes that wait. With each node goes a number $T_0$,
+the cost of the best path found so far from the start to this node. To
+\emph{expand} a node is to take it out of the list and to look at its
+neighbours: each of them gets the number $T_0$ of the node plus the cost of the
+step, unless it already has a number that is no larger, and joins the list. The
+search begins with the start alone, with $T_0 = 0$, and stops when it takes the
+goal out of the list.
+
+Which node should be expanded next? Dijkstra's algorithm takes the one with the
+smallest $T_0$. Run from the start, it spreads in all directions alike, also
+away from the goal. A* asks in addition how much remains: it uses an estimate
+$H$ of the cost from the node to the goal, called the \emph{heuristic}, and
+expands the node with the smallest sum $T_0 + H$, an estimate of the cost of a
+whole path through this node.
+
+\begin{example}{A* by hand}{astarhand}
+  On the grid of Figure~\ref{fig:smallgrid}, take for $H$ the length of the
+  shortest grid path that ignores the wall: for a goal that is $m$ columns and
+  $n$ rows away, with $m \ge n$, make $n$ diagonal steps and $m - n$ side steps,
+  so $H = (m - n) + n\sqrt 2$ (exchange $m$ and $n$ if $n > m$). At the start,
+  $m = 3$ and $n = 0$: $H = 3$. The table follows the search
+  (Figure~\ref{fig:smallastar}). When two sums are equal, we take the node with
+  the smaller $H$. The numbers are rounded after the additions.
+  \begin{center}
+  \begin{tabular}{@{}rcrrrl@{}}
+    \toprule
+    & node & $T_0$ & $H$ & sum & neighbours that get a number: their sums \\
+    \midrule
+    1 & \cnum{as1sq} & \cnum{as1t} & \cnum{as1h} &
+      \cnum{as1f} & {\footnotesize \cnum{as1new}} \\
+    2 & \cnum{as2sq} & \cnum{as2t} & \cnum{as2h} &
+      \cnum{as2f} & {\footnotesize \cnum{as2new}} \\
+    3 & \cnum{as3sq} & \cnum{as3t} & \cnum{as3h} &
+      \cnum{as3f} & {\footnotesize \cnum{as3new}} \\
+    4 & \cnum{as4sq} & \cnum{as4t} & \cnum{as4h} &
+      \cnum{as4f} & {\footnotesize \cnum{as4new}} \\
+    5 & \cnum{as5sq} & \cnum{as5t} & \cnum{as5h} &
+      \cnum{as5f} & {\footnotesize \cnum{as5new}} \\
+    6 & \cnum{as6sq} & \cnum{as6t} & \cnum{as6h} &
+      \cnum{as6f} & {\footnotesize \cnum{as6new}} \\
+    7 & \cnum{as7sq} & \cnum{as7t} & \cnum{as7h} &
+      \cnum{as7f} & {\footnotesize \cnum{as7new}} \\
+    8 & \cnum{as8sq} & \cnum{as8t} & \cnum{as8h} &
+      \cnum{as8f} & {\footnotesize \cnum{as8new}} \\
+    9 & \cnum{as9sq} & \cnum{as9t} & \cnum{as9h} &
+      \cnum{as9f} & {\footnotesize \cnum{as9new}} \\
+    10 & \cnum{as10sq} & \cnum{as10t} & \cnum{as10h} & \cnum{as10f} &
+      the goal: stop \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  First the search runs against the wall ($2$, $4$). The sums of the squares
+  there grow, and it looks on the left for a while ($3$, $5$, $6$). Then it goes
+  over the wall ($7$), and from there straight to the goal ($8$, $9$, $10$). To
+  find the path, go back from the goal, each time to the node that gave the
+  number: $(6, 1)$, $(6, 2)$, $(5, 3)$, $(4, 4)$, $(3, 3)$, $(3, 2)$, $(3, 1)$.
+  Its cost is $\cnum{sgdist}$, the distance found by Dijkstra's algorithm. A*
+  expanded nine squares before the goal. Dijkstra's algorithm from the start
+  would first expand all the squares that are nearer to the start than the goal
+  is, \cnum{asdijkstra} of them.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}
+    \includegraphics[width=\linewidth]{figures/small_astar}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.44\textwidth}
+  \caption{The search of Example~\ref{ex:astarhand}. Small black numbers: the
+    sum $T_0 + H$ of the squares reached. Bold red numbers: the order in which
+    the squares are expanded, from the start (green) to the goal (violet); the
+    others that were expanded are orange. The empty squares were never
+    reached.}
+  \label{fig:smallastar}
+  \end{minipage}
+\end{figure}
+
+What if the estimate is too large? Suppose that $H$ gives $\cnum{asbig}$ for the
+square $(4, 4)$, from which only $\cnum{asbigtrue}$ remain. Its sum becomes
+$\cnum{as7t} + \cnum{asbig} = \cnum{asbigsum}$, and the square waits while the
+search goes over it, by $(4, 5)$. The path found then costs $\cnum{asbigcost}$
+instead of $\cnum{sgdist}$: the goal is taken out of the list before the good
+path has been looked at. The loss, $\cnum{asbigloss}$, is not more than the
+error of the estimate, $\cnum{asbig} - \cnum{asbigtrue} = \cnum{asbigeps}$. This
+is always so, and an estimate that is never too large loses nothing:
+
+\begin{proposition}{What A* guarantees}{astar}
+  Let a graph have finitely many nodes, and a path from the start to the goal.
+  Let $\varepsilon \ge 0$ be such that, at every node from which the goal can be
+  reached, $0 \le H \le H^* + \varepsilon$, where $H^*$ is the least cost from
+  this node to the goal. Then A* finds a path to the goal that costs at most
+  $\varepsilon$ more than a path of least cost. In particular, if $H$ never
+  overestimates the cost that remains ($\varepsilon = 0$), the path found has
+  the least cost (Hart, Nilsson and Raphael~\cite{hart1968formal}).
+\end{proposition}
+
+\begin{proof}
+  If the start is the goal, the search stops at once with the cost $0$.
+  Otherwise we show that, as long as the goal has not been taken out of the
+  list, a node of the best path waits there with a small sum (Step~1). Then the
+  search cannot end otherwise than by taking the goal (Step~2), and the goal
+  taken out has a sum that is no larger (Step~3).
+
+  \emph{Step 1: a node with a small sum waits.} Let $p_0, p_1, \dots, p_m$ be
+  the nodes of a path of least cost $C^*$ from the start $p_0$ to the goal
+  $p_m$, and let $c_i$ be the cost of its part from $p_0$ to $p_i$. The rest of
+  this path costs $C^* - c_i$, so $H^*(p_i) \le C^* - c_i$. Consider the search
+  at a moment after the expansion of the start and before the goal is taken out.
+  Let $i$ be the largest index such that $p_i$ has been expanded with a number
+  $T_0 \le c_i$. There is one, because the start was expanded with $T_0 = 0 =
+  c_0$; and $i < m$, because the goal has not been taken out. When $p_i$ was
+  expanded, its neighbour $p_{i+1}$ got a number that is at most $T_0$ plus the
+  cost of the step from $p_i$ to $p_{i+1}$, so at most $c_{i+1}$, or it had such
+  a number already. The node $p_{i+1}$ joined the list with this number, and has
+  not been expanded with a number of at most $c_{i+1}$, by the choice of $i$.
+  Hence $p_{i+1}$ waits in the list, with $T_0 \le c_{i+1}$, and its sum
+  satisfies
+  \[
+    T_0 + H(p_{i+1}) \le c_{i+1} + H^*(p_{i+1}) + \varepsilon
+    \le c_{i+1} + (C^* - c_{i+1}) + \varepsilon = C^* + \varepsilon .
+  \]
+
+  \emph{Step 2: the search takes the goal out.} By Step~1 the list is never
+  empty before the goal is taken out. We show that every node is expanded only
+  finitely often. A node joins the list again only when its number has
+  decreased. All these numbers are sums of costs of steps. The graph is finite,
+  so the costs that are not zero are all at least some positive number, and
+  below the first number of the node there are only finitely many such sums.
+  Hence the number of the node decreases only finitely often. Therefore the
+  search ends, and it ends by taking the goal out of the list.
+
+  \emph{Step 3: the cost of the path found.} Let $C$ be the number $T_0$ of the
+  goal when it is taken out. Its sum is $C + H(p_m) \ge C$, and it was the
+  smallest of the list. By Step~1, some node was waiting with a sum of at most
+  $C^* + \varepsilon$. Therefore $C \le C + H(p_m) \le C^* + \varepsilon$. The
+  path read back from the goal costs at most $C$, since the numbers of its nodes
+  can only have decreased in the meantime.
+\end{proof}
+
+\paragraph{Hybrid A*.} A path on the grid turns on the spot, so the mower
+cannot follow it. \emph{Hybrid A*}, introduced by Dolgov, Thrun, Montemerlo and
+Diebel~\cite{dolgov2010path} for autonomous cars in car parks, is the same
+search on nodes that are poses reached by driving. The planner uses it whenever
+no single word fits, also in the headland (Chapter~\ref{ch:headlands}). Four
+things change:
 
 \begin{description}
-  \item[Moves.]
+  \item[Moves in place of steps.]
     \leavevmode\\
     From a pose, the mower drives \SI{0.6}{\metre} forward or in reverse
     on one of five arcs, of curvature $-\kmax$, $-\kmax/2$, $0$, $\kmax/2$
-    and $\kmax$: ten moves, each checked for collision. A move costs its
+    and $\kmax$: ten moves (Figure~\ref{fig:hamoves}), each checked for
+    collision. A move costs its
     driving time (at the speed of Definition~\ref{def:time} for its kind),
     plus $t_{\mathrm{shift}}$ ($\SI{\cnum{mtshift}}{\second}$ for the default
     mower) if it changes the direction of travel. The first move is compared
     with the end of the path that the mower has just driven, a pass or a
     headland ring.
-  \item[Bins.]
+  \item[Bins in place of squares.]
     \leavevmode\\
-    The poses reached are exact, not rounded to a grid, but a pose is added
-    only if it is the best so far in its bin of a grid over $(x, y, \theta)$ of
-    \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$: a pose that reaches a
-    bin already reached at a lower or equal cost is not added. This keeps the
-    search
-    finite (Figure~\ref{fig:hamoves}): there are finitely many bins over the
-    lawn, and the costs of the successive poses added in one bin decrease,
-    among the finitely many sums of move costs below the first of them.
+    On a grid, two paths often lead to the same square, and only the cheaper one
+    is kept. Two sequences of moves almost never lead to exactly the same pose.
+    So the poses are sorted into the bins of a grid over $(x, y, \theta)$, of
+    \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$, and a pose that reaches a
+    bin already reached at a lower or equal cost is not added. The poses
+    themselves stay exact, they are not rounded to the grid. The bins keep the
+    search finite: there are finitely many of them over the lawn, and the costs
+    of the successive poses added in one bin decrease, among the finitely many
+    sums of move costs below the first of them.
+  \item[An estimate that knows the turning radius.]
+    \leavevmode\\
+    The pose with the smallest $T_0 + H$ is expanded first, with
+    \[
+      H(q) = \frac{\max\bigl(\ell_{\mathrm{RS}}(q, q_g),\;
+        \ell_{\mathrm{grid}}(q, q_g)\bigr)}{v_{\max}},
+    \]
+    where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path
+    from the pose $q$ to the goal $q_g$, $\ell_{\mathrm{grid}}$ the grid
+    distance of Section~\ref{sec:transfer}, and $v_{\max}$ the highest speed
+    (\SI{\cnum{mvmow}}{\metre\per\second} for the default mower). The first
+    length knows the turning radius and not the holes, the second one the holes
+    and not the turning radius.
+  \item[A direct path at the end.]
+    \leavevmode\\
+    In practice none of the exact poses reached is the goal itself. So before
+    the search, and then at every tenth expansion, from the pose that is
+    expanded, the planner tries a collision-free word (Reeds--Shepp or Dubins)
+    to the goal, and stops at the first one that exists.
 \end{description}
 
 \begin{figure}[H]
@@ -429,18 +798,67 @@ It is the A* search on a graph whose nodes are poses reached by driving:
   \label{fig:hamoves}
 \end{figure}
 
-A* expands first the pose with the smallest $T_0 + H$, where $T_0$ is the
-cost from the start and $H$ an estimate of the cost to the goal. The planner
-uses
-\[
-  H(q) = \frac{\max\bigl(\ell_{\mathrm{RS}}(q, q_g),\;
-    \ell_{\mathrm{grid}}(q, q_g)\bigr)}{v_{\max}},
-\]
-where $\ell_{\mathrm{RS}}$ is the length of the shortest Reeds--Shepp path
-from the pose $q$ to the goal $q_g$, $\ell_{\mathrm{grid}}$ the grid distance
-of the
-previous section, and $v_{\max}$ the highest speed
-(\SI{\cnum{mvmow}}{\metre\per\second} for the default mower).
+\begin{example}{The first expansion}{firstexpansion}
+  The lawn of Figure~\ref{fig:hybrid} has a wall between the start $(3, 2, 90°)$
+  and the goal $(13, 2, -90°)$. The mower arrives forward. From the start
+  the grid distance is \SI{\cnum{hygrid}}{\metre}. The moves forward give, with
+  times in seconds and lengths in metres:
+  \begin{center}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    curvature & $T_0$ & $\ell_{\mathrm{RS}}$ & $\ell_{\mathrm{grid}}$ & $H$ &
+      sum \\
+    \midrule
+    $-\kmax$ (right) & \cnum{fxfRt} & \cnum{fxfRrs} & \cnum{fxfRg} &
+      \cnum{fxfRh} & \cnum{fxfRsum} \\
+    $-\kmax/2$ & \cnum{fxfrt} & \cnum{fxfrrs} & \cnum{fxfrg} &
+      \cnum{fxfrh} & \cnum{fxfrsum} \\
+    $0$ (straight) & \cnum{fxfst} & \cnum{fxfsrs} & \cnum{fxfsg} &
+      \cnum{fxfsh} & \cnum{fxfssum} \\
+    $\kmax/2$ & \cnum{fxflt} & \cnum{fxflrs} & \cnum{fxflg} &
+      \cnum{fxflh} & \cnum{fxflsum} \\
+    $\kmax$ (left) & \cnum{fxfLt} & \cnum{fxfLrs} & \cnum{fxfLg} &
+      \cnum{fxfLh} & \cnum{fxfLsum} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  For the straight move, for instance, $T_0 = 0.6/\cnum{mvmow} = \cnum{fxfst}$
+  and $H = \cnum{fxfsg}/\cnum{mvmow} = \cnum{fxfsh}$; on an arc, $T_0 =
+  0.6/\cnum{mvturn} = \cnum{fxfRt}$. The moves in reverse cost $0.6/\cnum{mvrev}
+  + \cnum{mtshift} = \SI{\cnum{fxbst}}{\second}$ each, and their sums are above
+  \SI{15}{\second}: they wait. The straight move has the smallest sum and is
+  expanded next. After \cnum{hyn} poses the search is above the wall, and a
+  single word leads to the goal.
+
+  The path found takes \SI{\cnum{hytime}}{\second}. What would the estimate of
+  Section~\ref{sec:transfer} say for this transfer? The free time is
+  \SI{\cnum{hyfree}}{\second}, the grid time $\cnum{hygrid}/\cnum{mvmow} =
+  \SI{\cnum{hygridtime}}{\second}$, so the estimate is
+  \SI{\cnum{hyfree}}{\second}, too small by
+  \SI{\fpeval{round(\cnum{hytime} - \cnum{hyfree}, 1)}}{\second}: neither time
+  counts the wall and the turns together.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/hybrid}
+  \caption{Hybrid A* on a \SI{16}{\metre} by \SI{10}{\metre} lawn with a
+    wall (brown), from the green pose (heading north) to the violet one
+    (heading south): dots in the left panel, arrows in the right one. Left:
+    the grid distance to the goal, the part of the
+    heuristic that knows about the wall. Right: the poses expanded (light brown
+    dots), fanning out along the arcs, and the path found (blue): the
+    search reaches the top of the wall, from where a single word to the goal
+    is free.}
+  \label{fig:hybrid}
+\end{figure}
+
+In an open space, the direct path makes the search very short; around an
+obstacle, the search has to go on until the mower has the room for a direct path
+(Figure~\ref{fig:hybrid}).
+
+\paragraph{Is $H$ too large?} By Proposition~\ref{prop:astar} an estimate should
+not be too large. The first part of $H$ never is:
 
 \begin{proposition}[unbreakable]{The Reeds--Shepp part of the heuristic is a
 lower bound}%
@@ -464,6 +882,8 @@ lower bound}%
 The grid part is only nearly a lower bound: the steps of a grid go in eight
 directions only, and a path in another direction becomes longer on the grid
 (Figure~\ref{fig:gridfactor}). Without obstacles, the excess is known exactly.
+(The formula of (i) is the $H$ of Example~\ref{ex:astarhand}, where the squares
+have the side $1$.)
 
 \begin{proposition}{Distance on a grid with eight neighbours}{griddistance}
   Let a grid of squares of side $h_{\mathrm g}$ have no obstacle, and let a step
@@ -576,36 +996,15 @@ about \SI{8}{\percent}, plus the rounding of its bends and of its ends to the
 squares. (The collision checker tests points of the footprint, not $P$ itself,
 so even ``$P$ stays in free squares'' holds only up to a few centimetres.)
 
-The poses reached by the moves are exact, so in practice none of them is the
-goal itself. The search ends with a direct path instead: before the
-search, and then at every tenth expansion, from the pose that is
-expanded, it tries a collision-free word (Reeds--Shepp or Dubins) to the goal,
-and stops at the first one that exists. In open spaces, this makes the search
-very short;
-around an obstacle, the search has to go on until the mower has the room for
-a direct path (Figure~\ref{fig:hybrid}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/hybrid}
-  \caption{Hybrid A* on a \SI{16}{\metre} by \SI{10}{\metre} lawn with a
-    wall (brown), from the green pose (heading north) to the violet one
-    (heading south): dots in the left panel, arrows in the right one. Left:
-    the grid distance to the goal, the part of the
-    heuristic that knows about the wall. Right: the poses expanded (light brown
-    dots), fanning out along the arcs, and the path found (blue): the
-    search reaches the top of the wall, from where a single word to the goal
-    is free.}
-  \label{fig:hybrid}
-\end{figure}
-
-If $H$ never overestimates the cost that remains, A* returns a path of least
-cost in its graph (Hart, Nilsson and Raphael~\cite{hart1968formal}). Hybrid A*
-has no such guarantee, for four reasons:
+\paragraph{What is lost.} Proposition~\ref{prop:astar} compares paths of one
+graph. Hybrid A* gives no such guarantee for the paths of the mower, for four
+reasons:
 \begin{itemize}
   \item its paths are made of ten moves and of one direct path, not of all
     the drivable paths;
-  \item the bins drop poses that a finer search would have kept;
+  \item the bins drop poses that a finer search would have kept: a pose can
+    cost a little more than another one of its bin, and still be the one from
+    which the mower can pass;
   \item $H$ may overestimate a little, by its grid part;
   \item the search stops at the first direct path, although a longer search
     could find a faster one.
@@ -637,6 +1036,49 @@ that join them.
   \item Plan the passes of each cell in the chosen way, the turns between
     them, and the transfer to its entry (direct, or by Hybrid A*).
 \end{enumerate}
+
+\begin{example}{The L-shape, step by step}{lsteps}
+  We follow the default mower on the L-shape through the five steps.
+  \begin{enumerate}
+    \item Take the order with jumps; the lateral order is planned in the same
+      way.
+    \item The turns of this order need \cnum{finl_shapehl} headland passes. With
+      the drives that join them they take $T_{\mathrm h} =
+      \SI{\cnum{lsheadland}}{\second}$. The mower ends them at $q_{\mathrm h}$,
+      with the rear axle at $(\cnum{lsendx}, \cnum{lsendy})$, near the right end
+      of the lower side.
+    \item The interior is cut into two cells: the left one has
+      \cnum{lspassesleft} vertical passes, the right one \cnum{lspassesright}
+      horizontal ones.
+    \item The left cell takes \SI{\cnum{lstleft}}{\second} in each of its four
+      ways. The right cell takes \SI{\cnum{lstrightmin}}{\second} when its first
+      pass starts at its left end, and \SI{\cnum{lstrightmax}}{\second} when it
+      starts at the right end. There are $2 \times 4 = 8$ transfers from the
+      headland and $2 \times 4^2 = 32$ between the cells, and \cnum{lsdirect} of
+      these \cnum{lspairs} transfers are direct. The recursion finds the best
+      order: the left cell first, then the right one, for
+      \[
+        T_{\mathrm{cells}} = \cnum{lstrone} + \cnum{lstleft} + \cnum{lstrtwo} +
+        \cnum{lstrightmin} = \SI{\cnum{lscells}}{\second} .
+      \]
+    \item Both transfers of this order are direct, so the times just used are
+      those of the plan. The plan takes $T_{\mathrm h} + T_{\mathrm{cells}} =
+      \cnum{lsheadland} + \cnum{lscells} = \SI{\cnum{lstotal}}{\second}$, that
+      is \SI{\cnum{finl_shapetime}}{\minute}.
+  \end{enumerate}
+  With the lateral order, the plan takes \SI{\cnum{lsother}}{\minute}. So the
+  planner keeps the order with jumps (Figure~\ref{fig:final}, middle).
+
+  The headland ends near the right cell, and yet the best order begins with the
+  left one: as in Example~\ref{ex:twocells}, the nearest cell first is not the
+  best choice. To begin with the right cell, a
+  transfer of \SI{\cnum{lsgone}}{\second} is enough, half as long as the
+  \SI{\cnum{lstrone}}{\second} to the left cell. But the best plan that follows
+  takes $\cnum{lsgone} + \cnum{lsgcellone} + \cnum{lsgtwo} + \cnum{lsgcelltwo} =
+  \SI{\cnum{lsgcells}}{\second}$: the drive to the left cell has only been put
+  off.
+\end{example}
+
 The first step compares the two plans by their time alone. The faster one may
 cut a little less: on the rectangle, \code{skip} takes
 \SI{\cnum{patrectangleskiptime}}{\minute} and cuts
@@ -676,37 +1118,6 @@ engagement can lower the bound by $a_K/(w_{\max}\,v_{\mathrm{mow}})$, less than
 and cut only part of the lawn, as the table
 shows, so for them the bound is only a reference.
 
-On these lawns the optimal order of the cells gains about half a minute at most
-against the greedy order of this chapter, and the estimates of the transfers are
-its weak point. This greedy order takes each time the cell and the way with the
-least transfer time plus mowing time (not the greedy rule of
-Chapter~\ref{ch:split}, which takes the cell with the closest outermost swath,
-so the times differ). Against it, the optimal order of the cells gives:
-\begin{itemize}
-  \item on the garden with the order with jumps,
-    \SI{\cnum{ordgardenskipestdiff}}{\second} \cnum{ordgardenskipestword} of
-    estimated transfers (\SI{\cnum{ordgardenskipestopt}}{\second} against
-    \SI{\cnum{ordgardenskipestgreedy}}{\second}), and a plan
-    \SI{\cnum{ordgardenskiptimediff}}{\minute}
-    \cnum{ordgardenskiptimeword} (\SI{\cnum{ordgardenskiptimeopt}}{\minute}
-    against \SI{\cnum{ordgardenskiptimegreedy}}{\minute});
-  \item on the garden with the lateral order,
-    \SI{\cnum{ordgardenadjacentestdiff}}{\second}
-    \cnum{ordgardenadjacentestword} of estimated transfers
-    (\SI{\cnum{ordgardenadjacentestopt}}{\second} against
-    \SI{\cnum{ordgardenadjacentestgreedy}}{\second}), and a plan
-    \SI{\cnum{ordgardenadjacenttimediff}}{\minute}
-    \cnum{ordgardenadjacenttimeword}
-    (\SI{\cnum{ordgardenadjacenttimeopt}}{\minute} against
-    \SI{\cnum{ordgardenadjacenttimegreedy}}{\minute});
-  \item on the L-shape with jumps, \SI{\cnum{ordl_shapeskipestdiff}}{\second}
-    \cnum{ordl_shapeskipestword} of estimated transfers
-    (\SI{\cnum{ordl_shapeskipestopt}}{\second} against
-    \SI{\cnum{ordl_shapeskipestgreedy}}{\second}), and a plan
-    \SI{\cnum{ordl_shapeskiptimediff}}{\minute}
-    \cnum{ordl_shapeskiptimeword} (\SI{\cnum{ordl_shapeskiptimeopt}}{\minute}
-    against \SI{\cnum{ordl_shapeskiptimegreedy}}{\minute}).
-\end{itemize}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/final}
@@ -721,43 +1132,81 @@ so the times differ). Against it, the optimal order of the cells gives:
   \label{fig:final}
 \end{figure}
 
-The optimal order can trade a little more estimated transfer for faster
-ways of mowing the cells. In the first and the third plan, all the transfers of
-the optimal order are direct: by Proposition~\ref{prop:costistime}, the least
-cost found is then exactly the time that the plan takes after the headland. In
-the second plan, the last transfer is not direct. Its estimate is
-\SI{\cnum{ordlateguess}}{\second}, and the path that Hybrid A* finds takes
-\SI{\cnum{ordlatetime}}{\second}: the optimal order did not know this, and its
-plan is slower than the greedy one, which has a transfer of this kind too, but
-with a smaller error (\SI{\cnum{ordlategreedyguess}}{\second} estimated,
-\SI{\cnum{ordlategreedytime}}{\second} driven). An order that is optimal for the
-estimates is sure to give the fastest plan only if the estimates are right. In
-the six plans above, \cnum{ordlatecount} transfers need Hybrid A*, and each
-takes \cnum{ordlatemin} to \SI{\cnum{ordlatemax}}{\second} longer than
-estimated. Nor does the planner look ahead when it joins the headland rings
-(Section~\ref{sec:joining}): it takes the fastest of the connections that it
-tries to each ring, even if the last ring then ends far from the
-first cell.
+\paragraph{What the optimal order gains.} How much is lost by a greedy order
+that takes each time the cell and the way with the least transfer time plus
+mowing time? (This is not the greedy rule of Chapter~\ref{ch:split}, which takes
+the cell with the closest outermost swath, so the times differ.) The table
+compares the two for three plans: the sum of the estimated times of the
+transfers, and the time of the whole plan.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+  \toprule
+  & & \multicolumn{2}{c}{transfers, estimated (s)} &
+    \multicolumn{2}{c}{time of the plan (min)} \\
+  lawn & order of the passes & optimal & greedy & optimal & greedy \\
+  \midrule
+  garden & \code{skip} & \cnum{ordgardenskipestopt} &
+    \cnum{ordgardenskipestgreedy} &
+    \cnum{ordgardenskiptimeopt} & \cnum{ordgardenskiptimegreedy} \\
+  garden & \code{adjacent} & \cnum{ordgardenadjacentestopt} &
+    \cnum{ordgardenadjacentestgreedy} &
+    \cnum{ordgardenadjacenttimeopt} & \cnum{ordgardenadjacenttimegreedy} \\
+  L-shape & \code{skip} & \cnum{ordl_shapeskipestopt} &
+    \cnum{ordl_shapeskipestgreedy} &
+    \cnum{ordl_shapeskiptimeopt} & \cnum{ordl_shapeskiptimegreedy} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+The optimal order gains about half a minute at most, and in the second plan it
+even loses a little. Two things explain these numbers.
+\begin{itemize}
+  \item The recursion minimises the transfers and the times of the cells
+    together, so it can accept a little more transfer for faster ways of mowing
+    the cells.
+  \item The recursion knows only the estimates. In the first and the third plan,
+    all the transfers of the optimal order are direct: by
+    Proposition~\ref{prop:costistime}, the least cost found is then exactly the
+    time that the plan takes after the headland. In the second plan, the last
+    transfer is not direct. Its estimate is \SI{\cnum{ordlateguess}}{\second},
+    and the path that Hybrid A* finds takes \SI{\cnum{ordlatetime}}{\second}.
+    The recursion did not know this. The greedy order has a transfer of this
+    kind too, but with a smaller error
+    (\SI{\cnum{ordlategreedyguess}}{\second} estimated,
+    \SI{\cnum{ordlategreedytime}}{\second} driven), and its plan is faster.
+\end{itemize}
+An order that is optimal for the estimates is sure to give the fastest plan only
+if the estimates are right. In the six plans of the table, \cnum{ordlatecount}
+transfers need Hybrid A*, and each takes \cnum{ordlatemin} to
+\SI{\cnum{ordlatemax}}{\second} longer than estimated. Nor does the planner look
+ahead when it joins the headland rings (Section~\ref{sec:joining}): it takes the
+fastest of the connections that it tries to each ring, even if the last ring
+then ends far from the first cell.
 
 \paragraph{One headland pass more.} The planner counts the least number of
 headland passes that the turns need (step~2). It can be faster to make one more.
-The table gives the plans with the least number and with one more, each time in
-the faster of the two orders of the passes.
+The least number is two rings for the lateral order (\code{adjacent}) and three
+for the order with jumps (\code{skip}), so one more is three or four. The
+table gives the plans with the least number and with one more, each time for the
+faster of the two orders of the passes.
 
 \begin{center}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrlrrrlrr@{}}
   \toprule
-  & \multicolumn{3}{c}{least number} & \multicolumn{3}{c}{one more} \\
-  lawn & headland & cut & time & headland & cut & time \\
+  & \multicolumn{4}{c}{least number} & \multicolumn{4}{c}{one more} \\
+  \cmidrule(lr){2-5}\cmidrule(l){6-9}
+  lawn & rings & order & cut & time & rings & order & cut & time \\
   \midrule
-  rectangle & \cnum{ringrectanglen} & \cnum{ringrectanglecutleast}\% &
-    \SI{\cnum{finrectangletime}}{\minute} & \cnum{ringrectanglemore} &
+  rectangle & \cnum{ringrectanglen} & \code{\cnum{finrectanglepattern}} &
+    \cnum{ringrectanglecutleast}\% & \SI{\cnum{finrectangletime}}{\minute} &
+    \cnum{ringrectanglemore} & \code{\cnum{ringrectanglepattern}} &
     \cnum{ringrectanglecut}\% & \SI{\cnum{ringrectangletime}}{\minute} \\
-  L-shape & \cnum{ringl_shapen} & \cnum{ringl_shapecutleast}\% &
-    \SI{\cnum{finl_shapetime}}{\minute} & \cnum{ringl_shapemore} &
+  L-shape & \cnum{ringl_shapen} & \code{\cnum{finl_shapepattern}} &
+    \cnum{ringl_shapecutleast}\% & \SI{\cnum{finl_shapetime}}{\minute} &
+    \cnum{ringl_shapemore} & \code{\cnum{ringl_shapepattern}} &
     \cnum{ringl_shapecut}\% & \SI{\cnum{ringl_shapetime}}{\minute} \\
-  garden & \cnum{ringgardenn} & \cnum{ringgardencutleast}\% &
-    \SI{\cnum{fingardentime}}{\minute} & \cnum{ringgardenmore} &
+  garden & \cnum{ringgardenn} & \code{\cnum{fingardenpattern}} &
+    \cnum{ringgardencutleast}\% & \SI{\cnum{fingardentime}}{\minute} &
+    \cnum{ringgardenmore} & \code{\cnum{ringgardenpattern}} &
     \cnum{ringgardencut}\% & \SI{\cnum{ringgardentime}}{\minute} \\
   \bottomrule
 \end{tabular}
@@ -770,10 +1219,12 @@ its corners and its connection to the next one, so the plan gains
 \SI{\fpeval{round(60 * (\cnum{finrectangletime} -
 \cnum{ringrectangletime}), 0)}}{\second}, and about as much on the L-shape. On
 the garden, whose rings are driven mostly at the speed of arcs, there is nothing
-to gain. With the order with jumps, a fourth ring costs time
+to gain. The two plans of the table have three rings each, but for different
+orders: three is the least number with jumps, and one more than the least with
+the lateral order. With jumps, a fourth ring costs time
 (\SI{\cnum{ringgardenskiptime}}{\minute} against
-\SI{\cnum{fingardentime}}{\minute}). With the lateral order, which needs only
-two rings, a third one saves time (\SI{\cnum{ringgardentime}}{\minute} against
+\SI{\cnum{fingardentime}}{\minute}). With the lateral order, a third ring saves
+time (\SI{\cnum{ringgardentime}}{\minute} against
 \SI{\cnum{ordgardenadjacenttimeopt}}{\minute}), but this plan, the one in the
 table, is no faster than the plan with jumps and three rings. On the three
 lawns, and with both orders of the passes, one more ring cuts a little less

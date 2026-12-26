@@ -1125,6 +1125,157 @@ def fig_cell_plans():
 
 # ----------------------------------------------------------------- chapter 9
 
+def _small_grid(high=3):
+    """The grid worked out by hand in sections 9.3 and 9.4: 8 columns and 5 rows of squares of
+    1 m, a wall in column 4 up to the row ``high``, the start (3, 1) and the goal (6, 1)."""
+    wall = {(4, r) for r in range(1, high + 1)}
+    free = {(c, r) for c in range(1, 9) for r in range(1, 6)} - wall
+
+    def steps(q):
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                if (dc or dr) and (q[0] + dc, q[1] + dr) in free:
+                    yield (q[0] + dc, q[1] + dr), math.hypot(dc, dr)
+    return wall, free, steps, (3, 1), (6, 1)
+
+
+def _small_astar(steps, start, goal, h):
+    """A* by hand: expand the waiting square with the least T0 + H, the least H among equal
+    sums (the first reached if H is equal too). Returns the costs T0 and the expansions."""
+    cost, waiting, runs, n = {start: 0.0}, {start: 0}, [], 0
+    while waiting:
+        q = min(waiting, key=lambda x: (round(cost[x] + h(x), 9), round(h(x), 9), waiting[x]))
+        del waiting[q]
+        new = []
+        if q != goal:
+            for x, c in sorted(steps(q)):
+                if cost[q] + c < cost.get(x, math.inf) - 1e-9:
+                    cost[x], n = cost[q] + c, n + 1
+                    waiting[x] = n
+                    new.append(x)
+        runs.append((q, cost[q], h(q), new))
+        if q == goal:
+            break
+    return cost, runs
+
+
+def fig_small_grid():
+    """Dijkstra's algorithm (ex:gridhand) and A* (ex:astarhand) on a small grid."""
+    from course_numbers import rnd
+    from mowersim.paths import by_time
+    wall, free, steps, start, goal = _small_grid()
+
+    def distances(steps, source, squares):
+        return {q: _small_astar(steps, source, q, lambda x: 0.0)[0][q] for q in squares}
+
+    def octile(q):
+        a, b = sorted((abs(q[0] - goal[0]), abs(q[1] - goal[1])))
+        return b + (math.sqrt(2) - 1) * a
+
+    def board(ax):
+        for c in range(1, 9):
+            for r in range(1, 6):
+                col = ("#a1887f" if (c, r) in wall else "#a5d6a7" if (c, r) == start
+                       else "#ce93d8" if (c, r) == goal else "white")
+                ax.add_patch(plt.Rectangle((c - 0.5, r - 0.5), 1, 1, fc=col, ec="#9e9e9e", lw=0.6))
+        ax.set_xlim(0.45, 8.55)
+        ax.set_ylim(0.45, 5.55)
+        ax.set_aspect("equal")
+        ax.set_xticks(range(1, 9))
+        ax.set_yticks(range(1, 6))
+        ax.tick_params(labelsize=7, length=0)
+        for side in ax.spines.values():
+            side.set_visible(False)
+
+    dist = distances(steps, goal, free)
+    d = dist[start]
+    fig, ax = plt.subplots(figsize=(3.7, 2.4))
+    board(ax)
+    for q, x in dist.items():
+        ax.text(*q, f"{x:.2f}", ha="center", va="center", fontsize=7)
+    fig.tight_layout()
+    save(fig, "small_grid.pdf")
+    put("sgdist", d)
+    put("sgtime", d / M.v_mow, "{:.1f}")
+    # the transfer of ex:gridhand: 3 m to the side, from north to south; no wall, then a
+    # wall one square higher
+    R = M.min_radius
+    put("sgturn", math.pi * R, "{:.3f}")
+    put("sgline", 3 - 2 * R, "{:.3f}")
+    free_time = by_time(Pose(3, 1, math.pi / 2), Pose(6, 1, -math.pi / 2), M)[0][0]
+    assert abs(free_time - (math.pi * R / M.v_turn + (3 - 2 * R) / M.v_mow)) < 1e-9
+    put("sgfree", free_time, "{:.1f}")
+    _, f4, steps4, _, _ = _small_grid(4)
+    d4 = distances(steps4, goal, [start])[start]
+    put("sghighdist", d4)
+    put("sghightime", d4 / M.v_mow, "{:.1f}")
+    assert d / M.v_mow < free_time < d4 / M.v_mow
+
+    # A* from the start: the table, the order of the expansions
+    cost, runs = _small_astar(steps, start, goal, octile)
+    assert abs(cost[goal] - d) < 1e-9
+    assert all(octile(q) <= dist[q] + 1e-9 for q in free)
+    sq = "$({}, {})$".format
+    for k, (q, t, h, new) in enumerate(runs, 1):
+        put(f"as{k}sq", sq(*q))
+        put(f"as{k}t", t)
+        put(f"as{k}h", h)
+        put(f"as{k}f", t + h)
+        put(f"as{k}new", ", ".join(f"{sq(*x)}: {cost_at:.2f}" for x, cost_at in
+                                   ((x, t + math.dist(q, x) + octile(x)) for x in new)))
+    put("asn", len(runs), "{:d}")
+    from_start = distances(steps, start, free)
+    put("asdijkstra", sum(x < d - 1e-9 for x in from_start.values()), "{:d}")
+    fig, ax = plt.subplots(figsize=(3.7, 2.4))
+    board(ax)
+    order = {q: k for k, (q, *_) in enumerate(runs, 1)}
+    for q, t in cost.items():
+        if q in order and q not in (start, goal):
+            ax.add_patch(plt.Rectangle((q[0] - 0.5, q[1] - 0.5), 1, 1, fc="#ffe0b2",
+                                       ec="#9e9e9e", lw=0.6))
+        ax.text(q[0], q[1] - 0.2, f"{t + octile(q):.2f}", ha="center", va="center", fontsize=6.5)
+        if q in order:
+            ax.text(q[0], q[1] + 0.2, f"{order[q]}", ha="center", va="center", fontsize=8,
+                    fontweight="bold", color="#b71c1c")
+    fig.tight_layout()
+    save(fig, "small_astar.pdf")
+
+    # an estimate that is too large on the square (4, 4)
+    big = 7.0
+    c2, r2 = _small_astar(steps, start, goal, lambda q: big if q == (4, 4) else octile(q))
+    put("asbig", big, "{:.0f}")
+    put("asbigtrue", dist[4, 4])
+    put("asbigsum", cost[4, 4] + big)
+    put("asbigcost", c2[goal])
+    put("asbigeps", big - rnd(dist[4, 4], 2))
+    put("asbigloss", rnd(c2[goal], 2) - rnd(d, 2))
+    assert (4, 4) not in [q for q, *_ in r2]
+    assert c2[goal] <= d + big - dist[4, 4]
+
+
+def _first_expansion(a, b, ck, dist, cell, trace):
+    """The ten moves from the start of figure "hybrid", with the cost, the two lengths of the
+    heuristic and the sum of each (ex:firstexpansion)."""
+    from mowersim.kinematics import Segment, advance
+    r, sums = ck.raster, {}
+    for back in (False, True):
+        for name, f in (("R", -1.0), ("r", -0.5), ("s", 0.0), ("l", 0.5), ("L", 1.0)):
+            seg = Segment(f * M.max_curvature, 0.6, reverse=back, mow=False)
+            q = advance(a, seg.curvature, seg.signed_length)
+            assert ck.free(a, [seg])
+            t = 0.6 / (M.v_reverse if back else M.v_mow if f == 0 else M.v_turn)
+            t += M.t_shift if back else 0.0
+            rs = candidates(q, b, M.min_radius)[0].length * M.min_radius
+            g = dist[int((q.y - r.y0) / cell), int((q.x - r.x0) / cell)]
+            h = max(rs, g) / M.v_mow
+            k = "fx" + ("b" if back else "f") + name
+            for key, x in (("t", t), ("rs", rs), ("g", g), ("h", h), ("sum", t + h)):
+                put(k + key, x, "{:.3f}")
+            sums[k] = t + h, q
+    best, q = min(sums.values(), key=lambda x: x[0])
+    assert (q.x, q.y) == (trace[1].x, trace[1].y) and best == sums["fxfs"][0]
+
+
 def fig_hybrid():
     from mowersim.planning.common import Checker
     from mowersim.planning.search import grid_distance, hybrid_astar
@@ -1138,6 +1289,16 @@ def fig_hybrid():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
     r = ck.raster
     cell = r.res * k
+    _first_expansion(a, b, ck, dist, cell, trace)
+    from mowersim.paths import by_time
+    free = by_time(a, b, M)[0][0]
+    grid = dist[int((a.y - r.y0) / cell), int((a.x - r.x0) / cell)]
+    put("hyfree", free, "{:.1f}")
+    put("hygrid", grid)
+    put("hygridtime", grid / M.v_mow, "{:.1f}")
+    put("hytime", path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift), "{:.1f}")
+    put("hyn", len(trace), "{:d}")
+    assert free > grid / M.v_mow
     ext = (r.x0, r.x0 + dist.shape[1] * cell, r.y0, r.y0 + dist.shape[0] * cell)
     d = np.where(np.isfinite(dist), dist, np.nan)
     im = axes[0].imshow(d, origin="lower", extent=ext, cmap="viridis")
@@ -1203,12 +1364,8 @@ def numbers_order():
         (eo, to), (eg, tg) = out["optimal"], out["greedy"]
         put(k + "estopt", eo, "{:.1f}")
         put(k + "estgreedy", eg, "{:.1f}")
-        put(k + "estdiff", abs(round(eg, 1) - round(eo, 1)), "{:.1f}")   # as shown
-        put(k + "estword", "less" if eo <= eg else "more")
         put(k + "timeopt", to / 60)
         put(k + "timegreedy", tg / 60)
-        put(k + "timediff", abs(round(tg / 60, 2) - round(to / 60, 2)))
-        put(k + "timeword", "faster" if to <= tg else "slower")
     put("ordlatecount", {1: "one", 2: "two", 3: "three", 4: "four"}[len(errors)])
     put("ordlatemin", min(errors), "{:.0f}")
     put("ordlatemax", max(errors), "{:.0f}")
@@ -1222,6 +1379,60 @@ def numbers_order():
         times = [w.time for w in cell_ways(c, M, info["pattern"], 0.05, False, ck)]
         spreads.append(max(times) - min(times))
     put("waysmax", max(spreads), "{:.0f}")
+
+
+def numbers_l_shape():
+    """The L-shape followed through the steps of the planner (ex:lsteps): order with jumps."""
+    from mowersim.paths import end_directions
+    from mowersim.planning.common import Checker, connect
+    from mowersim.planning.headland import link_rings
+    from mowersim.planning.planner import TransferCost, cell_ways, greedy_order, plan
+    lawn, traj, info, res = _final("l_shape")
+    assert info["pattern"] == "skip"
+    other = plan(lawn, M, pattern="adjacent")[0]
+    put("lsother", evaluate(lawn, M, other).time / 60)
+    ck = Checker(lawn, M, 0.05)
+    cost, ways = TransferCost(M, ck), [cell_ways(c, M, "skip", 0.05, False, ck)
+                                       for c in info["cells"]]
+    seq = info["sequence"]
+    assert [i for i, _ in seq] == [1, 0]             # the left cell, then the right one
+    rings = link_rings(info["headland"].rings, M, ck)
+    start = rings.end
+    assert end_directions(rings.segments)[1] is False    # it ends forward
+    total = info["time_estimate"]
+    t_cells = [ways[i][a].time for i, a in seq]
+    t_trans = [t for t, _ in info["transfers"]]
+    put("lsendx", start.x, "{:.1f}")
+    put("lsendy", start.y, "{:.1f}")
+    put("lsheadland", total - sum(t_cells) - sum(t_trans), "{:.1f}")
+    put("lspassesleft", info["plans"][0][1].passes, "{:d}")
+    put("lspassesright", info["plans"][1][1].passes, "{:d}")
+    left, right = ([w.time for w in ways[i]] for i in (1, 0))
+    assert max(left) - min(left) < 0.01
+    put("lstleft", left[0], "{:.1f}")
+    put("lstrightmin", min(right), "{:.1f}")
+    put("lstrightmax", max(right), "{:.1f}")
+    pairs = [(start, w.entry, w.first, False) for ws in ways for w in ws]
+    pairs += [(v.exit, w.entry, w.first, v.last) for i in (0, 1) for v in ways[i]
+              for w in ways[1 - i]]
+    put("lspairs", len(pairs), "{:d}")
+    put("lsdirect", sum(connect(p, q, M, ck, mow=False, before=b, after=a) is not None
+                        for p, q, a, b in pairs), "{:d}")
+    put("lstrone", t_trans[0], "{:.1f}")
+    put("lstrtwo", t_trans[1], "{:.1f}")
+    put("lscells", sum(t_cells) + sum(t_trans), "{:.1f}")
+    put("lstotal", total, "{:.1f}")
+    assert abs(total - res.time) < 1e-6
+    # the greedy order
+    gseq, gtotal = greedy_order(start, ways, cost, False)
+    (i, a), (j, b) = gseq
+    assert (i, j) == (0, 1)
+    put("lsgone", cost(start, ways[i][a].entry, False, ways[i][a].first), "{:.1f}")
+    put("lsgcellone", ways[i][a].time, "{:.1f}")
+    put("lsgtwo", cost(ways[i][a].exit, ways[j][b].entry, ways[i][a].last, ways[j][b].first),
+        "{:.1f}")
+    put("lsgcelltwo", ways[j][b].time, "{:.1f}")
+    put("lsgcells", gtotal, "{:.1f}")
 
 
 def numbers_more_rings():
@@ -1239,6 +1450,9 @@ def numbers_more_rings():
             print(name, pattern, least + 1, r.as_dict(), flush=True)
             if (name, pattern) == ("garden", "skip"):
                 put("ringgardenskiptime", r.time / 60)
+                # a cell whose only pass is a point: one stop is not in the cost
+                assert all(abs(g - p) < 1e-9 for g, p in i["transfers"])
+                assert abs(r.time - i["time_estimate"] - M.t_shift) < 1e-6
             if best is None or r.time < best[0].time:
                 best = r, i
         r, i = best
@@ -2564,8 +2778,8 @@ FIGURES = {
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns, fig_short_jump,
             numbers_passes],
     "ch8": [fig_decomposition, fig_lshape_cells, fig_garden_cells, fig_cell_plans],
-    "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order,
-            numbers_more_rings],
+    "ch9": [fig_small_grid, fig_hybrid, numbers_free, fig_final, fig_breakdown,
+            numbers_l_shape, numbers_order, numbers_more_rings],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,
              numbers_smooth],
     "ch11": [numbers_following, fig_controllers, fig_following],

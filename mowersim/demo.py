@@ -20,7 +20,7 @@ import numpy as np
 
 from .geometry import Lawn, Pose
 from .kinematics import Trajectory
-from .mower import Mower, to_world
+from .mower import MARGIN, Mower, to_world
 from .paths import fastest
 
 
@@ -54,7 +54,7 @@ def turn_extent(mower: Mower, spacing: float) -> tuple[float, float, float]:
 
 def back_and_forth(lawn: Lawn, mower: Mower, overlap: float = 0.05,
                    room_for_turns: bool = True, mow_reverse: bool = False,
-                   margin: float = 0.05) -> Trajectory:
+                   margin: float = MARGIN) -> Trajectory:
     x0, y0, x1, y1 = lawn.bounds
     spacing = mower.cutting_width - overlap
     half = lateral_half_width(mower)

@@ -18,6 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
+MARGIN = 0.15
+"""Default distance (m) kept between the outline of the mower and the boundary of the
+lawn. It is not a dimension of the mower: it covers the errors of the position, of the
+heading, of the steering and of the map of the lawn."""
+
 
 @dataclass(frozen=True)
 class Mower:

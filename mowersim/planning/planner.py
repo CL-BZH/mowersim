@@ -20,7 +20,7 @@ import numpy as np
 
 from ..geometry import Lawn, Pose
 from ..kinematics import Trajectory
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import by_time, end_directions, path_time
 from .cells import Cell, best_decomposition
 from .common import Checker, connect, lateral_half_width
@@ -165,7 +165,7 @@ def greedy_order(start: Pose, ways: list[list[Way]], cost,
 
 
 def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal",
-         overlap: float = 0.05, margin: float = 0.05, headland_passes: int | None = None,
+         overlap: float = 0.05, margin: float = MARGIN, headland_passes: int | None = None,
          smooth: bool = False, directions: str = "estimate", model=None):
     """Complete plan: headland, cells, cells in the best order. ``pattern`` is
     ``adjacent``, ``skip`` or ``best`` (both, keep the faster plan); ``order`` is

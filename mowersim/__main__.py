@@ -26,7 +26,7 @@ from .coverage import evaluate
 from .demo import back_and_forth
 from .geometry import Lawn, Pose
 from .kinematics import Trajectory
-from .mower import Mower
+from .mower import MARGIN, Mower
 from .paths import candidates, path_time
 
 
@@ -196,9 +196,9 @@ def main(argv=None):
                    help="order of the passes (course, chapter 7); best tries both")
     s.add_argument("--order", choices=("optimal", "greedy"), default="optimal",
                    help="order of the cells (course, chapter 9)")
-    s.add_argument("--margin", type=float, default=0.05, metavar="M",
+    s.add_argument("--margin", type=float, default=MARGIN, metavar="M",
                    help="distance in m kept between the mower and the boundary (default "
-                        "0.05; more if the position is not exact, course, chapter 11)")
+                        f"{MARGIN}; how to choose it: course, chapter 11)")
     s.add_argument("--smooth", action="store_true",
                    help="curvature ramps for a steering of limited speed (course, chapter 10)")
     s.add_argument("--directions", choices=("estimate", "search"), default="estimate",

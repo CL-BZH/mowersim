@@ -20,7 +20,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 from ..geometry import Lawn, Pose
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import path_time
 from .cells import is_monotone
 from .common import Checker, polygons
@@ -66,7 +66,7 @@ def estimate(poly, theta: float, mower: Mower, overlap: float = 0.05) -> float:
 
 def cell_time(poly, theta: float, mower: Mower, overlap: float = 0.05,
               pattern: str = "adjacent", checker: Checker | None = None,
-              border: float = 2.02, smooth: bool = False) -> float | None:
+              border: float = 2.12, smooth: bool = False) -> float | None:
     """Time to mow the cell with the planner of chapter 7, from the start of its
     first pass (no transfer). Unless a checker is given, the lawn is the cell
     enlarged by ``border``: the depth of two headland passes, as when the cell is
@@ -77,7 +77,7 @@ def cell_time(poly, theta: float, mower: Mower, overlap: float = 0.05,
     if checker is None:
         big = poly.buffer(border, join_style="mitre")
         lawn = Lawn.make(np.asarray(big.exterior.coords)[:-1], check=False)
-        checker = Checker(lawn, mower, margin=0.05)
+        checker = Checker(lawn, mower, margin=MARGIN)
     p0, _, h0, _, _ = _pass_poses(sw[0], theta, True, mower.deck_offset)
     pp = plan_passes(poly, theta, mower, checker, Pose(*p0, h0), pattern, overlap,
                      variant=(False, True), smooth=smooth)

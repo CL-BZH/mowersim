@@ -14,7 +14,7 @@ from shapely.geometry.polygon import orient
 from ..coverage import Raster
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import by_time, path_time
 
 
@@ -65,7 +65,7 @@ def footprint_samples(mower: Mower, res: float) -> np.ndarray:
 class Checker:
     """Is the mower's footprint on the lawn (shrunk by a safety margin)?"""
 
-    def __init__(self, lawn: Lawn, mower: Mower, margin: float = 0.05, res: float = 0.05):
+    def __init__(self, lawn: Lawn, mower: Mower, margin: float = MARGIN, res: float = 0.05):
         self.mower = mower
         self.margin = margin
         poly = lawn_polygon(lawn).buffer(-margin, join_style="mitre") if margin > 0 \

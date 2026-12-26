@@ -31,6 +31,7 @@ from mowersim.coverage import Raster, effective_width  # noqa: E402
 from mowersim.demo import back_and_forth  # noqa: E402
 from mowersim.planning.common import lateral_half_width  # noqa: E402
 from mowersim.geometry import rectangle, signed_area  # noqa: E402
+from mowersim.mower import MARGIN  # noqa: E402
 from mowersim.paths import candidates, path_time  # noqa: E402
 from mowersim.viz import C, draw_coverage, draw_lawn, draw_mower, draw_trajectory  # noqa: E402
 
@@ -69,6 +70,13 @@ def save_numbers(group: str) -> None:
               for k, v in sorted(table.items())]
     (OUT / f"numbers-{group}.tex").write_text("\n".join(lines) + "\n")
     print("wrote", OUT / f"numbers-{group}.tex", flush=True)
+
+
+def written(group: str, key: str) -> float:
+    """A number that another group of figures has written."""
+    import re
+    text = (OUT / f"numbers-{group}.tex").read_text()
+    return float(re.search(rf"cnum@{key}\\endcsname\{{(.*)\}}", text).group(1))
 
 
 def save(fig, name):
@@ -338,7 +346,7 @@ def _headland(name):
     from mowersim.planning.common import Checker
     from mowersim.planning.headland import link_rings, plan_headland
     lawn = example_lawns()[name]
-    ck = Checker(lawn, M, 0.05)
+    ck = Checker(lawn, M, MARGIN)
     h = plan_headland(lawn, M, passes=2, checker=ck)
     return lawn, h, link_rings(h.rings, M, ck)
 
@@ -402,8 +410,8 @@ def fig_corner():
     from mowersim.planning.common import Checker
     from mowersim.planning.headland import corner_path, unit
     lawn = example_lawns()["rectangle"]
-    ck = Checker(lawn, M, 0.05)
-    c1 = lateral_half_width(M) + 0.05 + 0.05        # margin and the usual slack
+    ck = Checker(lawn, M, MARGIN)
+    c1 = lateral_half_width(M) + MARGIN + 0.05        # margin and the usual slack
     V = np.array([20 - c1, c1])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4))
     cases = ((0.0, M.min_radius, 2 * M.min_radius,
@@ -468,7 +476,7 @@ def slack_totals(lawn, name, rows):
     which a piece of the ring collides is refused."""
     from mowersim.planning.common import Checker, lawn_polygon
     from mowersim.planning.headland import rings_at
-    ck, base = Checker(lawn, M, 0.05), lateral_half_width(M) + 0.05
+    ck, base = Checker(lawn, M, MARGIN), lateral_half_width(M) + MARGIN
     border, s = lawn_polygon(lawn).boundary.length, M.cutting_width - 0.05
     for slack in np.arange(0, 0.501, 0.05):
         c = base + float(slack)
@@ -527,7 +535,7 @@ def fig_headlands():
         res = evaluate(lawn, M, traj)
         d = res.as_dict()
         put(f"hl{name}c", h.first_offset, "{:.3f}")
-        put(f"hl{name}slack", h.first_offset - lateral_half_width(M) - 0.05)
+        put(f"hl{name}slack", h.first_offset - lateral_half_width(M) - MARGIN)
         put(f"hl{name}cut", 100 * res.coverage, "{:.1f}")
         put(f"hl{name}swept", swept_share(lawn, traj), "{:.1f}")
         put(f"hl{name}coll", res.collisions, "{:d}")
@@ -697,7 +705,7 @@ def fig_patterns():
     from mowersim.paths import by_time
     from mowersim.planning.common import Checker
     from mowersim.planning.swaths import _pass_poses
-    ck = Checker(example_lawns()["rectangle"], M, 0.05)
+    ck = Checker(example_lawns()["rectangle"], M, MARGIN)
     first = Trajectory(pp.trajectory.start, pp.transfer.segments).end.theta
     x, y = (pp.swaths[pp.order[slow[0][0] + k]] for k in (-1, 0))
     fwd = (slow[0][0] % 2 == 1) == (math.cos(first - pp.theta) > 0)
@@ -710,7 +718,7 @@ def fig_patterns():
         assert w.letters in ("LRL", "RLR") and all(v > 0 for v in w.lengths)
         return ck.free(p, w.segments(M.min_radius))
     assert not loop_fits(0.0)
-    put("loopshort", next(g for g in range(1, 30) if loop_fits(g / 100)), "{:d}")
+    put("loopshort", next(g for g in range(1, 60) if loop_fits(g / 100)), "{:d}")
     put("shortjumprank", f"{_ordinal(slow[0][0])} to the {_ordinal(slow[0][0] + 1)}")
     cuts = [_plan(n, p)[3].coverage for n in ("rectangle", "l_shape") for p in ("adjacent", "skip")]
     put("patuncutmin", 100 - 100 * max(cuts), "{:.0f}")
@@ -745,10 +753,10 @@ def fig_short_jump():
     fastest word, reaches beyond the room; the three-point turn stays inside."""
     from mowersim.planning.common import footprint_samples
     from mowersim.planning.swaths import turn_ahead
-    jump = float(NUMS.get("defaults", {}).get("shortjump", 2.59))
-    c1, s = lateral_half_width(M) + 0.05 + 0.05, M.cutting_width - 0.05
+    jump = written("defaults", "shortjump")
+    c1, s = lateral_half_width(M) + MARGIN + 0.05, M.cutting_width - 0.05
     border = c1 + 2 * s + M.cutting_width / 2 - 0.05 + M.deck_offset + M.blade_radius
-    room = border - 0.05
+    room = border - MARGIN
     a, b = Pose(0, 0, 0), Pose(2 * M.deck_offset, jump, math.pi)
     v = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift, False, False)
     ws = {rev: min((w.segments(M.min_radius) for w in candidates(a, b, M.min_radius, reverse=rev)),
@@ -1042,7 +1050,7 @@ def fig_garden_cells():
     from mowersim.planning.common import Checker
     from mowersim.planning.headland import plan_headland
     lawn = example_lawns()["garden"]
-    h = plan_headland(lawn, M, passes=2, checker=Checker(lawn, M, 0.05))
+    h = plan_headland(lawn, M, passes=2, checker=Checker(lawn, M, MARGIN))
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
     for ax, own in ((axes[0], False), (axes[1], True)):
         draw_lawn(ax, lawn, alpha=0.5)
@@ -1087,7 +1095,7 @@ def fig_cell_plans():
     from mowersim.planning.headland import link_rings
     from mowersim.planning.swaths import swaths
     lawn, traj, info, _ = _cell_plan("l_shape", "adjacent")
-    end = link_rings(info["headland"].rings, M, Checker(lawn, M, 0.05)).end
+    end = link_rings(info["headland"].rings, M, Checker(lawn, M, MARGIN)).end
     put("cpendx", end.x)
     put("cpendy", end.y)
     for key, (c, pp) in zip(("right", "left"), info["plans"]):
@@ -1283,7 +1291,7 @@ def fig_hybrid():
     from mowersim.planning.search import grid_distance, hybrid_astar
     from mowersim.geometry import rectangle as rect
     lawn = Lawn.make(rect(0, 0, 16, 10), holes=[rect(7.5, 0.0001, 8.5, 6.5)])
-    ck = Checker(lawn, M, 0.05)
+    ck = Checker(lawn, M, MARGIN)
     a, b = Pose(3, 2, math.pi / 2), Pose(13, 2, -math.pi / 2)
     trace = []
     segs = hybrid_astar(a, b, M, ck, trace=trace)
@@ -1375,7 +1383,7 @@ def numbers_order():
     from mowersim.planning.common import Checker
     from mowersim.planning.planner import cell_ways
     lawn, traj, info, res = _final("garden")
-    ck = Checker(lawn, M, 0.05)
+    ck = Checker(lawn, M, MARGIN)
     spreads = []
     for c in info["cells"]:
         times = [w.time for w in cell_ways(c, M, info["pattern"], 0.05, False, ck)]
@@ -1393,7 +1401,7 @@ def numbers_l_shape():
     assert info["pattern"] == "skip"
     other = plan(lawn, M, pattern="adjacent")[0]
     put("lsother", evaluate(lawn, M, other).time / 60)
-    ck = Checker(lawn, M, 0.05)
+    ck = Checker(lawn, M, MARGIN)
     cost, ways = TransferCost(M, ck), [cell_ways(c, M, "skip", 0.05, False, ck)
                                        for c in info["cells"]]
     seq = info["sequence"]
@@ -1654,7 +1662,7 @@ def fig_smooth_turns():
     put("smturn3p", np.mean([x for k, x in zip(j, dt) if k < jf]), "{:.1f}")
     put("smturnfwd", np.mean([x for k, x in zip(j, dt) if k >= jf]), "{:.1f}")
     put("smturnroom", np.mean(da), "{:.1f}")
-    jump = float(NUMS.get("defaults", {}).get("shortjump", 2.59))    # the jump of chapter 7
+    jump = written("defaults", "shortjump")    # the jump of chapter 7
     assert not any(sg.reverse for sg in fastest_turn(M, jump, smooth=True))
     put("smlooptime", turn_time(M, jump, smooth=True))
     put("smahead3p", turn_ahead(M, sp, smooth=True), "{:.3f}")
@@ -1662,8 +1670,8 @@ def fig_smooth_turns():
                           turn_ahead(M, (jf + 1) * sp, smooth=True)), "{:.3f}")
     for key in ("3p", "fwd"):                       # the headland passes with ramps
         a = float(NUMS[_GROUP[0]][f"smahead{key}"])
-        c1 = lateral_half_width(M) + 0.05 + 0.05
-        put(f"smhl{key}", 1 + math.ceil((a + 0.05 - round(M.deck_offset + M.blade_radius + c1
+        c1 = lateral_half_width(M) + MARGIN + 0.05
+        put(f"smhl{key}", 1 + math.ceil((a + MARGIN - round(M.deck_offset + M.blade_radius + c1
                                                      + M.cutting_width / 2, 2))
                                         / round(sp, 2)), "{:d}")
     axes[0].set_ylabel("time of the fastest turn (s)")
@@ -1773,7 +1781,7 @@ def numbers_smooth():
         put(f"sm{name}samecut", 100 * same.coverage, "{:.1f}")
         put(f"sm{name}sametime", same.time / 60)
         put(f"sm{name}samecost", 100 * (res.time - same.time) / same.time, "{:.0f}")
-        for key, checker in (("free", None), ("after", Checker(lawn, M, margin=0.05))):
+        for key, checker in (("free", None), ("after", Checker(lawn, M, margin=MARGIN))):
             traj, stats = smooth(_final(name)[1], M, checker)
             after = evaluate(lawn, M, traj)
             put(f"sm{name}{key}cut", 100 * after.coverage, "{:.1f}")
@@ -1789,12 +1797,13 @@ def numbers_smooth():
     # why the distance to the planned path is limited: the second ring round the tree
     from mowersim.planning.headland import plan_headland
     from mowersim.smooth import MAX_SHIFT, path_distance
+    # planned for a margin of 5 cm: with the default one, the smoothing finds no solution
     ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
 
     def reach(r):
         s = r.trajectory.sample(0.1)
         return float(np.hypot(s.x - tree[0], s.y - tree[1]).max())
-    ring = max((r for r in plan_headland(lawn, M, passes=3, checker=ck).rings
+    ring = max((r for r in plan_headland(lawn, M, passes=3, checker=ck, margin=0.05).rings
                 if r.closed and reach(r) < 4), key=reach)
     far, _ = smooth(ring.trajectory, M, ck, max_shift=math.inf)
     kept, stats = smooth(ring.trajectory, M, ck)
@@ -1805,7 +1814,7 @@ def numbers_smooth():
     put("smtreedist", path_distance(ring.start, ring.segments, far.segments), "{:.1f}")
     # at the corners of the rectangle, where the code does not limit it
     lawn = example_lawns()["rectangle"]
-    ck, moved = Checker(lawn, M, margin=0.05), []
+    ck, moved = Checker(lawn, M, margin=MARGIN), []
     for r in plan_headland(lawn, M, passes=4, checker=ck).rings:
         ramps, _ = smooth(r.trajectory, M, ck)
         moved.append(path_distance(r.start, r.segments, ramps.segments))
@@ -1824,11 +1833,12 @@ def numbers_garden_jumps():
     put("gjshort", sum(any(sg.curvature == 0 and sg.length < 0.05 for sg in j)
                        for j in jumps), "{:d}")
     a, b = max(jumps, key=lambda j: abs(j[1].curvature - j[0].curvature))
-    assert not a.reverse and a.curvature < 0 < b.curvature
+    print("largest jump", a, b, "at", sum(sg.length for sg in segs[:segs.index(b)]))
+    jump = abs(b.curvature - a.curvature)
     put("gjfrom", a.curvature)
     put("gjto", b.curvature)
-    put("gjjump", b.curvature - a.curvature)
-    put("gjneed", (b.curvature - a.curvature) / sharpness(M))
+    put("gjjump", jump)
+    put("gjneed", jump / sharpness(M, b.reverse))
     put("gjlen", b.length)
 
 
@@ -1961,6 +1971,54 @@ def numbers_following():
     put("fwtwostart", lam - half + 4, "{:.1f}")
     put("fwonetob", half + 3, "{:.1f}")
     put("fwdeckone", 100 * M.deck_offset * math.sin(rad(1)), "{:.1f}")
+
+
+def _runs_clear(job):
+    """Clearance (m) of one simulated run of the plan of the rectangle with ramps."""
+    from mowersim.follow import Follower, follow
+    lawn, traj, pos, head, seed = job
+    return _clearance(lawn, follow(traj, M, Follower(noise_pos=pos, noise_heading_deg=head,
+                                                     seed=seed)).trajectory)
+
+
+def numbers_margin_runs():
+    """Section "Choosing the margin": a hundred runs at each level of error. The margin a
+    run needs is the default one minus its smallest clearance."""
+    from multiprocessing import Pool
+    lawn, traj = _smooth_plan("rectangle")[:2]
+    with Pool(2) as pool:
+        for pos, head in ((0.02, 0.5), (0.05, 1.0), (0.10, 2.0)):
+            clear = np.sort(pool.map(_runs_clear, [(lawn, traj, pos, head, k)
+                                                   for k in range(100)]))
+            need, k = 100 * (MARGIN - clear), f"mr{int(round(100 * pos))}"
+            put(k + "median", float(np.median(need)), "{:.0f}")
+            put(k + "ninety", float(np.sort(need)[94]), "{:.0f}")   # 95 runs need less
+            put(k + "max", float(need.max()), "{:.0f}")
+            put(k + "off", int((clear < 0).sum()), "{:d}")
+            print(pos, "needed margins (cm)", np.round(np.sort(need)[::-1], 1).tolist(),
+                  flush=True)
+
+
+def numbers_margins():
+    """Section "Choosing the margin": what the errors of the pose move at the front
+    corner, the tilt of an antenna, and the plans of the example lawns with a smaller
+    and a larger margin than the default one."""
+    from mowersim.planning.planner import plan
+    rad, front = math.radians, M.wheelbase + M.front_overhang
+    put("mgheadhalf", 100 * front * math.sin(rad(0.5)), "{:.1f}")
+    put("mgheadone", 100 * front * math.sin(rad(1.0)), "{:.1f}")
+    put("mgtilt", 150 * math.sin(rad(3.0)), "{:.1f}")
+    put("mgtiltone", 150 * math.sin(rad(1.0)), "{:.1f}")
+    for cm in (5, 25):
+        put(f"mgstrip{cm}", M.deck_margin + cm / 100 + 0.05)
+        for name in ("rectangle", "l_shape", "garden"):
+            lawn = example_lawns()[name]
+            traj, info = plan(lawn, M, margin=cm / 100)
+            res = evaluate(lawn, M, traj)
+            assert res.collisions == 0
+            put(f"mg{name}{cm}cut", 100 * res.coverage, "{:.1f}")
+            put(f"mg{name}{cm}time", res.time / 60)
+            print(name, cm, info["pattern"], 100 * res.coverage, res.time / 60, flush=True)
 
 
 def fig_controllers():
@@ -2149,7 +2207,7 @@ def _follow_table(name="rectangle"):
         k = f"folfb{int(round(100 * pos))}"
         worst = min(100 * min(clear), float(NUMS[_GROUP[0]][k + "clearv"]))
         put(k + "clearall", worst, "{:.1f}")
-        put(k + "marginall", 5.0 - worst, "{:.0f}")
+        put(k + "marginall", 100 * MARGIN - worst, "{:.0f}")
         print(pos, "clearance of nine more runs", [round(100 * c, 1) for c in clear], flush=True)
     from scipy.stats import norm
     for p in (2, 5):                                # the example of the gaps
@@ -2233,7 +2291,7 @@ def fig_one_cell():
     from mowersim.planning.learn import cell_time
     from mowersim.planning.swaths import swaths
     cell, log = ShPolygon(ONE_CELL), []
-    band = cell.buffer(2.02, join_style="mitre")
+    band = cell.buffer(2.12, join_style="mitre")
     with _spy_turns(log):
         t = cell_time(cell, 0.0, M)
     sw = swaths(cell, 0.0, M)
@@ -2268,7 +2326,7 @@ def fig_one_cell():
     put("ocfirst", free.segments[0].length)
     put("ocfirstplain", log[0][4][0].length)
     lawn = Lawn.make(np.asarray(band.exterior.coords)[:-1], check=False)
-    checker = Checker(lawn, M, 0.05)
+    checker = Checker(lawn, M, MARGIN)
     assert not checker.free(a, free.segments)
     smp, pts = Trajectory(a, free.segments).sample(0.01), footprint_samples(M, 0.05)
     # signed distance to the oblique edge of the band, positive outside
@@ -2584,7 +2642,7 @@ def fig_search_plans():
     from mowersim.planning.swaths import candidate_directions
     for name in ("l_shape", "garden"):
         lawn = example_lawns()[name]
-        checker, cells, times, plans = Checker(lawn, M, margin=0.05), {}, {}, {}
+        checker, cells, times, plans = Checker(lawn, M, margin=MARGIN), {}, {}, {}
         for how in ("estimate", "search"):
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
             cells[how], plans[how] = info["cells"], info
@@ -2860,7 +2918,7 @@ def fig_turn_room():
     put("turnabove", above)
     put("turnbelow", below)
     put("standing", front_reach(M))
-    put("firstpass", below + 0.05)
+    put("firstpass", below + MARGIN)
     fig, ax = plt.subplots(figsize=(3.6, 3.1))              # drawn at the size it is printed
     ax.plot(world[:, 0], world[:, 1], ",", color="0.78", zorder=1)
     # the outline of the mower at the start, at the cusps and at the end
@@ -3194,12 +3252,13 @@ def fig_tree_ring():
     from mowersim.planning.headland import plan_headland
     from mowersim.smooth import curvature_jumps, path_distance, sharpness, smooth
     lawn = example_lawns()["garden"]
+    # planned for a margin of 5 cm: with the default one, the smoothing finds no solution
     ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
 
     def reach(r):
         s = r.trajectory.sample(0.1)
         return float(np.hypot(s.x - tree[0], s.y - tree[1]).max())
-    rings = plan_headland(lawn, M, passes=3, checker=ck).rings
+    rings = plan_headland(lawn, M, passes=3, checker=ck, margin=0.05).rings
     ring = max((r for r in rings if r.closed and reach(r) < 4), key=reach)
     far, _ = smooth(ring.trajectory, M, ck, max_shift=math.inf)
     arcs = [sg for sg in ring.segments if sg.curvature != 0]
@@ -3303,7 +3362,7 @@ def fig_random_cells():
     for ax in axes:
         cell = random_cell(rng)
         theta = float(rng.choice([0.0, math.pi / 4, math.pi / 2]))
-        border = cell.buffer(2.02, join_style=2)
+        border = cell.buffer(2.12, join_style=2)
         ax.fill(*border.exterior.xy, color="#e0e0e0")
         ax.fill(*cell.exterior.xy, color="#c8e6c9", ec="#2e7d32", lw=0.8)
         for sw in swaths(cell, theta, M):
@@ -3414,7 +3473,8 @@ FIGURES = {
     "ch10": [fig_late, fig_ramp, numbers_ramp, fig_ccuturn, fig_adjust, numbers_stages,
              fig_clothoid, fig_smooth_turns, fig_tree_ring, fig_smooth_plans,
              numbers_smooth, numbers_garden_jumps],
-    "ch11": [numbers_following, fig_controllers, fig_following],
+    "ch11": [numbers_following, fig_controllers, fig_following, numbers_margin_runs,
+             numbers_margins],
     "ch12": [fig_one_cell, fig_random_cells, numbers_turns, numbers_one_model, fig_learning,
              fig_search_plans],
 }

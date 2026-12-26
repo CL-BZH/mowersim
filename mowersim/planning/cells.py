@@ -26,7 +26,7 @@ from shapely import affinity
 from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import end_directions
 from .common import polygons
 from .swaths import candidate_directions, estimate_time, min_forward_jump, swaths, turn_time
@@ -220,7 +220,7 @@ def passes_per_line(poly, theta: float, mower: Mower, overlap: float = 0.05) -> 
 
 
 def plan_cells(lawn, mower: Mower, pattern: str = "adjacent", overlap: float = 0.05,
-               margin: float = 0.05, headland_passes: int | None = None,
+               margin: float = MARGIN, headland_passes: int | None = None,
                own_directions: bool = True):
     """Headland, decomposition of the interior, then the cells one after the other,
     each time the cell whose first or last swath (by lateral position) has an end

@@ -20,6 +20,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import numpy as np
 
+from mowersim.mower import MARGIN      # distance kept between the outline and the border
+
 # The steering trapezoid of Figure fig:linkage (an illustration, not a parameter of
 # the mower): distance between the kingpins and length of the arms (m).
 LINK_K, LINK_ARM = 0.60, 0.15
@@ -340,7 +342,6 @@ def raster_cells(M, put):
 
 
 OVERLAP = 0.05        # default overlap between neighbouring passes (m)
-MARGIN = 0.05         # default margin between the footprint and the border (m)
 
 
 def next_pass(M, put):
@@ -787,15 +788,23 @@ def swaths(M, put):
     def rs_time(jump):
         return min(path_time(w.segments(R), *speeds, before=False, after=False)
                    for w in candidates(Pose(0, 0, 0), Pose(2 * d, jump, math.pi), R))
+    short = min(candidates(Pose(0, 0, 0), Pose(2 * d, 2 * s + last, math.pi), R),
+                key=lambda w: path_time(w.segments(R), *speeds, False, False))
+    assert (short.letters, [t > 0 for t in short.lengths]) == ("LRL", [True, False, True])
     put("shortjumprs", rs_time(2 * s + last))
-    # the word that is the fastest if the stop at its end is forgotten
-    words = [w for w in candidates(Pose(0, 0, 0), Pose(2 * d, 2 * s + last, math.pi), R)]
+    # a jump near the limit, where another word is the fastest if the stop at its end is
+    # forgotten
+    near = 2.6
+    words = candidates(Pose(0, 0, 0), Pose(2 * d, near, math.pi), R)
     alone = min(words, key=lambda w: path_time(w.segments(R), *speeds))
     joined = min(words, key=lambda w: path_time(w.segments(R), *speeds, False, False))
     assert (alone.letters, [t > 0 for t in alone.lengths]) == ("LRLR", [True, True, False, False])
     assert (joined.letters, [t > 0 for t in joined.lengths]) == ("LRL", [True, False, True])
-    put("shortjumpalone", path_time(alone.segments(R), *speeds))
-    put("shortjumpstop", path_time(alone.segments(R), *speeds, False, False))
+    assert turn_time(M, near) < rs_time(near)
+    put("nearjump", near)
+    put("nearjumprs", rs_time(near))
+    put("nearjumpalone", path_time(alone.segments(R), *speeds))
+    put("nearjumpstop", path_time(alone.segments(R), *speeds, False, False))
     reach = turn_ahead(M, 2 * s + last)
     put("shortjumpahead", reach, "{:.3f}")
     room = c1 + 2 * s + w / 2 - o - MARGIN + df

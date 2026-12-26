@@ -26,7 +26,7 @@ from shapely.geometry import LineString
 
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import end_directions, path_time
 from .common import Checker, Connection, connect, lateral_half_width, polygons, unit
 
@@ -324,7 +324,7 @@ def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pos
 
 def plan_simple(lawn: Lawn, mower: Mower, pattern: str = "adjacent", theta: float | None = None,
                 headland_passes: int | None = None, overlap: float = 0.05,
-                margin: float = 0.05):
+                margin: float = MARGIN):
     """Headland, then parallel passes over the interior: a complete plan for a lawn
     whose interior every pass line crosses once (convex, or monotone in the chosen
     direction). Returns (trajectory, info)."""

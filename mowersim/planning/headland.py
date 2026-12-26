@@ -33,7 +33,7 @@ from shapely.geometry.polygon import orient
 
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
-from ..mower import Mower
+from ..mower import MARGIN, Mower
 from ..paths import end_directions, path_time
 from .common import (Checker, Connection, connect, deck_front, lateral_half_width, lawn_polygon,
                      polygons, unit)
@@ -490,7 +490,7 @@ def rings_at(lawn: Lawn, offset: float, mower: Mower, checker: Checker, need: fl
 
 
 def plan_headland(lawn: Lawn, mower: Mower, passes: int = 2, overlap: float = 0.05,
-                  margin: float = 0.05, mow_reverse: bool = False,
+                  margin: float = MARGIN, mow_reverse: bool = False,
                   checker: Checker | None = None, max_slack: float = 0.5,
                   break_cost: float = 4.0, min_slack: float = 0.0) -> Headland:
     """Headland rings. The first ring keeps the clearance h + margin + e from the

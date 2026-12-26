@@ -140,16 +140,15 @@ area is the sum of the signed areas, $A=A_s(P_0)+A_s(P_1)+\dots+A_s(P_k)$
   \draw[edge, brown!60!black] (3.6,3.8) -- (5.6,4.0);
   \draw[edge, brown!60!black] (5.6,4.0) -- (6.0,1.8);
   \draw[edge, brown!60!black] (6.0,1.8) -- (3.2,2.0);
-  \node[brown!50!black, align=center, font=\scriptsize] at (4.6,2.9)
-    {hole\\(clockwise)};
+  \node[brown!50!black, font=\scriptsize] at (4.6,2.9) {hole};
   \node[green!35!black] at (1.5,2.0) {$\Omega$};
   \node[green!35!black, anchor=south west] at (6.9,5.3)
     {border (counter-clockwise)};
   \draw[->, very thick, blue!70!black] (2.4,0.18) -- (3.6,0.27);
   \draw[->, blue!70!black] (3.0,0.24) -- (2.95,0.95)
     node[above, font=\footnotesize] {left};
-  \draw[->, very thick, blue!70!black] (5.9,2.3) -- (6.05,1.6);
-  \draw[->, blue!70!black] (6.0,1.95) -- (6.7,2.1)
+  \draw[->, very thick, blue!70!black] (5.827,2.75) -- (5.964,2.0);
+  \draw[->, blue!70!black] (5.89,2.4) -- (6.58,2.525)
     node[right, font=\footnotesize] {left};
 \end{tikzpicture}}{The border (green) is walked counter-clockwise and
 the hole (brown) clockwise, as the arrows on the edges show. Either way,
@@ -227,7 +226,7 @@ number of switches exactly when it started inside.
   \fill (1,0.8) circle (0.05) node[below left] {$X_1$};
   \draw[->, blue!70!black] (1,0.8) -- (6,0.8);
   \foreach \x in {4} \draw[red!70!black] (\x,0.8) circle (0.08);
-  \fill (2.3,2.2) circle (0.05) node[left] {$X_2$};
+  \fill (2.3,2.2) circle (0.05) node[above] {$X_2$};
   \draw[->, blue!70!black] (2.3,2.2) -- (6,2.2);
   \draw[red!70!black] (3.608,2.2) circle (0.08);
   \draw[red!70!black] (4,2.2) circle (0.08);

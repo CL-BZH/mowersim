@@ -153,8 +153,8 @@ section shows why.
     \draw[->, very thick, blue!70!black] (2.4,0.18) -- (3.6,0.27);
     \draw[->, blue!70!black] (3.0,0.24) -- (2.95,0.95)
       node[above, font=\footnotesize] {left};
-    \draw[->, very thick, blue!70!black] (5.9,2.3) -- (6.05,1.6);
-    \draw[->, blue!70!black] (6.0,1.95) -- (6.7,2.1)
+    \draw[->, very thick, blue!70!black] (5.827,2.75) -- (5.964,2.0);
+    \draw[->, blue!70!black] (5.89,2.4) -- (6.58,2.525)
       node[right, font=\footnotesize] {left};
   \end{tikzpicture}
   \end{minipage}\hfill
@@ -696,20 +696,21 @@ walk.
   $Y'$ be two points of $S$, not vertices (Figure~\ref{fig:polygonside}, a). The
   edge $S$ meets the other edges only at its ends, so the segment $[Y, Y']$ does
   not meet $F$. The function $\operatorname{dist}(\cdot, F)$ is continuous
-  (Proposition~\ref{prop:mcontfns}~(i)) and positive on this segment, which is
-  compact; therefore, by Theorem~\ref{thm:mextreme}, it has a smallest value
-  $\delta > 0$ there. Let $\mathcal R$ be the open rectangle on the left of
-  $S$ with the side $[Y, Y']$ and the width $\delta$. A point of $\mathcal R$ is
-  not on the line of $S$, and is at a distance less than $\delta$ from a point
-  of $[Y, Y']$, whereas the points of $F$ are at a distance of at least $\delta$
-  from all the points of $[Y, Y']$. Hence $\mathcal R$ does not meet
-  $\partial P$. Since $\mathcal R$ is convex, hence connected
-  (Theorem~\ref{thm:mconnected}~(iv)), $\mathcal R$ lies in one component of
-  $\R^2 \setminus \partial P$ (Proposition~\ref{prop:mcomponents}~(i)). The left
-  half-disc at $Y$ and the left half-disc at $Y'$ both have points in $\mathcal
-  R$, and each lies in one component; so both lie in the same component as
-  $\mathcal R$. Therefore $P$ is on the left at $Y$ if and only if $P$ is on the
-  left at $Y'$.
+  (Proposition~\ref{prop:mcontfns}~(i)), and positive on this segment by
+  Proposition~\ref{prop:mdiscs}~(iv), since $F$ is closed. The segment is
+  compact; therefore, by Theorem~\ref{thm:mextreme}, this function has a
+  smallest value $\delta > 0$ on $[Y, Y']$. Let $\mathcal R$ be the open
+  rectangle on the left of $S$ with the side $[Y, Y']$ and the width $\delta$. A
+  point of $\mathcal R$ is not on the line of $S$, and is at a distance less
+  than $\delta$ from a point of $[Y, Y']$, whereas the points of $F$ are at a
+  distance of at least $\delta$ from all the points of $[Y, Y']$. Hence
+  $\mathcal R$ does not meet $\partial P$. Since $\mathcal R$ is convex, hence
+  connected (Theorem~\ref{thm:mconnected}~(iv)), $\mathcal R$ lies in one
+  component of $\R^2 \setminus \partial P$
+  (Proposition~\ref{prop:mcomponents}~(i)). The left half-disc at $Y$ and the
+  left half-disc at $Y'$ both have points in $\mathcal R$, and each lies in one
+  component; so both lie in the same component as $\mathcal R$. Therefore $P$ is
+  on the left at $Y$ if and only if $P$ is on the left at $Y'$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -719,10 +720,11 @@ walk.
     \fill[blue!25] (0.6,0) rectangle (2.7,0.75);
     \draw[blue!70!black, dashed] (0.6,0) -- (0.6,0.75) -- (2.7,0.75) --
       (2.7,0);
-    \draw[orange!80!black] (1.05,0) arc[start angle=0, end angle=180,
-      radius=0.45];
-    \draw[orange!80!black] (3.15,0) arc[start angle=0, end angle=180,
-      radius=0.45];
+    % the radius of a half-disc, dist(Y, F), is at least the width 0.75 of R
+    \draw[orange!80!black] (1.4,0) arc[start angle=0, end angle=180,
+      radius=0.8];
+    \draw[orange!80!black] (3.6,0) arc[start angle=0, end angle=180,
+      radius=0.9];
     \draw[thick, green!40!black] (-0.3,0) -- (3.7,0);
     \draw[->, thick, green!40!black] (-0.3,0) -- (1.85,0);
     \fill (0.6,0) circle (0.05) node[below] {$Y$};
@@ -754,7 +756,8 @@ walk.
   \caption{The side of the polygon $P$ (green) along $\partial P$, walked in the
     direction of the arrows. (a) The rectangle $\mathcal R$ (blue) lies on the
     left of the edge $S$ and has points in the left half-discs at $Y$ and at
-    $Y'$ (orange). (b) At the vertex $V$, the sector $\Sigma$ (blue) is on the
+    $Y'$ (orange), whose radii are at least the width $\delta$ of $\mathcal
+    R$. (b) At the vertex $V$, the sector $\Sigma$ (blue) is on the
     left of the edge $S$ by which the walker arrives and on the left of the edge
     $S'$ by which the walker leaves.}
   \label{fig:polygonside}
@@ -846,7 +849,7 @@ same is true of any shape, and we shall use it for the two blades together.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\textwidth]{figures/disc_cells}
+  \includegraphics[width=0.74\textwidth]{figures/disc_cells}
   \caption{The disc of one blade of the default mower (radius
   \SI{\cnum{rcm}}{\centi\metre}, blue)
     on the raster of \SI{\cnum{hcm}}{\centi\metre} cells; a cell counts as
@@ -898,8 +901,6 @@ same is true of any shape, and we shall use it for the two blades together.
 
 For the disc of one blade, $a = \pi r^2$, and the average is $\pi r^2/h^2$.
 
-% keep this paragraph on the page of its figure
-\par\vspace{0pt plus 5cm}\penalty-250\vspace{0pt plus -5cm}
 In one dimension, the count varies in the same way for a segment of length
 $2r = \cnum{twoRh}\,h$ on a row of points $h$ apart: it contains
 \cnum{twoRh} of them, or \cnum{twoRhone} when its two ends fall exactly on
@@ -928,6 +929,8 @@ near it, only lawn cells count.)
   \label{fig:segcount}
 \end{figure}
 
+% keep this paragraph and the proposition on the page of their figure
+\par\vspace{0pt plus 6cm}\penalty-250\vspace{0pt plus -6cm}
 The deck has two blades, with their axes a distance $c$ apart
 (Chapter~\ref{ch:mower}; $c = \SI{\cnum{mc}}{\metre}$ for the default
 mower).
@@ -1117,7 +1120,8 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   (Proposition~\ref{prop:mlawnboundary}). Number the segments of the boundary
   $1, \dots, n$, the border and all the
   holes together, as in the statement (for the garden of
-  Figure~\ref{fig:lawns}, $n = 156$: Example~\ref{ex:gardenraster}), and
+  Figure~\ref{fig:lawns}, $n = \cnum{gardensegments}$:
+  Example~\ref{ex:gardenraster}), and
   let $\ell_i$ be the length of segment $i$, so that $\ell_1 + \dots +
   \ell_n = \ell_\partial$. The points within distance $\varepsilon$ of segment
   $i$
@@ -1237,8 +1241,14 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   the error would be another one). The errors of the cells largely cancel along
   the curved border and around the tree, whose edges cross the grid at many
   angles. The flower bed runs along the grid, but its sides,
-  \SI{5}{\metre} and \SI{3}{\metre}, are whole multiples of $h$, so its cells
-  are counted without error. In general, a boundary that runs along the grid
+  \SI{\cnum{gardenbedx}}{\metre} and \SI{\cnum{gardenbedy}}{\metre}, are
+  whole multiples of $h$: $\cnum{gardenbedx}/\cnum{hm} = \cnum{gardenbednx}$
+  columns and $\cnum{gardenbedy}/\cnum{hm} = \cnum{gardenbedny}$ rows of cell
+  centres lie in the flower bed, and $\cnum{gardenbednx} \times
+  \cnum{gardenbedny} \times \cnum{hm}^2 =
+  \SI{\cnum{gardenbedarea}}{\metre\squared}$ is its exact area: what the cells
+  along one side add, those along the opposite side remove. In general, a
+  boundary that runs along the grid
   does not benefit from the cancellation, as Figure~\ref{fig:raster}~(b) shows.
   The code therefore measures the lawn
   and the cut grass on the same raster, so that the coverage ratio compares

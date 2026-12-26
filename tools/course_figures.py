@@ -27,7 +27,7 @@ from mowersim import Lawn, Mower, Pose, Trajectory, evaluate, example_lawns  # n
 from mowersim.coverage import Raster, effective_width  # noqa: E402
 from mowersim.demo import back_and_forth  # noqa: E402
 from mowersim.planning.common import lateral_half_width  # noqa: E402
-from mowersim.geometry import rectangle  # noqa: E402
+from mowersim.geometry import rectangle, signed_area  # noqa: E402
 from mowersim.paths import candidates, path_time  # noqa: E402
 from mowersim.viz import C, draw_coverage, draw_lawn, draw_mower, draw_trajectory  # noqa: E402
 
@@ -148,6 +148,7 @@ def fig_raster():
                      f"cut {result.cut_area:.2f} m², exact {band:.2f} m²",
                      fontsize=8)
         ax.tick_params(labelsize=7)
+    fig.subplots_adjust(wspace=0.32)        # the tick labels clear of the panel before
     save(fig, "raster.pdf")
 
 
@@ -1812,6 +1813,14 @@ def numbers_lawn():
     put("gardenborder", n_out, "{:d}")
     for k, nh in enumerate(n_holes):
         put(f"gardenhole{k + 1}", nh, "{:d}")
+    # the flower bed (a rectangle along the axes): its sides, in metres and in cells
+    bed = garden.holes[1]
+    sides = np.ptp(bed, axis=0)
+    assert abs(signed_area(bed)) == sides[0] * sides[1]
+    for axis, side in zip("xy", sides):
+        put(f"gardenbed{axis}", side, "{:.0f}")
+        put(f"gardenbedn{axis}", side / 0.05, "{:.0f}")
+    put("gardenbedarea", sides[0] * sides[1], "{:.0f}")
     n = n_out + sum(n_holes)
     put("gardensegments", n, "{:d}")
     rings = [garden.outer, *garden.holes]
@@ -1861,6 +1870,8 @@ def numbers_lawn():
                for i in range(n) for j in range(n) for eps in (0.0, 1e-9)]
     other = [deck((i + 0.5) / n, (j + 0.5) / n, phi) for phi in np.radians(np.arange(0.5, 90, 0.5))
              for i in range(n) for j in range(n)]
+    # the fewest cells are at rare positions, between those of the grid: one of them
+    other.append(deck(0.5433, 0.4969, math.radians(18.416)))
     put("deckalignedmin", min(aligned), "{:d}")
     put("deckalignedmax", max(aligned), "{:d}")
     put("deckothermin", min(other), "{:d}")

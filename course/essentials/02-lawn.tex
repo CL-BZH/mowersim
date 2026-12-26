@@ -2,13 +2,14 @@
 \esschapter{ch:lawn}{The lawn}{A lawn is a polygon with polygonal
 holes. Its area comes from the shoelace formula, a point is on it when a
 ray from the point crosses its edges an odd number of times, and the
-simulator measures everything on a raster of small square cells, whose
-error grows like the perimeter times the cell size.}
+simulator measures areas on a raster of small square cells, whose error is at
+most of the order of the perimeter times the cell size.}
 
 \esssection{Polygons with holes}
 
 \begin{essdef}[3]{Simple polygon}{def:polygon}
-Let $V_1,\dots,V_n$ be points $V_i=(x_i,y_i)$, with $V_{n+1}=V_1$. The
+Let $V_1,\dots,V_n$ be $n\ge3$ distinct points $V_i=(x_i,y_i)$, with
+$V_{n+1}=V_1$. The
 edges $[V_i,V_{i+1}]$ form a \emph{simple closed polygonal line} when
 two edges meet only if they are consecutive, and then only at their
 common vertex. By the Jordan curve theorem, the complement of this line
@@ -62,8 +63,8 @@ and $P_1,\dots,P_k$ are the \emph{holes} (trees, flower beds,
 buildings). The boundary of the lawn is made of the border and of the
 edges of the holes:
 $\partial\Omega=\partial P_0\cup\partial P_1\cup\dots\cup\partial P_k$.
-The mower must cut all of $\Omega$, and the body of the mower must stay
-in $\Omega$.
+The mower must cut the grass of $\Omega$ while its body and its deck housing
+stay in $\Omega$, so a thin band along the boundary cannot be cut.
 \end{essdef}
 
 \esstikz{\begin{tikzpicture}[scale=0.55, >=Stealth, font=\small]
@@ -114,8 +115,9 @@ $\partial P_2$ of the holes (brown).}
 
 \begin{essdef}[2]{Orientation}{fig:orientation}
 A polygon $P$ is \emph{counter-clockwise} when $P$ is on the left as one
-walks along $\partial P$ in the order of its vertices, \emph{clockwise}
-otherwise. The
+walks along $\partial P$ in the order of its vertices, \emph{clockwise} when
+$P$ is on the right; the side is the same along all the edges
+(Proposition~\bk{prop:polygonside}). The
 code stores the border counter-clockwise and the holes clockwise: the
 lawn is then always on the left of the direction of walking, and its
 area is the sum of the signed areas, $A=A_s(P_0)+A_s(P_1)+\dots+A_s(P_k)$
@@ -172,7 +174,8 @@ minus
 that area if it is clockwise. The area of a lawn is the area of $P_0$
 minus those of its holes.
 \esswords{each edge adds the signed area of the triangle it forms with
-the origin; what is left is the polygon, wherever the origin is.}
+the origin; for a counter-clockwise polygon, what is left is the polygon,
+wherever the origin is.}
 \end{essthm}
 
 \begin{essproof}[2]{Green's theorem, edge by edge}{prop:shoelace}
@@ -198,6 +201,10 @@ ray (half-line) from $X$ that passes through no vertex of $P$. Then
 $X\in P$ if and only if the ray crosses the edges of $P$ an odd number
 of times. For a lawn, the same holds with the crossings of the
 border and of the holes counted together (for a ray through no vertex).
+For a horizontal ray to the right that may pass through vertices, count the
+edges with one end at the height of $X$ or above, the other end strictly below,
+and their point at this height on the right of $X$
+(Proposition~\bk{prop:crossinghalf}).
 \end{essthm}
 
 \begin{essproof}[2]{Each crossing switches sides}{prop:crossing}
@@ -231,7 +238,8 @@ twice.}
 \esssection{The raster}
 
 \begin{essdef}[3]{Raster}{def:raster}
-A \emph{raster} of resolution $h$ is a grid of square cells of side $h$.
+A \emph{raster} of resolution $h$ is a grid of square cells of side $h$ that
+covers the plane.
 A cell is a \emph{lawn cell} if its centre is in $\Omega$. The
 \emph{raster area} $A_{\mathrm{raster}}$ is $h^2$ times the number of
 lawn cells. The simulator records on the same raster what has been cut
@@ -239,8 +247,8 @@ lawn cells. The simulator records on the same raster what has been cut
 \end{essdef}
 
 \begin{essthm}[1]{Overlap of two discs}{prop:lens}
-Two discs of radius $r$ whose centres are $c<2r$ apart overlap on a lens
-of area
+Two discs of radius $r$ whose centres are $c$ apart, $0<c<2r$, overlap on a
+lens of area
 \[
   2r^2\arccos\frac{c}{2r}-\frac c2\sqrt{4r^2-c^2}.
 \]
@@ -255,9 +263,9 @@ be made of $n$ segments of total length $\ell_\partial$. Then
 \[
   \bigl|A_{\mathrm{raster}}-A\bigr|\le2\sqrt2\,h\,\ell_\partial+2\pi\,n\,h^2.
 \]
-\esswords{only the cells cut by the boundary can be misclassified, so the
-error grows like the perimeter times the cell size; halving $h$ roughly
-halves the bound.}
+\esswords{only the cells cut by the boundary make an error, so the error is at
+most of the order of the perimeter times the cell size; when $h$ is small
+compared with the segments, halving $h$ roughly halves the bound.}
 \end{essthm}
 
 \begin{essproof}[2]{Count the cells that meet the boundary}{thm:rastererror}
@@ -278,7 +286,8 @@ $h=\SI{\cnum{hm}}{\metre}$ the bound is about
 $\SI{\cnum{gardenbound}}{\metre\squared}$, \cnum{gardenboundpct}\% of the
 area $\SI{\cnum{gardenarea}}{\metre\squared}$, while the actual error is
 only $\SI{\cnum{gardenrastererr}}{\metre\squared}$: the errors of the
-cells cut by a border that crosses the grid at every angle cancel.
+cells cut by a curved border, which crosses the grid at many angles, largely
+cancel.
 \end{essex}
 
 \begin{esspitfall}
@@ -287,10 +296,11 @@ cells cut by a border that crosses the grid at every angle cancel.
         the blade disc: a blade disc, of radius $r=5h$, covers
         $\pi r^2/h^2\approx\cnum{disccells}$ cells on average, but between
         \cnum{discmin} and \cnum{disccentre} depending on where its centre
-        falls on the grid (about \cnum{deckcells} for the whole deck).
+        falls on the grid (about \cnum{deckcells} on average for the two
+        blades together).
   \item A border that runs along the grid does not enjoy the cancellation
         of errors: measure the lawn and the cut grass on the same raster,
-        so that the coverage ratio is not biased.
+        so that the coverage ratio compares like with like.
   \item The shoelace formula gives a \emph{signed} area: a hole given
         counter-clockwise would be added instead of removed.
 \end{tight}

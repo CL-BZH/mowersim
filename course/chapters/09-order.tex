@@ -558,9 +558,11 @@ point. The mower arrives by one transfer, say forward, and leaves by the next
 one, in reverse. It stops once between the two, for the time
 $t_{\mathrm{shift}}$. But each transfer is compared with the pass, which has no
 direction, and not with the other transfer: neither counts this stop, and the
-plan takes $t_{\mathrm{shift}}$ longer than its cost. Of all the plans of this
-chapter, this happens in one only, with four headland passes on the garden (end
-of Section~\ref{sec:planner}).
+plan takes $t_{\mathrm{shift}}$ longer than its cost. This is rare. It happens
+in none of the plans of this chapter, but it does on the garden with four
+headland passes, the order with jumps and a margin of \SI{5}{\centi\metre}
+instead of \SI{\cnum{mgcm}}{\centi\metre}: one of the cells left by these passes
+is so small.
 
 When a transfer is not direct, its time in $T_{\mathrm{cells}}$ is only an
 estimate. The transfers of the chosen order, and only these, are then planned,
@@ -1059,8 +1061,9 @@ that join them.
       order: the left cell first, then the right one, for
       \[
         T_{\mathrm{cells}} = \cnum{lstrone} + \cnum{lstleft} + \cnum{lstrtwo} +
-        \cnum{lstrightmin} = \SI{\cnum{lscells}}{\second} .
+        \cnum{lstrightmin} = \SI{\cnum{lscells}}{\second}
       \]
+      (computed without rounding).
     \item Both transfers of this order are direct, so the times just used are
       those of the plan. The plan takes $T_{\mathrm h} + T_{\mathrm{cells}} =
       \cnum{lsheadland} + \cnum{lscells} = \SI{\cnum{lstotal}}{\second}$, that
@@ -1075,8 +1078,8 @@ that join them.
   transfer of \SI{\cnum{lsgone}}{\second} is enough, half as long as the
   \SI{\cnum{lstrone}}{\second} to the left cell. But the best plan that follows
   takes $\cnum{lsgone} + \cnum{lsgcellone} + \cnum{lsgtwo} + \cnum{lsgcelltwo} =
-  \SI{\cnum{lsgcells}}{\second}$: the drive to the left cell has only been put
-  off.
+  \SI{\cnum{lsgcells}}{\second}$ (computed without rounding): the drive to the
+  left cell has only been put off.
 \end{example}
 
 The first step compares the two plans by their time alone. The faster one may
@@ -1157,23 +1160,37 @@ transfers, and the time of the whole plan.
   \bottomrule
 \end{tabular}
 \end{center}
-The optimal order gains about half a minute at most, and in the second plan it
-even loses a little. Two things explain these numbers.
+The optimal order gains \SI{\fpeval{round(60 *
+(\cnum{ordgardenskiptimegreedy} - \cnum{ordgardenskiptimeopt}),
+0)}}{\second} at most, and in the second plan it even loses a little. Two things
+explain these numbers.
 \begin{itemize}
   \item The recursion minimises the transfers and the times of the cells
-    together, so it can accept a little more transfer for faster ways of mowing
-    the cells.
+    together, so it can accept slower ways of mowing the cells for shorter
+    transfers, or the reverse. In the second plan, the transfers of its order
+    are estimated \SI{\fpeval{round(\cnum{ordgardenadjacentestgreedy} -
+    \cnum{ordgardenadjacentestopt}, 0)}}{\second} shorter than those of the
+    greedy order. A part of this is lost in the cells, and the cost of its order
+    is \SI{\cnum{ordgardenadjacentcostgain}}{\second} less.
   \item The recursion knows only the estimates. In the first and the third plan,
     all the transfers of the optimal order are direct: by
     Proposition~\ref{prop:costistime}, the least cost found is then exactly the
-    time that the plan takes after the headland. In the second plan, the last
-    transfer is not direct. Its estimate is \SI{\cnum{ordlateguess}}{\second},
-    and the path that Hybrid A* finds takes \SI{\cnum{ordlatetime}}{\second}.
-    The recursion did not know this. The greedy order has a transfer of this
-    kind too, but with a smaller error
-    (\SI{\cnum{ordlategreedyguess}}{\second} estimated,
-    \SI{\cnum{ordlategreedytime}}{\second} driven), and its plan is faster.
+    time that the plan takes after the headland. In the second plan, two
+    transfers of the optimal order are not direct. Their estimates are
+    \SI{\cnum{ordlateguessone}}{\second} and
+    \SI{\cnum{ordlateguesstwo}}{\second}, and the paths that Hybrid A* finds
+    take \SI{\cnum{ordlatetimeone}}{\second} and
+    \SI{\cnum{ordlatetimetwo}}{\second}: \SI{\cnum{ordlatesum}}{\second} more in
+    all. The recursion did not know this. The transfers of the greedy order are
+    all direct, so their estimates are exact. The two paths of Hybrid A* take
+    back all that the optimal order seemed to gain, and the greedy plan is
+    faster by less than a second.
 \end{itemize}
+In the first plan the error is on the other side: there the greedy order has a
+transfer that is not direct (\SI{\cnum{ordlategreedyguess}}{\second} estimated,
+\SI{\cnum{ordlategreedytime}}{\second} driven), and more than half of what the
+optimal order gains comes from this error.
+
 An order that is optimal for the estimates is sure to give the fastest plan only
 if the estimates are right. In the six plans of the table, \cnum{ordlatecount}
 transfers need Hybrid A*, and each takes \cnum{ordlatemin} to
@@ -1216,21 +1233,21 @@ On the rectangle, the fourth ring takes the place of two main passes
 (\cnum{ringrectanglepassesmore} instead of \cnum{ringrectanglepassesleast}) and
 of the turns that lead to them, and shortens the other passes. A ring has only
 its corners and its connection to the next one, so the plan gains
-\SI{\fpeval{round(60 * (\cnum{finrectangletime} -
-\cnum{ringrectangletime}), 0)}}{\second}, and about as much on the L-shape. On
-the garden, whose rings are driven mostly at the speed of arcs, there is nothing
-to gain. The two plans of the table have three rings each, but for different
-orders: three is the least number with jumps, and one more than the least with
-the lateral order. With jumps, a fourth ring costs time
-(\SI{\cnum{ringgardenskiptime}}{\minute} against
-\SI{\cnum{fingardentime}}{\minute}). With the lateral order, a third ring saves
-time (\SI{\cnum{ringgardentime}}{\minute} against
+\SI{\fpeval{round(60 * (\cnum{finrectangletime} - \cnum{ringrectangletime}),
+0)}}{\second}, and about as much on the L-shape. On the garden, whose rings are
+driven mostly at the speed of arcs, there is next to nothing to gain. The two
+plans of the table have three rings each, but for different orders: three is the
+least number with jumps, and one more than the least with the lateral order.
+With jumps, a fourth ring saves nothing (\SI{\cnum{ringgardenskiptime}}{\minute}
+against \SI{\cnum{fingardentime}}{\minute}). With the lateral order, a third
+ring saves time (\SI{\cnum{ringgardentime}}{\minute} against
 \SI{\cnum{ordgardenadjacenttimeopt}}{\minute}), but this plan, the one in the
-table, is no faster than the plan with jumps and three rings. On the three
-lawns, and with both orders of the passes, one more ring cuts a little less
-grass. The gain is small and depends on the lawn,
-so the planner keeps the least number, which the turns need anyway; another
-number can be given to \code{plan} (\code{headland\_passes}).
+table, is only \SI{\fpeval{round(60 * (\cnum{fingardentime} -
+\cnum{ringgardentime}), 0)}}{\second} faster than the plan with jumps and three
+rings. On the three lawns, and with both orders of the passes, one more ring
+cuts a little less grass. The gain is small and depends on the lawn, so the
+planner keeps the least number, which the turns need anyway; another number can
+be given to \code{plan} (\code{headland\_passes}).
 
 Figure~\ref{fig:breakdown} shows where the time goes. Driving forward
 with the blades off, between the rings and the cells, is
@@ -1258,16 +1275,15 @@ curved border makes the headland rings arcs, these take
 \end{figure}
 
 \begin{inwords}[unbreakable]
-  The cells are mowed in the order, and each in the way, for which the
-  estimated time of the transfers and of the cells is the least, found exactly
-  by comparing all orders in a clever way; the transfers themselves are planned
-  by a
-  search that drives short arcs forward and in reverse, guided by an estimate of
-  the remaining time. When every transfer is a single word, the cost that is
+  The cells are mowed in the order, and each in the way, for which the estimated
+  time of the transfers and of the cells is the least, found exactly by
+  comparing all orders in a clever way; the transfers themselves are planned by
+  a search that drives short arcs forward and in reverse, guided by an estimate
+  of the remaining time. When every transfer is a single word, the cost that is
   minimised is the true time of the plan after the headland. On these lawns the
-  best order of the cells gains about half a minute at most against the
-  greedy order of this chapter: most of the time is lost in turns, curves and
-  stops.
+  best order of the cells gains little more than half a minute at most against
+  the greedy order of this chapter: most of the time is lost in turns, curves
+  and stops.
 \end{inwords}
 
 \begin{incode}

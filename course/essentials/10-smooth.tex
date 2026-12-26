@@ -137,13 +137,17 @@ without ramps: the steering cannot follow that plan.
 \begin{tight}
   \item $\mu$ depends on the speed: the same steering allows sharper
         changes in reverse, which is slower.
-  \item Smoothing a planned path afterwards can push it off the lawn: test
+  \item Smoothing a planned path afterwards can push it off the lawn (on the
+        rectangle, the adjustment of one turn ends on two lines of
+        \SI{\cnum{ftline}}{\metre}, out and back: a solution of the three
+        equations all the same): test
         the collisions while smoothing, or plan with the smoothed turns from
         the start, and count the rings with their reach.
   \item The adjustment only fixes the ends of a run: on a curved ring of the
         headland it can end on a path far from the ring, which leaves grass
         uncut. (Even a straight piece of a millimetre between two arcs gets two
-        ramps: round the tree of the garden, a ring of
+        ramps: round the tree of the garden, planned for a margin of
+        \SI{5}{\centi\metre}, a ring of
         \SI{\cnum{smtreelen}}{\metre} becomes one of
         \SI{\cnum{smtreefar}}{\metre}.) The code refuses a smoothed stretch of
         the headland (a single corner excepted) that goes more than

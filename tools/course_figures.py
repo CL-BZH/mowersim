@@ -1473,26 +1473,29 @@ def numbers_order():
         out = {}
         for order in ("optimal", "greedy"):
             traj, info = plan(lawn, M, pattern=pattern, order=order)
-            out[order] = (info["transfer_estimate"], evaluate(lawn, M, traj).time)
+            out[order] = (info["transfer_estimate"], evaluate(lawn, M, traj).time,
+                          info["time_estimate"])
             late = [(g, t) for g, t in info["transfers"] if abs(t - g) > 1e-6]
             errors += [t - g for g, t in late]
             if order == "optimal" and (name, pattern) == ("garden", "adjacent"):
-                (guess, planned), = late       # the only transfer that is not direct
-                put("ordlateguess", guess, "{:.1f}")
-                put("ordlatetime", planned, "{:.1f}")
-            elif (name, pattern) == ("garden", "adjacent"):
+                for (guess, planned), i in zip(late, ("one", "two"), strict=True):
+                    put(f"ordlateguess{i}", guess, "{:.1f}")
+                    put(f"ordlatetime{i}", planned, "{:.1f}")
+                put("ordlatesum", sum(t - g for g, t in late), "{:.0f}")
+            elif (name, pattern) == ("garden", "skip") and order == "greedy":
                 (guess, planned), = late
                 put("ordlategreedyguess", guess, "{:.1f}")
                 put("ordlategreedytime", planned, "{:.1f}")
-            elif order == "optimal":
+            else:
                 assert not late                # the cost is the time of the plan
                 assert abs(out[order][1] - info["time_estimate"]) < 1e-6
         k = f"ord{name}{pattern}"
-        (eo, to), (eg, tg) = out["optimal"], out["greedy"]
+        (eo, to, co), (eg, tg, cg) = out["optimal"], out["greedy"]
         put(k + "estopt", eo, "{:.1f}")
         put(k + "estgreedy", eg, "{:.1f}")
         put(k + "timeopt", to / 60)
         put(k + "timegreedy", tg / 60)
+        put(k + "costgain", cg - co, "{:.0f}")      # what the recursion expects to gain
     put("ordlatecount", {1: "one", 2: "two", 3: "three", 4: "four"}[len(errors)])
     put("ordlatemin", min(errors), "{:.0f}")
     put("ordlatemax", max(errors), "{:.0f}")
@@ -1577,9 +1580,16 @@ def numbers_more_rings():
             print(name, pattern, least + 1, r.as_dict(), flush=True)
             if (name, pattern) == ("garden", "skip"):
                 put("ringgardenskiptime", r.time / 60)
-                # a cell whose only pass is a point: one stop is not in the cost
-                assert all(abs(g - p) < 1e-9 for g, p in i["transfers"])
-                assert abs(r.time - i["time_estimate"] - M.t_shift) < 1e-6
+                assert abs(r.time - i["time_estimate"]) < 1e-6
+                # with a margin of 5 cm, a cell whose only pass is a point: one stop is
+                # not in the cost (after prop:costistime)
+                tp, ip = plan(lawn, M, pattern=pattern, headland_passes=4, margin=0.05)
+                assert any(sum(sg.length for sg in pp.trajectory.segments)
+                           - sum(sg.length for sg in pp.transfer.segments) < 1e-6
+                           for _, pp in ip["plans"])
+                assert all(abs(g - p) < 1e-9 for g, p in ip["transfers"])
+                assert abs(evaluate(lawn, M, tp).time - ip["time_estimate"]
+                           - M.t_shift) < 1e-6
             if best is None or r.time < best[0].time:
                 best = r, i
         r, i = best
@@ -1837,15 +1847,16 @@ def _smooth_plan(name):
         from mowersim.smooth import curvature_jumps
         res = _SMOOTH[name][3]
         k = f"sm{name}"
-        put(k + "cut", 100 * res.coverage, "{:.1f}")
-        put(k + "time", res.time / 60)
-        put(k + "coll", res.collisions, "{:d}")
-        put(k + "jumps", curvature_jumps(traj.segments, M), "{:d}")
         st = info["smooth_stats"]
-        put(k + "keptparts", st.failed, "{:d}")
-        put(k + "pattern", info["pattern"])
-        put(k + "hl", info["headland_passes"], "{:d}")
-        put(k + "segments", len(traj.segments), "{:d}")
+        if _GROUP[0] == "ch10":         # chapter 11 drives this plan: one file per number
+            put(k + "cut", 100 * res.coverage, "{:.1f}")
+            put(k + "time", res.time / 60)
+            put(k + "coll", res.collisions, "{:d}")
+            put(k + "jumps", curvature_jumps(traj.segments, M), "{:d}")
+            put(k + "keptparts", st.failed, "{:d}")
+            put(k + "pattern", info["pattern"])
+            put(k + "hl", info["headland_passes"], "{:d}")
+            put(k + "segments", len(traj.segments), "{:d}")
         print(name, info["pattern"], info["compared"], info["headland_passes"],
               info["smooth_stats"], "jumps", curvature_jumps(traj.segments, M),
               {k: round(v / 60, 2) for k, v in time_breakdown(traj, M).items()},
@@ -1914,7 +1925,7 @@ def numbers_smooth():
     # why the distance to the planned path is limited: the second ring round the tree
     from mowersim.planning.headland import plan_headland
     from mowersim.smooth import MAX_SHIFT, path_distance
-    # planned for a margin of 5 cm: with the default one, the smoothing finds no solution
+    # planned for a margin of 5 cm: with the default one, the smoothed path leaves the lawn
     ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
 
     def reach(r):
@@ -1955,8 +1966,79 @@ def numbers_garden_jumps():
     put("gjfrom", a.curvature)
     put("gjto", b.curvature)
     put("gjjump", jump)
+    assert a.reverse and b.reverse and abs(a.length - b.length) < 1e-6
     put("gjneed", jump / sharpness(M, b.reverse))
     put("gjlen", b.length)
+    # that jump joins the two pieces of the first headland pass, which has a break
+    lawn, traj, info, _ = _smooth_plan("garden")
+    first = info["headland"].rings[0].pieces
+    assert len(first) == 2
+    before = sum(sg.length for sg in segs[:segs.index(a)])
+    piece = sum(sg.length for sg in first[0][1])
+    assert piece < before < piece + 2
+    put("gjpiece", piece, "{:.1f}")
+    # the largest stray of the controller (numbers_smooth): on the arc at full lock after
+    # the first ring round the tree, which is kept as planned
+    from mowersim.follow import Follower, follow, pieces
+    run = follow(traj, M, Follower(controller="feedback"))
+    k = int(np.argmax(run.errors))
+    j = int(run.piece[k])                 # k - j: the end of each piece has no segment
+    pose = Trajectory(traj.start, run.trajectory.segments[:k - j]).end
+    pc, before = pieces(traj, M), 0.0
+    for x in pc[:j]:
+        before += x.s[-1]
+    i = int(np.argmin((pc[j].x - pose.x) ** 2 + (pc[j].y - pose.y) ** 2))
+    at, s, last = before + pc[j].s[i], 0.0, None
+    for n, sg in enumerate(segs):         # the last segment that mows before the stray
+        if s > at:
+            break
+        if sg.mow:
+            last = n, s + sg.length
+        s += sg.length
+    n, s = last
+    lock = next(sg for sg in segs[n + 1:] if abs(sg.curvature) > 0.999 * M.max_curvature
+                and sg.length > 1)
+    assert segs[n + 1].curvature == 0 and segs[n].curvature < 0 < lock.curvature
+    put("gjtreek", segs[n].curvature)
+    put("gjtreeneed", -segs[n].curvature / sharpness(M))
+    put("gjtreeline", segs[n + 1].length, "{:.1f}")
+    put("gjtreelock", lock.length, "{:.1f}")
+    put("gjtreeat", at - s, "{:.0f}")
+    # the mower leaves the lawn beside the first manoeuvre only
+    dist = np.cumsum([sg.length for sg in run.trajectory.segments])
+    early = Trajectory(traj.start, run.trajectory.segments[:int(np.searchsorted(dist, 8.0))])
+    assert (evaluate(lawn, M, early).collisions
+            == evaluate(lawn, M, run.trajectory).collisions
+            == int(NUMS[_GROUP[0]]["smgardenstraycoll"]))
+    put("gjoutstray", 100 * max(e for e, x in zip(run.errors, np.r_[0, dist]) if x < 8),
+        "{:.0f}")
+
+
+def numbers_far_turn():
+    """The plan of the rectangle smoothed without a collision test (section 10.5): the
+    adjustment of one turn ends on a path with two very long lines."""
+    from mowersim.smooth import SmoothStats, _smooth_part, _split, end_pose
+    lawn, traj, _, _ = _final("rectangle")
+    runs = _split([sg for sg in traj.segments if sg.length > 1e-9], 1.5)
+    pose, worst, stats = traj.start, None, SmoothStats(0, 0, 0)
+    for k, run in enumerate(runs):
+        new = _smooth_part(pose, run, M, None, None if k == 0 else 0.0,
+                           None if k == len(runs) - 1 else 0.0, 12, 0.3, stats)
+        length = [sum(sg.length for sg in x) for x in (run, new)]
+        if worst is None or length[1] - length[0] > worst[0]:
+            worst = length[1] - length[0], length, run, new, pose
+        pose = end_pose(pose, run)
+    _, length, run, new, pose = worst
+    assert [sg.curvature > 0 for sg in run] == [False, True, False, True, False]
+    lines = [sg.length for sg in new if sg.curvature == 0]
+    put("ftplan", length[0], "{:.0f}")
+    put("ftlen", length[1], "{:.0f}")
+    put("ftlineold", run[0].length, "{:.1f}")
+    assert len(lines) == 2 and abs(lines[0] - lines[1]) < 1
+    put("ftline", min(lines), "{:.0f}")
+    x = Trajectory(pose, new).sample(0.1).x
+    put("ftout", float(np.max(x)) - lawn.outer[:, 0].max(), "{:.0f}")
+    put("ftcoll", evaluate(lawn, M, Trajectory(pose, new)).collisions, "{:d}")
 
 
 # ---------------------------------------------------------------- chapter 11
@@ -3443,7 +3525,7 @@ def fig_tree_ring():
     from mowersim.planning.headland import plan_headland
     from mowersim.smooth import curvature_jumps, path_distance, sharpness, smooth
     lawn = example_lawns()["garden"]
-    # planned for a margin of 5 cm: with the default one, the smoothing finds no solution
+    # planned for a margin of 5 cm: with the default one, the smoothed path leaves the lawn
     ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
 
     def reach(r):
@@ -3664,7 +3746,7 @@ FIGURES = {
             numbers_l_shape, numbers_order, numbers_more_rings],
     "ch10": [fig_late, fig_ramp, numbers_ramp, fig_ccuturn, fig_adjust, numbers_stages,
              fig_clothoid, fig_smooth_turns, fig_tree_ring, fig_smooth_plans,
-             numbers_smooth, numbers_garden_jumps],
+             numbers_smooth, numbers_garden_jumps, numbers_far_turn],
     "ch11": [numbers_following, fig_controllers, fig_following, numbers_margin_runs,
              numbers_margins],
     "ch12": [fig_one_cell, fig_random_cells, numbers_turns, numbers_one_model, fig_learning,

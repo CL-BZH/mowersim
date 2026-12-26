@@ -743,9 +743,12 @@ corners of the first pass, and up to \SI{\cnum{smcornerother}}{\centi\metre} at
 those of the others.
 
 \begin{example}{The ring round the tree}{treering}
-  The second headland pass round the tree of the garden is a ring of
+  Take the headland of the garden planned for a margin of
+  \SI{5}{\centi\metre}. (With the default margin, the smoothed path of this
+  example would leave the lawn, and the collision test alone would refuse it.)
+  Its second pass round the tree is a ring of
   \SI{\cnum{smtreelen}}{\metre}, so its radius is about $\cnum{smtreelen}/2\pi =
-  \SI{\cnum{trR}}{\metre}$. It is made of \cnum{trarcs} arcs of
+  \SI{\cnum{trR}}{\metre}$. The ring is made of \cnum{trarcs} arcs of
   \SI{\cnum{trarclen}}{\metre}, with almost the same curvature,
   \SI{\cnum{trk}}{\per\metre}, and
   after every one to three arcs comes a straight piece shorter than a
@@ -782,11 +785,11 @@ those of the others.
   \includegraphics[width=\textwidth]{figures/tree_ring}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.42\textwidth}
-  \caption{Example~\ref{ex:treering}: the second headland pass round the tree
-    as planned (blue), and the smoothed path that the code refuses (orange),
-    both from the red dot. The arrow is the largest distance between them. Red:
-    the grass that no headland pass cuts if the orange path replaces the blue
-    one.}
+  \caption{Example~\ref{ex:treering}: the second headland pass round the tree as
+    planned, for a margin of \SI{5}{\centi\metre} (blue), and the smoothed path
+    that the code refuses (orange), both from the red dot. The arrow is the
+    largest distance between them. Red: the grass that no headland pass cuts if
+    the orange path replaces the blue one.}
   \label{fig:treering}
   \end{minipage}
 \end{figure}
@@ -913,23 +916,46 @@ is it worth planning with them? Four plans of each lawn answer:
     L-shape, C takes \SI{\cnum{smrectanglecost}}{\percent} and
     \SI{\cnum{sml_shapecost}}{\percent} more time than A, and cuts
     \cnum{smrectanglelost} and \cnum{sml_shapelost} points less.
-  \item \emph{B and C: the ramps alone.} C has one headland pass more than A on
-    these two lawns. This pass is not what costs: B has it too, and B takes less
-    time than A and cuts nearly as much. Compared with B, the ramps cost
+  \item \emph{B and C: the ramps alone.} C has one headland pass more than A.
+    This pass is not what costs: B has it too, and B cuts nearly as much as A,
+    in less time on the rectangle and on the L-shape, and in
+    \SI{\fpeval{round(60 * (\cnum{smgardensametime} -
+    \cnum{fingardentime}), 0)}}{\second} more on the garden. Compared with B,
+    the ramps cost
     \cnum{smrectanglesamecost}, \cnum{sml_shapesamecost} and
     \SI{\cnum{smgardensamecost}}{\percent} of the time on the three lawns. On
     the rectangle and the L-shape, most of the grass lost is at the corners of
     the lawn, which the first headland pass cuts shorter when it has ramps
     (red in Figure~\ref{fig:smoothplans}). On
-    the garden the ramps lose almost no grass: its border has no sharp corner,
+    the garden the ramps lose little grass: its border has no sharp corner,
     and a large part of its headland gets no ramps (see below).
   \item \emph{C and D: planning with the ramps or smoothing afterwards.} C is
-    faster on the three lawns, and cuts about as much grass. The plans D come
+    faster on the rectangle and on the L-shape, by
+    \SI{\fpeval{round(60 * (\cnum{smrectangleaftertime} -
+    \cnum{smrectangletime}), 0)}}{\second} and
+    \SI{\fpeval{round(60 * (\cnum{sml_shapeaftertime} -
+    \cnum{sml_shapetime}), 0)}}{\second}; on the garden the two plans take the
+    same time. They cut about as much grass. The plans D come
     from the smoothing that tests the collisions, and have none. Smoothed
     without looking at the boundary, the plans A leave the lawn
     (\cnum{smrectanglefreecoll}, \cnum{sml_shapefreecoll} and
     \cnum{smgardenfreecoll} collision samples).
 \end{itemize}
+
+Why so many samples on the rectangle, the simplest of the three lawns?
+\cnum{ftcoll} of them come from a single turn, from one pass to the next.
+Planned, the run from the middle of one pass to the middle of the next one is
+\SI{\cnum{ftplan}}{\metre} long: half a pass of \SI{\cnum{ftlineold}}{\metre},
+an arc, a short line, an arc and half a pass. The adjustment
+(Section~\ref{sec:smoothing}) ends on a run of \SI{\cnum{ftlen}}{\metre}: the
+mower drives \SI{\cnum{ftline}}{\metre} straight on, \SI{\cnum{ftout}}{\metre}
+beyond the edge of the lawn, turns, and drives \SI{\cnum{ftline}}{\metre} back.
+This run is a solution of the three equations: it ends at its anchor, with the
+right heading. The equations cannot tell a long solution from a short one,
+because the two lines are driven in opposite directions: if both become longer
+by the same length, the end of the run does not move. So the adjustment alone is
+not enough, even for one turn. With the collision test, this run is refused, and
+another word takes its place.
 
 \paragraph{Can the steering follow these plans?} The code counts the jumps that
 are left: the places where the curvature still changes by more than $\mu$ times
@@ -937,31 +963,51 @@ are left: the places where the curvature still changes by more than $\mu$ times
 L-shape there is none. In that of the garden there are \cnum{smgardenjumps}. All
 of them lie in \cnum{smgardenkeptparts} stretches of the path,
 \SI{\cnum{smgardenkeptshare}}{\percent} of its length, mostly on its curved
-headland, which were kept as planned. In most of these stretches the smoothed
-path strayed too far from the planned one, as in Example~\ref{ex:treering}; in
-the others it took the mower into the margin or off the lawn. This is also why
+headland, which were kept as planned. In all these stretches the smoothed path
+strayed too far from the planned one, as in Example~\ref{ex:treering}; in most
+of them it also took the mower into the margin or off the lawn. This is also why
 the ramps seem to cost less on the garden: that part of its path has none.
 
 How bad are these jumps? Most of them, \cnum{gjshort}, are at a straight piece
 shorter than \SI{5}{\centi\metre} beside an arc, like those of the ring round
 the tree: the curvature jumps, but comes back almost at once. A few are real.
-The largest one is where the mower leaves the first ring round the tree. The
-plan goes from the curvature $\cnum{gjfrom}$ to \SI{\cnum{gjto}}{\per\metre},
-from a right turn to a left turn, and the left arc is only
-\SI{\cnum{gjlen}}{\metre} long; the steering needs $\cnum{gjjump}/\cnum{mu} =
-\SI{\cnum{gjneed}}{\metre}$ for this change.
+The largest one is on the first headland pass, which is cut near the left
+tip of the lawn (Example~\ref{ex:slackrun}). The first piece of this pass is
+\SI{\cnum{gjpiece}}{\metre} long, and the second one starts a little to the
+side. To join them, the mower drives an arc forward, two arcs in reverse and one
+more arc forward, with the blades off. Between the two arcs in reverse the
+curvature goes at once from $\cnum{gjfrom}$ to \SI{\cnum{gjto}}{\per\metre},
+from full lock on one side to full lock on the other. At the speed of reverse,
+the steering needs $\cnum{gjjump}/\cnum{murev} = \SI{\cnum{gjneed}}{\metre}$ for
+this change (Example~\ref{ex:fullramp}), and each of the two arcs is only
+\SI{\cnum{gjlen}}{\metre} long.
 
 The next chapter lets a controller drive the plans. On this plan its feedback
-controller, without any error of localisation, strays from the path by up to
-\SI{\cnum{smgardenstray}}{\centi\metre}, within three metres after that
-largest jump, and the
-outline of the mower leaves the lawn at \cnum{smgardenstraycoll} samples. So the
-method of this chapter makes the plans of the rectangle and of the L-shape ones
-that the steering can follow, but not yet that of the garden.
+controller, without any error of localisation, meets two difficulties.
+\begin{itemize}
+  \item \emph{Near the largest jump}, the mower strays from the path by up to
+    \SI{\cnum{gjoutstray}}{\centi\metre}, more than the margin of
+    \SI{\cnum{mgcm}}{\centi\metre}, and this close to the
+    boundary its outline leaves the lawn, at \cnum{smgardenstraycoll}
+    samples. These are the only collisions of the whole path.
+  \item \emph{The largest stray}, \SI{\cnum{smgardenstray}}{\centi\metre}, comes
+    after a smaller jump, where the mower leaves the first ring round the tree.
+    The curvature falls at once from $\cnum{gjtreek}$ to
+    \SI{0}{\per\metre}. The steering needs
+    \SI{\cnum{gjtreeneed}}{\metre} for this, but after
+    \SI{\cnum{gjtreeline}}{\metre} of straight line comes a ramp to full lock on
+    the other side, and then \SI{\cnum{gjtreelock}}{\metre} at full lock. The
+    steering is late when the ramp begins. The ramp itself asks for most of the
+    steering rate, and on the arc the steering is at full lock: nothing is left
+    to correct the error, which grows until about
+    \SI{\cnum{gjtreeat}}{\metre} after the ring.
+\end{itemize}
+So the method of this chapter makes the plans of the rectangle and of the
+L-shape ones that the steering can follow, but not yet that of the garden.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.62\textwidth]{figures/smooth_plans}
+  \includegraphics[width=0.56\textwidth]{figures/smooth_plans}
   \caption{The complete planner with ramps on the three example lawns (on
     the garden, \cnum{smgardenkeptparts} stretches, mostly of the headland, are
     kept as planned); each title gives the pattern of the passes and the number

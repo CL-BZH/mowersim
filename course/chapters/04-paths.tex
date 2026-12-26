@@ -8,7 +8,20 @@ west, a metre away. This chapter answers the question: what is the shortest
 path between two poses for a vehicle whose curvature is limited, first when
 it can only drive forward, then when it can also reverse?
 
+The answer has a simple shape: arcs at full lock and straight lines, at most
+three pieces when the mower only drives forward, at most five when it may also
+reverse. We first see on one turn why such pieces are good. Two theorems, quoted
+without their proofs, then say that no others are needed; what this chapter
+derives is how to compute the lengths of the pieces. The last section applies
+all this to the turn into the next pass. At a first reading, the proofs can
+wait, and so can the end of Section~\ref{sec:reedsshepp}, from ``One formula per
+word is a choice'' on, which is about the code.
+
 \section{The problem, and how to simplify it}
+
+Three things are given: the pose where the mower is, the pose where it must
+arrive, and its minimum turning radius. A path between the two poses is looked
+for, as short as possible, that the mower can drive:
 
 \begin{definition}{Drivable path}{feasible}
   A \emph{drivable path} from the pose $q_0$ to the pose $q_g$ is a path of
@@ -18,6 +31,98 @@ it can only drive forward, then when it can also reverse?
   forward and reverse distances alike. A point where the direction of travel
   changes is a \emph{cusp}.
 \end{definition}
+
+Before any theory, here is one goal and three paths found by hand.
+
+\begin{example}{Three ways round a corner}{corner}
+  A vehicle of minimum turning radius \SI{1}{\metre} is at the origin, heading
+  along the $\ax{x}$ axis. It must go to the point $(3, 3)$ and arrive there
+  with the heading $90°$. Three drivable paths do this
+  (Figure~\ref{fig:corner3}).
+  \begin{enumerate}[label=(\alph*)]
+    \item \emph{A late, tight turn}: \SI{2}{\metre} straight on, a quarter of a
+      circle of radius \SI{1}{\metre}, \SI{2}{\metre} straight on. The length is
+      $2 + \frac{\pi}{2} + 2 = \SI{5.571}{\metre}$.
+    \item \emph{One wide turn}: a quarter of a circle of radius
+      \SI{3}{\metre}. The length is $3 \times \frac{\pi}{2} =
+      \SI{4.712}{\metre}$.
+    \item \emph{Turn, go straight, turn}: an arc of radius \SI{1}{\metre} that
+      turns by $45°$, a straight line, and a second arc of radius
+      \SI{1}{\metre} that turns by $45°$. By Proposition~\ref{prop:arc}
+      with $\kappa = 1$, the first arc ends at the point
+      $(\sin 45°,\; 1 - \cos 45°) = (0.707, 0.293)$. The second arc has the
+      same shape and must end at $(3, 3)$ with the heading $90°$, so it starts
+      at $(3 - 0.293,\; 3 - 0.707) = (2.707, 2.293)$. From the first of these
+      points to the second, the move is $(2, 2)$: its direction is $45°$, which
+      is the heading of the mower there. So the straight line of length
+      $\sqrt{2^2 + 2^2} = 2.828$ joins the two arcs, and the length of the path
+      is $\frac{\pi}{4} + 2.828 + \frac{\pi}{4} = \SI{4.399}{\metre}$.
+  \end{enumerate}
+  Path (c), blue in Figure~\ref{fig:corner3}, is the shortest of the three. No
+  path at all is shorter than the straight segment from $(0, 0)$ to $(3, 3)$, of
+  length $3\sqrt 2 = \SI{4.243}{\metre}$, so path (c) is at most $4.399/4.243 -
+  1 = 3.7\,\%$ longer than the shortest drivable path.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    \draw[black!35, dashed] (0,1) circle (1) (2,3) circle (1);
+    \draw[very thick, black!60] (0,0) -- (2,0)
+      arc[start angle=-90, end angle=0, radius=1] -- (3,3);
+    \draw[very thick, orange!85!black] (0,0)
+      arc[start angle=-90, end angle=0, radius=3];
+    \draw[very thick, blue!70!black] (0,0)
+      arc[start angle=-90, end angle=-45, radius=1] coordinate (T0)
+      -- ++(2,2) coordinate (T1)
+      arc[start angle=-45, end angle=0, radius=1];
+    \fill[blue!70!black] (T0) circle (0.045) (T1) circle (0.045);
+    \draw[blue!70!black, thin] (T0) -- (0.15,0.85)
+      node[above, font=\footnotesize, inner sep=2pt] {$(0.707, 0.293)$};
+    \draw[blue!70!black, thin] (T1) -- (2.0,2.85)
+      node[above, font=\footnotesize, inner sep=2pt] {$(2.707, 2.293)$};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.6,0);
+    \fill[green!50!black] (0,0) circle (0.05) node[below] {$(0, 0)$};
+    \draw[->, very thick, violet] (3,3) -- (3,3.6);
+    \fill[violet] (3,3) circle (0.05) node[right=2pt] {$(3, 3)$};
+    \node[black!60] at (2.95,0.2) {(a)};
+    \node[orange!85!black] at (2.36,0.62) {(b)};
+    \node[blue!70!black] at (1.45,1.38) {(c)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+  \caption{Three drivable paths from the origin, heading along the $\ax{x}$ axis
+    (green arrow), to $(3, 3)$ with the heading $90°$ (violet arrow), for a
+    minimum turning radius of \SI{1}{\metre}; lengths in metres. (a), grey:
+    tight, but late, $5.571$. (b), orange: one arc of radius $3$, $4.712$. (c),
+    blue: turn at once, go straight, turn again, $4.399$; the dots are the
+    points where its pieces meet. Dashed: the two circles of radius $1$ that
+    carry the arcs of (c).}
+  \label{fig:corner3}
+  \end{minipage}
+\end{figure}
+
+Why is path (c) good? The mower has two things to do, move to another point and
+change its heading, and there is a cheapest way for each. The cheapest way to
+move is a straight line. The cheapest way to turn is full lock: with
+$|d\theta/ds| = |\kappa| \le 1/R$, turning by an angle $\alpha$ takes at least
+the distance $\alpha R$, and exactly $\alpha R$ at full lock. Path (c) turns at
+full lock until it can go straight, then turns at full lock again. Path (b)
+turns gently all the way, and path (a) goes straight, but not in a good
+direction. This is a reason to look for paths made of full-lock arcs and
+straight lines. It is no proof that nothing else is better: that is the content
+of the theorems below.
+
+\paragraph{One computation for all mowers and all starts.}
+The example had a turning radius of \SI{1}{\metre}, and started at the origin
+along the $\ax{x}$ axis. The default mower has a turning radius of
+\SI{\cnum{flRtwo}}{\metre}, and its passes lie anywhere on the lawn, in any
+direction. Must the computation be done again in each case? No. Take the drawing
+of a drivable path and move it, turn it, then enlarge it: the path is still
+drivable, for a turning radius enlarged in the same ratio. So the only thing
+that counts is where the goal is \emph{as seen from the start}, measured in
+turning radii:
 
 \begin{proposition}{Normalisation}{normalise}
   Let $R > 0$ (for the mower, $R = \Rmin$), let $q_0 = (x_0, y_0, \theta_0)$
@@ -110,7 +215,8 @@ it can only drive forward, then when it can also reverse?
   \end{itemize}
   So a point $X$ goes to $\Phi(X) = \Lambda\,\mathrm{Rot}_{-\theta_0}\,(X -
   P_0)$. In homogeneous
-  coordinates, where the translation is a matrix too, this is the product
+  coordinates (a third coordinate, equal to $1$, is added to each point, so that
+  a translation is the product by a matrix too), this is
   \[
     \begin{pmatrix} \hat x \\ \hat y \\ 1 \end{pmatrix}
     =
@@ -191,6 +297,24 @@ it can only drive forward, then when it can also reverse?
   back, hence the one-to-one correspondence.
 \end{proof}
 
+\begin{example}{The poses of Figure~\ref{fig:normalise}}{normnum}
+  There, $R = \SI{1.5}{\metre}$, $q_0 = (1, 0.5, 30°)$ and $q_g = (3.5, 2.2,
+  100°)$. The goal is at $(x_g - x_0, y_g - y_0) = (2.5, 1.7)$ from the start,
+  and
+  \begin{align*}
+    R\hat x &= 2.5\cos 30° + 1.7\sin 30° = 2.165 + 0.850 = 3.015 , &
+    \hat x &= 3.015/1.5 = 2.010 , \\
+    R\hat y &= -2.5\sin 30° + 1.7\cos 30° = -1.250 + 1.472 = 0.222 , &
+    \hat y &= 0.222/1.5 = 0.148 , \\
+    \varphi &= 100° - 30° = 70° .
+  \end{align*}
+  Seen by the driver at the start, the goal is \SI{3.015}{\metre} ahead and
+  \SI{0.222}{\metre} to the left, that is, about $2$ turning radii ahead and
+  $0.15$ to the left. The problem to solve is the one of the goal $(2.010,
+  0.148, 70°)$ with the turning radius $1$; a path of length $\ell$ found there
+  is, on the lawn, a path of $1.5\,\ell$ metres.
+\end{example}
+
 From now on, poses are written in the \emph{start frame} $\mathcal{S}$:
 fixed on the lawn, with its origin at the start position of $P$ and its $\ax{x}$
 axis along the start heading. Until Section~\ref{sec:nextpass}, lengths are
@@ -202,21 +326,23 @@ lawn's frame $\mathcal{L}$ (Definition~\ref{def:pose}). Then the
 curvature is bounded by $|\kappa| \le 1$, and an arc of curvature $\pm 1$
 and length $\ell$ turns the heading by $\ell$ radians.
 
-The shortest paths will turn out to be made of three kinds of pieces only
-(Figure~\ref{fig:letters}):
+Path (c) of Example~\ref{ex:corner} is made of full-lock arcs and a straight
+line. The shortest paths of the next two sections are made of the same three
+kinds of pieces, which have a letter each:
 \begin{itemize}
   \item L, an arc at full lock to the left: curvature $\kappa = +1$;
   \item R, an arc at full lock to the right: curvature $\kappa = -1$;
   \item S, a straight line: curvature $\kappa = 0$.
 \end{itemize}
+Figure~\ref{fig:letters} shows them, driven from the start.
 A path made of such pieces is written as a \emph{word}, the sequence of its
 letters, each with a signed length: positive forward, negative in reverse
 (the change of the signed distance $s$ along the piece). For example
 $\pw{L}^+ \pw{S}^+ \pw{L}^+$ is ``left arc forward, straight line forward, left
-arc
-forward''. The letter $\pw{C}$ (for ``circular'') stands for an arc on either
-side, L or R: $\pw{CSC}$ means any of $\pw{LSL}$, $\pw{LSR}$, $\pw{RSL}$,
-$\pw{RSR}$.
+arc forward''; path (c) of Example~\ref{ex:corner} is this word, with the
+lengths $\frac{\pi}{4}$, $2\sqrt 2$ and $\frac{\pi}{4}$. The letter $\pw{C}$
+(for ``circular'') stands for an arc on either side, L or R: $\pw{CSC}$ means
+any of $\pw{LSL}$, $\pw{LSR}$, $\pw{RSL}$, $\pw{RSR}$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
@@ -264,10 +390,9 @@ $(0, 0)$ to $(x, y)$ is a drivable path only if both headings, $0$ and
 $\varphi$, point along it. Otherwise the path must turn, and since
 $|d\theta/ds| \le 1$, turning the heading by an angle $\Delta\theta$ takes at
 least the distance
-$|\Delta\theta|$. Nothing says yet where the path turns, nor that the
-steering should be at full lock or straight: this is what the theorem
-says (the paths of Figure~\ref{fig:dubinswords}, for example, all begin and
-end with arcs).
+$|\Delta\theta|$. Example~\ref{ex:corner} suggests a steering that is at full
+lock or straight, but among infinitely many paths a cleverer one could exist.
+A theorem of Dubins says that there is none:
 
 \begin{theorem}[unbreakable]{Dubins, 1957}{dubins}
   Between any two poses, a shortest drivable path that only drives forward
@@ -318,6 +443,30 @@ to the goal, and the straight line is a common tangent of these circles
 There can be more than one shortest path: to the goal $(0, 0, \pi)$, a
 $\pw{RLR}$ word and its mirror image $\pw{LRL}$ have the same length, the
 least one (Proposition~\ref{prop:bulb} with $\Delta = 0$).
+
+\paragraph{One word, computed completely.}
+A word becomes a path when the lengths of its pieces are known. How are they
+found from the goal? Take the word $\pw{LSL}$ and the goal $(3, 3, 90°)$ of
+Example~\ref{ex:corner}, this time without guessing the angle of $45°$.
+\begin{itemize}
+  \item \emph{The two circles.} The first arc runs on the left circle of the
+    start, of centre $C_0 = (0, 1)$. The last arc runs on the left circle of the
+    goal. There the mower is at $(3, 3)$ and heads along the $\ax{y}$ axis, so
+    its left is the direction of decreasing $x$, and the centre is $C_1 = (2,
+    3)$.
+  \item \emph{The straight line.} At its two ends, the mower has the same
+    heading, with $C_0$ at the distance $1$ on its left at the first end and
+    $C_1$ at the distance $1$ on its left at the second. So the straight line is
+    the segment from $C_0$ to $C_1$, shifted by $1$ to the right: it has the
+    same direction and the same length. Since $C_1 - C_0 = (2, 2)$, the
+    direction is $45°$ and the length is $2\sqrt 2 = 2.828$.
+  \item \emph{The two arcs.} The first arc turns the heading from $0°$ to
+    $45°$, the last one from $45°$ to $90°$. On a circle of radius $1$, their
+    lengths are these angles in radians: $\frac{\pi}{4} = 0.785$ each.
+\end{itemize}
+These are the lengths of Example~\ref{ex:corner}. Nothing in this computation is
+special to this goal: two centres, the vector from one to the other, then two
+differences of headings.
 
 \begin{proposition}{The word $\pw{LSL}$}{lsl}
   Let $C_0 = (0, 1)$ be the centre of the left circle of the start pose and
@@ -527,12 +676,246 @@ least one (Proposition~\ref{prop:bulb} with $\Delta = 0$).
   radius (Figure~\ref{fig:lsl}).
 \end{example}
 
-The other five words have formulas of the same kind (the code lists them in
-\code{dubins\_words}). The code computes all six, keeps those that exist and
-really reach the goal, and returns the shortest.
+\paragraph{The other five words.} Their lengths are found in the same way, from
+the centres of the first and of the last arc. One thing is new: for some goals,
+some of these words do not exist (in Figure~\ref{fig:dubinswords}, the word
+$\pw{RLR}$). The distance between the two centres tells which.
+
+\begin{proposition}[unbreakable]{Which words reach the goal}{wordsexist}
+  Let $(x, y, \varphi)$ be a goal. For a word of Theorem~\ref{thm:dubins}, let
+  $C_0$ be the centre of its first arc and $C_1$ the centre of its last arc:
+  \begin{align*}
+    C_0 &= (0, 1) \text{ if the first letter is } \pw{L}, &
+    C_0 &= (0, -1) \text{ if it is } \pw{R}, \\
+    C_1 &= (x - \sin\varphi,\; y + \cos\varphi)
+      \text{ if the last letter is } \pw{L}, &
+    C_1 &= (x + \sin\varphi,\; y - \cos\varphi) \text{ if it is } \pw{R},
+  \end{align*}
+  and let $D = |C_1 - C_0|$. With suitable lengths, driven forward,
+  \begin{enumerate}[label=(\roman*)]
+    \item $\pw{LSL}$ and $\pw{RSR}$ reach every goal, with a straight line of
+      length $D$;
+    \item $\pw{LSR}$ and $\pw{RSL}$ reach the goal exactly when $D \ge 2$, and
+      the length of their straight line is $\sqrt{D^2 - 4}$;
+    \item $\pw{RLR}$ and $\pw{LRL}$ reach the goal exactly when $D \le 4$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{figure}[H]
+  \noindent
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small, baseline=(b)]
+    \def\b{24.27}
+    \coordinate (b) at (0,-0.6);
+    \coordinate (C0) at (0,1);
+    \coordinate (C1) at (4.866,1);
+    \coordinate (T0) at ($(C0)+({sin(\b)},{-cos(\b)})$);
+    \coordinate (T1) at ($(C1)+({-sin(\b)},{cos(\b)})$);
+    \draw[black!35, dashed] (C0) circle (1) (C1) circle (1);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=-90+\b, radius=1] -- (T1)
+      node[pos=0.36, below right=-1pt] {$\ell_2$}
+      arc[start angle=90+\b, end angle=150-360, radius=1];
+    \draw[densely dotted, thick] (C0) -- (C1) node[pos=0.36, above] {$D$};
+    \draw[black!60] (C0) -- (T0) node[midway, left=-1pt] {$1$};
+    \draw[black!60] (C1) -- (T1) node[midway, right=-1pt] {$1$};
+    \fill (T0) circle (0.04) (T1) circle (0.04);
+    \fill (C0) circle (0.04) node[left] {$C_0$};
+    \fill (C1) circle (0.04) node[right] {$C_1$};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.6,0);
+    \draw[->, very thick, violet] (4,1.5) -- ++(60:0.42);
+    \fill[green!50!black] (0,0) circle (0.05);
+    \fill[violet] (4,1.5) circle (0.05);
+    \node at (2.43,-0.6) {(a) $\pw{LSR}$, $D \ge 2$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small, baseline=(b)]
+    \coordinate (b) at (0,-0.6);
+    \coordinate (C0) at (0,1);
+    \coordinate (C1) at (3.134,2);
+    \coordinate (M) at (1.221,2.584);
+    \draw[black!35, dashed] (C0) circle (1) (C1) circle (1) (M) circle (1);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=52.4, radius=1] coordinate (T0)
+      arc[start angle=232.4, end angle=-17, radius=1] coordinate (T1)
+      arc[start angle=163, end angle=330, radius=1];
+    \draw[densely dotted, thick] (C0) -- (C1) node[pos=0.42, below] {$D$};
+    \draw[black!60] (C0) -- (M) (M) -- (C1);
+    \node[black!60, left] at ($(C0)!0.3!(M)$) {$1$};
+    \node[black!60, left] at ($(C0)!0.72!(M)$) {$1$};
+    \node[black!60, above] at ($(M)!0.25!(C1)$) {$1$};
+    \node[black!60, above] at ($(M)!0.75!(C1)$) {$1$};
+    \fill (T0) circle (0.04) (T1) circle (0.04);
+    \fill (C0) circle (0.04) node[left] {$C_0$};
+    \fill (C1) circle (0.04) node[right] {$C_1$};
+    \fill (M) circle (0.04) node[above] {$M$};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.6,0);
+    \draw[->, very thick, violet] (4,1.5) -- ++(60:0.42);
+    \fill[green!50!black] (0,0) circle (0.05);
+    \fill[violet] (4,1.5) circle (0.05);
+    \node at (1.7,-0.6) {(b) $\pw{LRL}$, $D \le 4$};
+  \end{tikzpicture}
+  \caption{Two words from $(0, 0, 0)$ (green) to $(4, 1.5, 60°)$ (violet), with
+    the centres $C_0$ and $C_1$ of their first and last arcs. (a) The straight
+    line of $\pw{LSR}$, of length $\ell_2$, crosses the segment $C_0C_1$: $C_0$
+    is on its left and $C_1$ on its right, each at the distance $1$. (b) The
+    middle circle of $\pw{LRL}$, of centre $M$, touches the two others, so $M$
+    is at the distance $2$ from $C_0$ and from $C_1$. Black dots on the path:
+    where one piece ends and the next begins.}
+  \label{fig:wordcentres}
+\end{figure}
+
+\begin{proof}
+  For a heading $\beta$, write $\bu_\beta = (\cos\beta, \sin\beta)$ and
+  $\bn_\beta = (-\sin\beta, \cos\beta)$, the unit vectors forward and to the
+  left. The mower at $P$ with the heading $\beta$ has the centre of its left
+  circle at $P + \bn_\beta$ and that of its right circle at $P - \bn_\beta$. So
+  the point of heading $\beta$ is $C - \bn_\beta$ on a left circle of centre
+  $C$, and $C + \bn_\beta$ on a right circle of centre $C$. Let $\beta$ be the
+  heading along the straight line, if there is one, and $\ell_2 \ge 0$ the
+  length of this line.
+
+  (i) For $\pw{LSL}$, this is Proposition~\ref{prop:lsl}. In a word $\pw{RSR}$,
+  the line goes from $C_0 + \bn_\beta$ to $C_1 + \bn_\beta$, so $\ell_2\,
+  \bu_\beta = C_1 - C_0$. Take for $\beta$ the direction of $C_1 - C_0$ (any
+  $\beta$ if $D = 0$) and $\ell_2 = D$. The first arc turns to the right from
+  the heading $0$ to $\beta$, so its length is $(-\beta) \bmod 2\pi$; the last
+  one turns to the right from $\beta$ to $\varphi$, so its length is $(\beta -
+  \varphi) \bmod 2\pi$. This word reaches the goal.
+
+  (ii) In a word $\pw{LSR}$ (Figure~\ref{fig:wordcentres}, a), the line goes
+  from $C_0 - \bn_\beta$ to $C_1 + \bn_\beta$. Hence $\ell_2\,\bu_\beta = C_1 -
+  C_0 + 2\,\bn_\beta$, that is,
+  \[
+    C_1 - C_0 = \ell_2\,\bu_\beta - 2\,\bn_\beta , \qquad
+    D^2 = \ell_2^2 + 4 ,
+  \]
+  since $\bu_\beta$ and $\bn_\beta$ are perpendicular unit vectors. Therefore $D
+  \ge 2$ and $\ell_2 = \sqrt{D^2 - 4}$. Conversely, let $D \ge 2$ and $\ell_2 =
+  \sqrt{D^2 - 4}$. The vector $\ell_2\,\bu_\beta - 2\,\bn_\beta$ has the length
+  $D$ for every $\beta$, and it turns with $\beta$: it is the vector $(\ell_2,
+  -2)$ rotated by $\beta$. So for one $\beta$ it is $C_1 - C_0$. With this
+  $\beta$, the word with the arcs $\beta \bmod 2\pi$ to the left and $(\beta -
+  \varphi) \bmod 2\pi$ to the right reaches the goal. For $\pw{RSL}$, left and
+  right are exchanged: $C_1 - C_0 = \ell_2\,\bu_\beta + 2\,\bn_\beta$, a vector
+  of the same length $\sqrt{\ell_2^2 + 4}$, which is $(\ell_2, 2)$ rotated by
+  $\beta$. The conclusion is the same, with the arcs $(-\beta) \bmod 2\pi$ to
+  the right and $(\varphi - \beta) \bmod 2\pi$ to the left.
+
+  (iii) Let $M$ be the centre of the middle arc (Figure~\ref{fig:wordcentres},
+  b). Where the path goes from one
+  arc to the next, the two centres are at the distance $1$ from the mower, one
+  on its left and one on its right. So $|M - C_0| = |C_1 - M| = 2$ and, by the
+  triangle inequality, $D \le 4$. Conversely, let $D \le 4$. Then there is a
+  point $M$ at the distance $2$ from $C_0$ and from $C_1$: on the perpendicular
+  bisector of the segment $C_0C_1$, at the distance $\sqrt{4 - D^2/4}$ from its
+  middle (any point at the distance $2$ from $C_0$ if $D = 0$). The circle of
+  centre $M$ and radius $1$ touches the first circle at the middle of $C_0M$ and
+  the last one at the middle of $MC_1$. At each of these two points, the
+  mower with one centre on its left has the other on its right, so it can go
+  from one circle to the other without changing its heading. The word therefore
+  runs on the first circle from the start to the middle of $C_0M$, on the middle
+  circle to the middle of $MC_1$, and on the last circle to the goal.
+\end{proof}
+
+\begin{example}{The six words to $(4, 1.5, 60°)$}{sixwords}
+  The centre of the last arc is $C_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) =
+  (3.134, 2)$ if the last letter is $\pw{L}$, and $C_1 = (4 + \sin 60°,\; 1.5 -
+  \cos 60°) = (4.866, 1)$ if it is $\pw{R}$.
+  \begin{center}
+  \begin{tabular}{@{}lllrlr@{}}
+    \toprule
+    word & $C_0$ & $C_1 - C_0$ & $D$ & straight line & total length \\
+    \midrule
+    $\pw{LSL}$ & $(0, 1)$ & $(3.134, 1)$ & $3.290$ & $D = 3.290$ &
+      $\mathbf{4.34}$ \\
+    $\pw{RSR}$ & $(0, -1)$ & $(4.866, 2)$ & $5.261$ & $D = 5.261$ & $16.78$ \\
+    $\pw{LSR}$ & $(0, 1)$ & $(4.866, 0)$ & $4.866$ & $\sqrt{D^2 - 4} = 4.436$ &
+      $10.52$ \\
+    $\pw{RSL}$ & $(0, -1)$ & $(3.134, 3)$ & $4.338$ & $\sqrt{D^2 - 4} = 3.850$ &
+      $10.61$ \\
+    $\pw{RLR}$ & $(0, -1)$ & $(4.866, 2)$ & $5.261$ & none: $D > 4$ & \\
+    $\pw{LRL}$ & $(0, 1)$ & $(3.134, 1)$ & $3.290$ & no line, $D \le 4$ &
+      $9.75$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  For $\pw{LSR}$, for example, $(\ell_2, -2) = (4.436, -2)$ has the direction
+  $\atantwo(-2, 4.436) = -0.4236$, and it must be rotated by $\beta = 0.4236$ to
+  get the direction $0$ of $C_1 - C_0$. The arcs are $\beta = 0.4236$ and
+  $(\beta - \varphi) \bmod 2\pi = (0.4236 - 1.0472) + 2\pi = 5.6596$, and the
+  total length is $0.4236 + 4.436 + 5.6596 = 10.52$. These are the lengths of
+  Figure~\ref{fig:dubinswords}. The shortest path of the Dubins car to this goal
+  is the first line of the table.
+\end{example}
+
+The words $\pw{RLR}$ and $\pw{LRL}$ exist only when $D \le 4$, thus for goals at
+most $1 + 4 + 1 = 6$ turning radii away: they serve when the goal is near. For
+such a goal, there are in general two places for the centre $M$, one on each
+side of the line $C_0C_1$; Theorem~\ref{thm:dubins} keeps the one whose middle
+arc is longer than $\pi$. The turn into the next pass, in
+Section~\ref{sec:nextpass}, is of this kind.
+
+The code does what the table does: it computes all six words
+(\code{dubins\_words}), keeps those that exist and really reach the goal, and
+returns the shortest.
 
 \section{With reverse: Reeds--Shepp paths}
 \label{sec:reedsshepp}
+
+\paragraph{What reverse changes.}
+Take a goal one turning radius behind the start, with the same heading: $(-1, 0,
+0)$. A mower that only drives forward must go round. Its word $\pw{LSL}$
+(Proposition~\ref{prop:lsl}, with $C_0 = (0, 1)$ and $C_1 = (-1, 1)$) is a half
+circle, a straight line of length $1$ and another half circle: $2\pi + 1 = 7.28$
+in all, and no other Dubins word is shorter. A mower that can reverse drives
+back by $1$. The gain is not always so large, but the question is worth asking
+again: with reverse, what does a shortest path look like?
+
+The three letters stay, each now with two directions
+(Figure~\ref{fig:sixpieces}). In reverse, an arc runs on the same circle as
+forward, the other way round. So the heading, which changes by $d\theta =
+\kappa\,ds$, grows on $\pw{L}^+$ and on $\pw{R}^-$, and decreases on $\pw{R}^+$
+and on $\pw{L}^-$. In particular, $\pw{L}^+$ followed by $\pw{R}^-$ keeps
+turning the mower to the same side, although it changes direction: this is how
+a three-point turn works. The change of direction, a cusp, is written ``$|$'' in
+a word: $\pw{L}^+\pw{R}^-\pw{L}^+$ is of the form $\pw{C|C|C}$, with two cusps.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.58\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+    \draw[black!30, dashed] (0,1) circle (1) (0,-1) circle (1);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=0, radius=1];
+    \draw[very thick, red!70!black] (0,0) arc[start angle=-90,
+      end angle=-180, radius=1];
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=90,
+      end angle=0, radius=1];
+    \draw[very thick, red!70!black] (0,0) arc[start angle=90,
+      end angle=180, radius=1];
+    \draw[very thick, blue!70!black] (0,0) -- (1.7,0) node[right] {$\pw{S}^+$};
+    \draw[very thick, red!70!black] (0,0) -- (-1.7,0) node[left] {$\pw{S}^-$};
+    \draw[->, very thick, violet] (1,1) -- (1,1.5);
+    \draw[->, very thick, violet] (-1,1) -- (-1,0.5);
+    \draw[->, very thick, violet] (1,-1) -- (1,-1.5);
+    \draw[->, very thick, violet] (-1,-1) -- (-1,-0.5);
+    \draw[->, very thick, green!50!black] (0,0) -- (0.5,0);
+    \fill[green!50!black] (0,0) circle (0.05);
+    \fill[violet] (1,1) circle (0.04) (-1,1) circle (0.04)
+      (1,-1) circle (0.04) (-1,-1) circle (0.04);
+    \node[right=2pt] at (1,1) {$\pw{L}^+$: $(1, 1, 90°)$};
+    \node[left=2pt] at (-1,1) {$\pw{L}^-$: $(-1, 1, -90°)$};
+    \node[right=2pt] at (1,-1) {$\pw{R}^+$: $(1, -1, -90°)$};
+    \node[left=2pt] at (-1,-1) {$\pw{R}^-$: $(-1, -1, 90°)$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.39\textwidth}
+  \caption{The three letters forward (blue) and in reverse (red), from $(0, 0,
+    0)$ (green arrow), normalised, with a quarter turn on the arcs. The violet
+    arrows are the poses at the ends of the arcs: the arrow is the heading of
+    the mower, also in reverse, where the mower moves away from its arrow.}
+  \label{fig:sixpieces}
+  \end{minipage}
+\end{figure}
 
 \begin{theorem}[unbreakable]{Reeds and Shepp, 1990}{reedsshepp}
   If the vehicle may also reverse, a shortest drivable path between any two
@@ -561,6 +944,30 @@ be infinitely many shortest paths, most of them with more than two cusps
 $\pw{L}^-\pw{R}^+\pw{L}^-$ and $\pw{R}^-\pw{L}^+\pw{R}^-$, can even be left
 out: LaValle reports (Figure~15.10 of his book) that Sussmann and Tang proved
 the other 46 to be enough. The code keeps all 48.
+
+\paragraph{How to read a family.} Two arcs that follow each other in a word are
+always on opposite sides, one L and one R. A family without a straight line thus
+stands for four words: the side of the first arc and the direction of the first
+piece are free (the four arcs of Figure~\ref{fig:sixpieces}), the rest
+follows. For example, $\pw{C|C|C}$ is
+$\pw{L}^+\pw{R}^-\pw{L}^+$, $\pw{R}^+\pw{L}^-\pw{R}^+$,
+$\pw{L}^-\pw{R}^+\pw{L}^-$ and $\pw{R}^-\pw{L}^+\pw{R}^-$. With a straight
+line, the arc after the line can be on either side too, whatever the arc before
+it: eight words for each of $\pw{CSC}$, $\pw{C|C}_{\pi/2}\pw{SC}$ and
+$\pw{CSC}_{\pi/2}\pw{|C}$. The last family,
+$\pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C}$, is an exception: the arcs before and
+after its line are on opposite sides, and it has four words. In all, $6 \times 4
++ 3 \times 8 = 48$ words.
+
+The goal $(0, 1, 0)$, one turning radius to the left of the start with the same
+heading, as in a parking manoeuvre, shows a word of the family
+$\pw{C|C}_u\pw{C}_u\pw{|C}$: a shortest path is
+$\pw{R}^+\pw{L}^-\pw{R}^-\pw{L}^+$ with the lengths $0.505$, $0.813$, $0.813$
+and $0.505$, so $u = 0.813$. It is $2.64$ long, against $7.28$ for the shortest
+path that only drives forward.
+
+% keep this sentence and Figure fig:rsexamples on one page
+\par\vspace{0pt plus 2cm}\pagebreak[1]\vspace{0pt plus -2cm}
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
 goals.
 
@@ -575,8 +982,11 @@ goals.
   \label{fig:rsexamples}
 \end{figure}
 
-The 48 words do not need 48 formulas. Two symmetries map solutions onto
-solutions:
+Must 48 formulas be derived, one for each word? Look again at
+Figure~\ref{fig:sixpieces}: the four quarter turns are one drawing and its
+mirror images. Who knows that $\pw{L}^+$ leads to $(1, 1, 90°)$ also knows, by
+symmetry, where $\pw{L}^-$, $\pw{R}^+$ and $\pw{R}^-$ lead. This is true of
+every word:
 
 \begin{proposition}[unbreakable]{Time flip and reflection}{symmetries}
   Suppose a word, with letters $\pw{X}_1 \dots \pw{X}_k$ (each $\pw{L}$,
@@ -701,7 +1111,7 @@ One formula, applied to four goals, thus gives four words.
   path of Figure~\ref{fig:dubinswords}.
 \end{example}
 
-Three families need two base
+How many formulas remain? Three families need two base
 formulas, because no symmetry exchanges a word whose first and last arcs
 turn the same way with one where they turn opposite ways: $\pw{CSC}$
 ($\pw{LSL}$ and
@@ -721,9 +1131,11 @@ out is of two kinds.
     its circle, of length $2\pi - m < m$, driven in the other gear, which ends
     at the same pose.
   \item \emph{Large equal arcs $\pw{C}_u$.} In $\pw{CC}_u\pw{|C}_u\pw{C}$,
-    with $D$ the distance between the centres of the first and of the last
-    arc, $u$ can be given by $\cos u = (2 + D)/4$ or by $\cos u = (2 - D)/4$:
-    the code uses the first formula, which gives the smaller $u$. In
+    let $D$ be the distance between the centres of the first and of the last
+    arc. The four centres are the corners of a trapezoid with three sides of
+    length $2$ and the angle $u$ at the two middle centres, so $D =
+    |2 - 4\cos u|$: $u$ can be given by $\cos u = (2 + D)/4$ or by $\cos u =
+    (2 - D)/4$. The code uses the first formula, which gives the smaller $u$. In
     $\pw{C|C}_u\pw{C}_u\pw{|C}$, it keeps $u$ only up to a quarter turn. We
     have no proof here that the lengths left out are never needed, only a
     computation: we built more than \num{100000} random paths of each of
@@ -754,6 +1166,8 @@ them apart.
     whole path. This is what ``driving'' a path means in the code: a
     computation of where the mower would end, not a motion.
 \end{itemize}
+% keep this list and Figure fig:pipeline on one page
+\par\vspace{0pt plus 4cm}\pagebreak[3]\vspace{0pt plus -4cm}
 The planner works in four steps (Figure~\ref{fig:pipeline}):
 \begin{enumerate}
   \item the word formulas compute the candidate paths, up to 48;
@@ -965,6 +1379,20 @@ the mower).
   \label{fig:turnangles}
 \end{figure}
 
+The centres of the circles tell where the two angles come from. In (a), $C_0 =
+(0, R)$ and $C_1 = (0, \Delta - R)$ are at the distance $2R - \Delta$ from each
+other, and $M$ is at the distance $2R$ from both, since the circles touch. So
+the dotted triangle $C_0MC_1$ is isosceles, and the middle of $C_0C_1$ cuts it
+into two right triangles of hypotenuse $2R$, in which $\psi$ is the angle at
+$C_0$:
+\[
+  \cos\psi = \frac{\frac12\,(2R - \Delta)}{2R} = \frac{2R - \Delta}{4R} .
+\]
+In (b), $C_0 = (0, -R)$ and $C_1 = (0, \Delta + R)$ are at the distance $2R +
+\Delta$, and $\cos\chi = (2R + \Delta)/(4R)$. The propositions start from these
+formulas, drive the two words, and compare their lengths with those of all other
+paths.
+
 \begin{proposition}{Three-point turn}{threepointturn}
   Let $R > 0$ and $0 \le \Delta \le 2R$, and let the angle $\psi$ be given by
   \[
@@ -1058,6 +1486,70 @@ the mower).
   many, which is (iii).
 \end{proof}
 
+At the two ends of the range of $\Delta$, the three-point turn is easy to
+picture. For $\Delta = 2R$, $\cos\psi = 0$ and $\psi = 90°$: the reverse arc
+has the length $0$, and the turn is the half-turn on one circle. For $\Delta =
+0$, $\cos\psi = \frac12$ and $\psi = 60°$: three arcs of $60°$, after which the
+mower is back at the point where it started, heading the other way.
+
+Step~4 can be seen on an example, with $\Delta = 0.64R$ (nearly the
+$\cnum{spnorm}\,R$ of the default mower). The three-point turn has $\cos\psi =
+(2 - 0.64)/4 = 0.34$, so $\psi = 70.1°$. Now take $\psi_2 = 75°$: $\cos\psi_2 =
+0.2588$ is less than $(2 + 0.64)/4 = 0.66$, as it must be, and $\cos\psi_1 =
+0.2588 + 0.34 = 0.5988$, so $\psi_1 = 53.2°$. The five arcs turn by $53.2°$,
+$75° - 53.2° = 21.8°$, $105° - 75° = 30°$, $21.8°$ and $53.2°$, which is $180°$
+in all, as for the three-point turn (Figure~\ref{fig:fourcusps}). Each reverse
+arc is shorter, but there are two more stops.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.57\textwidth}
+  \begin{tikzpicture}[scale=2.75, >=Stealth, font=\small]
+    \begin{scope}
+      \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+        end angle=-19.9, radius=1] coordinate (A);
+      \draw[very thick, red!75!black] (A) arc[start angle=160.1,
+        end angle=199.9, radius=1] coordinate (B);
+      \draw[very thick, blue!70!black] (B) arc[start angle=19.9,
+        end angle=90, radius=1] coordinate (G);
+      \foreach \q in {A,B}
+        \fill (\q) +(-0.025,-0.02) -- +(0.025,-0.02) -- +(0,0.032) -- cycle;
+      \draw[->, very thick, green!50!black] (0,0) -- (0.35,0);
+      \draw[->, very thick, violet] (G) -- ++(-0.35,0);
+      \fill[green!50!black] (0,0) circle (0.03);
+      \fill[violet] (G) circle (0.03);
+      \node at (0.45,-0.25) {(a) two cusps};
+    \end{scope}
+    \begin{scope}[xshift=1.75cm]
+      \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+        end angle=-36.8, radius=1] coordinate (A);
+      \draw[very thick, red!75!black] (A) arc[start angle=143.2,
+        end angle=165, radius=1] coordinate (B);
+      \draw[very thick, blue!70!black] (B) arc[start angle=-15,
+        end angle=15, radius=1] coordinate (C);
+      \draw[very thick, red!75!black] (C) arc[start angle=195,
+        end angle=216.8, radius=1] coordinate (D);
+      \draw[very thick, blue!70!black] (D) arc[start angle=36.8,
+        end angle=90, radius=1] coordinate (G);
+      \foreach \q in {A,B,C,D}
+        \fill (\q) +(-0.025,-0.02) -- +(0.025,-0.02) -- +(0,0.032) -- cycle;
+      \draw[->, very thick, green!50!black] (0,0) -- (0.35,0);
+      \draw[->, very thick, violet] (G) -- ++(-0.35,0);
+      \fill[green!50!black] (0,0) circle (0.03);
+      \fill[violet] (G) circle (0.03);
+      \node at (0.45,-0.25) {(b) four cusps};
+    \end{scope}
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.39\textwidth}
+  \caption{Two shortest paths from $(0, 0, 0)$ (green) to $(0, 0.64R, \pi)$
+    (violet), both of length $\pi R$. Blue: forward, red: reverse, black
+    triangles: cusps. (a) The three-point turn
+    $\pw{L}^+\pw{R}^-\pw{L}^+$. (b) The word
+    $\pw{L}^+\pw{R}^-\pw{L}^+\pw{R}^-\pw{L}^+$ of Step~4 with $\psi_2 = 75°$.}
+  \label{fig:fourcusps}
+  \end{minipage}
+\end{figure}
+
 \begin{proposition}{Bulb turn}{bulb}
   Let $R > 0$ and $0 \le \Delta < 2R$, and let the angle $\chi$ be given by
   \[
@@ -1104,19 +1596,14 @@ the mower).
   $3\pi$ in all; therefore they are longer than $7\pi/3$, and so than the bulb
   turn.
 
-  \emph{Step 3: $\pw{LSR}$ and $\pw{RSL}$ do not exist.} In a word
-  $\pw{LSR}$, let $\beta$ be the heading along the straight line and $\ell_2$
-  its length. The line starts at $C - \bn_\beta$, where $C$ is the centre of
-  the left arc, and ends at $C' + \bn_\beta$, where $C'$ is the centre of the
-  right arc. So $C' - C = \ell_2\,\bu_\beta - 2\,\bn_\beta$, with $\bu_\beta =
-  (\cos\beta, \sin\beta)$ perpendicular to $\bn_\beta$, and $|C' - C| =
-  \sqrt{\ell_2^2 + 4} \ge 2$. Here $C = (0, 1)$ is the centre of the left
-  circle of the start and $C' = (0, \Delta + 1)$ that of the right circle of
-  the goal: they are at the distance $\Delta < 2$, so there is no word
-  $\pw{LSR}$. In a word $\pw{RSL}$, the two sides are exchanged, $C' - C =
-  \ell_2\,\bu_\beta + 2\,\bn_\beta$, and the centres are at the distance
-  $\ge 2$ too. Here they are $C = (0, -1)$ and $C' = (0, \Delta - 1)$, at the
-  distance $\Delta < 2$: there is no word $\pw{RSL}$.
+  \emph{Step 3: $\pw{LSR}$ and $\pw{RSL}$ do not exist.} By
+  Proposition~\ref{prop:wordsexist}, they reach the goal only if the centres of
+  their two arcs are at a distance $\ge 2$. For $\pw{LSR}$, the centres are $(0,
+  1)$, of the left circle of the start, and $(x + \sin\varphi, y - \cos\varphi)
+  = (0, \Delta + 1)$, of the right circle of the goal: they are at the distance
+  $\Delta < 2$, so there is no word $\pw{LSR}$. For $\pw{RSL}$, they are $(0,
+  -1)$ and $(x - \sin\varphi, y + \cos\varphi) = (0, \Delta - 1)$, at the
+  distance $\Delta < 2$ again: there is no word $\pw{RSL}$.
 
   \emph{Step 4: $\pw{RLR}$ and $\pw{LRL}$.} Let $C_0$, $M$ and $C_1$ be the
   centres of the three arcs, $\ell_1$, $m$ and $\ell_3$ their lengths, with $m
@@ -1306,7 +1793,9 @@ $\pi\Rmin = \SI{\cnum{rslen}}{\metre}$: $\pw{L}^+\pw{R}^-\pw{L}^+$ and
 $\pw{R}^-\pw{L}^+\pw{R}^-$, whose heading only increases, from $0$ to $\pi$,
 and $\pw{R}^+\pw{L}^-\pw{R}^+$ and $\pw{L}^-\pw{R}^+\pw{L}^-$, whose heading
 only decreases, from $0$ to $-\pi$, the same direction as $\pi$. Their times
-are different (Figure~\ref{fig:ties}).
+are different (Figure~\ref{fig:ties}). Between two passes driven forward, the
+two words that begin and end in reverse cost two more stops
+(Definition~\ref{def:conntime}), $2 \times \cnum{mtshift}$ seconds.
 
 \begin{figure}[H]
   \centering
@@ -1330,6 +1819,23 @@ are different (Figure~\ref{fig:ties}).
   formulas are the bricks of all later chapters.
 \end{inwords}
 
+\paragraph{What the next chapters use.}
+\begin{itemize}
+  \item \emph{A path is a list of pieces}, each with a curvature and a signed
+    length. A plan is a longer list of the same kind.
+  \item \emph{Any two poses can be joined}, by a shortest path or by a fast one.
+  \item \emph{The turn into a pass at $\Delta$ to the side.} If $\Delta < 2R$,
+    the bulb turn, forward only, has the length $(\pi + 4\chi) R$, and the
+    three-point turn, with reverse, $\pi R$. If $\Delta \ge 2R$, two quarter
+    turns and a straight line do it forward, with the length $\pi R + (\Delta -
+    2R)$.
+  \item \emph{What the formulas do not know.} They see neither the border nor
+    the holes: Chapter~\ref{ch:headlands} keeps room for the turns, and
+    Chapter~\ref{ch:order} goes around the holes. They let the steering jump
+    where two pieces meet: Chapter~\ref{ch:smooth} gives it time to turn.
+\end{itemize}
+
+\enlargethispage{\baselineskip}
 \begin{incode}
   \code{mowersim/paths.py}: \code{normalise} (Proposition~\ref{prop:normalise}),
   \code{dubins\_words}, the twelve Reeds--Shepp base formulas and

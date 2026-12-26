@@ -17,6 +17,16 @@ point. Its \emph{length} counts forward and reverse distances alike. A
 point where the direction of travel changes is a \emph{cusp}.
 \end{essdef}
 
+\begin{essex}[2]{Three ways round a corner}{ex:corner}
+The shortest way to move is a straight line; the shortest way to turn is full
+lock, since with $|\kappa|\le1/R$ turning by an angle $\alpha$ takes at least
+the distance $\alpha R$. From the origin, heading along the $\ax{x}$ axis, to
+$(3,3)$ with the heading $90°$, for $R=1$: one arc of radius $3$ is $4.712$
+long; turning by $45°$ at full lock, going straight for $2\sqrt2$ and turning by
+$45°$ at full lock again is $4.399$ long. No path is shorter than the straight
+segment, $3\sqrt2=4.243$.
+\end{essex}
+
 \begin{essthm}[3]{Normalisation}{prop:normalise}
 For poses $q_0=(x_0,y_0,\theta_0)$, $q_g=(x_g,y_g,\theta_g)$ and a
 turning radius $R$, let
@@ -112,6 +122,17 @@ $C_1=(3.13397,2.0)$, so $\ell_2=3.2896$, $\alpha=\SI{0.3089}{\radian}$
 $4.3368$ turning radii.
 \end{essex}
 
+\begin{essthm}[1]{Which words reach the goal}{prop:wordsexist}
+Let $D$ be the distance between the centres of the first and of the last arc of
+a Dubins word: $(0,\pm1)$ at the start and $(x\mp\sin\varphi,\;
+y\pm\cos\varphi)$ at the goal, upper signs for an arc $\pw{L}$, lower signs for
+$\pw{R}$. The words $\pw{LSL}$ and $\pw{RSR}$ reach every goal, with a straight
+line of length $D$; $\pw{LSR}$ and $\pw{RSL}$ reach it exactly when $D\ge2$,
+with a straight line of length $\sqrt{D^2-4}$; $\pw{RLR}$ and $\pw{LRL}$ exactly
+when $D\le4$.
+\esswords{$\pw{CCC}$ words serve only near goals, such as the next pass.}
+\end{essthm}
+
 \esssection{With reverse: Reeds and Shepp}
 
 \begin{essthm}[3]{Reeds and Shepp, 1990}{thm:reedsshepp}
@@ -126,6 +147,9 @@ arcs of the same length $u$; $\pw{C}_{\pi/2}$: a quarter turn):
   \pw{C|C}_{\pi/2}\pw{SC},\ \pw{CSC}_{\pi/2}\pw{|C},\
   \pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C}.
 \]
+\esswords{two arcs that follow each other are on opposite sides. The three
+families $\pw{CSC}$, $\pw{C|C}_{\pi/2}\pw{SC}$ and $\pw{CSC}_{\pi/2}\pw{|C}$
+have eight words each, the six others four.}
 \end{essthm}
 
 \begin{essthm}[2]{Time flip and reflection}{prop:symmetries}

@@ -704,8 +704,11 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
   \item[Without errors,]
     \leavevmode\\
     the feedback controller stays within \SI{\cnum{folfb0max}}{\centi\metre}
-    of the path: the path with ramps is one the steering can follow. Pure
-    pursuit strays by up to \SI{\cnum{folpp0max}}{\centi\metre}. At the end
+    of the path: the path with ramps is one the steering can follow. (This is
+    not so for the plan of the garden, where a large part of the headland is
+    kept without ramps: there the same controller strays by up to
+    \SI{\cnum{smgardenstray}}{\centi\metre}, Section~\ref{sec:smoothplans}.)
+    Pure pursuit strays by up to \SI{\cnum{folpp0max}}{\centi\metre}. At the end
     of a short reverse piece of a manoeuvre its goal point runs past the
     end of the piece, and the mower leaves the piece with a heading error;
     when the next piece starts with arcs at full lock, the steering is
@@ -750,10 +753,11 @@ is an order of magnitude for this lawn, not a guarantee: normal errors have no
 largest value. A larger margin means a wider uncut strip along the boundary.
 
 \paragraph{The gaps between passes.} The coverage hardly changes. With the
-feedback controller it is even a little larger than that of the plan: the
-wandering passes cut some grass that the plan leaves, about half of it in the
-strip along the boundary, and leave a little that the plan cuts. But the raster
-of \SI{\cnum{hcm}}{\centi\metre} can miss the thinner gaps that open between two
+feedback controller and errors of at most \SI{5}{\centi\metre}, it is even a
+little larger than that of the plan: the wandering passes cut some grass that
+the plan leaves, about a third of it within \SI{35}{\centi\metre} of the
+boundary, and leave a little that the plan cuts. But the raster of
+\SI{\cnum{hcm}}{\centi\metre} can miss the thinner gaps that open between two
 passes; a simple model estimates them.
 
 \begin{proposition}[unbreakable]{Gaps between passes}{gaps}
@@ -851,7 +855,8 @@ passes; a simple model estimates them.
 \begin{example}[unbreakable]{The overlap the errors need}{overlap}
   The band is cut by the deck, whose centre is $d$ ahead of the rear axle, so
   its lateral
-  error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes, to which
+  error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes (those of
+  the headland included), to which
   Proposition~\ref{prop:gaps} applies, the simulation gives an rms
   of this error of about $\sigma_e = \SI{\cnum{folfb2deck}}{\centi\metre}$
   with corrected positioning ($\sigma_p = \SI{2}{\centi\metre}$) and
@@ -869,7 +874,7 @@ passes; a simple model estimates them.
   \end{gather*}
   of the length has a gap. To bring the fraction down to \SI{1}{\percent} ($z =
   2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
-  3.3\,\sigma_e$: \SI{\cnum{overlapdeck2}}{\centi\metre} with corrected
+  3.29\,\sigma_e$: \SI{\cnum{overlapdeck2}}{\centi\metre} with corrected
   positioning and \SI{\cnum{overlapdeck5}}{\centi\metre} with errors of
   \SI{5}{\centi\metre}. The rms distances of the table, measured at the rear
   axle over the whole path, turns included, are larger (\cnum{folfb2rms} and

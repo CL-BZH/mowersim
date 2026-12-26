@@ -1393,10 +1393,10 @@ without jumps (continuity), and a set in one piece (connectedness).
   A$ if for every $\varepsilon > 0$ there is $\delta > 0$ such that $|f(Y)
   - f(X)| < \varepsilon$ for every $Y \in \mathcal A$ with $|Y - X| <
   \delta$; it is \emph{continuous} if it is continuous at every point. It
-  is \emph{Lipschitz with constant} $k$ if $|f(Y) - f(X)| \le k\,|Y - X|$
-  for all $X$, $Y$; it is then continuous (take $\delta = \varepsilon/k$ if $k
-  > 0$; if
-  $k = 0$, $f$ is constant and any $\delta$ works).
+  is \emph{Lipschitz with constant} $k \ge 0$ if $|f(Y) - f(X)| \le
+  k\,|Y - X|$ for all $X$, $Y$; it is then continuous (take $\delta =
+  \varepsilon/k$ if $k > 0$; if $k = 0$, $f$ is constant and any $\delta$
+  works).
   A \emph{path} is a continuous function $\gamma$ from an interval
   $\mathcal J$ of $\R$ to $\R^2$; it is a path \emph{in} a set $\mathcal B$
   of points if all its values $\gamma(\tau)$ are in $\mathcal B$. When
@@ -1406,8 +1406,8 @@ without jumps (continuity), and a set in one piece (connectedness).
 \end{definition}
 
 We shall not come back to $\varepsilon$ and $\delta$ for each function. The next
-proposition covers, once and for all, those that the book uses: distances,
-coordinates, and the paths made of segments and arcs.
+proposition covers, once and for all, distances, coordinates, the cosine and the
+sine, the paths made of segments and arcs, and what is built from them.
 
 \begin{proposition}[unbreakable]{Continuous functions of the book}{mcontfns}
   \begin{enumerate}[label=(\roman*)]
@@ -1424,7 +1424,8 @@ coordinates, and the paths made of segments and arcs.
       \infty)$ (the other half-line is that of $-\bm e$), the segment $t
       \mapsto (1 - t)X + tY$, $t \in [0, 1]$, and the arc $\varphi \mapsto
       Y_0 + \rho\,(\cos\varphi, \sin\varphi)$, $\varphi$ in an interval
-      of $\R$, are paths.
+      of $\R$, are paths. The functions $\cos$ and $\sin$ are Lipschitz
+      with constant $1$, hence continuous.
   \end{enumerate}
 \end{proposition}
 
@@ -1541,6 +1542,11 @@ coordinates, and the paths made of segments and arcs.
   and the arc is Lipschitz with constant $\rho$ (the chord is at most the
   arc). Each of the three
   functions is continuous, so each is a path.
+
+  \emph{Cosine and sine.} The absolute value of a coordinate of a vector is
+  at most the norm of the vector. With $\rho = 1$, the bound for the arc
+  gives $|\cos\varphi - \cos\psi| \le |\varphi - \psi|$ and $|\sin\varphi -
+  \sin\psi| \le |\varphi - \psi|$.
 \end{proof}
 
 Now for the sets in one piece. Cut a set $\mathcal A$ into two parts. If
@@ -1637,8 +1643,10 @@ $\mathcal A$. The boundary $\partial\mathcal B$ is made of the four sides of
 $\mathcal B$, and all of them lie in $\mathcal A$; so $\partial\mathcal B \cap
 \mathcal A$ is the four sides. But a point $(x, y)$ of $\mathcal B$ is at the
 distance $1 - x$ from $\mathcal A \setminus \mathcal B = (1, 2] \times [0, 1]$,
-and this distance is $0$ only for $x = 1$. So $\partial_{\mathcal A}\mathcal B =
-\{1\} \times [0, 1]$ is one side only, and the inclusion is strict. Beyond the
+and this distance is $0$ only for $x = 1$; and a point $(x, y)$ of $\mathcal A
+\setminus \mathcal B$ is at the distance $x - 1 > 0$ from $\mathcal B$. So
+$\partial_{\mathcal A}\mathcal B = \{1\} \times [0, 1]$ is one side only, and
+the inclusion is strict. Beyond the
 three other sides there are only points outside $\mathcal A$, which the relative
 boundary ignores.
 
@@ -2196,10 +2204,11 @@ $[2, 3]$.
 
 Here is the answer to the question of the beginning. A connected set cannot go
 from the inside to the outside without meeting the boundary. In the book, the
-connected set is a cell of the raster that the border does not meet, which is
-therefore all grass or all outside (Theorem~\ref{thm:rastererror}), an arc of a
-circle that does not meet the edge of the deck
-(Proposition~\ref{prop:hullarc}), or a half-line that leaves the lawn
+connected set is a cell of the raster that meets neither the border nor the edge
+of a hole, and is therefore entirely in the lawn or entirely outside the lawn
+(Theorem~\ref{thm:rastererror}), an arc of a circle that does not meet the
+boundary of the deck hull (Proposition~\ref{prop:hullarc}), or a
+half-line that starts in a polygon and leaves the polygon
 (Theorem~\ref{thm:minwidth}).
 
 \begin{proposition}[unbreakable]{A connected set that misses the
@@ -2275,9 +2284,9 @@ remains, with three facts that this proof or the next sections use:
     component~(i): between two crossings, the ray does not change sides;
   \item around each point of a component there is some room~(ii): this is why
     the inside of a polygon is open (Proposition~\ref{prop:mpolygon}~(i));
-  \item far away, there is only one component~(iii): the plane outside a large
-    disc is connected, so the ray ends in the outside, whatever its
-    direction.
+  \item when the closed set is bounded, there is only one component far
+    away~(iii): the plane outside a disc that contains the closed set is
+    connected, so the ray ends in the outside, whatever its direction.
 \end{itemize}
 
 \begin{proposition}[unbreakable]{Outside a closed set}{mcomponents}
@@ -2302,7 +2311,8 @@ remains, with three facts that this proof or the next sections use:
   larger than $\mathcal K$ (Definition~\ref{def:mcomponent}): $\mathcal C
   \cup \mathcal K = \mathcal K$, that is, $\mathcal C \subset \mathcal K$.
   The other components are disjoint from $\mathcal K$, so $\mathcal C$ lies
-  in none of them.
+  in none of them. (This part does not use that $\mathcal F$ is closed; the
+  next one does.)
 
   (ii) If $\mathcal F$ is empty, $\R^2 \setminus \mathcal F$ is the whole
   plane, which is convex, hence connected
@@ -2366,7 +2376,7 @@ remains, with three facts that this proof or the next sections use:
 \end{figure}
 
   Consider three pieces:
-  \begin{itemize}
+  \begin{itemize}[beginpenalty=10000]
     \item the radial segment from $X$ to $X_R$: its points are at distances
       from $Y_0$ between $|X - Y_0|$ and $R$, all larger than $\rho$;
     \item the arc of centre $Y_0$ and radius $R$ from $X_R$ to $Y_R$: its
@@ -2388,6 +2398,13 @@ remains, with three facts that this proof or the next sections use:
   and all these sets contain $X$; therefore, by
   Theorem~\ref{thm:mconnected}~(iii), the outside is connected.
 \end{proof}
+
+In Proposition~\ref{prop:mcomponents}~(ii), $\mathcal F$ has to be closed. If
+the open disc $B(Y_0, \rho)$ is removed from the plane, a point $Y$ with $|Y -
+Y_0| = \rho$ remains, and every
+open disc of centre $Y$ meets $B(Y_0, \rho)$; so the component that contains
+$Y$ contains no open disc of centre $Y$, and this component is not open
+(Proposition~\ref{prop:mdiscs}~(ii)).
 
 \section{Compact sets}
 \label{sec:mcompact}
@@ -2459,7 +2476,12 @@ bounded. Hence the following definition.
 
 Segments, closed discs, closed polygonal lines (Definition~\ref{def:polygon})
 and finite unions of them are compact: they are closed
-(Proposition~\ref{prop:mclosed}) and bounded. The intersection of a compact
+(Proposition~\ref{prop:mclosed}) and bounded. For a subset of $\R$, the words
+\emph{closed} and \emph{bounded} have the same definitions as in the plane, with
+the intervals $(y - \rho, y + \rho)$ in place of the discs. The interval $[a,
+b]$ is compact: it is bounded, and it is closed, because every number $y$ that
+is not in $[a, b]$ is at a positive distance from $[a, b]$, namely $a - y$ or $y
+- b$, and so is not a boundary point. The intersection of a compact
 set with a closed set is compact too: the intersection is closed, by
 Proposition~\ref{prop:mclosed}~(ii), and lies in the same disc as the
 compact set.
@@ -2485,7 +2507,8 @@ The next theorem confirms that these two conditions are enough.
   smaller squares whose part of $\mathcal A$ goes as low as $\mathcal A$
   (Figure~\ref{fig:mextreme}). There is a first square of this kind, because
   $\mathcal A$ is bounded: $\mathcal A$ lies in a closed square $\mathcal
-  S_0$, of side $L$, and $\mathcal A \cap \mathcal S_0 = \mathcal A$ goes as
+  S_0$, of side $L$, with sides parallel to the axes, and $\mathcal A \cap
+  \mathcal S_0 = \mathcal A$ goes as
   low as $\mathcal A$ (take $W = X$).
 
   Step~1 shows that one quarter of such a square is again of this kind, and
@@ -2493,8 +2516,9 @@ The next theorem confirms that these two conditions are enough.
   squares. Steps~4 and~5 show that $X_-$ is in $\mathcal A$, and that $f(X_-)$
   is the smallest value.
 
-  \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square such
-  that $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, for
+  \emph{Step 1: cutting a square.} Let $\mathcal S$ be a closed square,
+  with sides parallel to the axes, such that $\mathcal A \cap \mathcal S$ goes
+  as low as $\mathcal A$, for
   example $\mathcal S_0$, and cut
   $\mathcal S$ into four closed quarters $\mathcal S^{(1)}, \dots, \mathcal
   S^{(4)}$. We show that $\mathcal A \cap \mathcal S^{(i)}$ goes as low as
@@ -2504,7 +2528,8 @@ The next theorem confirms that these two conditions are enough.
     f(W) > f(X_i) \qquad \text{for every } W \in \mathcal A \cap \mathcal
     S^{(i)} .
   \]
-  Let $X_j$ be the one of these four points with the smallest value of $f$.
+  Let $X_j$ be one of these four points where the value of $f$ is the
+  smallest.
   Since $\mathcal A \cap \mathcal S$ goes as low as $\mathcal A$, there is $W
   \in \mathcal A \cap \mathcal S$ with $f(W) \le f(X_j)$. This $W$ is in one
   of the quarters, $\mathcal S^{(i)}$ say, so $f(W) > f(X_i) \ge f(X_j)$: a
@@ -2555,12 +2580,16 @@ The next theorem confirms that these two conditions are enough.
 
   \emph{Step 3: a point common to all the squares.} Let $[a_n, b_n]$ be the
   interval of the first coordinates of the points of $\mathcal S_n$. The
-  squares are nested, so $a_n \le b_m$ for all $n$ and $m$: each $a_n$ is a
-  lower bound of the set of all the numbers $b_m$. Let $x_- = \inf\{b_m : m
+  squares are nested, so the numbers $a_n$ do not decrease and the numbers
+  $b_n$ do not increase. For all $n$ and $m$, with $k = \max(n, m)$, $a_n \le
+  a_k \le b_k \le b_m$: each $a_n$ is a lower bound of the set of all the
+  numbers $b_m$. Let $x_- = \inf\{b_m : m
   \ge 0\}$. By Definition~\ref{def:minf}~(b), $a_n \le x_-$, and by~(a), $x_-
   \le b_n$; so $x_- \in [a_n, b_n]$ for every $n$. The second coordinates
-  give a number $y_-$ in the same way, and the point $X_- = (x_-, y_-)$ is in
-  every $\mathcal S_n$.
+  give a number $y_-$ in the same way. A square with sides parallel to the
+  axes contains every point whose two coordinates are in the two intervals of
+  the square; therefore the point $X_- = (x_-, y_-)$ is in every $\mathcal
+  S_n$.
 
   \emph{Step 4: $X_-$ is in $\mathcal A$.} Two points of $\mathcal S_n$ are
   at a distance at most the diagonal $\sqrt2\,L/2^n$. Let $\delta > 0$, and
@@ -2591,7 +2620,10 @@ The next theorem confirms that these two conditions are enough.
 but not closed, the continuous function $f(x) = x$ has no smallest value:
 for every $x$ in the interval, $x/2$ is in the interval and gives a smaller
 value. On $\R$, which is closed but not bounded, $f(x) = x$ has no smallest
-value either.
+value either. Continuity is needed too: on the compact interval $[0, 1]$, the
+function with $f(0) = 1$ and $f(x) = x$ for $0 < x \le 1$ is not continuous at
+$0$, and has no smallest value: $f(x)$ is as close to $0$ as we like, but is
+never~$0$.
 
 Suppose now that the compact set is also connected. The extreme value theorem
 gives two points $X_-$ and $X_+$ where $f$ takes its smallest and its largest

@@ -860,6 +860,18 @@ def numbers_order():
     put("waysmax", math.ceil(max(spreads)), "{:d}")
 
 
+def numbers_free():
+    """The free time of a transfer is not a lower bound (section 9.3): a bulb turn
+    driven forward can be faster than every Reeds-Shepp word."""
+    from mowersim.paths import fastest
+    delta = 2.5
+    a, b = Pose(0.0, 0.0, 0.0), Pose(0.0, delta, math.pi)
+    speeds = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
+    put("bulbdelta", delta, "{:.1f}")
+    put("bulbfasttime", path_time(fastest(a, b, M, reverse=False), *speeds))
+    put("bulbrstime", path_time(fastest(a, b, M), *speeds))
+
+
 def fig_final():
     fig, axes = plt.subplots(3, 2, figsize=(7.2, 9.4),
                              gridspec_kw={"height_ratios": [12, 20, 21]})
@@ -1812,7 +1824,7 @@ FIGURES = {
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
-    "ch9": [fig_hybrid, fig_final, fig_breakdown, numbers_order],
+    "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans],
     "ch11": [fig_controllers, fig_following],
     "ch12": [fig_random_cells, fig_learning, fig_search_plans],

@@ -4,14 +4,16 @@ ways, each with its entry and exit. Choosing the order of the cells and
 their ways is a generalised travelling salesman problem, solved exactly
 by dynamic programming over subsets for a few cells. Transfers are
 estimated optimistically, then planned with direct Reeds--Shepp paths or
-with Hybrid A*, a search over arcs guided by a lower bound.}
+with Hybrid A*, a search over arcs guided by an estimate of the time that
+remains.}
 
 \esssection{Ordering the cells}
 
 \begin{essdef}[3]{Way of mowing a cell}{def:way}
 A \emph{way} of mowing a cell is a choice of the direction of its order
 of passes (forwards or backwards) and of the direction of its first pass
-(up or down): four ways. Each way has an \emph{entry}, the pose of the
+(up or down): four ways (two for a single pass). Each way has an
+\emph{entry}, the pose of the
 rear axle at the start of its first pass, and an \emph{exit}, the pose at
 the end of its last pass.
 \end{essdef}
@@ -45,8 +47,9 @@ $j\notin S$,
   T^*(S\cup\{j\},j,b)=\min_{i\in S,\,a}\Bigl[T^*(S,i,a)+T_{\mathrm{tr}}
   (\mathrm{exit}(i,a),\mathrm{entry}(j,b))\Bigr]+t(j,b);
 \]
-the best order costs $\min_{i,a}T^*(\{1,\dots,n\},i,a)$. Computing all
-the values takes $O(2^nn^2k^2)$ operations.
+the best order costs $\min_{i,a}T^*(\{1,\dots,n\},i,a)$. Once the times
+$T_{\mathrm{tr}}$ and $t$ are known, computing all the values takes
+$O(2^nn^2k^2)$ operations.
 \esswords{a best order of $S\cup\{j\}$ ending at $(j,b)$ is a best order
 of $S$, for the best last cell and way, followed by the transfer and the
 cell $j$.}
@@ -68,12 +71,25 @@ If a collision-free Reeds--Shepp path from $q_1$ to $q_2$ exists, its time is
 $T_{\mathrm{tr}}(q_1,q_2)$. Otherwise the planner takes the larger of two
 estimates meant as optimistic: the \emph{free time} of the fastest Reeds--Shepp
 path, which ignores the holes, and the \emph{grid time}, the length of
-the shortest 8-connected path on a grid of \SI{25}{\centi\metre} cells
+the shortest 8-connected path on a grid of \SI{25}{\centi\metre} squares
 over the lawn (Dijkstra from $q_2$), at the mowing speed, which goes round
-the holes but turns on the spot. Neither is a proved lower bound: the
-fastest word is not a time-optimal path, and the grid length can exceed
-a real path through the same cells by about 8\%.
+the holes but turns on the spot. Neither is a lower bound: a bulb turn, driven
+forward only, can be faster than every Reeds--Shepp word, and the grid length
+can exceed the length of a real path by about 8\% on a long stretch, plus the
+rounding to the squares. A stop where a transfer meets a pass is not counted.
 \end{essdef}
+
+\begin{essthm}[1]{Distance on a grid with eight neighbours}{prop:griddistance}
+On a grid of squares of side $h_{\mathrm g}$ without obstacles, the shortest
+path between two centres that are $m$ columns and $n$ rows apart, $m\ge n\ge
+0$, has the length $\ell_{\mathrm{grid}}=h_{\mathrm g}(m+(\sqrt2-1)n)$. With
+the distance $D$ between the centres,
+$D\le\ell_{\mathrm{grid}}\le D/\cos(\pi/8)\approx1.082\,D$. For any two points
+$Q_1$, $Q_2$, the length between the centres of their squares is at most
+$|Q_2-Q_1|/\cos(\pi/8)+\sqrt2\,h_{\mathrm g}$.
+\esswords{the worst direction is at $22.5°$, halfway between a side step and a
+diagonal step.}
+\end{essthm}
 
 \begin{essmethod}[2]{Hybrid A* (Dolgov, Thrun, Montemerlo, Diebel)}{sec:hybrid}
 \begin{steps}
@@ -81,9 +97,10 @@ a real path through the same cells by about 8\%.
         reverse on one of five arcs, of curvature $-\kmax$, $-\kmax/2$,
         $0$, $\kmax/2$, $\kmax$; check each for collision; cost: the
         driving time, plus $t_{\mathrm{shift}}$ at a change of direction.
-  \item \emph{Cells}: keep the exact poses, but only the best one in each
-        cell of a $\SI{0.3}{\metre}\times\SI{0.3}{\metre}\times5°$ grid
-        over $(x,y,\theta)$.
+  \item \emph{Bins}: keep the exact poses, but add a pose only if it is the
+        best so far in its bin of a
+        $\SI{0.3}{\metre}\times\SI{0.3}{\metre}\times5°$ grid over
+        $(x,y,\theta)$.
   \item \emph{A*}: expand the pose with the smallest $g+H$, $g$ the cost
         so far and $H(q)=\max(\ell_{\mathrm{RS}},\allowbreak
         \ell_{\mathrm{grid}})/v_{\max}$, where $q_g$ is the goal,
@@ -91,8 +108,9 @@ a real path through the same cells by about 8\%.
         from the pose $q$ to $q_g$ ignoring obstacles, $\ell_{\mathrm{grid}}$
         the grid
         distance above, and $v_{\max}=v_{\mathrm{mow}}$ the highest speed.
-  \item Every ten expansions, try a direct collision-free Reeds--Shepp
-        path to the goal, and stop when one exists.
+  \item Before the search and at every tenth expansion, try a direct
+        collision-free Reeds--Shepp path to the goal, and stop at the first
+        one that exists.
   \item Give up after 6000 expansions.
 \end{steps}
 \end{essmethod}
@@ -104,12 +122,11 @@ path from the pose $q$ to the pose $q_g$ (ignoring obstacles) and $v_{\max}$
 the highest
 speed, every drivable path from $q$ to $q_g$ takes at least
 $\ell_{\mathrm{RS}}(q,q_g)/v_{\max}$.
-\esswords{obstacles can only make a path longer. A* returns an optimal
-path when its heuristic never overestimates (Hart, Nilsson and Raphael,
-1968). The grid part is only
-nearly a lower bound (an 8-connected path can be up to
-$1/\cos(22.5°)\approx1.082$ times too long), so Hybrid A* gives a good
-path rather than the best one.}
+\esswords{obstacles can only make the shortest path longer. A* returns a path
+of least cost in its graph when its heuristic never overestimates (Hart, Nilsson
+and Raphael, 1968). Hybrid A* gives a good path rather than the best one: it
+drives a few arcs only, its bins drop poses, the grid part of $H$ is only
+nearly a lower bound, and it stops at the first direct path.}
 \end{essthm}
 
 \essfig[0.85\linewidth]{figures/hybrid}{Hybrid A* around a wall: the grid
@@ -132,10 +149,6 @@ distance to the goal (left), the poses expanded and the path found
 \end{steps}
 \end{essmethod}
 
-\essfig[0.85\linewidth]{figures/final}{The complete planner on the three
-example lawns: path and order of the cells (left), grass cut and
-efficiency (right) (course, Figure~\bk{fig:final}).}
-
 \begin{essex}[2]{Results of the complete planner}{sec:planner}
 On the rectangle the plan cuts \cnum{finrectanglecut}\% of the lawn in
 $\SI{\cnum{finrectangletime}}{\minute}$, with efficiency
@@ -147,10 +160,14 @@ $\eta=\cnum{fingardeneta}$; without any collision.
 
 \begin{esspitfall}
 \begin{tight}
-  \item A heuristic that may overestimate, and cells that drop poses,
-        make Hybrid A* neither optimal nor complete within its budget.
-  \item The order of the cells changes little in practice; its weak
-        point is the estimate of the transfers, not the optimisation.
+  \item Hybrid A* is neither optimal nor complete: it may miss the best path,
+        and it may find no path when one exists.
+  \item The order of the cells changes little on the three example lawns; its
+        weak point is the estimate of the transfers, not the optimisation.
   \item Held--Karp is exponential in $n$: it is for a handful of cells.
 \end{tight}
 \end{esspitfall}
+
+\essfig[0.85\linewidth]{figures/final}{The complete planner on the three
+example lawns: path and order of the cells (left), grass cut and
+efficiency (right) (course, Figure~\bk{fig:final}).}

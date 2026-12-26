@@ -5,17 +5,22 @@ The passes of Chapter~\ref{ch:swaths} work best when they all run from one
 side of the region to the other, with their ends lined up. On the L-shape they
 did not: the passes of the upper arm, two thirds of
 them, stopped at the inner corner, and the order
-with jumps sent the mower from one arm to the other. Around a hole, a line
-meets the region twice, and a single set of passes cannot be driven one
-after the other at all. This chapter cuts the interior into \emph{cells},
+with jumps sent the mower from one arm to the other. Around a hole, some lines
+meet the region in two segments or more, and the turns of that chapter cannot
+join the passes on one side of the hole to those on the other side. This
+chapter cuts the interior into \emph{cells},
 each of which is mowed by its own passes, in its own direction.
 
 \section{Monotone regions}
 
+In this chapter a \emph{region} is a polygon with holes
+(Definition~\ref{def:lawn}), such as a lawn or its interior, taken with its
+boundary, so that it is closed.
+
 \begin{definition}{Monotone region}{monotone}
   A closed region is \emph{monotone} in the direction $\theta$ if every line
-  parallel to $\theta$ meets it in at most one segment
-  (Figure~\ref{fig:monotone}).
+  parallel to $\theta$ meets the region in at most one segment, a single point
+  counting as a segment of length $0$ (Figure~\ref{fig:monotone}).
 \end{definition}
 
 \begin{figure}[H]
@@ -27,7 +32,7 @@ each of which is mowed by its own passes, in its own direction.
       \draw[thick, green!40!black] (0,0) -- (5,0.3) -- (5.5,2.0) -- (3.5,3.2)
         -- (0.4,2.6) -- cycle;
       \draw[blue!70!black] (-0.5,1.4) -- (6.0,1.4);
-      \draw[very thick, blue!70!black] (0.22,1.4) -- (5.3,1.4);
+      \draw[very thick, blue!70!black] (0.215,1.4) -- (5.324,1.4);
       \node at (2.7,-0.7) {(a) monotone};
     \end{scope}
     \begin{scope}[xshift=7.5cm]
@@ -39,8 +44,8 @@ each of which is mowed by its own passes, in its own direction.
         -- (2.3,2.3) -- cycle;
       \node[blue!60!black] at (3.0,1.85) {pond};
       \draw[blue!70!black] (-0.5,1.4) -- (6.0,1.4);
-      \draw[very thick, blue!70!black] (0,1.4) -- (2.12,1.4)
-        (3.72,1.4) -- (5.5,1.4);
+      \draw[very thick, blue!70!black] (0,1.4) -- (2.092,1.4)
+        (3.738,1.4) -- (5.5,1.4);
       \node at (2.75,-0.7) {(b) not monotone};
     \end{scope}
   \end{tikzpicture}
@@ -51,13 +56,16 @@ each of which is mowed by its own passes, in its own direction.
   \label{fig:monotone}
 \end{figure}
 
-In a monotone region, every swath of Definition~\ref{def:swath} is a single
-segment, so the passes of Chapter~\ref{ch:swaths} cover it and every turn
-joins two passes at the same side. A convex region is monotone in every
-direction. The interior of the L-shape is monotone in the direction of
-either arm; the rectangle with a pond of Figure~\ref{fig:decomposition} is
-monotone in no direction, since every line through the pond meets the
-region on both sides of it.
+In a region that is monotone in the direction $\theta$, every line along
+$\theta$ carries at most one swath (Definition~\ref{def:swath}). The passes can
+then be driven as in Chapter~\ref{ch:swaths}: every turn joins the ends of two
+passes on the same side of the region. (For horizontal lines, other books call
+such a region \emph{$y$-monotone}, after the direction perpendicular to the
+lines.) A convex region is monotone in every direction
+(Proposition~\ref{prop:mconvexsets}~(iii)). The interior of the L-shape is
+monotone in the direction of either arm; the rectangle with a pond of
+Figure~\ref{fig:decomposition} is monotone in no direction, since every line
+through the pond meets the region on both sides of it.
 
 \section{The boustrophedon decomposition}
 \label{sec:boustrophedon}
@@ -74,10 +82,13 @@ coverage.
 \begin{description}
   \item[Cut.]
     \leavevmode\\
-    Cut the polygon by the horizontal line through each of its vertices.
-    Between two consecutive lines, the polygon falls into pieces. (Choset
-    extends each line only until it meets the boundary; cutting along the
-    whole line gives more pieces, which the merge removes.)
+    Cut the region by the horizontal line through each of its vertices.
+    Between two consecutive lines, the region falls into separate parts; a
+    \emph{piece} is one of these parts, taken with its boundary. (Choset
+    extends the line of a vertex only until it meets the boundary, and cuts
+    only at the vertices where the line can be extended on both sides.
+    Cutting along the whole line of every vertex gives more pieces, which the
+    merge removes.)
   \item[Merge.]
     \leavevmode\\
     Going up from strip to strip, add a piece to the cell below it when
@@ -90,9 +101,9 @@ share only a point are not).
 
 \begin{proposition}{Pieces are trapezoids}{trapezoids}
   Each piece of a strip between two consecutive vertex lines is a trapezoid
-  with two horizontal sides (a triangle when its two other sides meet at a
-  vertex on one of the lines); it is convex, hence monotone
-  (Figure~\ref{fig:strip}).
+  with two horizontal sides, possibly a parallelogram (or a triangle, when
+  its two other sides meet at a vertex on one of the lines); the piece is
+  convex, hence monotone in every direction (Figure~\ref{fig:strip}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -131,9 +142,12 @@ share only a point are not).
   the two lines, the edge is therefore the graph $x = x_e(y)$ of an affine
   function $x_e$ of $y \in [y_-, y_+]$. Let $e_1, \dots, e_m$ be these edges.
 
-  \emph{Step 2: the edges keep the same order from left to right.} The
-  boundary does not cross itself, so for each $y \in (y_-, y_+)$ the numbers
-  $x_{e_1}(y), \dots, x_{e_m}(y)$ are distinct. Suppose that two edges $e_i$
+  \emph{Step 2: the edges keep the same order from left to right.} Two edges
+  of the border, or of a same hole, meet only at a vertex
+  (Definition~\ref{def:polygon}), the border and the holes do not meet
+  (Definition~\ref{def:lawn}), and no vertex lies in the open strip. So for
+  each $y \in (y_-, y_+)$ the numbers $x_{e_1}(y), \dots, x_{e_m}(y)$ are
+  distinct. Suppose that two edges $e_i$
   and $e_j$ changed order between two
   heights. The difference $x_{e_i} - x_{e_j}$ would
   be positive at one height and negative at the other; it is continuous, so,
@@ -155,13 +169,19 @@ share only a point are not).
   Hence the inside is the union of the intervals $\bigl(x_{e_{2j-1}}(y),
   x_{e_{2j}}(y)\bigr)$, $j = 1, \dots, m/2$.
 
-  \emph{Step 4: the shape of a piece.} Piece $j$ is therefore
+  \emph{Step 4: the shape of a piece.} The region in the open strip is made of
+  the $m/2$ sets between the edges $e_{2j-1}$ and $e_{2j}$. Two neighbouring
+  sets are separated by the outside between $e_{2j}$ and $e_{2j+1}$, so these
+  sets are the parts into which the region falls between the two lines. With
+  its boundary, the part $j$ is therefore the piece
   \[
     \bigl\{ (x, y) : y_- \le y \le y_+,\ x_{e_{2j-1}}(y) \le x \le
     x_{e_{2j}}(y) \bigr\} .
   \]
-  Its boundary is made of two edges and two horizontal sides: it is a
-  trapezoid, or a triangle if the two edges meet at $y_-$ or at $y_+$.
+  The boundary of this piece is made of parts of two edges and of two
+  horizontal sides: the piece is a trapezoid, or a triangle if the two edges
+  meet at $y_-$ or at $y_+$. (They cannot meet at both heights: the two affine
+  functions would be equal, against Step~2.)
 
   \emph{Step 5: a piece is convex and monotone.} The piece is the intersection
   of the four sets $y \ge y_-$, $y \le y_+$, $x - x_{e_{2j-1}}(y) \ge 0$ and
@@ -170,8 +190,8 @@ share only a point are not).
   Proposition~\ref{prop:mconvexsets}~(i), the piece is convex. A convex set
   meets every line in an interval of the line
   (Proposition~\ref{prop:mconvexsets}~(iii)). The piece is closed and bounded,
-  so this interval is empty or a segment with its two ends: the piece is
-  monotone.
+  so this interval is empty, a point, or a segment with its two ends;
+  therefore the piece is monotone in every direction.
 \end{proof}
 
 \begin{proposition}{Merging keeps monotone cells}{merge}
@@ -180,20 +200,42 @@ share only a point are not).
   $B$ a monotone piece contained in $y \ge y_{\mathrm{cut}}$, with its bottom
   on that line. If $A$ and $B$ are neighbours across that line, then $A
   \cup B$ is monotone.
+
+  Consequently, every cell of the boustrophedon decomposition is monotone in
+  the direction of the sweep. The cells cover the region, and two cells have
+  only boundary points in common.
 \end{proposition}
 
 \begin{proof}
+  \emph{Step 1: the union of two neighbours.}
   A horizontal line below $y_{\mathrm{cut}}$ meets $A \cup B$ only in $A$,
   and one above $y_{\mathrm{cut}}$ only in $B$: one segment at most, since
   both are monotone. On the line $y = y_{\mathrm{cut}}$, the top of $A$ and
   the bottom of $B$ are single segments (both are monotone) that overlap,
   since $A$ and $B$ are neighbours across this line. Two overlapping
-  segments of a line have a segment as their union.
+  segments of a line have a segment as their union; hence $A \cup B$ is
+  monotone.
+
+  \emph{Step 2: every cell is monotone.} A cell starts as a single piece,
+  which is monotone by Proposition~\ref{prop:trapezoids}. Suppose that a cell
+  is monotone after some merges. The next merge adds a neighbour that lies
+  above the line of the cell's top, so, by Step~1, the larger cell is monotone
+  too. Therefore, by induction on the number of its pieces, every cell is
+  monotone.
+
+  \emph{Step 3: the cells cover the region.} The pieces cover the region
+  outside the vertex lines. There are finitely many vertex lines, so each point
+  of the region on such a line is a limit of points of the region outside the
+  lines, infinitely many of them in a same piece; a piece is closed, so the
+  point is in this piece. Two pieces have only boundary points in common
+  (Step~4 of the proof of Proposition~\ref{prop:trapezoids}). Each piece goes
+  into exactly one cell; hence the same two properties hold for the cells.
 \end{proof}
 
 The merge asks for more, that each be the only neighbour of the other:
-where a cell has two pieces above it, joining it to one of them would be an
-arbitrary choice, and the passes of the cell would end at the other.
+where a cell has two pieces above it, joining the cell to one of them would be
+an arbitrary choice, and the ends of the passes would jump at the line: below
+it the passes extend under both pieces, above it they stop at the end of one.
 
 When does a piece below a line have two neighbours above it? Along the line,
 the top side of the piece is one segment. Two pieces above touch it only if,
@@ -203,13 +245,17 @@ happens in two cases:
 \begin{itemize}
   \item at a vertex on the line whose two edges both go up, such as the lowest
     vertex of a hole (Figure~\ref{fig:criticalpoint}, b);
-  \item along a horizontal edge of the boundary that has the region below the
-    edge and, above the line, on both sides of the edge, such as a horizontal
-    bottom edge of a hole.
+  \item along a horizontal edge of the boundary (or several in a row) that has
+    the region below the edge and, above the line, on both sides of the edge,
+    such as a horizontal bottom edge of a hole.
 \end{itemize}
 The same holds upside down for a piece above with two neighbours below. Such
-a place is a \emph{critical point} of the sweep: there the number of segments
-in which a horizontal line meets the region changes.
+a place is a \emph{critical point} of the sweep: when a horizontal line moves
+up past this place, a segment in which the line meets the region splits into
+two, or two segments join into one. (The number of segments also changes at the
+bottom and at the top of a bump of the border, where a segment appears or
+disappears. No piece has two neighbours there, so we do not call these places
+critical.)
 
 A horizontal edge that has the region below it, and above the line on one side
 only, is not a critical point. This is the case of the edge at the inner
@@ -219,9 +265,10 @@ corner of the L-shape: the piece below has a single neighbour above
 At every vertex line without a critical point, each piece has at most one
 neighbour across the line, and is then the only neighbour of that piece (a
 piece has none where the region ends, at the top or the bottom of a bump of the
-border). So with the one-to-one rule alone,
-all the other cut lines disappear in the merge (the next section adds a second
-rule). In Figure~\ref{fig:decomposition}, the eight pieces of the rectangle
+border). So with the one-to-one rule alone, all these cut lines disappear in
+the merge, and on the line of a critical point only the cut between the pieces
+that meet there remains (the next section adds a second rule).
+In Figure~\ref{fig:decomposition}, the eight pieces of the rectangle
 with a pond become four cells, and the cuts that remain go through the lowest
 and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
 
@@ -268,8 +315,8 @@ The interior of the L-shape is monotone for $\theta = 0$, so the merge
 alone gives a single cell, the union of the two cells of
 Figure~\ref{fig:decomposition}, bottom left. Yet the
 passes of the lower arm end \SI{13}{\metre} further right than those of
-the upper arm, and the order of the passes then mixes long and short
-passes. The planner therefore adds a rule to the merge.
+the upper arm, and the order with jumps mixes long and short
+passes. The planner adds a rule.
 
 \begin{definition}{End jump}{endjump}
   Across a cut line, the \emph{end jump} between a cell $A$ below and a
@@ -310,17 +357,37 @@ $j_{\max}$, \SI{1}{\metre} by default.
   \end{minipage}
 \end{figure}
 
-The end jump measures a length of boundary. The two sides are on the same
+When $A$ and $B$ are each the only neighbour of the other, the end jump
+measures a length of boundary. The two sides are on the same
 line. Where one of them goes on and the other has stopped, the region is on
-one side of the line only (above or below, not both), so this part of the line
-is on the boundary. The ends therefore differ only where the boundary lies
-along the line, and the end jump is the length of boundary on the line at the
-left end or at the right end, whichever is larger.
+one side of the line only: a piece on the other side would be a second
+neighbour. So this part of the line is on the boundary. Therefore the end jump
+is the length of boundary on the line at the left end or at the right end,
+whichever is larger.
 
 On a curved boundary such edges are short or absent, and the cells still
 merge. Where the boundary has a long edge parallel to the passes, as at the
 inner corner of the L-shape, a new cell starts: the L-shape splits into its
 two arms.
+
+\begin{aside}[unbreakable]{What the end jump does not see}
+  The rule lines up the ends of the passes in many cells, not in all.
+  \begin{itemize}
+    \item \emph{An edge almost parallel to the passes.} Along an edge at the
+      angle $\alpha > 0$ to the passes, the ends of two neighbouring passes are
+      $\lambda/\tan\alpha$ apart ($\lambda$: spacing of the passes), a distance
+      that grows without bound when $\alpha$ tends to $0$. But no cut line
+      contains the edge, so the end jump is $0$ at both its ends. If the
+      inner corner of Figure~\ref{fig:endjump} is raised by a few centimetres,
+      the merge gives a single cell again.
+    \item \emph{Passes in another direction than the sweep.} The next section
+      mows each cell in a direction of its own, and merges the smallest cells
+      whatever their end jump. In Figure~\ref{fig:gardencells}, right, the
+      lowest passes of the cell $1$ run on below the headland of the flower
+      bed; the other ones stop on its left.
+  \end{itemize}
+  Such cells are still monotone and can be mowed, usually with longer turns.
+\end{aside}
 
 \begin{figure}[H]
   \centering
@@ -329,8 +396,9 @@ two arms.
     by the horizontal lines through its vertices (dashed red) into eight
     trapezoids, then merged into four
     monotone cells. The cuts left go through the critical points (red dots):
-    there, a horizontal line goes from meeting the region once to meeting
-    it twice. Bottom: the interior of the L-shape left by two headland
+    there, a horizontal line that moves up goes from meeting the region in
+    one segment to meeting it in two, or from two to one. Bottom: the
+    interior of the L-shape left by two headland
     passes. Left: with $\theta = 0$, one-to-one merging alone would give a
     single cell; the rule on the ends of the passes
     (Section~\ref{sec:endrule}) keeps the two arms apart. Right: the
@@ -348,7 +416,8 @@ direction. Oksanen and Visala~\cite{oksanen2009coverage} plan agricultural
 fields in the same spirit: a trapezoidal decomposition of the field, and a
 search for the best driving direction of each part. The planner tries the
 same candidate directions as in Chapter~\ref{ch:swaths} (the edges of the
-convex hull and every $15°$), and for each of them:
+convex hull longer than \SI{0.5}{\metre}, and every $15°$), and for each of
+them:
 
 \begin{description}
   \item[Decomposes.]
@@ -365,7 +434,9 @@ convex hull and every $15°$), and for each of them:
     Among the candidate directions of the cell in which it is monotone, the
     one with the smallest estimated time (the estimate of
     Figure~\ref{fig:direction}); if there is none, the direction of the
-    sweep, in which the cell is monotone by construction.
+    sweep, in which the cell is monotone by Proposition~\ref{prop:merge} (up to
+    the test on lines above, if a small cell has been merged into it). The
+    candidate directions are tested on lines \SI{0.2}{\metre} apart too.
   \item[Estimates the time.]
     \leavevmode\\
     The sum of the estimates of the cells, plus \SI{30}{\second} per cell
@@ -379,7 +450,10 @@ one cell of \SI{\cnum{decvert}}{\metre\squared}, mowed with vertical
 passes, and the rest of the lower arm a cell of
 \SI{\cnum{dechoriz}}{\metre\squared}, with
 horizontal passes (Figure~\ref{fig:decomposition}, bottom right). On the
-garden it finds four cells (Figure~\ref{fig:gardencells}).
+garden it finds four cells (Figure~\ref{fig:gardencells}). There, the headland
+around each hole joins the headland along the border: the interior has two
+deep notches instead of holes, and some lines still meet it in several
+segments.
 
 \begin{figure}[H]
   \centering
@@ -387,7 +461,8 @@ garden it finds four cells (Figure~\ref{fig:gardencells}).
   \caption{The interior of the garden left by two headland passes, cut into
     cells (labels: the cell and the direction of its passes; blue: the
     swaths). Left: every cell mowed in the direction of the sweep. Right:
-    each cell in its own best direction. The cuts start at critical points
+    each cell in the candidate direction of least estimated time. The cuts
+    start at critical points
     next to the two holes.}
   \label{fig:gardencells}
 \end{figure}
@@ -398,7 +473,7 @@ garden it finds four cells (Figure~\ref{fig:gardencells}).
 The planner of this chapter mows the headland, then the cells one after
 the other, each time the cell whose two outermost swaths (the first and
 the last by lateral position) have an end closest to the mower; with the
-order with jumps, the cell is then entered elsewhere, at an end of the
+order with jumps, the cell may then be entered elsewhere, at an end of the
 first or the last pass of its order. Each cell is
 mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
 entry the mower reaches fastest, and the mower drives to the next cell
@@ -442,12 +517,12 @@ over the single cell of Chapter~\ref{ch:swaths} with the lateral order, and
 \SI{\cnum{cpl_shapeskiptime}}{\minute} here): with the ends of the passes in
 line, the jumps pay off again. The
 rectangle is a single cell, and its plan is that of
-Chapter~\ref{ch:swaths}. For the first time the planner mows the whole
-garden, holes included, with no collision, in
+Chapter~\ref{ch:swaths}. For the first time the planner has a plan for the
+garden, on all sides of its holes, with no collision, in
 \SI{\cnum{cpgardenadjacenttime}}{\minute} with the
 lateral order (Figure~\ref{fig:cellplans}, bottom) and
 \SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps; the
-\SI{\cnum{cpgardenskipmissed}}{\percent} it misses are the strip along the
+\SI{\cnum{cpgardenskipmissed}}{\percent} missed are the strip along the
 boundary, the patch at its
 sharp tip where the first ring is cut (Section~\ref{sec:corners}), and
 thin gaps where cells meet the headland.
@@ -466,10 +541,11 @@ thin gaps where cells meet the headland.
 
 \begin{inwords}[unbreakable]
   A complex lawn is cut into cells that each look like a simple lawn: lines
-  parallel to the passes cross a cell once, and the passes of a cell end in
-  line. The cuts start at the points where the boundary turns back, and at
-  corners where the ends of the passes would jump. Each cell is then mowed
-  in its own best direction.
+  parallel to the direction of the cut cross a cell once. The cuts start at the
+  points where such a line, moving over the lawn, is split by a hole or by a
+  corner of the border, and at edges parallel to the cut where the ends of the
+  passes would jump. Each cell is then mowed in the direction for which
+  its estimated time is the least.
 \end{inwords}
 
 \begin{incode}

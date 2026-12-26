@@ -58,16 +58,19 @@ other way from the one before.
     has its entry (green dot), where its first pass starts, and its exit
     (violet dot), where its last pass ends; with an even number of passes,
     both are at the same end of the passes. Drawn for the lateral order;
-    with jumps, the first and the last pass of the order are not the
+    with jumps, the first and the last pass of the order need not be the
     outermost ones.}
   \label{fig:ways}
 \end{figure}
 
 The four ways mow the same passes, but their entries and exits differ: the
 entries are the two ends of the first pass of the order and the two ends of
-the last one, and so are the exits. On a rectangular
-cell they also take the same time (the same turns, in mirror image); on a
-cell with oblique ends they do not, because the turns move to the other end
+the last one, and so are the exits. (A cell with a single pass has only two
+different ways, one for each direction of this pass.) On a rectangular
+cell with the same room for the turns at both ends, they also take the same
+time (the same turns, in mirror image). On a
+cell with oblique ends they generally do not, because the turns move to the
+other end
 of the passes, where the boundary makes them longer or shorter: for the default
 mower on the cells of the garden, the four ways differ by \cnum{waysmin} to
 \cnum{waysmax}
@@ -101,6 +104,7 @@ next.
 This is a \emph{generalised} travelling salesman problem: every cell is a
 group of $k$ ``cities'' (its ways), and the path must visit one city per
 group; the time of a city is added when it is visited. With a handful of cells,
+and for given values of the times $T_{\mathrm{tr}}$ and $t$,
 it can be solved exactly by dynamic programming over the subsets of cells, the
 method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 
@@ -128,7 +132,8 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   \end{tikzpicture}
   \caption{The order of the cells as a generalised travelling salesman
     problem. Each cell is a group of ways; a way enters the cell at one of its
-    corners and leaves it at another (grey dots: the corners). An order
+    corners and leaves it at another (grey dots: the corners; drawn for the
+    lateral order). An order
     picks one way per cell, mows the cell (blue: from the entry, green, to the
     exit,
     violet, in the time $t(i, a)$) and joins the cells by transfers
@@ -137,7 +142,7 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   \label{fig:gtsp}
 \end{figure}
 
-\begin{proposition}{Dynamic programming over subsets}{heldkarp}
+\begin{proposition}[unbreakable]{Dynamic programming over subsets}{heldkarp}
   For a non-empty set $S$ of cells, let $T^*(S, i, a)$ be the least cost of
   an order that mows exactly the cells of $S$ and ends with cell $i \in S$
   mowed in the way $a$.
@@ -151,7 +156,8 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
       \mathrm{entry}(j, b)\bigr) \Bigr] + t(j, b)
   \end{align*}
   for $j \notin S$, and the best order costs $\min_{i, a} T^*(\{1, \dots,
-  n\}, i, a)$. Computing all the values takes $O(2^n n^2 k^2)$ operations.
+  n\}, i, a)$. Once the times $T_{\mathrm{tr}}$ and $t$ are known, computing all
+  the values takes $O(2^n n^2 k^2)$ operations.
 \end{proposition}
 
 \begin{proof}
@@ -177,7 +183,8 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
   way: $\sigma$ is what is left when the last cell is removed. We compare the
   two sides of the recursion with $(*)$.
 
-  \emph{Step 3: the left-hand side is at least the right-hand side.} Let
+  \emph{Step 3: the left-hand side is at least the right-hand side.} There are
+  finitely many orders, so the least costs are reached. Let
   $\sigma^+$ be an order of $S \cup \{j\}$ that ends with $(j, b)$ and has the
   least cost, $T^*(S \cup \{j\}, j, b)$, and let $(i, a)$ be the end of
   $\sigma$. The order $\sigma$ mows the cells of $S$ and ends with $(i, a)$,
@@ -240,13 +247,14 @@ is planned. The planner first tries the fastest Reeds--Shepp path from $q_1$
 to $q_2$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
 there is one, its time is $T_{\mathrm{tr}}(q_1, q_2)$. Otherwise it estimates
 $T_{\mathrm{tr}}(q_1, q_2)$ by the larger of two times, each meant as
-optimistic (Figure~\ref{fig:twoestimates}):
+optimistic, that is, as a time that the transfer cannot beat by much
+(Figure~\ref{fig:twoestimates}):
 
 \begin{description}
   \item[The free time.]
     \leavevmode\\
-    The time of the fastest Reeds--Shepp path, which ignores the holes and
-    the border.
+    The time of the fastest of the 48 Reeds--Shepp words
+    (Theorem~\ref{thm:reedsshepp}), which ignores the holes and the border.
   \item[The grid time.]
     \leavevmode\\
     The length of the shortest path from $q_1$ to $q_2$ on a grid of
@@ -272,7 +280,7 @@ optimistic (Figure~\ref{fig:twoestimates}):
     \node[left] at (-0.4,0.8) {$q_1$};
     \node[right] at (9.0,1.0) {$q_2$};
   \end{tikzpicture}
-  \caption{The two optimistic estimates of a transfer time. The free time
+  \caption{The two estimates of a transfer time. The free time
     follows the fastest Reeds--Shepp path (blue, dashed), which may cross a
     hole; the grid time follows the shortest path on the grid (orange),
     which goes around the hole but turns on the spot. Neither accounts for
@@ -280,11 +288,27 @@ optimistic (Figure~\ref{fig:twoestimates}):
   \label{fig:twoestimates}
 \end{figure}
 
-Neither estimate is exactly a lower bound. The free time is that of the
-fastest Reeds--Shepp word, which the mower is not expected to beat by much
-(not proved here: the fastest word is not a time-optimal path). The grid
-length can exceed the length of the shortest path through the same
-squares by up to about \SI{8}{\percent} (Figure~\ref{fig:gridfactor}).
+Neither estimate is a lower bound. The free time is that of the fastest
+Reeds--Shepp word, and another path can be faster: the bulb turns
+$\pw{R}^+\pw{L}^+\pw{R}^+$ and $\pw{L}^+\pw{R}^+\pw{L}^+$ of Dubins
+(Proposition~\ref{prop:bulb}), driven forward without a stop, are not among
+the 48 words. For the default mower, from $(0, 0, 0)$ to $(0,
+\SI{\cnum{bulbdelta}}{\metre}, \pi)$, a bulb turn takes
+\SI{\cnum{bulbfasttime}}{\second} and the fastest Reeds--Shepp word
+\SI{\cnum{bulbrstime}}{\second}. The grid length can exceed the length
+of a path that the mower can drive, by up to about \SI{8}{\percent} on a long
+stretch, and by up to the diagonal of a square ($\SI{25}{\centi\metre} \times
+\sqrt 2 \approx \SI{35}{\centi\metre}$) for the rounding of the two ends
+(Proposition~\ref{prop:griddistance}).
+
+A stop is also forgotten. By Definition~\ref{def:time}, the time of a path
+counts the cusps inside the path. When a transfer arrives in reverse at the
+start of the first pass, or leaves the end of a pass in reverse, the mower
+stops once more where the two paths meet, and neither
+$T_{\mathrm{tr}}$ nor $t(i, a)$ counts this $t_{\mathrm{shift}}$. The cost
+$T_{\mathrm{cells}}$ that the planner minimises is therefore an estimate, even
+when all the transfers are direct. The times of the complete plans given
+below count all the stops.
 
 The grid distance is computed once for every goal $q_2$, by Dijkstra's
 algorithm from $q_2$ over the squares that touch the lawn (shrunk by the
@@ -314,12 +338,14 @@ mower) if it changes the
     of travel.
   \item[Bins.]
     \leavevmode\\
-    The poses reached are exact, not rounded to a grid, but only the best
-    one is kept in each bin of a grid over $(x, y, \theta)$ of
+    The poses reached are exact, not rounded to a grid, but a pose is added
+    only if it is the best so far in its bin of a grid over $(x, y, \theta)$ of
     \SI{0.3}{\metre} by \SI{0.3}{\metre} by $5°$: a pose that reaches a
     bin already reached at a lower or equal cost is not added. This keeps the
     search
-    finite (Figure~\ref{fig:hamoves}).
+    finite (Figure~\ref{fig:hamoves}): there are finitely many bins over the
+    lawn, and the costs of the successive poses added in one bin decrease,
+    among the finitely many sums of move costs below the first of them.
 \end{description}
 
 \begin{figure}[H]
@@ -346,8 +372,8 @@ mower) if it changes the
   \caption{The ten moves of Hybrid A* from a pose (black arrow): five arcs
     of \SI{0.6}{\metre} forward (blue), of curvature $-\kmax$, $-\kmax/2$,
     $0$, $\kmax/2$ and $\kmax$, and the same five in reverse (red, dashed).
-    Grey: the \SI{0.3}{\metre} grid of positions; only the best pose is
-    kept in each bin of position and heading.}
+    Grey: the \SI{0.3}{\metre} grid of positions; a new pose is added only
+    if it is the best so far in its bin of position and heading.}
   \label{fig:hamoves}
 \end{figure}
 
@@ -372,24 +398,43 @@ lower bound}%
 \end{proposition}
 
 \begin{proof}
-  A path that the mower can drive is a path of curvature at most $\kmax$,
-  forward or in reverse, so it is at least as long as the shortest such
-  path ignoring obstacles, the Reeds--Shepp path (Chapter~\ref{ch:paths}).
-  Driving a length $\ell$
-  at a speed at most $v_{\max}$ takes at least $\ell / v_{\max}$.
+  A drivable path has a curvature of at most $\kmax$, forward or in reverse
+  (Definition~\ref{def:feasible}). By Theorem~\ref{thm:reedsshepp}, the
+  shortest of these paths from $q$ to $q_g$, obstacles ignored, exists and is a
+  Reeds--Shepp path of length $\ell_{\mathrm{RS}}(q, q_g)$. The length $\ell$ of
+  every drivable path, among obstacles or not, is therefore at least
+  $\ell_{\mathrm{RS}}(q, q_g)$. Driving the length $\ell$
+  at a speed of at most $v_{\max}$ takes at least $\ell / v_{\max}$, and the
+  stops only add time; hence the path takes at least $\ell_{\mathrm{RS}}(q,
+  q_g) / v_{\max}$.
 \end{proof}
 
-The grid part is only nearly a lower bound. A path of the point $P$ through
-free squares of the grid could be replaced by a polygonal line through the
-same squares, and a path on an 8-connected grid is at most $1/\cos(\pi/8)
-\approx 1.082$ times longer than a straight segment it follows (the worst
-case is a direction halfway between a side step and a diagonal step,
-Figure~\ref{fig:gridfactor}). So, as a rule of thumb that we do not prove,
-the grid distance exceeds the length of a path through the same squares by
-at most about \SI{8}{\percent}, plus the rounding of the vertices and of
-the end points to their squares. (The collision checker tests points of the
-footprint, not $P$ itself, so even ``$P$ stays in free squares'' holds only up
-to a few centimetres.)
+The grid part is only nearly a lower bound: the steps of a grid go in eight
+directions only, and a path in another direction becomes longer on the grid
+(Figure~\ref{fig:gridfactor}). Without obstacles, the excess is known exactly.
+
+\begin{proposition}{Distance on a grid with eight neighbours}{griddistance}
+  Let a grid of squares of side $h_{\mathrm g}$ have no obstacle, and let a step
+  lead from the centre of a square to the centre of one of its eight
+  neighbours.
+  \begin{enumerate}[label=(\roman*)]
+    \item Let two centres be $m$ columns and $n$ rows apart, with $m \ge n \ge
+      0$ (exchange rows and columns if needed). The shortest path between them
+      has the length
+      \[
+        \ell_{\mathrm{grid}} = h_{\mathrm g}\bigl(m + (\sqrt 2 - 1)\,n\bigr) .
+      \]
+      With the distance $D = h_{\mathrm g}\sqrt{m^2 + n^2}$ between the
+      centres,
+      \[
+        D \le \ell_{\mathrm{grid}} \le \frac{D}{\cos(\pi/8)} \approx
+        1.082\,D .
+      \]
+    \item For two points $Q_1$ and $Q_2$ of the plane, the length
+      $\ell_{\mathrm{grid}}$ between the centres of their squares is at most
+      $|Q_2 - Q_1| / \cos(\pi/8) + \sqrt 2\,h_{\mathrm g}$.
+  \end{enumerate}
+\end{proposition}
 
 \begin{figure}[H]
   \centering
@@ -408,24 +453,84 @@ to a few centimetres.)
     \node[orange!80!black, above] at (2.1,1.25) {grid: $1.082$};
   \end{tikzpicture}
   \caption{The worst direction for an 8-connected grid, halfway between a
-    side step and a diagonal step ($22.5°$), drawn schematically (without
-    the grid): the shortest grid path (orange, diagonal steps then straight
+    side step and a diagonal step ($22.5°$), drawn without
+    the grid: the shortest grid path (orange, diagonal steps then straight
     steps) is $1/\cos(22.5°) = 1.082$ times longer than the straight segment
     (blue); the labels are lengths relative to the straight segment.}
   \label{fig:gridfactor}
 \end{figure}
 
-A heuristic that never overestimates makes A* return an optimal path
-(Hart, Nilsson and Raphael~\cite{hart1968formal}). This
-one may overestimate a little, and the bins drop poses that a finer
-search would have kept, so Hybrid A* gives a good path rather than the
-best one; it is also not guaranteed to find one, within its budget of 6000
-expansions, when one exists. Before the
-search, and then every ten expansions, it tries to finish with a direct
-collision-free Reeds--Shepp
-path to the goal, and stops when one exists, which happens as soon as the
-goal is in sight; this also makes it fast in open spaces
-(Figure~\ref{fig:hybrid}).
+\begin{proof}
+  Steps~1 and~2 give the length of the shortest path, Step~3 compares this
+  length with $D$, and Step~4 rounds two points to the centres of their
+  squares.
+
+  \emph{Step 1: a path of this length.} Make $n$ diagonal steps, of length
+  $\sqrt 2\,h_{\mathrm g}$, then $m - n \ge 0$ side steps, of length
+  $h_{\mathrm g}$. The path is $m$ columns wide and $n$ rows high, and its
+  length is
+  \[
+    \sqrt 2\,h_{\mathrm g}\,n + h_{\mathrm g}(m - n) = h_{\mathrm g}\bigl(m +
+    (\sqrt 2 - 1)\,n\bigr) .
+  \]
+
+  \emph{Step 2: no path is shorter.} Take a path with $s_1$ side steps and $s_2$
+  diagonal steps. Each step changes the column by at most $1$, so $s_1 + s_2 \ge
+  m$. A side step changes the column or the row by $1$, a diagonal step changes
+  both, so $s_1 + 2 s_2 \ge m + n$. The numbers $2 - \sqrt 2$ and $\sqrt 2 - 1$
+  are positive; hence the length of the path satisfies
+  \begin{align*}
+    h_{\mathrm g}(s_1 + \sqrt 2\,s_2)
+      &= h_{\mathrm g}\bigl((2 - \sqrt 2)(s_1 + s_2) + (\sqrt 2 - 1)(s_1 + 2
+        s_2)\bigr) \\
+      &\ge h_{\mathrm g}\bigl((2 - \sqrt 2)\,m + (\sqrt 2 - 1)(m + n)\bigr)
+       = h_{\mathrm g}\bigl(m + (\sqrt 2 - 1)\,n\bigr) .
+  \end{align*}
+
+  \emph{Step 3: comparison with $D$.} If $m = n = 0$, both lengths are $0$.
+  Otherwise, let $\phi$ be the angle between the segment and the direction of
+  the rows: $h_{\mathrm g} m = D\cos\phi$ and $h_{\mathrm g} n = D\sin\phi$,
+  with $0 \le \phi \le \pi/4$ since $0 \le n \le m$. With $\tan(\pi/8) =
+  \sqrt 2 - 1$,
+  \[
+    \ell_{\mathrm{grid}} = D\Bigl(\cos\phi + \frac{\sin(\pi/8)}{\cos(\pi/8)}
+    \sin\phi\Bigr) = D\,\frac{\cos(\phi - \pi/8)}{\cos(\pi/8)} .
+  \]
+  Since $|\phi - \pi/8| \le \pi/8$, the cosine in the numerator is between
+  $\cos(\pi/8)$ and $1$; this gives the two inequalities of (i). The largest
+  ratio belongs to $\phi = \pi/8 = 22.5°$, halfway between a side step and a
+  diagonal step. These computations hold for all real numbers $m \ge n \ge
+  0$, not only for whole ones.
+
+  \emph{Step 4: two points of the plane.} Let $h_{\mathrm g} u$ and
+  $h_{\mathrm g} v$ be the distances between $Q_1$ and $Q_2$ along the rows and
+  along the columns, with $u \ge v$ (exchange rows and columns if needed). Two
+  numbers at the distance $u$ from one another have integer parts that differ by
+  less than $u + 1$, so the two squares are less than $u + 1$ columns and less
+  than $v + 1$ rows apart. The formula of (i) grows with the larger and with the
+  smaller of these two numbers; therefore
+  \[
+    \ell_{\mathrm{grid}} \le h_{\mathrm g}\bigl(u + 1 + (\sqrt 2 - 1)(v +
+    1)\bigr) = h_{\mathrm g}\bigl(u + (\sqrt 2 - 1)\,v\bigr) + \sqrt
+    2\,h_{\mathrm g} .
+  \]
+  By Step~3, the first term is at most $|Q_2 - Q_1|/\cos(\pi/8)$, which proves
+  (ii).
+\end{proof}
+
+Around obstacles, we use the same figures as a rule of thumb, which we do not
+prove: the grid distance exceeds the length of a path of the mower by at most
+about \SI{8}{\percent}, plus the rounding of its bends and of its ends to the
+squares. (The collision checker tests points of the footprint, not $P$ itself,
+so even ``$P$ stays in free squares'' holds only up to a few centimetres.)
+
+The poses reached by the moves are exact, so in practice none of them is the
+goal itself. The search ends with a direct path instead: before the
+search, and then at every tenth expansion, from the pose that is
+expanded, it tries a collision-free Reeds--Shepp path to the goal, and stops
+at the first one that exists. In open spaces, this makes the search very short;
+around an obstacle, the search has to go on until the mower has the room for
+a direct path (Figure~\ref{fig:hybrid}).
 
 \begin{figure}[H]
   \centering
@@ -440,6 +545,21 @@ goal is in sight; this also makes it fast in open spaces
     path to the goal is free.}
   \label{fig:hybrid}
 \end{figure}
+
+If $H$ never overestimates the cost that remains, A* returns a path of least
+cost in its graph (Hart, Nilsson and Raphael~\cite{hart1968formal}). Hybrid A*
+has no such guarantee, for four reasons:
+\begin{itemize}
+  \item its paths are made of ten moves and of one direct path, not of all
+    the drivable paths;
+  \item the bins drop poses that a finer search would have kept;
+  \item $H$ may overestimate a little, by its grid part;
+  \item the search stops at the first direct path, although a longer search
+    could find a faster one.
+\end{itemize}
+Hybrid A* therefore gives a good path rather than the best one. For the first
+two reasons, and because the search gives up after 6000 expansions, it can also
+fail to find a path when one exists.
 
 \section{The complete planner}
 \label{sec:planner}
@@ -495,9 +615,13 @@ table below their numbers.
 
 The lower bound is the time to drive the bound on $\ell_{\mathrm{mow}}$ of
 Theorem~\ref{thm:lowerbound}, $(A - a_K)/w_{\max}$ (the whole lawn, the
-blades engaged once), at mowing speed, with no turn. It is a bound for a
-plan that cuts the whole lawn; the plans cut only part of it, as the table
-shows, so for them it is only a reference.
+blades engaged once), at the mowing speed, which is the highest speed, with no
+stop. It is a bound for a
+plan that cuts the whole lawn and engages its blades once; each further
+engagement can lower the bound by $a_K/(w_{\max}\,v_{\mathrm{mow}})$, less than
+\SI{1}{\second} for the default mower. The plans engage the blades several times
+and cut only part of the lawn, as the table
+shows, so for them the bound is only a reference.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/final}
@@ -536,7 +660,7 @@ so the times differ slightly), the optimal order of the cells gives:
     (\SI{\cnum{ordgardenadjacenttimeopt}}{\minute} against
     \SI{\cnum{ordgardenadjacenttimegreedy}}{\minute});
   \item on the L-shape with jumps, \SI{\cnum{ordl_shapeskipestdiff}}{\second}
-    \cnum{ordl_shapeskipestword} of estimated transfers,
+    \cnum{ordl_shapeskipestword} of estimated transfers
     (\SI{\cnum{ordl_shapeskipestopt}}{\second} against
     \SI{\cnum{ordl_shapeskipestgreedy}}{\second}), and a plan
     \SI{\cnum{ordl_shapeskiptimediff}}{\minute}
@@ -545,7 +669,8 @@ so the times differ slightly), the optimal order of the cells gives:
 \end{itemize}
 The optimal order can trade a little more estimated transfer for faster
 ways of mowing the cells, and since the transfer estimates are optimistic
-(a transfer that needs Hybrid A* takes longer than estimated), a plan
+(a transfer that needs Hybrid A* usually takes longer than estimated, and
+the stops at the ends of a transfer are not counted), a plan
 whose order is optimal for the estimates is not always the faster: the
 differences stay within the error of the estimates.
 
@@ -555,9 +680,10 @@ only \cnum{bdtransfersmin} to \SI{\cnum{bdtransfersmax}}{\percent} of the
 time; the reverse legs of the turns, corners and transfers, also with the
 blades off, take \cnum{bdreversemin} to \SI{\cnum{bdreversemax}}{\percent}.
 Most of the
-time beyond the lower bound is spent in arcs and stopping to change
-direction: on the garden, whose curved border makes the headland rings
-arcs, these take \SI{\cnum{bdgardenarcsstops}}{\minute} out of
+time that is not spent on straight lines with the blades on goes to arcs and
+to the stops at the changes of direction: on the garden, whose
+curved border makes the headland rings arcs, these take
+\SI{\cnum{bdgardenarcsstops}}{\minute} out of
 \SI{\cnum{bdgardentotal}}{\minute}.
 
 \begin{figure}[H]

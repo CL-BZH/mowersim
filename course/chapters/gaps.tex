@@ -2,16 +2,17 @@
 \label{ch:gaps}
 
 This appendix proves Proposition~\ref{prop:discgaps}, which says which circles
-about the centre of rotation cross the two blade discs in two separate arcs.
-Nothing else in the book depends on this proof. The setting is that of the
-proposition, in the mower frame: the blade centres $U_1 = (d, y_1)$ and $U_2 =
-(d, -y_1)$, with $0 < y_1 < r < d$; the discs $D(U_1)$ (the \emph{inner disc},
-on the side of $C$) and $D(U_2)$ (the \emph{outer disc}) of radius $r$; the
-centre of rotation $C = (0, R)$, with $R > y_1$; and the distances $\rho_i =
-|U_i - C|$. The edges of the two discs cross at $I = (d + \ell_I, 0)$ and $I' =
-(d - \ell_I, 0)$, with $\ell_I = \sqrt{r^2 - y_1^2}$. The point $G$ is the point
-of the inner disc farthest from $C$, at the distance $|G - C| = \rho_1 + r$
-(Figure~\ref{fig:gappoints}).
+about the centre of rotation cross the two blade discs in two separate arcs
+with a gap in the front notch, then finds the circles with a gap in the back
+notch. Nothing else in the book depends on this appendix. The setting is that
+of Proposition~\ref{prop:discgaps}, in the mower frame: the blade centres $U_1
+= (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$; the discs $D(U_1)$
+(the \emph{inner disc}, on the side of $C$) and $D(U_2)$ (the \emph{outer
+disc}) of radius $r$; the centre of rotation $C = (0, R)$, with $R > y_1$; and
+the distances $\rho_i = |U_i - C|$. The edges of the two discs cross at $I = (d
++ \ell_I, 0)$ and $I' = (d - \ell_I, 0)$, with $\ell_I = \sqrt{r^2 - y_1^2}$.
+The point $G$ is the point of the inner disc farthest from $C$, at the distance
+$|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
 
 \section{The front notch}
 
@@ -37,8 +38,10 @@ of the inner disc farthest from $C$, at the distance $|G - C| = \rho_1 + r$
   and $U_i$ seen from $C$, so that $\cos(\psi - \psi_i) = \cos\vartheta$.
   Since $\cos$ decreases on $[0, \pi]$, $|X - U_i|$ grows with
   $\vartheta$. So the points of $\Gamma$ in the disc, $|X - U_i| \le r$,
-    are those with $\vartheta$ at most some bound: a single arc centred on
-  the direction of $U_i$, or none (Figure~\ref{fig:cosines}).
+  are those with $\vartheta$ at most some bound: a single arc centred on
+  the direction of $U_i$, or none (Figure~\ref{fig:cosines}). This arc is
+  never the whole circle: at $\vartheta = \pi$, $|X - U_i| = \rho + \rho_i >
+  r$, since $\rho_i \ge d > r$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.36\textwidth}
@@ -80,7 +83,10 @@ of the inner disc farthest from $C$, at the distance $|G - C| = \rho_1 + r$
 
   \emph{Step 2: when there is a gap.} The part of $\Gamma$ under the blades is
   the union of the two arcs, one per disc. Two arcs that share a point form
-  one arc, and two arcs that share none are two separate pieces. They
+  one arc (or the whole circle, which cannot happen here: the points of the
+  discs have $a \ge d - r > 0$ in the mower frame, and $\Gamma$, whose centre
+  $C$ has $a = 0$, has points with $a < 0$). Two arcs that share no point are
+  two separate pieces. The two arcs
   share a point exactly when $\Gamma$ meets the overlap of the two discs.
   So the part of $\Gamma$ under the blades falls apart into two pieces
   exactly when $\Gamma$ meets both discs but not their overlap
@@ -186,9 +192,41 @@ of the inner disc farthest from $C$, at the distance $|G - C| = \rho_1 + r$
       - r \le \rho_-$ and $\rho_+ \le \rho_1 + r$.
   \end{itemize}
   The circles with a gap are thus of two kinds (Figure~\ref{fig:gapbands}):
-  those with $\rho_2 - r \le \rho < \rho_-$ pass the overlap on the side of
-  $C$, through the back notch; those with $\rho_+ < \rho \le \rho_1 + r = |G -
-  C|$ pass it on the far side, through the front notch.
+  those with $\rho_2 - r \le \rho < \rho_-$, which pass the overlap on the side
+  of $C$, and those with $\rho_+ < \rho \le \rho_1 + r = |G - C|$, which pass
+  it on the far side.
+
+  \emph{The first kind has its gap in the back notch, the second in the front
+  notch.} Let $\Gamma$ be a circle with a gap. By
+  Proposition~\ref{prop:hullarc}, $\Gamma$ meets the deck hull $K$ in a single
+  arc. This arc contains the two arcs under the discs, and the gap is the part
+  of it between them; so the gap lies in $K$ and outside the discs, that is, in
+  the notches.
+  \begin{itemize}
+    \item \emph{The gap crosses the centre line $b = 0$ of the deck.} The
+      points with $b \le 0$ are at least as near to $U_2$ as to $U_1$, the
+      mirror image of $U_2$ in this line. So a point of the inner disc with $b
+      \le 0$ is in the outer disc too, that is, in the overlap; hence the
+      points of the inner disc outside the overlap have $b > 0$. Exchanging the
+      two discs, the points of the outer disc outside the overlap have $b < 0$.
+      Since $\Gamma$ misses the overlap, the gap joins a point with $b > 0$ to
+      a point with $b < 0$; therefore, by the intermediate value theorem
+      (Theorem~\ref{thm:mconnected}~(ii)), the gap contains a point $E = (a,
+      0)$. This point is in $K$, so $a \ge d - r > 0$.
+    \item \emph{On which side.} The points $(a, 0)$ with $|a - d| \le \ell_I$
+      are in the overlap, so either $a > d + \ell_I$ or $a < d - \ell_I$. The
+      distance $|E - C| = \sqrt{a^2 + R^2}$, which is $\rho$, grows with $a >
+      0$. If $a > d + \ell_I$, then $\rho > |I - C|$, and $|I - C| \ge \rho_-$
+      because $I$ is in the overlap: $\Gamma$ is not of the first kind. If $a <
+      d - \ell_I$, then $\rho < |I' - C| \le \rho_+$, because $I'$ is in the
+      overlap: $\Gamma$ is not of the second kind. Hence $a < d - \ell_I$ for
+      the first kind, and $a > d + \ell_I$ for the second.
+    \item \emph{The whole gap is in one notch.} The points $(d, b)$ of $K$ are
+      in the discs: they have $|b| \le y_1 + r$, and $y_1 < r$, so $|b|$ is
+      within $r$ of $y_1$. So the gap, which is connected, does not cross the
+      line $a = d$, and lies on the same side of this line as $E$: behind it
+      for the first kind, in front of it for the second.
+  \end{itemize}
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -408,21 +446,21 @@ The triangle $CH_\perp X_1$ is
   \]
   it decreases as $X_1$ moves away from $G$, that is, as $\gamma$ grows,
   the same way on both sides (a point and its mirror image in the line
-  $CG$ have the same $\gamma$), and it is smallest at the point
+  $CG$ have the same $\gamma$), and $|X_1 - C|$ is smallest at the point
   $N_{\mathrm{in}}$ opposite $G$ (the
   point of Proposition~\ref{prop:hullarc}), where $\gamma = \pi$:
   \[
     |N_{\mathrm{in}} - C|^2 = \rho_1^2 - 2\rho_1 r + r^2 = (\rho_1 - r)^2 .
   \]
-  So on an arc of this circle, the distance to $C$ is largest at the point
-  of the arc with the smallest $\gamma$, that is, the nearest to $G$: at
-  $G$ itself if the arc contains $G$, and otherwise at the end of the arc
-  on the side of $G$. The formula for $|X_1 - C|^2$ is the one of the proof of
-  Proposition~\ref{prop:hullarc}, with the angle now measured from $G$:
-  the direction of $G$ from $U_1$ is $\alpha_1 + 180°$, so there
+  So on an arc of this circle, the distance to $C$ is largest at the point of
+  the arc with the smallest $\gamma$, that is, the nearest to $G$: at $G$
+  itself if the arc contains $G$, and otherwise at one end of the arc, the end
+  with the smaller $\gamma$. The formula for $|X_1 - C|^2$ is the one of the
+  proof of Proposition~\ref{prop:hullarc}, with the angle now measured from
+  $G$: the direction of $G$ from $U_1$ is $\alpha_1 + 180°$, so there
   $\cos(\alpha_1 - \varphi) = -\cos\gamma$. The same holds round the outer
-  disc, with its own farthest point $G_2 = U_2 + r\,(U_2 - C)/\rho_2$, on
-  the line from $C$ through $U_2$, beyond $U_2$.
+  disc, with its own farthest point $G_2 = U_2 + r\,(U_2 - C)/\rho_2$, on the
+  line from $C$ through $U_2$, beyond $U_2$.
 
 \begin{figure}[H]
   \centering
@@ -761,34 +799,96 @@ The triangle $CH_\perp X_1$ is
   \]
   It crosses the line of the rear axle, $a = 0$, at the height
   $b = y_1 + d\,y_1/\ell_I = R^*$. So $C$ below this crossing ($R < R^*$) gives
-  a
-  gap at the front, and $C$ above it none.
+  gaps at the front; $C$ at the crossing ($R = R^*$, where $G = I$ is in the
+  outer disc) or above it gives none.
 \end{proof}
 
 \section{The back notch}
 
-The back notch, between the two discs behind their overlap, works the same
-way, with nearest points in place of farthest ones: by the argument of
-Proposition~\ref{prop:discgaps}, some circles about $C$ have a gap there
-exactly when the point $N_2$ of the outer disc nearest to $C$ lies outside
-the inner disc. That point is $N_2 = U_2 + r\,(C - U_2)/\rho_2$, with $C -
-U_2 = (-d, R + y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, so its second
-coordinate is $-y_1 + r(R + y_1)/\rho_2$. The points of the edge of the outer
-disc on the side $b \ge 0$ (in the mower frame) of the line through $I'$
-and $I$ are in the
-inner disc (they are at most as far from $U_1$ as from $U_2$, the mirror
-image of $U_1$ in that line), and the others are not. So $N_2$ is in the
-inner disc exactly when its second coordinate is $\ge 0$:
-\begin{align*}
-  -y_1 + \frac{r(R + y_1)}{\rho_2} \ge 0
-  &\iff r(R + y_1) \ge y_1\,\rho_2 \\
-  &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
-  &\iff (r^2 - y_1^2)(R + y_1)^2 \ge y_1^2 d^2 \\
-  &\iff \ell_I (R + y_1) \ge y_1 d
-  \iff R \ge \frac{d\,y_1}{\ell_I} - y_1 .
-\end{align*}
-The first step multiplies by $\rho_2 > 0$; the second squares two
-positive numbers; the third subtracts $y_1^2(R + y_1)^2$ from both sides;
-the fourth uses $\ell_I^2 = r^2 - y_1^2$ and takes square roots of two
-positive numbers. The back notch thus gives gaps only when $R < d\,y_1/\ell_I -
-y_1$.
+The back notch lies between the two discs, behind their overlap. There, nearest
+points take the place of farthest ones.
+
+\begin{proposition}{Circles with a gap in the back notch}{backgap}
+  In the setting of Proposition~\ref{prop:discgaps}, let $I' = (d - \ell_I, 0)$
+  be the back corner of the overlap and $N_2$ the point of the outer disc
+  nearest to $C$. Some circles about $C$ cross the two discs in two separate
+  arcs, with a gap in the back notch, exactly when $N_2$ lies outside the inner
+  disc; they are then those of radius $\rho$ with $|N_2 - C| \le \rho < |I' -
+  C|$. The point $N_2$ lies outside the inner disc exactly when
+  \[
+    R \;<\; \frac{d\,y_1}{\ell_I} - y_1 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  By Step~3 of the proof of Proposition~\ref{prop:discgaps}, the circles with a
+  gap in the back notch are those with $\rho_2 - r \le \rho < \rho_-$, where
+  $\rho_-$ is the smallest distance from $C$ to a point of the overlap. We
+  first find $N_2$ (Step~1), then $\rho_-$ (Step~2), and then the condition on
+  $R$ (Step~3).
+
+  \emph{Step 1: the point $N_2$.} A point $X$ of the outer disc has $|X - C|
+  \ge |U_2 - C| - |X - U_2| \ge \rho_2 - r > 0$ (triangle inequality,
+  Proposition~\ref{prop:mtriangle}). The point
+  \[
+    N_2 = U_2 + r\,\frac{C - U_2}{\rho_2}
+  \]
+  is at the distance $\rho_2 - r$ from $C$, on the segment $[U_2, C]$, so $N_2$
+  is the nearest point, and $|N_2 - C| = \rho_2 - r$. Round the outer circle,
+  the distance to $C$ is smallest at $N_2$ only, and grows with the angle at
+  $U_2$ from the direction of $N_2$ (Step~3 of the proof of
+  Proposition~\ref{prop:hullarc}).
+
+  \emph{Step 2: the smallest distance $\rho_-$ from $C$ to the overlap.} The
+  point $C$ is not in the overlap. From a point $Q$ of the overlap that is not
+  on its edge, follow the segment from $Q$ to $C$: it leaves the overlap at a
+  point of the edge, nearer to $C$ than $Q$. So the nearest point of the
+  overlap is on the edge, made of the blue arc and of the orange arc of
+  Figure~\ref{fig:findM}.
+  \begin{itemize}
+    \item \emph{The blue arc}, of the inner circle, has $b \le 0$. The point of
+      the inner circle nearest to $C$ is $N_{\mathrm{in}} = U_1 + r\,(C -
+      U_1)/\rho_1$, whose second coordinate $y_1 + r(R - y_1)/\rho_1$ is
+      positive. So $N_{\mathrm{in}}$ is not on the blue arc, and, since the
+      distance to $C$ grows with the angle from $N_{\mathrm{in}}$, on the blue
+      arc it is smallest at an end, $I$ or $I'$. These two points are also on
+      the orange arc; therefore $\rho_-$ is the smallest distance to $C$ on the
+      orange arc alone.
+    \item \emph{The orange arc} is the part $b \ge 0$ of the outer circle: the
+      points with $b \ge 0$ are at least as near to $U_1$ as to $U_2$, so those
+      of the outer circle are in the inner disc, and the points with $b < 0$
+      are nearer to $U_2$ than to $U_1$, so those of the outer circle are
+      outside the inner disc.
+  \end{itemize}
+  Two cases are possible.
+  \begin{itemize}
+    \item If $N_2$ is in the inner disc, $N_2$ is on the orange arc, so $\rho_-
+      = |N_2 - C| = \rho_2 - r$, and no circle has a gap at the back.
+    \item If $N_2$ is outside the inner disc, $N_2$ is not on the orange arc.
+      The distance to $C$ is then smallest at an end of this arc, at $I'$,
+      which is nearer to $C$ than $I$ (Figure~\ref{fig:corners}). So $\rho_- =
+      |I' - C| > |N_2 - C| = \rho_2 - r$, and the circles with $|N_2 - C| \le
+      \rho < |I' - C|$ have a gap at the back.
+  \end{itemize}
+
+  \emph{Step 3: the condition on $R$.} By Step~2, $N_2$ is in the inner disc
+  exactly when its second coordinate is $\ge 0$. Since $C - U_2 = (-d, R +
+  y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, this coordinate is $-y_1 + r(R
+  + y_1)/\rho_2$, and
+  \begin{align*}
+    -y_1 + \frac{r(R + y_1)}{\rho_2} \ge 0
+    &\iff r(R + y_1) \ge y_1\,\rho_2 \\
+    &\iff r^2(R + y_1)^2 \ge y_1^2\bigl(d^2 + (R + y_1)^2\bigr) \\
+    &\iff (r^2 - y_1^2)(R + y_1)^2 \ge y_1^2 d^2 \\
+    &\iff \ell_I (R + y_1) \ge y_1 d
+    \iff R \ge \frac{d\,y_1}{\ell_I} - y_1 .
+  \end{align*}
+  The first step multiplies by $\rho_2 > 0$; the second squares two
+  positive numbers; the third subtracts $y_1^2(R + y_1)^2$ from both sides;
+  the fourth uses $\ell_I^2 = r^2 - y_1^2$ and takes square roots of two
+  positive numbers; the last divides by $\ell_I > 0$. Therefore $N_2$ is
+  outside the inner disc exactly when $R < d\,y_1/\ell_I - y_1$.
+\end{proof}
+
+Since $d\,y_1/\ell_I - y_1 < R^*$, a turn that gives gaps at the back gives gaps
+at the front too.

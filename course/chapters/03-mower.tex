@@ -1395,8 +1395,10 @@ can be computed exactly.
 \end{figure}
 
 \begin{proof}
-  By Theorem~\ref{thm:bicycle}, $d\theta/ds = \kappa$, $dx/ds =
-  \cos\theta$, $dy/ds = \sin\theta$. The first gives $\theta(s) = \theta_0 +
+  By Theorem~\ref{thm:bicycle}, $\dot\theta = v\kappa$, $\dot x =
+  v\cos\theta$ and $\dot y = v\sin\theta$. Dividing by $ds/dt = v$ gives
+  $d\theta/ds = \kappa$, $dx/ds = \cos\theta$, $dy/ds = \sin\theta$. The
+  first of these three equations gives $\theta(s) = \theta_0 +
   \kappa s$. Then
   \[
     x(s) - x_0 = \int_0^s \cos(\theta_0 + \kappa \tau)\,d\tau
@@ -1435,14 +1437,18 @@ can be computed exactly.
 \end{example}
 
 A trajectory made of arcs and straight lines is therefore computed exactly,
-without numerical integration. This is the form of every path in this
-course.
+without numerical integration. This is the form of the paths up to
+Chapter~\ref{ch:order}. In Chapter~\ref{ch:smooth}, the curvature varies
+along a path, and these formulas no longer give the motion exactly; the code
+then replaces each stretch of varying curvature by short arcs.
 
 \section{Where the blades go in a turn}
 
 The deck is ahead of the rear axle. In a turn it does not follow the path of
 $P$: each point of the mower moves on its own circle around $C$
-(Proposition~\ref{prop:icr}).
+(Proposition~\ref{prop:icr}). A blade turns much faster than the mower
+drives. So we do not follow the turning of the blade, and assume that a blade
+cuts all the grass under its disc at the moment when the disc comes over it.
 
 \begin{proposition}{Circles of the blades}{blades}
   In a left turn of radius $R$ ($C = (0, R)$ in the mower frame), the point
@@ -1461,7 +1467,9 @@ $P$: each point of the mower moves on its own circle around $C$
     \quad\text{and}\quad
     \rho_{\mathrm{out}} = \max_i \rho_i + r .
   \]
-  A right turn is the mirror image (Figure~\ref{fig:bladecircles}).
+  The annuli overlap in this way as soon as, from one side of the deck to the
+  other, the centres of neighbouring blades are at most $2r$ apart. A right
+  turn is the mirror image (Figure~\ref{fig:bladecircles}).
 \end{proposition}
 
 \begin{figure}[H]
@@ -1612,6 +1620,20 @@ $P$: each point of the mower moves on its own circle around $C$
   So the union of the intervals is $[\rho_{\mathrm{in}},
   \rho_{\mathrm{out}}]$, and the union of the annuli is the annulus
   between these radii.
+
+  \emph{When the annuli overlap.} Suppose that, from one side of the deck to
+  the other, the centres of neighbouring blades are at most $2r$ apart, and let
+  $1 \le j \le n - 1$. Put in a first group the blades numbered $1, \dots, j$,
+  and in a second group the others. Going from one side of the deck to the
+  other, we pass at some place from a blade $U_k$ of one group to a neighbour
+  $U_m$ of the other group; let $U_k$ be the one in the first group. Then
+  $\rho_k \le \rho_j$ and $\rho_m \ge \rho_{j+1}$, so, by
+  Proposition~\ref{prop:mtriangle}~(iii),
+  \[
+    \rho_{j+1} - \rho_j \le \rho_m - \rho_k = |U_m - C| - |U_k - C|
+    \le |U_m - U_k| \le 2r ,
+  \]
+  that is, $\rho_{j+1} - r \le \rho_j + r$: the overlap hypothesis holds.
 \end{proof}
 
 Only a machine that could turn about a point under one of its blades would
@@ -1634,7 +1656,9 @@ is on the line of the rear axle, so $\rho_i \ge d > r$.
   \end{align*}
   so $\rho_{\mathrm{in}} = \cnum{rhoone} - \cnum{mr} =
   \SI{\cnum{rhoin}}{\metre}$ and $\rho_{\mathrm{out}} = \cnum{rhotwo} +
-  \cnum{mr} = \SI{\cnum{rhoout}}{\metre}$. Driving a full circle at full
+  \cnum{mr} = \SI{\cnum{rhoout}}{\metre}$. The centres are $c =
+  \SI{\cnum{mc}}{\metre} \le 2r$ apart, so the two annuli overlap
+  (Proposition~\ref{prop:blades}). Driving a full circle at full
   lock leaves an uncut disc of radius \SI{\cnum{rhointwo}}{\metre} in the
   middle, and cuts the annulus of area
   \[
@@ -1678,42 +1702,61 @@ grass newly cut over the short stretches of a trajectory, so it needs, for
 every metre driven, the largest area that this metre can add. This section
 finds that largest area, by following the circles about $C$.
 
-The blades cut only inside their two discs, but it is simpler, and it will
-turn out to be necessary, to follow a slightly larger shape: the
+The blades cut only inside their two discs, but it is simpler to follow a
+slightly larger shape, and the bound on the grass cut will need it: the
 \emph{deck hull} $K$, the convex hull of the blade discs, which is the two
-discs and the two notches between them (Figure~\ref{fig:hull}, a). For two
-blades with centres $U_1 = (d, y_1)$ and $U_2 = (d, y_2)$, $c =
-y_1 - y_2$ apart (\SI{\cnum{mc}}{\metre} for the default mower), $K$ is
-the set of points within $r$ of the segment $[U_2, U_1]$: a rectangle $c
-\times 2r$ with a half-disc of radius $r$ at each end, of area
-$a_K = 2cr + \pi r^2$ (for the default mower, $2 \times \cnum{mc} \times
-\cnum{mr} + \pi \times \cnum{mr}^2 = \cnum{hlA} + \cnum{hlB} =
-\SI{\cnum{hlaK}}{\metre\squared}$). Since $K$ contains the blade discs,
-whatever the
-blades cut, $K$ has been over: a bound on the area that $K$ covers is also a
-bound on the grass cut. Why the discs themselves are not followed is
-explained at the end of the section.
+discs and the two notches between them (Figure~\ref{fig:hull}, a). Since $K$
+contains the blade discs, whatever the blades cut, $K$ has been over: a bound
+on the area that $K$ covers is also a bound on the grass cut. Why the discs
+themselves are not followed is explained at the end of the section.
 
-That $K$ is the set $V$ of the points within $r$ of the segment
-$[U_2, U_1]$ is checked in three steps.
-\begin{itemize}
-  \item $V$ is convex. Let $X_1$, $X_2$ be within $r$ of the points $Z_1$,
-    $Z_2$ of the segment, and $t \in [0, 1]$. The point $Z = t
-    Z_1 + (1 - t) Z_2$ is on the segment, and the point $X = t
-    X_1 + (1 - t) X_2$ has $X - Z = t (X_1 - Z_1) + (1 -
-    t)(X_2 - Z_2)$, so, by the triangle inequality
-    (Proposition~\ref{prop:mtriangle}~(ii)),
-    \[
-      |X - Z| \le t |X_1 - Z_1| + (1 - t) |X_2 - Z_2| \le r :
-    \]
-    $X$ is in $V$.
-  \item $V$ contains the two discs, and $K$ is the smallest convex set
-    that contains them, so $K \subset V$.
-  \item Conversely, a point of $V$ is $Z + \bm{z}$ with $Z = t U_1 +
-    (1 - t) U_2$ on the segment and $|\bm{z}| \le r$. Then $Z +
-    \bm{z} = t (U_1 + \bm{z}) + (1 - t)(U_2 + \bm{z})$, where
-    $U_1 + \bm{z}$ and $U_2 + \bm{z}$ are in the discs, so it is in $K$.
-\end{itemize}
+\begin{proposition}{The shape of the deck hull}{hullshape}
+  Let the deck have two blades of radius $r$, with centres $U_1 = (d, y_1)$
+  and $U_2 = (d, y_2)$, $y_2 < y_1$, at the distance $c = y_1 - y_2$ from each
+  other. The deck hull $K$ is the set of the points within $r$ of the segment
+  $[U_2, U_1]$: a rectangle $c \times 2r$ with a half-disc of radius $r$ at
+  each end. Its area is
+  \[
+    a_K = 2cr + \pi r^2 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Let $V$ be the set of the points within $r$ of the segment $[U_2, U_1]$. The
+  first three steps show that $K = V$, and the last one gives the shape and the
+  area of $V$.
+  \begin{itemize}
+    \item \emph{$V$ is convex.} Let $X_1$, $X_2$ be within $r$ of the points
+      $Z_1$, $Z_2$ of the segment, and $t \in [0, 1]$. The point $Z = t Z_1 +
+      (1 - t) Z_2$ is on the segment, and the point $X = t X_1 + (1 - t) X_2$
+      has $X - Z = t (X_1 - Z_1) + (1 - t)(X_2 - Z_2)$, so, by the triangle
+      inequality (Proposition~\ref{prop:mtriangle}~(ii)),
+      \[
+        |X - Z| \le t |X_1 - Z_1| + (1 - t) |X_2 - Z_2| \le r :
+      \]
+      $X$ is in $V$.
+    \item \emph{$K \subset V$.} The set $V$ contains the two discs and is
+      convex, and $K$ is the smallest convex set that contains them
+      (Proposition~\ref{prop:mconvexsets}~(i)).
+    \item \emph{$V \subset K$.} A point of $V$ is $Z + \bm{z}$ with $Z = t U_1
+      + (1 - t) U_2$ on the segment and $|\bm{z}| \le r$. Then $Z + \bm{z} = t
+      (U_1 + \bm{z}) + (1 - t)(U_2 + \bm{z})$, where $U_1 + \bm{z}$ and $U_2 +
+      \bm{z}$ are in the discs, so $Z + \bm{z}$ is in the convex set $K$.
+    \item \emph{Shape and area.} Let $X = (a, b)$. If $y_2 \le b \le y_1$, the
+      point of the segment nearest to $X$ is $(d, b)$, so $X \in V$ when $|a -
+      d| \le r$: these points form the rectangle, of area $c \times 2r$. If $b
+      > y_1$, the nearest point is $U_1$, so $X \in V$ when $X$ is in the disc
+      of radius $r$ about $U_1$: a half-disc. If $b < y_2$, the nearest point
+      is $U_2$, and we get the other half-disc. The two half-discs have
+      together the area $\pi r^2$. \qedhere
+  \end{itemize}
+\end{proof}
+
+For the default mower, $c = \SI{\cnum{mc}}{\metre}$ and
+\[
+  a_K = 2 \times \cnum{mc} \times \cnum{mr} + \pi \times \cnum{mr}^2 =
+  \cnum{hlA} + \cnum{hlB} = \SI{\cnum{hlaK}}{\metre\squared} .
+\]
 
 \begin{figure}[H]
   \centering
@@ -1837,15 +1880,15 @@ turns by a small angle $d\theta$,
 this part slides along the circle by the length $\rho\,d\theta$, like a
 bead on a ring (Figure~\ref{fig:sliding}). If the part in $K$ is a single arc
 (it is, by Proposition~\ref{prop:hullarc}), the
-points of the circle that $K$ covers for the first time form the piece of
+points of the circle that $K$ covers for the first time lie in the piece of
 length $\rho\,d\theta$ just in front of the arc; the back of the arc only
 leaves points it has already been over. The
-circles between $\rho$ and $\rho + d\rho$ thus add a thin piece of area
+circles between $\rho$ and $\rho + d\rho$ thus add at most a thin piece of area
 $\rho\,d\theta\,d\rho$, and all the circles that meet $K$, from
 $\rho_{\mathrm{in}}$ to
 $\rho_{\mathrm{out}}$ (the radii of Proposition~\ref{prop:blades}, which,
 by Proposition~\ref{prop:hullarc}, are also the smallest and the largest
-distance from $C$ to $K$), add
+distance from $C$ to a point of $K$), add at most
 \[
   \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,d\theta\,d\rho
   = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,d\theta .
@@ -1858,24 +1901,73 @@ of area $\pi(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)$, over the
 distance $2\pi R$ of a full turn, but now on every short piece of the turn,
 not only on average.
 
-\begin{proposition}{Area swept per metre}{weff}
+\begin{proposition}[unbreakable]{Area swept per metre}{weff}
   Let the mower drive on an arc of curvature $\kappa \neq 0$
   ($R = 1/|\kappa|$, centre of rotation $C$), and suppose that the
   distances from $C$ to the points of the deck hull $K$ fill the interval
   $[\rho_{\mathrm{in}}, \rho_{\mathrm{out}}]$ of
   Proposition~\ref{prop:blades}, and that every circle about $C$ meets $K$
-  in a single arc (or not at all). While
+  in a single arc (which may be a single point) or not at all. While
   $P$ travels a distance $|ds|$, forward or in reverse, the area that $K$
   covers for the first time is at most $\weff(\kappa)\,|ds|$, where
   \[
     \weff(\kappa) \;=\; \frac{\rho_{\mathrm{out}}^2
       - \rho_{\mathrm{in}}^2}{2R}
   \]
-  with equality when $K$ has not been over any of that area before and the
-  step is too short for $K$ to come back round to where it started.
-  Straight ahead, the same holds
+  with equality when, before the step, $K$ has been over none of the points that
+  it covers during the step but not at the start, and the step is too short for
+  $K$ to come back round to where it started. Straight ahead, the same holds
   with $\weff(0) = w$.
 \end{proposition}
+
+\begin{proof}
+  The idea is the one of Figure~\ref{fig:sliding}: on each circle about $C$,
+  the arc under $K$ slides along the circle, and only a short piece in front of
+  this arc is new. We find that piece, then add the pieces of all the circles.
+
+  \emph{Step 1: the motion in polar coordinates.} Take $\kappa > 0$ (a right
+  turn is the mirror image), and polar coordinates $(\rho, \psi)$ about $C$.
+  Let the heading turn by $d\theta$, with $d\theta > 0$ driving forward and
+  $d\theta < 0$ in reverse. Then $P$ travels $|ds| = R\,|d\theta|$, and the
+  mower turns by $d\theta$ about $C$ (Proposition~\ref{prop:icr}): a point of
+  $K$ at $(\rho, \psi)$ goes to $(\rho, \psi + d\theta)$.
+
+  \emph{Step 2: the new piece on one circle.} Fix $\rho$. If $\rho <
+  \rho_{\mathrm{in}}$ or $\rho > \rho_{\mathrm{out}}$, the circle of radius
+  $\rho$ does not meet $K$. Otherwise, by the two hypotheses, $K$ covers one
+  arc of the circle at the start, $\psi_0 \le \psi \le \psi_1$ say (with
+  $\psi_0 = \psi_1$ if the arc is a single point). During the
+  step, this arc slides by $d\theta$.
+  \begin{itemize}
+    \item Forward ($d\theta > 0$), $K$ covers in all the arc $\psi_0 \le \psi
+      \le \psi_1 + d\theta$. The points that $K$ did not cover at the start are
+      in $I(\rho) = \{\psi_1 < \psi \le \psi_1 + d\theta\}$.
+    \item In reverse ($d\theta < 0$), $K$ covers in all the arc $\psi_0 +
+      d\theta \le \psi \le \psi_1$. The points that $K$ did not cover at the
+      start are in $I(\rho) = \{\psi_0 + d\theta \le \psi < \psi_0\}$.
+  \end{itemize}
+  In both cases, $I(\rho)$ is an angular interval of length $|d\theta|$.
+
+  \emph{Step 3: the area.} A point that $K$ covers for the first time during
+  the step is not in $K$ at the start; so it is in $I(\rho)$ on its circle. The
+  set of these points is thus contained in $\{(\rho, \psi) :
+  \rho_{\mathrm{in}} \le \rho \le \rho_{\mathrm{out}},\ \psi \in I(\rho)\}$.
+  The area element in polar coordinates is $\rho\,d\rho\,d\psi$, so the area of
+  this region is
+  \[
+    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}
+      \int_{I(\rho)} \rho\,d\psi\,d\rho
+    = \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,|d\theta|\,d\rho
+    = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
+      |d\theta|
+    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, |ds| =
+    \weff(\kappa)\,|ds| .
+  \]
+
+  \emph{Step 4: equality.} The set of the points covered for the first time is
+  the whole region if none of its points was covered before the step, and if
+  the step is short enough that $I(\rho)$ does not reach round the circle to
+  the initial arc.
 
 \begin{figure}[H]
   \centering
@@ -1988,54 +2080,6 @@ not only on average.
   \label{fig:sliding}
 \end{figure}
 
-\begin{proof}
-  The idea is the one of Figure~\ref{fig:sliding}: on each circle about $C$,
-  the arc under $K$ slides along the circle, and only a short piece in front of
-  this arc is new. We find that piece, then add the pieces of all the circles.
-
-  \emph{Step 1: the motion in polar coordinates.} Take $\kappa > 0$ (a right
-  turn is the mirror image), and polar coordinates $(\rho, \psi)$ about $C$.
-  Let the heading turn by $d\theta$, with $d\theta > 0$ driving forward and
-  $d\theta < 0$ in reverse. Then $P$ travels $|ds| = R\,|d\theta|$, and the
-  mower turns by $d\theta$ about $C$ (Proposition~\ref{prop:icr}): a point of
-  $K$ at $(\rho, \psi)$ goes to $(\rho, \psi + d\theta)$.
-
-  \emph{Step 2: the new piece on one circle.} Fix $\rho$. If $\rho <
-  \rho_{\mathrm{in}}$ or $\rho > \rho_{\mathrm{out}}$, the circle of radius
-  $\rho$ does not meet $K$. Otherwise, by the two hypotheses, $K$ covers one
-  arc of the circle at the start, $\psi_0 \le \psi \le \psi_1$ say. During the
-  step, this arc slides by $d\theta$.
-  \begin{itemize}
-    \item Forward ($d\theta > 0$), $K$ covers in all the arc $\psi_0 \le \psi
-      \le \psi_1 + d\theta$. The points that $K$ did not cover at the start are
-      in $I(\rho) = \{\psi_1 < \psi \le \psi_1 + d\theta\}$.
-    \item In reverse ($d\theta < 0$), $K$ covers in all the arc $\psi_0 +
-      d\theta \le \psi \le \psi_1$. The points that $K$ did not cover at the
-      start are in $I(\rho) = \{\psi_0 + d\theta \le \psi < \psi_0\}$.
-  \end{itemize}
-  In both cases, $I(\rho)$ is an angular interval of length $|d\theta|$.
-
-  \emph{Step 3: the area.} A point that $K$ covers for the first time during
-  the step is not in $K$ at the start; so it is in $I(\rho)$ on its circle. The
-  set of these points is thus contained in $\{(\rho, \psi) :
-  \rho_{\mathrm{in}} \le \rho \le \rho_{\mathrm{out}},\ \psi \in I(\rho)\}$.
-  The area element in polar coordinates is $\rho\,d\rho\,d\psi$, so the area of
-  this region is
-  \[
-    \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}}
-      \int_{I(\rho)} \rho\,d\psi\,d\rho
-    = \int_{\rho_{\mathrm{in}}}^{\rho_{\mathrm{out}}} \rho\,|d\theta|\,d\rho
-    = \tfrac12\bigl(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2\bigr)\,
-      |d\theta|
-    = \frac{\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2}{2R}\, |ds| =
-    \weff(\kappa)\,|ds| .
-  \]
-
-  \emph{Step 4: equality.} The set of the points covered for the first time is
-  the whole region if none of its points was covered before the step, and if
-  the step is short enough that $I(\rho)$ does not reach round the circle to
-  the initial arc.
-
   \emph{Step 5: straight ahead} ($\kappa = 0$; Figure~\ref{fig:sliding}, b).
   The same argument holds with parallel lines in place of the circles. Take
   the mower frame at the start of the step, with $a$ along the direction of
@@ -2046,7 +2090,8 @@ not only on average.
   $a_0 + ds \le a < a_0$. In both cases the new piece has the length $|ds|$.
   Across the direction of travel, $K$ reaches from $\min_i y_i - r$ to $\max_i
   y_i + r$, so the lines that meet $K$ have $b$ in an interval of length $w$.
-  Hence the new area is at most $\int |ds|\,db = w\,|ds|$.
+  Hence the new area is at most $\int |ds|\,db = w\,|ds|$, with equality if $K$
+  was over none of the new pieces before the step.
 \end{proof}
 The proposition bounds what $K$ covers, not what the blades cut at each
 instant. Since the blades lie in $K$, all the grass they cut from the
@@ -2057,21 +2102,21 @@ Chapter~\ref{ch:measuring} uses. Per
 instant, the discs can cut more than $\weff\,|ds|$: $K$ also covers the
 notches between them, where the blades do not cut, and a disc may cut that
 grass a moment later, but it was counted when $K$ first covered it.
-
 The two hypotheses of Proposition~\ref{prop:weff} follow from the shape
 of the deck.
 
 \begin{proposition}{The deck hull seen from the centre of rotation}{hullarc}
   Let the deck have two blades, with centres $U_1 = (d, y_1)$ and $U_2 =
   (d, y_2)$ in the mower frame, $y_2 < y_1$, and $d > r$; $K$ is the set of
-  points within $r$ of the
-  segment $[U_2, U_1]$ (Figure~\ref{fig:hull}). In a left turn of
-  radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |U_i - C|$
-  as in Proposition~\ref{prop:blades}. Then:
+  points within $r$ of the segment $[U_2, U_1]$
+  (Proposition~\ref{prop:hullshape}, Figure~\ref{fig:hull}). In a left turn of
+  radius $R \ge y_1$, $C = (0, R)$, write $\rho_i = |U_i - C|$,
+  $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$ as in
+  Proposition~\ref{prop:blades}. Then:
   \begin{enumerate}[label=(\roman*)]
-    \item the distances from $C$ to the points of $K$ fill the interval
+    \item the distances from $C$ to the points of $K$ fill
       $[\rho_1 - r, \rho_2 + r] = [\rho_{\mathrm{in}},
-      \rho_{\mathrm{out}}]$ of Proposition~\ref{prop:blades};
+      \rho_{\mathrm{out}}]$;
     \item every circle about $C$ meets $K$ in a single arc, a single point
       (for the radii $\rho_{\mathrm{in}}$ and $\rho_{\mathrm{out}}$) or not
       at all.
@@ -2330,8 +2375,12 @@ of the deck.
       $\Gamma$, which is $C$; but $C \notin K$.
     \item \emph{One arc is in $K$.} The interior of $K$ is convex
       (Proposition~\ref{prop:mconvexsets}~(ii)), hence connected
-      (Theorem~\ref{thm:mconnected}~(iv)). It contains points as close as we
-      like to $N_{\mathrm{in}}$ and to $N_{\mathrm{out}}$, so the continuous
+      (Theorem~\ref{thm:mconnected}~(iv)). The points of the segment $[U_1,
+      N_{\mathrm{in}}]$ other than $N_{\mathrm{in}}$ are in the open disc of
+      radius $r$ about $U_1$, hence in the interior of $K$, and they come as
+      close as we like to $N_{\mathrm{in}}$; the points of $[U_2,
+      N_{\mathrm{out}}]$ do the same for $N_{\mathrm{out}}$. Since
+      $|N_{\mathrm{in}} - C| < \rho < |N_{\mathrm{out}} - C|$, the continuous
       function $X \mapsto |X - C|$ takes values below $\rho$ and above $\rho$
       on the interior. By the intermediate value theorem
       (Theorem~\ref{thm:mconnected}~(ii)), it takes the value $\rho$ at an
@@ -2349,7 +2398,17 @@ of the deck.
   $\rho_2 + r$. This is~(ii).
 \end{proof}
 
-The default mower meets these hypotheses in all its turns, left and
+Both hypotheses matter. With $d > r$, the centre $C$ is outside $K$; if $C$
+were inside $K$, a small circle about $C$ would lie entirely in $K$. With $R
+\ge y_1$, the centre $C$ is not beside the deck. If $y_2 < R < y_1$, the point
+$(d - r, R)$ of the back side of $K$ is at the distance $d - r$ from $C$, less
+than $\rho_1 - r$ since $\rho_1 = \sqrt{d^2 + (R - y_1)^2} > d$, so (i) is
+false. And a circle about $C$ of radius slightly larger than $d + r$ crosses
+the front side of $K$ twice, just above and just below the point $(d + r, R)$,
+and is outside $K$ between these two points: the circle meets $K$ in two arcs,
+and (ii) is false.
+
+The default mower meets the hypotheses in all its turns, left and
 right: $d = \SI{\cnum{md}}{\metre} > r$ and $R \ge \Rmin =
 \SI{\cnum{flRtwo}}{\metre} \ge y_1 = -y_2 = \SI{\cnum{my}}{\metre}$. The
 tests of the code check (ii) on circles about $C$. A deck with more blades,
@@ -2358,11 +2417,12 @@ proposition holds for it unchanged, with $U_1$ and $U_2$ the two outermost
 centres.
 
 \begin{proposition}{The effective width grows with the curvature}{weffgrows}
-  For a deck with two blades at $(d, \pm y_1)$, $0 < y_1 < r < d$, and
+  For a deck with two blades at $(d, \pm y_1)$, $y_1 > 0$, $0 < r < d$, and
   curvatures with $|\kappa| \le 1/y_1$, $\weff(\kappa)$ depends only on
-  $|\kappa|$ and does not decrease as $|\kappa|$ grows. In particular, its
-  largest value for $|\kappa| \le \kmax$ is $\weff(\kmax)$ when $\Rmin \ge
-  y_1$.
+  $|\kappa|$ and increases strictly with $|\kappa|$. In particular,
+  $\weff(\kappa) > w$ for $\kappa \neq 0$, and, when $\Rmin \ge y_1$, the
+  largest value of $\weff(\kappa)$ for $|\kappa| \le \kmax$ is
+  $\weff(\kmax)$.
 \end{proposition}
 
 \begin{proof}
@@ -2409,18 +2469,32 @@ centres.
     \le t\,|\bm{g} + u\,\bm{h}| + (1 - t)\,|\bm{g} +
     u_2\,\bm{h}| :
   \]
-  each root is a convex function of $u$, and so is $f$, a constant plus
-  $r > 0$ times their sum.
+  each root is a convex function of $u$ (Definition~\ref{def:mconvexfn}), and
+  so is $f$, a constant plus $r > 0$ times their sum.
 
-  \emph{Growth.} Let $0 \le u < u_2 \le 1/y_1$. Then $u$ lies between $-u_2$
-  and $u_2$, and a convex function on a segment is at most the larger of its
-  values at the ends (Proposition~\ref{prop:mconvexfn}), so $f(u) \le
-  \max(f(-u_2), f(u_2)) = f(u_2)$, since
-  $f$ is even. So $\weff(\kappa) = f(|\kappa|)$ does not decrease as
-  $|\kappa|$ grows. If $\Rmin \ge y_1$, then $\kmax = 1/\Rmin \le 1/y_1$,
-  every $|\kappa| \le \kmax$ is in the interval, and the largest value is
-  $f(\kmax) = \weff(\kmax)$.
+  \emph{Growth.} Let $0 < u_2 \le 1/y_1$. Since $d^2u_2^2 > 0$, the two roots
+  in $f(u_2)$ are larger than $\sqrt{(1 - y_1u_2)^2} = 1 - y_1u_2$ and
+  $\sqrt{(1 + y_1u_2)^2} = 1 + y_1u_2$, whose sum is $2$; hence $f(u_2) > 2y_1
+  + 2r = f(0)$. Now let $0 < u < u_2$, and $t = u/u_2 \in (0, 1)$, so that $u =
+  t u_2 + (1 - t) \cdot 0$. Since $f$ is convex and $f(0) < f(u_2)$,
+  \[
+    f(u) \le t f(u_2) + (1 - t) f(0) < t f(u_2) + (1 - t) f(u_2) = f(u_2) .
+  \]
+  Therefore $f$ increases strictly on $[0, 1/y_1]$, and so does
+  $\weff(\kappa) = f(|\kappa|)$ with $|\kappa|$; in particular, for $\kappa
+  \neq 0$, $\weff(\kappa) > f(0) = w$. If $\Rmin \ge y_1$, then $\kmax =
+  1/\Rmin \le 1/y_1$, every $|\kappa| \le \kmax$ is in the interval, and the
+  largest value is $f(\kmax) = \weff(\kmax)$.
 \end{proof}
+
+The symmetry of the deck matters. Shift the two blades of the default mower by
+\SI{\cnum{asyshift}}{\metre} to the left, to $y_1 = \SI{\cnum{asyone}}{\metre}$
+and $y_2 = \SI{\cnum{asytwo}}{\metre}$. The cutting width is still $w =
+\SI{\cnum{mw}}{\metre}$, but the deck is now nearer to $C$ in a left turn, and
+farther from $C$ in a right turn: at full lock, $\weff =
+\SI{\cnum{asyleft}}{\metre} < w$ to the left and $\weff =
+\SI{\cnum{asyright}}{\metre} > w$ to the right. For such a deck, the largest
+$\weff(\kappa)$ is to be looked for on both sides.
 
 \begin{example}{Effective width at full lock}{weffnum}
   By Proposition~\ref{prop:weff}, whose hypotheses hold by
@@ -2455,14 +2529,13 @@ centres.
 \end{figure}
 
 \begin{inwords}
-  In a turn, the blades on the outside travel farther than the rear axle and
-  those on the inside less. With the deck on the rear axle the two effects
-  would cancel exactly. But the deck is ahead of the axle, so all its points
-  are a little farther from the centre of rotation and travel a little
-  farther: a metre of turning cuts slightly more grass than a metre in a
-  straight line. Chapter~\ref{ch:measuring} uses this to bound how short a
-  mowing path
-  can be.
+  In a turn of the default mower, the blade on the outside travels farther than
+  the middle of the rear axle and the one on the inside less. If this symmetric
+  deck were on the rear axle, the two effects would cancel exactly. But the
+  deck is ahead of the axle, so all its points are a little farther from the
+  centre of rotation and travel a little farther: a metre of turning sweeps
+  slightly more ground than a metre in a straight line.
+  Chapter~\ref{ch:measuring} uses this to bound how short a mowing path can be.
 \end{inwords}
 
 \paragraph{Why the hull, and not the discs?}
@@ -2473,28 +2546,26 @@ circle about $C$ through the front notch can cross them in two separate
 arcs, arc~1 in one disc, a gap in the notch, then arc~2 in the other disc
 (Figure~\ref{fig:hull}, b).
 
-To see what the gap does, watch the grass from the mower. Seen from the
-mower, the grass on such a circle moves backwards along it: it reaches the
-front end of arc~1 and is cut there, travels along arc~1, crosses the gap,
-and then reaches arc~2.
+To see what the gap does, watch the grass from the mower as it drives forward.
+Seen from the mower, the grass on such a circle moves backwards along it: it
+reaches the front end of arc~1 and is cut there, travels along arc~1, crosses
+the gap, and then reaches arc~2.
 \begin{itemize}
   \item In a turn that is under way, the grass reaching arc~2 has crossed
     arc~1 first, so it is already cut. On this circle, new grass is cut only
     at the front end of arc~1, at the rate $\rho\,d\theta$ counted above.
-  \item When a turn begins, for instance after a straight line, the grass
-    that is in the gap at that moment has not crossed arc~1. While the mower
-    drove straight, the front notch was over grass that no blade had reached
-    yet: each disc cuts only up to its front edge, and the notch lies ahead
-    of the edges of both. When that grass reaches arc~2, arc~2 cuts it. So,
+  \item When the blades are engaged in a turn, over uncut grass, the grass that
+    is in the gap at that moment has not crossed arc~1: it lies in the notch,
+    where no blade has been. When that grass reaches arc~2, arc~2 cuts it. So,
     until the mower has turned by the angle of the gap, the circle has two
     places where new grass is cut, the front ends of both arcs, and the
     blades cut new grass on it twice as fast as counted above.
 \end{itemize}
 So, for the discs alone, the grass cut per metre can exceed
 $(\rho_{\mathrm{out}}^2 - \rho_{\mathrm{in}}^2)/(2R)$ for an instant, just
-after a turn begins: the integral does not apply to two
-separate arcs. The excess is only the grass that sat in the gaps when the turn
-began. With the hull, that
+after the blades are engaged in a turn: the integral does not apply to two
+separate arcs. The excess is only the grass that sat in the gaps at that
+moment. With the hull, that
 grass lies in the notch, under $K$, from the moment the blades are engaged:
 it is already counted in the area $a_K$ under the deck, and the count per
 metre of Proposition~\ref{prop:weff} holds at every instant. This is exactly
@@ -2520,7 +2591,8 @@ at the distance $|G - C| = \rho_1 + r$ from $C$ (Figure~\ref{fig:gappoints}).
   (Figure~\ref{fig:gappoints}). Some circles about $C$ cross the two discs in
   two separate arcs, with
   a gap in the front notch, exactly when $G$ lies outside the outer disc; they
-  are then those of radius $\rho$ with $|I - C| < \rho \le |G - C|$. The point
+  are then those of radius $\rho$ with $|I - C| < \rho \le |G - C|$ (for $\rho
+  = |G - C|$, the arc in the inner disc is the single point $G$). The point
   $G$ lies outside the
   outer disc exactly when
   \[
@@ -2529,6 +2601,16 @@ at the distance $|G - C| = \rho_1 + r$ from $C$ (Figure~\ref{fig:gappoints}).
   the distance from $P$ at which the line through $I$ and $U_1$ meets the
   line of the rear axle.
 \end{proposition}
+
+Appendix~\ref{ch:gaps} proves this proposition. The idea is short. A circle
+about $C$ meets each disc in one arc, so there is a gap when the circle meets
+both discs but not their overlap. At the front, such a circle passes beyond the
+point of the overlap farthest from $C$, but not beyond $G$. If $G$ is in the
+overlap, $G$ is that farthest point, and no circle has a gap at the front.
+Otherwise the farthest point of the overlap is the corner $I$, and the circles
+with a gap at the front are those between the circle through $I$ and the circle
+through $G$. Which case occurs depends on the direction from $C$ to $U_1$, that
+is, on $R$ (Figure~\ref{fig:fslide}).
 
 \begin{figure}[H]
   \centering
@@ -2622,16 +2704,6 @@ at the distance $|G - C| = \rho_1 + r$ from $C$ (Figure~\ref{fig:gappoints}).
     \SI{\cnum{glong}}{\centi\metre} long.}
   \label{fig:gappoints}
 \end{figure}
-
-Appendix~\ref{ch:gaps} proves this proposition. The idea is short. A circle
-about $C$ meets each disc in one arc, so there is a gap when the circle meets
-both discs but not their overlap. At the front, such a circle passes beyond the
-point of the overlap farthest from $C$, but not beyond $G$. If $G$ is in the
-overlap, $G$ is that farthest point, and no circle has a gap. Otherwise the
-farthest point of the overlap is the corner $I$, and the circles with a gap are
-those between the circle through $I$ and the circle through $G$. Which case
-occurs depends on the direction from $C$ to $U_1$, that is, on $R$
-(Figure~\ref{fig:fslide}).
 
 \begin{figure}[H]
   \centering
@@ -2727,7 +2799,8 @@ occurs depends on the direction from $C$ to $U_1$, that is, on $R$
         = \cnum{my} + \cnum{gdy} = \SI{\cnum{Rstar}}{\metre}.
   \]
   In a gentler turn, $R > \SI{\cnum{Rstartwo}}{\metre}$, no circle has a
-  gap. At full lock, $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \ell_I =
+  gap in the front notch. At full lock,
+  $R = \SI{\cnum{flRfour}}{\metre} < R^*$, $d + \ell_I =
   \SI{\cnum{gds}}{\metre}$, and
   \[
     |I - C| = \sqrt{\cnum{gds}^2 + \cnum{flRfour}^2} = \sqrt{\cnum{gdssq} +
@@ -2743,16 +2816,16 @@ occurs depends on the direction from $C$ to $U_1$, that is, on $R$
 \end{example}
 
 The back notch, between the two discs behind their overlap, gives gaps only
-when $R < d\,y_1/\ell_I - y_1$ (Appendix~\ref{ch:gaps}). For the default deck
-this is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$: no turn of this mower
-does.
+when $R < d\,y_1/\ell_I - y_1$ (Proposition~\ref{prop:backgap}). For the
+default deck this is \SI{\cnum{Rback}}{\metre}, less than $\Rmin$: no turn of
+this mower does.
 
 \enlargethispage{2\baselineskip}
 
-The excess would thus be a few square millimetres at the start of a turn. But
-Theorem~\ref{thm:lowerbound} is a bound for every trajectory, and with the hull
-it holds exactly, at the price of a slightly larger area under the deck: $a_K =
-\SI{\cnum{hlaK}}{\metre\squared}$ for the default mower, against
+The excess would thus be a few square millimetres each time the blades are
+engaged in a turn. With the hull, the bound of Theorem~\ref{thm:lowerbound}
+holds for every trajectory without this excess; the price is a larger area
+under the deck: $a_K = \SI{\cnum{hlaK}}{\metre\squared}$, against
 \SI{\cnum{discunion}}{\metre\squared} for the two discs.
 
 \begin{incode}

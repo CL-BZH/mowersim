@@ -4,8 +4,8 @@ position of the middle $P$ of its rear axle and its heading. Rolling
 without slipping makes $P$ move along the mower and turn at the
 curvature $\tan\delta/L$: the mower turns about a centre on the line of
 its rear axle, follows a circle when the steering is held at a constant
-angle (a straight line at angle zero), and its deck,
-ahead of the axle, sweeps a little more than its width per metre in a
+angle (a straight line at angle zero), and a symmetric deck
+ahead of the axle sweeps a little more than its width per metre in a
 turn.}
 
 \esssection{Pose and motion}
@@ -180,7 +180,7 @@ radius $r$ centred at $(d,y_i)$, $d>r$, sweeps in a full turn the
 annulus between $\rho_i-r$ and $\rho_i+r$, $\rho_i=\sqrt{d^2+(R-y_i)^2}$.
 If, for $n$ blades numbered so that $\rho_1\le\dots\le\rho_n$,
 $\rho_{j+1}-r\le\rho_j+r$ for $j=1,\dots,n-1$ (neighbouring annuli
-overlap),
+overlap; true when neighbouring blade centres are at most $2r$ apart),
 together they sweep the annulus
 between $\rho_{\mathrm{in}}=\min_i\rho_i-r$ and
 $\rho_{\mathrm{out}}=\max_i\rho_i+r$.
@@ -212,14 +212,13 @@ by default). It contains all that the blades cut.
 Let the mower drive on an arc of curvature $\kappa\ne0$ ($R=1/|\kappa|$,
 centre $C$), the distances from $C$ to $K$ filling
 $[\rho_{\mathrm{in}},\rho_{\mathrm{out}}]$ (the radii swept by the blades)
-and every circle about $C$ meeting $K$ in a single arc or not at all.
-While $P$ travels a distance $|ds|$ (forward or in reverse), the area
-that $K$ covers for the first time is at most $\weff(\kappa)\,|ds|$, with
+and every circle about $C$ meeting $K$ in a single arc (possibly one point)
+or not at all. While $P$ travels a distance $|ds|$ (forward or in reverse), the
+area that $K$ covers for the first time is at most $\weff(\kappa)\,|ds|$, with
 $\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$, and
-equality, for a short step, when $K$ has not been over that area
-before. Straight ahead, $\weff(0)=w$.
-\esswords{the deck is ahead of the axle, so a metre of turning sweeps
-slightly more than the width.}
+equality, for a short step, when $K$ has not been over that area before.
+Straight ahead, $\weff(0)=w$. \esswords{with a symmetric deck ahead of the
+axle, a metre of turning sweeps slightly more than the width.}
 \end{essthm}
 
 \begin{essproof}[3]{Each circle about $C$ advances by $\rho\,d\theta$}
@@ -255,11 +254,12 @@ Proposition~\bk{prop:weff} applies to the default mower.
 \end{essthm}
 
 \begin{essthm}[2]{The effective width grows with the curvature}{prop:weffgrows}
-For two blades at $(d,\pm y_1)$ with $0<y_1<r<d$ and $|\kappa|\le1/y_1$
+For two blades at $(d,\pm y_1)$ with $y_1>0$, $0<r<d$ and $|\kappa|\le1/y_1$
 ($\weff$ as in Proposition~\bk{prop:weff}, $\Rmin=1/\kmax$),
-$\weff(\kappa)$ depends only on $|\kappa|$ and does not decrease as
-$|\kappa|$ grows. If $\Rmin\ge y_1$, its largest value for
-$|\kappa|\le\kmax$ is $\weff(\kmax)$.
+$\weff(\kappa)$ depends only on $|\kappa|$ and increases strictly with
+$|\kappa|$; so $\weff(\kappa)>w$ for $\kappa\ne0$. If $\Rmin\ge y_1$, its
+largest value for $|\kappa|\le\kmax$ is $\weff(\kmax)$. (For a deck that is not
+symmetric, $\weff$ can be less than $w$ in the turns to one side.)
 \end{essthm}
 
 \begin{essex}[2]{Effective width at full lock}{ex:weffnum}
@@ -277,10 +277,9 @@ discs in two separate arcs (a gap in the front notch between the discs)
 exactly when $R<R^*=y_1+d\,y_1/\ell_I$. For the default mower
 $R^*=\SI{\cnum{Rstar}}{\metre}$, above $\Rmin$, but the circles with a gap
 form a band only $\SI{\cnum{gband}}{\milli\metre}$ wide at full lock
-(course, Example~\bk{ex:gapsnum}): the discs themselves can cut a hair more
-than $K$
-predicts, which is why the bound of Proposition~\bk{prop:weff} is stated
-for $K$.
+(course, Example~\bk{ex:gapsnum}). Just after the blades are engaged in a turn,
+the discs themselves can thus cut a hair more than $\weff$ per metre, which is
+why the bound of Proposition~\bk{prop:weff} is stated for $K$.
 \end{essthm}
 
 \begin{esspitfall}

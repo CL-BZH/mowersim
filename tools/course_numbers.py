@@ -181,6 +181,17 @@ def blade_annulus(M, put):
     put("wetwoR", 2 * R, "{:.4f}")
     put("weff", (sout - sin) / (2 * R), "{:.4f}")
     put("flkthree", M.max_curvature, "{:.3f}")
+    # the same deck shifted to the left: full lock to the left and to the right
+    from dataclasses import replace
+
+    from mowersim.coverage import effective_width
+    shift = 0.2
+    A = replace(M, blade_lateral=(y + shift, -y + shift))
+    put("asyshift", shift, "{:.1f}")
+    put("asyone", y + shift, "{:.3f}")
+    put("asytwo", -y + shift, "{:.3f}")
+    put("asyleft", effective_width(A, A.max_curvature), "{:.3f}")
+    put("asyright", effective_width(A, -A.max_curvature), "{:.3f}")
     # Figure 3.14 (b): a turn of radius 1 m, and the circle 1.5 mm inside the
     # outer edge of the inner disc
     Rb = 1.0

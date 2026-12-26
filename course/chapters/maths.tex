@@ -71,9 +71,9 @@ unit vector.
 \section{Distances}
 \label{sec:mdist}
 
-Everything in the book is measured by distances: the clearance between a path
-and the border, the reach of a blade, the error between the planned and the
-driven path. This section fixes the words, and prepares the notion on which the
+Many quantities of the book are distances: the clearance between a path and the
+border, the reach of a blade, the error between the planned and the driven
+path. This section fixes the words, and prepares the notion on which the
 rest is built, the distance from a point to a set.
 
 \begin{definition}[unbreakable]{Norm, distance, discs, half-planes}{mnorm}
@@ -92,9 +92,10 @@ rest is built, the distance from a point to a set.
   \[
     \{\, Z : Z \cdot \bm e < c \,\}, \qquad
     \{\, Z : Z \cdot \bm e \le c \,\}, \qquad
-    \{\, Z : Z \cdot \bm e = c \,\}.
+    \{\, Z : Z \cdot \bm e = c \,\},
   \]
-    A set of points is \emph{bounded} if it lies in some disc.
+  where $Z \cdot \bm e = (Z - O) \cdot \bm e$, $O$ being the origin of the
+  frame. A set of points is \emph{bounded} if it lies in some disc.
 \end{definition}
 
 The names of the last three sets are justified by the next proposition.
@@ -297,10 +298,12 @@ this case too.
 The infimum of a set need not be in the set, but the set comes as close to it as
 we like. The next proposition says this precisely. It also translates ``at the
 distance $0$'' into ``every disc, however small, contains a point of the set'',
-the form in which most proofs of this appendix use it.
+the form in which many proofs of this appendix use it.
 
 \begin{proposition}[unbreakable]{Approaching an infimum}{mapprox}
-  For every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
+  Let $\mathcal T$ be a non-empty set of real numbers that has a lower bound,
+  $\mathcal A$ and $\mathcal B$ non-empty sets of points and $Y$ a point. For
+  every $\varepsilon > 0$ some $s \in \mathcal T$ has $s < \inf
   \mathcal T + \varepsilon$. Hence, with the distance $|x - y|$ between two
   numbers, $\operatorname{dist}(\inf \mathcal T, \mathcal T) = 0$: the
   infimum is at the distance $0$ from the set, whether or not it belongs
@@ -425,8 +428,8 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
 
 In practice, one does not compute these distances. One looks at small discs
 around the point: a disc that stays on one side shows that the point is not on
-the boundary. The next proposition justifies this. Its last item is the one the
-chapters use most: a point outside a closed set has some room around it.
+the boundary. The next proposition justifies this. Its last item serves several
+times in the book: a point outside a closed set has some room around it.
 
 \begin{proposition}[unbreakable]{Discs and the boundary}{mdiscs}
   Let $\mathcal A$ be a set of points and $Y$ a point.
@@ -447,7 +450,13 @@ chapters use most: a point outside a closed set has some room around it.
 
 \begin{proof}
   If $\mathcal A$ is empty or the whole plane, $\mathcal A$ has no boundary
-  point, and (i) to (iv) are immediate. Suppose that $\mathcal A$ is neither.
+  point, so $\mathcal A^\circ = \mathcal A$, and $\mathcal A$ and its
+  complement are both open and closed (Definition~\ref{def:mboundary}): (iii)
+  holds. No disc meets both $\mathcal A$ and its complement, since one of the
+  two is empty: (i) holds. No disc lies in the empty set, and every disc lies
+  in the whole plane: (ii) holds. In (iv), $\mathcal A$ would be the whole
+  plane, and there is no point $Y \notin \mathcal A$. Suppose now that
+  $\mathcal A$ is neither empty nor the whole plane.
 
   (i) By Definition~\ref{def:mboundary}, $Y \in \partial\mathcal A$ if and only
   if $\operatorname{dist}(Y, \mathcal A) = 0$ and $\operatorname{dist}(Y, \R^2
@@ -495,15 +504,18 @@ chapters use most: a point outside a closed set has some room around it.
 
 Definition~\ref{def:mnorm} calls $B(Y_0, \rho)$ \emph{open} and $\bar
 B(Y_0, \rho)$ \emph{closed}, and calls the half-plane of a strict
-inequality open and that of a wide inequality closed. These names
+inequality open and that of a non-strict inequality closed. These names
 come from the inequalities ($<$ leaves the circle or the line out, $\le$
 keeps it), whereas being an open or a closed set is a property defined by
 the boundary (Definition~\ref{def:mboundary}). The next proposition checks
-that the names are right, and shows that the other sets the book uses ---
+that the names are right, and shows that several other sets of the book ---
 lines, segments, closed polygonal lines (Definition~\ref{def:polygon}),
-closures --- are closed. (The check is not
-empty: in a general metric space a closed ball is still a closed set, but
-it need not be the closure of the open ball; with the distance equal to $1$
+closures --- are closed. (The names do not say that the closed disc is the
+closure of the open disc. In the plane it is: for a point $Y$ of the circle,
+the points $Y_0 + s(Y - Y_0)$ with $0 < s < 1$ are in the open disc, at the
+distance $(1 - s)\rho$ from $Y$, as small as we like. In a general metric space
+a closed ball is still a closed set, but
+it need not be the closure of the open ball: with the distance equal to $1$
 between any two distinct points, the open ball of radius $1$ is a single
 point, a closed set, and the closed ball of radius $1$ is the whole
 space.)
@@ -638,7 +650,7 @@ space.)
     \R^2 \setminus \bigcap_j \mathcal F_j = \bigcup_j \bigl(\R^2 \setminus
     \mathcal F_j\bigr) ,
   \]
-  a union of open sets. By the first part of (ii), this union is open;
+  a union of open sets. By the part on unions, this union is open;
   therefore, by Proposition~\ref{prop:mdiscs}~(iii), $\bigcap_j \mathcal
   F_j$ is closed. A point is outside $\mathcal F_1 \cup \dots \cup \mathcal F_m$
   exactly when it is outside every $\mathcal F_j$, so
@@ -647,7 +659,7 @@ space.)
     \bigl(\R^2 \setminus \mathcal F_1\bigr) \cap \dots \cap \bigl(\R^2
     \setminus \mathcal F_m\bigr) ,
   \]
-  an intersection of finitely many open sets. By the first part of (ii),
+  an intersection of finitely many open sets. By the part on intersections,
   this intersection is open, so, by
   Proposition~\ref{prop:mdiscs}~(iii), $\mathcal F_1 \cup \dots \cup
   \mathcal F_m$ is closed.
@@ -729,24 +741,6 @@ space.)
     A_0) \cdot \bm
     u_0 , \quad s_\perp = (Z - A_0) \cdot \bm e .
   \]
-  The points of the segment are $(1 - t)A_0 + tA_1 = A_0 + t\,\ell_{01}\,
-  \bm u_0$, $t \in [0, 1]$, that is, the points with $s_\perp = 0$ and
-  $s_\parallel =
-  t\,\ell_{01} \in [0, \ell_{01}]$. Hence
-  \[
-    [A_0, A_1] = \{Z : s_\perp = 0\} \cap \{Z : s_\parallel \ge 0\} \cap \{Z :
-    s_\parallel \le
-    \ell_{01}\} .
-  \]
-  With $Z \cdot \bm v = (Z - O) \cdot \bm v$ (Section~\ref{sec:mdist}), $s_\perp
-  = Z \cdot \bm e - A_0 \cdot \bm e$ and $s_\parallel = Z \cdot \bm u_0 - A_0
-  \cdot
-  \bm u_0$. So the first set is the line $\{Z \cdot \bm e = A_0 \cdot \bm
-  e\}$, the second is the closed half-plane $\{Z \cdot (-\bm u_0) \le -A_0
-  \cdot \bm u_0\}$ and the third the closed half-plane $\{Z \cdot \bm u_0
-  \le A_0 \cdot \bm u_0 + \ell_{01}\}$. These are closed, and so is their
-  intersection, by (ii).
-
   \begin{figure}[H]
     \begin{minipage}[c]{0.45\textwidth}
     \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
@@ -787,6 +781,25 @@ space.)
     \end{minipage}
   \end{figure}
 
+  The points of the segment are $(1 - t)A_0 + tA_1 = A_0 + t\,\ell_{01}\,
+  \bm u_0$, $t \in [0, 1]$, that is, the points with $s_\perp = 0$ and
+  $s_\parallel =
+  t\,\ell_{01} \in [0, \ell_{01}]$. Hence
+  \[
+    [A_0, A_1] = \{Z : s_\perp = 0\} \cap \{Z : s_\parallel \ge 0\} \cap \{Z :
+    s_\parallel \le
+    \ell_{01}\} .
+  \]
+  With $Z \cdot \bm v = (Z - O) \cdot \bm v$ (beginning of this appendix),
+  $s_\perp = Z \cdot \bm e - A_0 \cdot \bm e$ and $s_\parallel = Z \cdot \bm
+  u_0 - A_0 \cdot \bm u_0$. So the first set is the line $\{Z \cdot \bm e = A_0
+  \cdot \bm e\}$, the second is the closed half-plane $\{Z \cdot (-\bm u_0)
+  \le -A_0 \cdot \bm u_0\}$ and the third the closed half-plane
+  $\{Z \cdot \bm u_0 \le A_0 \cdot \bm u_0 + \ell_{01}\}$. These are closed, and
+  so is their intersection, by (ii). If $A_1 = A_0$, the segment is the single point
+  $A_0$, the intersection of two perpendicular lines through $A_0$, which are
+  closed; hence, by (ii), this segment is closed too.
+
     \emph{Closed polygonal lines.} A closed polygonal line is the union of
   its finitely many edges. These edges are segments, which are closed, as
   just shown; hence, by (ii), the closed polygonal line is closed.
@@ -824,18 +837,19 @@ space.)
   closed.
 
   \emph{The closure of a simple polygon $P$.} The line $\partial P$ is the
-  boundary of $P$ (Definition~\ref{def:polygon}), so $\overline P = P \cup
-  \partial P$ is the closure of $P$. It follows, by what precedes, that
-  $\overline P$ is closed.
+  boundary of $P$ (Definition~\ref{def:polygon}, by the Jordan curve theorem,
+  Theorem~\ref{thm:mjordan}, whose proof does not use this proposition), so
+  $\overline P = P \cup \partial P$ is the closure of $P$. It follows, by
+  what precedes, that $\overline P$ is closed.
 \end{proof}
 
 \section{Convex sets and convex functions}
 \label{sec:mconvex}
 
 Discs, half-planes, the cells of the raster, the hull of the deck, the pieces of
-Chapter~\ref{ch:split}: most shapes of the book are convex. This makes them easy
-to handle, because what holds for two points holds for the whole segment between
-them.
+Chapter~\ref{ch:split}: many shapes of the book are convex. This makes them easy
+to handle, because a convex set that contains two points contains the whole
+segment between them.
 
 \begin{definition}[unbreakable]{Convex set, convex hull}{mconvex}
   A set $\mathcal A$ is \emph{convex} if it contains the segment between any
@@ -852,7 +866,7 @@ them.
 \footnotetext{A convex combination is an affine combination (see the
   beginning of this appendix) whose weights are also non-negative. It is
   then a weighted average of the points, and it lies among them. For two points
-  $X$ and $Y$, the weights $1 - t$ and $t$ have the sum $1$
+  $X \ne Y$, the weights $1 - t$ and $t$ have the sum $1$
   for every $t \in \R$, so $(1 - t)X + tY = X + t(Y - X)$ is an affine
   combination for every $t \in \R$, and these points trace the whole line
   through $X$ and $Y$, beyond $X$ for $t < 0$ and beyond $Y$ for $t > 1$.
@@ -869,8 +883,8 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     \fill[green!15] (1.2,1.2) ellipse (1.25 and 0.95);
     \draw[thick, green!40!black] (1.2,1.2) ellipse (1.25 and 0.95);
     \draw[blue!70!black, thick] (0.4,0.8) -- (1.9,1.75);
-    \fill[blue!70!black] (0.4,0.8) circle (0.05) node[below left=-1pt] {$X$}
-      (1.9,1.75) circle (0.05) node[above right=-1pt] {$Y$};
+    \fill[blue!70!black] (0.4,0.8) circle (0.05) node[below right=-1pt] {$X$}
+      (1.9,1.75) circle (0.05) node[below right=-2pt] {$Y$};
     \node at (1.2,-0.6) {(a) convex};
     % (b) a set that is not convex
     \begin{scope}[xshift=3.6cm]
@@ -879,8 +893,9 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
       \draw[thick, green!40!black] (0,0.2) -- (2.4,0.2) -- (2.4,0.9) --
         (0.8,0.9) -- (0.8,2.2) -- (0,2.2) -- cycle;
       \draw[blue!70!black, thick] (0.4,1.9) -- (0.8,1.6);
-      \draw[red!70!black, thick, densely dashed] (0.8,1.6) -- (1.6,1.0);
-      \draw[blue!70!black, thick] (1.6,1.0) -- (2.0,0.7);
+      % the segment enters the set again on the side y = 0.9
+      \draw[red!70!black, thick, densely dashed] (0.8,1.6) -- (1.7333,0.9);
+      \draw[blue!70!black, thick] (1.7333,0.9) -- (2.0,0.7);
       \fill[blue!70!black] (0.4,1.9) circle (0.05) node[left] {$X$}
         (2.0,0.7) circle (0.05) node[below] {$Y$};
       \node at (1.2,-0.6) {(b) not convex};
@@ -899,7 +914,7 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
           (0.8,1.3)}
         \fill \p circle (0.05);
       \node[below left=-2pt] at (V1) {$V_1$};
-      \node[right] at (V2) {$V_2$};
+      \node[below right=-2pt] at (V2) {$V_2$};
       \node[right] at (V3) {$V_3$};
       \node[right] at (V4) {$V_4$};
       \node[above left=-2pt] at (V5) {$V_5$};
@@ -912,14 +927,15 @@ Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
     $Y$ (dashed, red) is outside. (c) The convex hull of eight points is the
     closure $\overline P$ (green, with its edges) of the polygon $P$
     (Definition~\ref{def:polygon}) whose vertices $V_1, \dots, V_5$ are five
-    of these points: the three other points lie in $\overline P$, and the
-    polygon is convex, so the hull is $\overline P$ (the argument is given
-    after the proof of Proposition~\ref{prop:mhull}).}
+    of these points: $\overline P$ is a convex set and the hull of $V_1,
+    \dots, V_5$ (the argument is given after the proof of
+    Proposition~\ref{prop:mhull}), and the three other points lie in
+    $\overline P$; so the hull of the eight points is $\overline P$ too.}
   \label{fig:mconvex}
 \end{figure}
 
 How do we recognise a convex set, and what do we gain? By the next proposition,
-a set cut out by several half-planes and discs is convex; and a line meets a
+the common part of several half-planes and discs is convex; and a line meets a
 convex set in one piece. The second fact is why a straight pass crosses a convex
 piece of lawn once, without leaving it and coming back
 (Chapter~\ref{ch:split}).
@@ -1050,7 +1066,8 @@ piece of lawn once, without leaving it and coming back
   $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
 \end{proof}
 
-A hull has infinitely many points, but it is determined by finitely many. The
+The hull of two or more distinct points has infinitely many points, but, when
+the given points are finitely many, they are enough to describe the hull. The
 next proposition says so in two ways: every point of the hull is a weighted
 average of the given points, and to find how far the hull reaches in a
 direction, it is enough to look at these points.
@@ -1160,10 +1177,11 @@ points}{mhull}
   Proposition~\ref{prop:mhull}~(i) compare the closure
   of a polygon with the convex hull of its vertices
   (Figure~\ref{fig:mpolyhull}). In Figure~\ref{fig:mpolyhull}~(a), the
-  polygon $P$ is convex: $\overline P$ is the intersection of the five
-  closed half-planes bounded by the lines of its edges, on the side of
-  $P$; therefore, by Proposition~\ref{prop:mconvexsets}~(i), $\overline P$ is a
-  convex set. It contains the
+  polygon $P$ is the intersection of the five open half-planes bounded by the
+  lines of its edges, on the side of $P$, and $\overline P$ is the
+  intersection of the five closed ones; therefore, by
+  Proposition~\ref{prop:mconvexsets}~(i), $P$ and $\overline P$ are convex
+  sets. The set $\overline P$ contains the
   vertices, so it is one of the convex sets whose intersection is their
   hull (Definition~\ref{def:mconvex}), and it contains the hull. Conversely,
   every point
@@ -1230,8 +1248,10 @@ Proposition~\ref{prop:mhull}~(ii) is what makes the width of a polygon
 across a direction computable from its vertices alone: the proof of
 Theorem~\ref{thm:minwidth} uses it to replace the supremum and the infimum
 over the infinitely many points of the polygon by a maximum and a minimum
-over its $n$ vertices. Figure~\ref{fig:msweep} shows the two extreme
-values for two directions $\bm v$.
+over its $n$ vertices.
+
+Figure~\ref{fig:msweep} shows the two extreme values for two directions $\bm v$.
+\nopagebreak
 
 \begin{figure}[H]
   \begin{tikzpicture}[scale=0.92, >=Stealth, font=\small]
@@ -1324,15 +1344,17 @@ values for two directions $\bm v$.
   \label{fig:msweep}
 \end{figure}
 
-For functions, too, convexity lets us look at the ends only. This is useful when
-we want the largest or the smallest value of a function on an interval, such as
-the width of the lawn between two directions (Theorem~\ref{thm:minwidth}).
+For functions, too, convexity lets us look at the ends only: on a closed bounded
+interval, a convex function has its largest value at an end, and a concave
+function its smallest value. The proof of Theorem~\ref{thm:minwidth} finds the
+smallest width of the lawn in this way.
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
   $f\bigl((1 - t)u_1 + tu_2\bigr) \le (1 - t)f(u_1) + tf(u_2)$ for all
-  $u_1, u_2 \in \mathcal J$ and $t \in [0, 1]$: its graph lies below each
-  of its chords. It is \emph{concave} if the inequality holds the other way.
+  $u_1, u_2 \in \mathcal J$ and $t \in [0, 1]$: between
+  the two ends of a chord, its graph lies on or below the chord. It is
+  \emph{concave} if the inequality holds the other way.
 \end{definition}
 
 \begin{figure}[H]
@@ -1372,10 +1394,12 @@ the width of the lawn between two directions (Theorem~\ref{thm:minwidth}).
 \end{proposition}
 
 \begin{proof}
-  For $a < b$, write $u = (1 - t)a + tb$ with $t = (u - a)/(b - a) \in
+  If $a = b$, then $u = a = b$, and both inequalities are equalities. For $a <
+  b$, write $u = (1 - t)a + tb$ with $t = (u - a)/(b - a) \in
   [0, 1]$, and $M = \max(f(a), f(b))$. By convexity, $f(u) \le (1 - t)f(a)
   + tf(b) \le (1 - t)M + tM = M$. For a concave $f$, $-f$ is convex, and
-  $-f(u) \le \max(-f(a), -f(b)) = -\min(f(a), f(b))$.
+  $-f(u) \le \max(-f(a), -f(b)) = -\min(f(a), f(b))$; hence $f(u) \ge \min(f(a),
+  f(b))$.
 \end{proof}
 
 \section{Continuity and connectedness}

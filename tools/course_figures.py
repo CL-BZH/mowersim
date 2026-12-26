@@ -330,7 +330,6 @@ def fig_demo():
             ax.set_yticks(range(0, 13, 4))
             ax.tick_params(labelsize=8, labelbottom=room, labelleft=ax is axes[row, 0])
     fig.tight_layout(h_pad=0.6, w_pad=1.0)
-    fig.savefig(OUT / "demo.png", dpi=130)
     save(fig, "demo.pdf")
 
 
@@ -820,8 +819,8 @@ def fig_short_jump():
 
 
 def numbers_passes():
-    """Section 7.4: the order of the seven passes of the rectangle when the last gap is
-    counted as it is; Section 7.6: a lawn on which one pass must be shortened."""
+    """sec:passorder: the order of the seven passes of the rectangle when the last gap is
+    counted as it is; sec:noturn: a lawn on which one pass must be shortened."""
     from itertools import permutations
     from unittest import mock
 

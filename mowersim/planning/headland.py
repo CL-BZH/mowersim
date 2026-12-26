@@ -1,10 +1,10 @@
 """Headland passes: rings that follow the border of the lawn and of its holes.
 
 Ring k is a closed path of the middle of the rear axle at the distance
-c_k = c_1 + (k - 1) s from the border (s: spacing between passes). It is
-built in three steps (course, chapter 6):
+zeta_k = zeta_1 + (k - 1) lambda from the border (lambda: spacing between
+passes). It is built in three steps (course, chapter 6):
 
-1. offset the lawn inwards by c_k (Shapely buffer with mitred joins, so that a
+1. offset the lawn inwards by zeta_k (Shapely buffer with mitred joins, so that a
    corner stays a single vertex);
 2. at each vertex where the polyline bends gently, a circular *fillet* of
    radius rho = min(l_prev, l_next) / (2 tan(phi / 2)), as long as rho is at
@@ -18,9 +18,9 @@ built in three steps (course, chapter 6):
 
 Before that, the vertices near left bends are pushed inwards by the *swing-out*
 of the front corner (push_tight_bends: a car's front corner swings outwards in a
-turn). The clearance c_1 of the first ring is the half-width of the mower, plus
+turn). The clearance zeta_1 of the first ring is the half-width of the mower, plus
 a safety margin, plus a slack chosen to balance the strip left along the border
-against the corners that fail (plan_headland; course, section 6.2).
+against the corners that fail (plan_headland; course, chapter 6).
 """
 from __future__ import annotations
 
@@ -145,7 +145,8 @@ def classify(pts: list[np.ndarray], mower: Mower) -> list[Vertex]:
 def solve_corner(vx: Vertex, heading_in: float, heading_out: float, room_in: float,
                  room_out: float, mower: Mower, checker: Checker, mow_reverse: bool,
                  step: float = 0.2) -> bool:
-    """Smallest backoff b (in steps) with a collision-free manoeuvre around the corner."""
+    """Smallest distance b (g_b in the course), in steps, with a collision-free
+    manoeuvre around the corner."""
     b = 0.0
     while b <= min(room_in, room_out) + 1e-9:
         s = Pose(*(vx.p - b * unit(heading_in)), heading_in)
@@ -438,9 +439,10 @@ def headland_passes_needed(mower: Mower, turn_ahead: float, c1: float, spacing: 
 
     A pass must end ``turn_ahead + margin`` from the border (the turn sticks out
     ``turn_ahead`` beyond the rear axle); its blades cut up to ``deck_front`` ahead of
-    the rear axle. Ring k cuts up to c1 + (k - 1) s + w / 2 from the border, and the
-    passes go over this cut by the overlap o = w - s: they end where their blades reach
-    c1 + (n - 1) s + w / 2 - o (course, chapters 6 and 7)."""
+    the rear axle. Ring k cuts up to c1 + (k - 1) s + w / 2 from the border (c1 and s:
+    zeta_1 and lambda in the course), and the passes go over this cut by the overlap
+    o = w - s: they end where their blades reach c1 + (n - 1) s + w / 2 - o (course,
+    chapters 6 and 7)."""
     need = turn_ahead + margin - deck_front(mower)          # uncut depth to fill
     reach1 = c1 + spacing - mower.cutting_width / 2         # c1 + w / 2 - o
     return max(1, math.ceil((need - reach1) / spacing) + 1)

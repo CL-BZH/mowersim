@@ -7,8 +7,9 @@ kappa = tan(delta) / L then changes with the distance s at most at the rate
 
     |d kappa / d s| = |d delta / d t| / (L cos^2 delta v)  >=  omega / (L v)
 
-so curvature ramps of slope sigma = omega / (L v) (clothoids) are always
-feasible (course, chapter 10). Where the mower stops to change direction it
+(omega: the largest steering rate in radians per second), so curvature ramps of slope
+sigma = omega / (L v) (clothoids; the course writes mu for sigma) can always be
+driven (course, chapter 10). Where the mower stops to change direction it
 can turn the steering while standing, and the curvature may jump.
 
 ``smooth`` replaces every jump of curvature while moving by a ramp, and keeps

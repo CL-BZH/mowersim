@@ -455,7 +455,7 @@ def measuring(M, put):
     htl = rnd(math.pi * rnd(M.min_radius, 4), 3)
     put("htl", htl, "{:.3f}")
     put("htbound", aK + M.cutting_width * htl, "{:.3f}")
-    # Section 5.4: one straight pass along the rectangle, blades engaged once
+    # ex:twoplans: one straight pass along the rectangle, blades engaged once
     c = 2 * y
     lens = 2 * r * r * math.acos(c / (2 * r)) - (c / 2) * math.sqrt(4 * r * r - c * c)
     aB = rnd(2 * math.pi * r * r - lens, 3)
@@ -549,7 +549,7 @@ def measuring_by_hand(M, put):
     put("mhsbound", (240 - aK) / wright, "{:.1f}")
 
 
-SLACK = 0.05          # the usual slack of c_1 (m), planning.planner.plan
+SLACK = 0.05          # the usual slack of zeta_1 (m), planning.planner.plan
 
 
 def headland(M, put):
@@ -713,7 +713,7 @@ def swaths(M, put):
     w, s, d, o = M.cutting_width, M.cutting_width - OVERLAP, M.deck_offset, OVERLAP
     R = M.min_radius
     c1 = rnd(lateral_half_width(M) + MARGIN + SLACK, 3)
-    # Example 7.3: the interior of the rectangle
+    # ex:rectinterior: the interior of the rectangle
     x0, y0, x1, y1 = (min(p[0] for p in example_lawns()["rectangle"].outer),
                       min(p[1] for p in example_lawns()["rectangle"].outer),
                       max(p[0] for p in example_lawns()["rectangle"].outer),
@@ -772,7 +772,7 @@ def swaths(M, put):
     for k in range(1, 9):
         put("T" + "one two three four five six seven eight".split()[k - 1], T[k])
     put("Tonefwd", turn_time(M, s, reverse=False))
-    # the nearest pass that a forward turn R+S+L+ reaches (Proposition 7.5)
+    # the nearest pass that a forward turn R+S+L+ reaches (prop:forwardright)
     put("rslfrom", 2 * math.sqrt(R * R - d * d))
     # the order with jumps on the rectangle: the gap before the last pass, and
     # the jump of three passes that ends or starts there
@@ -849,7 +849,7 @@ def swaths(M, put):
     put("tothetaabs", -deg(math.atan2(D - 2 * R4, 2 * d)), "{:.1f}")
     put("tody", D - rnd(2 * R, 2))
     put("toloopdeg", 360 + rnd(deg(math.atan2(D - 2 * R4, 2 * d)), 1), "{:.1f}")
-    # Example 7.6: four passes over, L+S+L+
+    # ex:fourover: four passes over, L+S+L+
     R3, D = rnd(R, 3), rnd(4 * s, 2)
     arcs = rnd(math.pi * R3, 3)
     line = rnd(math.hypot(2 * d, D - 2 * R3), 3)
@@ -862,7 +862,7 @@ def swaths(M, put):
     put("foarct", ta, "{:.3f}")
     put("folinet", tl, "{:.3f}")
     put("fot", ta + tl)
-    # Figure 7.4, to scale: the two centres and the ends of the line
+    # fig:forwardturn, to scale: the two centres and the ends of the line
     beta = math.atan2(D - 2 * R, 2 * d)
     put("fobeta", deg(beta) - 90, "{:.1f}")
     put("foCtwoy", D - R)
@@ -889,7 +889,7 @@ def swaths(M, put):
     put("ninebrute", "gives the same cost: here the local search finds the best order"
         if best > order_cost(order, T) - 1e-9 else
         f"gives {best:.2f} s: here the local search misses the best order")
-    # Example 7.9: headland passes for the forward turns
+    # ex:jumpheadland: headland passes for the forward turns
     q3 = rnd((rnd(a3, 3) + MARGIN - rnd(df, 2) - c1 - rnd(w / 2, 3)) / rnd(s, 2), 3)
     put("hpqthree", q3, "{:.3f}")
     put("hpnthree", 1 + math.ceil(q3), "{:d}")
@@ -931,8 +931,8 @@ def small_orders(M, put, Tr, T):
 
 
 def ramps(M, put):
-    """Chapter 10: the steering rate, the ramp to full lock (Example 10.2)
-    and the U-turn with ramps (Example 10.5)."""
+    """Chapter 10: the steering rate, the ramp to full lock (ex:fullramp)
+    and the U-turn with ramps (ex:ccnumbers)."""
     from scipy.integrate import quad
     rate = M.max_steer_rate_deg
     dmax = M.max_steer_deg
@@ -947,7 +947,7 @@ def ramps(M, put):
     put("stopturn", M.t_shift * rate, "{:.0f}")
     put("locktime", dmax / rate, "{:.1f}")
     put("twodmax", 2 * dmax, "{:.0f}")
-    # Example 10.5: the ramp from straight to full lock, then the U-turn
+    # ex:ccnumbers: the ramp from straight to full lock, then the U-turn
     xc = quad(lambda s: math.cos(mu * s * s / 2), 0, lc)[0]
     yc = quad(lambda s: math.sin(mu * s * s / 2), 0, lc)[0]
     tc = mu * lc * lc / 2

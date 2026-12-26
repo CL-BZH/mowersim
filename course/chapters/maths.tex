@@ -3749,8 +3749,8 @@ exceeds the overlap.
     \item If $\xi$ is $\mathcal N(\bar\xi, \sigma^2)$, then $\xi_{\mathrm s} =
       (\xi - \bar\xi)/\sigma$ is $\mathcal N(0, 1)$.
     \item If $\xi_{\mathrm s}$ is $\mathcal N(0, 1)$, then
-      $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$ for every $z$, and
-      $\Phi_{\mathcal N}$ is increasing.
+      $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$ for every $z$.
+    \item The function $\Phi_{\mathcal N}$ is increasing.
     \item If $\xi_1$ and $\xi_2$ are independent, $\mathcal N(\bar\xi_1,
       \sigma_1^2)$ and $\mathcal N(\bar\xi_2, \sigma_2^2)$, and $a_1$,
       $a_2$ are numbers, not both $0$, then $a_1\xi_1 + a_2\xi_2$ is
@@ -3778,9 +3778,7 @@ exceeds the overlap.
     = \int_{-\infty}^{-z} \frac{e^{-w^2/2}}{\sqrt{2\pi}}\,dw
     = \Phi_{\mathcal N}(-z)
   \]
-  (Figure~\ref{fig:mnormal}). The derivative of $\Phi_{\mathcal N}$ is
-  $e^{-z^2/2}/\sqrt{2\pi} > 0$, so $\Phi_{\mathcal N}$ is increasing
-  (Theorem~\ref{thm:mmeanvalue}).
+  (Figure~\ref{fig:mnormal}).
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -3810,7 +3808,11 @@ exceeds the overlap.
   \end{minipage}
 \end{figure}
 
-  (iii) See also Billingsley~\cite[Section~29, normal distributions in
+  (iii) The derivative of $\Phi_{\mathcal N}$ at $z$ is the density
+  $e^{-z^2/2}/\sqrt{2\pi} > 0$; hence, by Theorem~\ref{thm:mmeanvalue},
+  $\Phi_{\mathcal N}$ is increasing.
+
+  (iv) See also Billingsley~\cite[Section~29, normal distributions in
   $\R^k$]{billingsley1995probability}.
 
   \emph{Step 1: one number.} Let $\xi$ be $\mathcal N(\bar\xi, \sigma^2)$ and
@@ -3830,7 +3832,7 @@ exceeds the overlap.
     \frac{dv}{a} = \int_{-\infty}^{x} \frac{1}{|a|\sigma\sqrt{2\pi}}\,
     e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}\,dv .
   \]
-  This settles (iii) when one of $a_1$, $a_2$ is $0$.
+  This settles (iv) when one of $a_1$, $a_2$ is $0$.
 
   \emph{Step 2: two numbers.} Let $a_1$ and $a_2$ both be different from
   $0$. By Step~1, $a_i\xi_i$ is $\mathcal N(a_i\bar\xi_i, s_i^2)$ with $s_i =

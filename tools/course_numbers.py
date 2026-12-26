@@ -537,6 +537,16 @@ def swaths(M, put):
     T = {k: turn_time(M, k * s) for k in range(1, 11)}
     for k in range(1, 6):
         put(f"T{['', 'one', 'two', 'three', 'four', 'five'][k]}", T[k])
+    put("Tonefwd", turn_time(M, s, reverse=False))
+    # the nearest pass that a forward turn R+S+L+ reaches (Proposition 7.5)
+    put("rslfrom", 2 * math.sqrt(R * R - d * d))
+    # the order with jumps on the rectangle: the gap before the last pass, and
+    # the jump of three passes that ends or starts there
+    D3 = y1 - y0 - 2 * (c1 + 2 * s + w / 2 - o) - w + 2 * o
+    last = D3 - (math.ceil(D3 / s - 1e-9) - 1) * s
+    put("lastgap", last)
+    put("shortjump", 2 * s + last)
+    put("shortjumptime", turn_time(M, 2 * s + last))
     put("afwd", a3, "{:.3f}")
     put("afwdtwo", a3)
     put("afwdmore", turn_ahead(M, 4 * s) - a1)
@@ -565,7 +575,7 @@ def swaths(M, put):
     for key, c in (("Tone", (0.0, R)), ("Ttwo", (2 * d, D - R))):
         put(f"fo{key}x", c[0] + R * math.sin(beta), "{:.3f}")
         put(f"fo{key}y", c[1] - R * math.cos(beta), "{:.3f}")
-    # Example 7.9: nine passes
+    # Example 7.8: nine passes
     order = pass_order(9, "skip", M, s)
     put("nineorder", ", ".join(str(i) for i in order))
     jumps = [abs(a - b) for a, b in zip(order, order[1:])]
@@ -584,7 +594,7 @@ def swaths(M, put):
     put("ninebrute", "gives the same cost: here the local search finds the best order"
         if best > order_cost(order, T) - 1e-9 else
         f"gives {best:.2f} s: here the local search misses the best order")
-    # Example 7.10: headland passes for the forward turns
+    # Example 7.9: headland passes for the forward turns
     q3 = rnd((rnd(a3, 3) + MARGIN - rnd(df, 2) - c1 - rnd(w / 2, 3)) / rnd(s, 2), 3)
     put("hpqthree", q3, "{:.3f}")
     put("hpnthree", 1 + math.ceil(q3), "{:d}")

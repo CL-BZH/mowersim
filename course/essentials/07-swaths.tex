@@ -3,8 +3,8 @@
 headland is mowed by parallel passes $\lambda$ apart, run across its
 smallest width, which is reached along an edge of its convex hull. Each
 turn goes from the end of a pass to the start of another with a shift of
-$2d$; a pass three or more passes away takes a fast forward turn, so
-driving the passes in an order that jumps over a few of them saves
+$2d$; a pass far enough away takes a fast forward turn, so
+driving the passes in an order that jumps over a few of them can save
 time.}
 
 \esssection{Placing the passes}
@@ -19,7 +19,8 @@ position}. The rear axle follows the same line, $d$ behind the deck's
 centre. The \emph{interior} is the lawn offset by $\zeta_n+w/2-o$, with
 $\zeta_n$
 the clearance of the last of the $n$ headland rings and $o$ the overlap
-between neighbouring passes; its width across $\theta$ is
+between neighbouring passes. The deck is symmetric ($y_2=-y_1$); the width of
+the interior across $\theta$ is
 $W=\varpi_{\max}-\varpi_{\min}$, the spread of $X\cdot\bn$ over it.
 \end{essdef}
 
@@ -28,8 +29,8 @@ Let the interior be crossed at most once by every line along $\theta$,
 let $\varpi_{\min}$, $\varpi_{\max}$ be the extreme values of $X\cdot\bn$ over
 it,
 and $W=\varpi_{\max}-\varpi_{\min}$. With the cutting width $w$, the overlap $o$
-and the spacing $\lambda=w-o$, if $W\ge w-2o$ and neighbouring passes are at
-most $\lambda$
+($0\le o<w$) and the spacing $\lambda=w-o$, if $W\ge w-2o$ and neighbouring
+passes are at most $\lambda$
 apart, the smallest number of passes is
 \[
   N=1+\Bigl\lceil\frac{W-w+2o}{\lambda}\Bigr\rceil
@@ -38,10 +39,12 @@ at the lateral positions $\varpi_{\min}+w/2-o+i\lambda$ for
 $i=0,\dots,N-2$, and $\varpi_{\max}-w/2+o$ for the last one.
 \esswords{the first and last bands reach $o$ beyond the edge of the
 interior, which itself lies $o$ inside the cut of the last ring: they
-overlap the headland by $2o$. The other passes are $\lambda$ apart, and
-the last one is moved back to fit. Along its length a swath stops $r$
+overlap the headland by $2o$ where the edge is parallel to the passes. The
+other passes are $\lambda$ apart, and
+the last one is moved back to fit, so the last gap is usually smaller. Along
+its length a swath stops $r$
 before the edge of the interior, so that the front of the blades reaches
-the edge.}
+an edge perpendicular to the pass.}
 \end{essthm}
 
 \begin{essex}[2]{The interior of the rectangle}{ex:rectinterior}
@@ -54,12 +57,15 @@ $N=1+\lceil\cnum{riq}\rceil=\cnum{riN}$ passes.
 \esssection{Turns at the ends of the passes}
 
 \begin{essdef}[3]{The turn between two passes}{sec:shift}
-At the end of a pass, the deck's centre is on the line where the swaths
-stop and the rear axle $d$ behind it. The next pass, driven the other
+Let the edge of the interior be perpendicular to the passes: all the swaths
+stop on one line.
+At the end of a pass, the deck's centre is on this line and the rear axle
+$d$ behind it. The next pass, driven the other
 way, starts with its deck on the same line, so its rear axle is $2d$
 farther out. In the frame of the end of a pass, every turn goes from
-$(0,0,0)$ to $(2d,\Delta,\pi)$, $\Delta$ the lateral distance to the next
-pass ($2d=\SI{\cnum{twod}}{\metre}$ for the default mower). The outline
+$(0,0,0)$ to $(2d,\Delta,\pi)$, or its mirror image, $\Delta$ the lateral
+distance to the next pass ($2d=\SI{\cnum{twod}}{\metre}$ for the default mower).
+The outline
 reaches $a_{\mathrm{turn}}$ beyond the rear axle during the turn; for
 the three-point turn to the next pass, $a_{\mathrm{turn}}=
 \SI{\cnum{aturntwo}}{\metre}$ and the turn takes
@@ -71,8 +77,8 @@ opposite directions: the decks on the same line, the rear axles $2d$
 apart. Left: to the next pass, a three-point turn; right: four passes
 over, a forward turn (course, Figure~\bk{fig:shift}).}
 
-\begin{essthm}[2]{Forward turn over a jump}{prop:forwardturn}
-Let $d$ be the distance from the rear axle to the centre of the deck and
+\begin{essthm}[3]{Forward turn over a jump}{prop:forwardturn}
+Let $d>0$ be the distance from the rear axle to the centre of the deck and
 $\Delta$ the \emph{jump}, the lateral distance between two passes. For
 $\Delta\ge2R$, the path that turns left at radius $R$, goes straight and
 turns left again at radius $R$ ($\pw{L}^+\pw{S}^+\pw{L}^+$) from $(0,0,0)$
@@ -80,12 +86,33 @@ to $(2d,\Delta,\pi)$ has length
 \[
   \ell=\pi R+\sqrt{(2d)^2+(\Delta-2R)^2},
 \]
-of which $\pi R$ on arcs. For $\Delta$ a little below $2R$ (three passes
-over, $\Delta=\SI{\cnum{jumpthree}}{\metre}<2\Rmin=\SI{\cnum{twoR}}{\metre}$)
-the shortest forward turn starts with a short right arc instead
-($\pw{R}^+\pw{S}^+\pw{L}^+$).
-\esswords{two half-turns at radius $R$ joined by a straight line, which
-the shift $2d$ slants.}
+of which $\pi R$ on arcs. No path with $|\kappa|\le1/R$ that only drives
+forward is shorter.
+\esswords{two arcs of radius $R$ that turn by $\pi$ in all, joined by a straight
+line, which the shift $2d$ slants.}
+\end{essthm}
+
+\begin{essproof}[3]{Follow the centre of the left circle}{prop:forwardturn}
+On a forward path of length $\ell_0$, the point $P+R\bn$ has the velocity
+$v(1-R\kappa)\bu$, with $1-R\kappa\ge0$. It goes from $C_1=(0,R)$ to
+$C_2=(2d,\Delta-R)$, so $|C_2-C_1|\le\int v(1-R\kappa)\,dt=\ell_0-R\int
+v\kappa\,dt=\ell_0-R\,(\pi+2k\pi)$ for an integer $k$; for $k\ge0$ this is
+$\ell_0\ge\ell$. For $k\le-1$, the centre of the right circle, $P-R\bn$, gives
+$\ell_0\ge\pi R+\sqrt{(2d)^2+(\Delta+2R)^2}\ge\ell$.
+\end{essproof}
+
+\begin{essthm}[3]{Forward turn that starts to the right}{prop:forwardright}
+For $d>0$ and $0\le\Delta\le2R$, a word $\pw{R}^+\pw{S}^+\pw{L}^+$ with arcs of
+radius $R$ drives from $(0,0,0)$ to $(2d,\Delta,\pi)$ if and only if
+$(2d)^2+\Delta^2\ge4R^2$, that is, for $d<R$, $\Delta\ge2\sqrt{R^2-d^2}$. Its
+length is $(\pi+2\alpha)R+\ell_S$, with $\ell_S=\sqrt{(2d)^2+\Delta^2-4R^2}$ the
+length of its line and $\alpha=\atantwo(2R,\ell_S)-\atantwo(\Delta,2d)$ the
+angle of its right arc.
+\esswords{the line passes between the right circle of the start and the left
+circle of the goal, whose centres must be $2R$ apart. For the default mower the
+limit is \SI{\cnum{rslfrom}}{\metre}: three passes over,
+$\Delta=\SI{\cnum{jumpthree}}{\metre}$, is just enough; nearer, a forward turn
+needs a long loop.}
 \end{essthm}
 
 \begin{essex}[2]{Four passes over}{ex:fourover}
@@ -115,7 +142,9 @@ without return, on points on a line, but with an unusual cost: $T$ is
 not an increasing function of the jump (for the default mower it is
 largest for the next pass among jumps of up to eight passes, smallest
 three or four passes over, and grows
-by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond).
+by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond). The cost is exact
+when all the swaths stop on the same line at each end, are $\lambda$ apart, and
+every fastest turn fits; the last gap is usually smaller.
 \end{essdef}
 
 \begin{essmethod}[2]{Local search for the pass order}{sec:passorder}
@@ -129,14 +158,17 @@ by about $\SI{\cnum{Tslope}}{\second}$ per pass beyond).
         either direction.
   \item Keep the best order found.
 \end{steps}
-For the default mower this finds the optimum for every $N\le14$
-(checked by dynamic programming over subsets).
+The search does not guarantee the best order. For the default mower it finds the
+optimum for every $N\le14$
+(checked by dynamic programming over subsets), and for $N$ from $13$ to $40$ it
+is within $0.3\%$ of the lower bound $T_{\mathrm{ord}}\ge(N-1)\min_jT(j)$.
 \end{essmethod}
 
 \begin{essex}[2]{Nine passes}{ex:ninepasses}
-With $T(1)=\cnum{Tone}$, $T(2)=\cnum{Ttwo}$, $T(3)=\cnum{Tthree}$,
+For nine passes $\lambda$ apart, with $T(1)=\cnum{Tone}$, $T(2)=\cnum{Ttwo}$,
+$T(3)=\cnum{Tthree}$,
 $T(4)=\cnum{Tfour}$ and $T(5)=\cnum{Tfive}$ (in seconds), the lateral order
-of nine passes costs $\SI{\cnum{ninelateral}}{\second}$; the order
+costs $\SI{\cnum{ninelateral}}{\second}$; the order
 $\cnum{nineorder}$, with jumps $\cnum{ninejumps}$ (all forward turns),
 costs $\SI{\cnum{ninecost}}{\second}$. The forward turns reach
 farther ($a_{\mathrm{turn}}=\SI{\cnum{afwd}}{\metre}$), so the headland
@@ -154,9 +186,10 @@ a simple polygon, with or without holes inside it, is reached at the direction
 of an edge
 of its convex hull.
 \esswords{there is a turn between two passes, so they run in the direction
-across which the region is narrowest; only the directions of the hull's edges
-need to be
-tried.}
+across which the region is narrowest; to find the smallest width, only the
+directions of the hull's edges need to be
+tried. The width is that of the whole region: a notch or a hole does not make it
+smaller.}
 \end{essthm}
 
 \begin{essproof}[3]{The width is concave between two changes of vertex}
@@ -187,7 +220,8 @@ Figure~\bk{fig:direction}).}
   \item Otherwise stop the previous pass $g_p$ early and start the next
         $g_n$ late, for $(g_p,g_n)$ on a grid of \SI{0.25}{\metre} in
         increasing $g_p+g_n$, blades on along the forward legs.
-  \item Otherwise search a path around the obstacle with Hybrid A*.
+  \item Otherwise search a path around the obstacle with Hybrid A*; if this
+        fails too, leave the pass out and report it.
 \end{steps}
 \end{essmethod}
 
@@ -199,12 +233,16 @@ Figure~\bk{fig:patterns}).}
 \begin{tight}
   \item A turn between passes is not $(0,0,0)\to(0,\Delta,\pi)$: the deck
         is ahead of the axle, so the axles are $2d$ apart.
-  \item The next pass ($\Delta=\lambda<2\Rmin$) is among the hardest to
-        reach (only jumps of nine passes or more take longer);
-        jumping over passes is faster but needs a deeper headland.
-  \item The best direction for the passes is not the longest edge of the
-        lawn but an edge of the convex hull of the interior, judged by
-        the time of the passes and turns.
+  \item For the default mower, the next pass ($\Delta=\lambda<2\Rmin$) is among
+        the slowest to reach (only jumps of nine passes or more take longer);
+        jumping over a few passes is faster but needs a deeper headland.
+  \item A jump of three passes that ends at the last pass is shorter than
+        $3\lambda$, because of the last gap: it can fall below the limit
+        $2\sqrt{R^2-d^2}$ of the forward turn.
+  \item The best direction for the passes need not be that of the longest
+        edge of the lawn. The planner compares the times of the passes and
+        turns over the interior; the smallest width is across an edge of the
+        convex hull of the interior, which need not be an edge of the lawn.
   \item The order with jumps assumes that all passes end on the same
         line; on the L-shape, where they do not, it does not pay.
 \end{tight}

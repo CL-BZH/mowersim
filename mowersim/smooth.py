@@ -24,6 +24,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+import shapely
 
 from .geometry import Pose
 from .kinematics import Segment, Trajectory, advance
@@ -31,6 +32,7 @@ from .mower import Mower
 from .paths import pify
 
 RAMP_PIECES = 12
+MAX_SHIFT = 0.3            # how far a smoothed stretch of the headland may go from it (m)
 
 
 def sharpness(mower: Mower, reverse: bool = False) -> float:
@@ -208,6 +210,19 @@ def smooth_run(start: Pose, targets: list[Segment], goal: Pose, mower: Mower,
     return RunResult(make(z, 1.0), err < 1e-3, err)
 
 
+def path_distance(start: Pose, a: list[Segment], b: list[Segment], step: float = 0.05) -> float:
+    """Largest distance from a point of one of two paths to the other path (Hausdorff
+    distance), for two paths of the rear axle that leave the same pose. Both ways: a
+    path that skips a part of the other is far from it, although each of its own points
+    is near the other path."""
+    lines = []
+    for segs in (a, b):
+        smp = Trajectory(start, [sg for sg in segs if sg.length > 0]).sample(step)
+        xy = np.c_[smp.x, smp.y]
+        lines.append(shapely.LineString(xy if len(xy) > 1 else np.r_[xy, xy]))
+    return float(shapely.hausdorff_distance(*lines))
+
+
 @dataclass
 class SmoothStats:
     runs: int                        # runs between two anchors that need ramps
@@ -232,7 +247,8 @@ def _split(run: list[Segment], anchor: float) -> list[list[Segment]]:
 
 
 def smooth(traj: Trajectory, mower: Mower, checker=None, anchor: float = 1.5,
-           words: int = 12, fine_anchor: float = 0.3) -> tuple[Trajectory, SmoothStats]:
+           words: int = 12, fine_anchor: float = 0.3,
+           max_shift: float = MAX_SHIFT) -> tuple[Trajectory, SmoothStats]:
     """Rate-limited version of a whole trajectory. Anchors: the middle of every
     straight segment at least ``anchor`` long (curvature 0 there, pose kept),
     and the two ends. For each run between two anchors, the planner tries the
@@ -243,7 +259,11 @@ def smooth(traj: Trajectory, mower: Mower, checker=None, anchor: float = 1.5,
     curved parts of a headland), also from 0.5, 1 and 1.5 m earlier on the
     incoming straight to as much later on the outgoing one, and keeps the first
     one whose smoothed version reaches the anchor and, if a collision
-    ``checker`` is given, stays on the lawn. A long run that fails is cut again
+    ``checker`` is given, stays on the lawn. For the other runs, the stretches that
+    mow along a border, the smoothed path must also stay within ``max_shift`` metres of
+    the planned one (path_distance): the adjustment only fixes the end of the run, and
+    could end on a path that leaves the grass of the stretch uncut. A long run that
+    fails is cut again
     at its straight segments at least ``fine_anchor`` long, and the parts are
     smoothed one by one. A part with no solution is kept as it was."""
     stats = SmoothStats(0, 0, 0)
@@ -254,14 +274,14 @@ def smooth(traj: Trajectory, mower: Mower, checker=None, anchor: float = 1.5,
         k_in = None if k == 0 else 0.0
         k_out = None if k == len(runs) - 1 else 0.0
         segs = _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor,
-                            stats)
+                            stats, max_shift=max_shift)
         out += segs
         pose = end_pose(pose, run)
     return Trajectory(traj.start, out), stats
 
 
 def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, stats,
-                 depth: int = 0) -> list[Segment]:
+                 depth: int = 0, max_shift: float = MAX_SHIFT) -> list[Segment]:
     from .paths import by_time, end_directions
     m = mower
     goal = end_pose(pose, run)
@@ -279,11 +299,15 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
     tail = [] if k_out is None else run[-1:]
     mid = run[len(head):len(run) - len(tail)]
     attempts = [(run, 5), (run, 20)]
-    # other words only for a turn or a transfer, never to cut short a stretch
-    # that mows along a border (many short segments); the words may start
-    # earlier on the incoming straight and end later on the outgoing one
-    if mid and (len(mid) <= 6 or not any(sg.mow for sg in mid)) \
-            and sum(sg.length for sg in mid) <= 15.0:
+    # a stretch that mows along a border (blades on, many short segments or a long
+    # path) must stay near the planned one: the grass there is cut by no other pass
+    mows = any(sg.mow for sg in mid)
+    short = sum(sg.length for sg in mid) <= 15.0
+    keep_near = mows and not (len(mid) <= 6 and short)
+    # other words only for a turn or a transfer, never to cut short such a stretch;
+    # the words may start earlier on the incoming straight and end later on the
+    # outgoing one
+    if mid and (len(mid) <= 6 or not mows) and short:
         mow = all(sg.mow for sg in mid)
         room = min([sg.length for sg in head + tail] or [0.0])
         for b in np.arange(0.0, min(room - 0.1, 2.0), 0.5):
@@ -300,6 +324,8 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
         if n_att == 1 and collided:
             continue                       # it converged but collides: finer stages
         res = smooth_run(pose, att, goal, mower, k_in, k_out, steps=steps)  # won't help
+        if res.ok and keep_near and path_distance(pose, run, res.segments) > max_shift:
+            continue                       # too far from the planned stretch
         if res.ok and (checker is None or checker.free(pose, res.segments)):
             if depth == 0:
                 stats.smoothed += 1
@@ -313,7 +339,7 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
             ko = k_out if j == len(parts) - 1 else 0.0
             before = stats.failed
             seg = _smooth_part(p, part, mower, checker, ki, ko, words, fine_anchor, stats,
-                               depth + 1)
+                               depth + 1, max_shift)
             ok = ok and stats.failed == before
             out += seg
             p = end_pose(p, part)

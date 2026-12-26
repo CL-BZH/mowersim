@@ -730,3 +730,40 @@ def test_estimated_times_add_up_to_the_time_of_the_plan(name):
         assert measured == pytest.approx(info["time_estimate"] + late, abs=1e-6)
         if name != "garden":                 # every transfer is direct
             assert late == pytest.approx(0, abs=1e-9)
+
+
+# ------------------------------------- a smoothed headland ring stays near the ring
+def test_path_distance_counts_a_piece_that_is_skipped():
+    from mowersim.kinematics import Segment
+    from mowersim.smooth import path_distance
+    start, straight = Pose(0, 0, 0), [Segment(0.0, 6.0)]
+    circle = Segment(1.0, 2 * math.pi)                      # a full turn of radius 1 m
+    detour = [Segment(0.0, 3.0), circle, Segment(0.0, 3.0)]
+    # every point of the straight path is on the other one, but not the reverse
+    assert path_distance(start, straight, detour) == pytest.approx(2, abs=1e-3)
+    assert path_distance(start, detour, straight) == pytest.approx(2, abs=1e-3)
+    assert path_distance(start, straight, [Segment(0.0, 2.0), Segment(0.0, 4.0)]) < 1e-9
+
+
+def test_smoothed_ring_round_the_tree_stays_near_the_ring():
+    from mowersim.planning.common import Checker
+    from mowersim.planning.headland import plan_headland
+    from mowersim.smooth import MAX_SHIFT, path_distance, smooth
+    lawn = example_lawns()["garden"]
+    ck = Checker(lawn, M, 0.05)
+    tree = np.array([10.5, 12.5])
+    rings = [r for r in plan_headland(lawn, M, passes=3, checker=ck).rings if r.closed]
+
+    def reach(r):
+        s = r.trajectory.sample(0.1)
+        return float(np.hypot(s.x - tree[0], s.y - tree[1]).max())
+    ring = max((r for r in rings if reach(r) < 4), key=reach)      # the second round the tree
+    # without a limit the adjustment converges to a path on the lawn, but far from the ring
+    far, _ = smooth(ring.trajectory, M, ck, max_shift=math.inf)
+    assert ck.free(far.start, far.segments)
+    assert path_distance(ring.start, ring.segments, far.segments) > 2
+    # with the limit this path is refused, and the ring is mowed as planned
+    kept, stats = smooth(ring.trajectory, M, ck)
+    assert path_distance(ring.start, ring.segments, kept.segments) <= MAX_SHIFT
+    assert stats.failed == 1 and evaluate(lawn, M, kept).cut_area == pytest.approx(
+        evaluate(lawn, M, ring.trajectory).cut_area)

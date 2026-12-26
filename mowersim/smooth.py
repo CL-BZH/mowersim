@@ -319,18 +319,19 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
             alt = by_time(p1, p2, m, before=end_directions(h2)[1],
                           after=end_directions(t2)[0])
             attempts += [(h2 + w.segments(m.min_radius, mow) + t2, 5) for _, w in alt[:words]]
-    collided = False
+    refused = False
     for n_att, (att, steps) in enumerate(attempts):
-        if n_att == 1 and collided:
-            continue                       # it converged but collides: finer stages
-        res = smooth_run(pose, att, goal, mower, k_in, k_out, steps=steps)  # won't help
-        if res.ok and keep_near and path_distance(pose, run, res.segments) > max_shift:
-            continue                       # too far from the planned stretch
-        if res.ok and (checker is None or checker.free(pose, res.segments)):
+        if n_att == 1 and refused:
+            continue                       # it converged, but to a path that collides or
+                                           # is too far: finer stages lead there too
+        res = smooth_run(pose, att, goal, mower, k_in, k_out, steps=steps)
+        near = res.ok and (not keep_near
+                           or path_distance(pose, run, res.segments) <= max_shift)
+        if near and (checker is None or checker.free(pose, res.segments)):
             if depth == 0:
                 stats.smoothed += 1
             return res.segments
-        collided = n_att == 0 and res.ok
+        refused = n_att == 0 and res.ok
     parts = _split(run, fine_anchor) if depth == 0 and len(run) > 6 else [run]
     if len(parts) > 1:
         out, p, ok = [], pose, True

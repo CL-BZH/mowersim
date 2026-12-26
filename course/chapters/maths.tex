@@ -3104,7 +3104,11 @@ set}{mcompactconnected}
 
 The definition of a lawn (Definition~\ref{def:lawn}) speaks of the inside of a
 polygon. That a closed line has an inside and an outside seems obvious; it is
-nevertheless a theorem, and a hard one for general curves.
+nevertheless a theorem, and a hard one for general curves. The book needs this
+theorem from its first definition on: Definition~\ref{def:polygon} calls polygon
+\emph{the} bounded component of the complement of a line, which supposes that
+there is one, and only one. The theorem is quoted here; what this section
+derives from it for polygons and lawns is proved.
 
 A \emph{simple closed curve} $\Gamma$ is the image of a path $Y(\tau)$,
 $\tau \in [0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0
@@ -3112,6 +3116,64 @@ $\tau \in [0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0
 the curve before its end. A simple closed polygonal line
 (Definition~\ref{def:polygon}), whose edges meet only at their shared ends, is
 one.
+
+The simplest example is a circle (Figure~\ref{fig:mjordan}~(a)), and for a
+circle we can check everything with the previous sections. Let $\Gamma$ be the
+circle of centre $Y_0$ and radius $\rho$.
+\begin{itemize}
+  \item The open disc $B(Y_0, \rho)$ is connected, because it is convex
+    (Theorem~\ref{thm:mconnected}~(iv)); the outside of the closed disc is
+    connected too (Proposition~\ref{prop:mcomponents}~(iii)).
+  \item The circle is the boundary of the open disc and of the closed disc
+    (Example~\ref{ex:mdiscboundary}), hence also of the outside, the complement
+    of the closed disc. So a connected set that does not meet the circle lies
+    entirely in the open disc or entirely outside it
+    (Proposition~\ref{prop:mmissboundary}).
+\end{itemize}
+Thus the complement of the circle has exactly two components: the open disc,
+which is bounded, and the outside, which is not; and the circle is the boundary
+of each. The theorem says the same of every simple closed curve, even when the
+drawing does not show at a glance which points are inside
+(Figure~\ref{fig:mjordan}~(b)).
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.4\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=0.61, >=Stealth, font=\footnotesize]
+    \fill[orange!20] (-3.4,-3.7) rectangle (3.4,3.7);
+    \draw[very thick, blue!70!black, fill=green!25] (0,0) circle (2.4);
+    \fill (0,0) circle (0.09) node[below] {$Y_0$};
+    \draw[->] (0,0) -- (35:2.4) node[pos=0.5, above left=-2pt] {$\rho$};
+    \node at (-1.1,1.0) {inside};
+    \node at (-2.1,3.1) {outside};
+    \node[blue!70!black] at (-42:2.95) {$\Gamma$};
+    \node at (0,-4.4) {(a) a circle};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.55\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=0.55, >=Stealth, font=\footnotesize]
+    % a corridor of width 1 rolled up; X in it, Z between two turns of it
+    \fill[orange!20] (-1.6,-0.6) rectangle (10.3,7.6);
+    \draw[very thick, blue!70!black, fill=green!25] (0,0) -- (9,0) -- (9,7)
+      -- (0,7) -- (0,2) -- (7,2) -- (7,5) -- (2,5) -- (2,4) -- (6,4) -- (6,3)
+      -- (1,3) -- (1,6) -- (8,6) -- (8,1) -- (0,1) -- cycle;
+    \draw[->, thick, densely dashed, red!70!black] (4,3.5) -- (1.5,3.5)
+      -- (1.5,5.5) -- (7.5,5.5) -- (7.5,1.5) -- (-1.3,1.5);
+    \draw[->, thick, densely dotted] (4,4.5) -- (10.2,4.5);
+    \fill (4,4.5) circle (0.09) node[left=1pt] {$X$};
+    \fill[red!70!black] (4,3.5) circle (0.09) node[right=1pt] {$Z$};
+    \node[blue!70!black] at (9.5,6.6) {$\Gamma$};
+    \node at (4.4,-1.4) {(b) a polygonal line with sixteen edges};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Two simple closed curves (blue), with their inside (green) and their
+    outside (orange). In (b), the point $Z$ is outside: the dashed path leads
+    from $Z$ far away without crossing the line. The point $X$, close to $Z$, is
+    inside: the dotted ray from $X$ crosses the line three times, an odd number
+    (crossing rule, Proposition~\ref{prop:crossing}).}
+  \label{fig:mjordan}
+\end{figure}
 
 \begin{theorem}[unbreakable]{Jordan curve theorem}{mjordan}
   Let $\Gamma$ be a simple closed curve. Then $\R^2 \setminus \Gamma$ has
@@ -3128,6 +3190,10 @@ one.
   {courant1996what} give an elementary one (see also the aside
   of Section~\ref{sec:inside}).
 \end{proof}
+
+A path that crosses or touches itself can fail both conclusions: in
+Figure~\ref{fig:notsimple}, the lines~(a) and~(b) have two bounded components in
+their complement, and the line~(c) is not the boundary of its inside.
 
 For a simple polygon $P$ (Definition~\ref{def:polygon}), the curve is the
 line $\partial P$ and the inside is $P$. The next proposition says which of the
@@ -3153,6 +3219,12 @@ boundary of a lawn.
   $\partial P$ and $\mathcal E$ (Theorem~\ref{thm:mjordan}), and $\overline P
   = P \cup \partial P$. So the points that are not in $\overline P$ are those
   of $\mathcal E$.
+
+  (iii) The closure $\overline P$ is closed
+  (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is bounded,
+  take a closed disc $\bar B(Y_0, \rho)$ that contains the line $\partial P$
+  (Figure~\ref{fig:mpolygon}); there is one, since this line is made of finitely
+  many segments. We show that $\overline P$ is in this disc too.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.46\textwidth}
@@ -3180,11 +3252,7 @@ boundary of a lawn.
   \end{minipage}
 \end{figure}
 
-  (iii) The closure $\overline P$ is closed
-  (Proposition~\ref{prop:mclosed}~(iv)). To show that $\overline P$ is bounded,
-  take a closed disc $\bar B(Y_0, \rho)$ that contains the line $\partial P$
-  (Figure~\ref{fig:mpolygon}), which is made of finitely many segments. The
-  outside of this disc is connected
+  The outside of the disc is connected
   (Proposition~\ref{prop:mcomponents}~(iii)) and does not meet $\partial P$;
   therefore, by Proposition~\ref{prop:mcomponents}~(i), the outside of the disc
   lies in one component of $\R^2 \setminus \partial P$. This component is
@@ -3197,19 +3265,12 @@ boundary of a lawn.
 A lawn is what remains of a polygon $P_0$ when the holes, which are smaller
 polygons with their edges, are removed (Definition~\ref{def:lawn}). The next
 proposition says that the boundary of the lawn is what we expect, the border and
-the edges of the holes, and that the lawn is open, so no point of this boundary
-is in the lawn.
-
-\begin{proposition}[unbreakable]{Boundary of a lawn}{mlawnboundary}
-  Let $\Omega = P_0 \setminus (\overline{P_1} \cup \dots \cup
-  \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then $\Omega$ is
-  open and
-  \[
-    \partial\Omega = \partial P_0 \cup \partial P_1 \cup \dots \cup
-    \partial P_k
-  \]
-  (Figure~\ref{fig:mlawnboundary}).
-\end{proposition}
+the edges of the holes (Figure~\ref{fig:mlawnboundary}), and that the lawn is
+open, so no point of this boundary is in the lawn. For example, the rectangle
+$(0, 4) \times (0, 3)$ with the hole $(1, 2) \times (1, 2)$ has a boundary made
+of eight segments, of total length $14 + 4 = 18$; for a raster, this total
+length bounds the error of the area (Theorem~\ref{thm:rastererror}). The proof,
+long because each case is written out, can be skipped at a first reading.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
@@ -3247,6 +3308,16 @@ is in the lawn.
   \label{fig:mlawnboundary}
   \end{minipage}
 \end{figure}
+
+\begin{proposition}[unbreakable]{Boundary of a lawn}{mlawnboundary}
+  Let $\Omega = P_0 \setminus (\overline{P_1} \cup \dots \cup
+  \overline{P_k})$ be a lawn (Definition~\ref{def:lawn}). Then $\Omega$ is
+  open and
+  \[
+    \partial\Omega = \partial P_0 \cup \partial P_1 \cup \dots \cup
+    \partial P_k .
+  \]
+\end{proposition}
 
 \begin{proof}
   For $i = 0, \dots, k$, let $\mathcal E_i$ be the outside of $P_i$. By
@@ -3374,13 +3445,10 @@ is in the lawn.
       $j$, since $Z \in B(Y, \rho_j)$. Hence $Z \in \Omega$
       (Figure~\ref{fig:mlawnstep3}).
   \end{itemize}
-  As in Step~2, it follows that $Y \in \partial\Omega$. Hence $\partial P_i
-  \subset \partial\Omega$ for every $i \ge 1$.
-
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize,
       lab/.style={fill=white, inner sep=0.8pt}]
     \fill[green!15] (0,0) rectangle (6,3.2);
     \foreach \hole in {%
@@ -3429,6 +3497,10 @@ is in the lawn.
   \end{minipage}
 \end{figure}
 
+  This holds for every $r > 0$ (Figure~\ref{fig:mlawnstep3}); therefore, by
+  Proposition~\ref{prop:mdiscs}~(i), $Y \in \partial\Omega$. Hence $\partial P_i
+  \subset \partial\Omega$ for every $i \ge 1$.
+
   \emph{Step 4: a point $Y$ on none of the lines $\partial P_0, \dots,
   \partial P_k$ is not in $\partial\Omega$.} For each $i$ from $0$ to $k$,
   the line $\partial P_i$ is closed and does not contain $Y$, so $r_i =
@@ -3450,10 +3522,8 @@ is in the lawn.
   Proposition~\ref{prop:mdiscs}~(i), $Y \notin \partial\Omega$.
 
   Now let $Y$ be a point of $\partial\Omega$. If $Y$ were on none of the lines,
-  we
-  would have $Y \notin \partial\Omega$, as just shown: a contradiction. So $Y$
-  is
-  on at least one of the lines. Hence
+  we would have $Y \notin \partial\Omega$, as just shown: a contradiction. So
+  $Y$ is on at least one of the lines. Hence
   \[
     \partial\Omega \subset \partial P_0 \cup \partial P_1 \cup \dots \cup
     \partial P_k .
@@ -3462,7 +3532,7 @@ is in the lawn.
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\footnotesize,
+  \begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize,
       lab/.style={fill=white, inner sep=0.8pt}]
     \fill[green!15] (0,0) rectangle (6,3.2);
     \foreach \hole in {%
@@ -3510,11 +3580,79 @@ is in the lawn.
   inclusion; thus the two sets are equal.
 \end{proof}
 
+The proof uses the two conditions that Definition~\ref{def:lawn} sets on the
+holes: their closures lie in $P_0$ (Steps~2 and~3) and are pairwise disjoint
+(Step~3). Without one of them, the formula fails, as the two sets of
+Figure~\ref{fig:mlawnnot} show.
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.45\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize]
+    \fill[green!15] (0,0) rectangle (5.2,2.4);
+    \fill[white] (1.6,0) rectangle (3.6,1.2);
+    \fill[pattern=north east lines, pattern color=black!30] (1.6,0) rectangle
+      (3.6,1.2);
+    \draw[thick, green!40!black] (0,0) rectangle (5.2,2.4);
+    \draw[thick, green!40!black] (1.6,0) rectangle (3.6,1.2);
+    \draw[very thick, red!75!black] (1.6,0) -- (3.6,0);
+    \draw[dashed, red!75!black] (2.6,0) circle (0.42);
+    \fill[red!75!black] (2.6,0) circle (0.05) node[below=-1pt] {$Y$};
+    \node[green!40!black] at (0.7,1.8) {$\Omega$};
+    \node[fill=white, inner sep=0.8pt] at (2.6,0.8) {$\overline{P_1}$};
+    \node[green!40!black, below] at (0.8,0) {$\partial P_0$};
+    \node at (2.6,-0.85) {(a) $\overline{P_1}$ is not in $P_0$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.45\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\footnotesize]
+    \fill[green!15] (0,0) rectangle (5.2,2.4);
+    \foreach \a in {1.1,2.6} {
+      \fill[white] (\a,0.55) rectangle (\a+1.5,1.85);
+      \fill[pattern=north east lines, pattern color=black!30] (\a,0.55)
+        rectangle (\a+1.5,1.85);
+    }
+    \draw[thick, green!40!black] (0,0) rectangle (5.2,2.4);
+    \draw[thick, green!40!black] (1.1,0.55) rectangle (4.1,1.85);
+    \draw[very thick, red!75!black] (2.6,0.55) -- (2.6,1.85);
+    \draw[dashed, red!75!black] (2.6,1.2) circle (0.42);
+    \fill[red!75!black] (2.6,1.2) circle (0.05) node[above right=-2.5pt,
+      fill=white, inner sep=0.6pt, outer sep=3.5pt] {$Y$};
+    \node[green!40!black] at (0.5,1.8) {$\Omega$};
+    \node[fill=white, inner sep=0.8pt] at (1.62,1.2) {$\overline{P_1}$};
+    \node[fill=white, inner sep=0.8pt] at (3.6,1.2) {$\overline{P_2}$};
+    \node[green!40!black, below] at (0.8,0) {$\partial P_0$};
+    \node at (2.6,-0.85) {(b) $\overline{P_1}$ and $\overline{P_2}$ are not
+      disjoint};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Two sets that are not lawns. The red edge, except its ends, is not on
+    the boundary of the green set $\Omega$: the dashed disc about $Y$ does not
+    meet $\Omega$.}
+  \label{fig:mlawnnot}
+\end{figure}
+
+In Figure~\ref{fig:mlawnnot}~(a), a rectangle that stands against the border is
+removed from $P_0$, and in~(b) two rectangles with a common edge. A point $Y$ of
+the red edge, not at one of its ends, has a disc about it that contains no point
+of $\Omega$. So $Y$ is on one of the lines $\partial P_i$, but not on the
+boundary of $\Omega$. This is why, in Chapter~\ref{ch:lawn}, the border goes
+around a building of this kind, and two flower beds of this kind make one hole.
+
 \section{Area}
 \label{sec:marea}
 
-The area of the book is the Lebesgue measure of the plane
-(Billingsley~\cite[Section~12]{billingsley1995probability}). It is defined
+The shoelace formula (Proposition~\ref{prop:shoelace}) gives the area of a
+polygon. The book also speaks of the area of a disc, or of the grass cut by all
+the passes together. What is the area of such a set? The idea is that of the
+raster: cover the set with small rectangles and add their areas. The sum is too
+large, and less so when the rectangles follow the set more closely. The
+\emph{area} of a set is the infimum (Definition~\ref{def:minf}) of these sums,
+over all the coverings by a finite or infinite sequence of rectangles with sides
+parallel to the axes; it can be infinite for an unbounded set. This is the
+Lebesgue measure of the plane
+(Billingsley~\cite[Sections~11 and~12]{billingsley1995probability}), taken
 on a family of sets that contains the open and the closed sets, and the
 sets obtained from them by complements and by countable unions and
 intersections; every set of the book is of this kind. The area has the
@@ -3522,7 +3660,8 @@ following properties, which are taken as known:
 \begin{enumerate}[label=(\alph*)]
   \item $\operatorname{area}(\mathcal A) \ge 0$, and
     $\operatorname{area}(\emptyset) = 0$;
-  \item for pairwise disjoint sets $\mathcal A_1, \mathcal A_2, \dots$,
+  \item for a finite or infinite sequence of pairwise disjoint sets
+    $\mathcal A_1, \mathcal A_2, \dots$, we have
     $\operatorname{area}(\bigcup_j \mathcal A_j) = \sum_j
     \operatorname{area}(\mathcal A_j)$;
   \item translations and rotations do not change the area
@@ -3541,7 +3680,9 @@ Proposition~\ref{prop:shoelace} uses for polygons
 
 The chapters compare areas more often than they compute them: the grass cut with
 the lawn, the lawn with the cells of the raster. Together with~(b), three rules
-are enough.
+are enough: a part is not larger than the whole; a union is not larger than the
+sum of its parts, since what two parts share counts once in the union and twice
+in the sum; edges count for nothing.
 
 \begin{proposition}[unbreakable]{Monotone and subadditive}{marea}
   \begin{enumerate}[label=(\roman*)]
@@ -3604,6 +3745,82 @@ are enough.
   is $0$.
 \end{proof}
 
+For example, the squares $[0, 1] \times [0, 1]$ and $[\frac12, \frac32] \times
+[0, 1]$ have the union $[0, \frac32] \times [0, 1]$, of area $\frac32$, less
+than the sum $1 + 1 = 2$. By~(iii), a lawn $\Omega$ and its closure
+$\overline\Omega$ have the same area. But~(b) is about sequences of sets: a
+square is the union of its points, each of area $0$, and its area is not $0$;
+the points of a square cannot be listed in a sequence.
+
+\begin{example}{The area of a disc between two sums of squares}{mdiscarea}
+  Let $\bar B$ be the closed disc of radius $1$, and cut the plane into squares
+  of side $h$ with sides parallel to the axes, one of them with a corner at the
+  centre of the disc (Figure~\ref{fig:mdiscarea}). Let $n_-$ be the number of
+  squares that lie in $\bar B$, and $n_+$ the number of squares that have a
+  point in common with the open disc.
+
+  \smallskip
+  Two squares have at most an edge in common, so, by~(b) and~(iii), a union of
+  $n$ squares has the area $nh^2$. The $n_-$ squares lie in $\bar B$. The $n_+$
+  squares cover the open disc, whose area is that of $\bar B$ since a circle has
+  the area $0$. Therefore, by~(i),
+  \[
+    n_-\,h^2 \le \operatorname{area}(\bar B) \le n_+\,h^2 .
+  \]
+  Counting the squares gives:
+  \begin{center}
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    $h$ & $n_-$ & $n_+$ & $n_-\,h^2$ & $n_+\,h^2$ \\
+    \midrule
+    $0.5$ & $4$ & $16$ & $1$ & $4$ \\
+    $0.25$ & $32$ & $60$ & $2$ & $3.75$ \\
+    $0.1$ & $276$ & $344$ & $2.76$ & $3.44$ \\
+    $0.01$ & $31\,016$ & $31\,796$ & $3.1016$ & $3.1796$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.6\textwidth}
+  \begin{tikzpicture}[scale=1.9, font=\footnotesize]
+    \begin{scope}
+      \fill[orange!30] (-1,-1) rectangle (1,1);
+      \fill[green!40] (-0.5,-0.5) rectangle (0.5,0.5);
+      \draw[black!45, step=0.5] (-1,-1) grid (1,1);
+      \draw[thick, blue!70!black] (0,0) circle (1);
+      \node at (0,-1.25) {(a) $h = 0.5$};
+    \end{scope}
+    \begin{scope}[xshift=2.5cm]
+      % per quarter: a square (i, j) lies in the disc if (i+1)^2 + (j+1)^2 <= 16
+      \foreach \sx in {1,-1} \foreach \sy in {1,-1} {
+        \fill[orange!30] (0,0) -- (\sx,0) -- (\sx,\sy*0.75) --
+          (\sx*0.75,\sy*0.75) -- (\sx*0.75,\sy) -- (0,\sy) -- cycle;
+        \fill[green!40] (0,0) -- (\sx*0.75,0) -- (\sx*0.75,\sy*0.5) --
+          (\sx*0.5,\sy*0.5) -- (\sx*0.5,\sy*0.75) -- (0,\sy*0.75) -- cycle;
+      }
+      \draw[black!45, step=0.25] (-1,-1) grid (1,1);
+      \draw[thick, blue!70!black] (0,0) circle (1);
+      \node at (0,-1.25) {(b) $h = 0.25$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\textwidth}
+  \caption{Example~\ref{ex:mdiscarea}. The squares that lie in the closed disc
+    are green; the other squares that have a point in common with the open disc
+    are orange. (a) $n_- = 4$ and $n_+ = 4 + 12 = 16$. (b) $n_- = 32$ and $n_+ =
+    32 + 28 = 60$: the four white squares at the corners do not meet the disc.}
+  \label{fig:mdiscarea}
+  \end{minipage}
+\end{figure}
+
+The two sums close in on the area, $\pi$. They differ by the orange squares of
+Figure~\ref{fig:mdiscarea}, along the circle: when $h$ decreases, their number
+grows like $1/h$, but the area of each is $h^2$. The raster measures a lawn for
+the same reason (Theorem~\ref{thm:rastererror}): only the cells along the
+boundary are in doubt.
+
 \section{Derivatives}
 \label{sec:mcalculus}
 
@@ -3623,9 +3840,27 @@ where the partial derivatives are taken at $(x(t), y(t))$
 variables or more with continuous partial derivatives is also continuous
 (\cite[Chapter~5, Theorems~6 and~8]{pugh2015real}).
 
+For example, a mower is at the point $(3, 4)$, in metres, at a distance of
+\SI{5}{\metre} from a tree at $(0, 0)$, and drives at \SI{1}{\metre\per\second}
+in the direction of the $\ax x$ axis: $dx/dt = 1$ and $dy/dt = 0$. How fast does
+its distance $\rho$ to the tree grow? Let $f(x, y) = x^2 + y^2$, so that $\rho^2
+= f(x(t), y(t))$. The two chain rules give
+\[
+  2\rho\,\frac{d\rho}{dt} = \frac{d}{dt} f\bigl(x(t), y(t)\bigr) =
+    2x\,\frac{dx}{dt} + 2y\,\frac{dy}{dt} = 6 \times 1 + 8 \times 0 = 6 ,
+  \qquad
+  \frac{d\rho}{dt} = \frac{6}{2 \times 5} = 0.6 :
+\]
+the distance grows by \SI{0.6}{\metre\per\second}.
+
 We also have to go back from the derivative to the function: if a quantity has
 the derivative $0$, does it stay constant? The mean value theorem
-(Theorem~\ref{thm:mmeanvalue}) says so.
+(Theorem~\ref{thm:mmeanvalue}) says so. In terms of speed, the theorem is
+familiar: a mower that drives \SI{36}{\metre} in \SI{30}{\second} has the mean
+speed \SI{1.2}{\metre\per\second}, and at some moment its speed is exactly
+\SI{1.2}{\metre\per\second}. For the function $f(u) = u^2$ on $[1, 3]$, the mean
+slope is $(9 - 1)/(3 - 1) = 4$, and $f'(\vartheta) = 2\vartheta$ is equal to $4$
+at $\vartheta = 2$.
 
 \begin{theorem}[unbreakable]{Mean value theorem}{mmeanvalue}
   If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is
@@ -3718,8 +3953,15 @@ the derivative $0$, does it stay constant? The mean value theorem
   $f$ is increasing.
 \end{proof}
 
+The hypotheses count. The function $f(u) = |u|$ on $[-1, 1]$ has $f(1) - f(-1) =
+0$, and no point where the derivative is $0$: it has no derivative at $0$, and
+$f'(u) = \pm 1$ elsewhere. And a function with the value $0$ on $(0, 1)$ and $1$
+on $(2, 3)$ has the derivative $0$ everywhere on $(0, 1) \cup (2, 3)$ without
+being constant: this set is not an interval.
+
 Proposition~\ref{prop:feedback} also needs the functions whose second
-derivative is $0$.
+derivative is $0$. Their slope does not change, so their graph should be a
+straight line.
 
 \begin{proposition}[unbreakable]{Zero second derivative}{mzerosecond}
   If $f'' = 0$ on an interval that contains $0$, then $f(s) = f(0) +
@@ -3926,7 +4168,103 @@ $\tau_\star$ is called \emph{implicit}: the equation $\Psi = 0$ determines this
 function without showing it, while a formula, such as $\tau = \sqrt{1 - x^2}$,
 gives a function \emph{explicitly}. The theorem is \emph{local}: there may be
 other solutions outside
-$\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
+$\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle. Before the proof, which can
+be skipped at a first reading, here is the question of the mower on the simplest
+curved path that is not a circle.
+
+\begin{example}{The closest point of a parabola}{mparabola}
+  The path is the parabola of the points $(\tau, \frac12\tau^2)$, and a mower is
+  at the point $P = (x, y)$, in metres. Which point of the path is closest to
+  $P$?
+
+  \smallskip
+  \emph{The equation.} Half the squared distance from $P$ to the point $(\tau,
+  \frac12\tau^2)$ is $\frac12\bigl[(x - \tau)^2 + (y - \frac12\tau^2)^2\bigr]$.
+  Where it is the smallest, its derivative in $\tau$ is $0$: $\Psi(P, \tau) =
+  0$, with
+  \[
+    \Psi(P, \tau) = -(x - \tau) - \tau\bigl(y - \tfrac12\tau^2\bigr)
+      = \tfrac12\tau^3 + (1 - y)\,\tau - x .
+  \]
+
+  \emph{One position.} For $P_0 = (1.5, 0)$, the number $\tau_0 = 1$ is a
+  solution: $\Psi(P_0, 1) = \frac12 + 1 - 1.5 = 0$. The derivative
+  $\partial\Psi/\partial\tau = \frac32\tau^2 + 1 - y = \frac32\tau^2 + 1$ is
+  positive, so $\Psi(P_0, \tau)$ increases with $\tau$: negative before $\tau_0
+  = 1$, positive after. Hence the distance decreases up to $\tau_0$, then
+  increases, and the closest point is $(1, 0.5)$ (Figure~\ref{fig:mparabola}).
+
+  \smallskip
+  \emph{What the theorem says.} At $(P_0, \tau_0)$, $\partial\Psi/\partial x =
+  -1$, $\partial\Psi/\partial y = -\tau_0 = -1$ and $\partial\Psi/\partial\tau =
+  2.5$, which is not $0$. Therefore, by Theorem~\ref{thm:mimplicit}, the
+  solution near $\tau_0$ is a function $\tau_\star(P)$, and at $P_0$
+  \[
+    \frac{\partial\tau_\star}{\partial x} = -\frac{-1}{2.5} = 0.4 , \qquad
+    \frac{\partial\tau_\star}{\partial y} = -\frac{-1}{2.5} = 0.4 .
+  \]
+  If the mower moves by \SI{0.1}{\metre} to the right, the number $\tau$ of the
+  closest point increases by about $0.4 \times 0.1 = 0.04$.
+
+  \smallskip
+  \emph{Check.} For $P = (1.6, 0)$, the equation is $\frac12\tau^3 + \tau - 1.6
+  = 0$. The left-hand side is $-0.024$ at $\tau = 1.03$ and $0.002$ at $\tau =
+  1.04$, so the solution is between these two numbers; closer values give $\tau
+  = 1.0391$. The increase is $0.0391$, close to $0.04$.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.46\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=2.6, >=Stealth, font=\footnotesize]
+    \draw[->] (-0.35,0) -- (2.05,0) node[below] {$x$};
+    \draw[->] (0,-0.25) -- (0,1.55) node[left] {$y$};
+    \draw[very thick, blue!70!black, domain=-0.35:1.7, samples=50]
+      plot (\x, {0.5*\x*\x});
+    \node[blue!70!black, left] at (1.6,1.35) {path};
+    \draw[thick, green!40!black] (0.62,0.12) -- (1.42,0.92);
+    \draw[thick] (1.5,0) -- (1,0.5);
+    \draw[thin] (1.06,0.44) -- (1.12,0.5) -- (1.06,0.56);
+    \fill (1.5,0) circle (0.022);
+    \node[below] at (1.5,0) {$P_0$};
+    \fill (1,0.5) circle (0.022);
+    \node[left=1pt] at (0.9,0.62) {$(1, 0.5)$};
+    \draw[densely dashed, gray] (0.92,-0.19) rectangle (1.72,0.61);
+    \node at (0.85,-0.5) {(a)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=7.6, >=Stealth, font=\footnotesize]
+    \draw[densely dashed, gray] (0.92,-0.19) rectangle (1.72,0.61);
+    \draw (0.92,0) -- (1.72,0);
+    \draw[very thick, blue!70!black, domain=0.92:1.1045, samples=20]
+      plot (\x, {0.5*\x*\x});
+    \draw[thick] (1.5,0) -- (1,0.5);
+    \draw[thick, red!70!black] (1.6,0) -- (1.03907,0.53983);
+    \draw[densely dotted] (1,0.5) -- (1,-0.12)
+      (1.03907,0.53983) -- (1.03907,-0.12);
+    \fill (1,0.5) circle (0.008) (1.5,0) circle (0.008);
+    \fill[red!70!black] (1.03907,0.53983) circle (0.008) (1.6,0) circle
+      (0.008);
+    \node[below] at (1.5,0) {$P_0$};
+    \node[below, red!70!black] at (1.6,0) {$P$};
+    \draw (1.5,-0.09) -- (1.5,-0.13) (1.6,-0.09) -- (1.6,-0.13);
+    \draw[thick] (1.5,-0.11) -- (1.6,-0.11) node[right=1pt] {$0.1$};
+    \draw[thick] (1,-0.11) -- (1.03907,-0.11) node[right=1pt] {$0.039$};
+    \node at (1.32,-0.26) {(b)};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Example~\ref{ex:mparabola}. (a) The path (blue) and the closest point
+    $(1, 0.5)$ to $P_0 = (1.5, 0)$: the segment that joins them is perpendicular
+    to the tangent (green). (b) The dashed box of~(a), larger. When $P_0$ moves
+    by $0.1$ to $P$ (red), the abscissa $\tau$ of the closest point increases by
+    $0.039$.}
+  \label{fig:mparabola}
+\end{figure}
+
+The move of the closest point in Figure~\ref{fig:mparabola}~(b) was predicted
+without a formula for $\tau_\star$: this is what the theorem is for.
 
 \begin{proof}
   See also Pugh~\cite[Chapter~5, Theorem~22]{pugh2015real}. We may suppose that
@@ -4017,18 +4355,21 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
 
   \emph{Step 4: $\tau_\star$ is continuous.} Let $P_1 \in \mathcal U$ and
   $\tau_1 = \tau_\star(P_1)$. Let $\varepsilon > 0$ be small enough for $\tau_1
-  - \varepsilon$ and $\tau_1 + \varepsilon$ to be in $\mathcal J$. As in
-  Step~2, $\Psi(P_1, \tau_1 - \varepsilon) < 0 < \Psi(P_1, \tau_1 +
-  \varepsilon)$, and these two signs remain the same when $P_1$ is replaced by a
-  point $P$ of $\mathcal U$ close enough to $P_1$. For such a $P$, as in Step~3,
-  the solution is between $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$:
+  - \varepsilon$ and $\tau_1 + \varepsilon$ to be in $\mathcal J$. The function
+  $\tau \mapsto \Psi(P_1, \tau)$ is increasing and is $0$ at $\tau_1$, so
+  $\Psi(P_1, \tau_1 - \varepsilon) < 0 < \Psi(P_1, \tau_1 + \varepsilon)$; since
+  $\Psi$ is continuous, these two signs remain the same when $P_1$ is replaced
+  by a point $P$ of $\mathcal U$ close enough to $P_1$. For such a $P$, by the
+  intermediate value theorem, $\Psi(P, \tau) = 0$ for some $\tau$ between
+  $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$. This $\tau$ is
+  $\tau_\star(P)$, the only solution in $\mathcal J$; hence
   $|\tau_\star(P) - \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is
   continuous at $P_1$ (Figure~\ref{fig:msteps45}~(a)).
 
 \begin{figure}[H]
   \begin{minipage}[b]{0.49\textwidth}
   \raggedright
-  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\footnotesize]
     % curve tau = 1.5 - 0.35 (x - 2) - 0.06 (x - 2)^2, P_1 = 2, tau_1 = 1.5
     % eps = 0.55; P within 0.9 of P_1 : curve between 1.136 and 1.766
     \draw[dashed] (0.3,0) rectangle (3.9,3.0);
@@ -4053,7 +4394,7 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
   \end{minipage}\hfill
   \begin{minipage}[b]{0.47\textwidth}
   \raggedleft
-  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[scale=0.95, >=Stealth, font=\footnotesize]
     % curve through (0.8,0.6) and (3.4,2.2)
     \draw[very thick, red!70!black, domain=0.3:3.95, samples=40]
       plot (\x, {0.6 + 0.6154*(\x-0.8) - 0.12*(\x-0.8)*(\x-3.4)});
@@ -4118,10 +4459,10 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
   $\tau + k$ and $\tau_h$ tend to $\tau$. Since the partial derivatives of
   $\Psi$ are continuous, the right-hand side tends to
   $-(\partial\Psi/\partial x)/(\partial\Psi/\partial\tau)$ at $(P, \tau)$, which
-  is the formula of~(ii). The derivative in $y$ is obtained in the same way.
-  Both
-  are continuous functions of $P$, since $\tau_\star$ and the partial
-  derivatives of $\Psi$ are continuous.
+  is the formula of~(ii). For the derivative in $y$, take $P_h = (x, y + h)$
+  instead, so that $x$ is fixed and $y$ changes in the first bracket. Both
+  derivatives are continuous functions of $P$, since $\tau_\star$ and the
+  partial derivatives of $\Psi$ are continuous.
 \end{proof}
 
 \emph{For the mower} (to read with Chapter~\ref{ch:following})\emph{.} The
@@ -4231,8 +4572,6 @@ path is as close to $P_0$ as $Q(\tau_0)$ is. This happens halfway between two
 parallel passes (Figure~\ref{fig:mjump}): each pass is straight, so
 $\kappa_{\mathrm{ref}} = 0$ and $\partial\Psi/\partial\tau = 1$, and yet the
 closest point jumps from one pass to the other when $P$ crosses the middle line.
-The next proposition says that the closest point does not jump when $P_0$ has
-only one closest point.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.4\textwidth}
@@ -4256,6 +4595,10 @@ only one closest point.
   \label{fig:mjump}
   \end{minipage}
 \end{figure}
+
+A point $P_0$ of the middle line of Figure~\ref{fig:mjump} has two closest
+points. The next proposition says that the closest point does not jump when
+$P_0$ has only one.
 
 \begin{proposition}[unbreakable]{When the closest point does not
 jump}{mclosestpoint}
@@ -4320,8 +4663,153 @@ jump}{mclosestpoint}
 \label{sec:mnormal}
 
 The mower does not follow the planned path exactly, and its lateral errors
-differ from one moment to the next. Chapter~\ref{ch:following} describes them
-as random numbers, with the usual bell-shaped law.
+differ from one moment to the next. How often do the errors of two neighbouring
+passes leave a gap between them? Chapter~\ref{ch:following} answers by
+describing the errors as random numbers. This section supposes no knowledge of
+probability. We first say what the words mean when only finitely many cases are
+possible, then pass to errors that take any value, with the usual bell-shaped
+law.
+
+\begin{definition}[unbreakable]{Random numbers with finitely many
+outcomes}{mrandom}
+  Let $\mathfrak S = \{\varsigma_1, \dots, \varsigma_m\}$ be a finite set,
+  whose elements are called \emph{outcomes}. Each outcome $\varsigma_j$ has a
+  \emph{probability} $p_j \ge 0$, and $p_1 + \dots + p_m = 1$. The probability
+  $\Pr$ of an \emph{event}, that is, of a set of outcomes, is the sum of the
+  probabilities of its outcomes.
+  \begin{itemize}
+    \item A \emph{random number} $\xi$ is a number $\xi(\varsigma)$ that depends
+      on the outcome $\varsigma$. Its \emph{mean} is $\mathbb E\,\xi = \sum_j
+      p_j\,\xi(\varsigma_j)$.
+    \item The \emph{variance} of $\xi$ is $\mathbb E\,(\xi - \mathbb E\,\xi)^2$,
+      the mean of the squared distance to the mean, and the \emph{standard
+      deviation} is the square root of the variance.
+    \item Two random numbers $\xi_1$ and $\xi_2$ are \emph{independent} if, for
+      all numbers $x$ and $y$,
+      \[
+        \Pr(\xi_1 = x \text{ and } \xi_2 = y) = \Pr(\xi_1 = x)\,\Pr(\xi_2 = y) .
+      \]
+  \end{itemize}
+\end{definition}
+
+(The usual letters are $\omega$ and $\Omega$ for $\varsigma$ and $\mathfrak S$,
+but they denote here the turning rate and the lawn.) An outcome is one way
+things can go, for instance one run of the mower; its probability is the
+fraction of the runs, in a long series, that go this way. The standard deviation
+says how far from its mean a random number usually is, in the same unit as this
+number. Two numbers are independent when knowing one does not change the
+probabilities of the other.
+
+\begin{example}{Two passes with three possible errors}{mtwopasses}
+  The lateral errors $\xi_1$ and $\xi_2$ of two neighbouring passes, in
+  centimetres and counted positive to the same side, are independent, and each
+  is $-1$, $0$ or $1$ with the probabilities $\frac14$, $\frac12$, $\frac14$. An
+  outcome is a pair of errors: there are nine, and the probability of a pair is
+  a product, the area of a rectangle in Figure~\ref{fig:mtwopasses}~(a).
+
+  \smallskip
+  \emph{One error.} Its mean is $\frac14 \times (-1) + \frac12 \times 0 +
+  \frac14 \times 1 = 0$. Its variance is $\frac14 \times (-1)^2 + \frac12 \times
+  0^2 + \frac14 \times 1^2 = \frac12$, and its standard deviation
+  $\sqrt{1/2} \approx \SI{0.71}{\centi\metre}$.
+
+  \smallskip
+  \emph{The difference $D = \xi_2 - \xi_1$.} A gap opens when the passes move
+  apart by more than their overlap, that is, when $D$ is larger than the
+  overlap. Adding the probabilities of the pairs with the same difference, for
+  instance $\Pr(D = 1) = \frac14 \times \frac12 + \frac12 \times \frac14 =
+  \frac4{16}$, gives:
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    value of $D$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+    \midrule
+    probability & $\frac1{16}$ & $\frac4{16}$ & $\frac6{16}$ & $\frac4{16}$ &
+      $\frac1{16}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  With an overlap of \SI{1}{\centi\metre}, there is a gap when $D = 2$: with the
+  probability $\frac1{16} \approx \SI{6}{\percent}$, although no single error is
+  larger than the overlap.
+
+  \smallskip
+  \emph{The variances add up.} The mean of $D$ is $0$, and its variance is
+  $\frac1{16} \times 4 + \frac4{16} \times 1 + \frac6{16} \times 0 + \frac4{16}
+  \times 1 + \frac1{16} \times 4 = 1$, the sum $\frac12 + \frac12$ of the
+  variances of the two errors. The reason is that
+  \begin{align*}
+    \mathbb E\,(\xi_2 - \xi_1)^2 &= \mathbb E\,\xi_2^2 + \mathbb E\,\xi_1^2 -
+      2\,\mathbb E\,(\xi_1\xi_2) , \\
+    \mathbb E\,(\xi_1\xi_2) &= \sum_{x, y} x\,y\,\Pr(\xi_1 = x)\,\Pr(\xi_2 = y)
+      = \mathbb E\,\xi_1\;\mathbb E\,\xi_2 = 0 ,
+  \end{align*}
+  where the product of the probabilities comes from the independence. So the
+  standard deviation of $D$ is $\sqrt2$ times that of one error, not twice.
+
+  \smallskip
+  \emph{Without independence,} the result is different. If the two passes always
+  have the same error, $D = 0$, and there is never a gap. If the errors are
+  always opposite, $\xi_1 = -\xi_2$, then $D = 2\xi_2$ is $2$ with the
+  probability $\frac14$: four times as often.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.46\textwidth}
+  \raggedright
+  \begin{tikzpicture}[scale=5.2, font=\footnotesize]
+    % columns: xi_1 = -1, 0, 1; rows: xi_2 = -1, 0, 1; side = probability
+    \fill[green!15] (0,0) rectangle (1,1);
+    \fill[red!45] (0,0.75) rectangle (0.25,1);
+    \draw (0,0) rectangle (1,1);
+    \draw (0.25,0) -- (0.25,1) (0.75,0) -- (0.75,1)
+      (0,0.25) -- (1,0.25) (0,0.75) -- (1,0.75);
+    \foreach \x/\y/\d/\p in {0.125/0.125/0/1, 0.5/0.125/-1/2, 0.875/0.125/-2/1,
+        0.125/0.5/1/2, 0.5/0.5/0/4, 0.875/0.5/-1/2,
+        0.125/0.875/2/1, 0.5/0.875/1/2, 0.875/0.875/0/1}
+      \node[align=center] at (\x,\y) {$D = \d$\\$\p/16$};
+    \foreach \t/\v in {0.125/-1, 0.5/0, 0.875/1} {
+      \node[below] at (\t,0) {$\v$};
+      \node[left] at (0,\t) {$\v$};
+    }
+    \node[below] at (0.5,-0.075) {value of $\xi_1$};
+    \node[rotate=90] at (-0.15,0.5) {value of $\xi_2$};
+    \node at (0.5,-0.23) {(a)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.46\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[x=1.1cm, y=0.7cm, font=\footnotesize]
+    \foreach \x/\n in {-2/1, -1/4, 0/6, 1/4} {
+      \draw[fill=green!15] (\x-0.5,0) rectangle (\x+0.5,\n);
+      \node[above] at (\x,\n) {$\n/16$};
+    }
+    \draw[fill=red!45] (1.5,0) rectangle (2.5,1);
+    \node[above] at (2,1) {$1/16$};
+    \draw (-2.8,0) -- (2.8,0);
+    \foreach \x in {-2,-1,0,1,2} \node[below] at (\x,0) {$\x$};
+    \node[below] at (0,-0.65) {value of $D = \xi_2 - \xi_1$};
+    \node at (0,-1.7) {(b)};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Example~\ref{ex:mtwopasses}. (a) A square of side $1$, cut into nine
+    rectangles, one for each pair of errors. The width of a rectangle is the
+    probability of the value of $\xi_1$ and its height that of $\xi_2$; so the
+    area is the probability of the pair. (b) The probabilities of the five
+    values of $D$. Red: a gap, for an overlap of \SI{1}{\centi\metre}.}
+  \label{fig:mtwopasses}
+\end{figure}
+
+A real error can be any number, not only $-1$, $0$ or $1$. A single value then
+has the probability $0$, and an area under a curve gives the probability of an
+interval: $\Pr(a < \xi \le b) = \int_a^b q(u)\,du$, where the function $q \ge
+0$, the \emph{density} of $\xi$, has the integral $1$ over $\R$. The sums of
+Definition~\ref{def:mrandom} become integrals: the mean is $\bar\xi =
+\int_{-\infty}^{\infty} u\,q(u)\,du$ and the variance $\int_{-\infty}^{\infty}
+(u - \bar\xi)^2\,q(u)\,du$. And $\xi_1$, $\xi_2$ are independent if $\Pr(\xi_1
+\le x \text{ and } \xi_2 \le y) = \Pr(\xi_1 \le x)\,\Pr(\xi_2 \le y)$ for all
+$x$ and $y$. The density used for the errors has the shape that the bars of
+Figure~\ref{fig:mtwopasses}~(b) begin to show, a bell.
 
 \begin{definition}[unbreakable]{Normal distribution}{mnormal}
   A random number $\xi$ has the \emph{normal distribution}
@@ -4331,7 +4819,7 @@ as random numbers, with the usual bell-shaped law.
     \Pr(\xi \le x) = \int_{-\infty}^{x} \frac{1}{\sigma\sqrt{2\pi}}\,
     e^{-(u - \bar\xi)^2/(2\sigma^2)}\,du \qquad\text{for every } x \in \R .
   \]
-  The function of $u$ under the integral is the \emph{density} of $\xi$.
+  So the function of $u$ under the integral is the density of $\xi$.
   The \emph{standard} normal distribution is $\mathcal N(0, 1)$, and its
   distribution function is $\Phi_{\mathcal N}(z) = \int_{-\infty}^z
   e^{-u^2/2}/\sqrt{2\pi}\,du$.
@@ -4340,11 +4828,77 @@ as random numbers, with the usual bell-shaped law.
 The integral of the density over $\R$ is $1$, so $\Pr(\xi \le x)$ tends to $1$
 when $x$ tends to $\infty$, as it must, and $\xi$ has indeed the mean $\bar\xi$
 and the standard deviation $\sigma$
-(Billingsley~\cite[Examples~18.3 and~21.1]{billingsley1995probability}).
+(Billingsley~\cite[Examples~18.3 and~21.1]{billingsley1995probability}). The
+integral $\Phi_{\mathcal N}$ has no formula in terms of the usual functions; its
+values are computed numerically:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+  \toprule
+  $z$ & $0$ & $-1$ & $-2$ & $-2.33$ & $-3$ \\
+  \midrule
+  $\Phi_{\mathcal N}(z)$ & $0.5$ & $0.1587$ & $0.0228$ & $0.0099$ & $0.0013$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Whatever $\bar\xi$ and $\sigma$ are, a normal number is at a distance of at most
+$\sigma$ from its mean with the probability \SI{68.3}{\percent}, at most
+$2\sigma$ with \SI{95.4}{\percent} and at most $3\sigma$ with
+\SI{99.7}{\percent} (Figure~\ref{fig:mtwosigmas}).\par\nopagebreak
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.56\textwidth}
+  \begin{tikzpicture}[x=0.64cm, y=6.2cm, >=Stealth, font=\footnotesize]
+    \fill[orange!35] (-2,0) -- plot[domain=-2:2, samples=50]
+      (\x, {exp(-\x*\x/8)/(2*sqrt(2*pi))}) -- (2,0) -- cycle;
+    \fill[blue!30, opacity=0.6] (-1,0) -- plot[domain=-1:1, samples=50]
+      (\x, {exp(-\x*\x/2)/sqrt(2*pi)}) -- (1,0) -- cycle;
+    \draw[thick, orange!80!black, domain=-6:6, samples=80]
+      plot (\x, {exp(-\x*\x/8)/(2*sqrt(2*pi))});
+    \draw[thick, blue!70!black, domain=-4:4, samples=80]
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+    \draw[->] (-6.2,0) -- (6.5,0) node[below] {$u$};
+    \foreach \x in {-6,-4,-2,-1,0,1,2,4,6}
+      \draw (\x,0.008) -- (\x,-0.008) node[below] {$\x$};
+    \node[blue!70!black, right] at (0.9,0.3) {$\sigma = 1$};
+    \node[orange!80!black, right] at (2.5,0.11) {$\sigma = 2$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\textwidth}
+  \caption{The densities of $\mathcal N(0, 1)$ (blue) and of $\mathcal N(0,
+    2^2)$ (orange). Each area under a curve between $-\sigma$ and $\sigma$
+    (coloured) is $0.683$: a larger $\sigma$ spreads the same probabilities over
+    longer distances.}
+  \label{fig:mtwosigmas}
+  \end{minipage}
+\end{figure}
+
+\begin{aside}{What is assumed about an error}
+  To call an error normal, with the mean $0$, is a model, not a fact.
+  \begin{itemize}
+    \item \emph{The mean is $0$:} the errors have no preferred side. A receiver
+      mounted \SI{3}{\centi\metre} off its place on the mower repeats the same
+      error at each measurement; this error is to be measured and corrected.
+    \item \emph{The standard deviation is known,} and does not change along the
+      pass.
+    \item \emph{Errors said independent are so.} The errors of a real receiver
+      can change slowly, and then two measurements close in time have nearly the
+      same error.
+    \item \emph{No error is impossible.} The model gives a probability to every
+      size, tiny for the large ones; so it promises no largest error.
+  \end{itemize}
+  Chapter~\ref{ch:following} says what it assumes, and compares the model with
+  the simulated runs.
+\end{aside}
 
 For the gaps between two passes (Proposition~\ref{prop:gaps}), we need the law
 of the difference of two errors, and the probability that this difference
-exceeds the overlap.
+exceeds the overlap. In the next proposition, (i) measures an error in units of
+its standard deviation, so that one table serves for all; (ii) reads the
+probability of a large value in this table; (iii) finds the $z$ of a given
+probability; and (iv) says that the sum or the difference of two independent
+normal errors is normal, with the variances added as in
+Example~\ref{ex:mtwopasses}. The proof of~(iv) is a computation that can be
+skipped at a first reading.
 
 \begin{proposition}[unbreakable]{Normal distributions}{mnormal}
   \begin{enumerate}[label=(\roman*)]
@@ -4379,9 +4933,9 @@ exceeds the overlap.
   \[
     \int_z^{\infty} \frac{e^{-u^2/2}}{\sqrt{2\pi}}\,du
     = \int_{-\infty}^{-z} \frac{e^{-w^2/2}}{\sqrt{2\pi}}\,dw
-    = \Phi_{\mathcal N}(-z)
+    = \Phi_{\mathcal N}(-z) .
   \]
-  (Figure~\ref{fig:mnormal}).
+  Figure~\ref{fig:mnormal} shows these two equal areas.\par\nopagebreak
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -4488,13 +5042,28 @@ exceeds the overlap.
   and the variance $s_+^2 = a_1^2\sigma_1^2 + a_2^2\sigma_2^2$.
 \end{proof}
 
+\begin{example}[unbreakable]{Two passes with normal errors}{mtwonormal}
+  Let the errors $\xi_1$ and $\xi_2$ of two neighbouring passes, counted
+  positive to the same side, be independent and $\mathcal N(0, 1)$, in
+  centimetres, and let the overlap be \SI{2}{\centi\metre}. By~(iv) with $a_1 =
+  -1$ and $a_2 = 1$, the difference $D = \xi_2 - \xi_1$ is $\mathcal N(0, 2)$;
+  so, by~(i), $D/\sqrt2$ is $\mathcal N(0, 1)$, and by~(ii)
+  \[
+    \Pr(D > 2) = \Pr\Bigl(\frac{D}{\sqrt2} > \frac{2}{\sqrt2}\Bigr) =
+      \Phi_{\mathcal N}(-\sqrt2) = \Phi_{\mathcal N}(-1.414) = 0.079 .
+  \]
+  There is a gap with the probability \SI{7.9}{\percent}. Which overlap brings
+  this probability down to \SI{1}{\percent}? By~(iii), there is exactly one $z$
+  with $\Phi_{\mathcal N}(-z) = 0.01$, and the table gives $z \approx 2.33$; so
+  the overlap has to be $2.33 \times \sqrt2 \approx \SI{3.3}{\centi\metre}$.
+  Proposition~\ref{prop:gaps} does this computation in general.
+\end{example}
+
 \paragraph{Mean length of the gaps.} We know the probability of a gap at one
 point, and we want the mean of the total length of the gaps. The
-errors are different each time the mower drives the passes. We call one such run
-an \emph{outcome}, written $\varsigma$, and $\mathfrak S$ is the set of all the
-outcomes. (The usual letters are $\omega$ and $\Omega$, which denote here the
-turning rate and the lawn.) A random number is a number that depends on
-$\varsigma$, and its mean over all the outcomes is written $\mathbb E$.
+errors are different each time the mower drives the passes. Here an outcome
+$\varsigma$ is one such run, and $\mathfrak S$ is the set of all the runs. This
+set can be infinite; the mean $\mathbb E$ over the runs is then an integral.
 
 At the distance $s$ along the passes, let
 \[
@@ -4603,7 +5172,9 @@ integral gives the area under $p$.
 
 (\emph{Measurable} is a technical condition, without which the two means and the
 integrals may not be defined. The book takes this condition as satisfied by the
-errors of the mower.)
+errors of the mower.) The proposition supposes nothing on the link between the
+gaps at two points of the passes: the mean length is the same for a few long
+gaps as for many short ones, if $p(s)$ is the same.
 
 \section{Least squares}
 \label{sec:mleastsquares}
@@ -4614,8 +5185,114 @@ time needed to mow a cell by a weighted sum of a few numbers that describe the
 cell (the \emph{features}, such as the number of passes), and chooses the
 weights that fit a list of examples best. ``Best''
 means that the sum of the squared errors is the smallest, with a small penalty
-on large weights. The next proposition turns this minimisation into a system of
-linear equations.
+on large weights. We start with one feature, three examples and no penalty.
+
+\begin{example}{A line through three points}{mlinefit}
+  Three cells with $1$, $2$ and $3$ passes took \SI{30}{\second},
+  \SI{35}{\second} and \SI{70}{\second}. We look for a time $\beta_0 + \beta_1
+  f$ that depends on the number $f$ of passes. No line goes through the three
+  points (Figure~\ref{fig:mlinefit}~(a)), so we make the sum of the squared
+  errors as small as we can:
+  \[
+    J(\beta_0, \beta_1) = (30 - \beta_0 - \beta_1)^2 + (35 - \beta_0 -
+      2\beta_1)^2 + (70 - \beta_0 - 3\beta_1)^2 .
+  \]
+
+  \emph{Two equations.} At a minimum, the derivatives of $J$ in $\beta_0$ and in
+  $\beta_1$ are $0$. Divided by $-2$, they are
+  \begin{align*}
+    (30 - \beta_0 - \beta_1) + (35 - \beta_0 - 2\beta_1) + (70 - \beta_0 -
+      3\beta_1) &= 0 , \\
+    1\,(30 - \beta_0 - \beta_1) + 2\,(35 - \beta_0 - 2\beta_1) + 3\,(70 -
+      \beta_0 - 3\beta_1) &= 0 ,
+  \end{align*}
+  that is, $3\beta_0 + 6\beta_1 = 135$ and $6\beta_0 + 14\beta_1 = 310$.
+  The second equation minus twice the first gives $2\beta_1 = 40$, so $\beta_1 =
+  20$, and then $\beta_0 = (135 - 120)/3 = 5$. The line $5 + 20f$ predicts $25$,
+  $45$ and \SI{65}{\second}; the errors are $5$, $-10$ and \SI{5}{\second}, and
+  $J(5, 20) = 25 + 100 + 25 = 150$. For comparison, the line $10 + 20f$ is exact
+  for the first and the third cell, and is wrong by $-15$ for the second:
+  $J(10, 20) = 225$.
+
+  \smallskip
+  \emph{With matrices.} Put the examples in the rows and the features in the
+  columns, with a column of $1$ for the constant $\beta_0$:
+  \[
+    \mathsf F = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix} , \quad
+    \bm d = \begin{pmatrix} 30 \\ 35 \\ 70 \end{pmatrix} , \quad
+    \mathsf F^{\mathsf T}\mathsf F = \begin{pmatrix} 3 & 6 \\ 6 & 14
+      \end{pmatrix} , \quad
+    \mathsf F^{\mathsf T}\bm d = \begin{pmatrix} 135 \\ 310 \end{pmatrix} .
+  \]
+  The predictions are $\mathsf F\bm\beta$, the errors $\bm d - \mathsf
+  F\bm\beta$, and the two equations are $\mathsf F^{\mathsf T}\mathsf F\bm\beta
+  = \mathsf F^{\mathsf T}\bm d$.
+
+  \smallskip
+  \emph{As a projection} (Figure~\ref{fig:mlinefit}~(b))\emph{.} The vectors
+  $\mathsf F\bm\beta$ are the combinations of the two columns of $\mathsf F$:
+  they fill a plane of the space $\R^3$. We look for the vector of this plane
+  closest to $\bm d$; it is the foot of the perpendicular from $\bm d$ to the
+  plane. So the vector of the errors, $\bm q = (5, -10, 5)$, is perpendicular to
+  the two columns: $5 - 10 + 5 = 0$ and $1 \times 5 + 2 \times (-10) + 3 \times
+  5 = 0$. These are the two equations again.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.46\textwidth}
+  \raggedright
+  \begin{tikzpicture}[x=1.4cm, y=0.055cm, >=Stealth, font=\footnotesize]
+    \draw[->] (0,0) -- (3.8,0) node[below] {$f$};
+    \draw[->] (0,0) -- (0,84) node[right] {time (s)};
+    \foreach \x in {1,2,3} \draw (\x,1) -- (\x,-1) node[below] {$\x$};
+    \foreach \y in {20,40,60} \draw (0.04,\y) -- (-0.04,\y) node[left] {$\y$};
+    \draw[densely dashed, gray] (0,10) -- (3.4,78);
+    \draw[thick, blue!70!black] (0,5) -- (3.5,75);
+    \draw[very thick, red!70!black] (1,25) -- (1,30) (2,45) -- (2,35)
+      (3,65) -- (3,70);
+    \fill (1,30) circle (1.6pt) (2,35) circle (1.6pt) (3,70) circle (1.6pt);
+    \node[blue!70!black, right=-1pt] at (3.5,74) {$5 + 20f$};
+    \node[gray, left] at (3.35,79.5) {$10 + 20f$};
+    \node[red!70!black, below] at (2,34) {$-10$};
+    \node[red!70!black, below] at (1,24.5) {$5$};
+    \node[red!70!black, below] at (3,64.5) {$5$};
+    \node at (1.8,-19) {(a)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\textwidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize]
+    \fill[blue!10] (0,0) -- (5,0) -- (6.4,1.9) -- (1.4,1.9) -- cycle;
+    \draw[blue!50!black] (0,0) -- (5,0) -- (6.4,1.9) -- (1.4,1.9) -- cycle;
+    \coordinate (O) at (0.9,0.4);
+    \coordinate (F) at (4.2,1.15);
+    \coordinate (D) at (4.2,3.3);
+    \coordinate (G) at (5.3,1.5);
+    \draw[->, thick, blue!70!black] (O) -- (F);
+    \draw[->, thick] (O) -- (D) node[above] {$\bm d$};
+    \draw[->, thick, red!70!black] (F) -- (D) node[midway, right] {$\bm q$};
+    \draw[densely dashed, gray] (D) -- (G);
+    \draw[thin] ($(F)+(0,0.2)$) -- ++(-0.195,-0.044) -- ++(0,-0.2);
+    \fill (O) circle (0.05) node[below] {$\bm 0$};
+    \fill[blue!70!black] (F) circle (0.05) node[below] {$\mathsf F
+      \hat{\bm\beta}$};
+    \fill[gray] (G) circle (0.05) node[below=1pt] {$\mathsf F\bm\beta$};
+    \node[blue!50!black] at (3.9,-0.25) {plane of the $\mathsf F\bm\beta$};
+    \node at (3.2,-0.75) {(b)};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{Example~\ref{ex:mlinefit}. (a) The three cells (black points), the
+    line of least squares (blue) and its errors (red). The dashed line $10 +
+    20f$ goes through two of the points, but its only error is larger. (b) The
+    same fit seen in $\R^3$, a drawing not to scale: among the vectors of the
+    plane, $\mathsf F\hat{\bm\beta}$, with $\hat{\bm\beta} = (5, 20)$, is the
+    closest to $\bm d$, and $\bm q = \bm d - \mathsf F\hat{\bm\beta}$ is
+    perpendicular to the plane.}
+  \label{fig:mlinefit}
+\end{figure}
+
+That the derivatives are $0$ does not prove that $J$ is the smallest there. The
+next proposition proves it, for any number of features, with the penalty.
 
 \begin{proposition}[unbreakable]{Least squares with a ridge penalty}{mridge}
   Let $\mathsf F$ be a matrix with $n_{\mathrm{ex}}$ rows (one per example)
@@ -4635,6 +5312,7 @@ linear equations.
 \end{proposition}
 
 \begin{proof}
+  We compare $J$ at $\hat{\bm\beta}$ and at any other vector of weights.
   Let $\bm\delta$ be any vector of weights and $\bm q = \bm d - \mathsf F
   \hat{\bm\beta}$. Expanding the squares, with $|\bm v + \bm w|^2 = |\bm
   v|^2 + 2\,\bm v \cdot \bm w + |\bm w|^2$ and $\bm v \cdot \mathsf F
@@ -4678,13 +5356,38 @@ linear equations.
   $\alpha_{\mathrm r} > 0$.
 \end{proof}
 
-With $\alpha_{\mathrm r} = 0$ these are the normal equations of least
-squares, and with $\alpha_{\mathrm r} > 0$ ridge regression (Boyd and
-Vandenberghe~\cite[Sections~12.2 and~15.4]{boyd2018introduction}). Without the
-penalty, there can be several minimisers: if two features are always equal, that
-is, if $\mathsf F$ has two equal columns, adding a number to the weight of one
-and subtracting this number from the weight of the other does not change
-$\mathsf F\bm\beta$, nor $J(\bm\beta)$ when $\alpha_{\mathrm r} = 0$. The
+With $\alpha_{\mathrm r} = 0$ these are the \emph{normal equations} of least
+squares, and with $\alpha_{\mathrm r} > 0$ \emph{ridge regression} (Boyd and
+Vandenberghe~\cite[Sections~12.2 and~15.4]{boyd2018introduction}). For
+$\alpha_{\mathrm r} = 0$, $(*)$ is Pythagoras' theorem in
+Figure~\ref{fig:mlinefit}~(b): in the example, going from the weights $(5, 20)$
+to $(10, 20)$ changes each prediction by $5$, and $225 = 150 + (5^2 + 5^2 +
+5^2)$.
+
+\emph{What is the penalty for?} Without it, there can be several minimisers.
+Suppose that a feature is written twice by mistake: two examples have the
+features $(1, 1)$ and $(2, 2)$ and the values $2$ and $4$. All the weights with
+$\beta_1 + \beta_2 = 2$ predict both values exactly, $(1, 1)$ as well as $(101,
+-99)$, and
+\[
+  \mathsf F^{\mathsf T}\mathsf F = \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix}
+    \begin{pmatrix} 1 & 1 \\ 2 & 2 \end{pmatrix} =
+    \begin{pmatrix} 5 & 5 \\ 5 & 5 \end{pmatrix}
+\]
+is not invertible. In general this happens when a column of $\mathsf F$ is a
+combination of the others: $\mathsf F\bm\delta = \bm 0$ for some $\bm\delta \ne
+\bm 0$, and by~$(*)$ $\bm\delta$ can be added to the weights without changing
+$J$. The best predictions $\mathsf F\hat{\bm\beta}$ are still determined, but
+not the weights, which can no longer be read one by one. With the penalty, the
+equations of the example are
+\[
+  (5 + \alpha_{\mathrm r})\beta_1 + 5\beta_2 = 10 , \qquad
+  5\beta_1 + (5 + \alpha_{\mathrm r})\beta_2 = 10 .
+\]
+Their difference gives $\alpha_{\mathrm r}(\beta_1 - \beta_2) = 0$, so $\beta_1
+= \beta_2 = 10/(10 + \alpha_{\mathrm r})$: for $\alpha_{\mathrm r} = 10^{-3}$,
+$\beta_1 = \beta_2 = 0.9999$. The penalty has chosen small weights, almost
+without changing the predictions. The
 penalty depends on the scale of the features, which is why
 Section~\ref{sec:learning} divides each feature by its largest absolute
 value before the fit.

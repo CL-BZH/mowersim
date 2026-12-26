@@ -10,19 +10,23 @@ it, and what it costs.
 
 \section{The steering rate}
 
-Let the steering turn at most at the rate $\dot\delta_{\max}$. The
+Let the steering turn at most at the rate $\dot\delta_{\max}$ (in radians per
+second in the formulas). The
 default is $\dot\delta_{\max} = \cnum{msteerrate}°$ per second, so that it
 turns from straight to full lock ($\cnum{mdmax}°$) in
 \SI{\cnum{locktime}}{\second}; it is
 set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
 
 \begin{proposition}{Rate of change of the curvature}{sharpness}
-  Driving at the speed $v$, a path whose curvature changes with the distance
-  $s$ at most at the rate
+  Let the mower drive at the speed $v \ne 0$, without changing direction, along
+  a path whose curvature $\kappa$ is a continuous function of the signed
+  distance $s$, differentiable except at finitely many points. If, where the
+  derivative exists,
   \[
     \Bigl|\frac{d\kappa}{ds}\Bigr| \le \mu = \frac{\dot\delta_{\max}}{L\, |v|}
+    ,
   \]
-  asks the steering to turn at most at the rate $\dot\delta_{\max}$.
+  then the steering turns at most at the rate $\dot\delta_{\max}$.
 \end{proposition}
 
 \begin{proof}
@@ -39,7 +43,10 @@ set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
   and $\mu$ is computed with $|v|$).
 \end{proof}
 
-The bound is exact for a straight steering and cautious near full lock,
+The condition is sufficient, not necessary. By the proof, the steering
+rate is $L \cos^2\!\delta\, |v|\, |d\kappa/ds|$, so the exact condition is
+$|d\kappa/ds| \le \mu/\cos^2\delta$. The bound $\mu$ is exact for a
+straight steering ($\delta = 0$) and cautious near full lock,
 where the same change of steering changes the curvature more (at the full lock
 of the default mower, $\cnum{mdmax}°$, by $1/\cos^2
 \cnum{mdmax}° = \cnum{cossq}$ times).
@@ -56,17 +63,24 @@ of the default mower, $\cnum{mdmax}°$, by $1/\cos^2
       \SI{\cnum{lc}}{\metre},
   \]
   where $\ell_c$ is the distance driven while the curvature grows from $0$
-  to $\kmax$ (in \SI{\cnum{ramptime}}{\second}, not
-  \SI{\cnum{locktime}}{\second}: on a ramp the steering
-  turns at $\dot\delta_{\max}\cos^2\delta$, slower than its limit near full
-  lock). In reverse, at \SI{\cnum{mvrev}}{\metre\per\second}, $\mu =
+  to $\kmax$. This takes
+  \[
+    \frac{\ell_c}{v} = \frac{L\,\kmax}{\dot\delta_{\max}} =
+      \frac{\tan\delta_{\max}}{\dot\delta_{\max}} =
+      \frac{\cnum{flTan}}{\cnum{raterad}} = \SI{\cnum{ramptime}}{\second},
+  \]
+  not $\delta_{\max}/\dot\delta_{\max} = \SI{\cnum{locktime}}{\second}$: on
+  a ramp the steering turns at $\dot\delta_{\max}\cos^2\delta$, slower than
+  its limit near full lock. In reverse, at
+  \SI{\cnum{mvrev}}{\metre\per\second}, $\mu =
   \SI{\cnum{murev}}{\per\metre\squared}$.
 \end{example}
 
 \begin{definition}{Clothoid}{clothoid}
   A \emph{clothoid} (or Euler spiral) is a path whose curvature changes
   linearly with the distance: $\kappa(s) = \kappa_0 + \nu s$, with a
-  constant $\nu$ (in a ramp, $\nu = \pm\mu$).
+  constant $\nu \ne 0$ (with $\nu = 0$ it would be a line or an arc). A
+  \emph{ramp} is a piece of a clothoid with $\nu = \pm\mu$.
 \end{definition}
 
 Since $d\theta/ds = \kappa$ (Theorem~\ref{thm:bicycle}), the heading of a
@@ -76,18 +90,12 @@ are
   x(s) = x_0 + \int_0^s \cos\theta(u)\,du, \qquad
   y(s) = y_0 + \int_0^s \sin\theta(u)\,du,
 \]
-the Fresnel integrals, which have no closed form.
+Completing the square in $\theta(u)$ reduces these integrals to $\int \cos
+t^2\,dt$ and $\int \sin t^2\,dt$, the Fresnel integrals, which have no closed
+form in the usual functions; they are computed numerically.
 
-The code represents a clothoid between two curvatures by twelve short
-arcs, each with the curvature of the clothoid at its middle; the end
-of the ramp of Example~\ref{ex:fullramp} is then within
-\SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
-segments that the rest of the code already handles (Figure~\ref{fig:ramp}).
-The steps of curvature between these arcs are at most $\mu$ times the
-length of an arc, a twelfth of the change over the whole ramp, below the
-tolerance used to count the jumps the steering cannot follow
-(Section~\ref{sec:smoothplans}), so a path smoothed once is not smoothed
-again.
+Figure~\ref{fig:ramp} shows a ramp, with the short arcs by which the code
+replaces it.
 
 \begin{figure}[H]
   \centering
@@ -103,6 +111,20 @@ again.
     over the same distance.}
   \label{fig:ramp}
 \end{figure}
+
+The code represents a clothoid between two curvatures by twelve short
+arcs, each with the curvature of the clothoid at its middle; the end
+of the ramp of Example~\ref{ex:fullramp} is then within
+\SI{0.3}{\milli\metre} of the exact one, and the path stays a list of
+segments that the rest of the code already handles.
+The step of curvature between two of these arcs is $\mu$ times the
+length of an arc, a twelfth of the change over the whole ramp. The code
+tolerates such small steps: it takes a step for a jump only when it is larger
+than $\mu$ times \SI{15}{\centi\metre}, the change that the steering makes
+while the mower drives \SI{15}{\centi\metre}. For the default mower, the arcs
+of the longest ramp, from full lock on one side to full lock on the other, are
+$2\ell_c/12 = \SI{\fpeval{round(\cnum{lc}/6, 2)}}{\metre}$ long, so a path
+smoothed once is not smoothed again.
 
 Where the mower stops to change direction, it can turn the steering while
 standing: during the stop the steering can turn by
@@ -131,10 +153,32 @@ simplest case is the U-turn at full lock.
     M = (M_x, M_y) = (x_c - \Rmin\sin\theta_c,\; y_c +
     \Rmin\cos\theta_c)
   \]
-  is the centre of the arc. This path has a continuous curvature, turns the
-  heading by $\pi$, ends at $(0, 2M_y)$ and reaches $x = M_x + \Rmin$. Its
-  length is $2\ell_c + \Rmin(\pi - 2\theta_c)$ (Figure~\ref{fig:ccuturn}).
+  is the centre of the arc (Figure~\ref{fig:ccuturn}).
+  \begin{enumerate}[label=(\roman*)]
+    \item This path has a continuous curvature, turns the
+      heading by $\pi$, ends at $(0, 2M_y)$ and reaches $x = M_x + \Rmin$. Its
+      length is $2\ell_c + \Rmin(\pi - 2\theta_c) = \pi\Rmin + \ell_c$.
+    \item The half-turn at full lock from the same start has the length
+      $\pi\Rmin$, ends at $(0, 2\Rmin)$ and reaches $x = \Rmin$. The path with
+      ramps is longer by $\ell_c$, wider and reaches further: $M_y > \Rmin$ and
+      $M_x > 0$.
+  \end{enumerate}
 \end{proposition}
+
+\begin{proof}
+  We describe the three parts one after the other, and check at the two joins
+  that the position, the heading and the curvature agree (Steps~1 to~6, which
+  give~(i)). Then we compare $M$ with the centre $(0, \Rmin)$ of the half-turn
+  (Step~7, which gives~(ii)).
+
+  \emph{Step 1: the first ramp.} Write $\gamma_{\mathrm r}(s)$, $s \in [0,
+  \ell_c]$, for the ramp, where $s$ is the distance driven. Its curvature is
+  $\mu s$, so its heading is
+  \[
+    \theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \frac{\mu s^2}{2} .
+  \]
+  At its end $(x_c, y_c)$, the curvature is $\mu\ell_c = \kmax$ and the
+  heading is $\mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
 
 \begin{figure}[H]
   \centering
@@ -149,19 +193,6 @@ simplest case is the U-turn at full lock.
     \SI{\cnum{uwidth}}{\metre} wide instead of \SI{\cnum{twoR}}{\metre}.}
   \label{fig:ccuturn}
 \end{figure}
-
-\begin{proof}
-  We describe the three parts one after the other, and check at the two joins
-  that the position, the heading and the curvature agree.
-
-  \emph{Step 1: the first ramp.} Write $\gamma_{\mathrm r}(s)$, $s \in [0,
-  \ell_c]$, for the ramp, where $s$ is the distance driven. Its curvature is
-  $\mu s$, so its heading is
-  \[
-    \theta_{\mathrm r}(s) = \int_0^s \mu s'\,ds' = \frac{\mu s^2}{2} .
-  \]
-  At its end $(x_c, y_c)$, the curvature is $\mu\ell_c = \kmax$ and the
-  heading is $\mu\ell_c^2/2 = \kmax\ell_c/2 = \theta_c$.
 
   \emph{Step 2: the arc.} The arc starts at $(x_c, y_c)$ with the heading
   $\theta_c$, and its centre is at the distance $\Rmin$ on the left of the
@@ -226,7 +257,33 @@ simplest case is the U-turn at full lock.
   path is $M_x + \Rmin$.
 
   \emph{Step 6: the length} is that of the three parts, $\ell_c + \Rmin(\pi -
-  2\theta_c) + \ell_c$.
+  2\theta_c) + \ell_c$. Since $\theta_c = \kmax\ell_c/2$ and $\Rmin\kmax = 1$,
+  $2\Rmin\theta_c = \ell_c$; therefore the length is $2\ell_c + \pi\Rmin -
+  \ell_c = \pi\Rmin + \ell_c$.
+
+  \emph{Step 7: wider and further than the half-turn.} Along the first ramp,
+  $d\theta_{\mathrm r}/ds = \mu s$, and $\Rmin\mu = \mu/\kmax = 1/\ell_c$. The
+  change of variable $\theta = \theta_{\mathrm r}(s)$ gives
+  \begin{align*}
+    \Rmin(1 - \cos\theta_c) &= \Rmin\int_0^{\theta_c} \sin\theta\,d\theta
+      = \int_0^{\ell_c} \sin\theta_{\mathrm r}(s)\,\Rmin\,\mu s\,ds
+      = \int_0^{\ell_c} \frac{s}{\ell_c}\sin\theta_{\mathrm r}(s)\,ds , \\
+    \Rmin\sin\theta_c &= \Rmin\int_0^{\theta_c} \cos\theta\,d\theta
+      = \int_0^{\ell_c} \frac{s}{\ell_c}\cos\theta_{\mathrm r}(s)\,ds .
+  \end{align*}
+  Since $y_c = \int_0^{\ell_c} \sin\theta_{\mathrm r}(s)\,ds$ and $x_c =
+  \int_0^{\ell_c} \cos\theta_{\mathrm r}(s)\,ds$,
+  \begin{align*}
+    M_y - \Rmin &= y_c - \Rmin(1 - \cos\theta_c)
+      = \int_0^{\ell_c} \Bigl(1 - \frac{s}{\ell_c}\Bigr)
+        \sin\theta_{\mathrm r}(s)\,ds , \\
+    M_x &= x_c - \Rmin\sin\theta_c
+      = \int_0^{\ell_c} \Bigl(1 - \frac{s}{\ell_c}\Bigr)
+        \cos\theta_{\mathrm r}(s)\,ds .
+  \end{align*}
+  For $0 < s < \ell_c$, $1 - s/\ell_c > 0$ and $0 < \theta_{\mathrm r}(s) <
+  \theta_c \le \pi/2$, so both integrands are positive. Hence $M_y > \Rmin$ and
+  $M_x > 0$.
 \end{proof}
 
 \begin{example}[unbreakable]{The cost of the ramps}{ccnumbers}
@@ -247,6 +304,15 @@ simplest case is the U-turn at full lock.
   \SI{\cnum{mvturn}}{\metre\per\second}.
 \end{example}
 
+The proposition needs $\theta_c \le \pi/2$: the two ramps alone must not turn
+the heading by more than $\pi$. More generally, a turn by an angle
+$\alpha < 2\theta_c$ ($2\theta_c = \SI{\cnum{twothc}}{\radian}$ for the default
+mower) is over before the steering reaches full lock. It is made of two ramps
+without an arc between them, up to a curvature $\kappa_p$ and back. Each ramp
+has the length $\kappa_p/\mu$ and turns the heading by $\kappa_p^2/(2\mu)$,
+which must be $\alpha/2$; therefore $\kappa_p = \sqrt{\alpha\mu}$, less than
+$\sqrt{2\theta_c\mu} = \sqrt{\kmax\ell_c\mu} = \kmax$.
+
 Fraichard and Scheuer~\cite{fraichard2004reeds} build on this observation
 the continuous-curvature analogues of the Reeds--Shepp paths, with the
 circles of radius $\Rmin$ replaced by circles of radius $|M - O|$, the
@@ -260,8 +326,10 @@ route.
 \section{Smoothing a path}
 \label{sec:smoothing}
 
-The code makes any path of the earlier chapters obey the steering rate,
-while keeping it anchored where it matters.
+The code takes a path of the earlier chapters and replaces its jumps of
+curvature by ramps, while keeping the path anchored where it matters. The
+method is a numerical search: it can fail on a part of the path, which is then
+kept as planned.
 
 \begin{description}
   \item[Anchors.]
@@ -272,17 +340,29 @@ while keeping it anchored where it matters.
     anchors into \emph{runs}.
   \item[Ramps.]
     \leavevmode\\
-    In a run, every change of curvature while moving becomes a ramp of slope
+    In a run that has a jump, every change of curvature while moving becomes
+    a ramp of slope
     $\mu$ for the speed of arcs (or of reverse): the ramp itself is
-    curved, so it is driven at that speed. The ramps take
-    distance and turn the heading, so the run no longer ends at its anchor.
+    curved, so it is driven at that speed. (As in Definition~\ref{def:time},
+    the speed is supposed to change at once, here at the start of the ramp; a
+    mower that is still slowing down there needs a longer ramp.) A ramp of
+    length $\ell$ from the curvature $\kappa_0$ to $\kappa_1$ takes $\ell/2$
+    from the end of the segment before it and $\ell/2$ from the start of the
+    segment after it. These two pieces turned the heading by $\kappa_0\ell/2 +
+    \kappa_1\ell/2$, and the ramp, of average curvature $(\kappa_0 +
+    \kappa_1)/2$, turns the heading by the same angle; but the ramp does not
+    end at the same point as the two pieces, so the run no longer ends at its
+    anchor. Where a segment is shorter than what the ramps take from it, the
+    heading changes too.
   \item[Adjustment.]
     \leavevmode\\
     The lengths of the segments of the run and the curvatures of its arcs
     (at most $\kmax$ in size) are adjusted until the run ends again at the
     anchor: three equations (the end pose), solved by Levenberg--Marquardt,
     a Gauss--Newton method that shortens its steps when they do not
-    reduce the error.
+    reduce the error. There are usually more unknowns than equations, hence
+    many solutions; the method returns one of them, not the fastest, and
+    nothing forces it to stay close to the original run.
   \item[Continuation.]
     \leavevmode\\
     Started directly from the original lengths, the adjustment can get
@@ -344,40 +424,48 @@ while keeping it anchored where it matters.
   \label{fig:clothoid}
 \end{figure}
 
-Figure~\ref{fig:clothoid} shows two turns before and after. A turn with
+Figure~\ref{fig:clothoid} shows two turns before and after. A turn planned
+alone, like these, starts and ends with the curvature $0$, so it has a whole
+ramp before its first arc and after its last one. A turn with
 ramps takes longer than the original in every case computed here
 (Figure~\ref{fig:smoothturns}): a ramp of length $\ell_c$ turns the heading by
 $\theta_c = \kmax\ell_c/2$, as much as an arc at full lock does in
-$\ell_c/2$. So, as far as the heading is concerned, each ramp adds about
-$\ell_c/2$
-to the path, and each pair of ramps about $\ell_c$, driven at the speed of
+$\ell_c/2$. So, for the same change of heading, each ramp makes the curved
+part of the turn about $\ell_c/2$ longer, and each pair of ramps about
+$\ell_c$, driven at the speed of
 arcs in \SI{\cnum{ramptime}}{\second}. The three-point turn has one pair
 (at its stops the curvature may jump): it takes about
 \SI{\cnum{smturn3p}}{\second} longer. A forward turn has two pairs, one
-around each arc, but the adjustment shortens its straight segment and
-recovers part of the cost: \SI{\cnum{smturnfwd}}{\second} rather than
-$2 \times \cnum{ramptime}$.
+around each arc, but the straight segment between the arcs becomes about
+$\ell_c$ shorter, which saves $\ell_c/v_{\mathrm{mow}} =
+\cnum{lc}/\cnum{mvmow} =
+\SI{\fpeval{round(\cnum{lc}/\cnum{mvmow}, 2)}}{\second}$: the turn takes about
+$2 \times \cnum{ramptime} - \fpeval{round(\cnum{lc}/\cnum{mvmow}, 2)} \approx
+\SI{\cnum{smturnfwd}}{\second}$ longer.
 
 \section{Planning with smooth turns}
 \label{sec:smoothplans}
 
-Smoothing a plan after the fact is not enough: the turns with ramps need
-more room (Example~\ref{ex:ccnumbers}), and the order of the passes was
+Smoothing a plan after the fact has two drawbacks: the turns with ramps need
+more room (Example~\ref{ex:ccnumbers}), so that some of them no longer fit and
+slower ones take their place, and the order of the passes was
 chosen with the times of the turns without ramps. With the option
 \code{smooth}, the planner uses turns with ramps in the times $T(j)$ of the
 order of the passes (Chapter~\ref{ch:swaths}), in the room
 $a_{\mathrm{turn}}$ that sets the number of headland passes
 (Proposition~\ref{prop:headlandcount}), in the turns between passes and in
 the direct transfers (among the eight fastest Reeds--Shepp words). The cuts
-of the decomposition and the directions of the cells are still chosen with
-the times of turns without ramps, and the rest of the path (the headland,
+of the decomposition, the directions of the cells and the order of the cells
+are still chosen with the times of turns and transfers without ramps (only the
+time to mow each cell, in this last choice, counts the ramps), and the rest of
+the path (the headland,
 the paths found by Hybrid A*) is smoothed at the end.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/smooth_turns}
   \caption{The turns of Figure~\ref{fig:turntimes} with ramps (blue) and
-    without (dashed grey). Left: the time of the fastest turn, about
+    without (dashed grey). Left: the time of the fastest turn found, about
     \SI{\cnum{smturn3p}}{\second} longer for the three-point turns and
     \SI{\cnum{smturnfwd}}{\second} for the forward ones. Right: the room
     beyond the rear axle, about \SI{\cnum{smturnroom}}{\metre} more.}
@@ -407,7 +495,12 @@ Proposition~\ref{prop:headlandcount}.
   \end{gather*}
   headland passes, one more than without ramps in both cases
   (\cnum{hpn} and \cnum{hpnthree}, Examples~\ref{ex:twopasses}
-  and~\ref{ex:jumpheadland}).
+  and~\ref{ex:jumpheadland}). The code adds the overlap $o =
+  \SI{\cnum{om}}{\metre}$ to the numerators (Section~\ref{sec:howmany}): the
+  quotients become \fpeval{round((\cnum{smahead3p} + \cnum{mgm} -
+  \cnum{hpfixed} + \cnum{om}) / \cnum{lambda}, 2)} and
+  \fpeval{round((\cnum{smaheadfwd} + \cnum{mgm} - \cnum{hpfixed} +
+  \cnum{om}) / \cnum{lambda}, 2)}, and the numbers of passes stay the same.
 \end{example}
 
 The table below and Figure~\ref{fig:smoothplans} show the complete plans.
@@ -433,25 +526,56 @@ The table below and Figure~\ref{fig:smoothplans} show the complete plans.
 
 The ramps cost \SI{\cnum{smrectanglecost}}{\percent} of the time on the
 rectangle and \SI{\cnum{sml_shapecost}}{\percent} on the L-shape, and
-\cnum{smrectanglelost} and \cnum{sml_shapelost} points of coverage: the
-extra headland pass has corners of its own, and the turns with ramps leave
-slightly larger gaps where they meet the headland. On the garden they cost
-\SI{\cnum{smgardencost}}{\percent}: much of its time was already spent on
-the arcs of its curved border, at the speed of arcs. The last column counts
-the places where the curvature still changes faster than the steering can
-follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
-nearly all of them lie in the \cnum{smgardenkeptparts} stretches of its
-curved headland, made of many short arcs, where the smoothed path either
-drifted or pushed the
-mower into the margin, and which were kept as planned; there the steering
-lags behind the plan, and the next chapter measures what that costs.
+\cnum{smrectanglelost} and \cnum{sml_shapelost} points of coverage. The extra
+headland pass is not the cause. The table below gives, on the left, the plans
+without ramps but with as many headland passes as the plans with ramps: they
+take less time than those of Chapter~\ref{ch:order}, and cut nearly as much.
+Compared with these plans, the ramps cost \cnum{smrectanglesamecost},
+\cnum{sml_shapesamecost} and \SI{\cnum{smgardensamecost}}{\percent} of the time
+on the three lawns. On the rectangle and the L-shape, most of the grass lost is
+at the corners of the lawn, which the first headland pass cuts shorter when it
+has ramps. On the garden, most of it is a band around the tree (red in
+Figure~\ref{fig:smoothplans}), where the adjustment ended on a path far from
+the headland pass that it should have followed.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  & \multicolumn{2}{c}{arcs and lines,} &
+    \multicolumn{2}{c}{plan of Chapter~\ref{ch:order}} \\
+  & \multicolumn{2}{c}{same headland} &
+    \multicolumn{2}{c}{smoothed afterwards} \\
+  lawn & cut & time & cut & time \\
+  \midrule
+  rectangle & \cnum{smrectanglesamecut}\% &
+    \SI{\cnum{smrectanglesametime}}{\minute} & \cnum{smrectangleaftercut}\% &
+    \SI{\cnum{smrectangleaftertime}}{\minute} \\
+  L-shape & \cnum{sml_shapesamecut}\% &
+    \SI{\cnum{sml_shapesametime}}{\minute} & \cnum{sml_shapeaftercut}\% &
+    \SI{\cnum{sml_shapeaftertime}}{\minute} \\
+  garden & \cnum{smgardensamecut}\% &
+    \SI{\cnum{smgardensametime}}{\minute} & \cnum{smgardenaftercut}\% &
+    \SI{\cnum{smgardenaftertime}}{\minute} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+On the right, the table gives the plans of Chapter~\ref{ch:order} smoothed
+afterwards. Smoothed without looking at the boundary, they leave the lawn
+(\cnum{smrectanglefreecoll}, \cnum{sml_shapefreecoll} and
+\cnum{smgardenfreecoll} collision samples); the numbers of the table are those
+of the smoothing that tests the collisions, and has none. Planning
+with the ramps from the start is faster on the rectangle and on the garden, not
+on the L-shape, and it cuts less on the L-shape and on the garden: neither way
+is the best on every lawn.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.72\textwidth]{figures/smooth_plans}
+  \includegraphics[width=0.67\textwidth]{figures/smooth_plans}
   \caption{The complete planner with ramps on the three example lawns (on
-    the garden, \cnum{smgardenkeptparts} stretches of the headland are kept
-    as planned); each title gives the pattern of the passes and the number of
+    the garden, \cnum{smgardenkeptparts} stretches, mostly of the headland, are
+    kept as planned); each title gives the pattern of the passes and the number
+    of
     headland
     passes. Left: the path of the rear axle (blue forward, red
     reverse, grey blades off). Right: the grass cut (green once, orange twice
@@ -459,13 +583,31 @@ lags behind the plan, and the next chapter measures what that costs.
   \label{fig:smoothplans}
 \end{figure}
 
+The last column of the first table counts
+the places where the curvature still changes faster than the steering can
+follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
+all of them lie in \cnum{smgardenkeptparts} stretches of the path,
+\SI{\cnum{smgardenkeptshare}}{\percent} of its length, mostly on its
+curved headland, made of many short arcs. There the smoothed path pushed the
+mower into the margin or off the lawn, and the stretches were kept as planned.
+This is why the ramps seem to cost less on the garden: that part of its path
+has none. There the steering lags behind the
+plan: driven by the feedback controller of the next chapter, without any error
+of localisation, the mower strays from this plan by up to
+\SI{\cnum{smgardenstray}}{\centi\metre}, and its outline leaves the lawn at
+\cnum{smgardenstraycoll} samples. The method of this chapter leaves no jump in
+the plans of the rectangle and of the L-shape, but it does not yet make the plan
+of the garden one that the steering can follow.
+
 \begin{inwords}
   A steering that turns at a limited speed cannot follow the sudden changes
   of curvature of arcs and lines. Replacing each change by a ramp, a
-  clothoid, makes every turn a little wider, longer and slower. Planning
-  with these turns from the start keeps the mower on the lawn; the price
-  is paid in the turns, \cnum{smturn3p} to \SI{\cnum{smturnfwd}}{\second}
-  each for the default mower.
+  clothoid, makes a U-turn wider and longer, and the turns between
+  passes slower, by \cnum{smturn3p} to \SI{\cnum{smturnfwd}}{\second}
+  each for the default mower. These turns reach further, so the planner must
+  count them when it chooses the headland. The ramps are fitted by a numerical
+  search, which can fail, as on the curved headland of the garden: what was
+  kept as planned must be counted.
 \end{inwords}
 
 \begin{incode}

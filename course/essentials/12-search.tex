@@ -1,20 +1,20 @@
 % Essentials of Chapter 12: Search and learning
 \esschapter{ch:search}{Search and learning}{The quick estimate of a
 cell's time (passes at mowing speed plus one turn between
-consecutive passes) is good
-enough for most choices. Planning every option is the surest improvement
-where it is affordable; a small linear model learned from planned
+consecutive passes) picks the best direction for most of the cells tried.
+Planning every candidate direction settles the others where it is
+affordable; a small linear model learned from planned
 examples sits between the two. Learning fits the few discrete choices,
-not the geometry, which has exact answers.}
+not the geometry, for which there are formulas and proofs.}
 
 \begin{essdef}[2]{The estimate and its blind spots}{sec:estimate}
 The time of a cell is the time needed to mow this cell, passes and turns.
 For $N$ passes, the estimate of this time is their total length
 divided by $v_{\mathrm{mow}}$, plus $(N-1)\,T(1)$: the passes at the
-mowing speed and $N-1$ standard turns. A planned cell differs in three ways:
-the ends of the passes are oblique, so the turns join ends that are not
+mowing speed and $N-1$ standard turns. A planned cell differs in two ways:
+where the ends of the passes are oblique, the turns join ends that are not
 side by side; a turn that does not fit is replaced by a slower one or the
-passes are shortened; short passes cost a whole turn for little grass.
+passes are shortened.
 \end{essdef}
 
 \begin{essthm}[2]{How good the estimate is}{sec:estimate}
@@ -24,19 +24,24 @@ for all \cnum{lrnestlow} of them. Yet it picks the best direction for
 \cnum{rgestbest} of
 \cnum{lrncells} cells, and costs \cnum{rgestmean}\% more than the best on
 average (\cnum{rgestworst}\% at worst): an estimate can be off by several
-percent and still rank the options well, because its errors are similar
-for all the directions of a cell.
+percent and still rank the options well, when their times differ by much
+more than its errors do. Here, in median over the cells, the errors spread
+over \cnum{rgerrspread} points between the directions of a cell, and the
+median direction takes \cnum{rgmediandir}\% longer than the best one.
 \end{essthm}
 
 \begin{essmethod}[2]{Search: plan instead of estimating}{sec:search}
 \begin{steps}
   \item For each cell, plan its passes in every candidate direction and
-        keep the fastest.
+        keep the fastest (the transfers to and from the cell are not
+        counted).
   \item Use the estimates only to prune when too many choices are made
         together (decomposition, directions and order of the cells).
 \end{steps}
-On the example lawns \cnum{srchverdict}: their cells are close to
-rectangles, where the estimate is at its best.
+On the L-shape and on the garden \cnum{srchverdict}. The cells of the
+L-shape are rectangles, for which the estimate is nearly exact; those of
+the garden are not (the estimate is \cnum{srchgardenerrmin} to
+\cnum{srchgardenerrmax}\% too low), but it picks their best candidates too.
 \end{essmethod}
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}
@@ -59,10 +64,12 @@ The model is off by \cnum{lrnmodmean}\% on average, against
 \cnum{lrnestmean}\% for the estimate. Its weights say what the estimate
 misses: about $\SI{\cnum{lrnw3}}{\second}$ per metre that the ends of the
 passes jump, and a constant per cell; once the jumps are counted, short
-passes and obliqueness add nothing. Used to choose the directions, it
+passes and obliqueness bring almost nothing (\cnum{lrnmodthree}\% without
+them). Used to choose the directions, it
 picks the best one for \cnum{rgmodbest} cells instead of \cnum{rgestbest},
 at \cnum{rgmodmean}\% above the best on average instead of
-\cnum{rgestmean}\%.
+\cnum{rgestmean}\%; the two choices differ for \cnum{rgdiffer} cells only,
+too few to say how much is gained.
 \end{essmethod}
 
 \essfig[0.9\linewidth]{figures/learning}{Left: relative error of the
@@ -73,10 +80,14 @@ the extra time of the directions each one picks, against the best
 \begin{esspitfall}
 \begin{tight}
   \item A model that learns the whole path would have to rediscover the
-        geometry, and would give no guarantee that the mower stays on the
-        lawn: learning proposes, the planner checks.
+        geometry, and by itself would give no guarantee that the mower stays
+        on the lawn: learning proposes, the planner checks.
+  \item A learned estimate is to be trusted only for cells like those it was
+        fitted on: for a cell of one pass the estimate is exact, and the
+        model adds about $\beta_0+\beta_1=
+        \SI{\fpeval{round(\cnum{lrnw0} + \cnum{lrnw1}, 1)}}{\second}$.
   \item Including the estimate itself as a feature would make the
         weights impossible to read one by one: it is a combination of
-        $f_1$ and $f_2$.
+        $f_1$, $f_2$ and a constant.
 \end{tight}
 \end{esspitfall}

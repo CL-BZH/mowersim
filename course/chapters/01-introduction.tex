@@ -28,9 +28,11 @@ with a reference instead of a proof: those of Dubins and of Reeds and Shepp on
 the shortest paths, and the Jordan curve theorem (Theorem~\ref{thm:mjordan}).
 
 The reader needs first-year calculus (derivatives, integrals, the chain rule),
-vectors and trigonometry in the plane. The facts of topology, convexity and
-probability that the proofs use are collected in Appendix~\ref{ch:maths}, with
-their own proofs; the chapters cite them where they serve, so the appendix can
+vectors, matrices and trigonometry in the plane. The facts of topology,
+convexity, probability and least squares that the proofs use are collected in
+Appendix~\ref{ch:maths}, with
+their own proofs (except the Jordan curve theorem); the chapters cite them where
+they serve, so the appendix can
 be read when a citation leads there, or skipped at first.
 
 \begin{description}
@@ -57,8 +59,9 @@ be read when a citation leads there, or skipped at first.
 \begin{description}
   \item[Chapter~\ref{ch:headlands}, headlands.]
     \leavevmode\\
-    Passes that follow the border and the holes at a fixed clearance, with
-    the corners and the curves the mower can drive.
+    Passes that follow the border and the holes, at a fixed clearance along
+    the straight edges and a little more in the bends, and the corners, driven
+    without leaving the lawn or cut open.
   \item[Chapter~\ref{ch:swaths}, swaths and turns.]
     \leavevmode\\
     Parallel passes over the interior, the turns between them, the order of
@@ -72,15 +75,16 @@ be read when a citation leads there, or skipped at first.
     complete planner.
   \item[Chapter~\ref{ch:smooth}, smooth steering.]
     \leavevmode\\
-    Paths whose curvature changes no faster than the steering can turn.
+    Paths whose curvature changes no faster than the steering can turn, and
+    what they cost.
   \item[Chapter~\ref{ch:following}, following the path.]
     \leavevmode\\
     A simulated controller with an imperfect estimate of the pose, and what
     its errors cost.
   \item[Chapter~\ref{ch:search}, search and learning.]
     \leavevmode\\
-    Where the quick estimates of the planner err, and what planning more or
-    learning from plans can gain.
+    Where the quick estimate of the time of a cell errs, and what planning
+    more or learning from plans can gain.
 \end{description}
 
 \begin{figure}[H]
@@ -133,9 +137,10 @@ be read when a citation leads there, or skipped at first.
 
 \section{The code}
 
-Everything in this course is implemented in the Python package
-\code{mowersim}, in the same repository. The figures that show trajectories
-and coverage maps are drawn by the code (\code{tools/course\_figures.py}), so
+The planner, the simulator and the measures of this course are implemented in
+the Python package \code{mowersim}, in the same repository. The planned
+trajectories and the coverage maps of the figures are drawn by the code
+(\code{tools/course\_figures.py}), so
 they show what the code computes. A single function, \code{evaluate}, measures
 every planned path, whatever produced it: two methods can then only differ by
 their paths, never by the way they are scored. (Chapter~\ref{ch:following},

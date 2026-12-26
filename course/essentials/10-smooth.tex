@@ -2,8 +2,8 @@
 \esschapter{ch:smooth}{Smooth steering}{A steering wheel turns at a
 limited rate, so the curvature of a drivable path can only change at a
 limited rate per metre. Every jump of curvature becomes a ramp, a
-clothoid; each turn becomes wider, longer and slower, and planning with
-these turns from the start keeps the mower on the lawn.}
+clothoid; a U-turn becomes wider and longer, the turns between passes slower,
+and the planner must count their reach when it chooses the headland.}
 
 \esssection{The steering rate}
 
@@ -11,12 +11,14 @@ these turns from the start keeps the mower on the lawn.}
 Let the steering turn at most at the rate $\dot\delta_{\max}$ (in
 radians per second; $\cnum{msteerrate}°$ per second, that is
 $\SI{\cnum{raterad}}{\radian\per\second}$, by default). In the bicycle
-model ($\kappa=\tan\delta/L$), driving at the speed $v$,
-a path whose curvature changes with the distance $s$ at most at the rate
+model ($\kappa=\tan\delta/L$), driving at the speed $v\ne0$ without
+changing direction, a path whose curvature is continuous and changes with
+the distance $s$ at most at the rate
 \[
   \Bigl|\frac{d\kappa}{ds}\Bigr|\le\mu=\frac{\dot\delta_{\max}}{L\,|v|}
 \]
-asks the steering to turn at most at the rate $\dot\delta_{\max}$.
+asks the steering to turn at most at the rate $\dot\delta_{\max}$. (This is
+sufficient; exactly, $|d\kappa/ds|\le\mu/\cos^2\delta$ is needed.)
 \esswords{the faster the mower drives, the more metres it needs to
 change its curvature; the arcs and lines of the earlier chapters, whose
 curvature jumps, cannot be followed exactly.}
@@ -32,9 +34,9 @@ slowly than its limit.
 \begin{essdef}[3]{Clothoid}{def:clothoid}
 A \emph{clothoid} (or Euler spiral) is a path whose curvature changes
 linearly with the distance, $\kappa(s)=\kappa_0+\nu s$, with a constant
-$\nu$. Its heading is $\theta(s)=\theta_0+\kappa_0s+\nu s^2/2$, and its
-points, $x=x_0+\int_0^s\cos\theta$, $y=y_0+\int_0^s\sin\theta$, are
-Fresnel integrals, without closed form. A \emph{ramp} is a clothoid with
+$\nu\ne0$. Its heading is $\theta(s)=\theta_0+\kappa_0s+\nu s^2/2$, and its
+points, $x=x_0+\int_0^s\cos\theta$, $y=y_0+\int_0^s\sin\theta$, reduce
+to the Fresnel integrals, without closed form. A \emph{ramp} is a clothoid with
 $\nu=\pm\mu$; a ramp from $0$ to $\kmax$, of length $\ell_c=\kmax/\mu$,
 turns the heading by $\theta_c=\kmax\ell_c/2$, half of what an arc at full
 lock turns over the same distance. The code replaces a ramp by twelve
@@ -65,7 +67,9 @@ y_c+\Rmin\cos\theta_c)$ that turns the heading from $\theta_c$ to
 $\pi-\theta_c$, then by the mirror image of the ramp in the line
 $y=M_y$, driven from its end to its start. This path has a continuous
 curvature, turns the heading by $\pi$, ends at $(0,2M_y)$, reaches
-$x=M_x+\Rmin$, and has length $2\ell_c+\Rmin(\pi-2\theta_c)$.
+$x=M_x+\Rmin$, and has length $2\ell_c+\Rmin(\pi-2\theta_c)=
+\pi\Rmin+\ell_c$. The half-turn at full lock is shorter by $\ell_c$,
+narrower and reaches less far: $M_y>\Rmin$ and $M_x>0$.
 \end{essthm}
 
 \essfig[0.42\linewidth]{figures/ccuturn}{A U-turn with ramps (orange:
@@ -87,13 +91,16 @@ $\SI{\cnum{uextra}}{\second}$ more.
         \SI{1.5}{\metre} long keeps its pose; the path is cut there into
         \emph{runs}.
   \item \emph{Ramps}: in a run, replace every change of curvature by a
-        ramp of slope $\mu$ (for the speed of arcs, or of reverse).
+        ramp of slope $\mu$ (for the speed of arcs, or of reverse), centred
+        on the change: it turns the heading by as much as what it replaces,
+        but moves the end of the run.
   \item \emph{Adjustment}: adjust the lengths and curvatures
         ($\le\kmax$) of the run until it ends again at its anchor (three
         equations, Levenberg--Marquardt), growing the ramps in stages from
         a fifth of their length (\emph{continuation}).
   \item If that fails or leaves the lawn, try the other Reeds--Shepp words
-        between the same poses, fastest first.
+        between the same poses, fastest first (for turns and transfers
+        only). A part where nothing works is kept as planned.
 \end{steps}
 \end{essmethod}
 
@@ -107,22 +114,26 @@ With ramps the turns reach farther: $a_{\mathrm{turn}}=
 \SI{\cnum{smahead3p}}{\metre}$ for the three-point turn and
 $\SI{\cnum{smaheadfwd}}{\metre}$ for the forward turns, which need
 $\cnum{smhl3p}$ and $\cnum{smhlfwd}$ headland rings: one more than without
-ramps in both cases. Each pair of ramps adds about $\ell_c$ to a turn,
-as far as the heading is concerned: the three-point turn (one pair) takes
+ramps in both cases. Each pair of ramps makes the curved part of a turn
+about $\ell_c$ longer: the three-point turn (one pair) takes
 about $\SI{\cnum{smturn3p}}{\second}$ longer; the forward turns (two
-pairs) about $\SI{\cnum{smturnfwd}}{\second}$, as the adjustment
-shortens their straight segment. On the three example lawns the ramps cost
-\cnum{smrectanglecost}\%, \cnum{sml_shapecost}\% and
-\cnum{smgardencost}\% of the time.
+pairs) about $\SI{\cnum{smturnfwd}}{\second}$, because their straight
+segment becomes about $\ell_c$ shorter. On the rectangle
+and the L-shape the ramps cost
+\cnum{smrectanglecost}\% and \cnum{sml_shapecost}\% of the time. On the
+garden, \SI{\cnum{smgardenkeptshare}}{\percent} of the path had to be kept
+without ramps: the steering cannot follow that plan.
 \end{essex}
 
 \begin{esspitfall}
 \begin{tight}
   \item $\mu$ depends on the speed: the same steering allows sharper
         changes in reverse, which is slower.
-  \item Smoothing a planned path afterwards can push it off the lawn;
-        plan with the smoothed turns from the start, and count the rings
-        with their reach.
+  \item Smoothing a planned path afterwards can push it off the lawn: test
+        the collisions while smoothing, or plan with the smoothed turns from
+        the start, and count the rings with their reach.
+  \item The adjustment can fail, or end on a path far from the planned one:
+        count the jumps left and measure the coverage again.
   \item On a ramp the steering turns at $\dot\delta_{\max}\cos^2\delta$,
         so reaching full lock takes $\SI{\cnum{ramptime}}{\second}$, not
         $\delta_{\max}/\dot\delta_{\max}=\SI{\cnum{locktime}}{\second}$.

@@ -1053,13 +1053,35 @@ def fig_smooth_turns():
 
 
 _SMOOTH = {}
+_KEPT: dict[str, float] = {}
 
 
 def _smooth_plan(name):
+    from mowersim import smooth as sm
     from mowersim.planning.planner import plan
     if name not in _SMOOTH:
         lawn = example_lawns()[name]
-        traj, info = plan(lawn, M, smooth=True)
+        # record the length of the parts that each smoothing keeps as planned
+        whole, part, calls = sm.smooth, sm._smooth_part, []
+
+        def smooth(*args, **kwargs):
+            calls.append([None, 0.0])
+            calls[-1][0], stats = whole(*args, **kwargs)
+            return calls[-1][0], stats
+
+        def smooth_part(pose, run, *args, **kwargs):
+            stats = args[6]
+            before = stats.failed
+            segs = part(pose, run, *args, **kwargs)
+            if segs is run and stats.failed == before + 1:
+                calls[-1][1] += sum(sg.length for sg in run)
+            return segs
+        sm.smooth, sm._smooth_part = smooth, smooth_part
+        try:
+            traj, info = plan(lawn, M, smooth=True)
+        finally:
+            sm.smooth, sm._smooth_part = whole, part
+        _KEPT[name] = next(kept for t, kept in calls if t is traj)
         _SMOOTH[name] = (lawn, traj, info, evaluate(lawn, M, traj))
         from mowersim.planning.planner import time_breakdown
         from mowersim.smooth import curvature_jumps
@@ -1108,6 +1130,37 @@ def fig_smooth_plans():
             ax.tick_params(labelsize=7)
     fig.tight_layout(h_pad=1.5)
     save(fig, "smooth_plans.pdf")
+
+
+def numbers_smooth():
+    """Where the cost of the ramps comes from (section 10.4): the plan without ramps
+    with as many headland passes, the plan of chapter 9 smoothed afterwards, and the
+    parts of the garden's path left without ramps, driven by the controller."""
+    from mowersim.follow import Follower, follow
+    from mowersim.planning.common import Checker
+    from mowersim.planning.planner import plan
+    from mowersim.smooth import smooth
+    for name in ("rectangle", "l_shape", "garden"):
+        lawn, ramps, info, res = _smooth_plan(name)
+        traj, _ = plan(lawn, M, pattern=info["pattern"],
+                       headland_passes=info["headland_passes"])
+        same = evaluate(lawn, M, traj)
+        put(f"sm{name}samecut", 100 * same.coverage, "{:.1f}")
+        put(f"sm{name}sametime", same.time / 60)
+        put(f"sm{name}samecost", 100 * (res.time - same.time) / same.time, "{:.0f}")
+        for key, checker in (("free", None), ("after", Checker(lawn, M, margin=0.05))):
+            traj, stats = smooth(_final(name)[1], M, checker)
+            after = evaluate(lawn, M, traj)
+            put(f"sm{name}{key}cut", 100 * after.coverage, "{:.1f}")
+            put(f"sm{name}{key}time", after.time / 60)
+            put(f"sm{name}{key}coll", after.collisions, "{:d}")
+            print(name, key, after.as_dict(), stats, flush=True)
+    lawn, ramps, info, res = _smooth_plan("garden")
+    put("smgardenkeptshare", 100 * _KEPT["garden"] / sum(sg.length for sg in ramps.segments),
+        "{:.0f}")
+    run = follow(ramps, M, Follower(controller="feedback"))
+    put("smgardenstray", 100 * np.max(run.errors), "{:.0f}")
+    put("smgardenstraycoll", evaluate(lawn, M, run.trajectory).collisions, "{:d}")
 
 
 # ---------------------------------------------------------------- chapter 11
@@ -1344,7 +1397,8 @@ def fig_following():
 # ---------------------------------------------------------------- chapter 12
 
 def fig_learning():
-    from mowersim.planning.learn import FEATURES, dataset, fit, regret_study
+    from mowersim.planning import learn
+    from mowersim.planning.learn import FEATURES, dataset, estimate, fit, regret_study
     from mowersim.planning.swaths import turn_time
     x, y, e = dataset(500, M, seed=0)
     tr, te = slice(0, 400), slice(400, 500)
@@ -1369,7 +1423,29 @@ def fig_learning():
         put(f"lrnw{i}", w[i], fmt)
     put("lrnwcell", w[0] - (-turn_time(M, M.cutting_width - 0.05)), "{:.0f}")
     put("lrnturn", turn_time(M, M.cutting_width - 0.05))
+    # what each feature brings: the test error of models with the first features only
+    for k, word in ((2, "two"), (3, "three")):
+        few = fit(x[tr][:, :k], y[tr]).predict(x[te][:, :k])
+        put(f"lrnmod{word}", 100 * (np.abs(few - y[te]) / y[te]).mean(), "{:.2f}")
+    put("lrnonetrain", int((x[tr][:, 0] == 1).sum()), "{:d}")
+    put("lrnonetest", int((x[te][:, 0] == 1).sum()), "{:d}")
+    # keep the planned time and the estimate of every direction of the 60 cells
+    plans: dict = {}
+    cell_time = learn.cell_time
+
+    def recorded(poly, theta, *args, **kwargs):
+        t = cell_time(poly, theta, *args, **kwargs)
+        if t is not None:
+            plans.setdefault(poly.wkb, []).append((t, estimate(poly, theta, M)))
+        return t
+    learn.cell_time = recorded
     r = np.array(regret_study(60, model, M))
+    learn.cell_time = cell_time
+    cells = [np.array(v).T for v in plans.values() if len(v) >= 2]
+    errs = [100 * (e1 - t1) / t1 for t1, e1 in cells]
+    put("rgerrspread", np.median([np.ptp(v) for v in errs]), "{:.0f}")
+    put("rgmediandir", np.median([100 * (np.median(t1) / t1.min() - 1) for t1, _ in cells]),
+        "{:.0f}")
     best, est, mod = r.T
     put("lrncells", len(r), "{:d}")
     for name, v in (("est", est), ("mod", mod)):
@@ -1377,6 +1453,8 @@ def fig_learning():
         put(f"rg{name}best", int((extra < 1e-9).sum()), "{:d}")
         put(f"rg{name}mean", 100 * extra.mean())
         put(f"rg{name}worst", 100 * extra.max(), "{:.1f}")
+    put("rgdiffer", int((np.abs(est - mod) > 1e-9).sum()), "{:d}")
+    put("rgmodwins", int((mod < est - 1e-9).sum()), "{:d}")
     for name, v in (("estimate", est), ("model", mod)):
         extra = (v - best) / best
         print(f"{name}: extra {100 * extra.mean():.2f}% on average, worst {100 * extra.max():.1f}%,"
@@ -1407,9 +1485,12 @@ def fig_learning():
 
 
 def fig_search_plans():
+    from mowersim.planning.common import Checker
+    from mowersim.planning.learn import cell_time, estimate
     from mowersim.planning.planner import plan
     for name in ("l_shape", "garden"):
         lawn = example_lawns()[name]
+        checker = Checker(lawn, M, margin=0.05)
         for how in ("estimate", "search"):
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
             r = evaluate(lawn, M, traj)
@@ -1418,6 +1499,12 @@ def fig_search_plans():
             put(k + "dirs", ", ".join(f"{x}°" for x in dirs))
             put(k + "time", r.time / 60)
             put(k + "cut", 100 * r.coverage, "{:.1f}")
+            if how == "estimate":               # how far the estimate is from the plan
+                errs = [100 * (1 - estimate(c.polygon, c.theta, M)
+                               / cell_time(c.polygon, c.theta, M, checker=checker))
+                        for c in info["cells"]]
+                put(f"srch{name}errmin", min(errs), "{:.1f}")
+                put(f"srch{name}errmax", max(errs), "{:.1f}")
             print(f"{name} {how}: directions {dirs}, cut {100 * r.coverage:.2f}%, "
                   f"{r.time / 60:.2f} min, collisions {r.collisions}", flush=True)
     num = NUMS[_GROUP[0]]
@@ -1786,7 +1873,7 @@ def fig_ccuturn():
 
 
 def fig_random_cells():
-    """A few random cells of chapter 12, with their swaths and their features."""
+    """Random cells drawn as in chapter 12, with their swaths and their features."""
     from mowersim.planning.learn import features, random_cell
     from mowersim.planning.swaths import swaths
     rng = np.random.default_rng(3)
@@ -1897,7 +1984,8 @@ FIGURES = {
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
     "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order],
-    "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans],
+    "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,
+             numbers_smooth],
     "ch11": [fig_controllers, fig_following],
     "ch12": [fig_random_cells, fig_learning, fig_search_plans],
 }

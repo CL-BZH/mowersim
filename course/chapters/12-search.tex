@@ -3,8 +3,9 @@
 
 The planner of the previous chapters makes many choices with quick
 estimates: the direction of the passes from their length and number, the
-order of the cells from estimated transfers. This last chapter asks how
-good these estimates are, and what can be gained by replacing them, either
+order of the cells from estimated transfers. Chapter~\ref{ch:order} compared
+the second estimate with the plans; this last chapter asks how
+good the first one is, and what can be gained by replacing it, either
 by planning every option and keeping the best (\emph{search}), or by a model
 learned from many planned examples (\emph{learning}). It ends with what the
 course leaves open.
@@ -16,10 +17,10 @@ Chapter~\ref{ch:swaths} estimates the \emph{time of a cell}, that is, the time
 needed to mow this cell: the passes at mowing speed, and one standard turn
 between each pass and the next ($N - 1$ turns for $N$ passes). A planned cell
 differs in
-three ways: the ends of the passes are oblique, so the turns join passes
-whose ends are not side by side; a turn that does not fit is replaced by a
-slower one, or the passes are shortened; and short passes cost a whole
-turn for little grass.
+two ways: where the ends of the passes are oblique, the turns join passes
+whose ends are not side by side; and a turn that does not fit is replaced by a
+slower one, or the passes are shortened. (The last pass is also closer than
+$\lambda$ to its neighbour, which hardly changes the time of its turn.)
 
 To measure the difference, the code draws random convex cells (four to
 seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
@@ -37,7 +38,8 @@ the numbers below can be reproduced.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/random_cells}
-  \caption{Four of the random convex cells (green) with their band of
+  \caption{Four random convex cells drawn in this way (green), with
+    their band of
     \SI{\cnum{learnborder}}{\metre} (grey) and their swaths (blue) in a
     candidate direction; above each, some of the features used below.}
   \label{fig:randomcells}
@@ -50,31 +52,40 @@ average, and up to \SI{\cnum{lrnestmax}}{\percent}; it is too low in all
 \cnum{lrnestlow} of them (it ignores the slower turns at oblique ends and
 the passes shortened to make a turn fit). What matters for the planner,
 however, is
-not the time itself but which direction it picks. For \cnum{lrncells} random
-cells, the code
-plans every candidate direction in which the cell is monotone (directions
+not the time itself but which direction it picks. For \cnum{lrncells} other
+random cells, the code
+plans every candidate direction (a convex cell is monotone in all of them,
+Proposition~\ref{prop:mconvexsets}~(iii);
+directions
 whose plan fails are left out, and cells with fewer than two directions
 that can be planned are drawn again), and compares the best with the one
 the estimate picks: the estimate picks the best direction for
 \cnum{rgestbest} cells, and on average costs \SI{\cnum{rgestmean}}{\percent}
 more than the best (\SI{\cnum{rgestworst}}{\percent} in the worst cell). An
 estimate can be off by several
-percent and still rank the options well, because its errors are similar for
-all the directions of a cell.
+percent and still rank the options well. Its errors are not the same for all
+the directions of a cell: between the smallest and the largest, the gap is
+\cnum{rgerrspread} points of percentage (median over the cells). But the times
+themselves differ much more: the median direction of a cell takes
+\SI{\cnum{rgmediandir}}{\percent} longer than its best one (median over the
+cells). The estimate goes wrong only between two directions whose times differ
+by no more than its errors do, and the mistake usually costs little.
 
 \section{Search}
 \label{sec:search}
 
 The direct answer to an imperfect estimate is not to estimate: plan the
-cell in every candidate direction and keep the fastest. Each plan of a cell
+cell in every candidate direction and keep the fastest. This finds the best
+candidate for the cell mowed alone; the transfers to the cell and from it are
+not counted. Each plan of a cell
 takes a fraction of a second here, so for a few cells and a dozen
 directions, search is affordable; for many more choices made together (the
 decomposition, the directions and the order of the cells), the number of
 combinations grows too fast to plan them all, and the estimates come back
 as the way to prune them.
 
-On the example lawns, \cnum{srchverdict}. Planning every candidate
-direction of each cell of the L-shape and of the garden (with the lawn's own
+On the L-shape and on the garden, \cnum{srchverdict}. Planning every candidate
+direction of each of their cells (with the lawn's own
 boundary, and the lateral
 order of the passes; search ranks the directions with the lateral order
 whatever the order of the plan) picks the directions
@@ -85,9 +96,12 @@ whatever the order of the plan) picks the directions
 \SI{\cnum{srchl_shapesearchtime}}{\minute} and
 \SI{\cnum{srchgardensearchtime}}{\minute} with search, against
 \SI{\cnum{srchl_shapeestimatetime}}{\minute} and
-\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. Their cells
-are close to rectangles, where the estimate is at its best; the random
-cells above, with their oblique sides, are where it errs.
+\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. The cells of
+the L-shape are rectangles, for which the estimate is nearly exact (at most
+\SI{\cnum{srchl_shapeerrmax}}{\percent} too low). The cells of the garden have
+curved and oblique sides: there the estimate is \cnum{srchgardenerrmin} to
+\SI{\cnum{srchgardenerrmax}}{\percent} too low, as on the random cells
+above, and it still picks the best candidate for each of them.
 
 \section{Learning a better estimate}
 \label{sec:learning}
@@ -102,16 +116,18 @@ direction of the passes), $f_4$ the number of passes shorter than
 two ends
 per turn, on average, relative to the spacing $\lambda$ (how oblique the
 ends are; $f_5 = 0$ for a single pass). The estimate itself is not one of them:
-it is a combination of $f_1$ and $f_2$, and with it the weights could not be
+it is $f_2/v_{\mathrm{mow}} + (f_1 - 1)\,T(1)$, a combination of $f_1$, $f_2$
+and a constant, and with it the weights could not be
 read one by one. The model is linear,
 \[
   \hat t = \beta_0 + \sum_{i=1}^{5} \beta_i f_i ,
 \]
 fitted by least squares (Proposition~\ref{prop:mridge}, with a little ridge
-regularisation, applied to
+regularisation, $\alpha_{\mathrm r} = 10^{-3}$, applied to
 all the weights including $\beta_0$, after dividing each feature by its
 largest absolute value) on 400 planned examples and tested on
-\cnum{lrntest} others (Figure~\ref{fig:features}).
+\cnum{lrntest} others (Figure~\ref{fig:features}). Every example is a new
+random cell in one direction, so no cell serves both to fit and to test.
 
 \begin{figure}[H]
   \centering
@@ -148,7 +164,7 @@ largest absolute value) on 400 planned examples and tested on
 The learned model is off by \SI{\cnum{lrnmodmean}}{\percent} on average on
 the test cells (\SI{\cnum{lrnmodmax}}{\percent} at most), against
 \SI{\cnum{lrnestmean}}{\percent} for the estimate alone. Its weights say
-what the estimate misses. It keeps the estimate almost unchanged,
+what the estimate misses on such cells. It keeps the estimate almost unchanged,
 \SI{\cnum{lrnw1}}{\second} per pass and \SI{\cnum{lrnw2}}{\second} per
 metre of pass ($\beta_1$ and $\beta_2$, against
 \SI{\cnum{lrnturn}}{\second} per turn and $1/\cnum{mvmow} =
@@ -158,16 +174,36 @@ that the ends of the passes jump from one pass to the next ($\beta_3$), and
 \SI{\cnum{lrnwcell}}{\second} per cell (its constant $\beta_0 =
 \SI{\cnum{lrnw0}}{\second}$, against \SI{-\cnum{lrnturn}}{\second} for the
 estimate, which counts one turn fewer than passes). The two other weights
-are negligible ($\beta_4 = \SI{\cnum{lrnw4}}{\second}$ per short pass,
-$\beta_5 = \SI{\cnum{lrnw5}}{\second}$): once the jumps are counted, the
-short passes and the obliqueness add nothing. Used to choose the directions
+are small ($\beta_4 = \SI{\cnum{lrnw4}}{\second}$ per short pass,
+$\beta_5 = \SI{\cnum{lrnw5}}{\second}$), and their features bring almost
+nothing: fitted without $f_4$ and $f_5$, the model is off by
+\SI{\cnum{lrnmodthree}}{\percent} on average on the test cells. Fitted with
+$f_1$ and $f_2$ alone, it is off by \SI{\cnum{lrnmodtwo}}{\percent}: most of
+the gain over the estimate comes from the constant and from the weights of the
+passes and of their length, and the jumps add a little.
+
+The model is not better on every cell. The fit makes the squares of the errors
+small in seconds, not in percent, and it has almost no example of the cells
+that the model predicts badly: a cell mowed in a single pass takes
+$f_2/v_{\mathrm{mow}}$, exactly
+the estimate, while the model adds about $\beta_0 + \beta_1 =
+\cnum{lrnw0} + \cnum{lrnw1} =
+\SI{\fpeval{round(\cnum{lrnw0} + \cnum{lrnw1}, 1)}}{\second}$, whatever the
+length of the pass (only \cnum{lrnonetrain} of the 400 examples have a single
+pass, and \cnum{lrnonetest} of the test cells). A learned estimate is to be
+trusted only for cells like those it was fitted on.
+
+Used to choose the directions
 of the same \cnum{lrncells} cells, it picks the best direction for
 \cnum{rgmodbest} cells instead of \cnum{rgestbest}, and costs
 \SI{\cnum{rgmodmean}}{\percent} more than the best on average instead of
 \SI{\cnum{rgestmean}}{\percent}; the worst cell costs
 \SI{\cnum{rgmodworst}}{\percent} with the model and
 \SI{\cnum{rgestworst}}{\percent} with the estimate
-(Figure~\ref{fig:learning}).
+(Figure~\ref{fig:learning}). The two choose different directions for
+\cnum{rgdiffer} cells only, and the model's is the faster for
+\cnum{rgmodwins} of these: a sign that the model chooses better, but too few
+cells to say by how much.
 
 \begin{figure}[H]
   \centering
@@ -189,13 +225,14 @@ The project this course grew from tried another route: learn the whole
 path, cell by cell on a grid, with reinforcement learning and Monte Carlo
 tree search. On a real lawn with a car-like mower, the experience of these
 chapters suggests where learning fits best. The geometry (offsets, swaths,
-the shortest paths of a car) has exact answers, and the planner computes
-them reliably; a learned policy would have to rediscover them, and would
+the shortest paths of a car) has formulas with proofs, which the planner uses;
+a learned policy would have to rediscover them, and by itself would
 give no guarantee that the mower stays on the lawn. What remains are the
 choices made with estimates: the cuts, the directions, the order, the
-pattern of the passes. These are few, discrete, and each can be evaluated
-by planning, which is the setting where search (Monte Carlo tree search
-among them) and learned estimates do well: learning proposes, the planner
+pattern of the passes. Once the candidates are listed, these choices are few
+and discrete, and each can be evaluated
+by planning, a setting that suits search (Monte Carlo tree search
+among them) and learned estimates: learning proposes, the planner
 checks.
 
 \section{What is left}
@@ -203,15 +240,19 @@ checks.
 \begin{description}
   \item[Variable clearance.]
     \leavevmode\\
-    The first headland pass keeps the same clearance all along; a clearance
-    that grows only where the swing-out needs it would leave less uncut.
+    The first headland pass keeps the same slack $\varepsilon$ all along
+    (Section~\ref{sec:border}); a slack that grows only near the corners,
+    where a shifted turn needs it (Section~\ref{sec:corners}), could leave less
+    uncut.
   \item[Continuous-curvature paths.]
     \leavevmode\\
     The turns with ramps of Chapter~\ref{ch:smooth} are adjusted from
     Reeds--Shepp paths; the continuous-curvature paths built directly from
     circles and clothoids (Fraichard and Scheuer~\cite{fraichard2004reeds}),
-    not optimal either but close to the Reeds--Shepp paths, would avoid the
-    numerical adjustment and could be faster.
+    not the shortest either, but closer and closer to the Reeds--Shepp
+    paths when the steering can turn faster and faster, would avoid the
+    numerical adjustment; whether the turns would be faster remains to be
+    measured.
   \item[Coverage as a goal.]
     \leavevmode\\
     The planner aims at covering the lawn and measures the result; it could
@@ -221,8 +262,8 @@ checks.
     \leavevmode\\
     Slopes, wet grass that makes the wheels slip, the side where the deck
     throws the grass, a fuel tank or a battery, people and animals crossing
-    the lawn: each changes the model or the plan, and each can be added to
-    the simulator in the same way, measured by the same function. Slopes,
+    the lawn: each changes the model or the plan, and has to be added to the
+    simulator before its cost can be measured. Slopes,
     for one, have been brought into the decomposition of a field and the
     choice of the driving direction~\cite{jin2011coverage}, and into the
     choice of the direction and the order of the passes by their energy
@@ -230,11 +271,12 @@ checks.
 \end{description}
 
 \begin{inwords}
-  Quick estimates are good enough for most choices, and planning every
-  option is the surest improvement where it is affordable. A model learned
+  The quick estimate of the time of a cell picks the best direction for most
+  of the cells tried here, and planning every candidate direction settles the
+  others, where it is affordable. A model learned
   from plans sits between the two. Learning is most useful here not to
-  replace the geometry, which has exact answers, but to make the few
-  high-level choices faster.
+  replace the geometry, for which there are formulas and proofs, but to make
+  the few high-level choices faster.
 \end{inwords}
 
 \begin{incode}

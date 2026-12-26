@@ -2,9 +2,10 @@
 \esschapter{ch:paths}{Shortest paths}{Between two poses, the shortest
 path of a car with a bounded curvature is made of full-lock arcs and
 straight lines: one of six words of three letters when it drives forward
-only (Dubins), one of 48 words of at most five letters when it may
-reverse (Reeds and Shepp). Normalising the poses and two symmetries
-reduce the formulas to a few; time, not length, decides between paths.}
+only (Dubins); when it may reverse, one of 48 words of at most five letters
+is always among the shortest paths (Reeds and Shepp). Normalising the poses
+and two symmetries reduce the formulas to a few; time, not length, decides
+between paths.}
 
 \esssection{The problem}
 
@@ -49,8 +50,8 @@ In the normalised problem (curvature at most $1$ in absolute value,
 lengths in turning radii; $\pw{L}$, $\pw{R}$: arcs at full lock to the
 left and to the right, $\pw{S}$: a straight line, $\pw{C}$: an arc on
 either side), between any
-two poses a shortest drivable path that only drives forward exists, and it is
-one of the six words
+two poses a shortest drivable path that only drives forward exists, and every
+such shortest path is one of the six words
 \[
   \pw{LSL},\quad \pw{RSR},\quad \pw{LSR},\quad \pw{RSL}\quad
   (\text{type }\pw{CSC}),\qquad
@@ -77,7 +78,9 @@ Then $\pw{L}^+\pw{S}^+\pw{L}^+$ with the lengths
   \ell_1=\alpha\bmod2\pi,\qquad\ell_2=|C_1-C_0|,\qquad
   \ell_3=(\varphi-\alpha)\bmod2\pi
 \]
-drives from $(0,0,0)$ to $(x,y,\varphi)$.
+drives from $(0,0,0)$ to $(x,y,\varphi)$. If $C_1\ne C_0$, no other lengths
+$\ell_1,\ell_3\in[0,2\pi)$, $\ell_2\ge0$ do; if $C_1=C_0$, take $\alpha=0$: a
+single arc of length $\varphi\bmod2\pi$.
 \esswords{the straight line is the outer common tangent of the two left
 circles; each arc turns the heading to the direction of that tangent, or
 from it to the final heading.}
@@ -113,8 +116,8 @@ $4.3368$ turning radii.
 
 \begin{essthm}[3]{Reeds and Shepp, 1990}{thm:reedsshepp}
 In the normalised problem, if the vehicle may also reverse, a shortest
-drivable path between two poses is one of 48 words of at most five segments,
-with at most two
+drivable path between any two poses exists, and at least one of the shortest
+paths is one of 48 words of at most five segments, with at most two
 cusps, in nine families ($\pw{C}$: an arc on either side; $\pw{C}_u$: two
 arcs of the same length $u$; $\pw{C}_{\pi/2}$: a quarter turn):
 \[
@@ -145,6 +148,24 @@ $\ell_3=5.6260$, a total of $16.78$.
 
 \esssection{The mowing case}
 
+\begin{essthm}[2]{Three-point turn}{prop:threepointturn}
+Let $0\le\Delta\le2R$ and $\cos\psi=(2R-\Delta)/(4R)$ with
+$\frac\pi3\le\psi\le\frac\pi2$. With reverse allowed and $|\kappa|\le1/R$,
+every drivable path from $(0,0,0)$ to $(0,\Delta,\pi)$ is at least $\pi R$
+long, and $\pw{L}^+\pw{R}^-\pw{L}^+$ with arcs $\psi R$, $(\pi-2\psi)R$,
+$\psi R$ gets there with the length $\pi R$. If $\Delta<2R$, there are
+infinitely many shortest paths.
+\esswords{the heading must turn by $\pi$, which takes $\pi R$ at least; the
+three-point turn wastes nothing, whatever $\Delta\le2R$.}
+\end{essthm}
+
+\begin{essthm}[2]{Bulb turn}{prop:bulb}
+Let $0\le\Delta<2R$ and $\cos\chi=(2R+\Delta)/(4R)$ with
+$0<\chi\le\frac\pi3$. The word $\pw{R}^+\pw{L}^+\pw{R}^+$ with arcs $\chi R$,
+$(\pi+2\chi)R$, $\chi R$ drives from $(0,0,0)$ to $(0,\Delta,\pi)$; its length
+is $(\pi+4\chi)R$, and no path that only drives forward is shorter.
+\end{essthm}
+
 \begin{essdef}[3]{Time of a path}{def:time}
 With $v_{\mathrm{mow}}$ the forward speed on straight lines,
 $v_{\mathrm{turn}}$ on arcs, $v_{\mathrm{rev}}$ in reverse, and
@@ -173,9 +194,9 @@ $\SI{\cnum{rslen}}{\metre}$ long with \cnum{tpcusps} cusps, takes
 $\SI{\cnum{tptime}}{\second}$: faster, and the
 rear axle goes only $\SI{\cnum{reachrs}}{\metre}$ beyond the end of the
 pass, against $\SI{\cnum{reachdubins}}{\metre}$.
-\esswords{for a car-like mower the closest next strip is the hardest to
-reach, being nearer than $2\Rmin$; reverse turns a long loop into a
-short three-point turn, and is worth its stops.}
+\esswords{the next pass is nearer than $2\Rmin$; driving forward only, that
+costs a loop. Reverse replaces the loop by a short three-point turn, and, for
+this mower, is worth its stops.}
 \end{essex}
 
 \essfig[0.85\linewidth]{figures/next_pass}{Turning into the next pass:
@@ -192,7 +213,8 @@ Figure~\bk{fig:nextpass}).}
   \item Drive each candidate with the exact arc formulas, and keep those
         that end at the goal.
   \item Return the shortest, or, among the candidates, the one of least
-        time; the latter is the best candidate, not a time-optimal path.
+        time; the latter is the best candidate, not always
+        a time-optimal path.
 \end{steps}
 \end{essmethod}
 

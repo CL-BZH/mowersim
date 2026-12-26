@@ -283,7 +283,8 @@ MARGIN = 0.05         # default margin between the footprint and the border (m)
 
 
 def next_pass(M, put):
-    """Chapter 4: the turn into the next pass (Section 4.5, Example 4.10)."""
+    """Chapter 4: the turn into the next pass (its last section, with the
+    example "Bulb turn or three-point turn?")."""
     from mowersim import Pose
     from mowersim.paths import candidates
     R4 = rnd(M.min_radius, 4)
@@ -303,10 +304,17 @@ def next_pass(M, put):
     words = candidates(a, b, M.min_radius)
     ties = sum(1 for wd in words if abs(wd.length - words[0].length) < 1e-6)
     put("rsties", ["one", "two", "three", "four", "five", "six"][ties - 1])
-    # Example 4.10: the bulb turn (three forward arcs) and the three-point turn
+    # that example: the bulb turn (three forward arcs) and the three-point turn
     arcs = [rnd(abs(g.length), 4) for g in dub]
     put("bulbone", arcs[0], "{:.4f}")
     put("bulbtwo", arcs[1], "{:.4f}")
+    r2, r4, s2 = rnd(2 * R4, 4), rnd(4 * R4, 4), rnd(s, 2)
+    put("twoRfour", r2, "{:.4f}")
+    put("fourRfour", r4, "{:.4f}")
+    put("bulbcos", (r2 + s2) / r4, "{:.4f}")
+    put("bulbdeg", deg(math.acos((r2 + s2) / r4)), "{:.1f}")
+    put("tpcos", (r2 - s2) / r4, "{:.4f}")
+    put("tpdeg", deg(math.acos((r2 - s2) / r4)), "{:.1f}")
     tot = rnd(sum(arcs), 4)
     put("bulbsum", tot, "{:.4f}")
     put("bulbtime", tot / M.v_turn)

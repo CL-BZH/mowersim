@@ -173,7 +173,8 @@ it can only drive forward, then when it can also reverse?
       in reverse at the same times as the path;
     \item its length is $\int |\tilde v|\,dt = \frac1R\int |v|\,dt =
       \ell/R$;
-    \item its curvature $\tilde\kappa$ satisfies
+    \item its curvature $\tilde\kappa$, wherever the mower moves
+      ($v \ne 0$), satisfies
       $d\tilde\theta/dt = \tilde v\,\tilde\kappa$, and
       $d\tilde\theta/dt = d\theta/dt = v\,\kappa = \tilde v\,(R\kappa)$,
       so $\tilde\kappa = R\kappa$: $|\kappa| \le 1/R$ becomes
@@ -265,12 +266,12 @@ $|d\theta/ds| \le 1$, turning the heading by an angle $\Delta\theta$ takes at
 least the distance
 $|\Delta\theta|$. Nothing says yet where the path turns, nor that the
 steering should be at full lock or straight: this is what the theorem
-proves (the shortest paths of Figure~\ref{fig:dubinswords} begin and end
-with arcs).
+says (the paths of Figure~\ref{fig:dubinswords}, for example, all begin and
+end with arcs).
 
 \begin{theorem}[unbreakable]{Dubins, 1957}{dubins}
   Between any two poses, a shortest drivable path that only drives forward
-  exists, and it is one of the six words
+  exists, and every such shortest path is one of the six words
   \[
     \pw{LSL},\quad \pw{RSR},\quad \pw{LSR},\quad \pw{RSL} \quad
     (\text{type } \pw{CSC}),
@@ -286,7 +287,7 @@ with arcs).
 
 The proof~\cite{dubins1957curves} is
 beyond this course (LaValle~\cite{lavalle2006planning}, Section~15.3,
-sketches it with optimal control); the theorem turns an optimisation over
+names its main tool, optimal control); the theorem turns an optimisation over
 all paths into a choice among six candidates, each given by a closed
 formula. The idea of the
 $\pw{CSC}$ formulas is plain geometry: the first arc runs on one of the two
@@ -314,6 +315,10 @@ to the goal, and the straight line is a common tangent of these circles
   \label{fig:dubinswords}
 \end{figure}
 
+There can be more than one shortest path: to the goal $(0, 0, \pi)$, a
+$\pw{RLR}$ word and its mirror image $\pw{LRL}$ have the same length, the
+least one (Proposition~\ref{prop:bulb} with $\Delta = 0$).
+
 \begin{proposition}{The word $\pw{LSL}$}{lsl}
   Let $C_0 = (0, 1)$ be the centre of the left circle of the start pose and
   $C_1 = (x - \sin\varphi,\; y + \cos\varphi)$ the centre of the left circle
@@ -330,6 +335,10 @@ to the goal, and the straight line is a common tangent of these circles
   $(x, y, \varphi)$. On a circle of radius $1$, the length of an arc is the
   angle it turns, in radians: $\ell_1$ and $\ell_3$ are also the angles
   by which the two arcs turn the heading.
+
+  If $C_1 \ne C_0$, no other lengths $\ell_1, \ell_3 \in [0, 2\pi)$ and
+  $\ell_2 \ge 0$ do. If $C_1 = C_0$, the choice $\alpha = 0$ gives the
+  shortest of these paths: a single arc, of length $\varphi \bmod 2\pi$.
 \end{proposition}
 
 \begin{figure}[H]
@@ -479,6 +488,29 @@ to the goal, and the straight line is a common tangent of these circles
       \]
   \end{itemize}
   So the word ends at the pose $(x, y, \varphi)$.
+
+  \emph{Step 4: no other lengths.} Let $\pw{L}^+\pw{S}^+\pw{L}^+$ with the
+  lengths $\ell_1, \ell_3 \in [0, 2\pi)$ and $\ell_2 \ge 0$ drive to $(x, y,
+  \varphi)$, and let $\beta$ be the heading along its straight line. By
+  Step~2, the line starts at $C_0 - \bn_\beta$ and ends at $C_1 -
+  \bn_\beta$, so
+  \[
+    C_1 - C_0 = (C_1 - \bn_\beta) - (C_0 - \bn_\beta)
+      = \ell_2\,(\cos\beta, \sin\beta) ,
+  \]
+  and therefore $\ell_2 = |C_1 - C_0|$. The first arc turns the heading from
+  $0$ to $\beta$ and the last one from $\beta$ to $\varphi$, so $\ell_1 =
+  \beta \bmod 2\pi$ and $\ell_3 = (\varphi - \beta) \bmod 2\pi$.
+  \begin{itemize}
+    \item If $C_1 \ne C_0$, then $\ell_2 > 0$ and $\beta$ is the direction
+      of $C_1 - C_0$, that is, $\beta = \alpha$ modulo $2\pi$: the lengths
+      are those of the statement.
+    \item If $C_1 = C_0$, then $\ell_2 = 0$ and the length of the path is
+      $\ell_1 + \ell_3$, which is equal to $\varphi$ modulo $2\pi$ and is
+      $\ge 0$. It is therefore at least $\varphi \bmod 2\pi$, the length
+      obtained with $\alpha = 0$ ($\ell_1 = 0$, $\ell_3 = \varphi \bmod
+      2\pi$). \qedhere
+  \end{itemize}
 \end{proof}
 
 \begin{example}{$\pw{LSL}$ to $(4, 1.5, 60°)$}{lslnum}
@@ -502,9 +534,10 @@ really reach the goal, and returns the shortest.
 \section{With reverse: Reeds--Shepp paths}
 \label{sec:reedsshepp}
 
-\begin{theorem}{Reeds and Shepp, 1990}{reedsshepp}
-  If the vehicle may also reverse, a shortest drivable path between two poses
-  is one of 48 words of at most five segments, with at most two cusps.
+\begin{theorem}[unbreakable]{Reeds and Shepp, 1990}{reedsshepp}
+  If the vehicle may also reverse, a shortest drivable path between any two
+  poses exists, and at least one of the shortest paths is one of 48 words of
+  at most five segments, with at most two cusps.
   Writing $\pw{C}$ for an arc on either side ($\pw{L}$ or $\pw{R}$), they form
   nine families,
   written with ``$|$'' at a cusp:
@@ -520,8 +553,11 @@ really reach the goal, and returns the shortest.
 \end{theorem}
 
 The proof~\cite{reeds1990optimal} is beyond this course too; Section~15.3
-of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning} presents
-both families with the geometric arguments behind them.
+of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning} lists the
+48 words, with the range of each of their arcs. The theorem says ``at least
+one'', where Theorem~\ref{thm:dubins} says ``every'': with reverse, there can
+be infinitely many shortest paths, most of them with more than two cusps
+(Proposition~\ref{prop:threepointturn}).
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
 goals.
 
@@ -539,7 +575,7 @@ goals.
 The 48 words do not need 48 formulas. Two symmetries map solutions onto
 solutions:
 
-\begin{proposition}{Time flip and reflection}{symmetries}
+\begin{proposition}[unbreakable]{Time flip and reflection}{symmetries}
   Suppose a word, with letters $\pw{X}_1 \dots \pw{X}_k$ (each $\pw{L}$,
   $\pw{R}$ or $\pw{S}$) and signed lengths $s_1, \dots,
   s_k$, drives from $(0, 0, 0)$ to $(x, y, \varphi)$. Then
@@ -636,7 +672,7 @@ its reflection reaches $(x, -y, -\varphi)$, and its flip and reflection
 together reach $(-x, -y, \varphi)$. Now suppose a formula is known for one
 word $W$: given a goal, it returns the lengths of $W$ that reach it, or
 says that there are none. It then also gives the three words obtained
-from $W$ by the symmetries, at no cost. To reach $(x, y, \varphi)$:
+from $W$ by the symmetries. To reach $(x, y, \varphi)$:
 \begin{itemize}
   \item with the time flip of $W$: apply the formula to $(-x, y, -\varphi)$,
     then change the signs of the lengths;
@@ -670,9 +706,9 @@ $\pw{LSR}$), $\pw{C|C}_{\pi/2}\pw{SC}$ ($\pw{LRSL}$ and $\pw{LRSR}$) and
 $\pw{CSC}_{\pi/2}\pw{|C}$ ($\pw{LSRL}$ and
 $\pw{LSLR}$). The other six need one: twelve base formulas in all, which applied
 to the four goals give the 48 words. Reeds and Shepp count up to 68 formulas,
-because the equations of the words of five families ($\pw{C|C|C}$, $\pw{C|CC}$,
-$\pw{CC|C}$, $\pw{CC}_u\pw{|C}_u\pw{C}$ and
-$\pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C}$) have two roots; they
+because the equations of some words have two roots (those of $\pw{C|C|C}$,
+for example, where the middle circle can be on either side of the line of the
+two other centres); they
 observed that one formula per word always sufficed, without proving it, and
 the code uses one.
 
@@ -743,8 +779,9 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
 So a wrong word formula cannot make the planner return a path that misses
 the goal: the path it computes ends elsewhere, step 3 rejects it, and the
 planner returns another word. What the error costs is the word it was
-meant to give. If that word was the shortest, the planner returns a longer
-one, still correct but not optimal, and nothing in steps 1 to 4 notices.
+meant to give. If that word was the only shortest one, the planner returns a
+longer one, still correct but not optimal, and nothing in steps 1 to 4
+notices.
 Two weak points remain: a lost word, and an error in the code of the arc
 formulas themselves, since step 3 trusts them.
 
@@ -796,15 +833,18 @@ things.
     Reeds--Shepp ones.
 \end{enumerate}
 Test 1 covers an error in the arc formulas; tests 2 to 5 cover lost words,
-each in a different way.
+each in a different way. Their goals are drawn at random, so the five tests
+say nothing about the special goals that one or two pieces suffice to reach,
+where some lengths of the words are exactly $0$.
 
 \section{The mowing case: turning into the next pass}
 \label{sec:nextpass}
 
-Every back-and-forth pattern meets the same manoeuvre: at the end of a pass
-heading east, go to the start of the next pass, one cutting width $w$ over
-minus a small overlap $o$ between neighbouring bands, heading west: the goal
-$(0, w - o, 180°)$ from $(0, 0, 0)$. For the default mower, with $o =
+In the plainest back-and-forth pattern, every turn is the same manoeuvre (or
+its mirror image): at the end of a pass heading east, go to the start of the
+next pass, one cutting width $w$ over minus a small overlap $o$ between
+neighbouring bands, heading west: the goal $(0, w - o, 180°)$ from
+$(0, 0, 0)$. For the default mower, with $o =
 \SI{\cnum{ocm}}{\centi\metre}$, $w - o = \cnum{mw} - \cnum{om} =
 \SI{\cnum{sp}}{\metre}$, with $\Rmin = \SI{\cnum{flRfour}}{\metre}$; in
 normalised coordinates, $(0,\; \cnum{sp} / \cnum{flRfour},\; \pi) = (0,
@@ -814,19 +854,292 @@ The difficulty is that the next pass is too close. Turning round on a
 single circle, a half-turn at full lock, brings the mower back heading the
 other way on a line $2\Rmin$ to the side of where it started, the diameter
 of the circle ($\SI{\cnum{twoR}}{\metre}$ for the default mower). The next
-pass is
-only $w - o$ to the side, much less than $2\Rmin$. Driving
-forward only, the mower cannot simply turn round: it must first swing away
-from the next pass, then loop back, a ``bulb'' turn $\pw{RLR}$ of
-\SI{\cnum{bulblen}}{\metre} (Figure~\ref{fig:nextpass}, left). With
-reverse, it can make a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ instead, only
-\SI{\cnum{rslen}}{\metre} long
+pass of the default mower is
+only $w - o$ to the side, much less than $2\Rmin$. Write $\Delta$ for the
+distance to the side, in metres. Forward only, the shortest path to a pass at
+$\Delta < 2\Rmin$ first swings away from it, then loops back: a ``bulb''
+turn. With reverse, a three-point turn does it, and is never longer than the
+half-turn. Each of these turns is fixed by one angle, $\psi$ or $\chi$, the
+angle of its first arc (Figure~\ref{fig:turnangles}). The next two
+propositions compute this angle, for any turning radius $R$ ($R = \Rmin$ for
+the mower).
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+    \def\D{0.6433}
+    \pgfmathsetmacro{\p}{acos((2-\D)/4)}
+    \coordinate (C0) at (0,1);
+    \coordinate (C1) at (0,\D-1);
+    \coordinate (M) at ({2*sin(\p)},\D/2);
+    \begin{scope}
+      \clip (-1.02,-0.8) rectangle (3.1,1.45);
+      \draw[black!30] (C0) circle (1) (C1) circle (1) (M) circle (1);
+    \end{scope}
+    \draw[densely dotted] (C0) -- (M) -- (C1) (C0) -- (0,0);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=-90,
+      end angle=-90+\p, radius=1] coordinate (A);
+    \draw[very thick, red!75!black] (A) arc[start angle=90+\p,
+      end angle=270-\p, radius=1] coordinate (B);
+    \draw[very thick, blue!70!black] (B) arc[start angle=90-\p,
+      end angle=90, radius=1] coordinate (G);
+    \coordinate (O) at (0,0);
+    \pic[draw, "$\psi$", angle radius=0.25cm, angle eccentricity=1.75]
+      {angle=O--C0--M};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.5,0);
+    \draw[->, very thick, violet] (G) -- ++(-0.5,0);
+    \fill[green!50!black] (0,0) circle (0.04);
+    \fill[violet] (G) circle (0.04);
+    \fill (A) +(-0.05,-0.04) -- +(0.05,-0.04) -- +(0,0.06) -- cycle;
+    \fill (B) +(-0.05,-0.04) -- +(0.05,-0.04) -- +(0,0.06) -- cycle;
+    \fill (C0) circle (0.03) node[above] {$C_0$};
+    \fill (C1) circle (0.03) node[below] {$C_1$};
+    \fill (M) circle (0.03) node[right] {$M$};
+    \draw[<->] (-1.25,0) -- (-1.25,\D) node[midway, left] {$\Delta$};
+    \draw[densely dotted] (-1.3,0) -- (0,0) (-1.3,\D) -- (-0.5,\D);
+    \node at (0.9,-1.05) {(a) $\pw{L}^+\pw{R}^-\pw{L}^+$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    \def\D{0.6433}
+    \pgfmathsetmacro{\c}{acos((2+\D)/4)}
+    \coordinate (C0) at (0,-1);
+    \coordinate (C1) at (0,\D+1);
+    \coordinate (M) at ({2*sin(\c)},\D/2);
+    \begin{scope}
+      \clip (-1.02,-1.45) rectangle (3.1,2.1);
+      \draw[black!30] (C0) circle (1) (C1) circle (1) (M) circle (1);
+    \end{scope}
+    \draw[densely dotted] (C0) -- (M) -- (C1) (C0) -- (0,0);
+    \draw[very thick, blue!70!black] (0,0) arc[start angle=90,
+      end angle=90-\c, radius=1] arc[start angle=270-\c,
+      end angle=450+\c, radius=1] arc[start angle=-90+\c,
+      end angle=-90, radius=1] coordinate (G);
+    \coordinate (O) at (0,0);
+    \pic[draw, "$\chi$", angle radius=0.45cm, angle eccentricity=1.4]
+      {angle=M--C0--O};
+    \draw[->, very thick, green!50!black] (0,0) -- (0.5,0);
+    \draw[->, very thick, violet] (G) -- ++(-0.5,0);
+    \fill[green!50!black] (0,0) circle (0.05);
+    \fill[violet] (G) circle (0.05);
+    \fill (C0) circle (0.035) node[below] {$C_0$};
+    \fill (C1) circle (0.035) node[above] {$C_1$};
+    \fill (M) circle (0.035) node[right] {$M$};
+    \draw[<->] (-1.25,0) -- (-1.25,\D) node[midway, left] {$\Delta$};
+    \draw[densely dotted] (-1.3,0) -- (0,0) (-1.3,\D) -- (-0.5,\D);
+    \node at (0.9,-1.75) {(b) $\pw{R}^+\pw{L}^+\pw{R}^+$};
+  \end{tikzpicture}
+  \caption{The two turns into a pass at $\Delta < 2R$ to the side, from the
+    start (green) to the goal (violet), drawn for the default mower. Blue:
+    forward, red: reverse, black triangles: cusps, grey: parts of the circles
+    of radius $R$, of centres $C_0$, $M$ and $C_1$, that carry the arcs. The
+    first arc turns by the angle $\psi$ (a) or $\chi$ (b) about $C_0$.}
+  \label{fig:turnangles}
+\end{figure}
+
+\begin{proposition}{Three-point turn}{threepointturn}
+  Let $R > 0$ and $0 \le \Delta \le 2R$, and let the angle $\psi$ be given by
+  \[
+    \cos\psi = \frac{2R - \Delta}{4R}, \qquad
+    \frac{\pi}{3} \le \psi \le \frac{\pi}{2} .
+  \]
+  With reverse allowed and $|\kappa| \le 1/R$:
+  \begin{enumerate}[label=(\roman*)]
+    \item every drivable path from $(0, 0, 0)$ to $(0, \Delta, \pi)$ has a
+      length of at least $\pi R$;
+    \item the word $\pw{L}^+\pw{R}^-\pw{L}^+$ with arcs of lengths $\psi R$,
+      $(\pi - 2\psi) R$ and $\psi R$ drives from $(0, 0, 0)$ to
+      $(0, \Delta, \pi)$, and its length is $\pi R$: it is a shortest path;
+    \item if $\Delta < 2R$, there are infinitely many shortest paths.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  By Proposition~\ref{prop:normalise}, we can measure lengths in units of $R$:
+  take $R = 1$ and $0 \le \Delta \le 2$. The path is to end with the heading
+  $\pi$ up to a multiple of $2\pi$. We bound the length from the change of
+  heading, then drive the word.
+
+  \emph{Step 1: a path cannot be shorter than $\pi$.} Let $\theta(t)$ be the
+  heading, $v(t)$ the signed speed and $\ell$ the length of a drivable path
+  that arrives at the time $t_1$. By Theorem~\ref{thm:bicycle}, $d\theta/dt =
+  v\,\kappa$ with $|\kappa| \le 1$, so
+  \[
+    |\theta(t_1) - \theta(0)| = \left|\int_0^{t_1} v\,\kappa\,dt\right|
+    \le \int_0^{t_1} |v|\,dt = \ell .
+  \]
+  Now $\theta(0) = 0$ and $\theta(t_1) = \pi + 2k\pi$ for some integer $k$, and
+  $|\pi + 2k\pi| = |2k + 1|\,\pi \ge \pi$. Therefore $\ell \ge \pi$, which is
+  (i).
+
+  \emph{Step 2: a path whose heading always increases.} On an $\pw{L}^+$, the
+  direction is $+1$ and the curvature $+1$; on an $\pw{R}^-$, they are $-1$
+  and $-1$. In both cases the heading increases by the distance driven. So
+  along a path that only uses $\pw{L}^+$ and $\pw{R}^-$, of total length
+  $\pi$, the heading goes from $0$ to $\pi$, and it can serve as the variable:
+  between the headings $\theta$ and $\theta + d\theta$, the mower moves by
+  $\sigma(\theta)\,(\cos\theta, \sin\theta)\,d\theta$, where $\sigma(\theta) =
+  +1$ on an $\pw{L}^+$ and $-1$ on an $\pw{R}^-$. The path ends at
+  \[
+    x = \int_0^\pi \sigma(\theta)\cos\theta\,d\theta , \qquad
+    y = \int_0^\pi \sigma(\theta)\sin\theta\,d\theta .
+  \]
+  Suppose moreover that $\sigma(\pi - \theta) = \sigma(\theta)$. Since
+  $\cos(\pi - \theta) = -\cos\theta$ and $\sin(\pi - \theta) = \sin\theta$,
+  the two halves of the first integral cancel and those of the second are
+  equal:
+  \[
+    x = 0 , \qquad y = 2\int_0^{\pi/2} \sigma(\theta)\sin\theta\,d\theta .
+  \]
+
+  \emph{Step 3: the three-point turn.} In the word $\pw{L}^+\pw{R}^-\pw{L}^+$
+  with arcs $\psi$, $\pi - 2\psi$, $\psi$, the direction $\sigma$ is $+1$ for
+  $\theta < \psi$, $-1$ for $\psi < \theta < \pi - \psi$ and $+1$ for $\theta
+  > \pi - \psi$: Step~2 applies. The word ends with the heading $\pi$, at $x =
+  0$ and
+  \begin{align*}
+    y &= 2\int_0^{\psi} \sin\theta\,d\theta
+         - 2\int_\psi^{\pi/2} \sin\theta\,d\theta
+       = 2(1 - \cos\psi) - 2\cos\psi = 2 - 4\cos\psi \\
+      &= 2 - (2 - \Delta) = \Delta .
+  \end{align*}
+  Its length is $\psi + (\pi - 2\psi) + \psi = \pi$. By Step~1, it is
+  therefore a shortest path, which is (ii).
+
+  \emph{Step 4: infinitely many shortest paths.} Let $\Delta < 2$. Take an
+  angle $\psi_2 < \pi/2$ with $\cos\psi_2 < (2 + \Delta)/4$, and define
+  $\psi_1$ by
+  \[
+    \cos\psi_1 = \cos\psi_2 + \frac{2 - \Delta}{4} .
+  \]
+  The right-hand side is less than $(2 + \Delta)/4 + (2 - \Delta)/4 = 1$ and,
+  since $\Delta < 2$, more than $\cos\psi_2$; so $\psi_1$ exists and $0 <
+  \psi_1 < \psi_2$. Let the word $\pw{L}^+\pw{R}^-\pw{L}^+\pw{R}^-\pw{L}^+$
+  change direction at the headings $\psi_1$, $\psi_2$, $\pi - \psi_2$ and $\pi
+  - \psi_1$. Step~2 applies: this word has the length $\pi$ and ends with the
+  heading $\pi$, at $x = 0$ and
+  \begin{align*}
+    y &= 2\int_0^{\psi_1} \sin\theta\,d\theta
+         - 2\int_{\psi_1}^{\psi_2} \sin\theta\,d\theta
+         + 2\int_{\psi_2}^{\pi/2} \sin\theta\,d\theta \\
+      &= 2(1 - \cos\psi_1) - 2(\cos\psi_1 - \cos\psi_2) + 2\cos\psi_2
+       = 2 - 4(\cos\psi_1 - \cos\psi_2) = \Delta .
+  \end{align*}
+  By Step~1, each of these words is a shortest path, with four cusps. There
+  is one for each $\psi_2$ close enough to $\pi/2$; hence there are infinitely
+  many, which is (iii).
+\end{proof}
+
+\begin{proposition}{Bulb turn}{bulb}
+  Let $R > 0$ and $0 \le \Delta < 2R$, and let the angle $\chi$ be given by
+  \[
+    \cos\chi = \frac{2R + \Delta}{4R}, \qquad
+    0 < \chi \le \frac{\pi}{3} .
+  \]
+  The word $\pw{R}^+\pw{L}^+\pw{R}^+$ with arcs of lengths $\chi R$,
+  $(\pi + 2\chi) R$ and $\chi R$ drives from $(0, 0, 0)$ to
+  $(0, \Delta, \pi)$. Its length is $(\pi + 4\chi) R$, and no drivable path
+  that only drives forward is shorter.
+\end{proposition}
+
+\begin{proof}
+  Take $R = 1$ again (Proposition~\ref{prop:normalise}), so $0 \le \Delta <
+  2$. We drive the word (Step~1), then compare its length with those of the
+  other words of Dubins's theorem (Steps~2 to~4).
+
+  \emph{Step 1: driving the word.} The heading goes from $0$ to $-\chi$, then
+  to $-\chi + (\pi + 2\chi) = \pi + \chi$, then to $\pi + \chi - \chi = \pi$.
+  By Proposition~\ref{prop:arc} with $\kappa = -1$, $+1$ and $-1$, the three
+  arcs move the mower by
+  \begin{align*}
+    &\bigl(-\sin(-\chi),\; \cos(-\chi) - 1\bigr)
+      = (\sin\chi,\; \cos\chi - 1) , \\
+    &\bigl(\sin(\pi + \chi) - \sin(-\chi),\;
+      -\cos(\pi + \chi) + \cos(-\chi)\bigr) = (0,\; 2\cos\chi) , \\
+    &\bigl(-\sin\pi + \sin(\pi + \chi),\; \cos\pi - \cos(\pi + \chi)\bigr)
+      = (-\sin\chi,\; -1 + \cos\chi) .
+  \end{align*}
+  The sum is $(0,\; 4\cos\chi - 2) = (0,\; 2 + \Delta - 2) = (0, \Delta)$: the
+  word drives to $(0, \Delta, \pi)$. Its length is $\chi + (\pi + 2\chi) +
+  \chi = \pi + 4\chi$. Since $\chi \le \pi/3$, it is at most $7\pi/3$.
+
+  By Theorem~\ref{thm:dubins}, a shortest forward path is one of the six
+  words. It remains to show that none of them is shorter than $\pi + 4\chi$.
+
+  \emph{Step 2: $\pw{LSL}$ and $\pw{RSR}$.} For the goal $(0, \Delta, \pi)$,
+  Proposition~\ref{prop:lsl} gives $C_1 - C_0 = (0, \Delta - 1) - (0, 1) = (0,
+  -(2 - \Delta))$, so $\alpha = 3\pi/2$, $\ell_1 = 3\pi/2$ and $\ell_3 = (\pi -
+  3\pi/2) \bmod 2\pi = 3\pi/2$. For $\pw{RSR}$, the reflected goal is $(0,
+  -\Delta, -\pi)$ (Proposition~\ref{prop:symmetries}), for which $C_1 - C_0 =
+  (0, -\Delta - 1) - (0, 1) = (0, -(2 + \Delta))$, so again $\ell_1 = 3\pi/2$
+  and $\ell_3 = (-\pi - 3\pi/2) \bmod 2\pi = 3\pi/2$. Both words turn by
+  $3\pi$ in all; therefore they are longer than $7\pi/3$, and so than the bulb
+  turn.
+
+  \emph{Step 3: $\pw{LSR}$ and $\pw{RSL}$ do not exist.} In a word
+  $\pw{LSR}$, let $\beta$ be the heading along the straight line and $\ell_2$
+  its length. The line starts at $C - \bn_\beta$, where $C$ is the centre of
+  the left arc, and ends at $C' + \bn_\beta$, where $C'$ is the centre of the
+  right arc. So $C' - C = \ell_2\,\bu_\beta - 2\,\bn_\beta$, with $\bu_\beta =
+  (\cos\beta, \sin\beta)$ perpendicular to $\bn_\beta$, and $|C' - C| =
+  \sqrt{\ell_2^2 + 4} \ge 2$. Here $C = (0, 1)$ is the centre of the left
+  circle of the start and $C' = (0, \Delta + 1)$ that of the right circle of
+  the goal: they are at the distance $\Delta < 2$, so there is no word
+  $\pw{LSR}$. In a word $\pw{RSL}$, the two sides are exchanged, $C' - C =
+  \ell_2\,\bu_\beta + 2\,\bn_\beta$, and the centres are at the distance
+  $\ge 2$ too. Here they are $C = (0, -1)$ and $C' = (0, \Delta - 1)$, at the
+  distance $\Delta < 2$: there is no word $\pw{RSL}$.
+
+  \emph{Step 4: $\pw{RLR}$ and $\pw{LRL}$.} Let $C_0$, $M$ and $C_1$ be the
+  centres of the three arcs, $\ell_1$, $m$ and $\ell_3$ their lengths, with $m
+  > \pi$ (Theorem~\ref{thm:dubins}), and $D = |C_1 - C_0|$. The circles of
+  two successive arcs touch at the point where the path goes from one to the
+  other, so $|M - C_0| = |M - C_1| = 2$ and the middle arc runs from the
+  middle of $MC_0$ to the middle of $MC_1$. Let $\gamma \in [0, \pi]$ be the
+  angle of the isosceles triangle $C_0 M C_1$ at $M$: $\sin(\gamma/2) = D/4$.
+  The middle arc is $\gamma$ or $2\pi - \gamma$, and $m > \pi$, so $m = 2\pi -
+  \gamma$. The heading ends at $\pi$ modulo $2\pi$: modulo $2\pi$,
+  \[
+    -\ell_1 + m - \ell_3 = \pi \quad (\pw{RLR}), \qquad
+    \ell_1 - m + \ell_3 = \pi \quad (\pw{LRL}) .
+  \]
+  In both cases $\ell_1 + \ell_3 = m - \pi$ modulo $2\pi$ (for $\pw{LRL}$,
+  because $m + \pi$ and $m - \pi$ differ by $2\pi$). Since $\ell_1 + \ell_3
+  \ge 0$ and $0 < m - \pi < 2\pi$, it follows that $\ell_1 + \ell_3 \ge m -
+  \pi$. So the length of the word is at least
+  \[
+    m + (m - \pi) = 2(2\pi - \gamma) - \pi = 3\pi - 2\gamma
+    = 3\pi - 4\arcsin\frac{D}{4} .
+  \]
+  This bound decreases when $D$ increases. For $\pw{RLR}$, $C_0 = (0, -1)$ and
+  $C_1 = (0, \Delta + 1)$, so $D = 2 + \Delta$; for $\pw{LRL}$, $C_0 = (0, 1)$
+  and $C_1 = (0, \Delta - 1)$, so $D = 2 - \Delta \le 2 + \Delta$. Both words
+  are therefore at least as long as
+  \[
+    3\pi - 4\arcsin\frac{2 + \Delta}{4}
+    = 3\pi - 4\Bigl(\frac{\pi}{2} - \arccos\frac{2 + \Delta}{4}\Bigr)
+    = \pi + 4\chi ,
+  \]
+  the length of the bulb turn.
+
+  Hence no forward path is shorter than the bulb turn.
+\end{proof}
+
+The angle $\chi$ decreases when $\Delta$ increases: the nearer the pass, the
+longer the bulb turn, from $\pi R$ for $\Delta$ close to $2R$ to $7\pi R/3$
+for $\Delta = 0$. For $\Delta \ge 2R$, there is no need of a loop, nor of
+reverse: the word $\pw{L}^+\pw{S}^+\pw{L}^+$ of Proposition~\ref{prop:lsl}
+($\alpha = \pi/2$, or a single half-turn if $\Delta = 2R$) has two quarter
+turns and a straight line, of total length $\pi R + (\Delta - 2R)$.
+
+For the default mower, the bulb turn into the next pass is
+\SI{\cnum{bulblen}}{\metre} long (Figure~\ref{fig:nextpass}, left) and the
+three-point turn only $\pi\Rmin = \SI{\cnum{rslen}}{\metre}$
 (Figure~\ref{fig:nextpass}, right).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/next_pass}
-  \caption{From the end of a pass (green arrow, heading east) to the start
+  \caption{The turn into the next pass by the code: from the end of a pass
+    (green arrow, heading east) to the start
     of the next one, \SI{\cnum{sp}}{\metre} to the left (violet arrow,
     heading west), for the default mower. Left: forward only, a bulb turn
     $\pw{RLR}$ of \SI{\cnum{bulblen}}{\metre}. Right: with reverse, a
@@ -864,21 +1177,34 @@ $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$.
 
 A shortest path is therefore not always a fast one, and the code has two
 functions: \code{shortest} returns a shortest path, and \code{fastest}
-returns, among all the Reeds--Shepp candidates, the one with the least time.
-The latter is not a time-optimal planner (the fastest path might be none of the
-candidates), but it is the right choice among them.
+returns, among all the Reeds--Shepp candidates, one with the least time.
+The latter is not a time-optimal planner: the fastest path might be none of the
+candidates.
 
 \begin{example}[unbreakable]{Bulb turn or three-point turn?}{threepoint}
-  The bulb turn $\pw{R}^+\pw{L}^+\pw{R}^+$ has arcs of
-  \SI{\cnum{bulbone}}{\metre},
-  \SI{\cnum{bulbtwo}}{\metre} and \SI{\cnum{bulbone}}{\metre}, all forward
-  on arcs:
+  Take the default mower and $\Delta = w - o = \SI{\cnum{sp}}{\metre}$. In
+  the bulb turn $\pw{R}^+\pw{L}^+\pw{R}^+$ (Proposition~\ref{prop:bulb}),
+  \[
+    \cos\chi = \frac{2R + \Delta}{4R}
+      = \frac{\cnum{twoRfour} + \cnum{sp}}{\cnum{fourRfour}}
+      = \cnum{bulbcos}, \qquad \chi = \cnum{bulbdeg}° ,
+  \]
+  so the arcs are $\chi R = \SI{\cnum{bulbone}}{\metre}$, $(\pi + 2\chi) R =
+  \SI{\cnum{bulbtwo}}{\metre}$ and $\chi R = \SI{\cnum{bulbone}}{\metre}$
+  (computed without rounding $\chi$), all driven forward:
   \[
     t = \frac{\cnum{bulbone} + \cnum{bulbtwo} + \cnum{bulbone}}{\cnum{mvturn}}
     = \frac{\cnum{bulbsum}}{\cnum{mvturn}} = \SI{\cnum{bulbtime}}{\second}.
   \]
-  The three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$ has two forward arcs of
-  \SI{\cnum{tpfwd}}{\metre}, a reverse arc of \SI{\cnum{tprev}}{\metre} and
+  In the three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$
+  (Proposition~\ref{prop:threepointturn}),
+  \[
+    \cos\psi = \frac{2R - \Delta}{4R}
+      = \frac{\cnum{twoRfour} - \cnum{sp}}{\cnum{fourRfour}}
+      = \cnum{tpcos}, \qquad \psi = \cnum{tpdeg}° ,
+  \]
+  so there are two forward arcs of $\psi R = \SI{\cnum{tpfwd}}{\metre}$, a
+  reverse arc of $(\pi - 2\psi) R = \SI{\cnum{tprev}}{\metre}$ and
   \cnum{tpcusps} cusps:
   \[
     t = \frac{\cnum{tpfwd} + \cnum{tpfwd}}{\cnum{mvturn}} +
@@ -886,23 +1212,28 @@ candidates), but it is the right choice among them.
     = \cnum{tpfwdtime} + \cnum{tprevtime} + \cnum{tpshift} =
       \SI{\cnum{tptime}}{\second}.
   \]
-  Even with two stops, the three-point turn is faster, and it needs much
-  less room: in the bulb turn, the rear axle goes
-  \SI{\cnum{reachdubins}}{\metre} beyond the end of the pass, against
-  \SI{\cnum{reachrs}}{\metre} in the three-point turn.
+  For this mower, even with two stops, the three-point turn is faster. Its
+  rear axle also needs much less room: it goes $R\sin\psi =
+  \SI{\cnum{reachrs}}{\metre}$ beyond the end of the pass, against
+  $2R\sin\chi + R = \SI{\cnum{reachdubins}}{\metre}$ in the bulb turn.
 \end{example}
 
-The three-point turn of Example~\ref{ex:threepoint}, into the next pass,
-from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$, is not the only
-shortest path for that turn: \cnum{rsties} Reeds--Shepp words have the same
-length,
-\SI{\cnum{rslen}}{\metre}, but different times (Figure~\ref{fig:ties}).
+% keep this paragraph and Figure fig:ties on one page
+\par\vspace{0pt plus 8cm}\pagebreak[1]\vspace{0pt plus -8cm}
+By Proposition~\ref{prop:threepointturn}, the three-point turn of
+Example~\ref{ex:threepoint} is not the only shortest path into the next pass.
+Among the 48 Reeds--Shepp words, \cnum{rsties} have the least length,
+$\pi\Rmin = \SI{\cnum{rslen}}{\metre}$: $\pw{L}^+\pw{R}^-\pw{L}^+$ and
+$\pw{R}^-\pw{L}^+\pw{R}^-$, whose heading only increases, from $0$ to $\pi$,
+and $\pw{R}^+\pw{L}^-\pw{R}^+$ and $\pw{L}^-\pw{R}^+\pw{L}^-$, whose heading
+only decreases, from $0$ to $-\pi$, the same direction as $\pi$. Their times
+are different (Figure~\ref{fig:ties}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/ties}
-  \caption{The \cnum{rsties} shortest Reeds--Shepp paths for the turn into
-    the next pass, from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$
+  \caption{The \cnum{rsties} Reeds--Shepp words of least length for the turn
+    into the next pass, from $(0, 0, 0)$ to $(0, \SI{\cnum{sp}}{\metre}, 180°)$
     (Figure~\ref{fig:nextpass}, right): all are \SI{\cnum{rslen}}{\metre}
     long, but they take different times, because they reverse over
     different distances. Above each panel: the word, its length and its
@@ -910,10 +1241,12 @@ length,
   \label{fig:ties}
 \end{figure}
 
-\begin{inwords}
-  For a car-like mower, the closest next strip is the hardest to reach: it
-  is nearer than twice the turning radius. Reverse turns a long loop into a
-  short three-point turn, and is worth its stops. The same pose-to-pose
+\begin{inwords}[unbreakable]
+  A pass at twice the turning radius to the side is reached by one half-turn.
+  The next pass of the default mower is nearer than that. Driving forward
+  only, a pass so near takes a loop, and the nearer the pass, the longer the
+  loop. Reverse replaces the loop by a three-point turn no longer than
+  the half-turn, and, for this mower, is worth its stops. The same pose-to-pose
   problem appears everywhere a planner joins two pieces of path, so these
   formulas are the bricks of all later chapters.
 \end{inwords}

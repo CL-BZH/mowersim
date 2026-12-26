@@ -382,7 +382,7 @@ point), and such a piece is easy to mow in any direction.
 A single piece is monotone. But a cell can be made of many pieces, one on top
 of the other, as the cell $2$ of Example~\ref{ex:pondsweep}: is it still
 monotone? Yes, because at each merge the two parts share a segment of the line
-between them (Figure~\ref{fig:merge}).
+between them (Figure~\ref{fig:mergecells}).
 
 \begin{proposition}{Merging keeps monotone cells}{merge}
   Let $A$ be a monotone cell contained in the half-plane $y \le
@@ -414,7 +414,7 @@ between them (Figure~\ref{fig:merge}).
     line $y = y_{\mathrm{cut}}$. A horizontal line (blue: three of them)
     meets $A$ only, or $B$ only, or, at $y = y_{\mathrm{cut}}$, two segments
     that overlap: always a single segment.}
-  \label{fig:merge}
+  \label{fig:mergecells}
   \end{minipage}
 \end{figure}
 

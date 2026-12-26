@@ -66,7 +66,11 @@ $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
 interval of $\R$, $\gamma$ a path, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors
 and $\bm e$ a
-unit vector.
+unit vector. Three conventions: $\mathcal A \subset \mathcal B$ means that
+every point of $\mathcal A$ is in $\mathcal B$, and allows $\mathcal A =
+\mathcal B$; two sets \emph{meet} when they have a common point; the
+\emph{complement} of a set of points $\mathcal A$ is $\R^2 \setminus \mathcal
+A$, the set of the points of the plane that are not in $\mathcal A$.
 
 \section{Distances}
 \label{sec:mdist}
@@ -273,7 +277,8 @@ distance to the nearest point of the border. But a set does not always have a
 nearest point. Take a point $Y$ outside an open disc of radius $\rho$ and centre
 $Y_0$: its distances to the points of the disc come as close as we like to $|Y -
 Y_0| - \rho$, and no point of the disc is at that distance, since the circle is
-not in the disc. The infimum gives a meaning to ``the smallest distance'' in
+not in the disc (Example~\ref{ex:minfdisc} gives the computation). The infimum
+gives a meaning to ``the smallest distance'' in
 this case too.
 
 \begin{definition}[unbreakable]{Infimum, distance to a set}{minf}
@@ -294,6 +299,77 @@ this case too.
   which exists since $0$ is a lower bound of these
   distances~\cite[Definition~2.2.1]{osearcoid2007metric}.
 \end{definition}
+
+\begin{example}[unbreakable]{Two infima that are not reached}{minfdisc}
+  \emph{A set of numbers.} Let $\mathcal T = (0, 1]$. The number $0$ is a lower
+  bound of $\mathcal T$. A number $m > 0$ is not: the smaller of $m/2$ and $1$
+  is in $\mathcal T$ and below $m$. So the lower bounds of $\mathcal T$ are
+  the numbers $m \le 0$; hence $\inf \mathcal T = 0$, and $0 \notin \mathcal T$.
+
+  \smallskip
+  \emph{The distances to an open disc} (Figure~\ref{fig:minfdisc}). Let $Y$ be
+  a point outside the open disc $B(Y_0, \rho)$, that is, $d = |Y - Y_0| \ge
+  \rho$. For every $Z \in B(Y_0, \rho)$, the triangle inequality
+  (Proposition~\ref{prop:mtriangle}~(ii)) gives
+  \[
+    d = |Y - Y_0| \le |Y - Z| + |Z - Y_0| < |Y - Z| + \rho , \qquad
+    \text{that is,} \qquad |Y - Z| > d - \rho .
+  \]
+  So $d - \rho$ is a lower bound of the distances, and is not one of them. No
+  larger number is a lower bound: the point $Z_s = Y_0 + s\,(Y - Y_0)/d$, with
+  $0 \le s < \rho$, is in the disc, at the distance $s$ from $Y_0$, and
+  \[
+    |Y - Z_s| = \Bigl| \Bigl(1 - \frac sd\Bigr)(Y - Y_0) \Bigr| = d - s ,
+  \]
+  which is as close to $d - \rho$ as we like when $s$ is close to $\rho$. Hence
+  $\operatorname{dist}(Y, B(Y_0, \rho)) = d - \rho$. With $d = 3$ and $\rho =
+  1.2$, the distance is $1.8$; the point $Z_s$ with $s = 1.19$ is at the
+  distance $1.81$, and no point of the disc is at the distance $1.8$.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \begin{tikzpicture}[scale=1.5, >=Stealth, font=\footnotesize]
+    \fill[green!15] (3,0) circle (1.2);
+    \draw[densely dashed, green!40!black] (3,0) circle (1.2);
+    \draw[gray] (0,0) -- (3,0);
+    \fill (0,0) circle (0.035) node[above] {$Y$};
+    \fill (3,0) circle (0.035) node[above] {$Y_0$};
+    \foreach \x in {2.4,2.1,1.92} \fill[blue!70!black] (\x,0) circle (0.03);
+    \node[blue!70!black, above] at (2.4,0) {$Z_s$};
+    \draw[red!70!black, fill=white, thick] (1.8,0) circle (0.04);
+    \node[green!40!black] at (3.05,-0.65) {$B(Y_0, \rho)$};
+    % the distances to Y, on an axis below the drawing, at the same scale
+    \draw[densely dotted, red!70!black] (1.8,-0.05) -- (1.8,-1.56);
+    \draw[densely dotted, gray] (4.2,0) -- (4.2,-1.56);
+    \draw[->] (-0.3,-1.6) -- (4.55,-1.6);
+    \draw[line width=2.4pt, black!35] (-0.3,-1.6) -- (1.8,-1.6);
+    \draw[line width=2.4pt, blue!60] (1.8,-1.6) -- (4.2,-1.6);
+    \draw (0,-1.53) -- (0,-1.67) node[below] {$0$};
+    \draw[red!70!black, fill=red!70!black, thick] (1.8,-1.6) circle (0.04);
+    \draw[blue!70!black, fill=white, thick] (4.2,-1.6) circle (0.04);
+    \node[below, red!70!black] at (1.8,-1.64) {$d - \rho$};
+    \node[below] at (4.2,-1.64) {$d + \rho$};
+    \node[above, black!65] at (0.75,-1.58) {lower bounds};
+    \node[above, blue!70!black] at (3.0,-1.58) {distances};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.45\textwidth}
+  \caption{Example~\ref{ex:minfdisc}, with $d = 3$ and $\rho = 1.2$. Above: the
+    points $Z_s$ of the open disc (blue) approach the point of the circle on
+    $[Y, Y_0]$ (red, hollow), which is not in the disc. Below, on an axis: the
+    distances from $Y$ to the points of the disc fill the interval $(d - \rho,
+    d + \rho)$ (blue), without its ends. The lower bounds of this interval are
+    the numbers up to $d - \rho$ (grey); the greatest one is the infimum $d -
+    \rho$ (red).}
+  \label{fig:minfdisc}
+  \end{minipage}
+\end{figure}
+
+With $\ge$ in place of $\le$ in Definition~\ref{def:minf}, one speaks of an
+\emph{upper bound} of $\mathcal T$, and the least upper bound of a non-empty
+set that has one is its \emph{supremum} $\sup \mathcal T$. For instance, the
+supremum of $(0, 1)$ is $1$, and $1 \notin (0, 1)$.
 
 The infimum of a set need not be in the set, but the set comes as close to it as
 we like. The next proposition says this precisely. It also translates ``at the
@@ -379,7 +455,9 @@ sides.
 \end{definition}
 
 The definition is symmetric in $\mathcal A$ and its complement, so
-$\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
+$\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$. The empty set and
+the whole plane are treated apart because one of the two distances would be a
+distance to the empty set, which is not defined.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.46\textwidth}
@@ -501,6 +579,63 @@ times in the book: a point outside a closed set has some room around it.
   \rho)$: the disc $B(Y, \rho)$ does not meet $\mathcal A$.
 \end{proof}
 
+Is a set that is not open closed? No: a set can be neither open nor closed.
+What counts is which points of the boundary of the set belong to the set.
+
+\begin{example}[unbreakable]{Three squares with the same boundary}{msquares}
+  Let $\mathcal Q_1 = (0, 1) \times (0, 1)$, $\mathcal Q_2 = [0, 1] \times [0,
+  1]$ and $\mathcal Q_3 = [0, 1) \times [0, 1)$, so that $\mathcal Q_1 \subset
+  \mathcal Q_3 \subset \mathcal Q_2$ (Figure~\ref{fig:msquares}). To find their
+  boundaries, we look at the discs about a point $Y = (x, y)$
+  (Proposition~\ref{prop:mdiscs}~(i)).
+  \begin{itemize}
+    \item If $0 < x < 1$ and $0 < y < 1$, the disc of centre $Y$ whose radius is
+      the smallest of $x$, $1 - x$, $y$ and $1 - y$ lies in $\mathcal Q_1$,
+      hence in the three squares: $Y$ is on none of the three boundaries.
+    \item If $Y \notin \mathcal Q_2$, then $x > 1$, $x < 0$, $y > 1$ or $y < 0$,
+      and the disc of centre $Y$ and radius $x - 1$, $-x$, $y - 1$ or $-y$
+      meets none of the squares: $Y$ is on none of the three boundaries.
+    \item If $Y$ is on a side of $\mathcal Q_2$, every disc of centre $Y$
+      contains points of $\mathcal Q_1$, hence of the three squares, and points
+      outside $\mathcal Q_2$, hence outside the three squares: $Y$ is on the
+      three boundaries.
+  \end{itemize}
+  So the three squares have the same boundary, the four sides. The square
+  $\mathcal Q_1$ contains no point of the boundary: $\mathcal Q_1$ is open. The
+  square $\mathcal Q_2$ contains the whole boundary: $\mathcal Q_2$ is closed.
+  The square $\mathcal Q_3$ contains the point $(0, 0)$ of the boundary but not
+  the point $(1, 1)$: $\mathcal Q_3$ is neither open nor closed. All three have
+  the interior $\mathcal Q_1$ and the closure $\mathcal Q_2$.
+\end{example}
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=2, font=\small]
+    \fill[green!15] (0,0) rectangle (1,1);
+    \draw[thick, densely dashed, green!40!black] (0,0) rectangle (1,1);
+    \node at (0.5,0.5) {$\mathcal Q_1$};
+    \node at (0.5,-0.25) {(a) open};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=2, font=\small]
+    \fill[green!15] (0,0) rectangle (1,1);
+    \draw[very thick, green!40!black] (0,0) rectangle (1,1);
+    \node at (0.5,0.5) {$\mathcal Q_2$};
+    \node at (0.5,-0.25) {(b) closed};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=2, font=\small]
+    \fill[green!15] (0,0) rectangle (1,1);
+    \draw[thick, densely dashed, green!40!black] (1,0) -- (1,1) -- (0,1);
+    \draw[very thick, green!40!black] (0,1) -- (0,0) -- (1,0);
+    \draw[thick, green!40!black, fill=white] (1,0) circle (0.03) (0,1) circle
+      (0.03);
+    \node at (0.5,0.5) {$\mathcal Q_3$};
+    \node at (0.5,-0.25) {(c) neither open nor closed};
+  \end{tikzpicture}
+  \caption{The three squares of Example~\ref{ex:msquares}. A solid side belongs
+    to the set, a dashed side does not. In (c), the ends $(1, 0)$ and $(0, 1)$
+    of the solid sides (hollow) do not belong to the set.}
+  \label{fig:msquares}
+\end{figure}
+
 Definition~\ref{def:mnorm} calls $B(Y_0, \rho)$ \emph{open} and $\bar
 B(Y_0, \rho)$ \emph{closed}, and calls the half-plane of a strict
 inequality open and that of a non-strict inequality closed. These names
@@ -509,15 +644,7 @@ keeps it), whereas being an open or a closed set is a property defined by
 the boundary (Definition~\ref{def:mboundary}). The next proposition checks
 that the names are right, and shows that several other sets of the book ---
 lines, segments, closed polygonal lines (Definition~\ref{def:polygon}),
-closures --- are closed. (The names do not say that the closed disc is the
-closure of the open disc. In the plane it is: for a point $Y$ of the circle,
-the points $Y_0 + s(Y - Y_0)$ with $0 < s < 1$ are in the open disc, at the
-distance $(1 - s)\rho$ from $Y$, as small as we like. In a general metric space
-a closed ball is still a closed set, but
-it need not be the closure of the open ball: with the distance equal to $1$
-between any two distinct points, the open ball of radius $1$ is a single
-point, a closed set, and the closed ball of radius $1$ is the whole
-space.)
+closures --- are closed.
 
 \begin{proposition}[unbreakable]{Open and closed sets of the book}{mclosed}
   Let $Y_0$ be a point, $\rho > 0$, $\bm e$ a unit vector and $c$ a
@@ -661,7 +788,12 @@ space.)
   an intersection of finitely many open sets. By the part on intersections,
   this intersection is open, so, by
   Proposition~\ref{prop:mdiscs}~(iii), $\mathcal F_1 \cup \dots \cup
-  \mathcal F_m$ is closed.
+  \mathcal F_m$ is closed. (The union of infinitely many closed sets need not be
+  closed. The discs $\bar B(Y_0, 1 - 1/j)$, $j \ge 2$, are closed, by (iii).
+  Their union is the open disc $B(Y_0, 1)$, since a point at a distance $d < 1$
+  from $Y_0$ is in the disc of index $j$ as soon as $1/j \le 1 - d$. The points
+  of the circle of radius $1$ are boundary points of this union, as
+  Example~\ref{ex:mdiscboundary} shows, and are not in the union.)
 
   (iii) \emph{The closed disc} (Figure~\ref{fig:mcloseddisc}). Its
   complement is $\{Z : |Z - Y_0| >
@@ -843,6 +975,43 @@ space.)
   what precedes, that $\overline P$ is closed.
 \end{proof}
 
+The proposition says that the closed disc is a closed set. The names do not say
+that the closed disc is the closure of the open disc. In the plane it is,
+because the boundary of a disc is what we expect, its circle.
+
+\begin{example}{The boundary of a disc is its circle}{mdiscboundary}
+  Let $B(Y_0, \rho)$ and $\bar B(Y_0, \rho)$ be the open and the closed disc of
+  centre $Y_0$ and radius $\rho$.
+
+  \smallskip
+  \emph{A point $Y$ of the circle is a boundary point of both discs.} Here $|Y -
+  Y_0| = \rho$. For $s \ge 0$, the point $Y_0 + s(Y - Y_0)$ is at the distance
+  $s\rho$ from $Y_0$ and at the distance $|1 - s|\,\rho$ from $Y$. For $0 < s <
+  1$ this point is in the open disc, hence in both discs; for $s > 1$ this
+  point is outside the closed disc, hence outside both. When $s$ is close to
+  $1$, the distance $|1 - s|\,\rho$ is as small as we like. So $Y$ is at the
+  distance $0$ from each disc and from its complement; therefore, by
+  Definition~\ref{def:mboundary}, $Y$ is a boundary point of each disc.
+
+  \smallskip
+  \emph{There is no other boundary point.} The open disc and the complement of
+  the closed disc are open (Proposition~\ref{prop:mclosed}~(i) and~(iii)). If
+  $|Y - Y_0| < \rho$, some disc about $Y$ lies in the open disc, hence in both
+  discs; if $|Y - Y_0| > \rho$, some disc about $Y$ lies outside the closed
+  disc, hence outside both. In the two cases, by
+  Proposition~\ref{prop:mdiscs}~(i), $Y$ is a boundary point of neither.
+
+  \smallskip
+  \emph{The closure.} The closure of the open disc is the open disc with its
+  boundary, the circle: this is the closed disc. In a general metric space (a
+  set with a distance between its points), a closed ball, the set of the points
+  at a distance at most $\rho$ from a centre, is still a closed set, but
+  it need not be the closure of the open ball: with the distance equal to $1$
+  between any two distinct points, the open ball of radius $1$ is a single
+  point, a closed set, and the closed ball of radius $1$ is the whole
+  space.
+\end{example}
+
 \section{Convex sets and convex functions}
 \label{sec:mconvex}
 
@@ -873,6 +1042,10 @@ segment between them.
   Both weights are non-negative exactly when $t \in [0, 1]$: the convex
   combinations trace only the segment $[X, Y]$.}
 
+For example, the weights $\frac12$, $\frac14$, $\frac14$ on the points $(0, 0)$,
+$(4, 0)$, $(0, 2)$ give the convex combination $\bigl(\frac14 \cdot 4, \frac14
+\cdot 2\bigr) = (1, \frac12)$, a point of the triangle with these three
+vertices; equal weights $\frac13$ give its centroid $(\frac43, \frac23)$.
 Figure~\ref{fig:mconvex} illustrates Definition~\ref{def:mconvex}. A polygon $P$
 (Definition~\ref{def:polygon}) is \emph{convex} when $P$ is a convex set.
 
@@ -1065,6 +1238,12 @@ piece of lawn once, without leaving it and coming back
   $\mathcal A$ is convex, $A_0 + \tau\,\bm e \in \mathcal A$, that is,
   $\tau \in \mathcal J$. Hence $\mathcal J$ is an interval.
 \end{proof}
+
+Figure~\ref{fig:mconvex}~(b) shows two limits of the proposition. The set drawn
+there is the union of two rectangles; each rectangle is convex, as an
+intersection of four half-planes, but the union is not: (i) holds for
+intersections, not for unions. And the line through $X$ and $Y$ meets this set
+in two pieces: (iii) needs a convex set.
 
 The hull of two or more distinct points has infinitely many points, but, when
 the given points are finitely many, they are enough to describe the hull. The
@@ -1353,7 +1532,8 @@ smallest width of the lawn in this way.
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
   $f\bigl((1 - t)u_1 + tu_2\bigr) \le (1 - t)f(u_1) + tf(u_2)$ for all
   $u_1, u_2 \in \mathcal J$ and $t \in [0, 1]$: between
-  the two ends of a chord, its graph lies on or below the chord. It is
+  the two ends of a chord (a segment that joins two points of the graph), its
+  graph lies on or below the chord. It is
   \emph{concave} if the inequality holds the other way.
 \end{definition}
 
@@ -1402,6 +1582,18 @@ smallest width of the lawn in this way.
   f(b))$.
 \end{proof}
 
+For example, $f(u) = u^2$ is convex on $\R$, since, for all $u_1$, $u_2$ and $t
+\in [0, 1]$,
+\[
+  (1 - t)u_1^2 + tu_2^2 - \bigl((1 - t)u_1 + tu_2\bigr)^2
+  = t(1 - t)u_1^2 + t(1 - t)u_2^2 - 2t(1 - t)u_1u_2
+  = t(1 - t)(u_1 - u_2)^2 \ge 0 .
+\]
+On $[-1, 1]$, the largest value of $f$, $1$, is at the ends, as the proposition
+says. The smallest value, $0$, is at $u = 0$, not at an end: for a convex
+function, looking at the ends gives the largest value only, and for a concave
+function the smallest value only.
+
 \section{Continuity and connectedness}
 \label{sec:mconnected}
 
@@ -1428,6 +1620,68 @@ without jumps (continuity), and a set in one piece (connectedness).
   b]$ is a closed bounded interval, the path \emph{joins} the points
   $\gamma(a)$ and $\gamma(b)$.
 \end{definition}
+
+In words, $f$ is continuous at $X$ if the values of $f$ are as close to $f(X)$
+as we like at all the points close enough to $X$ (Figure~\ref{fig:mcontinuous},
+a). The definition forbids a jump. Let $f(x) = 0$ for $0 \le x < 1$ and $f(x) =
+1$ for $1 \le x \le 2$ (Figure~\ref{fig:mcontinuous}, b), and take $X = 1$ and
+$\varepsilon = \frac12$. However small $\delta > 0$ is, there are points $Y <
+1$ of $[0, 2]$ with $|Y - 1| < \delta$, and $|f(Y) - f(1)| = |0 - 1| = 1 >
+\varepsilon$. So no $\delta$ is suitable, and $f$ is not continuous at $1$.
+
+\begin{figure}[H]
+  \begin{tikzpicture}[xscale=2.2, yscale=1.7, >=Stealth, font=\footnotesize]
+    % f(x) = 0.4 x^2 + 0.4, X = 1, epsilon = 0.4, delta = 0.4
+    \fill[orange!25] (0,0.4) rectangle (2.15,1.2);
+    \fill[blue!15] (0.6,0) rectangle (1.4,1.75);
+    \fill[green!25] (0.6,0.4) rectangle (1.4,1.2);
+    \draw[->] (-0.1,0) -- (2.3,0) node[below] {$x$};
+    \draw[->] (0,-0.1) -- (0,1.95);
+    \draw[thick, blue!70!black, domain=0:1.83, samples=50]
+      plot (\x, {0.4*\x*\x + 0.4});
+    \draw[densely dotted] (1,0) -- (1,0.8) -- (0,0.8);
+    \fill[red!70!black] (1,0.8) ellipse (0.022 and 0.0285);
+    \draw (1,0.03) -- (1,-0.03) node[below] {$X$};
+    \draw (0.6,0.03) -- (0.6,-0.03) node[below] {$X - \delta$};
+    \draw (1.4,0.03) -- (1.4,-0.03) node[below] {$X + \delta$};
+    \draw (0.02,0.8) -- (-0.02,0.8) node[left] {$f(X)$};
+    \draw (0.02,0.4) -- (-0.02,0.4) node[left] {$f(X) - \varepsilon$};
+    \draw (0.02,1.2) -- (-0.02,1.2) node[left] {$f(X) + \varepsilon$};
+    \node[blue!70!black, left] at (1.72,1.6) {$f$};
+    \node at (1.1,-0.55) {(a) continuous at $X$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[xscale=2.2, yscale=1.7, >=Stealth, font=\footnotesize]
+    % f = 0 on [0,1), 1 on [1,2]; epsilon = 0.5, delta = 0.4
+    \fill[orange!25] (0,0.5) rectangle (2.15,1.5);
+    \fill[blue!15] (0.6,0) rectangle (1.4,1.75);
+    \fill[green!25] (0.6,0.5) rectangle (1.4,1.5);
+    \draw[->] (-0.1,0) -- (2.3,0) node[below] {$x$};
+    \draw[->] (0,-0.1) -- (0,1.95);
+    \draw[very thick, blue!70!black] (0,0) -- (1,0);
+    \draw[very thick, blue!70!black] (1,1) -- (2,1);
+    \draw[densely dotted] (1,0) -- (1,1) -- (0,1);
+    \draw[blue!70!black, thick, fill=white] (1,0) ellipse (0.022 and 0.0285);
+    \fill[red!70!black] (1,1) ellipse (0.022 and 0.0285);
+    \fill[blue!70!black] (0.8,0) ellipse (0.022 and 0.0285)
+      node[above=1pt] {$Y$};
+    \node[below] at (1,-0.03) {$1$};
+    \draw (0.6,0.03) -- (0.6,-0.03) node[below] {$1 - \delta$};
+    \draw (1.4,0.03) -- (1.4,-0.03) node[below] {$1 + \delta$};
+    \draw (0.02,1) -- (-0.02,1) node[left] {$1$};
+    \draw (0.02,0.5) -- (-0.02,0.5) node[left] {$\frac12$};
+    \draw (0.02,1.5) -- (-0.02,1.5) node[left] {$\frac32$};
+    \node[blue!70!black, above] at (1.8,1) {$f$};
+    \node at (1.1,-0.55) {(b) a jump at $1$};
+  \end{tikzpicture}
+  \caption{Continuity at $X$; the red point of the graph is $(X, f(X))$. Orange
+    band: the values at a distance less than $\varepsilon$ from $f(X)$. Blue
+    strip: the points at a distance less than $\delta$ from $X$. Green: where
+    the band and the strip cross. (a) In the strip, the graph stays in the green
+    rectangle. (b) Here $X = 1$ and $\varepsilon = \frac12$. However narrow the
+    strip is, on the left of $1$ the strip contains points $Y$ whose value $f(Y)
+    = 0$ is not in the band.}
+  \label{fig:mcontinuous}
+\end{figure}
 
 We shall not come back to $\varepsilon$ and $\delta$ for each function. The next
 proposition covers, once and for all, distances, coordinates, the cosine and the
@@ -1726,7 +1980,26 @@ two parts touch at a point of the set.
 This is the boundary criterion of Ó
 Searcóid~\cite[Theorem~11.1.1]{osearcoid2007metric}, equivalent to the
 usual definition: $\mathcal A$ is not the union of two disjoint non-empty
-sets that are open in $\mathcal A$.
+sets that are open in $\mathcal A$. To see the link, let $\mathcal B$ be a
+subset of $\mathcal A$, neither empty nor $\mathcal A$.
+\begin{itemize}
+  \item \emph{If $\mathcal B$ has no boundary point relative to $\mathcal A$,
+    then $\mathcal B$ and $\mathcal A \setminus \mathcal B$ are open in
+    $\mathcal A$.} A point $Y \in \mathcal B$ is at the distance $0$ from
+    $\mathcal B$, so $r = \operatorname{dist}(Y, \mathcal A \setminus \mathcal
+    B) > 0$. The disc $B(Y, r)$ contains no point of $\mathcal A \setminus
+    \mathcal B$, that is, $B(Y, r) \cap \mathcal A \subset \mathcal B$; hence
+    $\mathcal B$ is open in $\mathcal A$ (Definition~\ref{def:mrelative}~(b)).
+    For $\mathcal A \setminus \mathcal B$, exchange the two sets.
+  \item \emph{Conversely, if the two sets are open in $\mathcal A$, then
+    $\mathcal B$ has no boundary point relative to $\mathcal A$.} A point $Y \in
+    \mathcal A$ is in one of the two sets, and has a disc $B(Y, r)$ whose points
+    in $\mathcal A$ are all in this set; so $Y$ is at a distance at least $r >
+    0$ from the other set, and $Y \notin \partial_{\mathcal A}\mathcal B$.
+\end{itemize}
+
+The empty set and a set with a single point are connected: such a set has no
+subset other than $\emptyset$ and the set itself, so there is nothing to check.
 
 Let us test the definition where we know the answer. On the real line, the sets
 in one piece should be the intervals, and they are.
@@ -1757,9 +2030,10 @@ in one piece should be the intervals, and they are.
   A$. Let $Y \in \mathcal A$; then $Y \ne c$. If $Y < c$, every point of
   $\mathcal A \setminus \mathcal B$ is at the distance more than $c - Y$
   from $Y$, so $\operatorname{dist}(Y, \mathcal A \setminus \mathcal B)
-  \ge c - Y > 0$; if $Y > c$, likewise $\operatorname{dist}(Y, \mathcal B)
-  \ge Y - c > 0$. Hence $\mathcal B$ has no boundary point relative to
-  $\mathcal A$, and $\mathcal A$ is not connected.
+  \ge c - Y > 0$ (Figure~\ref{fig:mconnint}, a). If $Y > c$, every point of
+  $\mathcal B$ is at the distance more than $Y - c$ from $Y$, so
+  $\operatorname{dist}(Y, \mathcal B) \ge Y - c > 0$. Hence $\mathcal B$ has no
+  boundary point relative to $\mathcal A$, and $\mathcal A$ is not connected.
 
   \emph{An interval is connected.} Let $\mathcal J$ be an interval and
   $\mathcal B \subset \mathcal J$, neither empty nor $\mathcal J$. Take $b
@@ -1767,7 +2041,9 @@ in one piece should be the intervals, and they are.
   symmetry noted above, we may exchange $\mathcal B$ and $\mathcal J
   \setminus \mathcal B$ if needed, so that $b < a$. Since $\mathcal J$ is an
   interval, $[b, a] \subset \mathcal J$, so a point of $[b, a]$ that is not
-  in $\mathcal B$ is in $\mathcal J \setminus \mathcal B$. Let
+  in $\mathcal B$ is in $\mathcal J \setminus \mathcal B$. The idea is to go
+  from $b$ towards $a$, and to look at the place $s$ where we leave $\mathcal B$
+  for the first time. Let
   \[
     \mathcal T = \{x \in [b, a] : x \notin \mathcal B\} = \{x \in [b, a]
     : x \in \mathcal J \setminus \mathcal B\} = [b, a] \cap (\mathcal J
@@ -1775,15 +2051,60 @@ in one piece should be the intervals, and they are.
   \]
   which contains $a$ and has the lower bound $b$, and let $s = \inf
   \mathcal T$, so that $b \le s \le a$; hence $s \in [b, a] \subset
-  \mathcal J$. By Proposition~\ref{prop:mapprox},
+  \mathcal J$ (Figure~\ref{fig:mconnint}, b).
+
+\begin{figure}[H]
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \draw[gray] (-0.2,0) -- (5.6,0);
+    \draw[line width=2.4pt, blue!60] (0.2,0) -- (2.2,0);
+    \draw[line width=2.4pt, green!50!black] (3.3,0) -- (5.2,0);
+    \draw[thick, fill=white] (2.75,0) circle (0.06);
+    \node[below=2pt] at (2.75,0) {$c$};
+    \draw[thick] (0.7,0.09) -- (0.7,-0.09) node[below] {$a$};
+    \draw[thick] (4.6,0.09) -- (4.6,-0.09) node[below] {$b$};
+    \fill (1.6,0) circle (0.06) node[below=2pt] {$Y$};
+    \draw[<->, thin] (1.6,0.3) -- (2.75,0.3) node[midway, above,
+      font=\footnotesize] {$c - Y$};
+    \node[blue!70!black] at (0.75,0.45) {$\mathcal B$};
+    \node[green!40!black] at (4.3,0.45) {$\mathcal A \setminus \mathcal B$};
+    \node at (2.7,-1.0) {(a) $\mathcal A$ is not an interval};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \draw[line width=2.4pt, blue!60] (0,0) -- (2.4,0);
+    \draw[line width=2.4pt, orange!90!black] (2.4,0) -- (3.4,0);
+    \draw[line width=2.4pt, blue!60] (3.4,0) -- (4.1,0);
+    \draw[line width=2.4pt, orange!90!black] (4.1,0) -- (5.4,0);
+    \draw[thick] (0.8,0.09) -- (0.8,-0.09) node[below] {$b$};
+    \draw[thick] (4.9,0.09) -- (4.9,-0.09) node[below] {$a$};
+    \fill[red!70!black] (2.4,0) circle (0.07)
+      node[below=1pt] {$s = \inf \mathcal T$};
+    \node[blue!70!black] at (1.4,0.4) {$\mathcal B$};
+    \node[orange!80!black] at (2.95,0.4) {$\mathcal T$};
+    \node[blue!70!black] at (3.75,0.4) {$\mathcal B$};
+    \node[orange!80!black] at (4.5,0.4) {$\mathcal T$};
+    \node at (2.7,-1.0) {(b) $\mathcal J$ is an interval};
+  \end{tikzpicture}
+  \caption{Proof of Theorem~\ref{thm:mconnint}. (a) The number $c$ (hollow) is
+    missing in $\mathcal A$; a point $Y$ of the part $\mathcal B$ on its left
+    (blue) is farther than $c - Y$ from all the points of the part on its right
+    (green). (b) An interval $\mathcal J$ cut into $\mathcal B$ (blue) and
+    $\mathcal J \setminus \mathcal B$ (orange). The set $\mathcal T$ is the part
+    of $\mathcal J \setminus \mathcal B$ between $b$ and $a$, and $s$ (red) is
+    its infimum: from $b$ to $s$, all the points before $s$ are in $\mathcal
+    B$.}
+  \label{fig:mconnint}
+\end{figure}
+
+  By Proposition~\ref{prop:mapprox},
   $\operatorname{dist}(s, \mathcal T) = 0$, and since $\mathcal T \subset
   \mathcal J \setminus \mathcal B$, the same proposition gives
   $\operatorname{dist}(s, \mathcal J \setminus \mathcal B) \le
   \operatorname{dist}(s, \mathcal T) = 0$. If $s =
   b$, then $s \in \mathcal B$ and $\operatorname{dist}(s, \mathcal B) = 0$.
   If $s > b$, every $x \in [b, s)$ is in $[b, a]$ and below the infimum of
-  $\mathcal T$, so $x \notin \mathcal T$, that is, $x \in \mathcal B$;
-  these points come as close to $s$ as we like, so again
+  $\mathcal T$, so $x \notin \mathcal T$, that is, $x \in \mathcal B$. For $0
+  < \varepsilon \le s - b$, the point $x = s - \varepsilon$ is one of them, at
+  the distance $\varepsilon$ from $s$; so again
   $\operatorname{dist}(s, \mathcal B) = 0$. Hence $s$ is a boundary point
   of $\mathcal B$ relative to $\mathcal J$, and $\mathcal J$ is connected.
 \end{proof}
@@ -1958,7 +2279,8 @@ all the values in between.
   image of the interval $[0, 2\pi]$ by the arc $\varphi \mapsto Y_0 +
   \rho\,(\cos\varphi, \sin\varphi)$, a continuous function
   (Proposition~\ref{prop:mcontfns}~(iii)); hence the circle is connected.
-  Without continuity, Step~4 fails: let $f(x) = 0$ for $0 \le x < 1$ and
+  Without continuity, Step~4 fails: take the function with a jump of
+  Figure~\ref{fig:mcontinuous}~(b), $f(x) = 0$ for $0 \le x < 1$ and
   $f(x) = 1$ for $1 \le x \le 2$. The interval $[0, 2]$ is connected, but
   its image $\{0, 1\}$ is not. With $\mathcal B = \{0\}$, the two parts are
   $[0, 1)$ and $[1, 2]$, and Step~3 gives $Y = 1$; but $f(1) = 1$ is at the
@@ -2148,7 +2470,8 @@ $Z$ of $\mathcal D_2$, the triangle inequality
     $\operatorname{dist}(Y, \mathcal D_1) = 0$ and $\operatorname{dist}(Y,
     \mathcal D_2) = 0$; therefore $\partial_{\mathcal A}\mathcal B =
     \emptyset$, and $\mathcal A$ is not connected. Yet the circle of
-    $\mathcal D_1$ is part of $\partial\mathcal B$ and lies in $\mathcal A$:
+    $\mathcal D_1$ is the boundary $\partial\mathcal B$
+    (Example~\ref{ex:mdiscboundary}) and lies in $\mathcal A$:
     this is a case where the inclusion of Proposition~\ref{prop:mrelbound}~(i)
     is strict.
   \item \emph{Two closed discs that touch}, $\ell = 2\rho$. The midpoint
@@ -2181,8 +2504,34 @@ $Z$ of $\mathcal D_2$, the triangle inequality
     $(*)$ and $|Y - Q_1| < \rho$, $|Y - Z| > \rho - |Z - Q_2|$ for every $Y
     \in \mathcal D_1$, so $\operatorname{dist}(Z, \mathcal D_1) \ge \rho -
     |Z - Q_2| > 0$. As in (a), $\mathcal B = \mathcal D_1$ has no boundary
-    point relative to $\mathcal A$, and $\mathcal A$ is not connected. The
-    only candidate would be $T$, which is not in $\mathcal A$: this is why
+    point relative to $\mathcal A$, and $\mathcal A$ is not connected.
+
+    \smallskip
+    If we looked for a point at the distance $0$ from both discs in the whole
+    plane, we would find one, the point $T$, and no other.
+    \begin{itemize}
+      \item \emph{$T$ is at the distance $0$ from both discs.} With $\bm u =
+        (Q_2 - Q_1)/\ell$ as in (b), and $0 < s < \rho$, the points $T - s\,\bm
+        u \in \mathcal D_1$ and $T + s\,\bm u \in \mathcal D_2$ are at the
+        distance $s$ from $T$, as small as we like.
+      \item \emph{No other point is.} Let $W$ be a point at the distance $0$
+        from both discs. For every $X \in \mathcal D_1$, $|W - Q_1| \le |W - X|
+        + |X - Q_1| < |W - X| + \rho$, so $|W - Q_1| - \rho$ is a lower bound
+        of the distances from $W$ to the points of $\mathcal D_1$; hence, by
+        Definition~\ref{def:minf}~(b), $|W - Q_1| - \rho \le
+        \operatorname{dist}(W, \mathcal D_1) = 0$, that is, $|W - Q_1| \le
+        \rho$. With $\mathcal D_2$ and $Q_2$ in place of $\mathcal D_1$ and
+        $Q_1$, $|W - Q_2| \le \rho$. Let $\bm w = W - T$. Since $T - Q_1 =
+        \rho\,\bm u$ and $T - Q_2 = -\rho\,\bm u$, $W - Q_1 = \bm w + \rho\,\bm
+        u$ and $W - Q_2 = \bm w - \rho\,\bm u$, so
+        \[
+          2\rho^2 \ge |W - Q_1|^2 + |W - Q_2|^2 = |\bm w + \rho\,\bm u|^2 +
+          |\bm w - \rho\,\bm u|^2 = 2|\bm w|^2 + 2\rho^2 ,
+        \]
+        where the terms $\pm 2\rho\,\bm w \cdot \bm u$ cancel. Therefore $\bm w
+        = \bm 0$, that is, $W = T$.
+    \end{itemize}
+    But $T \notin \mathcal A$: this is why
     the definition asks for a boundary point in $\mathcal A$.
 \end{enumerate}
 
@@ -2223,8 +2572,9 @@ hence, by Theorem~\ref{thm:mconnint}, $\mathcal A$ is not connected. The
 components of $\mathcal A$ are $[0, 1]$ and $[2, 3]$. Indeed, $[0, 1]$ is an
 interval, hence connected. A larger subset of $\mathcal A$ contains $1$ and a
 point of $[2, 3]$ but not $\frac32$, so this subset is not an interval, and is
-not connected. The same argument, with $2$ and a point of $[0, 1]$, applies to
-$[2, 3]$.
+not connected. In the same way, $[2, 3]$ is connected, and a larger subset of
+$\mathcal A$ contains $2$ and a point of $[0, 1]$ but not $\frac32$, so this
+subset is not connected.
 
 Here is the answer to the question of the beginning. A connected set cannot go
 from the inside to the outside without meeting the boundary. In the book, the
@@ -2433,7 +2783,8 @@ $Y$ contains no open disc of centre $Y$, and this component is not open
 \section{Compact sets}
 \label{sec:mcompact}
 
-We saw in Section~\ref{sec:mdist} that an open disc has no point nearest to a
+We saw in Section~\ref{sec:mdist} (Example~\ref{ex:minfdisc}) that an open disc
+has no point nearest to a
 point $Y$ outside the disc: the distance to $Y$ takes values on the disc as
 close as we like to its infimum, but never the infimum. The same question arises
 for every continuous function $f$ on a set: does $f$ reach a smallest value? Two
@@ -2498,17 +2849,26 @@ bounded. Hence the following definition.
   theorem~\cite[Example~7.13.2 and Theorem~12.6.1]{osearcoid2007metric}.)
 \end{definition}
 
-Segments, closed discs, closed polygonal lines (Definition~\ref{def:polygon})
-and finite unions of them are compact: they are closed
-(Proposition~\ref{prop:mclosed}) and bounded. For a subset of $\R$, the words
+For a subset of $\R$, the words
 \emph{closed} and \emph{bounded} have the same definitions as in the plane, with
 the intervals $(y - \rho, y + \rho)$ in place of the discs. The interval $[a,
 b]$ is compact: it is bounded, and it is closed, because every number $y$ that
 is not in $[a, b]$ is at a positive distance from $[a, b]$, namely $a - y$ or $y
-- b$, and so is not a boundary point. The intersection of a compact
+- b$, and so is not a boundary point.
+
+In the plane, segments, closed discs, closed polygonal lines
+(Definition~\ref{def:polygon})
+and finite unions of them are compact: they are closed
+(Proposition~\ref{prop:mclosed}) and bounded (finitely many bounded sets lie in
+discs of the same centre, so they all lie in the largest of these discs). The
+intersection of a compact
 set with a closed set is compact too: the intersection is closed, by
 Proposition~\ref{prop:mclosed}~(ii), and lies in the same disc as the
-compact set.
+compact set. An open disc is not compact, because it is not closed; a line is
+not compact, because it is not bounded. A lawn is not compact either: it does
+not contain its boundary (Proposition~\ref{prop:mlawnboundary}). This boundary,
+the border and the edges of the holes, is a finite union of closed polygonal
+lines, and is compact.
 
 The next theorem confirms that these two conditions are enough.
 
@@ -2648,6 +3008,70 @@ value either. Continuity is needed too: on the compact interval $[0, 1]$, the
 function with $f(0) = 1$ and $f(x) = x$ for $0 < x \le 1$ is not continuous at
 $0$, and has no smallest value: $f(x)$ is as close to $0$ as we like, but is
 never~$0$.
+
+We can now come back to the question of Section~\ref{sec:mdist}: which sets have
+a nearest point? The closed ones do, bounded or not. In particular, every point
+of a lawn has a nearest point on the boundary of the lawn.
+
+\begin{proposition}[unbreakable]{Nearest point of a closed set}{mnearest}
+  Let $\mathcal F$ be a non-empty closed set and $Y$ a point. There is a point
+  $Z \in \mathcal F$ with $|Y - Z| = \operatorname{dist}(Y, \mathcal F)$.
+\end{proposition}
+
+\begin{proof}
+  If $Y \in \mathcal F$, take $Z = Y$: both sides are $0$. Suppose that $Y
+  \notin \mathcal F$. The idea is to keep only the part of $\mathcal F$ that is
+  not too far from $Y$ (Figure~\ref{fig:mnearest}). Take a point $X_0 \in
+  \mathcal F$, and let $r = |Y - X_0| > 0$ and
+  \[
+    \mathcal F_r = \mathcal F \cap \bar B(Y, r) .
+  \]
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
+    % Y = (0,0), F = {x >= 1.6}, X_0 = (2.1,1.2), r = |X_0| = 2.4187
+    \fill[green!15] (1.6,-2.6) rectangle (4.4,2.6);
+    \begin{scope}
+      \clip (1.6,-2.6) rectangle (4.4,2.6);
+      \fill[green!45] (0,0) circle (2.4187);
+    \end{scope}
+    \draw[thick, green!40!black] (1.6,-2.6) -- (1.6,2.6);
+    \draw[blue!70!black] (0,0) circle (2.4187);
+    \draw[blue!70!black] (0,0) -- (2.1,1.2) node[pos=0.45, above left=-2pt]
+      {$r$};
+    \draw[red!70!black, thick] (0,0) -- (1.6,0);
+    \fill (0,0) circle (0.055) node[left] {$Y$};
+    \fill[blue!70!black] (2.1,1.2) circle (0.055) node[right=1pt] {$X_0$};
+    \fill[red!70!black] (1.6,0) circle (0.06) node[below left=-1pt] {$Z$};
+    \node[green!30!black] at (2.02,-0.45) {$\mathcal F_r$};
+    \node[green!40!black] at (3.7,-1.9) {$\mathcal F$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+  \caption{Proof of Proposition~\ref{prop:mnearest}, for a closed half-plane
+    $\mathcal F$ (green, on the right of the line), which is not bounded. The
+    closed disc about $Y$ whose circle (blue) passes through $X_0$ cuts out of
+    $\mathcal F$ the compact set $\mathcal F_r$ (dark green). The nearest point
+    $Z$ (red) is found in $\mathcal F_r$: the points of $\mathcal F$ outside the
+    disc are farther from $Y$ than $X_0$.}
+  \label{fig:mnearest}
+  \end{minipage}
+\end{figure}
+
+  The set $\mathcal F_r$ contains $X_0$. It is the intersection of a closed
+  set with a closed disc, which is compact; so $\mathcal F_r$ is compact. The
+  function $X \mapsto |X - Y|$
+  is continuous (Proposition~\ref{prop:mcontfns}~(i)); therefore, by
+  Theorem~\ref{thm:mextreme}, there is a point $Z \in \mathcal F_r$ with $|Z -
+  Y| \le |X - Y|$ for every $X \in \mathcal F_r$, and in particular $|Z - Y| \le
+  |X_0 - Y| = r$. The other points $X$ of
+  $\mathcal F$ are outside the disc, so $|X - Y| > r \ge |Z - Y|$.
+  Hence $|Z - Y|$ is a lower bound of the distances from $Y$ to the points of
+  $\mathcal F$, so $|Z - Y| \le \operatorname{dist}(Y, \mathcal F)$ by
+  Definition~\ref{def:minf}~(b); and $\operatorname{dist}(Y, \mathcal F) \le |Z
+  - Y|$ by Definition~\ref{def:minf}~(a), since $Z \in \mathcal F$.
+\end{proof}
 
 Suppose now that the compact set is also connected. The extreme value theorem
 gives two points $X_-$ and $X_+$ where $f$ takes its smallest and its largest

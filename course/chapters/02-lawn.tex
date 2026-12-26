@@ -1247,7 +1247,9 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 
 \begin{incode}
   \code{mowersim/geometry.py}: \code{Lawn.make(outer, holes)} orients the
-  polygons, \code{Lawn.area} is the shoelace formula
+  polygons and refuses what is not a lawn (Definition~\ref{def:lawn}): a line
+  that crosses or touches itself, a hole that is not inside the border, two
+  holes that meet; \code{Lawn.area} is the shoelace formula
   (Proposition~\ref{prop:shoelace}), \code{Lawn.contains} applies the crossing
   rule to the border and to each hole (Proposition~\ref{prop:crossinghalf}).
   Lawn files are JSON objects with the

@@ -71,15 +71,16 @@ class Checker:
         poly = lawn_polygon(lawn).buffer(-margin, join_style="mitre") if margin > 0 \
             else lawn_polygon(lawn)
         parts = polygons(poly)
-        # the raster of the shrunk lawn (holes grown by the margin)
+        # the raster of the shrunk lawn (holes grown by the margin); the holes of all the
+        # parts are given with the first one, so this is not a lawn: no check
         shrunk = Lawn.make(np.asarray(parts[0].exterior.coords)[:-1],
                            [np.asarray(i.coords)[:-1] for p in parts for i in p.interiors],
-                           name=lawn.name)
+                           name=lawn.name, check=False)
         self.raster = Raster.of(shrunk, res, pad=2.0)
         # other parts of a lawn split by the margin: add them to the mask
         for p in parts[1:]:
             extra = Lawn.make(np.asarray(p.exterior.coords)[:-1],
-                              [np.asarray(i.coords)[:-1] for i in p.interiors])
+                              [np.asarray(i.coords)[:-1] for i in p.interiors], check=False)
             r = self.raster
             ny, nx = r.shape
             xs = r.x0 + (np.arange(nx) + 0.5) * r.res

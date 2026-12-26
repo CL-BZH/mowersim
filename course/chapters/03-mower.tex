@@ -2831,7 +2831,8 @@ under the deck: $a_K = \SI{\cnum{hlaK}}{\metre\squared}$, against
 \begin{incode}
   \code{mowersim/mower.py}: \code{Mower} holds the dimensions
   (\code{min\_radius}, \code{max\_curvature}, \code{cutting\_width},
-  \code{ackermann\_angles}). \code{mowersim/kinematics.py}: \code{advance}
+  \code{ackermann\_angles}), and refuses a mower with $\Rmin \le T/2$
+  (Proposition~\ref{prop:ackermann}). \code{mowersim/kinematics.py}: \code{advance}
   is Proposition~\ref{prop:arc}. \code{mowersim/coverage.py}:
   \code{effective\_width} is Proposition~\ref{prop:weff}. \code{python -m
   mowersim mower} draws the mower straight and at full lock.

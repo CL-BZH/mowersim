@@ -39,6 +39,39 @@ def test_area_orientation_and_holes():
     assert lawn.contains([[0.5, 0.5], [1.5, 1.5], [5, 5]]).tolist() == [True, False, False]
 
 
+@pytest.mark.parametrize("outer, holes, message", [
+    # a border that crosses itself: the shoelace formula gives the area 0
+    ([[0, 0], [10, 10], [10, 0], [0, 10]], [], "outer boundary crosses or touches itself"),
+    # a vertex on another edge, a vertex met twice, an edge walked back and forth
+    ([[0, 0], [4, 0], [4, 4], [2, 0], [0, 4]], [], "crosses or touches itself"),
+    ([[0, 0], [2, 2], [4, 0], [4, 4], [2, 2], [0, 4]], [], "crosses or touches itself"),
+    ([[0, 0], [4, 0], [6, 0], [4, 0], [4, 4], [0, 4]], [], "crosses or touches itself"),
+    (rectangle(0, 0, 10, 10), [[[2, 2], [4, 4], [4, 2], [2, 4]]], "hole 1 crosses"),
+    # a hole across the border, against it, outside
+    (rectangle(0, 0, 10, 10), [rectangle(8, 4, 12, 6)], "hole 1 is not inside"),
+    (rectangle(0, 0, 10, 10), [rectangle(4, 0, 6, 2)], "hole 1 is not inside"),
+    (rectangle(0, 0, 10, 10), [rectangle(1, 1, 2, 2), rectangle(20, 1, 22, 2)],
+     "hole 2 is not inside"),
+    # holes that overlap, share an edge, share a corner, one inside the other
+    (rectangle(0, 0, 10, 10), [rectangle(2, 2, 5, 5), rectangle(4, 4, 7, 7)], "holes 1 and 2"),
+    (rectangle(0, 0, 10, 10), [rectangle(2, 2, 5, 5), rectangle(5, 2, 7, 5)], "holes 1 and 2"),
+    (rectangle(0, 0, 10, 10), [rectangle(2, 2, 5, 5), rectangle(5, 5, 7, 7)], "holes 1 and 2"),
+    (rectangle(0, 0, 10, 10), [rectangle(2, 2, 7, 7), rectangle(3, 3, 4, 4)], "holes 1 and 2"),
+])
+def test_make_refuses_what_is_not_a_lawn(outer, holes, message):
+    with pytest.raises(ValueError, match=message):
+        Lawn.make(outer, holes)
+
+
+def test_make_accepts_flat_vertices_and_thin_gaps():
+    # a vertex in the middle of an edge, a hole 0.1 mm from the border
+    outer = [[0, 0], [5, 0], [10, 0], [10, 10], [0, 10]]
+    lawn = Lawn.make(outer, holes=[rectangle(4, 0.0001, 6, 2)])
+    assert lawn.area == pytest.approx(100 - 2 * 1.9999)
+    for lawn in example_lawns().values():
+        assert Lawn.from_dict(lawn.to_dict()).area == pytest.approx(lawn.area)
+
+
 def test_example_lawns_round_trip(tmp_path):
     for name, lawn in example_lawns().items():
         p = tmp_path / f"{name}.json"
@@ -56,6 +89,24 @@ def test_mower_derived_quantities():
     left, right = M.ackermann_angles(M.max_curvature)
     # inner (left) wheel turns more; the bicycle angle lies between the two
     assert left > M.steering_angle(M.max_curvature) > right > 0
+
+
+def test_mower_refuses_a_turn_inside_its_track():
+    # R = L / tan(76 deg) = 0.30 m, less than half the track (0.40 m): the centre of the
+    # turn would be between the front wheels
+    with pytest.raises(ValueError, match="half the track"):
+        Mower(max_steer_deg=76)
+    # a radius just above half the track: the inner wheel is almost across the mower, and
+    # the two wheel axes still pass through the centre of rotation (0, R)
+    m = Mower(max_steer_deg=math.degrees(math.atan(1.20 / 0.401)))
+    for sign in (1, -1):
+        r = sign * m.min_radius
+        left, right = m.ackermann_angles(1 / r)
+        inner, outer = (left, right) if sign > 0 else (right, left)
+        assert 0 < sign * outer < sign * m.steering_angle(1 / r) < sign * inner < math.pi / 2
+        for angle, y in ((left, m.track / 2), (right, -m.track / 2)):
+            # wheel centre (L, y), axis along (-sin, cos): where it meets the rear axle line
+            assert y + m.wheelbase * math.cos(angle) / math.sin(angle) == pytest.approx(r)
 
 
 # ---------------------------------------------------------------- kinematics

@@ -76,7 +76,7 @@ def cell_time(poly, theta: float, mower: Mower, overlap: float = 0.05,
         return None
     if checker is None:
         big = poly.buffer(border, join_style="mitre")
-        lawn = Lawn.make(np.asarray(big.exterior.coords)[:-1])
+        lawn = Lawn.make(np.asarray(big.exterior.coords)[:-1], check=False)
         checker = Checker(lawn, mower, margin=0.05)
     p0, _, h0, _, _ = _pass_poses(sw[0], theta, True, mower.deck_offset)
     pp = plan_passes(poly, theta, mower, checker, Pose(*p0, h0), pattern, overlap,

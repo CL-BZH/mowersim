@@ -11,8 +11,10 @@ Lawn files are JSON::
      "holes": [[[x, y], ...], ...],     # optional
      "start": [x, y, heading_deg]}      # optional: pose of the rear axle
 
-Only numpy and matplotlib are used: the polygon area is the shoelace formula,
-and the point-in-polygon test is matplotlib's (even-odd / crossing rule).
+The polygon area is the shoelace formula, and the point-in-polygon test is
+matplotlib's (even-odd / crossing rule). Both are right only for a true lawn:
+``Lawn.make`` checks, with shapely, that the polygons are simple, that the holes
+are inside the outer boundary and that they do not meet.
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
+import shapely
 from matplotlib.path import Path as MplPath
 
 
@@ -44,6 +47,24 @@ def orient(poly, ccw: bool) -> np.ndarray:
     return p
 
 
+def check_lawn(outer: np.ndarray, holes) -> None:
+    """Raise ValueError unless the polygons make a lawn (course, chapter 2): each
+    boundary is a simple closed line, each hole with its boundary is inside the outer
+    boundary, and two holes with their boundaries have no common point."""
+    names = ["the outer boundary"] + [f"hole {i + 1}" for i in range(len(holes))]
+    for name, p in zip(names, (outer, *holes)):
+        if not shapely.LinearRing(p).is_simple:
+            raise ValueError(f"{name} crosses or touches itself")
+    border, *beds = (shapely.Polygon(p) for p in (outer, *holes))
+    for i, bed in enumerate(beds):
+        if not border.contains_properly(bed):
+            raise ValueError(f"hole {i + 1} is not inside the outer boundary (a building "
+                             "against the border belongs to the border)")
+        for j in range(i):
+            if beds[j].intersects(bed):
+                raise ValueError(f"holes {j + 1} and {i + 1} meet: make one hole of them")
+
+
 @dataclass(frozen=True)
 class Pose:
     """Position of the reference point (middle of the rear axle) and heading in radians."""
@@ -64,9 +85,14 @@ class Lawn:
     _paths: tuple = field(default=(), repr=False, compare=False)
 
     @staticmethod
-    def make(outer, holes=(), name="lawn", start=None) -> "Lawn":
+    def make(outer, holes=(), name="lawn", start=None, check: bool = True) -> "Lawn":
+        """The lawn with this outer boundary and these holes, in any orientation.
+        ``check=False`` skips ``check_lawn``, for the regions the planner derives from
+        a lawn, whose holes may touch the boundary."""
         out = orient(outer, ccw=True)
         hs = tuple(orient(h, ccw=False) for h in holes)
+        if check:
+            check_lawn(out, hs)
         paths = (MplPath(out),) + tuple(MplPath(h) for h in hs)
         if start is not None and not isinstance(start, Pose):
             x, y, deg = start

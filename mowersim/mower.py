@@ -57,6 +57,9 @@ class Mower:
         if self.min_radius < max(abs(y) for y in ys):
             raise ValueError("the minimum turning radius must be at least the lateral "
                              "offset of every blade centre")
+        # Ackermann steering: the centre of every turn is beyond the inner wheels
+        if self.min_radius <= self.track / 2:
+            raise ValueError("the minimum turning radius must be larger than half the track")
 
     # ------------------------------------------------------------- derived
     @property
@@ -87,7 +90,8 @@ class Mower:
     def ackermann_angles(self, curvature: float) -> tuple[float, float]:
         """Angles of the left and right front wheels (rad), > 0 to the left. With
         Ackermann steering the axes of both wheels pass through the instantaneous
-        centre of rotation. The turning radius must be larger than half the track."""
+        centre of rotation. The turning radius is larger than half the track, for every
+        curvature up to ``max_curvature`` (checked when the mower is made)."""
         if curvature == 0:
             return 0.0, 0.0
         r = 1.0 / curvature          # signed: > 0 for a left turn

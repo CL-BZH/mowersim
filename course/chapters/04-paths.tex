@@ -557,7 +557,10 @@ of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning} lists the
 48 words, with the range of each of their arcs. The theorem says ``at least
 one'', where Theorem~\ref{thm:dubins} says ``every'': with reverse, there can
 be infinitely many shortest paths, most of them with more than two cusps
-(Proposition~\ref{prop:threepointturn}).
+(Proposition~\ref{prop:threepointturn}). Two of the 48 words,
+$\pw{L}^-\pw{R}^+\pw{L}^-$ and $\pw{R}^-\pw{L}^+\pw{R}^-$, can even be left
+out: LaValle reports (Figure~15.10 of his book) that Sussmann and Tang proved
+the other 46 to be enough. The code keeps all 48.
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
 goals.
 
@@ -705,12 +708,28 @@ turn the same way with one where they turn opposite ways: $\pw{CSC}$
 $\pw{LSR}$), $\pw{C|C}_{\pi/2}\pw{SC}$ ($\pw{LRSL}$ and $\pw{LRSR}$) and
 $\pw{CSC}_{\pi/2}\pw{|C}$ ($\pw{LSRL}$ and
 $\pw{LSLR}$). The other six need one: twelve base formulas in all, which applied
-to the four goals give the 48 words. Reeds and Shepp count up to 68 formulas,
-because the equations of some words have two roots (those of $\pw{C|C|C}$,
-for example, where the middle circle can be on either side of the line of the
-two other centres); they
-observed that one formula per word always sufficed, without proving it, and
-the code uses one.
+to the four goals give the 48 words.
+
+One formula per word is a choice. The 20 words without a straight line can
+reach the same goal with several sets of lengths: in $\pw{C|C|C}$, for
+example, the middle circle can be on either side of the line through the two
+other centres. The code computes only one set for each word. What it leaves
+out is of two kinds.
+\begin{itemize}
+  \item \emph{A middle arc longer than a half turn.} Such a path is never a
+    shortest one: the arc of length $m > \pi$ can be replaced by the rest of
+    its circle, of length $2\pi - m < m$, driven in the other gear, which ends
+    at the same pose.
+  \item \emph{Large equal arcs $\pw{C}_u$.} In $\pw{CC}_u\pw{|C}_u\pw{C}$,
+    with $D$ the distance between the centres of the first and of the last
+    arc, $u$ can be given by $\cos u = (2 + D)/4$ or by $\cos u = (2 - D)/4$:
+    the code uses the first formula, which gives the smaller $u$. In
+    $\pw{C|C}_u\pw{C}_u\pw{|C}$, it keeps $u$ only up to a quarter turn. We
+    have no proof here that the lengths left out are never needed, only a
+    computation: we built more than \num{100000} random paths of each of
+    these two kinds, and for each path one of those that the code computes
+    reached the same pose without being longer.
+\end{itemize}
 
 \paragraph{How the code makes sure every word is right.}
 Two kinds of formulas are at work in the planner, and it helps to keep
@@ -765,7 +784,8 @@ The planner works in four steps (Figure~\ref{fig:pipeline}):
       {no: rejected};
     \node[box, draw=boxorange, fill=boxorange, below=1.0cm of a] (t)
       {software tests: end pose again by small steps,\\
-       all 48 words, distance, \code{rsplan}, Dubins};
+       all 48 words, distance, \code{rsplan}, Dubins,\\
+       goals of one or two pieces};
     \draw[->, dashed] (r.south) |- (t.east);
   \end{tikzpicture}
   \caption{How the planner computes a path between two poses (blue
@@ -789,13 +809,12 @@ formulas themselves, since step 3 trusts them.
 The repository comes with automated tests (\code{tests/test\_mowersim.py},
 run with \code{pytest}), small programs that call the planner on chosen
 inputs and fail if a result is wrong. They are run whenever the code is
-changed, not when the planner is used. For the path words, they draw
-hundreds to thousands of random pairs of poses (from 200 to 3000
-depending on the test; positions in a square of side \SI{10}{\metre}, that is 7
-to 10 turning
-radii depending on the test, any headings), ask the planner for the path
-between them, and check five
-things.
+changed, not when the planner is used. For the path words, they check six
+things. The first five tests draw hundreds to thousands of random pairs of
+poses (from 200 to 3000 depending on the test; positions in a square of side
+\SI{10}{\metre}, that is 7 to 10 turning radii depending on the test, any
+headings) and ask the planner for the path between them; the sixth chooses its
+goals.
 \begin{enumerate}
   \item \emph{The returned path ends at the goal, computed without the arc
     formulas.} This covers the second weak point. The test takes the path
@@ -831,11 +850,18 @@ things.
     to drive only forward, it is a Dubins path too, so the two lengths
     must be equal: this ties the six Dubins formulas to the twelve
     Reeds--Shepp ones.
+  \item \emph{Goals that one or two pieces reach.} For such a goal some
+    lengths of the words are exactly $0$, and there rounding is dangerous: an
+    arc of length $-10^{-16}$ instead of $0$ becomes, modulo $2\pi$, a full
+    turn. The code therefore counts an arc within $10^{-9}$ of a full turn as
+    an arc of length $0$. A goal drawn at random is practically never of this
+    kind, so the first five tests say nothing about it. The sixth test drives
+    random words of one or two pieces, forward only and then with reverse,
+    and asks the planner for a path to the pose where each word ends: the
+    path returned must not be longer than the word (within $10^{-5}$).
 \end{enumerate}
-Test 1 covers an error in the arc formulas; tests 2 to 5 cover lost words,
-each in a different way. Their goals are drawn at random, so the five tests
-say nothing about the special goals that one or two pieces suffice to reach,
-where some lengths of the words are exactly $0$.
+Test 1 covers an error in the arc formulas; tests 2 to 6 cover lost words,
+each in a different way.
 
 \section{The mowing case: turning into the next pass}
 \label{sec:nextpass}
@@ -859,7 +885,11 @@ only $w - o$ to the side, much less than $2\Rmin$. Write $\Delta$ for the
 distance to the side, in metres. Forward only, the shortest path to a pass at
 $\Delta < 2\Rmin$ first swings away from it, then loops back: a ``bulb''
 turn. With reverse, a three-point turn does it, and is never longer than the
-half-turn. Each of these turns is fixed by one angle, $\psi$ or $\chi$, the
+half-turn.
+
+% keep this paragraph and Figure fig:turnangles on one page
+\par\vspace{0pt plus 1.5cm}\pagebreak[1]\vspace{0pt plus -1.5cm}
+Each of these turns is fixed by one angle, $\psi$ or $\chi$, the
 angle of its first arc (Figure~\ref{fig:turnangles}). The next two
 propositions compute this angle, for any turning radius $R$ ($R = \Rmin$ for
 the mower).
@@ -1130,6 +1160,8 @@ reverse: the word $\pw{L}^+\pw{S}^+\pw{L}^+$ of Proposition~\ref{prop:lsl}
 ($\alpha = \pi/2$, or a single half-turn if $\Delta = 2R$) has two quarter
 turns and a straight line, of total length $\pi R + (\Delta - 2R)$.
 
+% keep this paragraph and Figure fig:nextpass on one page
+\par\vspace{0pt plus 2cm}\pagebreak[1]\vspace{0pt plus -2cm}
 For the default mower, the bulb turn into the next pass is
 \SI{\cnum{bulblen}}{\metre} long (Figure~\ref{fig:nextpass}, left) and the
 three-point turn only $\pi\Rmin = \SI{\cnum{rslen}}{\metre}$
@@ -1219,7 +1251,7 @@ candidates.
 \end{example}
 
 % keep this paragraph and Figure fig:ties on one page
-\par\vspace{0pt plus 8cm}\pagebreak[1]\vspace{0pt plus -8cm}
+\par\vspace{0pt plus 2.2cm}\pagebreak[1]\vspace{0pt plus -2.2cm}
 By Proposition~\ref{prop:threepointturn}, the three-point turn of
 Example~\ref{ex:threepoint} is not the only shortest path into the next pass.
 Among the 48 Reeds--Shepp words, \cnum{rsties} have the least length,

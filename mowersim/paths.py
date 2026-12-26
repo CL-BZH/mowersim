@@ -8,9 +8,9 @@ for a straight line, negative when driving in reverse.
 
 * Dubins (1957): the shortest forward path between two poses, with curvature
   at most 1/R, is one of the 6 words LSL, RSR, LSR, RSL, RLR, LRL.
-* Reeds and Shepp (1990): with reverse allowed, the shortest path is one of
-  48 words, with at most 5 segments and 2 changes of direction. The 48 words
-  are obtained from 12 base formulas and two symmetries:
+* Reeds and Shepp (1990): with reverse allowed, at least one of the shortest
+  paths is one of 48 words, with at most 5 segments and 2 changes of
+  direction. The 48 words are obtained from 12 base formulas and two symmetries:
     - time flip: drive the path backwards (all lengths change sign),
       which solves the problem for the goal (-x, y, -phi);
     - reflection: swap L and R, which solves it for (x, -y, -phi).

@@ -145,9 +145,10 @@ for three initial heading errors: it crosses zero at most once and dies
 out within a few $\ell_s$.}
 
 \begin{essthm}[2]{Far from the path}{prop:farfrompath}
-Along a straight line, let the command be cut to $\pm\kmax$, and let the mower
-start parallel to the path. The command at the start can be driven if and only
-if $|e_{y,0}|\le\kmax\,\ell_s^2$. If
+Along a straight line, let the mower drive the command of
+Proposition~\bk{prop:feedback}, with the settling distance $\ell_s$, cut to
+$\pm\kmax$, and start parallel to the path, in the same direction. The command
+at the start can be driven if and only if $|e_{y,0}|\le\kmax\,\ell_s^2$. If
 $|e_{y,0}|\ge2\Rmin+\kmax\,\ell_s^2+2\ell_s$, the mower turns in circles at full
 lock and never reaches the path.
 \esswords{the damping result is for errors of some decimetres
@@ -156,17 +157,18 @@ default mower); far from the path, plan a path back first.}
 \end{essthm}
 
 \begin{essthm}[2]{Without the feedforward}{prop:nofeedforward}
-On an arc of the path, the feedback alone does not bring the error to $0$: the
-mower can stay on a circle with the same centre, outside the arc, at the
-distance $x/|\kappa_{\mathrm{ref}}|$ with
+On an arc of the path of curvature $\kappa_{\mathrm{ref}}\ne0$, the feedback
+alone, $\kappa=-e_y/\ell_s^2-2\sin e_\theta/\ell_s$, does not bring the error to
+$0$: the mower can stay on a circle with the same centre, outside the arc, at
+the distance $x/|\kappa_{\mathrm{ref}}|$ with
 $x(1+x)=\kappa_{\mathrm{ref}}^2\ell_s^2$, $x>0$.
 \esswords{at full lock, with $\ell_s=\SI{1}{\metre}$, this is
 \SI{\fpeval{round((sqrt(1+4*\cnum{flkthree}^2)-1)/2/\cnum{flkthree},
 2)}}{\metre} for the default mower. On a straight path, a constant error
 $\kappa_{\mathrm{off}}$ of the curvature leaves
 $e_y\approx\kappa_{\mathrm{off}}\,\ell_s^2$
-(Proposition~\bk{prop:steeringoffset}): \SI{\cnum{fwoffstay}}{\centi\metre} for a
-steering $0.5°$ off, which without feedback drifts by
+(Proposition~\bk{prop:steeringoffset}): \SI{\cnum{fwoffstay}}{\centi\metre} for
+a steering $0.5°$ off, which without feedback drifts by
 \SI{\cnum{fwoffend}}{\centi\metre} on \SI{15}{\metre}.}
 \end{essthm}
 
@@ -231,8 +233,9 @@ an rms distance to the path of $\SI{\cnum{folfb0rms}}{\centi\metre}$ with an
 exact pose, $\SI{\cnum{folfb2rms}}{\centi\metre}$ with errors of
 \SI{2}{\centi\metre} and $0.5°$ (positioning with corrections), and
 $\SI{\cnum{folfb5rms}}{\centi\metre}$ with \SI{5}{\centi\metre} and $1°$,
-when the outline leaves the lawn in each of the three runs (\cnum{folfb5coll}
-collision samples on average). Pure pursuit does worse at every level
+when the outline leaves the lawn (\cnum{folfb5coll}
+collision samples on average over three runs). Pure pursuit does worse at every
+level
 ($\SI{\cnum{folpp0rms}}{\centi\metre}$ with an exact pose). Over twelve runs
 of the feedback controller, a margin $m$ of about
 \SI{\cnum{folfb2marginall}}{\centi\metre} with errors of \SI{2}{\centi\metre},
@@ -282,6 +285,14 @@ $\sigma_e$ just after a turn.
   \item The damping result assumes the steering delivers the commanded
         curvature: far from the path, on the outside of an arc at full lock, or
         with a slow steering, it does not.
+  \item The controller follows only a path that the steering can follow: on the
+        plan of the garden, partly kept without ramps, it strays by up to
+        \SI{\cnum{smgardenstray}}{\centi\metre} even with an exact pose, and the
+        outline leaves the lawn.
+  \item An error of the estimate that lasts, such as a slow drift of the
+        satellite position, is not averaged out by the controller: two
+        neighbouring passes driven some minutes apart can be shifted apart by
+        more than the overlap over their whole length.
   \item The error that matters for the cut is the deck's, $e_y+d\sin
         e_\theta$, not the rear axle's.
 \end{tight}

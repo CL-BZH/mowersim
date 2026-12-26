@@ -159,8 +159,8 @@ letters with the lengths $-s_1,\dots,-s_k$ (\emph{time flip}) drive to
 $(-x,y,-\varphi)$, and the lengths $s_1,\dots,s_k$ with every $\pw{L}$ and
 $\pw{R}$
 exchanged (\emph{reflection}) drive to $(x,-y,-\varphi)$.
-\esswords{a formula for one word gives three others; the 48 words need
-only a handful of formulas.}
+\esswords{a formula for one word gives up to three others; the 48 words need
+only twelve base formulas.}
 \end{essthm}
 
 \begin{essex}[1]{$\pw{RSR}$ from the formula of $\pw{LSL}$}{ex:rsrfromlsl}
@@ -184,16 +184,17 @@ three-point turn wastes nothing, whatever $\Delta\le2R$.}
 \end{essthm}
 
 \begin{essthm}[1]{Arcs separated by cusps}{prop:cuspchain}
-A path of arcs of radius $R$, alternately left and right, with a cusp between
-any two successive arcs, is a shortest path between its two ends, with reverse
-allowed, if its length is at most $\pi R$.
+Let $R$ be the minimum turning radius. A path of arcs of radius $R$, alternately
+left and right, with a cusp between any two successive arcs, is a shortest path
+between its two ends, with reverse allowed, if its length is at most $\pi R$.
 \end{essthm}
 
 \begin{essthm}[2]{Bulb turn}{prop:bulb}
 Let $0\le\Delta<2R$ and $\cos\chi=(2R+\Delta)/(4R)$ with
 $0<\chi\le\frac\pi3$. The word $\pw{R}^+\pw{L}^+\pw{R}^+$ with arcs $\chi R$,
 $(\pi+2\chi)R$, $\chi R$ drives from $(0,0,0)$ to $(0,\Delta,\pi)$; its length
-is $(\pi+4\chi)R$, and no path that only drives forward is shorter.
+is $(\pi+4\chi)R$, and no path with $|\kappa|\le1/R$ that only drives forward is
+shorter.
 \end{essthm}
 
 \begin{essdef}[3]{Time of a path}{def:time}
@@ -217,9 +218,9 @@ $t_{\mathrm{shift}}=\SI{\cnum{mtshift}}{\second}$.
 A connection (a turn, a transfer) is driven between two other paths. Its time
 \emph{as a connection} is $t+n_{\mathrm{ends}}t_{\mathrm{shift}}$, with $t$ its
 time alone and $n_{\mathrm{ends}}\in\{0,1,2\}$ the number of its ends where the
-direction of travel changes. Then the time of a chain path, connection, path,
-connection, \dots, path is the sum of the times of the paths and of the
-connections.
+direction of travel changes (Definition~\bk{def:conntime}). Then the time of a
+chain path, connection, path, connection, \dots, path, each piece of positive
+length, is the sum of the times of the paths and of the connections.
 \esswords{a turn that ends in reverse before a pass driven forward costs one
 more stop than the turn alone. Each stop of the chain is counted once.}
 \end{essthm}
@@ -249,7 +250,7 @@ Figure~\bk{fig:nextpass}).}
 \begin{steps}
   \item Normalise the two poses.
   \item Compute the candidate words: the six Dubins words, or the
-        Reeds--Shepp words from a dozen base formulas and the two
+        Reeds--Shepp words from twelve base formulas and the two
         symmetries.
   \item Drive each candidate with the exact arc formulas, and keep those
         that end at the goal.

@@ -198,8 +198,10 @@ square above it.
 Let $P$ be a simple polygon and $X$ a point not on $\partial P$. Take a
 ray (half-line) from $X$ that passes through no vertex of $P$. Then
 $X\in P$ if and only if the ray crosses the edges of $P$ an odd number
-of times. For a lawn, the same holds with the crossings of the
-border and of the holes counted together (for a ray through no vertex).
+of times. For a lawn $\Omega$ and a point $X$ not on $\partial\Omega$, the
+same holds with the crossings of the border and of the holes counted
+together, for a ray that passes through none of their vertices
+(Proposition~\bk{prop:crossinglawn}).
 For a horizontal ray to the right that may pass through vertices, count the
 edges with one end at the height of $X$ or above, the other end strictly below,
 and their point at this height on the right of $X$
@@ -297,9 +299,9 @@ cancel.
         \cnum{discmin} and \cnum{disccentre} depending on where its centre
         falls on the grid (about \cnum{deckcells} on average for the two
         blades together).
-  \item A border that runs along the grid does not enjoy the cancellation
-        of errors: measure the lawn and the cut grass on the same raster,
-        so that the coverage ratio compares like with like.
+  \item A border that runs along the grid does not, in general, enjoy the
+        cancellation of errors: measure the lawn and the cut grass on the same
+        raster, so that the coverage ratio compares like with like.
   \item The shoelace formula gives a \emph{signed} area: a hole given
         counter-clockwise would be added instead of removed.
 \end{tight}

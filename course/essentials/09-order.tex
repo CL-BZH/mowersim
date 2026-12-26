@@ -74,7 +74,8 @@ fastest such word as a connection, with a stop at each end where the direction
 of travel changes. Otherwise the
 planner takes the larger of two
 estimates meant as optimistic: the \emph{free time} of the fastest
-word, which ignores the holes, and the \emph{grid time}, the length of
+word, which ignores the holes and the border, and the \emph{grid time}, the
+length of
 the shortest 8-connected path on a grid of \SI{25}{\centi\metre} squares
 over the lawn (Dijkstra from $q_2$), at the mowing speed, which goes round
 the holes but turns on the spot. Neither is a lower bound: a path that is none
@@ -200,9 +201,15 @@ $\eta=\cnum{fingardeneta}$; without any collision.
         and it may find no path when one exists.
   \item On the three example lawns, the best order of the cells saves about half
         a minute at most against the greedy order of this chapter (each time the
-        cell and the way with the least transfer time plus mowing time); its
-        weak point is the estimate of the transfers that are
+        cell and the way with the least transfer time plus mowing time), and
+        on the garden with the lateral order of the passes it even loses a
+        little; its weak point is the estimate of the transfers that are
         not direct, not the optimisation.
+  \item The least number of headland rings that the turns need is not always
+        the fastest: with one ring more, the plan of the rectangle takes
+        \SI{\cnum{ringrectangletime}}{\minute} instead of
+        \SI{\cnum{finrectangletime}}{\minute}, but on the garden there is
+        nothing to gain.
   \item Held--Karp is exponential in $n$: it is for a handful of cells.
 \end{tight}
 \end{esspitfall}

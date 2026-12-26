@@ -98,7 +98,8 @@ $\SI{\cnum{uextra}}{\second}$ more.
         on the change: it turns the heading by as much as what it replaces,
         but moves the end of the run.
   \item \emph{Adjustment}: adjust the lengths and curvatures
-        ($\le\kmax$) of the run until it ends again at its anchor (three
+        (at most $\kmax$ in size) of the run until it ends again at its anchor
+        (three
         equations, Levenberg--Marquardt), growing the ramps in stages from
         a fifth of their length (\emph{continuation}).
   \item If that fails or leaves the lawn, try the other Reeds--Shepp and
@@ -123,8 +124,11 @@ about $\ell_c$ longer: the three-point turn (one pair) takes
 about $\SI{\cnum{smturn3p}}{\second}$ longer; the forward turns (two
 pairs) about $\SI{\cnum{smturnfwd}}{\second}$, because their straight
 segment becomes about $\ell_c$ shorter. On the rectangle
-and the L-shape the ramps cost
-\cnum{smrectanglecost}\% and \cnum{sml_shapecost}\% of the time. On the
+and the L-shape, a plan with ramps takes \cnum{smrectanglecost}\% and
+\cnum{sml_shapecost}\% more time than the plan of arcs and lines
+(\cnum{smrectanglesamecost}\% and \cnum{sml_shapesamecost}\% more than arcs and
+lines with as many rings), and cuts \cnum{smrectanglelost} and
+\cnum{sml_shapelost} points less of the lawn. On the
 garden, \SI{\cnum{smgardenkeptshare}}{\percent} of the path had to be kept
 without ramps: the steering cannot follow that plan.
 \end{essex}

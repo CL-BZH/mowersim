@@ -12,7 +12,8 @@ proofs.}
 The time of a cell is the time needed to mow this cell, passes and turns.
 For $N$ passes, the estimate of this time is their total length
 divided by $v_{\mathrm{mow}}$, plus $(N-1)\,T(1)$: the passes at the
-mowing speed and $N-1$ standard turns. A planned cell differs mostly by the
+mowing speed and $N-1$ standard turns, $T(1)$ being the time of the turn into
+the next pass when there is room for it. A planned cell differs mostly by the
 turns that do not fit, near an oblique side or a corner: a slower word replaces
 them (about \SI{\cnum{lrnturnslowtime}}{\second} instead of
 \SI{\cnum{Tone}}{\second}), sometimes with shorter passes. On
@@ -58,8 +59,9 @@ between the errors can make the planner choose badly.
         \cnum{srchdirssum} plans of a cell.
 \end{steps}
 On the L-shape search changes nothing: its cells are rectangles, for which the
-estimate is nearly exact. On the garden search changes the direction of one
-cell, which gains \SI{\cnum{srchcellgain}}{\second} for the cell alone, and
+estimate is nearly exact. On the garden, with the lateral order of the passes,
+search changes the direction of one cell, which gains
+\SI{\cnum{srchcellgain}}{\second} for the cell alone, and
 \SI{\cnum{srchgardengain}}{\second} for the plan: with other places to enter and
 to leave the cell, the transfers happen to be shorter
 (\SI{\cnum{srchgardensearchtrans}}{\second} instead of

@@ -13,8 +13,9 @@ segment of length $0$). In a monotone region, every line along $\theta$
 carries at most one swath, and the passes can be driven one
 after the other, each turn joining two passes at the same side. A convex
 region is monotone in every direction; a region with a hole is monotone
-in none; the L-shape is monotone from $0°$ to $90°$, not strictly between $90°$
-and $180°$.
+in none; an L-shape whose missing corner is at the top right, as on the example
+lawn, is monotone for $\theta$ from $0°$ to $90°$, and not for $\theta$ strictly
+between $90°$ and $180°$.
 \end{essdef}
 
 \esstikz{\begin{tikzpicture}[scale=0.9, font=\small]
@@ -73,7 +74,8 @@ enters it crosses it from one line to the other.}
 \end{essthm}
 
 \begin{essthm}[2]{Merging keeps monotone cells}{prop:merge}
-Let $A$ be a monotone cell contained in the half-plane
+In this box, \emph{monotone} means monotone in the direction of the sweep, here
+the horizontal one. Let $A$ be a monotone cell contained in the half-plane
 $y\le y_{\mathrm{cut}}$, with its top on the line $y=y_{\mathrm{cut}}$,
 and $B$ a monotone piece in $y\ge y_{\mathrm{cut}}$ with its bottom on
 that line. If $A$ and $B$ are neighbours across the line (their sides on
@@ -82,7 +84,8 @@ Hence every cell of the decomposition is monotone.
 \end{essthm}
 
 \essfig[0.85\linewidth]{figures/decomposition}{A region with a pond cut at its
-vertices into eight trapezoids ($a$ to $h$), merged into four monotone cells: $a$;
+vertices into eight trapezoids ($a$ to $h$), merged into four monotone cells:
+$a$;
 $b, d, f$; $c, e, g$; $h$. The cuts left go through the critical points (red)
 (course, Figure~\bk{fig:decomposition}).}
 

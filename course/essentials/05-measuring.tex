@@ -86,8 +86,10 @@ spaced as in Proposition~\bk{prop:step}, is a collision.
 \begin{essthm}[2]{What the collision test guarantees}{prop:colltest}
 The simulator tests points of the outlines of the body and of the deck
 housing, corners included and at most $h$ apart, at every sample: it reports a
-collision if one of them is not in a lawn cell. Let $\rho_{\mathrm{body}}$ be
-the largest distance from $P$ to the footprint, and
+collision if one of them is not in a lawn cell. The samples are as in
+Proposition~\bk{prop:step}, with $\rho_{\mathrm{tip}}$ the largest distance from
+$P$ to a point of the blade discs. Let $\rho_{\mathrm{body}}$ be the largest
+distance from $P$ to a point of the footprint, and
 \[
   \varepsilon_{\mathrm{col}}=\frac h{\sqrt2}+\frac h2+\frac h4\,
   \frac{\Rmin+\rho_{\mathrm{body}}}{\Rmin+\rho_{\mathrm{tip}}}
@@ -171,7 +173,8 @@ For the $\SI{20}{\metre}\times\SI{12}{\metre}$ lawn
 engagement: $\ell_{\mathrm{mow}}\ge\SI{\cnum{lbound}}{\metre}$. With $w$ in
 place of $w_{\max}$ it would be $\SI{\cnum{lboundw}}{\metre}$: the turns,
 which sweep a little more per metre, lower the guaranteed minimum. For
-comparison, \cnum{mhn} parallel passes mow \SI{\cnum{mhstraight}}{\metre}, and
+comparison, \cnum{mhn} parallel passes, driven even though the mower leaves the
+lawn, mow \SI{\cnum{mhstraight}}{\metre}, and
 \SI{\cnum{mhtotal}}{\metre} with the forward arcs of the three-point turns that
 join them (Example~\bk{ex:boundhand}).
 \end{essex}
@@ -223,10 +226,17 @@ reverse) and grass cut (green once, orange twice or more, red missed)
 \begin{esspitfall}
 \begin{tight}
   \item The bound uses $w_{\max}$, not $w$: with a symmetric deck ahead of the
-        rear axle, a turn sweeps slightly more than the width per metre.
+        rear axle, a turn sweeps slightly more than the width per metre. Half a
+        turn at full lock, $\ell=\pi\Rmin$ long, cuts
+        \SI{\cnum{htcut}}{\metre\squared} of uncut grass, more than
+        $a_K+w\,\ell=\SI{\cnum{htbound}}{\metre\squared}$ (course,
+        Example~\bk{ex:halfturn}).
   \item The bound counts the distance driven with the blades
         \emph{engaged}; transfers with the blades off are not in
         $\ell_{\mathrm{mow}}$.
+  \item Coverage and efficiency are read together: one single straight pass
+        on the rectangle has the efficiency \cnum{onepasseta} and the coverage
+        \cnum{onepasscov}\% (course, Example~\bk{ex:twoplans}).
   \item A trajectory can be drivable and still not feasible: the footprint
   (body and deck housing) must stay on the lawn at every
         sample, corners included.

@@ -205,7 +205,8 @@ The \emph{deck hull} $K$ is the convex hull of the blade discs. For two
 discs of radius $r$ with centres $U_1$, $U_2$ $c$ apart, it is the set of
 points within $r$ of $[U_2,U_1]$, a $c\times2r$ rectangle with a half-disc
 at each end, of area $a_K=2cr+\pi r^2$ (\SI{\cnum{hlaK}}{\metre\squared}
-by default). It contains all that the blades cut.
+by default; course, Proposition~\bk{prop:hullshape}). It contains all that the
+blades cut.
 \end{essdef}
 
 \begin{essthm}[3]{Area swept per metre}{prop:weff}
@@ -271,6 +272,11 @@ $\weff(\kmax)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2\Rmin)
 =\SI{\cnum{weff}}{\metre}$, a little more than the cutting width
 $w=\SI{\cnum{mw}}{\metre}$.
 \end{essex}
+
+\essfig[0.42\linewidth]{figures/effective_width}{The effective width of the
+default mower against the curvature, from
+$w=\SI{\cnum{mw}}{\metre}$ straight ahead to
+\SI{\cnum{weff}}{\metre} at full lock (course, Figure~\bk{fig:weff}).}
 
 \begin{essthm}[0]{Which circles have a gap}{prop:discgaps}
 In the mower frame, with blades at $(d,\pm y_1)$, $0<y_1<r<d$, a left turn about

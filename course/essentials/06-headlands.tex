@@ -38,8 +38,8 @@ $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
 the length of the boundary, $F$ the breaks of the first ring: corners without a
 collision-free path, counted \SI{4}{\metre\squared} each; a slack with which
 the mower still comes closer than $m$ to the boundary along the first ring, once
-trimmed, is refused; $\ell_{\mathrm{trim}}$ the length trimmed off this ring). On
-the example lawns
+trimmed, is refused; $\ell_{\mathrm{trim}}$ the length trimmed off this ring).
+On the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
 $\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
 $\zeta_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
@@ -68,7 +68,7 @@ mower parallel to a line on its right, its right side on that line, the
 point is $\rho_f\cos(u-\psi^*)-(R+b_{\max})$ beyond the line when the
 heading still has $u$ to turn: farthest, by $\rho_f-(R+b_{\max})$, at
 $u=\psi^*$, if the arc turns by at least $\psi^*$. On wider arcs $e(R)$ is
-smaller, and it tends to $0$ when $R\to\infty$ (course,
+not larger, and it tends to $0$ when $R\to\infty$ (course,
 Definition~\bk{def:swingout}, Propositions~\bk{prop:swingwhen}
 and~\bk{prop:swingradius}). \esswords{a car's front corner swings out in a turn:
 driving with a fence on the right round a bend to the left, or steering back
@@ -206,13 +206,33 @@ and $\lambda=\cnum{lambda}$ (all in metres):
 $n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
 \end{essex}
 
-\essfig[0.62\linewidth]{figures/headlands}{Two headland passes on the
-three example lawns: path of the rear axle (blue forward, red
-reverse, grey blades off) and grass cut. The rings are joined outermost
-first, by the fastest collision-free connection found, with the
-blades off (Hybrid A* otherwise); they cut \cnum{hlrectanglecut}\%,
-\cnum{hll_shapecut}\% and \cnum{hlgardencut}\% of the three lawns (course,
-Figure~\bk{fig:headlands}).}
+\esstikz{\begin{tikzpicture}[x=4.6cm, y=1cm, >=Stealth, font=\small]
+  \fill[pattern=north east lines, pattern color=black!40] (-0.12,0) rectangle
+    (0,2.6);
+  \draw[thick] (0,0) -- (0,2.6);
+  \fill[green!40] (\cnum{conestrip},1.6) rectangle (\cnum{conefar},2.0);
+  \node at (\cnum{cone},1.8) {ring 1};
+  \fill[green!55] (\cnum{ringtwoin},1.1) rectangle (\cnum{hpreach},1.5);
+  \node at (\cnum{ringtwo},1.3) {ring 2};
+  \fill[green!25] (\cnum{hpdeckback},0.4) rectangle (3.2,0.8);
+  \node at (2.95,0.6) {main passes};
+  \draw[densely dotted] (\cnum{hpdeckback},0) -- (\cnum{hpdeckback},0.9)
+  (\cnum{hpstop},0) -- (\cnum{hpstop},0.9)
+    (\cnum{hpreach},1.0) -- (\cnum{hpreach},1.6);
+  % the mower at the end of a main pass, heading towards the boundary
+  \draw[->, very thick, blue!70!black] (3.2,0.2) -- (\cnum{hpstop},0.2);
+  \fill[blue!70!black] (\cnum{hpstop},0.2) circle (0.03);
+  \node[blue!70!black, above left=-1pt] at (\cnum{hpstop},0.2) {$P$};
+  \draw[<->] (0,-0.3) -- (\cnum{hpstop},-0.3)
+    node[midway, below] {$a_{\mathrm{turn}} + m$};
+  \draw[<->] (\cnum{hpdeckback},-0.05) -- (\cnum{hpstop},-0.05)
+    node[midway, above=-1pt, font=\footnotesize] {$d + r$};
+  \draw[<->] (0,2.3) -- (\cnum{hpreach},2.3)
+    node[midway, above] {$\zeta_1 + (n - 1)\lambda + w/2$};
+\end{tikzpicture}}{How many rings, in a cross-section at right angles to the
+boundary, on the left (default mower). The main passes stop cutting at
+$a_{\mathrm{turn}}+m-(d+r)=\SI{\cnum{hpneed}}{\metre}$ from the boundary; two
+rings cut up to \SI{\cnum{hpreach}}{\metre} (course, Figure~\bk{fig:depth}).}
 
 \begin{esspitfall}
 \begin{tight}
@@ -227,3 +247,11 @@ Figure~\bk{fig:headlands}).}
         forward turns reach farther and need more rings.
 \end{tight}
 \end{esspitfall}
+
+\essfig[0.92\linewidth]{figures/headlands}{Two headland passes on the
+three example lawns: path of the rear axle (blue forward, red
+reverse, grey blades off) and grass cut. The rings are joined outermost
+first, by the fastest collision-free connection found, with the
+blades off (Hybrid A* otherwise); they cut \cnum{hlrectanglecut}\%,
+\cnum{hll_shapecut}\% and \cnum{hlgardencut}\% of the three lawns (course,
+Figure~\bk{fig:headlands}).}

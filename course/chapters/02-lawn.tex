@@ -185,13 +185,20 @@ section shows why.
   Green's theorem gives the area of a region $D$ whose boundary $\partial D$
   is a piecewise smooth simple closed curve, such as the boundary $\partial P$
   of a polygon, traversed counter-clockwise
-  (Apostol~\cite{apostol1969calculus}, Section~11.19,
-  Theorem~11.10, applied to the functions $-y/2$ and $x/2$, for which
+  (Apostol~\cite[Theorem~11.10 and Section~11.20, Example~3]
+  {apostol1969calculus}; the theorem is applied to the functions $-y/2$ and
+  $x/2$, for which
   $\frac{\partial}{\partial x}\bigl(\frac x2\bigr) -
   \frac{\partial}{\partial y}\bigl(-\frac y2\bigr) = \frac12 + \frac12 = 1$):
   \[
     \operatorname{area}(D) \;=\; \frac12 \oint_{\partial D} (x\,dy - y\,dx).
   \]
+  Apostol proves the theorem for the regions that can be cut into finitely many
+  pieces, each of which lies between the graphs of two functions of $x$ and also
+  between those of two functions of $y$. A polygon can be cut in this way: the
+  vertical lines through its vertices cut it into triangles and trapezoids,
+  which are convex.
+
   The boundary $\partial P$ of a polygon is made of the edges $[V_i, V_{i+1}]$.
   Parametrise one of them by
   $X(t) = V_i + t\,(V_{i+1} - V_i)$, $t \in [0, 1]$, and write
@@ -654,7 +661,7 @@ answer is given.
   the inside and from the outside. The statement looks obvious, but for an
   arbitrary continuous curve, which can wiggle at every scale, its proof is
   long and delicate. For a polygon it has an elementary proof (Courant and
-  Robbins~\cite{courant1996what}, in their chapter on topology), which uses
+  Robbins~\cite[Chapter~V, Appendix, Section~2]{courant1996what}), which uses
   the parity of the number of crossings of a ray to define the two regions;
   the proof of
   Proposition~\ref{prop:crossing} goes the other way and takes the theorem as

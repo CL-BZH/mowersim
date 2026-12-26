@@ -415,6 +415,8 @@ def fig_corner():
     if not solve_corner_shift(vx, 0.0, math.pi / 2, *rooms, M, ck):
         solve_corner(vx, 0.0, math.pi / 2, *rooms, M, ck, False)
         how = f"manoeuvre with reverse, $g_b$ = {vx.t_in:.1f} m"
+        put("cornergb", vx.t_in, "{:.0f}" if abs(vx.t_in - round(vx.t_in)) < 1e-9
+            else "{:.1f}")
     found = vx
     for ax, case in zip(axes, (cases[0], "found")):
         draw_lawn(ax, lawn)
@@ -448,7 +450,8 @@ def fig_corner():
 
 def slack_totals(lawn, c1):
     """The total area charged to the slack kept, and to the least slack with which
-    every corner of the first ring fits (Section 6.2)."""
+    every corner of the first ring fits (Section sec:border). A slack with which a
+    piece of the ring collides is refused, so it is not one of these two."""
     from mowersim.planning.common import Checker, lawn_polygon
     from mowersim.planning.headland import rings_at
     ck, base = Checker(lawn, M, 0.05), lateral_half_width(M) + 0.05
@@ -456,7 +459,9 @@ def slack_totals(lawn, c1):
     for slack in np.arange(0, 0.501, 0.05):
         c = base + float(slack)
         rings = rings_at(lawn, c, M, ck, c, False)
-        breaks = sum(r.failed + sum(not ck.free(*p) for p in r.pieces) for r in rings)
+        if not all(ck.free(*p) for r in rings for p in r.pieces):
+            continue
+        breaks = sum(r.failed for r in rings)
         total = slack * border + 4 * breaks + s * sum(r.trimmed for r in rings)
         if abs(c - c1) < 1e-9:
             put("hlgardentotal", total, "{:.1f}")
@@ -464,6 +469,23 @@ def slack_totals(lawn, c1):
             put("hlgardenfit", slack)
             put("hlgardenfittotal", total, "{:.1f}")
             return
+
+
+def swept_share(lawn, traj, step=0.05):
+    """Share of the lawn (%) under the exact discs of the blades, moved in a straight
+    line from each sample to the next (no raster)."""
+    from shapely import LineString, union_all
+    from mowersim.planning.common import lawn_polygon
+    smp, bands = traj.sample(step), []
+    first = np.r_[0, np.cumsum([sg.length for sg in traj.segments])]
+    on = [traj.segments[min(np.searchsorted(first, s, side="right"), len(first) - 1) - 1].mow
+          for s in smp.s[:-1] + np.diff(smp.s) / 2]
+    for a, b in M.blade_centres:
+        x = smp.x + a * np.cos(smp.theta) - b * np.sin(smp.theta)
+        y = smp.y + a * np.sin(smp.theta) + b * np.cos(smp.theta)
+        bands += [LineString([(x[i], y[i]), (x[i + 1], y[i + 1])]).buffer(M.blade_radius)
+                  for i in np.flatnonzero(on)]
+    return 100 * union_all(bands).intersection(lawn_polygon(lawn)).area / lawn.area
 
 
 def fig_headlands():
@@ -479,6 +501,7 @@ def fig_headlands():
         put(f"hl{name}c", h.first_offset, "{:.3f}")
         put(f"hl{name}slack", h.first_offset - lateral_half_width(M) - 0.05)
         put(f"hl{name}cut", 100 * res.coverage, "{:.1f}")
+        put(f"hl{name}swept", swept_share(lawn, traj), "{:.1f}")
         put(f"hl{name}coll", res.collisions, "{:d}")
         put(f"hl{name}time", res.time / 60)
         put(f"hl{name}cutrings", sum(r.failed for r in h.rings), "{:d}")

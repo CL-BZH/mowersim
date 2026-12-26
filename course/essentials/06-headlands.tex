@@ -35,10 +35,11 @@ at its widest, the deck housing ($\SI{\cnum{bmax}}{\metre}$), $m$ a safety
 margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
 by the planner in steps of \SI{5}{\centi\metre}, minimising
 $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
-the length of the boundary, $F$ the breaks: corners without a collision-free
-path, counted \SI{4}{\metre\squared} each; a slack with which the mower comes
-closer than $m$ to the boundary along the first ring is refused;
-$\ell_{\mathrm{trim}}$ the length trimmed off the rings). On the example lawns
+the length of the boundary, $F$ the breaks of the first ring: corners without a
+collision-free path, counted \SI{4}{\metre\squared} each; a slack with which
+the mower still comes closer than $m$ to the boundary along the first ring, once
+trimmed, is refused; $\ell_{\mathrm{trim}}$ the length trimmed off this ring). On
+the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
 $\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
 $\zeta_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
@@ -155,20 +156,20 @@ changing its heading.}
         \SI{\cnum{shiftleast}}{\metre} or more for the default mower: with the
         slack of \SI{\cnum{hlgardenslack}}{\metre}, on the first ring
         and along straight edges, only $\Delta y=0$, a plain arc, can fit.
-  \item Otherwise, a \emph{manoeuvre with reverse}: stop a distance $g_b$
-        before the corner and join the outgoing edge $g_b$ after it with
-        the fastest candidate path (Reeds--Shepp or Dubins word, the stops at
-        its ends counted) that stays on the lawn, increasing $g_b$ until one
-        fits.
+  \item Otherwise, a \emph{manoeuvre with reverse}: leave the ring a
+        distance $g_b$ before the corner and join the outgoing edge $g_b$ after
+        it with the fastest candidate path (Reeds--Shepp or Dubins word, a stop
+        counted at each end where the mower is in reverse) that stays on the
+        lawn, increasing $g_b$ until one fits.
   \item Otherwise, cut the ring there and leave the patch uncut.
 \end{steps}
 \end{essmethod}
 
 \essfig[0.85\linewidth]{figures/corner}{The bottom-right corner of the
-rectangle on the first ring. Left: a plain arc at full lock swings the
-front corner out of the lawn (red). Right: what the planner does, a
-manoeuvre with a reverse leg started \SI{2}{\metre} before the corner
-(course, Figure~\bk{fig:corner}).}
+rectangle on the first ring. Left: a plain arc at full lock swings the front
+corner out of the lawn (red). Right: what the planner does, a manoeuvre with a
+reverse leg started \SI{\cnum{cornergb}}{\metre} before the corner (course,
+Figure~\bk{fig:corner}).}
 
 \esssection{How many rings}
 

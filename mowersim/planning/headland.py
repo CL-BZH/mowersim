@@ -43,7 +43,7 @@ CORNER_DEG = 20.0          # a vertex turning more than this is a corner, not a 
 
 def swing_out(mower: Mower, radius: float) -> float:
     """How much farther than in a straight line the mower sticks out sideways, on the
-    outside of a left arc of the given radius (Proposition "swing-out").
+    outside of a left arc of the given radius (Definition "swing-out").
 
     In the mower frame the centre of rotation is C = (0, R). A point (a, b) of the
     outline moves on a circle of radius sqrt(a^2 + (R - b)^2) about C, while in a
@@ -498,8 +498,8 @@ def plan_headland(lawn: Lawn, mower: Mower, passes: int = 2, overlap: float = 0.
     length trimmed off the open pieces to keep them on the lawn (a band of width s
     left uncut): the slack leaves a strip of area about e P uncut, a break a patch of
     about ``break_cost`` square metres. A slack with which some piece of the first ring
-    still collides (the outline grazes the margin when e = 0) is refused as long as
-    another one has none; in every ring, a piece that collides is cut to its longest
+    still collides (the outline grazes the margin, mostly when e is small) is refused
+    as long as another one has none; in every ring, a piece that collides is cut to its longest
     free stretch (keep_on_lawn). ``min_slack`` leaves room for the ramps of
     chapter 10, which push the curved parts of a ring slightly outwards."""
     checker = checker or Checker(lawn, mower, margin=margin)

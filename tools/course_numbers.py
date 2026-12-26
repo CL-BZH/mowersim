@@ -553,8 +553,8 @@ SLACK = 0.05          # the usual slack of c_1 (m), planning.planner.plan
 
 
 def headland(M, put):
-    """Chapter 6: the swing-out (Example 6.4), the first clearance and the
-    number of headland passes (Example 6.8, Figure 6.9)."""
+    """Chapter 6: the swing-out (ex:swingnum), the first clearance and the
+    number of headland passes (ex:twopasses, fig:depth)."""
     from mowersim.planning.common import deck_front, lateral_half_width
     from mowersim.planning.swaths import turn_ahead
     w, s = M.cutting_width, M.cutting_width - OVERLAP

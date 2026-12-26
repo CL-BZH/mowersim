@@ -7,8 +7,8 @@ and that room, a band along the boundary called the \emph{headland}, must
 itself be mowed. This chapter builds the headland passes: closed paths that
 follow the border of the lawn, and each hole, at a fixed distance where the
 boundary is straight and a little farther where it bends, and that the mower
-can drive without leaving the lawn. At a corner where no path keeps the mower
-on the lawn, the pass is cut open.
+can drive without leaving the lawn. Where none of the paths tried keeps the
+mower on the lawn, the pass is cut open.
 
 \section{Offsetting the lawn}
 
@@ -118,9 +118,10 @@ For $\zeta = 0$ the disc is empty and $\Omega_0 = \Omega$; from now on, $\zeta
 
 Which points are at the distance $\zeta$ from the outside? Let $Y$ be a point
 of $\Omega$. The outside is closed, since $\Omega$ is open
-(Proposition~\ref{prop:mlawnboundary}), so its part in a large closed disc
-about $Y$ is compact, and one of its points, $Z$, is the nearest to $Y$
-(Theorem~\ref{thm:mextreme}). This point is on the boundary $\partial\Omega$:
+(Proposition~\ref{prop:mlawnboundary}), and it is not empty, since $\Omega$ is
+bounded; therefore, by Proposition~\ref{prop:mnearest}, one of its points, $Z$,
+is the nearest to $Y$: $|Y - Z| = \operatorname{dist}(Y, \R^2 \setminus
+\Omega)$. This point is on the boundary $\partial\Omega$:
 otherwise a small disc about $Z$ would lie in the outside
 (Proposition~\ref{prop:mdiscs}~(ii)), and the points of that disc on the
 segment from $Z$ to $Y$ would be nearer to $Y$ than $Z$. The boundary is made
@@ -271,7 +272,7 @@ edges, so a point at the distance $\zeta$ or more from one of these lines, on
 the other side, is at least as far from the hole. In every case, what must stay
 on the lawn is the mower, and it is checked separately: the planner tests the
 outline of the mower along the manoeuvres at the corners
-(Section~\ref{sec:corners}) and along the first pass, and the simulator
+(Section~\ref{sec:corners}) and along every headland pass, and the simulator
 of Chapter~\ref{ch:measuring} tests it along the whole path.
 
 Since $\sin(\gamma/2) \le 1$, $d_{\mathrm m} \ge \zeta$. For a very sharp
@@ -641,9 +642,10 @@ some; the code counts each effect as an area left uncut:
     number of breaks.
   \item[Trimming.]
     \leavevmode\\
-    A ring that is cut becomes open pieces, whose ends are shortened until
-    they stay on the lawn. If $\ell_{\mathrm{trim}}$ is the total length
-    removed, a band of width $\lambda$ along it is left uncut, an area of
+    A ring that is cut becomes open pieces. Of each piece, only the longest
+    stretch along which the outline stays at $m$ or more from the boundary is
+    kept. If $\ell_{\mathrm{trim}}$ is the total length removed, a band of
+    width $\lambda$ along it is left uncut, an area of
     $\lambda\,\ell_{\mathrm{trim}}$.
 \end{description}
 The planner tries $\varepsilon = 0, \SI{5}{\centi\metre}, \dots,
@@ -654,31 +656,32 @@ The planner tries $\varepsilon = 0, \SI{5}{\centi\metre}, \dots,
 It stops at the first slack without a break: then $F = 0$ and
 $\ell_{\mathrm{trim}} = 0$, and a larger slack can only make the total larger.
 
-One case is set aside before the totals are compared. Along a ring, the outline
-of the mower can still come closer than $m$ to the boundary, away from every
-corner. This happens at $\varepsilon = 0$ on lawns with a wavy border: the side
-of the mower runs exactly at the margin, and nothing is left for the errors, the
-raster of the collision test and the arcs that only follow the ring
-approximately. A slack for which this happens on the first ring is refused, as
-long as it does not happen for all of them. And whatever the slack, a piece of a
-ring that comes too close somewhere is cut there, and only its longest stretch
-that stays on the lawn is kept. The passes along the boundary therefore always
-pass the collision test with the margin $m$.
+One case is set aside before the totals are compared. A ring without a break is
+not trimmed, and the outline of the mower can still come closer than $m$ to the
+boundary somewhere along it. This happens on lawns with a wavy border, mostly
+for the smallest slacks: at $\varepsilon = 0$ the side of the mower runs exactly
+at the margin, and nothing is left for the errors, the raster of the collision
+test and the arcs that only follow the ring approximately. A slack with which
+some part of the first ring still fails the test, once the trimming is done, is
+refused, unless every slack fails; and the planner goes on to the next one. In
+the end, whatever the slack, a piece of any ring that comes too close somewhere
+is cut there, and only its longest stretch that stays on the lawn is kept. The
+passes along the boundary therefore always pass the collision test with the
+margin $m$, up to the precision of the raster of this test.
 
-For the default mower, on the three example lawns, the planner keeps $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
+For the default mower, on the three example lawns, the planner keeps
+$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
 \SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
 L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
 sharp tip, for a total of \SI{\cnum{hlgardentotal}}{\metre\squared}. The
 garden needs a slack of \SI{\cnum{hlgardenfit}}{\metre} for every corner to
 fit; all along its \SI{\cnum{gardenperimeter}}{\metre} of border and holes,
 this slack would cost \SI{\cnum{hlgardenfittotal}}{\metre\squared}. Along a
-straight
-stretch of the
-boundary, a strip of width $\zeta_1 - w/2$
-(\SI{\cnum{conestrip}}{\metre} here) is out
-of reach of the blades: on a real lawn, the job of a string trimmer
-(Figure~\ref{fig:clearance}). Along a curved stretch of the boundary the strip
-is wider. Where the ring turns left, the arcs that follow the curve are pushed
+straight stretch of the boundary, a strip of width $\zeta_1 - w/2$
+(\SI{\cnum{conestrip}}{\metre} here) is out of reach of the blades: on a real
+lawn, the job of a string trimmer (Figure~\ref{fig:clearance}). Along a curved
+stretch of the boundary the strip is wider. Where the ring turns left, the arcs
+that follow the curve are pushed
 away from the boundary (next section). Where the ring turns right, round a
 convex hole for instance, the centre $C$ of the arc is on the side of the
 boundary, and the deck, ahead of the rear axle, is farther from $C$ than the
@@ -1002,13 +1005,13 @@ are all plain arcs or manoeuvres with reverse. With a slack of
 shift back fits.
 
 \paragraph{Manoeuvre with reverse.}
-If no shifted turn fits, the planner stops at a distance $g_b$ before the
-corner on the incoming edge and joins the outgoing edge at $g_b$ after it
-with the fastest candidate path of Section~\ref{sec:nextpass} that stays on
-the lawn, in general with a reverse leg; the time of a candidate counts the
-stops where it meets the two edges, both driven forward
-(Definition~\ref{def:conntime}). The distance $g_b$ grows from $0$ by
-steps of \SI{0.2}{\metre} (Figure~\ref{fig:corner}).
+If no shifted turn fits, the mower leaves the incoming edge at a distance $g_b$
+before the corner and joins the outgoing edge at $g_b$ after it with the
+fastest candidate path of Section~\ref{sec:nextpass} that stays on the lawn, in
+general with a reverse leg. Both edges are driven forward, so the time of a
+candidate counts one more stop at each edge that it meets in reverse
+(Definition~\ref{def:conntime}). The distance $g_b$ grows from $0$ by steps of
+\SI{0.2}{\metre} (Figure~\ref{fig:corner}).
 
 \paragraph{No manoeuvre.}
 At a sharp tip of the border (the left tip of the garden,
@@ -1035,8 +1038,8 @@ than \SI{4}{\metre} from either corner.
     mower drawn at four moments. Left: a plain arc at full lock; the front
     corner swings out of the lawn (red: poses in collision with the lawn
     shrunk by the safety margin). Right: what the planner does: a manoeuvre
-    with a reverse leg (red), started \SI{2}{\metre} before the
-    corner.}
+    with a reverse leg (red), started \SI{\cnum{cornergb}}{\metre} before
+    the corner.}
   \label{fig:corner}
 \end{figure}
 
@@ -1172,8 +1175,7 @@ and keeps the fastest of the connections found that stay on the lawn, with the
 blades off: for each entry point, the fastest Reeds--Shepp or Dubins word,
 with the stops where it meets the two rings
 (Definition~\ref{def:conntime}). Where obstacles block every direct connection,
-it
-searches a path around them (Hybrid A*, Section~\ref{sec:hybrid};
+the planner searches a path around them (Hybrid A*, Section~\ref{sec:hybrid};
 Figure~\ref{fig:headlands}).
 
 The table gives, for each lawn, the clearance kept, the share of the lawn
@@ -1194,6 +1196,30 @@ cut by the two rings, and their time.
 \end{tabular}
 \end{center}
 
+The simulator counts the share cut on its raster, with cells of
+\SI{5}{\centi\metre}. On the rectangle and the L-shape, the edges of the cut
+bands are parallel to the raster: they fall at the same place between two rows
+of cell centres all along the ring, and the errors add up instead of
+compensating. The exact areas swept by the blade discs give
+$\cnum{hlrectangleswept}\%$ and $\cnum{hll_shapeswept}\%$ there, and
+$\cnum{hlgardenswept}\%$ on the garden.
+
+\begin{incode}
+  \code{mowersim/planning/headland.py}: \code{swing\_out}
+  (Definition~\ref{def:swingout}), \code{classify} (bends and corners,
+  Proposition~\ref{prop:fillet}), \code{push\_tight\_bends},
+  \code{shift\_arcs} (Proposition~\ref{prop:scurve}), \code{corner\_path},
+  \code{solve\_corner\_shift}, \code{solve\_corner}, \code{build\_ring},
+  \code{plan\_headland}, \code{keep\_on\_lawn} (a ring cut where it comes too
+  close to the boundary), \code{headland\_passes\_needed}
+  (Proposition~\ref{prop:headlandcount}, with $o$ added) and
+  \code{link\_rings}.
+  \code{mowersim/planning/common.py}: the collision checker \code{Checker}
+  (footprint outline and interior points against the lawn shrunk by the
+  margin) and \code{connect}, the fastest collision-free candidate
+  (Reeds--Shepp or Dubins word), as a connection between two paths.
+\end{incode}
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/headlands}
@@ -1206,18 +1232,3 @@ cut by the two rings, and their time.
     reverse leg, those of the second ring simple arcs.}
   \label{fig:headlands}
 \end{figure}
-
-\begin{incode}
-  \code{mowersim/planning/headland.py}: \code{swing\_out}
-  (Definition~\ref{def:swingout}), \code{classify} (bends and corners,
-  Proposition~\ref{prop:fillet}), \code{push\_tight\_bends},
-  \code{shift\_arcs} (Proposition~\ref{prop:scurve}), \code{corner\_path},
-  \code{solve\_corner\_shift}, \code{solve\_corner}, \code{build\_ring},
-  \code{plan\_headland}, \code{keep\_on\_lawn} (a ring cut where it comes too
-  close to the boundary), \code{headland\_passes\_needed}
-  (Proposition~\ref{prop:headlandcount}) and \code{link\_rings}.
-  \code{mowersim/planning/common.py}: the collision checker \code{Checker}
-  (footprint outline and interior points against the lawn shrunk by the
-  margin) and \code{connect}, the fastest collision-free candidate
-  (Reeds--Shepp or Dubins word), as a connection between two paths.
-\end{incode}

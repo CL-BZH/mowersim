@@ -5,7 +5,13 @@ This appendix proves Proposition~\ref{prop:discgaps}, which says which circles
 about the centre of rotation cross the two blade discs in two separate arcs
 with a gap in the front notch, then finds the circles with a gap in the back
 notch (Proposition~\ref{prop:backgap}). The chapters use these two results only,
-and nothing from their proofs. The setting is that of
+and nothing from their proofs: the appendix can be left out at a first reading.
+
+What is the question for the grass? The grass on a circle with a gap goes under
+one disc, comes out in a notch, and goes under the other disc. If the blades
+are engaged at that moment, both discs cut new grass on this circle
+(Section~\ref{sec:blades}). So we look for the radii of these circles, and for
+the turns, given by $R$, in which there are any. The setting is that of
 Proposition~\ref{prop:discgaps}, in the mower frame: the blade centres $U_1
 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$; the discs $D(U_1)$
 (the \emph{inner disc}, on the side of $C$) and $D(U_2)$ (the \emph{outer
@@ -13,7 +19,44 @@ disc}) of radius $r$; the centre of rotation $C = (0, R)$, with $R > y_1$; and
 the distances $\rho_i = |U_i - C|$. The edges of the two discs cross at $I = (d
 + \ell_I, 0)$ and $I' = (d - \ell_I, 0)$, with $\ell_I = \sqrt{r^2 - y_1^2}$.
 The point $G$ is the point of the inner disc farthest from $C$, at the distance
-$|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
+$|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}), and $N_2$ the point of the
+outer disc nearest to $C$, at the distance $\rho_2 - r$
+(Figure~\ref{fig:backnotch}).
+
+\begin{example}{Four turns of the deck with round numbers}{roundgaps}
+  For the deck of Example~\ref{ex:rounddeck}, $d = \SI{0.6}{\metre}$, $y_1 =
+  \SI{0.2}{\metre}$ and $r = \SI{0.25}{\metre}$, so $\ell_I = \sqrt{0.25^2 -
+  0.2^2} = \SI{0.15}{\metre}$, $I = (0.75, 0)$ and $I' = (0.45, 0)$. The point
+  $G$ is at the distance $r$ from $U_1$ in the direction of $U_1 - C$, and
+  $N_2$ at the distance $r$ from $U_2$ in the direction of $C - U_2$. In four
+  turns, from gentle to tight (lengths in metres):
+  \begin{center}
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    $R$ & $G$ & gaps at the front & $N_2$ & gaps at the back \\
+    \midrule
+    1.64 & $(0.696, -0.031)$ & none & $(0.523, 0.038)$ & none \\
+    1 & $(0.750, 0) = I$ & none & $(0.488, 0.024)$ & none \\
+    0.65 & $(0.800, 0.050)$ & $0.992 < \rho \le 1.000$ & $(0.456, 0.004)$ &
+      none \\
+    0.25 & $(0.849, 0.179)$ & $0.791 < \rho \le 0.852$ & $(0.400, -0.050)$ &
+      $0.500 \le \rho < 0.515$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  For example, for $R = 0.65$, $\rho_1 = \sqrt{0.6^2 + 0.45^2} = 0.75$ and $G =
+  (0.6, 0.2) + \frac{0.25}{0.75}(0.6, -0.45) = (0.8, 0.05)$; the gaps are
+  between $|I - C| = \sqrt{0.75^2 + 0.65^2} = 0.992$ and $|G - C| = 0.75 +
+  0.25 = 1$.
+
+  The sign of the second coordinate of $G$ decides. The point $G$ is on the edge
+  of the inner disc, at the distance $r$ from $U_1$, so $G$ is in the outer disc
+  when it is at least as near to $U_2$ as to $U_1$, that is, when this
+  coordinate is $\le 0$: then there is no gap at the front. The same holds
+  for $N_2$ at the back, with the signs exchanged. The signs change at
+  the radii of the two propositions: $R^* = 0.2 + 0.6 \times 0.2/0.15 = 1$ at
+  the front, $0.8 - 0.2 = 0.6$ at the back.
+\end{example}
 
 \section{The front notch}
 
@@ -176,7 +219,9 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
 \label{fig:twoarcs}
 \end{figure}
 
-  \emph{Step 3: the radii of the circles with a gap.}
+  \emph{Step 3: the radii of the circles with a gap.} By Step~2, we need the
+  radii of the circles that meet both discs, and then the radii of those that
+  meet the overlap; the circles with a gap are the first without the second.
   \begin{itemize}
     \item \emph{Both discs.} The circle meets the inner disc when $\rho_1 - r
       \le \rho \le \rho_1 + r$, and the outer disc when $\rho_2 - r \le \rho
@@ -197,38 +242,6 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
   those with $\rho_2 - r \le \rho < \rho_-$, which pass the overlap on the side
   of $C$, and those with $\rho_+ < \rho \le \rho_1 + r = |G - C|$, which pass
   it on the far side.
-
-  \emph{The first kind has its gap in the back notch, the second in the front
-  notch.} Let $\Gamma$ be a circle with a gap. By
-  Proposition~\ref{prop:hullarc}, $\Gamma$ meets the deck hull $K$ in a single
-  arc. This arc contains the two arcs under the discs, and the gap is the part
-  of it between them; so the gap lies in $K$ and outside the discs, that is, in
-  the notches.
-  \begin{itemize}
-    \item \emph{The gap crosses the centre line $b = 0$ of the deck.} The
-      points with $b \le 0$ are at least as near to $U_2$ as to $U_1$, the
-      mirror image of $U_2$ in this line. So a point of the inner disc with $b
-      \le 0$ is in the outer disc too, that is, in the overlap; hence the
-      points of the inner disc outside the overlap have $b > 0$. Exchanging the
-      two discs, the points of the outer disc outside the overlap have $b < 0$.
-      Since $\Gamma$ misses the overlap, the gap joins a point with $b > 0$ to
-      a point with $b < 0$; therefore, by the intermediate value theorem
-      (Theorem~\ref{thm:mconnected}~(ii)), the gap contains a point $E = (a,
-      0)$. This point is in $K$, so $a \ge d - r > 0$.
-    \item \emph{On which side.} The points $(a, 0)$ with $|a - d| \le \ell_I$
-      are in the overlap, so either $a > d + \ell_I$ or $a < d - \ell_I$. The
-      distance $|E - C| = \sqrt{a^2 + R^2}$, which is $\rho$, grows with $a >
-      0$. If $a > d + \ell_I$, then $\rho > |I - C|$, and $|I - C| \ge \rho_-$
-      because $I$ is in the overlap: $\Gamma$ is not of the first kind. If $a <
-      d - \ell_I$, then $\rho < |I' - C| \le \rho_+$, because $I'$ is in the
-      overlap: $\Gamma$ is not of the second kind. Hence $a < d - \ell_I$ for
-      the first kind, and $a > d + \ell_I$ for the second.
-    \item \emph{The whole gap is in one notch.} The points $(d, b)$ of $K$ are
-      in the discs: they have $|b| \le y_1 + r$, and $y_1 < r$, so $|b|$ is
-      within $r$ of $y_1$. So the gap, which is connected, does not cross the
-      line $a = d$, and lies on the same side of this line as $E$: behind it
-      for the first kind, in front of it for the second.
-  \end{itemize}
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -301,6 +314,100 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
   \end{minipage}
 \end{figure}
 
+  \emph{The first kind has its gap in the back notch, the second in the front
+  notch} (Figure~\ref{fig:gapside}). Let $\Gamma$ be a circle with a gap. By
+  Proposition~\ref{prop:hullarc}, $\Gamma$ meets the deck hull $K$ in a single
+  arc. This arc contains the two arcs under the discs, and the gap is the part
+  of it between them; so the gap lies in $K$ and outside the discs, that is, in
+  the notches.
+  \begin{itemize}
+    \item \emph{The gap crosses the centre line $b = 0$ of the deck.} The
+      points with $b \le 0$ are at least as near to $U_2$ as to $U_1$, the
+      mirror image of $U_2$ in this line. So a point of the inner disc with $b
+      \le 0$ is in the outer disc too, that is, in the overlap; hence the
+      points of the inner disc outside the overlap have $b > 0$. Exchanging the
+      two discs, the points of the outer disc outside the overlap have $b < 0$.
+      Since $\Gamma$ misses the overlap, the gap joins a point with $b > 0$ to
+      a point with $b < 0$; therefore, by the intermediate value theorem
+      (Theorem~\ref{thm:mconnected}~(ii)), the gap contains a point $E = (a,
+      0)$. This point is in $K$, so $a \ge d - r > 0$.
+    \item \emph{On which side.} The points $(a, 0)$ with $|a - d| \le \ell_I$
+      are in the overlap, so either $a > d + \ell_I$ or $a < d - \ell_I$. The
+      distance $|E - C| = \sqrt{a^2 + R^2}$, which is $\rho$, grows with $a >
+      0$. If $a > d + \ell_I$, then $\rho > |I - C|$, and $|I - C| \ge \rho_-$
+      because $I$ is in the overlap: $\Gamma$ is not of the first kind. If $a <
+      d - \ell_I$, then $\rho < |I' - C| \le \rho_+$, because $I'$ is in the
+      overlap: $\Gamma$ is not of the second kind. Hence $a < d - \ell_I$ for
+      the first kind, and $a > d + \ell_I$ for the second.
+    \item \emph{The whole gap is in one notch.} The points $(d, b)$ of $K$ are
+      in the discs: they have $|b| \le y_1 + r$, and $y_1 < r$, so $|b|$ is
+      within $r$ of $y_1$. So the gap, which is connected, does not cross the
+      line $a = d$, and lies on the same side of this line as $E$: behind it
+      for the first kind, in front of it for the second.
+  \end{itemize}
+  Therefore the circles with a gap in the front notch are those with $\rho_+ <
+  \rho \le |G - C|$. It remains to find $\rho_+$ (Step~4) and to say when it is
+  less than $|G - C|$ (Step~5).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.44\textwidth}
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    % schematic: r = 1, blades at (0, +-0.95), C = (-2.2, 1.1); the two
+    % circles have the radii 2.05 and 3; \s, \p, \q, \e are the angles about C
+    % where a circle enters and leaves the outer disc, enters and leaves the
+    % inner disc (law of cosines)
+    \coordinate (C) at (-2.2,1.1);
+    \def\hull{(-1,-0.95) -- (-1,0.95) arc[start angle=180, end angle=0,
+      radius=1] -- (1,-0.95) arc[start angle=0, end angle=-180, radius=1]
+      -- cycle}
+    \fill[orange!25] \hull;
+    \fill[green!25] (0,0.95) circle (1) (0,-0.95) circle (1);
+    \begin{scope}
+      \clip (0,0.95) circle (1);
+      \fill[green!50] (0,-0.95) circle (1);
+    \end{scope}
+    \draw[green!40!black] (0,0.95) circle (1) (0,-0.95) circle (1);
+    \draw[dashed] \hull;
+    \draw[black!60, densely dotted] (-1.55,0) -- (1.75,0);
+    \draw[black!60, densely dotted] (0,-2.05) -- (0,2.1);
+    \node[right, font=\footnotesize] at (1.7,0) {$b = 0$};
+    \node[above, font=\footnotesize] at (0,2.05) {$a = d$};
+    \foreach \rad/\s/\p/\q/\e in {2.05/-49.67/-36.29/-30.77/22.97,
+        3/-62.14/-23.81/-17.45/9.65} {
+      \draw[black!50] (C) ++(\s-7:\rad) arc[start angle=\s-7,
+        end angle=\e+7, radius=\rad];
+      \draw[line width=2pt, blue!70!black] (C) ++(\s:\rad)
+        arc[start angle=\s, end angle=\p, radius=\rad];
+      \draw[line width=2pt, red!75!black] (C) ++(\p:\rad)
+        arc[start angle=\p, end angle=\q, radius=\rad];
+      \draw[line width=2pt, blue!70!black] (C) ++(\q:\rad)
+        arc[start angle=\q, end angle=\e, radius=\rad];
+    }
+    \fill (C) circle (0.04) node[above] {$C$};
+    \fill (-0.4701,0) circle (0.05);
+    \fill (0.5911,0) circle (0.05);
+    \draw[thin] (-0.4701,0) -- (-1.25,0.35) node[left, inner sep=1pt] {$E$};
+    \draw[thin] (0.5911,0) -- (1.25,-0.35) node[right, inner sep=1pt] {$E$};
+    \node[font=\footnotesize, align=center] at (-1.75,-1.05)
+      {first\\ kind};
+    \draw[thin] (-1.45,-0.9) -- ($(C)+(-55:2.05)$);
+    \node[font=\footnotesize, align=center] at (1.65,1.75)
+      {second\\ kind};
+    \draw[thin] (1.3,1.75) -- ($(C)+(14:3)$);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{On which side the gap is (schematic). Each circle about $C$ has two
+    arcs under the discs (blue) and a gap between them (red), inside the deck
+    hull (dashed). The gap crosses the centre line $b = 0$ of the deck at a
+    point $E$ outside the overlap (darker green): behind the overlap for a
+    circle of the first kind, in front of it for the second. The gap does not
+    cross the line $a = d$ through the two blade centres, because all of this
+    line inside the hull is under the discs.}
+  \label{fig:gapside}
+  \end{minipage}
+\end{figure}
+
   \emph{Step 4: the largest distance $\rho_+$ from $C$ to the overlap.} We
   look for the point of the overlap farthest from $C$: it is on the edge of the
   overlap (4a); round a circle, the distance to $C$ depends only on one angle
@@ -351,7 +458,11 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
 \end{figure}
 
   \emph{4b: round a circle, the distance to $C$ depends only on the angle from
-  the farthest point.} Take a point $X_1$ on the edge of the inner disc
+  the farthest point.} This is Step~3 of the proof of
+  Proposition~\ref{prop:hullarc}, found again here with a right triangle and
+  with the angle measured from $G$; a reader who has that step in mind can go to
+  its conclusion, just before Figure~\ref{fig:findM}. Take a point
+  $X_1$ on the edge of the inner disc
   (Figure~\ref{fig:distcircle}), and let $\gamma \in [0, \pi]$ be the
   angle at $U_1$ between $U_1G$ and $U_1X_1$; recall $|U_1 - C| = \rho_1$ and
   $|X_1 - U_1| = r$. Let $H_\perp$ be the foot of the perpendicular from $X_1$
@@ -566,7 +677,8 @@ The triangle $CH_\perp X_1$ is
     \item If $G$ is on the blue arc, that is, in the outer disc, then
       $\rho_+ = |G - C| = \rho_1 + r$: every circle with $\rho_- \le \rho \le
       \rho_1 + r$ meets the overlap, and no circle has a gap at the front.
-    \item Otherwise $\rho_+$ is reached at a corner, and it is $I$, which is
+    \item Otherwise, by 4b, $\rho_+$ is reached at an end of the blue arc, that
+      is, at a corner, and this corner is $I$, which is
       farther from $C$ than $I'$:
       $|I - C|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |I' - C|^2$
       (Figure~\ref{fig:corners}). Then
@@ -740,7 +852,13 @@ The triangle $CH_\perp X_1$ is
     \frac{R - y_1}{d} < \frac{y_1}{\ell_I}
     \iff R < y_1 + \frac{d\,y_1}{\ell_I} .
   \]
-  The bound $R^* = y_1 + d\,y_1/\ell_I$ has a simple picture
+  For the deck of Example~\ref{ex:roundgaps}, $\tan\chi_I = 0.2/0.15 = 4/3$ and
+  $\tan\chi_G = (R - 0.2)/0.6$: equal for $R = \SI{1}{\metre}$, and $0.45/0.6 =
+  3/4 < 4/3$ for $R = \SI{0.65}{\metre}$, where there are gaps.
+
+  \emph{Where $R^*$ is on the drawing.} One claim of the proposition is left:
+  the bound $R^* = y_1 + d\,y_1/\ell_I$ is the distance from $P$ at which the
+  line through $I$ and $U_1$ meets the line of the rear axle
   (Figure~\ref{fig:rstar}). The limit case $\chi_G = \chi_I$ is when $C$,
   $U_1$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
   line through $I$ and $U_1$ crosses the line of the rear axle.
@@ -814,8 +932,11 @@ The triangle $CH_\perp X_1$ is
 
 \section{The back notch}
 
-The back notch lies between the two discs, behind their overlap. There, nearest
-points take the place of farthest ones.
+The back notch lies between the two discs, behind their overlap. A circle about
+$C$ that passes through the back notch goes between $C$ and the overlap, so
+nearest points take the place of farthest ones: the circle must reach the outer
+disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
+(Figure~\ref{fig:backnotch}).
 
 \begin{proposition}{Circles with a gap in the back notch}{backgap}
   In the setting of Proposition~\ref{prop:discgaps}, let $I' = (d - \ell_I, 0)$
@@ -828,6 +949,86 @@ points take the place of farthest ones.
     R \;<\; \frac{d\,y_1}{\ell_I} - y_1 .
   \]
 \end{proposition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.55, >=Stealth, font=\small, baseline=(b)]
+    % schematic: r = 1, blade centres (0, +-0.9), l_I = 0.436, d = 2:
+    % bound d y1/l_I - y1 = 3.23; (a) R = 1: C = (-2, 1), rho_2 = 2.7586,
+    % N_2 at 1.7586, I' at 1.8565 from C
+    \coordinate (b) at (0,-2.35);
+    \coordinate (C) at (-2,1);
+    \begin{scope}
+      \clip (-2.2,-1.95) rectangle (1.3,1.95);
+      \fill[green!20] (0,0.9) circle (1) (0,-0.9) circle (1);
+      \begin{scope}
+        \clip (0,0.9) circle (1);
+        \fill[green!45] (0,-0.9) circle (1);
+      \end{scope}
+      \fill[red!60, opacity=0.45] (C) ++(-68:1.7586) arc[start angle=-68,
+        end angle=15, radius=1.7586] -- ($(C)+(15:1.8565)$)
+        arc[start angle=15, end angle=-68, radius=1.8565] -- cycle;
+      \draw[green!40!black] (0,0.9) circle (1) (0,-0.9) circle (1);
+      \draw[densely dotted] (C) ++(-68:1.7586) arc[start angle=-68,
+        end angle=15, radius=1.7586];
+      \draw[dashed] (C) ++(-68:1.8565) arc[start angle=-68,
+        end angle=15, radius=1.8565];
+      \draw[very thick, orange!80!black] (0,-0.9) ++(64.158:1)
+        arc[start angle=64.158, end angle=115.842, radius=1];
+      \draw[densely dotted, black!60] (C) -- (0,-0.9);
+    \end{scope}
+    \fill (C) circle (0.04) node[above] {$C$};
+    \fill (0,0.9) circle (0.035) node[right] {$U_1$};
+    \fill (0,-0.9) circle (0.035) node[right] {$U_2$};
+    \fill (-0.436,0) circle (0.04);
+    \draw[thin] (-0.436,0) -- (0.05,0.3) node[right, inner sep=1pt] {$I'$};
+    \fill (0.436,0) circle (0.04) node[right=2pt] {$I$};
+    \fill[blue!70!black] (-0.725,-0.2113) circle (0.045);
+    \draw[thin, blue!70!black] (-0.725,-0.2113) -- (-1.3,-0.1)
+      node[left, inner sep=1pt] {$N_2$};
+    \node[font=\footnotesize] at (-0.4,-2.35) {(a) $N_2$ outside the inner
+      disc};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.55, >=Stealth, font=\small, baseline=(b)]
+    % (b) the same deck, R = 4.2: C = (-2, 4.2), rho_2 = 5.4782,
+    % N_2 at 4.4782 from C
+    \coordinate (b) at (0,-2.35);
+    \coordinate (C) at (-2,4.2);
+    \begin{scope}
+      \clip (-1.7,-1.95) rectangle (1.3,1.95);
+      \fill[green!20] (0,0.9) circle (1) (0,-0.9) circle (1);
+      \begin{scope}
+        \clip (0,0.9) circle (1);
+        \fill[green!45] (0,-0.9) circle (1);
+      \end{scope}
+      \draw[green!40!black] (0,0.9) circle (1) (0,-0.9) circle (1);
+      \draw[densely dotted] (C) ++(-90:4.4782) arc[start angle=-90,
+        end angle=-40, radius=4.4782];
+      \draw[very thick, orange!80!black] (0,-0.9) ++(64.158:1)
+        arc[start angle=64.158, end angle=115.842, radius=1];
+      \draw[densely dotted, black!60] (C) -- (0,-0.9);
+    \end{scope}
+    \draw[->, black!60] (-1.0085,1.8848) -- (-1.1552,2.2336)
+      node[left=-1pt] {to $C$};
+    \fill (0,0.9) circle (0.035) node[right] {$U_1$};
+    \fill (0,-0.9) circle (0.035) node[right] {$U_2$};
+    \fill (-0.436,0) circle (0.04) node[left=2pt] {$I'$};
+    \fill (0.436,0) circle (0.04) node[right=2pt] {$I$};
+    \fill[blue!70!black] (-0.3651,0.031) circle (0.045);
+    \draw[thin, blue!70!black] (-0.3651,0.031) -- (-0.95,0.3)
+      node[left, inner sep=1pt] {$N_2$};
+    \node[font=\footnotesize] at (-0.2,-2.35) {(b) $N_2$ in the inner disc};
+  \end{tikzpicture}
+  \caption{The back notch in two left turns of the same deck (schematic). $N_2$
+    is the point of the outer disc nearest to $C$, on the line from $U_2$ to
+    $C$ (dotted). (a) Tight turn: $N_2$ is in the back notch, and the circles
+    between the one through $N_2$ (dotted) and the one through $I'$ (dashed)
+    have a gap there (red band). (b) Gentle turn: $N_2$ is on the edge of the
+    overlap, on the orange arc from $I'$ to $I$, and a circle about $C$ that
+    reaches the outer disc (dotted: the first one) meets the overlap at once:
+    no gap.}
+  \label{fig:backnotch}
+\end{figure}
 
 \begin{proof}
   By Step~3 of the proof of Proposition~\ref{prop:discgaps}, the circles with a
@@ -871,18 +1072,21 @@ points take the place of farthest ones.
   \end{itemize}
   Two cases are possible.
   \begin{itemize}
-    \item If $N_2$ is in the inner disc, $N_2$ is on the orange arc, so $\rho_-
+    \item If $N_2$ is in the inner disc (Figure~\ref{fig:backnotch}, b), $N_2$
+      is on the orange arc, so $\rho_-
       = |N_2 - C| = \rho_2 - r$, and no circle has a gap at the back.
-    \item If $N_2$ is outside the inner disc, $N_2$ is not on the orange arc.
+    \item If $N_2$ is outside the inner disc (Figure~\ref{fig:backnotch}, a),
+      $N_2$ is not on the orange arc.
       The distance to $C$ is then smallest at an end of this arc, at $I'$,
       which is nearer to $C$ than $I$ (Figure~\ref{fig:corners}). So $\rho_- =
       |I' - C| > |N_2 - C| = \rho_2 - r$, and the circles with $|N_2 - C| \le
       \rho < |I' - C|$ have a gap at the back.
   \end{itemize}
 
-  \emph{Step 3: the condition on $R$.} By Step~2, $N_2$ is in the inner disc
-  exactly when its second coordinate is $\ge 0$. Since $C - U_2 = (-d, R +
-  y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, this coordinate is $-y_1 + r(R
+  \emph{Step 3: the condition on $R$.} By Step~2, $N_2$, a point of the outer
+  circle, is in the inner disc exactly when its second coordinate is $\ge 0$.
+  Since $C - U_2 = (-d, R + y_1)$ and $\rho_2 = \sqrt{d^2 + (R + y_1)^2}$, this
+  coordinate is $-y_1 + r(R
   + y_1)/\rho_2$, and
   \begin{align*}
     -y_1 + \frac{r(R + y_1)}{\rho_2} \ge 0

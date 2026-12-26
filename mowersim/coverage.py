@@ -152,8 +152,8 @@ class Result:
     engagement_area: float = 0.0   # sum of the areas k_i that the deck hull covers for
                                    # the first time at the engagements of the blades
     efficiency: float = 0.0     # (cut_area - engagement_area) / w_max / mowing length: the
-                                # shortest mowing length that could cut the rest, over the
-                                # actual one; between 0 and 1
+                                # least mowing length that the lower bound allows, over the
+                                # actual one; between 0 and 1, up to the raster error
 
     @property
     def feasible(self) -> bool:

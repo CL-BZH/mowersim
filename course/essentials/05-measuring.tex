@@ -1,10 +1,11 @@
 % Essentials of Chapter 5: Measuring a path
 \esschapter{ch:measuring}{Measuring a path}{A trajectory is a list of
 arcs and lines, each forward or in reverse, blades on or off. The
-simulator samples it finely enough to miss at most a quarter of a cell,
-records what the blades cut and where the footprint leaves the lawn, and
-compares the mowing distance with a lower bound: the deck cannot sweep
-more than $w_{\max}$ square metres per metre.}
+simulator samples it finely enough to miss only grass within a quarter of a
+cell of what it marks, records what the blades cut and where the footprint
+leaves the lawn, and compares the mowing distance with a lower bound: once the
+blades are engaged, the deck cannot sweep more than $w_{\max}$ square metres
+of new grass per metre.}
 
 \esssection{Trajectories and what they cut}
 
@@ -23,15 +24,16 @@ $|\kappa_i|\le\kmax$ for all $i$.
 The \emph{blade discs} are the discs of radius $r$ around the blade
 centres. A point of the lawn is \emph{cut} if it lies in a blade disc at
 some moment when the blades are engaged, and \emph{cut twice} if it is
-cut, then left (no blade disc over it), then cut again. On the raster, a
+cut, then left (no engaged blade over it), then cut again. On the raster, a
 lawn cell is cut when its centre is cut; the \emph{cut area}
 $A_{\mathrm{cut}}$ is the number of cut lawn cells times $h^2$, and the
 \emph{coverage} is $A_{\mathrm{cut}}/A_{\mathrm{raster}}$, with
 $A_{\mathrm{raster}}$ the number of lawn cells times $h^2$. Two successive
 times under a blade belong to the same pass unless
 the mower has driven more than $g=2r+g_0$ between them: the length
-$2r$ of a blade disc in the direction of travel plus a safety margin $g_0$
-($g=\SI{\cnum{ggap}}{\metre}$ by default). In the turns the mower reverses
+$2r$ of a blade disc in the direction of travel plus a margin $g_0$
+($g=\SI{\cnum{ggap}}{\metre}$ by default). This rule never counts a pass too
+many, but merges two passes less than $g$ apart. In the turns the mower reverses
 with the blades off (many ride-on mowers stop the blades in reverse):
 that is the flag $e_i$.
 \end{essdef}
@@ -53,7 +55,7 @@ only between samples) lies within $h/4$ of the grass it marks: a band at
 most a quarter of a cell wide along the edge of the marked region.
 \end{essthm}
 
-\begin{essproof}[2]{A point turns faster than $P$ by $|Q-C|/R$}{prop:step}
+\begin{essproof}[2]{A point moves $|Q-C|/R$ times as fast as $P$}{prop:step}
 On an arc of radius $R$ about $C$, a point $Q$ moves at $|Q-C|/R$ times
 the speed of $P$, and $|Q-C|\le R+\rho_{\mathrm{tip}}$, so it travels at
 most $(1+\rho_{\mathrm{tip}}/R)\,\Delta s\le(1+\rho_{\mathrm{tip}}/\Rmin)
@@ -76,8 +78,32 @@ around the axles) and its deck housing (the rectangle around the two
 blade circles, a margin $m_{\mathrm{deck}}$ beyond them). A sample of a
 trajectory is a \emph{collision} if part of the
 footprint is off the lawn: outside the border or over a hole. A
-trajectory is \emph{feasible} if it is drivable and has no collision.
+trajectory is \emph{feasible} if it is drivable and none of its samples,
+spaced as in Proposition~\bk{prop:step}, is a collision.
 \end{essdef}
+
+\begin{essthm}[2]{What the collision test guarantees}{prop:colltest}
+The simulator tests points of the outlines of the body and of the deck
+housing, corners included and at most $h$ apart, at every sample: it reports a
+collision if one of them is not in a lawn cell. Let $\rho_{\mathrm{body}}$ be
+the largest distance from $P$ to the footprint, and
+\[
+  \varepsilon_{\mathrm{col}}=\frac h{\sqrt2}+\frac h2+\frac h4\,
+  \frac{\Rmin+\rho_{\mathrm{body}}}{\Rmin+\rho_{\mathrm{tip}}}
+  \qquad(\SI{\cnum{stcoldist}}{\metre}\text{ for the default mower}).
+\]
+If a drivable trajectory gets no report, its outlines are at every moment, also
+between samples, within $\varepsilon_{\mathrm{col}}$ of the lawn. So the
+outlines never pass unreported over the centre of a disc of radius
+$\varepsilon_{\mathrm{col}}$ contained in a hole. If a collision is reported,
+an outline is within $h/\sqrt2$ of a point off the lawn.
+\end{essthm}
+
+\begin{essproof}[1]{Three distances add up}{prop:colltest}
+From a point of an outline to a tested point: at most $h/2$; from the moment to
+the nearest sample: the last term, as for the blades; from the tested point to
+the centre of its cell, which is on the lawn: half a diagonal, $h/\sqrt2$.
+\end{essproof}
 
 \esssection{How short can a complete path be?}
 
@@ -89,8 +115,8 @@ two blades when $d>r$ and $\Rmin\ge\max_i|y_i|$, as for the default
 mower). Let $\weff(\kappa)=(\rho_{\mathrm{out}}^2-\rho_{\mathrm{in}}^2)/(2R)$
 be the largest area that $K$ can newly cover per metre driven by $P$ at
 the curvature $\kappa$ ($R=1/|\kappa|$; $\weff(0)=w$), and
-$w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$. A drivable
-trajectory
+$w_{\max}=\max_{|\kappa|\le\kmax}\weff(\kappa)$, reached at full lock, to one
+side or the other (Proposition~\bk{prop:wmax}). A drivable trajectory
 whose blades are engaged $n$ times, and whose point $P$ drives
 $\ell_{\mathrm{mow}}$ with them engaged, cuts a set of points of area at
 most $\sum_{i=1}^n k_i+w_{\max}\,\ell_{\mathrm{mow}}\le
@@ -101,8 +127,8 @@ area $A$ needs
 \[
   \ell_{\mathrm{mow}}\ge\frac{A-n\,a_K}{w_{\max}}.
 \]
-\esswords{the blades cannot cut much more than one width per metre
-driven; each further engagement lowers the bound by at most
+\esswords{once engaged, the default mower cannot cut much more than one width
+per metre driven; each further engagement lowers the bound by at most
 $a_K/w_{\max}\approx\SI{\cnum{lbengage}}{\metre}$.}
 \end{essthm}
 
@@ -141,9 +167,9 @@ w_{\max}$.}
 For the $\SI{20}{\metre}\times\SI{12}{\metre}$ lawn
 ($A=\SI{\cnum{rectA}}{\metre\squared}$), $a_K=\SI{\cnum{hlaK}}{\metre
 \squared}$, $w_{\max}=\weff(\kmax)=\SI{\cnum{weff}}{\metre}$ and one
-engagement: $\ell_{\mathrm{mow}}\ge\SI{\cnum{lbound}}{\metre}$. Driving
-only straight ($w_{\max}=w$) would give $\SI{\cnum{lboundw}}{\metre}$:
-the turns, which sweep a little faster, lower the guaranteed minimum.
+engagement: $\ell_{\mathrm{mow}}\ge\SI{\cnum{lbound}}{\metre}$. With $w$ in
+place of $w_{\max}$ it would be $\SI{\cnum{lboundw}}{\metre}$: the turns,
+which sweep a little more per metre, lower the guaranteed minimum.
 \end{essex}
 
 \begin{essdef}[3]{Efficiency}{def:efficiency}
@@ -158,19 +184,19 @@ the \emph{efficiency} of the trajectory is
   \eta=\frac{\max\bigl(A_{\mathrm{cut}}-\sum_i k_i,\,0\bigr)/w_{\max}}
   {\ell_{\mathrm{mow}}}\ge0,
 \]
-at most $1$ up to the error of the raster: the shortest mowing distance
-that could cut what the engagements did not
-already cover, divided by the distance actually mowed. An engagement over
-grass already covered, or without moving, earns nothing and costs
-nothing.
+at most $1$ up to the error of the raster: the least mowing distance that
+Theorem~\bk{thm:lowerbound} allows for cutting $A_{\mathrm{cut}}$ with these
+engagements, divided by the distance actually mowed. An engagement over
+grass that $K$ has already covered earns nothing and costs nothing.
 \end{essdef}
 
 \begin{essdef}[2]{The measures of a plan}{sec:experiment}
 Every plan is judged by the same measures: coverage (the fraction of the
 lawn's raster cut), missed area, area cut twice, collision samples,
 length (and its reverse part), time (Definition~\bk{def:time}) and
-efficiency $\eta$. Time is what matters to the owner of the lawn; the
-area cut twice and the length are its main causes.
+efficiency $\eta$. Time is what matters to the owner of the lawn; it depends
+only on the distances driven straight ahead, in forward arcs and in reverse,
+and on the number of changes of direction.
 \end{essdef}
 
 \begin{essex}[2]{Back and forth on a rectangle}{fig:demo}
@@ -192,20 +218,17 @@ reverse) and grass cut (green once, orange twice or more, red missed)
 
 \begin{esspitfall}
 \begin{tight}
-  \item The bound uses $w_{\max}=\weff(\kmax)$, not $w$: a turn sweeps
-        slightly more than the width per metre.
+  \item The bound uses $w_{\max}$, not $w$: with a symmetric deck ahead of the
+        rear axle, a turn sweeps slightly more than the width per metre.
   \item The bound counts the distance driven with the blades
         \emph{engaged}; transfers with the blades off are not in
         $\ell_{\mathrm{mow}}$.
   \item A trajectory can be drivable and still not feasible: the footprint
   (body and deck housing) must stay on the lawn at every
-        sample, corners included. The
-        test checks points of the outline every $h$ at every sample; a
-        point of the footprint moves at most
-        $\frac h2\,\frac{\Rmin+\rho_{\mathrm{body}}}{\Rmin+\rho_{\mathrm{tip}}}$
-        between samples ($\rho_{\mathrm{body}}$ the largest distance
-        from $P$ to the footprint), \SI{\cnum{stcornerm}}{\metre} for
-        the default mower.
+        sample, corners included.
+  \item The collision test can miss a thin obstacle: a round post of diameter
+        less than $\sqrt2\,h$ (\SI{\cnum{stcolpost}}{\centi\metre}) can stand
+        between the centres of the cells.
   \item At a junction of two segments the curvature jumps; a real
         steering cannot follow it (Chapter~\bk{ch:smooth}).
 \end{tight}

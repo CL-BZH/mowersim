@@ -371,8 +371,20 @@ def measuring(M, put):
     put("stbody", far, "{:.3f}")
     put("stbodysum", R3 + far, "{:.3f}")
     put("sttipsum", R3 + tip, "{:.3f}")
-    put("sttwotip", R3 + 2 * tip, "{:.3f}")
     put("stcornerm", rnd(h / 2, 3) * (R3 + far) / (R3 + tip), "{:.3f}")
+    # what the collision test guarantees (Proposition "colltest")
+    diag, move = rnd(h / math.sqrt(2), 3), rnd(h / 4 * (R3 + far) / (R3 + tip), 3)
+    put("stcoldiag", diag, "{:.3f}")
+    put("stcolmove", move, "{:.3f}")
+    put("stcoldist", diag + rnd(h / 2, 3) + move, "{:.3f}")
+    put("stcoldiam", 200 * (diag + rnd(h / 2, 3) + move), "{:.1f}")
+    put("stcolpost", 100 * math.sqrt(2) * h, "{:.1f}")
+    # corner of the inner front wheel beyond the side of the body, at full lock
+    lock = max(abs(a) for a in M.ackermann_angles(M.max_curvature))
+    put("stwheel", 100 * (M.track / 2 + M.wheel_diameter / 2 * math.sin(lock)
+                          + M.wheel_width / 2 * math.cos(lock) - half), "{:.0f}")
+    # depth of the grass missed between two samples of a straight segment (mm)
+    put("stscallop", 1000 * (math.hypot(r, h / 4) - r), "{:.1f}")
     # counting passes
     put("gzero", GAP0, "{:.1f}")
     put("gdisc", 2 * r)
@@ -389,10 +401,15 @@ def measuring(M, put):
     put("lboundzero", (A - aK) / wmax, "{:.0f}")
     put("lboundw", (A - aK) / M.cutting_width, "{:.1f}")
     put("lbengage", aK / wmax, "{:.2f}")
+    # half a turn at full lock: the blades cut more than a_K + w l
+    htl = rnd(math.pi * R3, 3)
+    put("htl", htl, "{:.3f}")
+    put("htbound", aK + M.cutting_width * htl, "{:.3f}")
     # Section 5.4: one straight pass along the rectangle, blades engaged once
     c = 2 * y
     lens = 2 * r * r * math.acos(c / (2 * r)) - (c / 2) * math.sqrt(4 * r * r - c * c)
     aB = rnd(2 * math.pi * r * r - lens, 3)
+    put("htcut", aB + wmax * htl, "{:.3f}")
     w, lp = rnd(M.cutting_width, 2), 17.0   # body 2.0 m long: fits on the 20 m lawn
     put("onepassl", lp, "{:.0f}")
     put("onepasscut", aB + w * lp, "{:.1f}")

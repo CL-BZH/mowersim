@@ -116,8 +116,8 @@ class Mower:
 
     def footprint_points(self, spacing: float = 0.05) -> np.ndarray:
         """Points on the outline of the body and of the deck housing (mower frame).
-        The mower stays on the lawn if all of them do (for obstacles larger than
-        ``spacing``)."""
+        If all of them are in lawn cells, the outlines are close to the lawn, but a
+        thin obstacle can be missed (Proposition "collision test" of the course)."""
         pts = []
         for poly in (self.body_outline(), self.deck_outline()):
             for a, b in zip(poly, np.roll(poly, -1, axis=0)):

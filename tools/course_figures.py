@@ -1911,6 +1911,9 @@ def numbers_lawn():
         put(f"gardenbed{axis}", side, "{:.0f}")
         put(f"gardenbedn{axis}", side / 0.05, "{:.0f}")
     put("gardenbedarea", sides[0] * sides[1], "{:.0f}")
+    # the areas whose sum, with signs, is the area of the garden
+    put("gardenborderarea", signed_area(garden.outer), "{:.3f}")
+    put("gardentreearea", -signed_area(garden.holes[0]), "{:.3f}")
     n = n_out + sum(n_holes)
     put("gardensegments", n, "{:d}")
     rings = [garden.outer, *garden.holes]

@@ -4,9 +4,16 @@
 A real lawn is not a rectangle of cells: it has a curved border, a tree in
 the middle, a flower bed, a shed. This chapter describes it as a polygon with
 holes, computes its area, decides whether a point is on the lawn, and builds
-the fine raster on which the cut grass will be measured.
+the raster, the fine grid of cells on which the cut grass is measured.
 
 \section{Polygons with holes}
+
+The border of a lawn is given as a list of points, joined by segments, and the
+lawn is \emph{inside} this closed line. For which lines is ``inside'' clear? A
+closed line that neither crosses nor touches itself cuts the rest of the plane
+into two pieces, an inside and an outside. A piece that cannot be made larger
+without meeting the line is a \emph{component}
+(Definition~\ref{def:mcomponent}).
 
 \begin{definition}{Simple polygon}{polygon}
   Let $V_1, \dots, V_n$ be $n \ge 3$ distinct points, $V_i = (x_i, y_i)$, and
@@ -27,7 +34,7 @@ the fine raster on which the cut grass will be measured.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=0.7, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.58, >=Stealth, font=\small]
     \foreach \sx/\lab/\reg/\edg in {0/{(a) the polygon $P$}/1/0,
         6.3/{(b) its boundary $\partial P$}/0/1,
         12.6/{(c) its closure $\overline P$}/1/1} {
@@ -51,16 +58,60 @@ the fine raster on which the cut grass will be measured.
         \node[right] at (V3) {$V_3$};
         \node[below=1pt] at (V4) {$V_4$};
         \node[above left=-1pt] at (V5) {$V_5$};
-        \node at (2.2,-1.1) {\lab};
+        \node at (2.2,-1.3) {\lab};
       \end{scope}
     }
   \end{tikzpicture}
-  \caption{A simple polygon with five vertices. (a) The polygon $P$ is the
-    open region inside the closed polygonal line, without its edges
-    (dashed). (b) Its boundary $\partial P$ is the line itself, made of the
-    edges $[V_i, V_{i+1}]$. (c) Its closure $\overline P = P \cup \partial
-    P$ is the region with its edges.}
+  \caption{A simple polygon with five vertices. (a) The open region $P$ inside
+    the line, without the edges (dashed). (b) Its boundary $\partial P$, the
+    line itself. (c) Its closure $\overline P = P \cup \partial P$.}
   \label{fig:polygon}
+\end{figure}
+
+What does the word \emph{simple} exclude? In Figure~\ref{fig:notsimple}~(a) two
+edges cross, and in~(b) the vertex $V_4$ is on the edge $[V_1, V_2]$: each of
+these lines has two bounded components in its complement, so ``the region
+inside the line'' would not be one region. In~(c) the edge $[V_2, V_3]$ turns
+back along $[V_1, V_2]$: these consecutive edges have more than the vertex $V_2$
+in common. The part of the line from $V_3$ to $V_2$ has the outside on both
+sides, so the line is not the boundary of its inside.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.8, font=\small]
+    \begin{scope}
+      \fill[blue!20] (0,0) -- (1.6,1) -- (0,2) -- cycle;
+      \fill[orange!35] (3.2,0) -- (1.6,1) -- (3.2,2) -- cycle;
+      \draw[thick] (0,0) -- (3.2,2) -- (3.2,0) -- (0,2) -- cycle;
+      \foreach \x/\y/\n/\a in {0/0/1/left, 3.2/2/2/right, 3.2/0/3/right,
+          0/2/4/left}
+        \fill (\x,\y) circle (0.06) node[\a] {$V_\n$};
+      \node at (1.6,-1) {(a) two edges cross};
+    \end{scope}
+    \begin{scope}[xshift=6cm]
+      \fill[blue!20] (0,0) -- (2,0) -- (0.5,2) -- cycle;
+      \fill[orange!35] (2,0) -- (4,0) -- (3.5,2) -- cycle;
+      \draw[thick] (0,0) -- (4,0) -- (3.5,2) -- (2,0) -- (0.5,2) -- cycle;
+      \foreach \x/\y/\n/\a in {0/0/1/left, 4/0/2/right, 3.5/2/3/above,
+          2/0/4/below, 0.5/2/5/above}
+        \fill (\x,\y) circle (0.06) node[\a] {$V_\n$};
+      \node at (2,-1) {(b) a vertex touches an edge};
+    \end{scope}
+    \begin{scope}[xshift=12.8cm]
+      \fill[blue!20] (0,0) -- (2.2,0) -- (0.9,2) -- cycle;
+      \draw[thick] (0,0) -- (2.2,0) -- (0.9,2) -- cycle;
+      \draw[very thick, red!75!black] (2.2,0) -- (3.8,0);
+      \foreach \x/\y/\n/\a in {0/0/1/left, 3.8/0/2/right, 2.2/0/3/below,
+          0.9/2/4/above}
+        \fill (\x,\y) circle (0.06) node[\a] {$V_\n$};
+      \node at (1.9,-1) {(c) an edge turns back};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Three closed polygonal lines that are not simple. (a) and (b) The
+    complement of the line has two bounded components (blue and orange). (c) The
+    red part of the line, from $V_3$ to $V_2$, belongs to two consecutive edges
+    and, except for $V_3$, is not on the boundary of the inside (blue).}
+  \label{fig:notsimple}
 \end{figure}
 
 A polygon itself has no hole: $P$ is the whole region inside the line. To
@@ -90,12 +141,46 @@ not in $P_0$: the border goes around the building. In the same way, two flower
 beds that share an edge make one hole.
 
 The mower must cut the grass of $\Omega$, and must stay in $\Omega$ entirely,
-body and deck housing (the footprint of Section~\ref{sec:deck}). Along the
+body and deck housing (the footprint of Section~\ref{sec:deck}). The \emph{deck}
+is the part under the body that carries the blades. The tip of each blade sweeps
+a circle, the blade circle, and the deck housing is the box around these
+circles. Along the
 boundary, the two requirements cannot both be met: the deck housing reaches a
-margin $m_{\mathrm{deck}} > 0$ beyond the blade circles on every side, so when
+margin $m_{\mathrm{deck}} > 0$ beyond the blade circles on every side
+(\SI{\cnum{mdeck}}{\metre} for the default mower), so when
 the housing is in $\Omega$, every point under the blades is at a distance of at
-least $m_{\mathrm{deck}}$ from the boundary. Chapter~\ref{ch:headlands} says
+least $m_{\mathrm{deck}}$ from the boundary (Figure~\ref{fig:uncutband}).
+Chapter~\ref{ch:headlands} says
 how close the blades can get, and how the band along the boundary is mowed.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+    \fill[green!15] (0,-0.5) rectangle (5.6,2.6);
+    \fill[pattern=north east lines, pattern color=red!60!black]
+      (0,-0.5) rectangle (5.6,-0.15);
+    \draw[thick, green!40!black] (0,-0.5) -- (5.6,-0.5);
+    \draw[fill=black!15, draw=black!60] (1.8,-0.48) rectangle (3.5,2.53);
+    \foreach \y in {0.52,1.53}
+      \draw[fill=white, draw=blue!70!black] (2.65,\y) circle (0.67);
+    \draw[densely dotted] (2.65,-0.15) -- (4.6,-0.15);
+    \draw[<->] (4.5,-0.5) -- (4.5,-0.15);
+    \node[above] at (4.6,-0.15) {$m_{\mathrm{deck}}$};
+    \node[green!35!black] at (0.8,1.4) {$\Omega$};
+    \node[green!40!black, below] at (0.9,-0.5) {boundary $\partial\Omega$};
+    \node[black!70, right] at (3.5,2.2) {deck housing};
+    \node[blue!70!black, right] at (3.5,1.55) {blade circles};
+    \draw[thin, blue!70!black] (3.55,1.55) -- (3.31,1.6);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{The deck as close as possible to the boundary (green line), seen from
+    above; the body is not drawn. The housing (grey) has to stay in $\Omega$, so
+    the blade circles (blue) do not reach the hatched band, of width
+    $m_{\mathrm{deck}}$ (drawn much wider than in reality).}
+  \label{fig:uncutband}
+  \end{minipage}
+\end{figure}
 
 A curved border is approximated by the boundary of a polygon with many
 vertices: the garden of
@@ -104,7 +189,7 @@ Figure~\ref{fig:lawns} has \cnum{gardenborder} vertices on its border,
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{figures/lawns}
+  \includegraphics[width=0.62\textwidth]{figures/lawns}
   \caption{The three example lawns of the code (\code{lawns/*.json}), in
     metres; brown: holes. The mower is at its start pose (small grey box),
     enlarged in the inset: red body, grey deck with its two blade circles,
@@ -113,15 +198,23 @@ Figure~\ref{fig:lawns} has \cnum{gardenborder} vertices on its border,
 \end{figure}
 
 \paragraph{Orientation.}
-A polygon $P$ is \emph{counter-clockwise} (positively oriented) when $P$ is on
-the left as one walks along its boundary $\partial P$, from $V_1$ to $V_2$ and
-on, and \emph{clockwise} when $P$ is on the right. The side is the same along
-all the edges (Proposition~\ref{prop:polygonside}), so every polygon is one or
-the other, and listing the vertices in the reverse order exchanges the two: the
-orientation is a property of the order of the vertices. The code stores the
-border counter-clockwise and the holes clockwise, whichever direction the
-file lists their vertices in (Figure~\ref{fig:orientation}); the next
-section shows why.
+The list of the vertices also gives a direction of walking along the boundary,
+on which the area formula of the next section depends. A polygon $P$ is
+\emph{counter-clockwise} (positively oriented) when $P$ is on the left as one
+walks along its boundary $\partial P$, from $V_1$ to $V_2$ and on, and
+\emph{clockwise} when $P$ is on the right. (For a walker in the direction of the
+vector $(p, q)$, the left is the side of the vector $(-q, p)$, which is $(p, q)$
+turned by 90° counter-clockwise.) For example, the triangle with the vertices
+$(0, 0)$, $(1, 0)$, $(0, 1)$ is counter-clockwise: the direction of the first
+edge is $(1, 0)$, and the triangle is on the side of $(0, 1)$, the left. In the
+order $(0, 0)$, $(0, 1)$, $(1, 0)$, the first direction is $(0, 1)$, the left is
+the side of $(-1, 0)$, and the triangle is on the right: clockwise. The side is
+the same along all the edges (Proposition~\ref{prop:polygonside}), so every
+polygon is one or the other, and listing the vertices in the reverse order
+exchanges the two: the orientation is a property of the order of the vertices.
+The code stores the border counter-clockwise and the holes clockwise, whichever
+direction the file lists their vertices in (Figure~\ref{fig:orientation}); the
+next section shows why.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.46\textwidth}
@@ -171,7 +264,10 @@ section shows why.
 
 \section{Area: the shoelace formula}
 
-\begin{proposition}{Shoelace formula}{shoelace}
+How much grass is there to cut? A polygon is given by the coordinates of its
+vertices, and its area can be computed from them directly, one edge at a time.
+
+\begin{proposition}[unbreakable]{Shoelace formula}{shoelace}
   The \emph{signed area} of a simple polygon with vertices $V_1, \dots, V_n$
   ($V_{n+1} = V_1$) is
   \[
@@ -181,15 +277,36 @@ section shows why.
   minus that area if it is clockwise.
 \end{proposition}
 
+For the triangle $(0, 0)$, $(1, 0)$, $(0, 1)$, which is counter-clockwise, the
+formula gives
+\[
+  A_s = \tfrac12 \bigl[(0 \cdot 0 - 1 \cdot 0) + (1 \cdot 1 - 0 \cdot 0) +
+  (0 \cdot 0 - 0 \cdot 1)\bigr] = \tfrac12 (0 + 1 + 0) = \tfrac12 ,
+\]
+its area. In the clockwise order $(0, 0)$, $(0, 1)$, $(1, 0)$, the formula gives
+\[
+  A_s = \tfrac12 \bigl[(0 \cdot 1 - 0 \cdot 0) + (0 \cdot 0 - 1 \cdot 1) +
+  (1 \cdot 0 - 0 \cdot 0)\bigr] = \tfrac12 (0 - 1 + 0) = -\tfrac12 .
+\]
+So the sign of $A_s$ tells the orientation, and this is how the code finds it.
+
 \begin{proof}
-  Green's theorem gives the area of a region $D$ whose boundary $\partial D$
+  Green's theorem turns the area into an integral along the boundary. The part
+  of this integral along one edge is one term of the sum.
+
+  Let $D$ be a region whose boundary $\partial D$
   is a piecewise smooth simple closed curve, such as the boundary $\partial P$
-  of a polygon, traversed counter-clockwise
+  of a polygon, traversed counter-clockwise, and let $f$ and $g$ be two
+  functions of $(x, y)$ with continuous partial derivatives. Green's theorem
   (Apostol~\cite[Theorem~11.10 and Section~11.20, Example~3]
-  {apostol1969calculus}; the theorem is applied to the functions $-y/2$ and
-  $x/2$, for which
-  $\frac{\partial}{\partial x}\bigl(\frac x2\bigr) -
-  \frac{\partial}{\partial y}\bigl(-\frac y2\bigr) = \frac12 + \frac12 = 1$):
+  {apostol1969calculus}) says that
+  \[
+    \oint_{\partial D} (f\,dx + g\,dy) \;=\; \iint_D \Bigl(\frac{\partial
+    g}{\partial x} - \frac{\partial f}{\partial y}\Bigr)\,dx\,dy .
+  \]
+  Take $f(x, y) = -\frac y2$ and $g(x, y) = \frac x2$. Then $\frac{\partial
+  g}{\partial x} - \frac{\partial f}{\partial y} = \frac12 + \frac12 = 1$, and
+  the integral of $1$ over $D$ is the area of $D$; therefore
   \[
     \operatorname{area}(D) \;=\; \frac12 \oint_{\partial D} (x\,dy - y\,dx).
   \]
@@ -197,7 +314,9 @@ section shows why.
   pieces, each of which lies between the graphs of two functions of $x$ and also
   between those of two functions of $y$. A polygon can be cut in this way: the
   vertical lines through its vertices cut it into triangles and trapezoids,
-  which are convex.
+  which are convex. A convex polygon lies between its lower and its upper side,
+  which are graphs of functions of $x$, and between its left and its right side,
+  which are graphs of functions of $y$.
 
   The boundary $\partial P$ of a polygon is made of the edges $[V_i, V_{i+1}]$.
   Parametrise one of them by
@@ -301,6 +420,18 @@ what the others have added beyond the polygon (Figure~\ref{fig:shoelace}).
   \label{fig:shoelace}
 \end{figure}
 
+In Figure~\ref{fig:shoelace}, $V_1 = (1, 1.2)$, $V_2 = (4.2, 0.8)$, $V_3 = (4.6,
+3.2)$ and $V_4 = (1.8, 3.8)$, and the four determinants are
+\begin{align*}
+  \det(V_1, V_2) &= 1 \times 0.8 - 4.2 \times 1.2 = -4.24 , &
+  \det(V_2, V_3) &= 4.2 \times 3.2 - 4.6 \times 0.8 = 9.76 , \\
+  \det(V_3, V_4) &= 4.6 \times 3.8 - 1.8 \times 3.2 = 11.72 , &
+  \det(V_4, V_1) &= 1.8 \times 1.2 - 1 \times 3.8 = -1.64 .
+\end{align*}
+The two positive ones give the blue area, $\frac12(9.76 + 11.72) = 10.74$, the
+two negative ones the red area, $\frac12(4.24 + 1.64) = 2.94$, and the area of
+the polygon is $10.74 - 2.94 = 7.8$.
+
 \begin{example}{The L-shaped lawn}{lshape}
   The L-shaped lawn of Figure~\ref{fig:lawns} has the vertices
   $(0, 0)$, $(24, 0)$, $(24, 9)$, $(11, 9)$, $(11, 20)$, $(0, 20)$, in metres,
@@ -356,9 +487,31 @@ the area to mow is simply the sum of all signed areas:
 \[
   A \;=\; A_s(P_0) + A_s(P_1) + \dots + A_s(P_k).
 \]
+For the garden of Figure~\ref{fig:lawns}, the three signed areas, in square
+metres, are those of the border, of the tree and of the flower bed:
+\[
+  A = \cnum{gardenborderarea} - \cnum{gardentreearea} - \cnum{gardenbedarea}
+  \approx \SI{\cnum{gardenarea}}{\metre\squared} .
+\]
 
 \section{Is a point on the lawn?}
 \label{sec:inside}
+
+The raster of Section~\ref{sec:raster} asks this question for the centre of each
+of its cells. A drawing gives the answer at a glance, but a program only has the
+coordinates of the vertices. Here is the idea. A walker leaves the point and
+goes straight ahead, so far that the end of the walk is certainly outside. At
+each crossing of an edge, the walker passes from the inside to the outside, or
+back. The walk ends outside; so it began inside if the number of crossings is
+odd, and outside if this number is even.
+
+This section states the rule for a polygon (Proposition~\ref{prop:crossing}),
+for a lawn (Proposition~\ref{prop:crossinglawn}) and in the form that the code
+applies (Proposition~\ref{prop:crossinghalf}), and ends with the proof that the
+orientation of a polygon has a meaning (Proposition~\ref{prop:polygonside}).
+Three of the proofs are long, because they establish from the definitions, with
+the topology of Appendix~\ref{ch:maths}, what a drawing shows at once. They can
+be skipped at a first reading: the following chapters use only the statements.
 
 \begin{proposition}{Crossing rule}{crossing}
   Let $P$ be a simple polygon and $X$ a point not on its boundary
@@ -407,7 +560,10 @@ of the $n$ vertices, as seen from $X$, are excluded.
   We follow the ray. The crossings are finitely many (Step~1). The ray changes
   sides at each crossing (Step~2), does not change sides between two crossings
   (Step~3), and ends outside (Step~4). Counting the changes from the far end
-  back to $X$ then tells on which side $X$ is.
+  back to $X$ then tells on which side $X$ is. For instance, the ray from $X_1$
+  in Figure~\ref{fig:crossing} has its three crossings at the distances $1$, $4$
+  and $6$ from $X_1$. Before, between and after these crossings, the ray is in
+  $P$, outside, in $P$, and outside.
 
   Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
   $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}, and
@@ -421,16 +577,15 @@ of the $n$ vertices, as seen from $X$, are excluded.
   whole edge, it would contain the two ends of that edge, which are
   vertices. The ray passes through no vertex, so it contains no whole edge.
   Take an edge $S$. If the line of the ray does not contain $S$, it meets
-  $S$ in at most one point, and so does the ray. If the line of the ray
-  contains $S$, then $S$, which does not contain $X$ (since $X \notin \partial
-  P$),
-  lies on one side of $X$ along that line: ahead of $X$, the ray would
-  contain $S$ and its two ends, which are vertices, so it lies behind $X$
-  and the ray does not meet it. Hence the ray meets each of the $n$ edges
-  in at most one point, which is not a vertex. Two edges meet only at a
-  vertex, so the points on different edges are different: the number $k$ of
+  $S$ in at most one point, and so does the ray. Suppose now that the line of
+  the ray contains $S$. Since $X \notin \partial P$, the edge $S$ does not
+  contain $X$, so $S$ lies on one side of $X$ along this line. If $S$ were ahead
+  of $X$, the ray would contain the whole edge $S$, which we have excluded. So
+  $S$ is behind $X$, and the ray does not meet $S$. Hence the ray meets each of
+  the $n$ edges in at most one point, which is not a vertex. Two edges meet only
+  at a vertex, so the points on different edges are different: the number $m$ of
   these points is also the number of edges that the ray crosses. Let $\tau_1 <
-  \dots < \tau_k$ be the parameters of these points, and $Y_j = Y(\tau_j)$.
+  \dots < \tau_m$ be the parameters of these points, and $Y_j = Y(\tau_j)$.
   Since $X \notin \partial P$, $\tau_1 > 0$.
 
   \emph{Step 2: at each crossing, the component changes.} We show that just
@@ -450,7 +605,49 @@ of the $n$ vertices, as seen from $X$, are excluded.
   The two ends of $S$ are vertices, shared with the neighbouring edges, so
   they are in $F$, and not in $B$. Hence $S$ crosses $B$ from side to side:
   $B \cap S$ is a whole diameter of $B$. This diameter cuts $B$ into two open
-  half-discs $B^+$ and $B^-$.
+  half-discs $B^+$ and $B^-$ (Figure~\ref{fig:crosschange}).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+  \begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+    \coordinate (Y) at (0,0);
+    \coordinate (T) at (70:2.2);
+    \coordinate (Bo) at (250:1.9);
+    \coordinate (T2) at ($(T)+(203.34:2.9)$);
+    \coordinate (Bo2) at ($(Bo)+(-1.6,0)$);
+    \fill[green!12] (T) -- (T2) -- (-2.6,0.1) -- (Bo2) -- (Bo) -- cycle;
+    \begin{scope}
+      \clip (Y) circle (1.6);
+      \fill[blue!22] (T) -- (T2) -- (-2.6,0.1) -- (Bo2) -- (Bo) -- cycle;
+      \fill[orange!25] (70:3) -- (250:3) -- (3,-3) -- (3,3) -- cycle;
+    \end{scope}
+    \draw[dashed] (Y) circle (1.6);
+    \draw[thick, green!40!black] (T2) -- (T) -- (Bo) -- (Bo2);
+    \fill[green!40!black] (T) circle (0.05) (Bo) circle (0.05);
+    \draw[->, thick, blue!70!black] (-2.6,0) -- (2.7,0)
+      node[above left=1pt] {ray};
+    \draw[gray] (Y) -- (113.34:1.6);
+    \node[right=-1pt] at (113.34:1.08) {$\rho_j$};
+    \fill (Y) circle (0.055) node[below right=-1pt] {$Y_j$};
+    \fill (-0.8,0) circle (0.055) node[below] {$Y_j^-$};
+    \fill (0.8,0) circle (0.055) node[below right=-1pt] {$Y_j^+$};
+    \node at (-1.05,0.5) {$B^+$};
+    \node at (1.05,0.6) {$B^-$};
+    \node[green!40!black, right=1pt] at (70:1.9) {$S$};
+    \node[green!40!black] at (-2.1,-0.9) {$P$};
+    \node at (2.1,-1.1) {$E$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.51\textwidth}
+  \caption{Step~2: the ray (blue) crosses the edge $S$ at $Y_j$. The disc $B$
+    (dashed), of radius $\rho_j$, reaches the nearest of the other edges but
+    does not meet them, so $S$ cuts $B$ into two half-discs. One of them, $B^+$
+    (blue), is in $P$ (green), the other, $B^-$ (orange), in the outside $E$.
+    The point $Y_j^-$ of the ray, before the crossing, and the point $Y_j^+$,
+    after it, are in different half-discs.}
+  \label{fig:crosschange}
+  \end{minipage}
+\end{figure}
 
   \emph{2b. The two half-discs lie in different components.} Each half-disc
   is convex, hence connected (Theorem~\ref{thm:mconnected}~(iv)), and does
@@ -484,8 +681,8 @@ of the $n$ vertices, as seen from $X$, are excluded.
 
   \emph{Step 3: between crossings, the component does not change.} Let
   $\mathcal J$ be one of the intervals $[0, \tau_1)$, $(\tau_j, \tau_{j+1})$ or
-  $(\tau_k, \infty)$, or $\mathcal J = [0, \infty)$ if there is no crossing
-  ($k = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap \partial P =
+  $(\tau_m, \infty)$, or $\mathcal J = [0, \infty)$ if there is no crossing
+  ($m = 0$). By the definition of the $\tau_j$, $Y(\mathcal J) \cap \partial P =
   \emptyset$. Since $\mathcal J$ is an interval, hence connected, and $Y$ is
   continuous, $Y(\mathcal J)$ is connected (Theorems~\ref{thm:mconnint}
   and~\ref{thm:mconnected}~(i)). A connected subset of $\R^2 \setminus \partial
@@ -503,18 +700,18 @@ of the $n$ vertices, as seen from $X$, are excluded.
   $E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
   \notin D$, and therefore $Y(\tau) \in E$.
 
-  \emph{Conclusion when $k = 0$.} The ray does not meet $\partial P$, so $Y([0,
+  \emph{Conclusion when $m = 0$.} The ray does not meet $\partial P$, so $Y([0,
   \infty))$ lies in one component, by Step 3 with $\mathcal J = [0, \infty)$. By
   Step 4 it contains points of $E$, so it lies in $E$. Hence $X = Y(0) \in
   E$: $X$ is outside, and the number of crossings, $0$, is even, as the
   rule states.
 
-  \emph{Conclusion when $k \ge 1$.} Write $\mathcal J_0 = [0, \tau_1)$,
+  \emph{Conclusion when $m \ge 1$.} Write $\mathcal J_0 = [0, \tau_1)$,
   $\mathcal J_j =
-  (\tau_j, \tau_{j+1})$ for $1 \le j < k$, and $\mathcal J_k = (\tau_k,
+  (\tau_j, \tau_{j+1})$ for $1 \le j < m$, and $\mathcal J_m = (\tau_m,
   \infty)$.
   By Step 3, $Y(\mathcal J_j)$ lies in one component; call it
-  $\mathcal C_j \in \{P, E\}$. For $1 \le j \le k$, by Step 2 the point
+  $\mathcal C_j \in \{P, E\}$. For $1 \le j \le m$, by Step 2 the point
   $Y_j^-$ is in $Y(\mathcal J_{j-1})$ and $Y_j^+$ in $Y(\mathcal J_j)$, and
   they are in
   different components: $\mathcal C_j \ne \mathcal C_{j-1}$. There are only
@@ -525,13 +722,13 @@ of the $n$ vertices, as seen from $X$, are excluded.
     \mathcal C_j \ne \mathcal C_0 \ \text{if $j$ is odd}.
   \]
   By Step 4, $Y(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
-  $\mathcal J_k$, so $\mathcal C_k = E$. Finally $X = Y(0) \in Y(\mathcal
+  $\mathcal J_m$, so $\mathcal C_m = E$. Finally $X = Y(0) \in Y(\mathcal
   J_0)$, so $X \in
   \mathcal C_0$:
   \begin{itemize}
-    \item if $k$ is even, $\mathcal C_0 = \mathcal C_k = E$, and $X$ is
+    \item if $m$ is even, $\mathcal C_0 = \mathcal C_m = E$, and $X$ is
       outside;
-    \item if $k$ is odd, $\mathcal C_0 \ne \mathcal C_k = E$, so $\mathcal
+    \item if $m$ is odd, $\mathcal C_0 \ne \mathcal C_m = E$, so $\mathcal
       C_0 = P$, and $X$ is in $P$. \qedhere
   \end{itemize}
 \end{proof}
@@ -542,7 +739,10 @@ neither in a hole nor on its edges: by Definition~\ref{def:lawn},
   X \in \Omega \iff X \in P_0
   \text{ and } X \notin \overline{P_i} \text{ for } i = 1, \dots, k .
 \]
-A crossing rule then holds for the whole boundary at once.
+A crossing rule then holds for the whole boundary at once. For instance, in
+Figure~\ref{fig:orientation}, a horizontal ray that starts on the lawn on the
+left of the hole and goes to the right crosses the edges of the hole twice, in
+and out, then the border once: three crossings, an odd number.
 
 \begin{proposition}{Crossing rule for a lawn}{crossinglawn}
   Let $X$ be a point not on $\partial\Omega$, and take a half-line from $X$
@@ -569,9 +769,63 @@ A crossing rule then holds for the whole boundary at once.
   \end{itemize}
 \end{proof}
 
-A program takes the same direction for all the rays, and some rays then pass
-through vertices. For a horizontal ray, a convention on the ends of the edges
-settles this case.
+A program takes the same direction for all the rays, here to the right, and some
+rays then pass through a vertex. Is the vertex one crossing, two, or none? This
+depends on the two edges that meet there (Figure~\ref{fig:rayvertex}). In~(a)
+one edge comes from above and the other goes below: the ray changes sides, and
+the number of crossings must change by an odd number. In~(b) and~(c) the line
+only touches the ray, which does not change sides: the number must change by an
+even number. A simple convention gives the right parity in every case: count an
+edge if one of its ends is at the height of the ray or above, and the other
+strictly below. This counts one edge in~(a), two in~(b), none in~(c), and one
+in~(d), where an edge lies on the ray.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small,
+      ray/.style={->, thick, blue!70!black},
+      low/.style={->, dashed, blue!70!black},
+      yes/.style={very thick, red!75!black},
+      no/.style={thick, green!40!black}]
+    \foreach \sx in {0,4.4,8.8,13.2} {
+      \begin{scope}[xshift=\sx cm]
+        \draw[ray] (0,0) -- (3.3,0);
+        \draw[low] (0,-0.3) -- (3.3,-0.3);
+        \fill (0,0) circle (0.055) node[above] {$X$};
+        \fill (0,-0.3) circle (0.055) node[below] {$X'$};
+      \end{scope}
+    }
+    \begin{scope}
+      \draw[no] (1.5,0) -- (2.0,1.1);
+      \draw[yes] (1.5,0) -- (1.9,-1.1);
+      \fill (1.5,0) circle (0.055);
+      \node at (1.65,-1.6) {(a) 1 edge};
+    \end{scope}
+    \begin{scope}[xshift=4.4cm]
+      \draw[yes] (1.7,0) -- (1.1,-1.1);
+      \draw[yes] (1.7,0) -- (2.4,-1.1);
+      \fill (1.7,0) circle (0.055);
+      \node at (1.65,-1.6) {(b) 2 edges};
+    \end{scope}
+    \begin{scope}[xshift=8.8cm]
+      \draw[no] (1.7,0) -- (1.1,1.1);
+      \draw[no] (1.7,0) -- (2.4,1.1);
+      \fill (1.7,0) circle (0.055);
+      \node at (1.65,-1.6) {(c) 0 edges};
+    \end{scope}
+    \begin{scope}[xshift=13.2cm]
+      \draw[no] (0.9,1.1) -- (1.2,0) -- (2.3,0);
+      \draw[yes] (2.3,0) -- (2.6,-1.1);
+      \fill (1.2,0) circle (0.055) (2.3,0) circle (0.055);
+      \node at (1.65,-1.6) {(d) 1 edge};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{A horizontal ray (blue) from a point $X$ through a vertex. The edges
+    that the convention counts, with one end on the ray or above and the other
+    strictly below, are red; the others are green. The dashed ray, a little
+    lower, passes through no vertex and crosses exactly the red edges.}
+  \label{fig:rayvertex}
+\end{figure}
 
 \begin{proposition}{Horizontal ray through vertices}{crossinghalf}
   Let $P$ be a simple polygon and $X = (x_X, y_X)$ a point not on $\partial P$.
@@ -583,17 +837,22 @@ settles this case.
 \end{proposition}
 
 \begin{proof}
-  We lower the horizontal ray a little. The lower ray passes through no vertex,
-  and crosses exactly the edges counted in the statement.
+  We lower the horizontal ray a little, as in Figure~\ref{fig:rayvertex}. The
+  lower ray starts on the same side of $\partial P$ (Step~1), passes through no
+  vertex (Step~2), and crosses exactly the edges counted in the statement
+  (Steps~2 and~3). The crossing rule then applies to the lower ray.
 
   \emph{Step 1: the lower ray.} The line $\partial P$ is closed
   (Proposition~\ref{prop:mclosed}~(iii)) and does not contain $X$; therefore, by
   Proposition~\ref{prop:mdiscs}~(iv), $\operatorname{dist}(X, \partial P) > 0$.
-  There are finitely many vertices, so we can choose $\varepsilon > 0$ such that
+  The differences $y_X - y_i$, for the vertices $V_i$ lower than $X$, are
+  finitely many positive numbers. We choose $\varepsilon > 0$ smaller than all
+  of them and smaller than $\operatorname{dist}(X, \partial P)$. Then
   \[
     \varepsilon < \operatorname{dist}(X, \partial P) , \qquad
-    \text{no vertex has its second coordinate in } [y_X - \varepsilon, y_X) .
+    \text{no vertex has its second coordinate in } [y_X - \varepsilon, y_X) :
   \]
+  a vertex $V_i$ lower than $X$ has $y_i < y_X - \varepsilon$.
   Let $X' = (x_X, y_X - \varepsilon)$. The points of the segment $[X, X']$ are
   at most $\varepsilon$ away from $X$, so this segment does not meet
   $\partial P$. The segment is convex, hence connected
@@ -632,6 +891,32 @@ that go up from this horizontal edge, since both ends of each of these three
 edges are at the height of $X_3$ or above. The left edge straddles this height
 on the left of $X_3$, and the right edge on the right: the count is $1$, and
 $X_3$ is in $P$.
+
+\begin{example}[unbreakable]{The test by hand}{handtest}
+  Is $X = (5, 9)$ on the L-shaped lawn of Example~\ref{ex:lshape}
+  (Figure~\ref{fig:lshape})? The ray from $X$ to the right, at the height $9$,
+  contains the whole edge $[V_3, V_4]$. For each edge we compare the heights of
+  its ends with $9$:
+  \begin{center}
+  \begin{tabular}{@{}cccl@{}}
+    \toprule
+    edge & heights of its ends & straddles $9$? & point at the height $9$ \\
+    \midrule
+    $[V_1, V_2]$ & $0$, $0$ & no & \\
+    $[V_2, V_3]$ & $0$, $9$ & yes & $(24, 9)$, on the right of $X$ \\
+    $[V_3, V_4]$ & $9$, $9$ & no & \\
+    $[V_4, V_5]$ & $9$, $20$ & no & \\
+    $[V_5, V_6]$ & $20$, $20$ & no & \\
+    $[V_6, V_1]$ & $20$, $0$ & yes & $(0, 9)$, on the left of $X$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  One straddling edge has its point on the right of $X$, and $1$ is odd: $X$ is
+  on the lawn. For $X = (20, 12)$, two edges straddle the height $12$: $[V_4,
+  V_5]$ (heights $9$ and $20$) at the point $(11, 12)$ and $[V_6, V_1]$ (heights
+  $20$ and $0$) at the point $(0, 12)$. Both points are on the left of $X$; the
+  count is $0$, an even number, and $X$ is not on the lawn.
+\end{example}
 
 The code uses Matplotlib (\code{Path.contains\_points}), which counts the
 crossings of a horizontal ray with this convention
@@ -672,7 +957,10 @@ answer is given.
 At a point of an edge, the polygon is on one side of the edge and the outside
 on the other, by Step~2 of the proof of Proposition~\ref{prop:crossing}. The
 definition of the orientation supposes that this side never changes along the
-walk.
+walk. For a line that crosses itself, the side can change: on the line of
+Figure~\ref{fig:notsimple}~(a), walked in the order $V_1$, $V_2$, $V_3$, $V_4$,
+the blue triangle is on the left of the walker and the orange one on the right.
+For a simple polygon, this does not happen.
 
 \begin{proposition}{The same side along all the edges}{polygonside}
   Let $P$ be a simple polygon with the vertices $V_1, \dots, V_n$. Walk along
@@ -707,10 +995,12 @@ walk.
   $\mathcal R$ does not meet $\partial P$. Since $\mathcal R$ is convex, hence
   connected (Theorem~\ref{thm:mconnected}~(iv)), $\mathcal R$ lies in one
   component of $\R^2 \setminus \partial P$
-  (Proposition~\ref{prop:mcomponents}~(i)). The left half-disc at $Y$ and the
-  left half-disc at $Y'$ both have points in $\mathcal R$, and each lies in one
-  component; so both lie in the same component as $\mathcal R$. Therefore $P$ is
-  on the left at $Y$ if and only if $P$ is on the left at $Y'$.
+  (Proposition~\ref{prop:mcomponents}~(i)). The points of
+  $\mathcal R$ close to $Y$ are in the left half-disc at $Y$, and those close to
+  $Y'$ in the left half-disc at $Y'$. So both half-discs have points in
+  $\mathcal R$, and each lies in one component; thus both lie in the same
+  component as $\mathcal R$. Therefore $P$ is on the left at $Y$ if and only if
+  $P$ is on the left at $Y'$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -778,10 +1068,19 @@ walk.
   and lies in one component (Proposition~\ref{prop:mcomponents}~(i)).
 
   Let $\Sigma$ be the sector that a radius sweeps when it turns clockwise from
-  the radius on $S$ to the radius on $S'$. The walker arrives with the start of
-  this sweep on the left, and leaves with its end on the left: the points
-  of $B$ close to $S$ and on its left, and those close to $S'$ and on its left,
-  are in $\Sigma$. So the left half-discs at the points of $S$ and of $S'$ close
+  the radius on $S$ to the radius on $S'$. The sweep starts and ends on the left
+  of the walker:
+  \begin{itemize}
+    \item \emph{On arriving.} The radius on $S$ goes from $V$ backwards, against
+      the walker's direction. A clockwise turn brings a vector that points
+      backwards first to the left, then forward. So the sweep starts on the left
+      of $S$: the points of $B$ close to $S$ and on its left are in $\Sigma$.
+    \item \emph{On leaving.} The radius on $S'$ goes from $V$ forward, in the
+      walker's direction. A clockwise turn that ends forward comes from the
+      left. So the sweep ends on the left of $S'$: the points of $B$ close to
+      $S'$ and on its left are in $\Sigma$.
+  \end{itemize}
+  So the left half-discs at the points of $S$ and of $S'$ close
   to $V$ have points in $\Sigma$, and lie in the same component as $\Sigma$.
   Therefore $P$ is on the left at the points of $S$ close to $V$ if and only if
   $P$ is on the left at the points of $S'$ close to $V$.
@@ -797,8 +1096,7 @@ walk.
 Measuring which part of the lawn has been cut means intersecting the lawn
 with the area swept by the blades, a shape bounded by many segments and arcs.
 Rather than computing with these shapes exactly, the code covers the plane
-with small square cells and works cell by cell
-(Figure~\ref{fig:raster}).
+with small square cells and works cell by cell.
 
 \begin{definition}{Raster}{raster}
   A \emph{raster} of resolution $h$ is a grid of square cells of side $h$ that
@@ -806,6 +1104,45 @@ with small square cells and works cell by cell
   \emph{lawn cell} if its centre is in $\Omega$. The \emph{raster area}
   $A_{\mathrm{raster}}$ of the lawn is $h^2$ times the number of lawn cells.
 \end{definition}
+
+\begin{example}{A small rectangle, twice}{smallraster}
+  Let $\Omega$ be a rectangle of \SI{2.4}{\metre} by \SI{1.4}{\metre}, with its
+  sides along the grid, and $h = \SI{1}{\metre}$: a resolution far too coarse,
+  but the cells can be counted by hand. With the origin at a corner of a cell,
+  the coordinates of the cell centres are $\frac12$, $\frac32$, $\frac52$, and
+  so on. The area is $2.4 \times 1.4 = \SI{3.36}{\metre\squared}$
+  (Figure~\ref{fig:smallraster}).
+  \begin{itemize}
+    \item \emph{Lower left corner at $(0, 0)$.} Between $0$ and $2.4$ there are
+      two coordinates of centres, $0.5$ and $1.5$; between $0$ and $1.4$ there
+      is one, $0.5$. So $2 \times 1 = 2$ cells are lawn cells, and
+      $A_{\mathrm{raster}} = \SI{2}{\metre\squared}$: an error of
+      $2 - 3.36 = \SI{-1.36}{\metre\squared}$.
+    \item \emph{Lower left corner at $(0.3, 0.3)$.} Between $0.3$ and $2.7$
+    there are three, $0.5$, $1.5$ and $2.5$; between $0.3$ and $1.7$ there are
+    two, $0.5$ and $1.5$. So $3 \times 2 = 6$ cells are lawn cells, and
+      $A_{\mathrm{raster}} = \SI{6}{\metre\squared}$: an error of $6 - 3.36 =
+      \SI{2.64}{\metre\squared}$.
+  \end{itemize}
+\end{example}
+
+\begin{figure}[H]
+  \noindent
+  \foreach \s/\cx/\cy/\lab in {0/2/1/{(a) corner at $(0, 0)$: 2 lawn cells},
+      0.3/3/2/{(b) corner at $(0.3, 0.3)$: 6 lawn cells}} {%
+  \begin{tikzpicture}[scale=1.05, font=\small]
+    \fill[green!25] (0,0) rectangle (\cx,\cy);
+    \draw[black!35] (-0.5,-0.5) grid (4.4,2.5);
+    \foreach \x in {0.5,1.5,2.5,3.5} \foreach \y in {0.5,1.5}
+      \fill (\x,\y) circle (0.045);
+    \draw[thick, blue!70!black] (\s,\s) rectangle ++(2.4,1.4);
+    \node at (1.95,-0.85) {\lab};
+  \end{tikzpicture}\ifdim\s pt=0pt\hfill\fi}
+  \caption{The rectangle of Example~\ref{ex:smallraster} (blue) at two positions
+    on a grid of cells of side $h = \SI{1}{\metre}$. The lawn cells (green) are
+    those whose centre (dot) is in the rectangle.}
+  \label{fig:smallraster}
+\end{figure}
 
 The default resolution is $h = \SI{\cnum{hcm}}{\centi\metre}$: a cell is
 about the size of a grass tuft. A blade cuts a cell when the cell's centre
@@ -816,6 +1153,8 @@ cells as the area of the disc holds:
   \frac{\pi r^2}{h^2} = \frac{\pi \times \cnum{mr}^2}{\cnum{hm}^2} \approx
   \cnum{disccells} .
 \]
+Figure~\ref{fig:raster} shows the cells at the left end of the garden, and the
+area cut by a short straight pass, measured on a raster in two directions.
 
 \begin{figure}[H]
   \centering
@@ -848,41 +1187,110 @@ a side of a cell, \cnum{discside}; at other positions, as few as
 same is true of any shape, and we shall use it for the two blades together.
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.74\textwidth]{figures/disc_cells}
+  \begin{minipage}[c]{0.57\textwidth}
+  \includegraphics[width=\textwidth]{figures/disc_cells}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\textwidth}
   \caption{The disc of one blade of the default mower (radius
-  \SI{\cnum{rcm}}{\centi\metre}, blue)
-    on the raster of \SI{\cnum{hcm}}{\centi\metre} cells; a cell counts as
-    covered (green)
-    when its centre (dot) is in the disc. Left: the disc centred on a cell
-    centre covers \cnum{disccentre} cells; the \cnum{disconcircle} red
-    centres lie exactly on its circle. Right: moved up by
-    \SI{1}{\centi\metre}, a fifth of a cell, the same disc covers
-    \cnum{discmoved}: \cnum{discleft} centres left it (\cnum{discleftbottom}
-    at the bottom and the others at the sides) and \cnum{discentered}
-    entered at the top. On average over all positions, the
-    count is the area of the disc in cells, \cnum{disccells}.}
+    \SI{\cnum{rcm}}{\centi\metre}, blue) on the raster of
+    \SI{\cnum{hcm}}{\centi\metre} cells; a cell counts as covered (green) when
+    its centre (dot) is in the disc. Left: the disc centred on a cell centre
+    covers \cnum{disccentre} cells; the \cnum{disconcircle} red centres lie
+    exactly on its circle. Right: moved up by \SI{1}{\centi\metre}, a fifth of a
+    cell, the same disc covers \cnum{discmoved}: \cnum{discleft} centres left it
+    (\cnum{discleftbottom} at the bottom and the others at the sides) and
+    \cnum{discentered} entered at the top.}
   \label{fig:disccells}
+  \end{minipage}
 \end{figure}
+
+% at least two lines of this paragraph at the bottom of a page
+{\clubpenalty=10000
+The rectangle of Example~\ref{ex:smallraster} shows why. Let the rectangle move
+over the grid, with $h = \SI{1}{\metre}$, and look at the first column of
+centres on the right of its left side, at a distance $s$ from this side ($0 < s
+\le 1$). The next columns are at the distances $s + 1$ and $s + 2$. The
+rectangle is $2.4$ wide, so it contains the third column if $s < 0.4$, and only
+two columns if $s > 0.4$. When $s$ takes all the values between $0$ and $1$
+uniformly, the average number of columns is $0.4 \times 3 + 0.6 \times 2 = 2.4$,
+the width. In the same way, with a height of $1.4$, the rectangle contains two
+rows for $0.4$ of the positions and one row for $0.6$ of them: on average $0.4
+\times 2 + 0.6 \times 1 = 1.4$ rows, the height. The two directions vary
+independently, so the average number of cells is $2.4 \times 1.4 = 3.36$, the
+area divided by $h^2 = 1$. A disc has no rows and columns of equal lengths; the
+proof for any shape uses another idea.
+\par}
 
 \begin{proposition}{Average number of cells under a shape}{avgcells}
   Let $\mathcal B$ be a bounded set of area $a$, attached to a point $Z$: the
-  disc of a blade and its centre, or the discs of the two blades, at a fixed
-  heading, and the centre of the deck. When $Z$ takes every position in one
-  cell $Q$ of a raster of resolution $h$, uniformly, the average number of cell
-  centres in $\mathcal B$ is $a/h^2$.
+  disc of a blade and its centre, or the discs of the two blades, for a fixed
+  direction of the mower, and the centre of the deck. When $Z$ takes every
+  position in one cell $Q$ of a raster of resolution $h$, uniformly, the average
+  number of cell centres in $\mathcal B$ is $a/h^2$.
 \end{proposition}
 
 \begin{proof}
+  The shape moves over the fixed centres. We look from the shape instead: the
+  shape is then still, and the centres move (Figure~\ref{fig:avgcells}). When
+  $Z$ runs over one cell, each centre runs over a square; these squares cover
+  the shape without overlap, and their pieces add up to its area.
+
   Let $\mathcal B_O$ be the set $\mathcal B$ when $Z$ is at the origin $O$. When
   $Z$ is elsewhere, a point $G$ is in $\mathcal B$ if and only if the point $O +
   (G - Z)$ is in $\mathcal B_O$.
+
+\begin{figure}[H]
+  \noindent
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    \fill[orange!30] (0,0) rectangle (1,1);
+    \draw[black!30] (-1.3,-0.4) grid (3.1,2.4);
+    \draw[thick, blue!70!black, fill=blue!20, fill opacity=0.45]
+      (0.7,0.8) ellipse (1.5 and 1);
+    \foreach \x in {-0.5,0.5,1.5,2.5} \foreach \y in {0.5,1.5}
+      \fill[black!55] (\x,\y) circle (0.035);
+    \draw[->, thick, red!75!black] (0.7,0.8) -- (1.5,1.5);
+    \fill (0.7,0.8) circle (0.05) node[below] {$Z$};
+    \fill[red!75!black] (1.5,1.5) circle (0.05) node[below right=-1pt] {$G$};
+    \node[orange!60!black] at (0.17,0.18) {$Q$};
+    \node[blue!70!black] at (-0.95,1.6) {$\mathcal B$};
+    \node at (0.9,-0.75) {(a) the shape moves};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+    \fill[orange!30] (0.5,0.5) rectangle (1.5,1.5);
+    \begin{scope}[shift={(0.5,0.5)}]
+      \draw[black!30] (-2.6,-1.9) grid (1.6,1.2);
+    \end{scope}
+    \draw[thick, blue!70!black, fill=blue!20, fill opacity=0.45]
+      (0,0) ellipse (1.5 and 1);
+    \begin{scope}
+      \clip (0.5,0.5) rectangle (1.5,1.5);
+      \fill[violet!55] (0,0) ellipse (1.5 and 1);
+    \end{scope}
+    \draw[->, thick, red!75!black] (0,0) -- (0.8,0.7);
+    \fill (0,0) circle (0.05) node[below] {$O$};
+    \fill[red!75!black] (0.8,0.7) circle (0.05);
+    \node[orange!60!black] at (1.75,1.28) {$Q_G$};
+    \node[blue!70!black] at (-1.2,1.05) {$\mathcal B_O$};
+    \node at (-0.1,-1.75) {(b) the shape is still};
+  \end{tikzpicture}
+  \caption{Proof of Proposition~\ref{prop:avgcells}. (a) The shape $\mathcal B$
+    (blue) is attached to the point $Z$, which runs over the cell $Q$ (orange);
+    the cell centres (dots) are fixed, and $G$ is one of them. (b) The same
+    vector $G - Z$ (red), drawn from $O$, with the shape at $\mathcal B_O$. When
+    $Z$ runs over $Q$, the end of this vector runs over the square $Q_G$
+    (orange), and it is in the shape for the positions that correspond to the
+    violet part. The squares of the other centres are the other cells of the
+    grid.}
+  \label{fig:avgcells}
+\end{figure}
+
   \begin{itemize}
     \item \emph{One cell centre $G$.} When $Z$ runs over $Q$, the point $O + (G
       - Z)$ runs over a square $Q_G$ of side $h$, the image of $Q$ by a
       half-turn and a translation. These do not change the areas
-      (Section~\ref{sec:marea}), so $G$ is in $\mathcal B$ for the fraction
-      $\operatorname{area}(Q_G \cap \mathcal B_O)/h^2$ of the positions of $Z$.
+      (Section~\ref{sec:marea}), and the area of $Q_G$ is $h^2$, so $G$ is in
+      $\mathcal B$ for the fraction $\operatorname{area}(Q_G \cap \mathcal
+      B_O)/h^2$ of the positions of $Z$.
     \item \emph{All the cell centres.} The average of a sum is the sum of the
       averages, so
       \[
@@ -1044,13 +1452,13 @@ apart, so $c/(2r) = \cnum{lratio}$, $2r^2 =
   \end{aligned}
 \]
 that is $\cnum{lens}/\cnum{hm}^2 \approx \cnum{lenscells}$ cells. The band of
-Figure~\ref{fig:raster}~(b) and~(c), cut by a \SI{2}{\metre} pass, is a
-rectangle of width $w = c + 2r = \SI{\cnum{mw}}{\metre}$ (the
-cutting width, Chapter~\ref{ch:mower}) and length \SI{2}{\metre}, with the back
-half of the
-two blade discs at the start and their front half at the end (the halves
-on either side of the line through the two centres); together the halves
-make the two discs, so the exact area of the band, in square metres, is
+Figure~\ref{fig:raster}~(b) and~(c) is cut by a \SI{2}{\metre} pass. Between the
+first and the last position of the line through the two blade centres, the band
+is a rectangle of width $w = c + 2r = \SI{\cnum{mw}}{\metre}$ (the cutting
+width, Chapter~\ref{ch:mower}) and length \SI{2}{\metre}. Behind the first
+position are the back halves of the two blade discs, and beyond the last
+position their front halves. Together, the halves make the two discs, which
+overlap on the lens, so the exact area of the band, in square metres, is
 \[
   2w + 2\pi r^2 - \cnum{lens} = \cnum{bandtwow} + \cnum{bandpir} -
   \cnum{lens} \approx \SI{\cnum{bandarea}}{\metre\squared}.
@@ -1063,6 +1471,15 @@ cells at once, on average (Proposition~\ref{prop:avgcells}), at every heading
 the grid, depending on its position, and from about \cnum{deckothermin} to
 \cnum{deckothermax} at other headings).
 
+\paragraph{The error of the raster area.}
+Back to the lawn. In Example~\ref{ex:smallraster} the raster area of the same
+rectangle was too small at one position of the grid and too large at another. By
+Proposition~\ref{prop:avgcells}, applied to $\mathcal B = \Omega$, the error is
+$0$ on average over the positions of the grid; but the code uses one grid, and
+we need a bound that holds for this grid. Only the cells that the boundary
+crosses can be counted wrongly. Their total area is small when the cells are
+small, because they all lie close to the boundary.
+
 \begin{theorem}{Error of the raster area}{rastererror}
   Let $A$ be the area of $\Omega$, and let its boundary (border and holes,
   Proposition~\ref{prop:mlawnboundary}) be made of $n$ segments of total length
@@ -1074,8 +1491,9 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
 \end{theorem}
 
 \begin{proof}
-  The error comes only from the cells that meet the boundary; the proof bounds
-  their total area.
+  The error comes only from the cells that meet the boundary (Steps~1 to~3).
+  These cells lie in a thin band around the boundary (Step~4), and we bound the
+  area of this band (Step~5).
 
   \emph{Step 1: a sum over the cells.} The raster area is $h^2$ times the
   number of cells whose centre is in $\Omega$, and $A$ is the sum of the areas
@@ -1159,7 +1577,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
       \pgfmathsetmacro{\hh}{\e/sqrt(2)}
       \draw[green!50!black, thick] (2.5,-0.2) rectangle ++(\hh,\hh);
       \draw[green!50!black, dashed] (2.5,-0.2) -- ++(\hh,\hh);
-      \node at (2,-2) {(a)};
+      \node at (2,-2.35) {(a)};
     \end{scope}
     % (b) two consecutive segments
     \begin{scope}[xshift=7cm]
@@ -1182,7 +1600,7 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
         end angle=90, radius=\e] -- cycle;
       \draw[very thick] (A) -- (B) -- (C);
       \fill (A) circle (0.05) (B) circle (0.05) (C) circle (0.05);
-      \node at (1.4,-2) {(b)};
+      \node at (1.4,-2.35) {(b)};
     \end{scope}
   \end{tikzpicture}
   \caption{(a) The points within distance $\varepsilon$ of a segment of
@@ -1201,7 +1619,8 @@ the grid, depending on its position, and from about \cnum{deckothermin} to
   $T_\varepsilon$ is the union of these $n$ stadiums. The area of a union is at
   most the sum of the areas (Proposition~\ref{prop:marea}~(ii); it is smaller
   when the sets overlap, as
-  consecutive stadiums do around their common vertex), so
+  consecutive stadiums do around their common vertex,
+  Figure~\ref{fig:stadium}~(b)), so
   \[
     \operatorname{area}(T_\varepsilon)
     \le \sum_{i=1}^n \bigl(2\varepsilon\,\ell_i + \pi \varepsilon^2\bigr)

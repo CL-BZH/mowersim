@@ -100,8 +100,8 @@ $\SI{\cnum{uextra}}{\second}$ more.
         a fifth of their length (\emph{continuation}).
   \item If that fails or leaves the lawn, try the other Reeds--Shepp and
         Dubins words between the same poses, fastest first, the stops at their
-        ends counted (for turns and transfers only). A part where nothing
-        works is kept as planned.
+        ends counted (for the short runs only: turns, transfers, single
+        corners). A part where nothing works is kept as planned.
 \end{steps}
 \end{essmethod}
 
@@ -135,7 +135,8 @@ without ramps: the steering cannot follow that plan.
         the start, and count the rings with their reach.
   \item The adjustment only fixes the ends of a run: on a curved ring of the
         headland it can end on a path far from the ring, which leaves grass
-        uncut. The code refuses a smoothed stretch of the headland that goes
+        uncut. The code refuses a smoothed stretch of the headland (a single
+        corner excepted) that goes
         more than \SI{\cnum{smlimit}}{\metre} from the planned one, and keeps
         it as planned. Where the adjustment fails, jumps are left: count them.
   \item On a ramp the steering turns at $\dot\delta_{\max}\cos^2\delta$,

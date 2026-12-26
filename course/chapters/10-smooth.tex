@@ -15,7 +15,8 @@ second in the formulas). The
 default is $\dot\delta_{\max} = \cnum{msteerrate}°$ per second, so that it
 turns from straight to full lock ($\cnum{mdmax}°$) in
 \SI{\cnum{locktime}}{\second}; it is
-set by \code{max\_steer\_rate\_deg} in \code{mower.json}.
+the value \code{max\_steer\_rate\_deg} of the file of the mower
+(Appendix~\ref{ch:appendix}).
 
 \begin{proposition}{Rate of change of the curvature}{sharpness}
   Let the mower drive at the speed $v \ne 0$, without changing direction, along
@@ -337,7 +338,7 @@ kept as planned.
     The middle of every straight segment at least \SI{1.5}{\metre} long
     (most of all, the passes) is an \emph{anchor}: there the curvature is
     zero, and the pose must stay where it is. The path is cut at the
-    anchors into \emph{runs}.
+    anchors into \emph{runs} (Figure~\ref{fig:anchors}).
   \item[Ramps.]
     \leavevmode\\
     In a run that has a jump, every change of curvature while moving becomes
@@ -377,22 +378,28 @@ kept as planned.
     Reeds--Shepp and Dubins words between the same poses are tried, fastest
     first, each timed as a connection (Definition~\ref{def:conntime}); they may
     also start a little earlier and end a little later on the two
-    lines. This is done for turns and transfers only:
-    runs of at most six segments, or with the blades off, and at most
-    \SI{15}{\metre} long. A longer run that still fails is cut again at its
-    straight segments of at least \SI{0.3}{\metre} and smoothed part by
-    part.
+    lines. This is done only for the short runs, those that have, between their
+    two end lines, at most \SI{15}{\metre} of path, in at most six segments or
+    driven with the blades off: the turns, the transfers and the single corners
+    of the headland. A run of more than six segments (its end lines included)
+    that still fails is cut again at its straight segments of at least
+    \SI{0.3}{\metre} and smoothed part by part.
   \item[Staying near the path.]
     \leavevmode\\
     The adjustment only fixes the two ends of a run. For a turn or a transfer
     this is enough, since any drivable path between these ends does the
-    work. But the other runs are stretches of the headland, and no other pass
-    cuts their grass. For these runs, a smoothed path is refused if its distance
-    to the planned one is more than \SI{\cnum{smlimit}}{\metre}, and the next
-    attempt is made, as when the path leaves the lawn. This distance is
-    the largest distance from a point of one of the two paths to the other path,
-    for the points of both: a path that skips a piece of a ring has all its
-    points near the ring, but the points of the piece are far from this path.
+    work. The code does not test a single corner of the headland either (on
+    the rectangle with four headland passes, the path with ramps goes up to
+    \SI{\cnum{smcornerfirst}}{\metre} from the planned one at the corners of
+    the first pass, and \SI{\cnum{smcornerother}}{\centi\metre} at those of
+    the others). But the other runs are mostly the curved stretches of the
+    headland, whose grass no other pass cuts. For these runs, a smoothed path
+    is refused if its distance to the planned one is more than
+    \SI{\cnum{smlimit}}{\metre}, and the run is cut again as above, as when
+    the path leaves the lawn. This distance is the largest distance from a
+    point of one of the two paths to the other path, for the points of both: a
+    path that skips a piece of a ring has all its points near the ring, but
+    the points of the piece are far from this path.
 \end{description}
 
 The last rule is needed on the garden. The second headland pass round the tree
@@ -503,7 +510,7 @@ The turns with ramps need more room: their reach $a_{\mathrm{turn}}$ is
 larger, and so may be the number of headland passes of
 Proposition~\ref{prop:headlandcount}.
 
-\begin{example}{Headland passes with ramps}{rampheadland}
+\begin{example}[unbreakable]{Headland passes with ramps}{rampheadland}
   For the default mower, $a_{\mathrm{turn}} = \SI{\cnum{smahead3p}}{\metre}$
   for the three-point turn and \SI{\cnum{smaheadfwd}}{\metre} for the
   forward turns, and
@@ -562,8 +569,8 @@ Compared with these plans, the ramps cost \cnum{smrectanglesamecost},
 \cnum{sml_shapesamecost} and \SI{\cnum{smgardensamecost}}{\percent} of the time
 on the three lawns. On the rectangle and the L-shape, most of the grass lost is
 at the corners of the lawn, which the first headland pass cuts shorter when it
-has ramps. On the garden the ramps lose almost no grass, because a large part of
-its headland is kept as planned, without ramps (see below).
+has ramps. On the garden the ramps lose almost no grass: its border has no
+sharp corner, and a large part of its headland gets no ramps (see below).
 
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
@@ -592,17 +599,17 @@ afterwards. Smoothed without looking at the boundary, they leave the lawn
 (\cnum{smrectanglefreecoll}, \cnum{sml_shapefreecoll} and
 \cnum{smgardenfreecoll} collision samples); the numbers of the table are those
 of the smoothing that tests the collisions, and has none. Planning
-with the ramps from the start is faster on the three lawns, and the two ways cut
-nearly the same share of the grass.
+with the ramps from the start is faster on the three lawns, and cuts about as
+much grass.
 
 The last column of the first table counts
 the places where the curvature still changes faster than the steering can
 follow (by more than $\mu$ times \SI{15}{\centi\metre}). On the garden
 all of them lie in \cnum{smgardenkeptparts} stretches of the path,
 \SI{\cnum{smgardenkeptshare}}{\percent} of its length, mostly on its
-curved headland, made of many short arcs. There the smoothed path pushed the
-mower into the margin or off the lawn, or strayed too far from the planned path,
-and the stretches were kept as planned.
+curved headland, made of many short arcs. In most of them the smoothed path
+strayed too far from the planned one; in the others it took the mower into the
+margin or off the lawn. These stretches were kept as planned.
 This is why the ramps seem to cost less on the garden: that part of its path
 has none. There the steering lags behind the
 plan: driven by the feedback controller of the next chapter, without any error
@@ -614,7 +621,7 @@ of the garden one that the steering can follow.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.67\textwidth]{figures/smooth_plans}
+  \includegraphics[width=0.56\textwidth]{figures/smooth_plans}
   \caption{The complete planner with ramps on the three example lawns (on
     the garden, \cnum{smgardenkeptparts} stretches, mostly of the headland, are
     kept as planned); each title gives the pattern of the passes and the number
@@ -627,14 +634,14 @@ of the garden one that the steering can follow.
 \end{figure}
 
 \begin{inwords}
-  A steering that turns at a limited speed cannot follow the sudden changes
-  of curvature of arcs and lines. Replacing each change by a ramp, a
-  clothoid, makes a U-turn wider and longer, and the turns between
-  passes slower, by \cnum{smturn3p} to \SI{\cnum{smturnfwd}}{\second}
-  each for the default mower. These turns reach further, so the planner must
-  count them when it chooses the headland. The ramps are fitted by a numerical
-  search, which can fail, as on the curved headland of the garden: what was
-  kept as planned must be counted.
+  A steering that turns at a limited speed cannot follow the sudden changes of
+  curvature of arcs and lines. Replacing each change by a ramp, a clothoid,
+  makes a U-turn wider and longer, and the turns between passes slower, by
+  about \cnum{smturn3p} to \SI{\cnum{smturnfwd}}{\second} each for the default
+  mower (a loop by a little more). These turns reach further, so the planner
+  must count them when it chooses the headland. The ramps are fitted by a
+  numerical search, which can fail, as on the curved headland of the garden:
+  what was kept as planned must be counted.
 \end{inwords}
 
 \begin{incode}

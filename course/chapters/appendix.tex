@@ -96,6 +96,10 @@
     straight lines, on arcs and in reverse & Definition~\ref{def:time} \\
   $t_{\mathrm{shift}}$, $n_{\mathrm{cusps}}$ & time lost at a cusp, number
     of cusps & Definition~\ref{def:time} \\
+  $n_{\mathrm{ends}}$ & number of ends of a connection where the direction of
+    travel changes & Definition~\ref{def:conntime} \\
+  $\chi$ & angle of the first arc of the bulb turn &
+    Proposition~\ref{prop:bulb} \\
   $(\kappa_i, \ell_i, \sigma_i, e_i)$, $n_{\mathrm{seg}}$ & segment of a
     trajectory (curvature, length, direction, blades), number of segments
     & Definition~\ref{def:trajectory} \\
@@ -115,18 +119,20 @@
     Section~\ref{sec:howmany} \\
   $\varpi$ & lateral position of a swath & Definition~\ref{def:swath} \\
   $W(\theta)$, $N$ & width of a region across $\theta$, number of passes &
-    Section~\ref{sec:swaths} \\
+    Sections~\ref{sec:direction}, \ref{sec:swaths} \\
   $\Delta$ & jump: lateral distance between two passes &
     Sections~\ref{sec:nextpass}, \ref{sec:shift} \\
   $T(j)$ & time of a turn over $j$ passes & Definition~\ref{def:passorder}
     \\
   $T_{\mathrm{ord}}$ & time of an order of the passes &
     Definition~\ref{def:passorder} \\
+  $T^*(S, i)$ & least cost of an order of the passes of $S$ ending with the
+    pass $i$ & Section~\ref{sec:passorder} \\
   $g_p$, $g_n$ & lengths given up on the previous and on the next pass &
     Section~\ref{sec:noturn} \\
   $j_{\max}$ & largest end jump for a merge & Section~\ref{sec:endrule} \\
-  $\dot\delta_{\max}$, $\mu$ & steering rate, largest rate of change
-    of $\kappa$ & Proposition~\ref{prop:sharpness} \\
+  $\dot\delta_{\max}$, $\mu$ & largest steering rate, largest rate of
+    change of $\kappa$ per metre driven & Proposition~\ref{prop:sharpness} \\
   $\ell_c$ & length of a ramp from $0$ to $\kmax$ &
     Example~\ref{ex:fullramp} \\
   $\theta_c$ & angle that this ramp turns & Proposition~\ref{prop:ccuturn}
@@ -162,7 +168,7 @@
 Letters that serve inside a single proof, figure or example are defined
 there and are not listed: points such as $I$, $G$, $H$, $M$, $X$, $Y$,
 $Z$, sets such as $B$, $D$, $E$, $F$, $S$, and angles such as $\alpha$,
-$\gamma$, $\psi$, $\chi$. Counts and indices ($i$, $j$, $k$, $m$, $n$) are
+$\gamma$, $\psi$. Counts and indices ($i$, $j$, $k$, $m$, $n$) are
 also defined where they are used. Two letters have a second meaning: in
 Chapter~\ref{ch:lawn} and in Appendix~\ref{ch:maths}, $P$ is a polygon, and
 $P_0, \dots, P_k$ are the border and the holes of a lawn; in
@@ -191,11 +197,12 @@ python tools/check_numbers.py                 # and check the numbers
 cd course && latexmk -pdf main.tex            # build this book
 \end{verbatim}
 
-The dimensions and speeds of the mower are in \code{mower.json}; to use
-another file, add \code{-{}-mower my\_mower.json} before or after the
-command: \code{python -m mowersim -{}-mower my\_mower.json plan ...}. To use
-another
-machine, measure:
+The file \code{mower.json} gives the dimensions and speeds of the default mower.
+It is a copy of the values written in the class \code{Mower}
+(\code{mowersim/mower.py}), so a change in this file alone has no effect. To use
+other values, change a copy of the file and add \code{-{}-mower my\_mower.json}
+before or after the command: \code{python -m mowersim -{}-mower my\_mower.json
+plan ...}. For another machine, measure:
 
 \begin{description}
   \item[The minimum turning radius.]

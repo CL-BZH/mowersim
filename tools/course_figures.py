@@ -1517,8 +1517,8 @@ def fig_smooth_plans():
         t_arcs = _final(name)[3].time
         t_ramps = _smooth_plan(name)[3].time
         put(f"sm{name}cost", 100 * (t_ramps - t_arcs) / t_arcs, "{:.0f}")
-        put(f"sm{name}lost", 100 * (_final(name)[3].coverage - _smooth_plan(name)[3].coverage),
-            "{:.1f}")
+        shown = [round(100 * p(name)[3].coverage, 1) for p in (_final, _smooth_plan)]
+        put(f"sm{name}lost", shown[0] - shown[1], "{:.1f}")          # as in the table
     ratios = []                                     # height / width of each lawn
     for name in ("rectangle", "l_shape", "garden"):
         ext = np.ptp(_smooth_plan(name)[0].outer, axis=0)
@@ -1587,6 +1587,14 @@ def numbers_smooth():
     put("smtreelen", ring.trajectory.length, "{:.1f}")
     put("smtreefar", far.length, "{:.1f}")
     put("smtreedist", path_distance(ring.start, ring.segments, far.segments), "{:.1f}")
+    # at the corners of the rectangle, where the code does not limit it
+    lawn = example_lawns()["rectangle"]
+    ck, moved = Checker(lawn, M, margin=0.05), []
+    for r in plan_headland(lawn, M, passes=4, checker=ck).rings:
+        ramps, _ = smooth(r.trajectory, M, ck)
+        moved.append(path_distance(r.start, r.segments, ramps.segments))
+    put("smcornerfirst", moved[0])
+    put("smcornerother", 100 * max(moved[1:]), "{:.0f}")
 
 
 # ---------------------------------------------------------------- chapter 11
@@ -1916,7 +1924,7 @@ def fig_search_plans():
     from mowersim.planning.planner import plan
     for name in ("l_shape", "garden"):
         lawn = example_lawns()[name]
-        checker, cells = Checker(lawn, M, margin=0.05), {}
+        checker, cells, times = Checker(lawn, M, margin=0.05), {}, {}
         for how in ("estimate", "search"):
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
             cells[how] = info["cells"]
@@ -1926,6 +1934,8 @@ def fig_search_plans():
             put(k + "dirs", ", ".join(f"{x}°" for x in dirs))
             put(k + "time", r.time / 60)
             put(k + "cut", 100 * r.coverage, "{:.1f}")
+            times[how] = r.time, sum(t for _, t in info["transfers"])
+            put(k + "trans", times[how][1], "{:.1f}")
             if how == "estimate":               # how far the estimate is from the plan
                 errs = [100 * (1 - estimate(c.polygon, c.theta, M)
                                / cell_time(c.polygon, c.theta, M, checker=checker))
@@ -1942,6 +1952,10 @@ def fig_search_plans():
               if abs(a.theta - b.theta) > 1e-6]
     assert len(cells["search"]) == 4 and len(turned) == 1
     assert all(abs(t - g) < 1e-6 for g, t in info["transfers"])
+    # both plans have the same headland: the gain is in the transfers and in the cells
+    gain, trans = (x - y for x, y in zip(times["estimate"], times["search"]))
+    put("srchgardengain", gain, "{:.0f}")
+    put("srchgardenmore", trans - gain, "{:.0f}")
     (a, b), = turned
     put("srchcellgain", cell_time(a.polygon, a.theta, M, checker=checker)
         - cell_time(b.polygon, b.theta, M, checker=checker), "{:.1f}")

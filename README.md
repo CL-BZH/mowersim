@@ -76,12 +76,13 @@ python -m pytest
 `plan` options: `--pattern adjacent|skip|best` (order of the passes),
 `--order optimal|greedy` (order of the cells), `--smooth` (curvature ramps for
 the steering), `--directions estimate|search`, `--follow SIGMA` (drive the plan
-with a simulated controller and SIGMA metres of localisation noise),
+with a simulated controller and SIGMA metres of localisation noise, and 1° of
+heading noise unless `--follow-heading DEG` says otherwise),
 `--save traj.json`, `--png`, `--gif`.
 
 Every command accepts `--mower my_mower.json`, before or after the command
 name. The default mower
-(`mower.json`) is a typical tractor-style ride-on: 1.20 m wheelbase, 40°
+(`mower.json`, a copy of the default values of the class `Mower`) is a typical tractor-style ride-on: 1.20 m wheelbase, 40°
 maximum steering angle (1.43 m minimum turning radius), two blades cutting
 0.97 m. To simulate another machine, measure its turning radius, the position
 of its deck and its speeds (see the appendix of the course).
@@ -100,7 +101,7 @@ mowersim/
   viz.py          top views of the lawn, the mower, trajectories and coverage
   demo.py         back and forth on the bounding box (an experiment, not a planner)
   planning/
-    common.py     collision checker for the mower's footprint, Reeds-Shepp connections
+    common.py     collision checker for the mower's footprint, fastest connection of two poses
     headland.py   headland rings: offsets, fillets, corners, joining the rings
     swaths.py     parallel passes, turns, order and direction of the passes
     cells.py      boustrophedon decomposition into monotone cells
@@ -130,8 +131,8 @@ latexmk -pdf essentials.tex             # the Essentials volume (after main.tex)
 
 The Essentials volume, [`course/essentials.pdf`](course/essentials.pdf),
 gathers chapter by chapter what to retain from the course (definitions,
-results, methods, the ideas of the proofs worth knowing, classic examples,
-pitfalls and typical exercises), each item with zero to three stars and a
+results, methods, the ideas of the proofs worth knowing, classic examples and
+pitfalls), each item with zero to three stars and a
 pointer to the course, with figures where a picture helps to remember. It
 reads its numbers and pages from `main.aux`, so build the course first.
 
@@ -139,7 +140,7 @@ The numbers that the course quotes are not typed: `tools/course_figures.py`
 writes them, with the figures, to `course/figures/numbers-<group>.tex`, and
 the text prints them with `\cnum{key}`. The group `defaults`
 (`tools/course_numbers.py`, a few seconds) computes the worked examples from
-the default mower of `mower.json`; the chapter groups take the results of
+the default mower (the values of the class `Mower`); the chapter groups take the results of
 plans and simulations. Rerun the groups after changing the code or the
 mower, and the text follows.
 

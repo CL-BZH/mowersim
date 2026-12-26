@@ -42,7 +42,9 @@ On the L-shape search changes nothing: its cells are rectangles, for which the
 estimate is nearly exact. On the garden the estimate is \cnum{srchgardenerrmin}
 to \cnum{srchgardenerrmax}\% too low, and picks the best candidate for three
 cells of the four; search changes the direction of the fourth one, which gains
-\SI{\cnum{srchcellgain}}{\second}.
+\SI{\cnum{srchcellgain}}{\second} for the cell alone (and
+\SI{\cnum{srchgardengain}}{\second} for the plan, whose transfers happen to be
+shorter).
 \end{essmethod}
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}

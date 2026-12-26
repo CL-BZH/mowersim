@@ -99,11 +99,15 @@ whatever the order of the plan) picks the directions
 \SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. On the L-shape,
 search changes nothing. On the garden, it changes the direction of one cell of
 the four, and this cell mowed alone takes only
-\SI{\cnum{srchcellgain}}{\second} less. The rest of the gain comes from the
-transfers: in the new direction the cell is entered and left at other places,
+\SI{\cnum{srchcellgain}}{\second} less. The whole plan gains much more,
+\SI{\cnum{srchgardengain}}{\second}, and it gains them in the
+transfers. In the new direction the cell is entered and left at other places,
 and all the transfers of the new plan are direct, while the plan made with the
-estimate has one that is not (Section~\ref{sec:planner}). Search did not look
-for this: it does not count the transfers. The cells of
+estimate has one that is not (Section~\ref{sec:planner}): together they take
+\SI{\cnum{srchgardensearchtrans}}{\second} instead of
+\SI{\cnum{srchgardenestimatetrans}}{\second}. (The cells, in the ways chosen for
+these transfers, take \SI{\cnum{srchgardenmore}}{\second} more.) Search did not
+look for this: it does not count the transfers. The cells of
 the L-shape are rectangles, for which the estimate is nearly exact (at most
 \SI{\cnum{srchl_shapeerrmax}}{\percent} too low). The cells of the garden have
 curved and oblique sides: there the estimate is \cnum{srchgardenerrmin} to
@@ -264,7 +268,7 @@ checks.
     \leavevmode\\
     The turns are chosen among the words of Chapter~\ref{ch:paths}, and other
     paths can be faster (Example~\ref{ex:loopwithlines}). The planner also
-    keeps the first word that fits, and shortens the passes only when none
+    keeps the fastest word that fits, and shortens the passes only when none
     does, although a slightly shorter pass can make room for a faster turn, as
     on the rectangle in Chapter~\ref{ch:swaths}.
   \item[Coverage as a goal.]

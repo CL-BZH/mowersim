@@ -1,27 +1,80 @@
 \chapter{Swaths and turns}
 \label{ch:swaths}
 
-Once the headland is mowed (Chapter~\ref{ch:headlands}), the region left
-inside it, the \emph{interior}, is mowed by parallel straight passes. With
-$n$ headland rings, the last at the clearance $\zeta_n = \zeta_1 + (n -
-1)\lambda$, the
-interior is the lawn offset (Definition~\ref{def:offset}) by
-$\zeta_n + w/2 - o$, where $o$ is the overlap kept between neighbouring passes
-($\lambda = w - o$; $o = \SI{\cnum{ocm}}{\centi\metre}$ for the default
-mower). Along a straight stretch of the boundary, the last ring cuts up to
-$\zeta_n + w/2$ from it: there the interior is what the rings leave plus a band
-of width $o$ that the last ring has already cut. The first and the last pass
-reach $o$ beyond the interior (Section~\ref{sec:swaths}); where its edge is
-parallel to them, they overlap the cut of the headland by $2o$. This
-chapter places these passes, studies the turn from the end of one to the
-start of another, chooses the order in which they are driven and the
-direction they run in, and puts everything together into a first complete
-plan. It deals with interiors that every line in the direction of the
-passes meets in a single segment (or not at all); Chapter~\ref{ch:split}
-cuts the other ones into such pieces.
+Once the headland is mowed (Chapter~\ref{ch:headlands}), a region is left inside
+it, the \emph{interior}. The mower cuts it by parallel straight passes, and four
+questions must be answered. Where do the passes go? How does the mower turn from
+the end of one pass to the start of another? In which order are they driven? In
+which direction do they run? The chapter takes the questions in this order, says
+what is done when a turn does not fit on the lawn, and puts everything together
+into a first complete plan. It deals with interiors that every line in the
+direction of the passes meets in a single segment (or not at all);
+Chapter~\ref{ch:split} cuts the other ones into such pieces.
+
+Two proofs are long: Step~5 of the proof of Proposition~\ref{prop:forwardturn}
+(no forward path is shorter) and the proof of Theorem~\ref{thm:minwidth} (the
+direction of the least width). They can be skipped at a first reading: the rest
+of the book uses only the statements.
 
 \section{The swaths}
 \label{sec:swaths}
+
+\paragraph{The interior.} Let the headland have $n$ rings, the last one at the
+clearance $\zeta_n = \zeta_1 + (n - 1)\lambda$, and let $o$ be the overlap kept
+between neighbouring passes ($\lambda = w - o$; $o =
+\SI{\cnum{ocm}}{\centi\metre}$ for the default mower). The interior is the
+lawn offset (Definition~\ref{def:offset}) by $\zeta_n + w/2 - o$. Why this
+distance? Along a straight stretch of the boundary, the last ring cuts up to
+$\zeta_n + w/2$ from it. The interior begins a distance $o$ before that: it is
+what the rings leave, plus a band of width $o$ that the last ring has already
+cut.
+
+With two rings of the default mower (Figure~\ref{fig:interiorsection}), the last
+ring cuts up to $\zeta_2 + w/2 = \cnum{ctwo} + \cnum{mwhalf} =
+\SI{\cnum{hpreach}}{\metre}$ from the boundary, and the interior begins at
+$\cnum{hpreach} - \cnum{om} = \SI{\cnum{rioff}}{\metre}$. A first pass parallel
+to the boundary also reaches $o$ beyond the edge of the interior: it cuts from
+$\cnum{rioff} - \cnum{om} = \SI{\cnum{firstfrom}}{\metre}$ on. The cuts of the
+last ring and of the first pass thus overlap from \SI{\cnum{firstfrom}}{\metre}
+to \SI{\cnum{hpreach}}{\metre}, over $2o$: if the mower drives them up to $2o$
+too far apart, no grass is left between the two.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=4.5cm, y=1cm, >=Stealth, font=\small]
+    \fill[pattern=north east lines, pattern color=black!40] (-0.1,0) rectangle
+      (0,2.2);
+    \draw[thick] (0,0) -- (0,2.2);
+    \node[rotate=90, font=\footnotesize] at (-0.17,1.1) {boundary};
+    \fill[green!12] (\cnum{rioff},0) rectangle (3.1,0.45);
+    \draw[green!40!black, thick] (\cnum{rioff},0) -- (\cnum{rioff},2.45);
+    \node[green!35!black] at (2.6,0.22) {interior};
+    \fill[orange!45] (\cnum{conestrip},1.35) rectangle (\cnum{conefar},1.75);
+    \node at (\cnum{cone},1.55) {ring 1};
+    \fill[orange!45] (\cnum{ringtwoin},0.75) rectangle (\cnum{hpreach},1.15);
+    \node at (\cnum{ctwo},0.95) {ring 2};
+    \fill[blue!25] (\cnum{firstfrom},1.35) rectangle (\cnum{firstto},1.75);
+    \node at (2.67,1.55) {first pass};
+    \fill[blue!70!black] (\cnum{firstpos},1.55) circle[radius=1.8pt];
+    \draw[densely dotted] (\cnum{firstfrom},0.6) -- (\cnum{firstfrom},2.45)
+      (\cnum{hpreach},0.6) -- (\cnum{hpreach},2.45);
+    \draw[->] (1.72,2.3) -- (\cnum{firstfrom},2.3);
+    \draw[->] (2.22,2.3) -- (\cnum{hpreach},2.3);
+    \node[right] at (2.22,2.3) {$2o$};
+    \draw[->] (0,-0.15) -- (3.25,-0.15);
+    \foreach \x in {0,1,2,3} \draw (\x,-0.1) -- (\x,-0.2) node[below] {$\x$};
+    \node[below] at (3.25,-0.2) {m};
+  \end{tikzpicture}
+  \caption{From the boundary into the lawn, in a cross-section at right angles
+    to a straight edge, to scale for the default mower with two headland rings:
+    the bands cut by the rings (orange) and by a first pass parallel to the edge
+    (blue; dot: the centre of the deck, at \SI{\cnum{firstpos}}{\metre}). The
+    interior begins at \SI{\cnum{rioff}}{\metre} (green line), in the middle of
+    the overlap $2o$ of ring~2 and the first pass.}
+  \label{fig:interiorsection}
+\end{figure}
+
+A pass is described by the line that the deck follows:
 
 \begin{definition}{Swath}{swath}
   For a direction $\theta$, with $\bu = (\cos\theta, \sin\theta)$ and $\bn =
@@ -43,11 +96,8 @@ Let $\varpi_{\min}$ and $\varpi_{\max}$ be the smallest and the largest value of
 $X \cdot \bn$ over the interior: $W = \varpi_{\max} - \varpi_{\min}$ is its
 \emph{width} across the direction $\theta$. The first pass is placed with
 its deck's centre at $\varpi_{\min} + w/2 - o$, so it cuts the band from
-$\varpi_{\min} - o$ to $\varpi_{\min} + w - o$. It reaches $o$ beyond the edge
-of
-the interior, and the band of width $o$ inside that edge was already cut
-by the last ring: where the edge is parallel to the passes, the first pass
-overlaps the cut of the headland by $2o$. Likewise the last one is at
+$\varpi_{\min} - o$ to $\varpi_{\min} + w - o$: it reaches $o$ beyond the
+interior, as in Figure~\ref{fig:interiorsection}. Likewise the last one is at
 $\varpi_{\max} - w/2 + o$. The passes in between are $\lambda = w - o$ apart,
 and the gap before the last pass is what remains, at most $\lambda$
 (Figure~\ref{fig:swathpositions}).
@@ -106,6 +156,15 @@ and the gap before the last pass is what remains, at most $\lambda$
   \label{fig:swathpositions}
 \end{figure}
 
+How many passes does this make? Take $w = 0.8$ and $o = 0.1$, so $\lambda =
+0.7$, and an interior from $\varpi_{\min} = 0$ to $\varpi_{\max} = 3.2$
+(Figure~\ref{fig:swathpositions}). The first pass is at $0.4 - 0.1 = 0.3$ and
+the last one at $3.2 - 0.4 + 0.1 = 2.9$. From the first, steps of $0.7$ lead to
+$1.0$, $1.7$ and $2.4$. The next step would lead to $3.1$, beyond $2.9$; so the
+fifth pass is put at $2.9$, after a gap of $0.5$. In all, four gaps of at most
+$0.7$ fill the distance $2.9 - 0.3 = 2.6$: this is $\lceil 2.6/0.7 \rceil =
+\lceil 3.71 \rceil = 4$, and there is one more pass than gaps.
+
 \begin{proposition}{Number of passes}{passcount}
   Let $0 \le o < w$, let $\lambda = w - o$, and let the interior have the width
   $W \ge w - 2o$ across $\theta$. The first pass is at $\varpi_{\min} + w/2 -
@@ -158,26 +217,19 @@ of this pass reaches $(w - W)/2 > o$ beyond the interior on each side.
       \cnum{om}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil \cnum{riq} \rceil =
       \cnum{riN} .
   \]
+  The first and the last pass are $D = \cnum{riW} - \cnum{mw} + 2 \times
+  \cnum{om} = \SI{\cnum{riD}}{\metre}$ apart. This is \cnum{riNgless} gaps of
+  \SI{\cnum{lambda}}{\metre} and a last one of $\cnum{riD} - \cnum{riNgless}
+  \times \cnum{lambda} = \SI{\cnum{lastgap}}{\metre}$.
 \end{example}
 
-Along its length, a swath stops a distance $r$ (the radius of a blade)
-before the edge of the interior. Where this edge is perpendicular to the pass,
-the front of the blades then reaches the
-edge on the axes of the blades (Section~\ref{sec:howmany}). Where the edge is
-oblique, one blade goes beyond it and the other stops short of it; what is left
-there is cut, if at all, by the forward legs of the turns. The perpendicular
-edge is the case of Proposition~\ref{prop:headlandcount}, which
-counted the headland passes, up to the overlap $o$: since the interior
-reaches $o$ into the cut of the last ring, the condition actually needed is
-$\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m - (d + r)$. For
-the default mower, both plans of the rectangle in this chapter satisfy it.
-In the lateral order (three-point turns, two rings), $\cnum{cone} +
-\cnum{lambda} + \cnum{mwhalf} - \cnum{om} = \cnum{condtwo} \ge
-\cnum{aturn} + \cnum{mgm} - \cnum{dr} = \cnum{condtwoneed}$. With jumps
-(forward turns, whose reach is $a_{\mathrm{turn}} = \SI{\cnum{afwd}}{\metre}$,
-Example~\ref{ex:jumpheadland}; three rings), $\cnum{cone} + 2 \times
-\cnum{lambda} + \cnum{mwhalf} - \cnum{om} = \cnum{condthree} \ge
-\cnum{afwd} + \cnum{mgm} - \cnum{dr} = \cnum{condthreeneed}$.
+And along its length, where does a swath stop? A distance $r$ (the radius of a
+blade) before the edge of the interior. Where this edge is perpendicular to the
+pass, the front of the blades then reaches the edge on the axes of the blades
+(Section~\ref{sec:howmany}). Where the edge is oblique, one blade goes beyond it
+and the other stops short of it; what is left there is cut, if at all, by the
+forward legs of the turns. Whether the headland then leaves enough room for the
+turns is checked at the end of the next section.
 
 \section{Where a pass ends and the next begins}
 \label{sec:shift}
@@ -230,35 +282,65 @@ $\SI{\cnum{tptime}}{\second}$
 in Example~\ref{ex:threepoint}), and the mower reaches further: its outline
 goes up to $a_{\mathrm{turn}} = \SI{\cnum{aturntwo}}{\metre}$ beyond the rear
 axle at
-the end of the pass. This is the room that the headland must leave, with the
+the end of the pass. The headland must leave this length, and the
 margin $m$ in addition.
 
+\paragraph{Is there enough room?} At the end of a pass, the edge of the interior
+is $\zeta_n + w/2 - o$ from the boundary, and the rear axle is $d + r$ inside
+this edge. The outline must stay $m$ away from the boundary, so the reach of the
+turn must satisfy
+\[
+  a_{\mathrm{turn}} \le \Bigl(\zeta_n + \frac w2 - o\Bigr) + (d + r) - m .
+\]
+We call the right-hand side the \emph{room} for the turn. The condition is that
+of Proposition~\ref{prop:headlandcount}, stronger by $o$, because the interior
+reaches $o$ into the cut of the last ring. On the rectangle, with two rings and
+passes along the long side, the interior begins at \SI{\cnum{rioff}}{\metre}
+from the short side and the rear axle stops at $\cnum{rioff} + \cnum{dr} =
+\SI{\cnum{axletwo}}{\metre}$ from it. The room is $\cnum{axletwo} - \cnum{mgm} =
+\SI{\cnum{roomtwo}}{\metre}$, and the three-point turn needs
+\SI{\cnum{aturntwo}}{\metre}: two rings are enough.
 
 \section{Turning over a jump}
+\label{sec:jump}
 
 For the default mower, $\lambda = \SI{\cnum{lambda}}{\metre}$ is much less
-than $2\Rmin = \SI{\cnum{twoR}}{\metre}$. With the shift $2d$ as in
-Section~\ref{sec:nextpass}, the shortest forward path into the next pass is a
+than $2\Rmin = \SI{\cnum{twoR}}{\metre}$. With the shift $2d$, as without it
+in Section~\ref{sec:nextpass}, the shortest forward path into the next pass is a
 bulb turn, which takes \SI{\cnum{Tonefwd}}{\second} against
 \SI{\cnum{Tone}}{\second} for the three-point turn. The mower can, however,
-turn forward without such a loop into a pass further away; the lateral distance
-$\Delta$ between the two passes is called the \emph{jump}.
+turn forward without such a loop into a pass further away. The lateral distance
+$\Delta$ between the two passes is called the \emph{jump}. How large must the
+jump be, and how long does the turn then take? Without the shift,
+Section~\ref{sec:nextpass} gives the answer: for $\Delta \ge 2R$, two quarter
+turns and a straight line of length $\Delta - 2R$. With the shift, the straight
+line is slanted. We compute one turn before the general formula.
 
-\begin{proposition}{Forward turn over a jump}{forwardturn}
-  Let $R > 0$, $d > 0$ and $\Delta \ge 2R$.
-  \begin{enumerate}[label=(\roman*)]
-    \item The path that turns left at radius $R$, goes straight, and turns left
-      again at radius $R$ ($\pw{L}^+\pw{S}^+\pw{L}^+$) from $(0, 0, 0)$ to
-      $(2d, \Delta, \pi)$ has length
-      \[
-        \ell = \pi R + \sqrt{(2d)^2 + (\Delta - 2R)^2},
-      \]
-      of which $\pi R$ on arcs and the rest on the straight line
-      (Figure~\ref{fig:forwardturn}).
-    \item No path from $(0, 0, 0)$ to $(2d, \Delta, \pi)$ that only drives
-      forward, with $|\kappa| \le 1/R$, is shorter.
-  \end{enumerate}
-\end{proposition}
+\begin{example}{Four passes over}{fourover}
+  Take $R = \SI{\cnum{flR}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$ and
+  $\Delta = 4 \lambda = \SI{\cnum{jumpfour}}{\metre}$. The mower turns left
+  round a point $C_1$, drives straight, and turns left again round a point $C_2$
+  (Figure~\ref{fig:forwardturn}). At the start $(0, 0)$, heading along the
+  $\ax{x}$ axis, the centre is $R$ to the left: $C_1 = (0, \cnum{flR})$. At the
+  goal $(\cnum{twod}, \cnum{jumpfour})$ the mower heads the other way, so its
+  left is downwards: $C_2 = (\cnum{twod}, \cnum{jumpfour} - \cnum{flR})$.
+
+  At both ends of the straight line, the centre is $R$ to the left of the line.
+  So the line is parallel to $C_1C_2$ and as long. With $\cnum{jumpfour} -
+  2 \times \cnum{flR} = \cnum{fody}$, its length is $\sqrt{\cnum{twod}^2 +
+  \cnum{fody}^2} = \SI{\cnum{foline}}{\metre}$. The two arcs together turn the
+  mower by a half turn: they are $\pi \times \cnum{flR} =
+  \SI{\cnum{foarcs}}{\metre}$ long in all. So the turn has the length
+  $\cnum{foarcs} + \cnum{foline} = \SI{\cnum{folen}}{\metre}$. At
+  \SI{\cnum{mvturn}}{\metre\per\second} on the arcs and
+  \SI{\cnum{mvmow}}{\metre\per\second} on the straight line, it takes
+  \[
+    t = \frac{\cnum{foarcs}}{\cnum{mvturn}} + \frac{\cnum{foline}}{\cnum{mvmow}}
+      = \cnum{foarct} + \cnum{folinet} = \SI{\cnum{fot}}{\second},
+  \]
+  against \SI{\cnum{Tone}}{\second} for the three-point turn to the next
+  pass.
+\end{example}
 
 \begin{figure}[H]
   \centering
@@ -300,6 +382,25 @@ $\Delta$ between the two passes is called the \emph{jump}.
     in all.}
   \label{fig:forwardturn}
 \end{figure}
+
+The general formula is the same computation in symbols. The proposition adds
+that no other forward path is shorter.
+
+\begin{proposition}{Forward turn over a jump}{forwardturn}
+  Let $R > 0$, $d > 0$ and $\Delta \ge 2R$.
+  \begin{enumerate}[label=(\roman*)]
+    \item The path that turns left at radius $R$, goes straight, and turns left
+      again at radius $R$ ($\pw{L}^+\pw{S}^+\pw{L}^+$) from $(0, 0, 0)$ to
+      $(2d, \Delta, \pi)$ has length
+      \[
+        \ell = \pi R + \sqrt{(2d)^2 + (\Delta - 2R)^2},
+      \]
+      of which $\pi R$ on arcs and the rest on the straight line
+      (Figure~\ref{fig:forwardturn}).
+    \item No path from $(0, 0, 0)$ to $(2d, \Delta, \pi)$ that only drives
+      forward, with $|\kappa| \le 1/R$, is shorter.
+  \end{enumerate}
+\end{proposition}
 
 \begin{proof}
   Steps~1 to~4 compute the length of the path, which is (i). Step~5 proves (ii):
@@ -373,11 +474,16 @@ $\Delta$ between the two passes is called the \emph{jump}.
   In both cases $\ell_0 \ge \ell$, which is (ii).
 \end{proof}
 
-When $\Delta < 2R$, the angle $\theta_S$ is negative and the first arc would
-have to turn by $2\pi + \theta_S$, a loop. For $\Delta$ a little below $2R$,
-the mower can start with a short right turn instead
-($\pw{R}^+\pw{S}^+\pw{L}^+$, Figure~\ref{fig:forwardright}). The next
-proposition says how near the pass may be.
+What happens when $\Delta < 2R$? Three passes over, $\Delta =
+\SI{\cnum{jumpthree}}{\metre}$ and $\Delta - 2R = \cnum{jumpthree} -
+\cnum{fotwoR} = \SI{\cnum{tody}}{\metre}$: the straight line goes slightly
+downwards, at the heading $\theta_S = \atantwo(\cnum{tody}, \cnum{twod}) =
+\cnum{tothetaS}°$. To reach this heading from $0$ by turning left, the first arc
+would have to turn by $360° - \cnum{tothetaabs}° = \cnum{toloopdeg}°$, a loop.
+The mower can start with a short right turn instead ($\pw{R}^+\pw{S}^+\pw{L}^+$,
+Figure~\ref{fig:forwardright}). The straight line then passes between the two
+circles, and this needs circles that do not overlap: their centres must be at
+least $2R$ apart. The next proposition says which jumps this allows.
 
 \begin{proposition}{Forward turn that starts to the right}{forwardright}
   Let $R > 0$, $d > 0$ and $0 \le \Delta \le 2R$. A word
@@ -481,14 +587,39 @@ proposition says how near the pass may be.
   \alpha$, so the length of the word is $(\pi + 2\alpha) R + \ell_S$.
 \end{proof}
 
-For the default mower, the limit is $2\sqrt{\Rmin^2 - d^2} =
-\SI{\cnum{rslfrom}}{\metre}$. Three passes over, $\Delta =
-\SI{\cnum{jumpthree}}{\metre}$ is just enough: this turn costs
-\SI{\cnum{threeright}}{\metre} of right arc, and none of the other words of
-Theorem~\ref{thm:dubins} is shorter. Two passes over, the shortest forward path
-is again a bulb turn.
+\begin{example}{Three passes over, and two}{threeover}
+  For the default mower, $R = \SI{\cnum{flRfour}}{\metre}$ and $2R =
+  \SI{\cnum{twoRfour}}{\metre}$.
 
-Below this limit, the shortest forward path of the default mower is a loop
+  \emph{Three passes over}, $\Delta = \SI{\cnum{jumpthree}}{\metre}$. The two
+  centres are at the distance $\sqrt{\cnum{twod}^2 + \cnum{jumpthree}^2} =
+  \SI{\cnum{tocentres}}{\metre}$, more than $2R$: the turn exists. Its straight
+  line has the length $\ell_S = \sqrt{\cnum{twod}^2 + \cnum{jumpthree}^2 -
+  \cnum{twoRfour}^2} = \SI{\cnum{toline}}{\metre}$, and
+  \[
+    \alpha = \atantwo(\cnum{twoRfour}, \cnum{toline}) -
+    \atantwo(\cnum{jumpthree}, \cnum{twod}) = \cnum{toaone}° - \cnum{toatwo}° =
+    \cnum{toalpha}° .
+  \]
+  The right arc is $\alpha R = \SI{\cnum{toright}}{\metre}$ long and the left
+  arc $(\pi + \alpha)R = \SI{\cnum{toleft}}{\metre}$, so the turn takes
+  \[
+    \frac{\cnum{toright} + \cnum{toleft}}{\cnum{mvturn}} +
+    \frac{\cnum{toline}}{\cnum{mvmow}} = \cnum{toarct} + \cnum{tolinet} =
+    \SI{\cnum{totime}}{\second} .
+  \]
+  None of the other words of Theorem~\ref{thm:dubins} is shorter.
+
+  \emph{Two passes over}, $\Delta = \SI{\cnum{jumptwo}}{\metre}$. The centres
+  are only $\sqrt{\cnum{twod}^2 + \cnum{jumptwo}^2} =
+  \SI{\cnum{twocentres}}{\metre}$ apart, less than $2R$: there is no such turn,
+  and the shortest forward path is again a bulb turn.
+\end{example}
+
+\paragraph{Below the limit.} The smallest jump of the proposition is
+$2\sqrt{\Rmin^2 - d^2} = \SI{\cnum{rslfrom}}{\metre}$ for the default mower.
+
+Below it, the shortest forward path is a loop
 $\pw{R}^+\pw{L}^+\pw{R}^+$: we computed it for each $\Delta$ from
 \SI{0.01}{\metre} up to the limit by steps of \SI{1}{\centi\metre}. Just below
 the limit, the loop is hardly longer than the turn that it replaces. At the
@@ -499,49 +630,31 @@ $0$. The nearer the pass, the longer the loop: \SI{\cnum{shortjumplen}}{\metre}
 for $\Delta = \SI{\cnum{shortjump}}{\metre}$, \SI{\cnum{onefwdlen}}{\metre} for
 $\Delta = \lambda$.
 
-So, just below the limit, the loop can still be the fastest turn, because the
-mower drives it without a stop. With the same steps of \SI{1}{\centi\metre},
-from \SI{0.01}{\metre} to $2\Rmin$, the fastest candidate
-(Section~\ref{sec:nextpass}) is a loop from $\Delta =
+Which turn is then the fastest, the loop or a turn with reverse? Just below the
+limit, the loop can still win, because the mower drives it without a stop. With
+the same steps of \SI{1}{\centi\metre}, from \SI{0.01}{\metre} to $2\Rmin$, the
+fastest candidate (Section~\ref{sec:nextpass}) is a loop from $\Delta =
 \SI{\cnum{loopfrom}}{\metre}$ to $\SI{\cnum{loopto}}{\metre}$, that is, up to
-the limit. For $\Delta =
-\SI{\cnum{shortjump}}{\metre}$, for instance, the loop
-takes \SI{\cnum{shortjumptime}}{\second} and the
-fastest Reeds--Shepp word, a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$,
-\SI{\cnum{shortjumprs}}{\second}. (All these times are times as connections
-between two passes driven forward, Definition~\ref{def:conntime}. Counted
-alone, the word $\pw{L}^+\pw{R}^+\pw{L}^-\pw{R}^-$ would seem better, with
+the limit. For $\Delta = \SI{\cnum{shortjump}}{\metre}$, for instance, the loop
+takes \SI{\cnum{shortjumptime}}{\second} and the fastest Reeds--Shepp word, a
+three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$, \SI{\cnum{shortjumprs}}{\second}.
+(All these times are times as connections between two passes driven forward,
+Definition~\ref{def:conntime}. Counted alone, the word
+$\pw{L}^+\pw{R}^+\pw{L}^-\pw{R}^-$ would seem better, with
 \SI{\cnum{shortjumpalone}}{\second}. But it ends in reverse; with the stop
 before the next pass it takes \SI{\cnum{shortjumpstop}}{\second}.) The jumps
-over whole
-numbers of passes miss this range ($2\lambda = \SI{\cnum{jumptwo}}{\metre}$ and
-$3\lambda = \SI{\cnum{jumpthree}}{\metre}$), but the gap before the last pass
-is usually smaller than $\lambda$, and a jump that ends there can fall in it.
+over whole numbers of passes miss this range ($2\lambda =
+\SI{\cnum{jumptwo}}{\metre}$ and $3\lambda = \SI{\cnum{jumpthree}}{\metre}$),
+but the gap before the last pass is usually smaller than $\lambda$, and a jump
+that ends there can fall in it. This is what happens on the rectangle
+(Section~\ref{sec:plan}).
 
-\begin{example}[unbreakable]{Four passes over}{fourover}
-  With $R = \SI{\cnum{flR}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$ and
-  $\Delta = 4 \lambda = \SI{\cnum{jumpfour}}{\metre}$:
-  \[
-    \ell = \pi \times \cnum{flR} + \sqrt{\cnum{twod}^2 + (\cnum{jumpfour} -
-      \cnum{fotwoR})^2}
-         = \cnum{foarcs} + \cnum{foline} = \SI{\cnum{folen}}{\metre}.
-  \]
-  At \SI{\cnum{mvturn}}{\metre\per\second} on the arcs and
-  \SI{\cnum{mvmow}}{\metre\per\second} on the straight line, it takes
-  \[
-    t = \frac{\cnum{foarcs}}{\cnum{mvturn}} + \frac{\cnum{foline}}{\cnum{mvmow}}
-      = \cnum{foarct} + \cnum{folinet} = \SI{\cnum{fot}}{\second},
-  \]
-  against \SI{\cnum{Tone}}{\second} for the three-point turn to the next
-  pass.
-\end{example}
-
-Figure~\ref{fig:turntimes} shows, for the default mower, the time of the
-fastest turn and the room it needs for jumps of one to ten passes. The fastest
-turns over one and two
-passes have reverse legs; from three passes on they are forward turns, which
-are fastest at three or four passes over; beyond, their time grows by about
-\SI{\cnum{Tslope}}{\second} per pass. The forward turns need more room:
+\paragraph{All the jumps together.} Figure~\ref{fig:turntimes} shows, for the
+default mower, the time of the fastest turn and the room it needs for jumps of
+one to ten passes. The fastest turns over one and two passes have reverse legs;
+from three passes on they are forward turns, which are fastest at three or four
+passes over; beyond, the straight line gets longer, and their time grows by
+about \SI{\cnum{Tslope}}{\second} per pass. The forward turns need more room:
 $a_{\mathrm{turn}} = \SI{\cnum{afwdtwo}}{\metre}$ at three and four passes over
 (a little less beyond), instead of
 \SI{\cnum{aturntwo}}{\metre}.
@@ -562,7 +675,9 @@ $a_{\mathrm{turn}} = \SI{\cnum{afwdtwo}}{\metre}$ at three and four passes over
 \label{sec:passorder}
 
 When the default mower drives the passes in their lateral order, $0, 1, 2,
-\dots$, every turn is a three-point turn. Any other order is allowed: as long as
+\dots$, every turn is a three-point turn, among the slowest of
+Figure~\ref{fig:turntimes}. Can another order replace these turns by forward
+ones? Any order is allowed: as long as
 every pass is driven the other way from the one before, the end of a pass and
 the start of the next are on the same side of the interior. The order is then a
 sequence visiting every pass once, and its cost is the sum of the times of its
@@ -578,35 +693,133 @@ turns.
   \]
 \end{definition}
 
-This cost is a model, exact when three conditions hold: all the swaths stop
-on the same line at each end (Section~\ref{sec:shift}); all the passes are
-$\lambda$ apart, although the gap before the last one is usually smaller
-(Proposition~\ref{prop:passcount}); and each of the fastest turns fits on the
-lawn. The complete plans below show what happens when one of them fails.
+\begin{example}{Four passes by hand, then five}{fourpasses}
+  For the default mower, the times of Figure~\ref{fig:turntimes} are, in
+  seconds:
+  \begin{center}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    jump $j$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+    \midrule
+    $T(j)$ & \cnum{Tone} & \cnum{Ttwo} & \cnum{Tthree} & \cnum{Tfour} &
+      \cnum{Tfive} & \cnum{Tsix} & \cnum{Tseven} & \cnum{Teight} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Take the four passes $0, 1, 2, 3$. Some of their orders:
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    order & jumps & cost (s) \\
+    \midrule
+    $0, 1, 2, 3$ & $1, 1, 1$ & $3 \times \cnum{Tone} = \cnum{ord0123}$ \\
+    $0, 2, 1, 3$ & $2, 1, 2$ & $\cnum{Ttwo} + \cnum{Tone} + \cnum{Ttwo} =
+      \cnum{ord0213}$ \\
+    $0, 3, 1, 2$ & $3, 2, 1$ & $\cnum{Tthree} + \cnum{Ttwo} + \cnum{Tone} =
+      \cnum{ord0312}$ \\
+    $1, 3, 0, 2$ & $2, 3, 2$ & $\cnum{Ttwo} + \cnum{Tthree} + \cnum{Ttwo} =
+      \cnum{ord1302}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  No order does better than the last one. Only the passes $0$ and $3$ are three
+  apart, so an order has at most one turn of $T(3)$; its two other turns cost at
+  least $T(2)$ each, and $T(3) + 2\,T(2) = \SI{\cnum{ord1302}}{\second}$.
 
-To find the best order is a travelling salesman problem without return to the
-start (a shortest path through all the points), on points that lie on a line but
-with an unusual distance: $T$ is not an increasing function of the jump (among
-jumps of up to eight passes it is largest for the next pass; it is smallest
-three or four passes over and grows again beyond, by about
-\SI{\cnum{Tslope}}{\second} per pass, Figure~\ref{fig:turntimes}). It was posed
-for field operations by Bochtis and Vougioukas~\cite{bochtis2008minimising}, who
-report that the optimal sequences reduce the non-working distance by up to half,
-depending on the operation. The code uses a local search, which does not
-guarantee the best order. For the default mower, it finds an optimal order for
-every number of passes up to $14$, checked against an exact computation by
-dynamic programming over the subsets of passes; for $15$ and $16$ passes, its
-order is less than a tenth of a second too long. For more passes, a lower bound
-tells how good the order is: each of the $N - 1$ turns costs at least the time
-of the fastest turn, so
+  With five passes, the gain is much larger: the order $3, 0, 4, 1, 2$, with
+  jumps $3, 4, 3, 1$, costs $\cnum{Tthree} + \cnum{Tfour} + \cnum{Tthree} +
+  \cnum{Tone} = \SI{\cnum{fivebest}}{\second}$, against $4 \times \cnum{Tone} =
+  \SI{\cnum{fivelat}}{\second}$ for the lateral order. Again no order does
+  better. Call a turn slow if its jump is one or two passes. The pass $2$ is at
+  most two passes away from any other, so it has at least one slow turn. If an
+  order has only one, its three other turns join the passes $0, 1, 3, 4$ by
+  jumps of three or four; this leaves only the chain $3, 0, 4, 1$ (or its
+  reverse), whose two ends are next to the pass $2$. If it has two slow turns or
+  more, it costs at least $2\,T(2) + 2\,T(3) = \SI{\cnum{fivedear}}{\second}$.
+\end{example}
+
+The cost $T_{\mathrm{ord}}$ is a model, exact when three conditions hold: all
+the swaths stop on the same line at each end (Section~\ref{sec:shift}); all the
+passes are $\lambda$ apart, although the gap before the last one is usually
+smaller (Proposition~\ref{prop:passcount}); and each of the fastest turns fits
+on the lawn. The end of this section and the complete plans of
+Section~\ref{sec:plan} show what happens when one of them fails.
+
+\paragraph{The best order by a table.} To find the best order is a travelling
+salesman problem without return to the start (a shortest path through all the
+points), on points that lie on a line but with an unusual distance: $T$ is not
+an increasing function of the jump. Among jumps of up to eight passes it is
+largest for the next pass; it is smallest three or four passes over and grows
+again beyond. The problem was posed for field operations by Bochtis and
+Vougioukas~\cite{bochtis2008minimising}, who report that the optimal sequences
+reduce the non-working distance by up to half, depending on the operation.
+
+Trying all the orders is soon impossible: $9! = \num{362880}$, but $14! \approx
+8.7 \times 10^{10}$. \emph{Dynamic programming} avoids most of the work. For a
+set $S$ of passes and a pass $i$ of $S$, let $T^*(S, i)$ be the least cost of an
+order that drives exactly the passes of $S$ and ends with $i$. For one pass
+there is no turn: $T^*(\{i\}, i) = 0$. For a larger set, the last turn comes
+from some other pass $k$ of $S$; what is driven before this turn is an order of
+$S \setminus \{i\}$ that ends with $k$, and it should be the cheapest one. So
 \[
-  T_{\mathrm{ord}} \ge (N - 1)\,\min_{1 \le j \le N - 1} T(j) .
+  T^*(S, i) = \min_{k \in S,\; k \ne i} \Bigl[ T^*\bigl(S \setminus \{i\},
+  k\bigr) + T\bigl(|i - k|\bigr) \Bigr] ,
 \]
-From $13$ to $40$ passes, the order found is within $0.3\%$ of this bound. The
-code starts from the lateral
-order and from interleaved blocks ($i, i + k, i + 1, i + k + 1, \dots$ for $k =
-2, \dots, 7$), and improves each of them while one of two moves lowers the
-cost:
+and the best order of all the passes costs the least of the numbers
+$T^*(\{0, \dots, N - 1\}, i)$. (Proposition~\ref{prop:heldkarp} proves the same
+recursion for the cells of a lawn, step by step.) The table is filled from the
+small sets to the large ones.
+
+\begin{example}[unbreakable]{The table for four passes}{passtable}
+  With $T(1) = \cnum{Tone}$, $T(2) = \cnum{Ttwo}$ and $T(3) = \cnum{Tthree}$,
+  the values $T^*(S, i)$ are, in seconds:
+  \begin{center}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    $S$ & $i = 0$ & $i = 1$ & $i = 2$ & $i = 3$ \\
+    \midrule
+    $\{0, 1\}$ & \cnum{dp01e0} & \cnum{dp01e1} & & \\
+    $\{0, 2\}$ & \cnum{dp02e0} & & \cnum{dp02e2} & \\
+    $\{0, 3\}$ & \cnum{dp03e0} & & & \cnum{dp03e3} \\
+    $\{1, 2\}$ & & \cnum{dp12e1} & \cnum{dp12e2} & \\
+    $\{1, 3\}$ & & \cnum{dp13e1} & & \cnum{dp13e3} \\
+    $\{2, 3\}$ & & & \cnum{dp23e2} & \cnum{dp23e3} \\
+    \midrule
+    $\{0, 1, 2\}$ & \cnum{dp012e0} & \cnum{dp012e1} & \cnum{dp012e2} & \\
+    $\{0, 1, 3\}$ & \cnum{dp013e0} & \cnum{dp013e1} & & \cnum{dp013e3} \\
+    $\{0, 2, 3\}$ & \cnum{dp023e0} & & \cnum{dp023e2} & \cnum{dp023e3} \\
+    $\{1, 2, 3\}$ & & \cnum{dp123e1} & \cnum{dp123e2} & \cnum{dp123e3} \\
+    \midrule
+    $\{0, 1, 2, 3\}$ & \cnum{dp0123e0} & \cnum{dp0123e1} & \cnum{dp0123e2} &
+      \cnum{dp0123e3} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  For two passes, there is one turn. Then, for example,
+  \begin{align*}
+    T^*(\{0, 1, 3\}, 0) &= \min\bigl[ T^*(\{1, 3\}, 1) + T(1),\; T^*(\{1, 3\},
+      3) + T(3) \bigr] \\
+      &= \min[ \cnum{dp13e1} + \cnum{Tone},\; \cnum{dp13e3} + \cnum{Tthree} ]
+      = \cnum{dp013e0} , \\
+    T^*(\{0, 1, 2, 3\}, 2) &= \min[ \cnum{dp013e0} + \cnum{Ttwo},\;
+      \cnum{dp013e1} + \cnum{Tone},\; \cnum{dp013e3} + \cnum{Tone} ]
+      = \cnum{dp0123e2} .
+  \end{align*}
+  The least number of the last line is \SI{\cnum{dp0123e2}}{\second}, as in
+  Example~\ref{ex:fourpasses}. To find the order itself, go back through the
+  minima: the pass $2$ is last; the minimum was reached with $0$ before it, then
+  with $3$ before $0$, and then only $1$ is left. The order is $1, 3, 0, 2$.
+\end{example}
+
+The table has $N\,2^{N-1}$ entries ($2^{N-1}$ sets contain a given pass $i$):
+$32$ for $N = 4$ (with the four zeros of the single passes), $\num{114688}$ for
+$N = 14$, but $2.2 \times 10^{13}$ for $N = 40$, too many again.
+
+\paragraph{The local search of the code.} The code improves an order step by
+step, which works for any number of passes but does not guarantee the best
+order. It starts from the lateral order and from interleaved blocks ($i, i + k,
+i + 1, i + k + 1, \dots$ for $k = 2, \dots, 7$), and improves each of them while
+one of two moves lowers the cost:
 
 \begin{description}
   \item[Reversal (2-opt).]
@@ -649,12 +862,38 @@ cost:
   \label{fig:moves}
 \end{figure}
 
+On four passes, the search from the lateral order makes five changes (costs in
+seconds):
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+  \toprule
+  order & change & cost \\
+  \midrule
+  $0, 1, 2, 3$ & & \cnum{ord0123} \\
+  $1, 0, 2, 3$ & the stretch $0, 1$ is reversed & \cnum{ord1023} \\
+  $2, 0, 1, 3$ & the stretch $1, 0, 2$ is reversed & \cnum{ord2013} \\
+  $2, 1, 0, 3$ & the stretch $0, 1$ is reversed & \cnum{ord2103} \\
+  $2, 1, 3, 0$ & the stretch $0, 3$ is reversed & \cnum{ord2130} \\
+  $1, 3, 0, 2$ & the pass $2$ is moved to the end & \cnum{ord1302} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+No further move lowers the cost, and here the last order is the best one.
+
+How good is the order in general? For the default mower, the search finds an
+optimal order for every number of passes up to $14$, checked against the table
+of dynamic programming; for $15$ and $16$ passes, its order is less than a tenth
+of a second too long. For more passes, a lower bound tells how good the order
+is: each of the $N - 1$ turns costs at least the time of the fastest turn, so
+\[
+  T_{\mathrm{ord}} \ge (N - 1)\,\min_{1 \le j \le N - 1} T(j) .
+\]
+From $13$ to $40$ passes, the order found is within $0.3\%$ of this bound.
+
 \begin{example}{Nine passes}{ninepasses}
-  Take nine passes of the default mower, $\lambda$ apart. With $T(1) =
-  \cnum{Tone}$, $T(2) = \cnum{Ttwo}$, $T(3) = \cnum{Tthree}$, $T(4) =
-  \cnum{Tfour}$, $T(5) = \SI{\cnum{Tfive}}{\second}$, the lateral order of nine
-  passes costs $8 \times \cnum{Tone} = \SI{\cnum{ninelateral}}{\second}$. The
-  local search finds the order
+  Take nine passes of the default mower, $\lambda$ apart, with the times $T(j)$
+  of Example~\ref{ex:fourpasses}. The lateral order costs $8 \times \cnum{Tone}
+  = \SI{\cnum{ninelateral}}{\second}$. The local search finds the order
   \[
     \cnum{nineorder},
   \]
@@ -721,8 +960,29 @@ better. With free ends one does: $2, 5, 8, 10, 7, 4, 1, 3, 6, 9$, with
 \SI{173.4}{\metre}. The best order depends on where the machine must enter and
 leave the field.
 
-The gain has a price: the headland must leave room for the forward turns,
-which reach further, $a_{\mathrm{turn}}$ being larger in
+\paragraph{The last gap.} The cost counts every gap as $\lambda$, also the
+last one, which is usually smaller. This can hide a slow turn. After three
+headland rings, the rectangle has seven passes, the last one only
+\SI{\cnum{lastgap}}{\metre} from its neighbour instead of
+\SI{\cnum{lambda}}{\metre}. The code drives them in the order
+$\cnum{sevenorder}$, whose cost is $4\,T(3) + 2\,T(4) =
+\SI{\cnum{sevenmodel}}{\second}$. But the turn from the pass $6$ to the pass $3$
+crosses the last gap: its jump is $2 \times \cnum{lambda} + \cnum{lastgap} =
+\SI{\cnum{shortjump}}{\metre}$, too short for a forward turn without a loop, and
+on the lawn this turn takes \SI{\cnum{shortjumpplan}}{\second} instead of
+\SI{\cnum{Tthree}}{\second} (Section~\ref{sec:plan} says why). The order
+$\cnum{sevenbest}$ costs a little more in the model, $3\,T(3) + 3\,T(4) =
+\SI{\cnum{sevenbestmodel}}{\second}$, but it goes to the pass $6$ only once,
+from the pass $2$, over $3 \times \cnum{lambda} + \cnum{lastgap} =
+\SI{\cnum{sevenlastjump}}{\metre}$, which is far enough. With the real gaps, all
+its turns together take \SI{\cnum{sevenbestcost}}{\second}, the least of all
+$7!$ orders, against \SI{\cnum{realplanturns}}{\second} for the order of the
+code; and the whole plan would take \SI{\cnum{sevenbesttime}}{\minute} instead
+of \SI{\cnum{patrectangleskiptime}}{\minute}, with \cnum{sevenbestchanges}
+changes of direction instead of \cnum{patrectangleskipchanges}.
+
+\paragraph{The price of the forward turns.} They reach further, so the headland
+must leave more room for them: $a_{\mathrm{turn}}$ is larger in
 Proposition~\ref{prop:headlandcount}.
 
 \begin{example}{Headland passes for the forward turns}{jumpheadland}
@@ -733,29 +993,107 @@ Proposition~\ref{prop:headlandcount}.
       \cnum{cone} - \cnum{mwhalf}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil
       \cnum{hpqthree} \rceil = \cnum{hpnthree}
   \]
-  headland passes instead of two.
+  headland passes instead of two. After three rings the interior begins at
+  $\zeta_3 + w/2 - o = \cnum{cone} + 2 \times \cnum{lambda} + \cnum{mwhalf} -
+  \cnum{om} = \SI{\cnum{condthree}}{\metre}$ from the boundary. So the room for
+  a turn (Section~\ref{sec:shift}) is $\cnum{condthree} + \cnum{dr} - \cnum{mgm}
+  = \SI{\cnum{roomthree}}{\metre}$, enough for \SI{\cnum{afwd}}{\metre}. After
+  two rings it is only \SI{\cnum{roomtwo}}{\metre}.
 \end{example}
 
-The third ring cuts a band that the passes
-would otherwise have cut, so the total length mowed hardly changes, but the
-ring has corners, and it leaves fewer and shorter passes.
-Whether the order with jumps pays off depends on the lawn: the planner
-computes both (the patterns \code{adjacent} and \code{skip}) and the
-results below compare them.
+The third ring cuts a band that the passes would otherwise have cut, so the
+total length mowed hardly changes, but the ring has corners, and it leaves fewer
+and shorter passes. Whether the order with jumps pays off depends on the lawn:
+the planner computes both (the patterns \code{adjacent} for the lateral order
+and \code{skip} for the order with jumps), and Section~\ref{sec:plan} compares
+them.
 
 \section{The direction of the passes}
 \label{sec:direction}
 
-The time to mow the interior is roughly the length of the passes at mowing
-speed plus one turn between consecutive passes. The passes are $\lambda$
-apart, and each one is about as long as the interior is along its line, so
-the interior is roughly cut into strips of width $\lambda$ centred on them:
-the total length of the passes is close to the area of the interior divided
-by $\lambda$, whatever the direction, if $\lambda$ is small compared with the
-interior,
-while the number of turns follows the width $W(\theta)$ through
-Proposition~\ref{prop:passcount}. The direction that makes the interior
-narrowest is therefore a good choice.
+The passes can run in any direction $\theta$. The time to mow the interior is
+roughly the length of the passes at mowing speed plus one turn between
+consecutive passes. We compare three directions on a rectangle.
+
+\begin{example}[unbreakable]{A rectangle in three directions}{threedirections}
+  After two headland rings, the interior of the rectangle is $a \times b$ with
+  $a = \SI{\cnum{riL}}{\metre}$ and $b = \SI{\cnum{riW}}{\metre}$
+  (Example~\ref{ex:rectinterior}). Put its corners at $(0, 0)$, $(a, 0)$, $(a,
+  b)$ and $(0, b)$. For $0 \le \theta \le 90°$ and $\bn = (-\sin\theta,
+  \cos\theta)$, the values of $X \cdot \bn$ at the corners are $0$,
+  $-a\sin\theta$, $-a\sin\theta + b\cos\theta$ and $b\cos\theta$. The largest is
+  $b\cos\theta$ and the smallest $-a\sin\theta$; hence
+  \[
+    W(\theta) = a\sin\theta + b\cos\theta .
+  \]
+  Proposition~\ref{prop:passcount} then gives the number $N$ of passes. With the
+  three-point turn, the $N - 1$ turns take $(N - 1)\,T(1)$:
+  \begin{center}
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    $\theta$ & $W(\theta)$ (m) & $N$ & length of the passes (m) & time (min) \\
+    \midrule
+    $0°$ & \cnum{dirzeroW} & \cnum{dirzeroN} & \cnum{dirzerolen} &
+      \cnum{dirzerotime} \\
+    $45°$ & \cnum{dirdiagW} & \cnum{dirdiagN} & \cnum{dirdiaglen} &
+      \cnum{dirdiagtime} \\
+    $90°$ & \cnum{dirrightW} & \cnum{dirrightN} & \cnum{dirrightlen} &
+      \cnum{dirrighttime} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  The lengths differ little, the numbers of turns very much. For $\theta = 0$,
+  for example, the time is $\cnum{dirzerolen}/\cnum{mvmow} + 8 \times
+  \cnum{Tone} = \SI{\cnum{dirzerosec}}{\second}$.
+\end{example}
+
+This is general. The passes are $\lambda$ apart, and each one is about as long
+as the interior is along its line, so the interior is roughly cut into strips of
+width $\lambda$ centred on them: the total length of the passes is close to the
+area of the interior divided by $\lambda$, whatever the direction, if $\lambda$
+is small compared with the interior. The number of turns follows the width
+$W(\theta)$ through Proposition~\ref{prop:passcount}. The direction that makes
+the interior narrowest is therefore a good choice.
+
+How do we find it without trying every angle? Figure~\ref{fig:rectwidth} shows
+the width of the rectangle. From $0°$ to $90°$ the same two corners $(0, b)$ and
+$(a, 0)$ give the extreme values, and $W(\theta)$ is an arc of a cosine, which
+rises and then falls: its smallest value is at one end of the interval. At the
+ends, two corners give the same extreme value, so a whole side of the rectangle
+lies on a line in the direction of the passes. The next theorem says that this
+holds for every lawn: to find the smallest width, it is enough to try the
+directions of finitely many edges.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.56\textwidth}
+  \begin{tikzpicture}[x=0.0395cm, y=0.15cm, >=Stealth, font=\small]
+    \draw[black!15] (0,0) grid[xstep=45, ystep=5] (180,20);
+    \draw[->] (0,0) -- (190,0) node[right] {$\theta$};
+    \draw[->] (0,0) -- (0,21.5) node[above] {$W(\theta)$ (m)};
+    \foreach \x in {0,45,90,135,180} \node[below] at (\x,0) {$\x°$};
+    \foreach \y in {5,10,15} \node[left] at (0,\y) {$\y$};
+    \draw[very thick, blue!70!black] plot[domain=0:90, samples=60]
+      (\x,{\cnum{riL}*sin(\x)+\cnum{riW}*cos(\x)});
+    \draw[very thick, blue!70!black] plot[domain=90:180, samples=60]
+      (\x,{\cnum{riL}*sin(\x)-\cnum{riW}*cos(\x)});
+    \fill[red!70!black] (0,\cnum{riW}) circle[radius=1.8pt]
+      (180,\cnum{riW}) circle[radius=1.8pt]
+      (90,\cnum{riL}) circle[radius=1.8pt];
+    \node[red!70!black, below right=0pt] at (0,\cnum{riW}) {$b$};
+    \node[red!70!black, below left=0pt] at (180,\cnum{riW}) {$b$};
+    \node[red!70!black, below] at (90,\cnum{riL}) {$a$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\textwidth}
+  \caption{The width of the interior of the rectangle, $a =
+    \SI{\cnum{riL}}{\metre}$ by $b = \SI{\cnum{riW}}{\metre}$, across the
+    direction $\theta$. Between two directions of the sides (red dots) the curve
+    is an arc of a cosine. The largest width is the diagonal,
+    \SI{\cnum{diagri}}{\metre}; the smallest is $b$, for passes along the long
+    side.}
+  \label{fig:rectwidth}
+  \end{minipage}
+\end{figure}
 
 \begin{theorem}[unbreakable]{Minimum width}{minwidth}
   Let $P_0$ be a simple polygon (Definition~\ref{def:polygon}) and $\mathcal
@@ -933,13 +1271,14 @@ depends on (Proposition~\ref{prop:passcount}). A notch or a hole does not make
 it smaller, although a line across them meets the region in several pieces. This
 is why the theorem needs the edges of the hull, and not those of the polygon:
 for a triangle whose three sides are dented inwards, the smallest width is
-across the longest side of the triangle, which is no longer an edge of the
-polygon. Several edges can give the same smallest width, as for a square. The
-interior that the planner uses, when it is in one piece, is a region $\mathcal
-R$ of the theorem together with its edges. These edges lie in $\mathcal H$, so
-the extreme values of $X \cdot \bn$ are the same with them, and the theorem
-applies.
+reached along the longest side of the triangle, although this side is no longer
+an edge of the polygon. Several edges can give the same smallest width, as for a
+square. The interior that the planner uses, when it is in one piece, is a region
+$\mathcal R$ of the theorem together with its edges. These edges lie in
+$\mathcal H$, so the extreme values of $X \cdot \bn$ are the same with them, and
+the theorem applies.
 
+\paragraph{What the planner does.}
 Houle and Toussaint~\cite{houle1988computing} use this property to compute
 the width of a set of points; for a convex polygon, the computation takes
 time linear in its number of vertices.
@@ -974,25 +1313,30 @@ and the L-shape: the passes run along the long side, in both cases at $\theta =
 
 On a straight stretch of the boundary perpendicular to the passes, the headland
 leaves the room $a_{\mathrm{turn}}$ of the turns for which its passes were
-counted. A turn that reaches further, such as the loop over a shorter jump
-(Section~\ref{sec:plan}), may not fit. On an oblique stretch of the boundary,
-the swaths do not stop on the same line: the next pass starts nearer to the
-boundary, or farther from it, than in Section~\ref{sec:shift}. Near the corners
-of the interior the boundary may be closer than expected. For each turn, the
-planner tries the Reeds--Shepp and the Dubins words from the end of the pass to
-the start of the next, fastest first, and keeps the first one that the
-collision checker of Chapter~\ref{ch:headlands} accepts. The time of each word
-is its time as a connection between two passes driven forward
-(Definition~\ref{def:conntime}): a word that starts or ends in reverse is
-charged the stop at that end. If none fits, it stops the previous pass a
-distance $g_p$ early and starts the next one a distance $g_n$ late
-(Figure~\ref{fig:shorten}), for the pairs $(g_p, g_n)$ on a grid of
-\SI{0.25}{\metre} up to \SI{3}{\metre}, in increasing order of $g_p + g_n$. The
-blades stay engaged on the forward legs of the turn, as in every turn between
-two passes, so these legs can cut a part of what the shortened passes leave. If
-still nothing fits, it searches a path around the obstacle (Hybrid A*,
-Section~\ref{sec:hybrid}). If this search fails too, the pass is left out, and
-the planner reports a failure.
+counted. Three things can go wrong. A turn that reaches further, such as the
+loop over a shorter jump (Section~\ref{sec:plan}), may not fit. On an oblique
+stretch of the boundary, the swaths do not stop on the same line: the next pass
+starts nearer to the boundary, or farther from it, than in
+Section~\ref{sec:shift}. Near the corners of the interior the boundary may be
+closer than expected. So the planner tests every turn with the collision checker
+of Chapter~\ref{ch:headlands}, and has three things to try:
+\begin{enumerate}
+  \item \emph{Another word.} It tries the Reeds--Shepp and the Dubins words from
+    the end of the pass to the start of the next, fastest first, and keeps the
+    first one that fits. The time of each word is its time as a connection
+    between two passes driven forward (Definition~\ref{def:conntime}): a word
+    that starts or ends in reverse is charged the stop at that end.
+  \item \emph{Shorter passes.} If no word fits, it stops the previous pass a
+    distance $g_p$ early and starts the next one a distance $g_n$ late
+    (Figure~\ref{fig:shorten}), and tries the words again. The pairs $(g_p,
+    g_n)$ are on a grid of \SI{0.25}{\metre} up to \SI{3}{\metre}, taken in
+    increasing order of $g_p + g_n$. The blades stay engaged on the forward legs
+    of the turn, as in every turn between two passes, so these legs can cut a
+    part of what the shortened passes leave.
+  \item \emph{A search.} If still nothing fits, it searches a path around the
+    obstacle (Hybrid A*, Section~\ref{sec:hybrid}). If this search fails too,
+    the pass is left out, and the planner reports a failure.
+\end{enumerate}
 
 \begin{figure}[H]
   \centering
@@ -1021,17 +1365,29 @@ the planner reports a failure.
   \label{fig:shorten}
 \end{figure}
 
-The first pass is reached from the end of the headland with the blades off.
-The order may be driven forwards or backwards, and the first pass in
-either direction; of these four starts the planner keeps the one with the
-fastest connection.
+For example, let a lawn have the corners $(0, 0)$, $(22, 0)$, $(8, 12)$ and $(0,
+12)$, in metres: its right side is oblique. With two rings and the lateral
+order, the default mower drives \cnum{oblpasses} passes along the $\ax{x}$ axis.
+The first seven turns fit, in \cnum{oblmin} to \SI{\cnum{oblmax}}{\second} each.
+The \cnum{oblturn}, to the last pass, is at the oblique side, just below the
+upper corner, and no word fits. The pairs $(g_p, g_n)$ are then tried in the
+order $(0, 0)$, $(0, 0.25)$, $(0.25, 0)$, $(0, 0.5)$, $(0.25, 0.25)$, $(0.5,
+0)$, $(0, 0.75)$. The \cnum{obltry} succeeds: the last pass starts
+\SI{\cnum{oblgn}}{\metre} late, after a turn of \SI{\cnum{obltime}}{\second}
+that begins and ends in reverse.
+
+\paragraph{The first pass.} The first pass is reached from the end of the
+headland with the blades off. The order may be driven forwards or backwards, and
+the first pass in either direction; of these four starts the planner keeps the
+one with the fastest connection.
 
 \section{A complete plan}
 \label{sec:plan}
 
 Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
-shows it on the rectangle with both orders and on the L-shape with the
-lateral order; the table below gives the four combinations.
+shows it on the rectangle with both orders and on the L-shape with the lateral
+order; the table below gives the four combinations (\emph{adjacent}: the lateral
+order, \emph{skip}: the order with jumps).
 
 \begin{center}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -1057,46 +1413,15 @@ lateral order; the table below gives the four combinations.
 \end{tabular}
 \end{center}
 
-On the rectangle the order with jumps saves \cnum{patsaving}\% of the
+\paragraph{The rectangle.} The order with jumps saves \cnum{patsaving}\% of the
 time (\SI{\cnum{patrectangleskiptime}}{\minute} against
 \SI{\cnum{patrectangleadjacenttime}}{\minute}), with
 \cnum{patrectangleskipchanges} changes of direction instead of
-\cnum{patrectangleadjacentchanges}. One of its turns is not the forward turn
-that the cost $T(3)$ counts. It joins the last pass to the pass three before it;
-the gap before the last pass is only \SI{\cnum{lastgap}}{\metre}, so the jump is
-$2 \times \cnum{lambda} + \cnum{lastgap} = \SI{\cnum{shortjump}}{\metre}$
-instead of \SI{\cnum{jumpthree}}{\metre}, below the limit of
-\SI{\cnum{rslfrom}}{\metre} given by Proposition~\ref{prop:forwardright}. The
-fastest turn over this jump is a loop of \SI{\cnum{shortjumptime}}{\second},
-but it does not fit: it reaches \SI{\cnum{shortjumpahead}}{\metre} beyond the
-rear axle at the end of the pass. After three rings the interior begins
-\SI{\cnum{condthree}}{\metre} from the boundary, and the rear axle stops $d + r
-= \SI{\cnum{dr}}{\metre}$ inside it (Section~\ref{sec:swaths}); so, with the
-margin $m = \SI{\cnum{mgm}}{\metre}$, the turn has only
-$\cnum{condthree} + \cnum{dr} - \cnum{mgm} =
-\SI{\cnum{roomthree}}{\metre}$. This is enough for the forward turns over three
-and four passes, which reach \SI{\cnum{afwdtwo}}{\metre} and for which the
-rings were counted. The planner takes the fastest
-word that fits, a three-point turn with a reverse leg, of
-\SI{\cnum{shortjumpplan}}{\second} instead of
-$T(3) = \SI{\cnum{Tthree}}{\second}$. (With both passes shortened by
-\SI{\cnum{loopshort}}{\centi\metre} the loop would fit, but the planner
-shortens passes only when no word fits.) On the L-shape
-the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
-the same line, but
-here the passes of the two arms end in different places, and the jumps send the
-mower from one arm to the other. The uncut \cnum{patuncutmin} to
-\SI{\cnum{patuncutmax}}{\percent} is the strip
-along the boundary and the corners of the lawn left by the headland
-(Chapter~\ref{ch:headlands}), plus
-small gaps where the rings meet the passes. On the rectangle with the lateral
-order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
-\cnum{rectW})}}{\metre} of border is \SI{\cnum{conestrip}}{\metre} wide, about
-\SI{\fpeval{round(2 * (\cnum{rectL} + \cnum{rectW}) * \cnum{conestrip},
-1)}}{\metre\squared}, half of the
-\SI{\fpeval{round((1 - \cnum{patrectangleadjacentcut} / 100) * \cnum{rectA},
-1)}}{\metre\squared} missed; nearly all the rest is at the four corners, about
-\SI{2}{\metre\squared} each, and the passes leave nothing between them.
+\cnum{patrectangleadjacentchanges}.
+
+\paragraph{The L-shape.} Here the order with jumps is slower. The cost $T(j)$
+assumes that every pass ends on the same line, but the passes of the two arms
+end in different places, and the jumps send the mower from one arm to the other.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.6\textwidth}
@@ -1117,6 +1442,57 @@ order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
   \label{fig:patterns}
   \end{minipage}
 \end{figure}
+
+\paragraph{The turn over the last gap.} On the rectangle, one turn of the order
+with jumps is not the forward turn that the cost $T(3)$ counts: the turn from
+the pass $6$ to the pass $3$, which crosses the last gap
+(Section~\ref{sec:passorder}). Its jump is \SI{\cnum{shortjump}}{\metre} instead
+of \SI{\cnum{jumpthree}}{\metre}, below the limit of \SI{\cnum{rslfrom}}{\metre}
+given by Proposition~\ref{prop:forwardright}. Figure~\ref{fig:shortjump} shows
+two turns that the planner tries.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/short_jump}
+  \caption{The turn over the jump of \SI{\cnum{shortjump}}{\metre} after three
+    rings (axes in metres, origin at the rear axle at the end of the pass; the
+    mower is drawn where its outline reaches farthest). Grey: outside the lawn;
+    red dashed line: the margin of \SI{\cnum{mgcm}}{\centi\metre}, where the
+    room ends. Left: the loop, forward only. Middle: zoom on the small rectangle
+    of the left panel: the front corner of the mower (blue dot) goes
+    \SI{\cnum{shortjumplack}}{\centi\metre} beyond the red line. Right: the
+    three-point turn, which stays far inside (blue: forward, red: reverse,
+    black triangles: changes of direction).}
+  \label{fig:shortjump}
+\end{figure}
+
+\begin{itemize}
+  \item The fastest turn over this jump is a loop of
+    \SI{\cnum{shortjumptime}}{\second}, but it does not fit. It reaches
+    \SI{\cnum{shortjumpahead}}{\metre} beyond the rear axle at the end of the
+    pass, and the room after three rings is \SI{\cnum{roomthree}}{\metre}
+    (Example~\ref{ex:jumpheadland}): \SI{\cnum{shortjumplack}}{\centi\metre} are
+    missing. The rings were counted for the forward turns over three and four
+    passes, which reach only \SI{\cnum{afwdtwo}}{\metre}.
+  \item The planner takes the fastest word that fits, a three-point turn of
+    \SI{\cnum{shortjumpplan}}{\second} instead of $T(3) =
+    \SI{\cnum{Tthree}}{\second}$. It reaches only
+    \SI{\cnum{shortjumprsahead}}{\metre}.
+  \item With both passes shortened by \SI{\cnum{loopshort}}{\centi\metre} the
+    loop would fit, but the planner shortens passes only when no word fits.
+\end{itemize}
+
+\paragraph{What is left uncut.} The uncut \cnum{patuncutmin} to
+\SI{\cnum{patuncutmax}}{\percent} is the strip along the boundary and the
+corners of the lawn left by the headland (Chapter~\ref{ch:headlands}), plus
+small gaps where the rings meet the passes. On the rectangle with the lateral
+order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
+\cnum{rectW})}}{\metre} of border is \SI{\cnum{conestrip}}{\metre} wide, about
+\SI{\fpeval{round(2 * (\cnum{rectL} + \cnum{rectW}) * \cnum{conestrip},
+1)}}{\metre\squared}, half of the
+\SI{\fpeval{round((1 - \cnum{patrectangleadjacentcut} / 100) * \cnum{rectA},
+1)}}{\metre\squared} missed; nearly all the rest is at the four corners, about
+\SI{2}{\metre\squared} each, and the passes leave nothing between them.
 
 \begin{inwords}[unbreakable]
   Between two parallel passes there is a turn, so the passes run in the

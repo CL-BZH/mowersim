@@ -706,8 +706,10 @@ def swaths(M, put):
     from mowersim import Pose, example_lawns
     from mowersim.paths import candidates, path_time
     from mowersim.planning.common import deck_front, lateral_half_width
-    from mowersim.planning.swaths import (improve_order, min_forward_jump, order_cost,
-                                          pass_order, turn_ahead, turn_time)
+    from mowersim.planning.swaths import swaths as swath_lines
+    from mowersim.planning.swaths import (estimate_time, min_forward_jump, order_cost,
+                                          pass_order, turn_ahead, turn_time, width)
+    from shapely.geometry import Polygon
     w, s, d, o = M.cutting_width, M.cutting_width - OVERLAP, M.deck_offset, OVERLAP
     R = M.min_radius
     c1 = rnd(lateral_half_width(M) + MARGIN + SLACK, 3)
@@ -729,6 +731,30 @@ def swaths(M, put):
     q = rnd((W - w + 2 * o) / rnd(s, 2), 3)
     put("riq", q, "{:.3f}")
     put("riN", 1 + math.ceil(q), "{:d}")
+    D2 = rnd(W - w + 2 * o, 2)
+    put("riD", D2)                                 # from the first pass to the last
+    put("riNgless", math.ceil(q) - 1, "{:d}")       # gaps equal to the spacing
+    # the first pass seen from the boundary, and the room for a turn after two rings
+    put("firstpos", off + w / 2 - o, "{:.3f}")
+    put("firstfrom", off - o)
+    put("firstto", off + w - o)
+    put("axletwo", off + d + M.blade_radius)
+    put("roomtwo", off + d + M.blade_radius - MARGIN)
+    # the interior of the rectangle mowed in three directions (Section sec:direction)
+    box = Polygon([(0, 0), (L, 0), (L, W), (0, W)])
+    for name, a in (("zero", 0.0), ("diag", 45.0), ("right", 90.0)):
+        sw = swath_lines(box, math.radians(a), M, o)
+        wd = L * abs(math.sin(math.radians(a))) + W * abs(math.cos(math.radians(a)))
+        assert abs(wd - width(box, math.radians(a))) < 1e-9
+        length = sum(float(np.linalg.norm(x.b - x.a)) for x in sw)
+        put(f"dir{name}W", wd)
+        put(f"dir{name}N", len(sw), "{:d}")
+        put(f"dir{name}len", length, "{:.1f}")
+        if a == 0:      # as the text computes it, from the rounded values
+            t0 = rnd(length, 1) / M.v_mow + (len(sw) - 1) * rnd(turn_time(M, s), 2)
+            put("dirzerosec", t0, "{:.0f}")
+        put(f"dir{name}time", estimate_time(box, math.radians(a), M, o, turn_time(M, s)) / 60)
+    put("diagri", math.hypot(L, W))
     # the condition with the overlap, with two and three rings
     df = deck_front(M)
     a1 = turn_ahead(M, s)
@@ -738,14 +764,13 @@ def swaths(M, put):
     put("condtwoneed", rnd(a1, 3) + MARGIN - df, "{:.3f}")
     put("condthree", c1 + 2 * s + w / 2 - o)
     put("roomthree", c1 + 2 * s + w / 2 - o - MARGIN + df)    # what three rings leave
-    put("condthreeneed", rnd(a3, 3) + MARGIN - df, "{:.3f}")
     # the shift between the ends of two passes
     put("dminusr", d - M.blade_radius)
     put("twod", 2 * d)
     put("twodone", 2 * d, "{:.1f}")
     T = {k: turn_time(M, k * s) for k in range(1, 11)}
-    for k in range(1, 6):
-        put(f"T{['', 'one', 'two', 'three', 'four', 'five'][k]}", T[k])
+    for k in range(1, 9):
+        put("T" + "one two three four five six seven eight".split()[k - 1], T[k])
     put("Tonefwd", turn_time(M, s, reverse=False))
     # the nearest pass that a forward turn R+S+L+ reaches (Proposition 7.5)
     put("rslfrom", 2 * math.sqrt(R * R - d * d))
@@ -771,7 +796,10 @@ def swaths(M, put):
     assert (joined.letters, [t > 0 for t in joined.lengths]) == ("LRL", [True, False, True])
     put("shortjumpalone", path_time(alone.segments(R), *speeds))
     put("shortjumpstop", path_time(alone.segments(R), *speeds, False, False))
-    put("shortjumpahead", turn_ahead(M, 2 * s + last))
+    reach = turn_ahead(M, 2 * s + last)
+    put("shortjumpahead", reach, "{:.3f}")
+    room = c1 + 2 * s + w / 2 - o - MARGIN + df
+    put("shortjumplack", 100 * (reach - room), "{:.1f}")    # cm
     # the length of the shortest forward path: at the limit (two arcs), over that jump
     # and into the next pass; below the limit it is always the loop R+L+R+
 
@@ -796,14 +824,37 @@ def swaths(M, put):
     put("jumptwo", 2 * s)
     put("jumpthree", 3 * s)
     put("Tslope", (T[10] - T[5]) / 5, "{:.1f}")
-    # three passes over: the short right turn of R+S+L+
+    # three passes over: R+S+L+ by hand (Example ex:threeover), and two passes over
     wd = candidates(Pose(0, 0, 0), Pose(2 * d, 3 * s, math.pi), R, reverse=False)[0]
-    put("threeright", abs(wd.segments(R)[0].length))
+    R4, D = rnd(R, 4), rnd(3 * s, 2)
+    lS = rnd(math.sqrt((2 * d) ** 2 + D * D - 4 * R4 * R4), 3)
+    a1deg, a2deg = rnd(deg(math.atan2(2 * R4, lS)), 1), rnd(deg(math.atan2(D, 2 * d)), 1)
+    al = math.atan2(2 * R4, lS) - math.atan2(D, 2 * d)
+    assert abs(a1deg - a2deg - deg(al)) < 0.05
+    put("tocentres", math.hypot(2 * d, D), "{:.3f}")
+    put("twocentres", math.hypot(2 * d, 2 * s), "{:.3f}")
+    put("toline", lS, "{:.3f}")
+    put("toaone", a1deg, "{:.1f}")
+    put("toatwo", a2deg, "{:.1f}")
+    put("toalpha", a1deg - a2deg, "{:.1f}")
+    ra, la = rnd(al * R4, 3), rnd((math.pi + al) * R4, 3)
+    put("toright", ra, "{:.3f}")
+    put("toleft", la, "{:.3f}")
+    tarc, tline = rnd((ra + la) / M.v_turn, 3), rnd(lS / M.v_mow, 3)
+    put("toarct", tarc, "{:.3f}")
+    put("tolinet", tline, "{:.3f}")
+    put("totime", tarc + tline)
+    assert abs(tarc + tline - T[3]) < 0.005 and abs(ra - abs(wd.segments(R)[0].length)) < 0.001
+    put("tothetaS", deg(math.atan2(D - 2 * R4, 2 * d)), "{:.1f}")
+    put("tothetaabs", -deg(math.atan2(D - 2 * R4, 2 * d)), "{:.1f}")
+    put("tody", D - rnd(2 * R, 2))
+    put("toloopdeg", 360 + rnd(deg(math.atan2(D - 2 * R4, 2 * d)), 1), "{:.1f}")
     # Example 7.6: four passes over, L+S+L+
     R3, D = rnd(R, 3), rnd(4 * s, 2)
     arcs = rnd(math.pi * R3, 3)
     line = rnd(math.hypot(2 * d, D - 2 * R3), 3)
     put("fotwoR", 2 * R3, "{:.3f}")
+    put("fody", D - 2 * R3, "{:.3f}")
     put("foarcs", arcs, "{:.3f}")
     put("foline", line, "{:.3f}")
     put("folen", arcs + line, "{:.3f}")
@@ -818,7 +869,8 @@ def swaths(M, put):
     for key, c in (("Tone", (0.0, R)), ("Ttwo", (2 * d, D - R))):
         put(f"fo{key}x", c[0] + R * math.sin(beta), "{:.3f}")
         put(f"fo{key}y", c[1] - R * math.cos(beta), "{:.3f}")
-    # Example 7.8: nine passes
+    small_orders(M, put, {k: rnd(T[k], 2) for k in T}, T)
+    # Example ex:ninepasses: nine passes
     order = pass_order(9, "skip", M, s)
     put("nineorder", ", ".join(str(i) for i in order))
     jumps = [abs(a - b) for a, b in zip(order, order[1:])]
@@ -841,6 +893,41 @@ def swaths(M, put):
     q3 = rnd((rnd(a3, 3) + MARGIN - rnd(df, 2) - c1 - rnd(w / 2, 3)) / rnd(s, 2), 3)
     put("hpqthree", q3, "{:.3f}")
     put("hpnthree", 1 + math.ceil(q3), "{:d}")
+
+
+def small_orders(M, put, Tr, T):
+    """Chapter 7: four and five passes ordered by hand (``Tr``: the turn times as the
+    text shows them, ``T``: the exact ones)."""
+    from itertools import combinations, permutations
+    from mowersim.planning.swaths import order_cost, pass_order
+
+    def cost(o):
+        return rnd(order_cost(list(o), Tr), 2)
+    # orders of four passes: the steps of the local search from the lateral order
+    run = ["0123", "1023", "2013", "2103", "2130", "1302"]
+    values = [cost(map(int, o)) for o in run]
+    assert values == sorted(values, reverse=True)
+    for o, v in zip(run, values):
+        put("ord" + o, v)
+        assert abs(v - order_cost([int(i) for i in o], T)) < 0.006
+    assert pass_order(4, "skip", M) == [1, 3, 0, 2]
+    for n, o in ((4, (1, 3, 0, 2)), (5, (3, 0, 4, 1, 2))):
+        best = min(order_cost(list(p), T) for p in permutations(range(n)))
+        assert abs(order_cost(list(o), T) - best) < 1e-9
+    put("ord0213", cost((0, 2, 1, 3)))
+    put("ord0312", cost((0, 3, 1, 2)))
+    put("fivelat", cost(range(5)))
+    put("fivebest", cost((3, 0, 4, 1, 2)))
+    put("fivedear", 2 * Tr[3] + 2 * Tr[2])
+    # the table of the dynamic programming for four passes: dp<set>e<end>
+    best = {((i,), i): 0.0 for i in range(4)}
+    for size in (2, 3, 4):
+        for S in combinations(range(4), size):
+            for i in S:
+                rest = tuple(k for k in S if k != i)
+                best[S, i] = rnd(min(best[rest, k] + Tr[abs(i - k)] for k in rest), 2)
+                put("dp" + "".join(map(str, S)) + f"e{i}", best[S, i])
+    assert min(best[(0, 1, 2, 3), i] for i in range(4)) == cost((1, 3, 0, 2))
 
 
 def ramps(M, put):

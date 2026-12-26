@@ -738,6 +738,159 @@ def fig_patterns():
     save(fig, "patterns.pdf")
 
 
+def fig_short_jump():
+    """The turn over the short jump of the rectangle (three rings): the loop, the
+    fastest word, reaches beyond the room; the three-point turn stays inside."""
+    from mowersim.planning.common import footprint_samples
+    from mowersim.planning.swaths import turn_ahead
+    jump = float(NUMS.get("defaults", {}).get("shortjump", 2.59))
+    c1, s = lateral_half_width(M) + 0.05 + 0.05, M.cutting_width - 0.05
+    border = c1 + 2 * s + M.cutting_width / 2 - 0.05 + M.deck_offset + M.blade_radius
+    room = border - 0.05
+    a, b = Pose(0, 0, 0), Pose(2 * M.deck_offset, jump, math.pi)
+    v = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift, False, False)
+    ws = {rev: min((w.segments(M.min_radius) for w in candidates(a, b, M.min_radius, reverse=rev)),
+                   key=lambda g: path_time(g, *v)) for rev in (False, True)}
+    pts = footprint_samples(M, 0.01)
+
+    def farthest(segs):
+        smp = Trajectory(a).extend(segs).sample(0.005)
+        r = [float((x + math.cos(t) * pts[:, 0] - math.sin(t) * pts[:, 1]).max())
+             for x, t in zip(smp.x, smp.theta)]
+        i = int(np.argmax(r))
+        return r[i], Pose(smp.x[i], smp.y[i], smp.theta[i])
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6),
+                             gridspec_kw={"width_ratios": [5.1, 2.1, 5.1]})
+    red, grey = "#c62828", "#616161"
+    for ax, rev in ((axes[0], False), (axes[2], True)):
+        segs = ws[rev]
+        reach, q = farthest(segs)
+        if not rev:
+            assert abs(reach - turn_ahead(M, jump)) < 5e-3 and reach > room
+        else:
+            assert reach < room
+            put("shortjumprsahead", reach)
+        name = "three-point turn" if rev else "loop, driven forward"
+        _draw_path(ax, segs, a, b, f"{name}\n{path_time(segs, *v):.2f} s, reach {reach:.3f} m",
+                   mowers=False, labels=False)
+        draw_mower(ax, M, q, alpha=0.35, ref_point=False, zorder=3)
+        ax.axvspan(border, border + 1, color="#bdbdbd", lw=0, zorder=0)
+        ax.axvline(border, color="k", lw=1.2)
+        ax.axvline(room, color=red, lw=1.0, ls="--")
+        ax.text(-0.95, 0.12, "end of the pass", fontsize=6.5, color="#2e7d32", va="bottom")
+        ax.text(-0.95, jump + 0.12, "next pass", fontsize=6.5, color="#6a1b9a", va="bottom")
+        ax.set_xlim(-1.0, border + 0.35)
+        ax.set_ylim(-0.6, 3.1)
+        ax.set_yticks(range(4) if not rev else [])
+        ax.tick_params(labelsize=7)
+    reach, q = farthest(ws[False])
+    ax = axes[1]
+    c, sn = math.cos(q.theta), math.sin(q.theta)
+    X = q.x + c * pts[:, 0] - sn * pts[:, 1]
+    Y = q.y + sn * pts[:, 0] + c * pts[:, 1]
+    k = int(np.argmax(X))
+    draw_mower(ax, M, q, alpha=0.35, ref_point=False, zorder=3)
+    ax.axvspan(border, border + 1, color="#bdbdbd", lw=0, zorder=0)
+    ax.axvline(border, color="k", lw=1.2)
+    ax.axvline(room, color=red, lw=1.0, ls="--")
+    ax.axvline(reach, color="#1565c0", lw=0.9, ls=":")
+    ax.plot([X[k]], [Y[k]], "o", color="#1565c0", ms=3.5, zorder=9)
+    w, h = 0.15, 0.24
+    ax.set_xlim(room - 0.07, room - 0.07 + w)
+    ax.set_ylim(Y[k] - h / 2, Y[k] + h / 2)
+    ax.set_aspect("equal")
+    ax.annotate("", xy=(reach, Y[k] + 0.09), xytext=(room, Y[k] + 0.09),
+                arrowprops=dict(arrowstyle="<->", color="k", lw=0.8, shrinkA=0, shrinkB=0,
+                                mutation_scale=6))
+    ax.text(room - 0.006, Y[k] + 0.09, f"{100 * (reach - room):.1f} cm", fontsize=7,
+            ha="right", va="center", zorder=10,
+            bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
+    ax.set_xticks([round(room, 2), round(border, 2)])
+    ax.tick_params(labelsize=7)
+    ax.set_yticks([])
+    ax.set_title("zoom", fontsize=8)
+    box = plt.Rectangle((room - 0.07, Y[k] - h / 2), w, h, fill=False, ec=grey, lw=0.9,
+                        zorder=10)
+    axes[0].add_patch(box)
+    fig.tight_layout(w_pad=0.6)
+    save(fig, "short_jump.pdf")
+
+
+def numbers_passes():
+    """Section 7.4: the order of the seven passes of the rectangle when the last gap is
+    counted as it is; Section 7.6: a lawn on which one pass must be shortened."""
+    from itertools import permutations
+    from unittest import mock
+
+    import mowersim.planning.swaths as S
+    s = M.cutting_width - 0.05
+    lawn, traj, info, res = _plan("rectangle", "skip")
+    pp = info["passes_plan"]
+    turns = [round(t[2], 2) for t in _turn_times(pp)]
+    put("realplanturns", sum(t[2] for t in _turn_times(pp)))
+    order = list(pp.order)
+    model = S.pass_order(len(order), "skip", M, s)
+    assert order in (model, model[::-1])
+    put("sevenorder", ", ".join(map(str, model)))
+    T = {j: S.turn_time(M, j * s) for j in range(1, len(order))}
+    # the turn times with the real gaps: the turn that the planner makes over the short
+    # jump, the fastest turn over every other one
+    q = [x.q for x in pp.swaths]
+    short = next(t[2] for t in _turn_times(pp) if t[1])
+
+    def real(i, j):
+        gap = abs(q[i] - q[j])
+        return short if {i, j} == {3, 6} else S.turn_time(M, gap)
+    C = {(i, j): real(i, j) for i in range(7) for j in range(7) if i != j}
+
+    def cost(o):
+        return sum(C[e] for e in zip(o, o[1:]))
+    assert abs(cost(order) - sum(t[2] for t in _turn_times(pp))) < 0.01, turns
+    best = min(permutations(range(7)), key=cost)
+    put("sevenbest", ", ".join(map(str, best)))
+    put("sevenbestcost", cost(best))
+    Tr = {j: round(t, 2) for j, t in T.items()}
+    put("sevenmodel", S.order_cost(model, Tr))
+    put("sevenbestmodel", S.order_cost(list(best), Tr))
+    put("sevenlastjump", abs(q[2] - q[6]))
+    with mock.patch.object(S, "pass_order", lambda *a, **k: list(best)):
+        t2, i2 = S.plan_simple(lawn, M, pattern="skip")
+    r2 = evaluate(lawn, M, t2)
+    assert i2["backed_off"] == 0 and i2["failures"] == 0 and r2.collisions == 0
+    put("sevenbesttime", r2.time / 60)
+    put("sevenbestchanges", r2.direction_changes, "{:d}")
+    print("seven passes", model, cost(model), best, cost(best), res.time, r2.time)
+    # a lawn with an oblique side: one turn needs shortened passes
+    obl = Lawn.make([(0, 0), (22, 0), (8, 12), (0, 12)])
+    joined = []
+    join = S.join
+
+    def spy(*a, **k):
+        r = join(*a, **k)
+        joined.append(r)
+        return r
+    with mock.patch.object(S, "join", spy):
+        t3, i3 = S.plan_simple(obl, M, pattern="adjacent")
+    r3 = evaluate(obl, M, t3)
+    assert i3["failures"] == 0 and r3.collisions == 0 and abs(i3["theta"]) < 1e-9
+    backed = [k for k, r in enumerate(joined, 1) if r[1] or r[2]]
+    assert backed == [8]                        # "the first seven turns fit"
+    conn, gp, gn = joined[backed[0] - 1]
+    assert gp == 0
+    grid = [0.25 * k for k in range(13)]
+    pairs = sorted(((x, y) for x in grid for y in grid), key=lambda z: (z[0] + z[1], z[0]))
+    assert pairs.index((gp, gn)) == 6           # the text lists the pairs tried
+    put("oblpasses", i3["passes"], "{:d}")
+    put("oblturn", _ordinal(backed[0]))
+    put("oblgn", gn)
+    put("obltry", _ordinal(pairs.index((gp, gn)) + 1))
+    put("obltime", conn.time)
+    put("oblmin", min(r[0].time for k, r in enumerate(joined, 1) if k != backed[0]))
+    put("oblmax", max(r[0].time for k, r in enumerate(joined, 1) if k != backed[0]))
+    print("oblique", i3["passes"], backed, gp, gn, [round(r[0].time, 2) for r in joined],
+          [(x.curvature, x.length) for x in conn.segments])
+
+
 # ----------------------------------------------------------------- chapter 8
 
 def _pond():
@@ -2166,7 +2319,8 @@ FIGURES = {
               fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room,
               numbers_lawn],
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
-    "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns],
+    "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns, fig_short_jump,
+            numbers_passes],
     "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
     "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order,
             numbers_more_rings],

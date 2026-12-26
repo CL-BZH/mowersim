@@ -2684,9 +2684,10 @@ nevertheless a theorem, and a hard one for general curves.
 
 A \emph{simple closed curve} $\Gamma$ is the image of a path $Y(\tau)$,
 $\tau \in [0, 1]$, with $Y(0) = Y(1)$ and $Y(\tau_1) \ne Y(\tau_2)$ for $0
-\le \tau_1 < \tau_2 < 1$: a closed path that does not cross itself. A
-simple closed polygonal line (Definition~\ref{def:polygon}), whose edges
-meet only at their shared ends, is one.
+\le \tau_1 < \tau_2 < 1$: a closed path that never comes back to a point of
+the curve before its end. A simple closed polygonal line
+(Definition~\ref{def:polygon}), whose edges meet only at their shared ends, is
+one.
 
 \begin{theorem}[unbreakable]{Jordan curve theorem}{mjordan}
   Let $\Gamma$ be a simple closed curve. Then $\R^2 \setminus \Gamma$ has
@@ -3112,7 +3113,8 @@ Section~11.19), which Proposition~\ref{prop:shoelace} uses for polygons
 (Definition~\ref{def:polygon}).
 
 The chapters compare areas more often than they compute them: the grass cut with
-the lawn, the lawn with the cells of the raster. Three rules are enough.
+the lawn, the lawn with the cells of the raster. Together with~(b), three rules
+are enough.
 
 \begin{proposition}[unbreakable]{Monotone and subadditive}{marea}
   \begin{enumerate}[label=(\roman*)]
@@ -3182,7 +3184,17 @@ Chapter~\ref{ch:following} studies how the errors of the mower evolve along the
 path, through their derivatives. The usual rules apply, in particular the chain
 rule: $\frac{d}{dt} f(g(t)) = f'(g(t))\,g'(t)$ when $g$ is differentiable at
 $t$ and $f$ at $g(t)$
-(Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}).
+(Pugh~\cite[Chapter~3, item~1~(f)]{pugh2015real}). For a function $f(x, y)$ of
+two variables with continuous partial derivatives, and two differentiable
+functions $x(t)$ and $y(t)$, the chain rule is
+\[
+  \frac{d}{dt} f\bigl(x(t), y(t)\bigr) = \frac{\partial f}{\partial x}\,
+    \frac{dx}{dt} + \frac{\partial f}{\partial y}\,\frac{dy}{dt} ,
+\]
+where the partial derivatives are taken at $(x(t), y(t))$
+(Pugh~\cite[Chapter~5, Theorems~8 and~9~(c)]{pugh2015real}). A function of two
+variables or more with continuous partial derivatives is also continuous
+(\cite[Chapter~5, Theorems~6 and~8]{pugh2015real}).
 
 We also have to go back from the derivative to the function: if a quantity has
 the derivative $0$, does it stay constant? The mean value theorem
@@ -3272,11 +3284,11 @@ the derivative $0$, does it stay constant? The mean value theorem
   $g'(\vartheta) = 0$, that is, $f'(\vartheta) = m$.
 
   \emph{Consequences.} Let $u_1 < u_2$ in an interval on which $f$ is
-  differentiable. The first part, on $[u_1, u_2]$, gives $\vartheta
-  \in (u_1, u_2)$ with $f(u_2) - f(u_1) = f'(\vartheta)(u_2 - u_1)$. If $f' =
-  0$ there, then $f(u_2) = f(u_1)$: $f$ is constant. If $f' > 0$ there, then
-  $f(u_2) > f(u_1)$, since $u_2 - u_1 > 0$: $f$ is
-  increasing.
+  differentiable. Then $f$ is also continuous on $[u_1, u_2]$, and the first
+  part, on this interval, gives $\vartheta \in (u_1, u_2)$ with $f(u_2) - f(u_1)
+  = f'(\vartheta)(u_2 - u_1)$. If $f' = 0$ there, then $f(u_2) = f(u_1)$: $f$ is
+  constant. If $f' > 0$ there, then $f(u_2) > f(u_1)$, since $u_2 - u_1 > 0$:
+  $f$ is increasing.
 \end{proof}
 
 Proposition~\ref{prop:feedback} also needs the functions whose second
@@ -3375,9 +3387,9 @@ with respect to $t$ is $0$ too; by the chain rule,
   \frac{\partial\Psi}{\partial x}\,\frac{dx}{dt} +
     \frac{\partial\Psi}{\partial\tau}\,\frac{d\tau}{dt} = 0 .
 \]
-The velocity $(dx/dt, d\tau/dt)$ is along the tangent. So, when the two
-derivatives of $\Psi$ are not both $0$, the tangent is the line of the $(dx,
-d\tau)$ with
+The velocity $(dx/dt, d\tau/dt)$, when it is not $0$, is along the tangent. So,
+when the two derivatives of $\Psi$ are not both $0$, the tangent is the line of
+the $(dx, d\tau)$ with
 \[
   \frac{\partial\Psi}{\partial x}\,dx +
     \frac{\partial\Psi}{\partial\tau}\,d\tau = 0 ,
@@ -3448,9 +3460,12 @@ x^2}$ at $x = 0.6$. At $(1, 0)$, the equation is $2\,dx = 0$: the tangent is
 vertical.
 
 The theorem says that $\partial\Psi/\partial\tau \ne 0$ is enough for the three
-answers to be yes. In the book, the
-given quantity is not a number $x$ but a point $P = (x, y)$, that is, two
-numbers; this changes nothing in the idea.
+answers to be yes. This condition is not necessary for the first two answers:
+the equation $x - \tau^3 = 0$ has $\partial\Psi/\partial\tau = 0$ at $(0, 0)$,
+and yet exactly one solution $\tau = \sqrt[3]{x}$ for every $x$; but this
+solution has no derivative at $x = 0$, where the tangent is vertical. In the
+book, the given quantity is not a number $x$ but a point $P = (x, y)$, that is,
+two numbers; this changes nothing in the idea.
 
 \begin{theorem}[unbreakable]{Implicit function theorem}{mimplicit}
   Let $\Psi(P, \tau)$ be a real function of a point $P = (x, y)$ and a number
@@ -3474,7 +3489,8 @@ numbers; this changes nothing in the idea.
         \frac{\partial\tau_\star}{\partial y} =
           -\frac{\partial\Psi/\partial y}{\partial\Psi/\partial\tau} ,
       \]
-      where the derivatives of $\Psi$ are taken at $(P, \tau_\star(P))$.
+      where the derivatives of $\Psi$ are taken at $(P, \tau_\star(P))$, and
+      $\partial\Psi/\partial\tau \ne 0$ there.
   \end{enumerate}
 \end{theorem}
 
@@ -3515,10 +3531,11 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
   \[
     \Psi(P_0, \tau_0 - \delta_\tau) < 0 < \Psi(P_0, \tau_0 + \delta_\tau) .
   \]
-  Since $\Psi$ is continuous, these two signs remain the same when $P_0$ is
-  replaced by a point $P$ close enough to $P_0$. We take $\delta_P$ smaller if
-  necessary, so that this holds for every $P$ with $|P - P_0| < \delta_P$. Let
-  $\mathcal U = B(P_0, \delta_P)$ and $\mathcal J = (\tau_0 - \delta_\tau,
+  Since the partial derivatives of $\Psi$ are continuous, $\Psi$ is continuous
+  (Section~\ref{sec:mcalculus}); so these two signs remain the same when $P_0$
+  is replaced by a point $P$ close enough to $P_0$. We take $\delta_P$ smaller
+  if necessary, so that this holds for every $P$ with $|P - P_0| < \delta_P$.
+  Let $\mathcal U = B(P_0, \delta_P)$ and $\mathcal J = (\tau_0 - \delta_\tau,
   \tau_0
   + \delta_\tau)$.
 
@@ -3576,10 +3593,10 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle.
   - \varepsilon$ and $\tau_1 + \varepsilon$ to be in $\mathcal J$. As in
   Step~2, $\Psi(P_1, \tau_1 - \varepsilon) < 0 < \Psi(P_1, \tau_1 +
   \varepsilon)$, and these two signs remain the same when $P_1$ is replaced by a
-  point $P$ close enough to $P_1$. For such a $P$, as in Step~3, the solution is
-  between $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$: $|\tau_\star(P) -
-  \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is continuous at $P_1$
-  (Figure~\ref{fig:msteps45}~(a)).
+  point $P$ of $\mathcal U$ close enough to $P_1$. For such a $P$, as in Step~3,
+  the solution is between $\tau_1 - \varepsilon$ and $\tau_1 + \varepsilon$:
+  $|\tau_\star(P) - \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is
+  continuous at $P_1$ (Figure~\ref{fig:msteps45}~(a)).
 
 \begin{figure}[H]
   \begin{minipage}[b]{0.49\textwidth}
@@ -3725,7 +3742,7 @@ closer to $P$.
   \end{minipage}\hfill
   \begin{minipage}[c]{0.48\textwidth}
   \caption{At the closest point $Q(\tau)$, the vector to $P$ (green) is
-    perpendicular to the tangent, and the path stays outside the dashed circle
+    perpendicular to the tangent, and the path does not enter the dashed circle
     of centre $P$. At another point (red), the angle between the vector to $P$
     and the tangent (arrow) is not a right angle: moving along the path in the
     direction of the arrow shortens the distance to $P$.}
@@ -3733,11 +3750,15 @@ closer to $P$.
   \end{minipage}
 \end{figure}
 
-When can we use the theorem? The proof of Proposition~\ref{prop:errordyn} finds
+When can we use the theorem? The partial derivatives of $\Psi$ have to be
+continuous, which is the case where the curvature of the path is continuous, and
+$\partial\Psi/\partial\tau$ must not be $0$ at the closest point. The proof of
+Proposition~\ref{prop:errordyn} finds that, at this point,
 $\partial\Psi/\partial\tau = 1 - \kappa_{\mathrm{ref}}\,e_y$, where
 $\kappa_{\mathrm{ref}}$ is the curvature of the path at $Q(\tau)$ and $e_y$ the
-distance from $Q(\tau)$ to $P$, counted positive to the left. This derivative is
-$0$ when $e_y = 1/\kappa_{\mathrm{ref}}$.
+distance from $Q(\tau)$ to $P$, counted positive to the left. When
+$\kappa_{\mathrm{ref}} \ne 0$, this derivative is
+$0$ for $e_y = 1/\kappa_{\mathrm{ref}}$.
 
 Figure~\ref{fig:mclosest} shows what this means when the path is an arc of a
 circle of centre $C$ and radius $R$, driven with $C$ on the left:
@@ -3776,6 +3797,98 @@ Proposition~\ref{prop:errordyn} supposes $|e_y| < 1/|\kappa_{\mathrm{ref}}|$.
   \end{minipage}
 \end{figure}
 
+\emph{Is the solution still the closest point?} When $P$ moves a little from
+$P_0$, the theorem follows the solution of $\Psi(P, \tau) = 0$ near $\tau_0$.
+The closest point of the path to $P$ may be elsewhere, if another point of the
+path is as close to $P_0$ as $Q(\tau_0)$ is. This happens halfway between two
+parallel passes (Figure~\ref{fig:mjump}): each pass is straight, so
+$\kappa_{\mathrm{ref}} = 0$ and $\partial\Psi/\partial\tau = 1$, and yet the
+closest point jumps from one pass to the other when $P$ crosses the middle line.
+The next proposition says that the closest point does not jump when $P_0$ has
+only one closest point.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.48\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\footnotesize]
+    % two passes, y = 0 and y = 1.8, joined by a half-circle of radius 0.9
+    \draw[very thick, blue!70!black, ->] (0,0) -- (3.4,0)
+      arc (-90:90:0.9) -- (-0.1,1.8);
+    \node[blue!70!black, below] at (0.45,-0.03) {path};
+    \draw[dashed, gray] (0,0.9) -- (3.2,0.9);
+    \draw[red!70!black] (1.8,0.76) -- (1.8,0) (1.8,1.04) -- (1.8,1.8);
+    \fill[red!70!black] (1.8,0.76) circle (0.04) (1.8,1.04) circle (0.04)
+      (1.8,0) circle (0.05) (1.8,1.8) circle (0.05);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\textwidth}
+  \caption{Two neighbouring positions of $P$ (small dots), on either side of the
+    middle line (dashed) between two parallel passes, each joined to its closest
+    point of the path (large dots). The two closest points are on different
+    passes.}
+  \label{fig:mjump}
+  \end{minipage}
+\end{figure}
+
+\begin{proposition}[unbreakable]{When the closest point does not
+jump}{mclosestpoint}
+  Let $Q(\tau)$, $\tau \in [0, \ell]$, be a path, and $P_0$ a point with only
+  one closest point on the path: $|P_0 - Q(\tau)| > |P_0 - Q(\tau_0)|$ for every
+  $\tau \ne \tau_0$ in $[0, \ell]$.
+  \begin{enumerate}[label=(\roman*)]
+    \item For every open interval $\mathcal J$ of centre $\tau_0$, there is an
+      open disc of centre $P_0$ such that, for every $P$ in this disc, the
+      points of the path closest to $P$ are all given by numbers $\tau \in
+      \mathcal J$.
+    \item Suppose also that $0 < \tau_0 < \ell$, that near $\tau_0$ the
+      path has a unit tangent $\bm t(\tau) = dQ/d\tau$ with a continuous
+      derivative, and that $\Psi(P, \tau) = -(P - Q(\tau)) \cdot \bm t(\tau)$
+      has $\partial\Psi/\partial\tau \ne 0$ at $(P_0, \tau_0)$. Then every point
+      $P$ close enough to $P_0$ has only one closest point on the path, and the
+      number $\tau$ of this point is a function of $P$ with continuous partial
+      derivatives.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Let $\mathcal T = [0, \ell] \setminus \mathcal J$. If $\mathcal T$ is
+  empty, every $\tau$ of the path is in $\mathcal J$ and there is nothing to
+  prove. Otherwise, $\mathcal T$ is closed and bounded, hence compact, and
+  $\tau \mapsto |P_0 - Q(\tau)|$ is continuous
+  (Proposition~\ref{prop:mcontfns}~(i) and~(ii)); therefore, by
+  Theorem~\ref{thm:mextreme}, this function reaches a smallest value $\rho_1$ on
+  $\mathcal T$. Let $\rho_0 = |P_0 - Q(\tau_0)|$. Since $\tau_0 \notin \mathcal
+  T$, the hypothesis on $P_0$ gives $\rho_1 > \rho_0$. Take the disc of centre
+  $P_0$ and radius $(\rho_1 - \rho_0)/2$, and let $P$ be in this disc. By the
+  triangle inequality (Proposition~\ref{prop:mtriangle}),
+  \begin{align*}
+    |P - Q(\tau)| &\ge |P_0 - Q(\tau)| - |P - P_0| > \rho_1 - \frac{\rho_1 -
+      \rho_0}{2} = \frac{\rho_0 + \rho_1}{2} \qquad \text{for every } \tau \in
+      \mathcal T , \\
+    |P - Q(\tau_0)| &\le |P - P_0| + |P_0 - Q(\tau_0)| < \frac{\rho_1 -
+      \rho_0}{2} + \rho_0 = \frac{\rho_0 + \rho_1}{2} .
+  \end{align*}
+  So, for $\tau \in \mathcal T$, $Q(\tau)$ is farther from $P$ than $Q(\tau_0)$
+  is, and $Q(\tau)$ is not a closest point to $P$. Hence the closest points to
+  $P$ are given by numbers $\tau \in \mathcal J$.
+
+  (ii) At $\tau_0$, which is not an end of $[0, \ell]$, the distance to $P_0$ is
+  the smallest, so the derivative $\Psi(P_0, \tau)$ of $\frac12|P_0 -
+  Q(\tau)|^2$ in $\tau$ is $0$ at $\tau_0$: $\Psi(P_0, \tau_0) = 0$. The partial
+  derivatives of $\Psi$ are continuous near $(P_0, \tau_0)$, because $Q$, $\bm
+  t$ and $d\bm t/d\tau$ are; therefore Theorem~\ref{thm:mimplicit} applies and
+  gives a disc $\mathcal U$, an interval $\mathcal J$ and the function
+  $\tau_\star$. The function $\Psi$ is defined for the $\tau$ of $\mathcal J$,
+  so $\mathcal J$ lies in $(0, \ell)$. Let $P$ be in
+  $\mathcal U$ and in the disc that~(i) gives for this $\mathcal J$. The path
+  has a point closest to $P$ (Theorem~\ref{thm:mextreme}, on $[0, \ell]$), and
+  by~(i) this point is $Q(\tau)$ with $\tau \in \mathcal J$. Since $\tau$ is not
+  an end of $[0, \ell]$, $\Psi(P, \tau) = 0$; thus, by
+  Theorem~\ref{thm:mimplicit}~(i), $\tau = \tau_\star(P)$. So the closest point
+  is unique, and its $\tau$ has continuous partial derivatives, by
+  Theorem~\ref{thm:mimplicit}~(ii).
+\end{proof}
+
 \section{Random errors}
 \label{sec:mnormal}
 
@@ -3791,10 +3904,16 @@ as random numbers, with the usual bell-shaped law.
     \Pr(\xi \le x) = \int_{-\infty}^{x} \frac{1}{\sigma\sqrt{2\pi}}\,
     e^{-(u - \bar\xi)^2/(2\sigma^2)}\,du \qquad\text{for every } x \in \R .
   \]
+  The function of $u$ under the integral is the \emph{density} of $\xi$.
   The \emph{standard} normal distribution is $\mathcal N(0, 1)$, and its
   distribution function is $\Phi_{\mathcal N}(z) = \int_{-\infty}^z
   e^{-u^2/2}/\sqrt{2\pi}\,du$.
 \end{definition}
+
+The integral of the density over $\R$ is $1$, so $\Pr(\xi \le x)$ tends to $1$
+when $x$ tends to $\infty$, as it must, and $\xi$ has indeed the mean $\bar\xi$
+and the standard deviation $\sigma$
+(Billingsley~\cite[Examples~18.3 and~21.1]{billingsley1995probability}).
 
 For the gaps between two passes (Proposition~\ref{prop:gaps}), we need the law
 of the difference of two errors, and the probability that this difference
@@ -3806,7 +3925,8 @@ exceeds the overlap.
       (\xi - \bar\xi)/\sigma$ is $\mathcal N(0, 1)$.
     \item If $\xi_{\mathrm s}$ is $\mathcal N(0, 1)$, then
       $\Pr(\xi_{\mathrm s} > z) = \Phi_{\mathcal N}(-z)$ for every $z$.
-    \item The function $\Phi_{\mathcal N}$ is increasing.
+    \item The function $\Phi_{\mathcal N}$ is increasing, and takes every value
+      between $0$ and $1$ (both excluded) exactly once.
     \item If $\xi_1$ and $\xi_2$ are independent, $\mathcal N(\bar\xi_1,
       \sigma_1^2)$ and $\mathcal N(\bar\xi_2, \sigma_2^2)$, and $a_1$,
       $a_2$ are numbers, not both $0$, then $a_1\xi_1 + a_2\xi_2$ is
@@ -3866,7 +3986,14 @@ exceeds the overlap.
 
   (iii) The derivative of $\Phi_{\mathcal N}$ at $z$ is the density
   $e^{-z^2/2}/\sqrt{2\pi} > 0$; hence, by Theorem~\ref{thm:mmeanvalue},
-  $\Phi_{\mathcal N}$ is increasing.
+  $\Phi_{\mathcal N}$ is increasing. So $\Phi_{\mathcal N}$ takes no value
+  twice. Let $0 < p < 1$. The function $\Phi_{\mathcal N}$ is differentiable,
+  hence continuous. When $z$ tends to $\infty$, $\Phi_{\mathcal N}(z)$ tends to
+  the total probability $1$, and $\Phi_{\mathcal N}(-z) = 1 - \Phi_{\mathcal
+  N}(z)$, by~(ii), tends to $0$. So $\Phi_{\mathcal N}$ takes a value smaller
+  than $p$ and a value larger than $p$; therefore, by the intermediate value
+  theorem (Theorem~\ref{thm:mconnected}~(ii)), $\Phi_{\mathcal N}$ takes the
+  value $p$.
 
   (iv) See also Billingsley~\cite[Section~29, normal distributions in
   $\R^k$]{billingsley1995probability}.
@@ -3881,7 +4008,9 @@ exceeds the overlap.
     \frac{1}{a\sigma\sqrt{2\pi}}\, e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}\,dv .
   \]
   If $a < 0$, dividing by $a$ turns the inequality round, and the limits $u =
-  x/a$ and $u = \infty$ become $v = x$ and $v = -\infty$:
+  x/a$ and $u = \infty$ become $v = x$ and $v = -\infty$ (the single value $x/a$
+  has the probability $0$, so $\Pr(\xi \ge x/a) = \Pr(\xi > x/a)$ is the
+  integral of the density from $x/a$ to $\infty$):
   \[
     \Pr(a\xi \le x) = \Pr(\xi \ge x/a) = \int_{x}^{-\infty}
     \frac{e^{-(v - a\bar\xi)^2/(2a^2\sigma^2)}}{\sigma\sqrt{2\pi}}\,
@@ -4013,7 +4142,8 @@ integral gives the area under $p$.
 
 \begin{proposition}[unbreakable]{Mean of an integral}{mmeanint}
   Let $h(s, \varsigma) \ge 0$ be a number that depends on $s \in [0, \ell]$ and
-  on the outcome $\varsigma \in \mathfrak S$. Then the mean of the integral is
+  on the outcome $\varsigma \in \mathfrak S$, and that is measurable as a
+  function of the pair $(s, \varsigma)$. Then the mean of the integral is
   the integral of the means:
   \[
     \mathbb E \int_0^\ell h(s, \varsigma)\,ds =
@@ -4036,15 +4166,17 @@ integral gives the area under $p$.
 
   \emph{The general case.} The mean is then an integral over $\mathfrak S$, and
   Tonelli's theorem (\cite[Theorem~18.3]{billingsley1995probability}) says that
-  the two integrals can be exchanged, since $h \ge 0$. ($h$ must be measurable
-  as a function of $s$ and $\varsigma$, a technical condition that we take as
-  satisfied.)
+  the two integrals can be exchanged, since $h$ is measurable and $h \ge 0$.
 
   \emph{Gaps.} With $h = 1$ where there is a gap and $h = 0$ elsewhere,
   $\int_0^\ell h(s, \varsigma)\,ds$ is the total length of the gaps in the run
   $\varsigma$, and $\mathbb E\,h(s, \varsigma) = 1 \times p(s) + 0 \times (1 -
   p(s)) = p(s)$.
 \end{proof}
+
+(\emph{Measurable} is a technical condition, without which the two means and the
+integrals may not be defined. The book takes this condition as satisfied by the
+errors of the mower.)
 
 \section{Least squares}
 \label{sec:mleastsquares}
@@ -4065,8 +4197,9 @@ linear equations.
   a vector $\bm\beta$ of $n_{\mathrm f}$ weights,
   \[
     J(\bm\beta) = |\bm d - \mathsf F \bm\beta|^2 + \alpha_{\mathrm r}
-    |\bm\beta|^2 .
+    |\bm\beta|^2 ,
   \]
+  where the square of a norm is the sum of the squares of the components.
   If $(\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\,\hat{\bm
   \beta} = \mathsf F^{\mathsf T} \bm d$, then $\hat{\bm\beta}$ minimises
   $J$. If $\alpha_{\mathrm r} > 0$, the matrix $\mathsf F^{\mathsf
@@ -4120,7 +4253,11 @@ linear equations.
 
 With $\alpha_{\mathrm r} = 0$ these are the normal equations of least
 squares, and with $\alpha_{\mathrm r} > 0$ ridge regression (Boyd and
-Vandenberghe~\cite[Sections~12.2 and~15.4]{boyd2018introduction}). The
+Vandenberghe~\cite[Sections~12.2 and~15.4]{boyd2018introduction}). Without the
+penalty, there can be several minimisers: if two features are always equal, that
+is, if $\mathsf F$ has two equal columns, adding a number to the weight of one
+and subtracting this number from the weight of the other does not change
+$\mathsf F\bm\beta$, nor $J(\bm\beta)$ when $\alpha_{\mathrm r} = 0$. The
 penalty depends on the scale of the features, which is why
 Section~\ref{sec:learning} divides each feature by its largest absolute
 value before the fit.

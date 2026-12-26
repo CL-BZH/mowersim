@@ -924,44 +924,115 @@ def _fill_cells(ax, cells, labels=True, swath_lines=False):
 
 
 def fig_decomposition():
-    from mowersim.planning.cells import best_decomposition, decompose, slices
+    """The region with a pond: the pieces a to h between the vertex lines, and the
+    cells that the merge makes of them (ex:pondsweep)."""
+    from mowersim.planning.cells import decompose, slices
     pond = _pond()
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.4))
-    # strips
-    ax = axes[0, 0]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    ax = axes[0]
     class _C:
         def __init__(self, p):
             self.polygon, self.theta = p, 0.0
-    pieces = [_C(p) for strip in slices(pond, 0.0) for p in strip]
+    # in each strip, the pieces from left to right
+    pieces = [_C(p) for strip in slices(pond, 0.0)
+              for p in sorted(strip, key=lambda p: p.centroid.x)]
     _fill_cells(ax, pieces, labels=False)
     ys = sorted({y for _, y in pond.exterior.coords} | {y for _, y in pond.interiors[0].coords})
     for y in ys:
         ax.axhline(y, color="#c62828", lw=0.6, ls="--")
+    for k, c in enumerate(pieces):                  # letters away from the pond
+        q = c.polygon.centroid
+        x = 10 if c.polygon.bounds[2] - c.polygon.bounds[0] == 20 else 3 if q.x < 10 else 17
+        ax.text(x, q.y, "abcdefgh"[k], ha="center", va="center", fontsize=8, style="italic")
+    ax.set_yticks(ys)
     ax.set_title(f"cut at every vertex: {len(pieces)} pieces")
-    # merged
-    ax = axes[0, 1]
+    ax = axes[1]
     cells = decompose(pond, 0.0)
     _fill_cells(ax, cells)
     hole = np.asarray(pond.interiors[0].coords)[:-1]
     for k in (int(np.argmin(hole[:, 1])), int(np.argmax(hole[:, 1]))):
         ax.plot(*hole[k], "o", color="#c62828", ms=5, zorder=5)
+    ax.set_yticks(ys)
     ax.set_title(f"merged one to one: {len(cells)} cells")
-    # L-shape interior
-    _, h, _ = _headland("l_shape")
-    ax = axes[1, 0]
-    one = decompose(h.interior, 0.0, max_jump=None)
-    two = decompose(h.interior, 0.0)
-    _fill_cells(ax, two)
-    ax.set_title(f"L-shape, θ = 0°: {len(one)} cell one to one,\n"
-                 f"{len(two)} with the rule on the ends")
-    ax = axes[1, 1]
-    best = best_decomposition(h.interior, M)
-    for c in best:                                  # section 8.3: the two cells
-        put("decvert" if abs(math.cos(c.theta)) < 0.5 else "dechoriz", c.polygon.area, "{:.1f}")
-    _fill_cells(ax, best, swath_lines=True)
-    ax.set_title(f"L-shape, best: {len(best)} cells, own directions")
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3)
     save(fig, "decomposition.pdf")
+
+
+def fig_lshape_cells():
+    """The interior of the L-shape with one set of passes and in two cells, and the
+    numbers of ex:lsplit and ex:lcut, each line from the rounded one before."""
+    from course_numbers import rnd
+    from mowersim.planning.cells import Cell, best_decomposition, decompose
+    from mowersim.planning.swaths import swaths
+    _, h, _ = _headland("l_shape")
+    s = M.cutting_width - 0.05
+    turn = rnd(turn_time_next(), 2)
+    best = best_decomposition(h.interior, M)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3))
+    one = [Cell(h.interior, 0.0, 0)]
+    for ax, cells, title in ((axes[0], one, "one direction: "), (axes[1], best, "two cells: ")):
+        n = [len(swaths(c.polygon, c.theta, M)) for c in cells]
+        _fill_cells(ax, cells, swath_lines=True, labels=len(cells) > 1)
+        ax.set_title(f"{title}{sum(n)} passes, {sum(n) - len(n)} turns")
+    fig.tight_layout(w_pad=3)
+    save(fig, "lshape_cells.pdf")
+
+    def estimate(key, poly, theta, wanted):
+        """Width, passes, lengths and time of one direction of one cell; records the
+        numbers in ``wanted``."""
+        sw = swaths(poly, theta, M)
+        lengths = [float(np.linalg.norm(x.b - x.a)) for x in sw]
+        n, total = len(sw), rnd(sum(lengths), 2)
+        q = [float(np.dot(p, (-math.sin(theta), math.cos(theta))))
+             for p in poly.exterior.coords]
+        width = rnd(max(q) - min(q), 2)
+        assert n == 1 + math.ceil((width - M.cutting_width + 0.1) / s)
+        mow, turns = rnd(total / M.v_mow, 2), rnd((n - 1) * turn, 2)
+        values = dict(W=f"{width:.2f}", q=f"{(width - M.cutting_width + 0.1) / s:.2f}",
+                      N=str(n), Nt=str(n - 1), len=f"{max(lengths):.2f}", sum=f"{total:.2f}",
+                      mow=f"{mow:.2f}", turns=f"{turns:.2f}", time=f"{rnd(mow + turns, 2):.2f}")
+        for suffix in wanted.split():
+            put(f"lc{key}{suffix}", values[suffix])
+        return lengths, rnd(mow + turns, 2)
+
+    x, y = (sorted({rnd(v, 2) for v in vs}) for vs in h.interior.exterior.xy)
+    for key, v in (("xa", x[0]), ("xb", x[1]), ("xc", x[2]), ("lowL", x[2] - x[0]),
+                   ("upL", y[2] - y[1])):
+        put(f"lc{key}", v)
+    lengths, t_one = estimate("one", h.interior, 0.0, "N Nt sum")
+    short = min(lengths)
+    put("lcshort", short)
+    put("lcnshort", sum(abs(x - short) < 0.01 for x in lengths), "{:d}")
+    put("lcshortt", short / M.v_mow, "{:.1f}")
+    put("lconetotal", t_one + 30)
+    right, left = sorted(best, key=lambda c: c.polygon.area)
+    put("dechoriz", right.polygon.area, "{:.1f}")
+    put("decvert", left.polygon.area, "{:.1f}")
+    t = []
+    for key, c in (("right", right), ("left", left)):
+        t.append(estimate(key, c.polygon, c.theta, "W N Nt len sum time"
+                          + (" q mow turns" if key == "right" else ""))[1])
+        estimate(key + "x", c.polygon, c.theta + math.pi / 2 if c.theta < 1 else 0.0,
+                 "W N len sum time")
+    two = sum(len(swaths(c.polygon, c.theta, M)) for c in best)
+    put("lctwoN", two, "{:d}")
+    put("lctwoNt", two - 2, "{:d}")
+    total = t[0] + t[1] + 60
+    put("lctotal", total)
+    put("lcgain", t_one + 30 - total, "{:.1f}")
+    put("lcgainturns", 5 * turn)
+    assert len(lengths) - 1 - (two - 2) == 5        # the five turns saved
+    low, up = decompose(h.interior, 0.0)            # the horizontal cut instead
+    other = 60 + (estimate("low", low.polygon, 0.0, "W N")[1]
+                  + estimate("up", up.polygon, math.pi / 2, "W N")[1])
+    put("lcother", other)
+    put("lcothermore", other - total, "{:.1f}")
+
+
+def turn_time_next() -> float:
+    """Time of the turn to the next pass."""
+    from mowersim.planning.swaths import turn_time
+    return turn_time(M, M.cutting_width - 0.05)
 
 
 def fig_garden_cells():
@@ -994,7 +1065,7 @@ def _cell_plan(name, pattern):
 
 
 def fig_cell_plans():
-    for name in ("l_shape", "garden"):              # the table of section 8.5
+    for name in ("l_shape", "garden"):              # the table of sec:cellbycell
         for pattern in ("adjacent", "skip"):
             lawn, traj, info, res = _cell_plan(name, pattern)
             k = f"cp{name}{pattern}"
@@ -1008,6 +1079,23 @@ def fig_cell_plans():
     for pattern in ("adjacent", "skip"):            # against one cell (chapter 7)
         one, two = (round(p("l_shape", pattern)[3].time / 60, 2) for p in (_plan, _cell_plan))
         put(f"cpsaving{pattern}", one - two)        # of the times the text shows
+    # ex:greedy: the end of the headland, the nearest end of an outermost swath of each
+    # cell of the L-shape (lateral order), and the time of each transfer
+    from mowersim.planning.common import Checker
+    from mowersim.planning.headland import link_rings
+    from mowersim.planning.swaths import swaths
+    lawn, traj, info, _ = _cell_plan("l_shape", "adjacent")
+    end = link_rings(info["headland"].rings, M, Checker(lawn, M, 0.05)).end
+    put("cpendx", end.x)
+    put("cpendy", end.y)
+    for key, (c, pp) in zip(("right", "left"), info["plans"]):
+        assert (key == "right") == (c.polygon.centroid.x > 11)
+        sw = swaths(c.polygon, c.theta, M)
+        put(f"cpgap{key}", min(math.hypot(e[0] - end.x, e[1] - end.y)
+                               for x in (sw[0], sw[-1]) for e in (x.a, x.b)))
+        n = next(i for i, x in enumerate(pp.trajectory.segments) if x.mow)
+        put(f"cptransfer{key}", evaluate(lawn, M, Trajectory(
+            pp.trajectory.start, pp.trajectory.segments[:n])).time, "{:.1f}")
     # the grass left between the flower bed and the border, where the third rings do not
     # fit, in the plan with jumps: its area and its largest width
     _, traj, info, res = _cell_plan("garden", "skip")
@@ -2321,7 +2409,7 @@ FIGURES = {
     "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns, fig_short_jump,
             numbers_passes],
-    "ch8": [fig_decomposition, fig_garden_cells, fig_cell_plans],
+    "ch8": [fig_decomposition, fig_lshape_cells, fig_garden_cells, fig_cell_plans],
     "ch9": [fig_hybrid, numbers_free, fig_final, fig_breakdown, numbers_order,
             numbers_more_rings],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,

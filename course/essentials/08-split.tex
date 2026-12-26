@@ -13,7 +13,8 @@ segment of length $0$). In a monotone region, every line along $\theta$
 carries at most one swath, and the passes can be driven one
 after the other, each turn joining two passes at the same side. A convex
 region is monotone in every direction; a region with a hole is monotone
-in none.
+in none; the L-shape is monotone from $0°$ to $90°$, not strictly between $90°$
+and $180°$.
 \end{essdef}
 
 \esstikz{\begin{tikzpicture}[scale=0.9, font=\small]
@@ -80,10 +81,10 @@ the line share a segment of positive length), then $A\cup B$ is monotone.
 Hence every cell of the decomposition is monotone.
 \end{essthm}
 
-\essfig[0.85\linewidth]{figures/decomposition}{Top: a region with a pond
-cut at its vertices into eight trapezoids, merged into four monotone
-cells; the cuts left go through the critical points (red). Bottom: the
-L-shape (course, Figure~\bk{fig:decomposition}).}
+\essfig[0.85\linewidth]{figures/decomposition}{A region with a pond cut at its
+vertices into eight trapezoids ($a$ to $h$), merged into four monotone cells: $a$;
+$b, d, f$; $c, e, g$; $h$. The cuts left go through the critical points (red)
+(course, Figure~\bk{fig:decomposition}).}
 
 \esssection{Practical rules}
 
@@ -113,8 +114,18 @@ and every $15°$):
   \item estimate the total: the cells' estimates plus \SI{30}{\second}
         per cell for reaching it.
 \end{steps}
-Keep the decomposition with the smallest estimate.
+Keep the decomposition with the smallest estimate. The estimate of a cell with
+$N$ swaths of lengths $\ell_1, \dots, \ell_N$ is $(\ell_1 + \dots +
+\ell_N)/v_{\mathrm{mow}} + (N - 1)\,T(1)$ (with jumps, $T(3)$ instead of $T(1)$
+for the default mower). On the L-shape with the lateral order:
+$\cnum{lcrighttime} + \cnum{lclefttime} + 60 = \SI{\cnum{lctotal}}{\second}$ for
+two cells, \SI{\cnum{lconetotal}}{\second} for a single one.
 \end{essmethod}
+
+\essfig[0.85\linewidth]{figures/lshape_cells}{The interior of the L-shape after
+two headland passes: one set of passes, with twelve short ones in the upper arm
+(left), or two cells, each with passes along its long side (right) (course,
+Figure~\bk{fig:lshapecells}).}
 
 \begin{essmethod}[2]{Mowing cell by cell}{sec:cellbycell}
 \begin{steps}

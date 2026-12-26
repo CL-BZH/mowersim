@@ -12,9 +12,63 @@ join the passes on one side of the hole to those on the other side. This
 chapter cuts the interior into \emph{cells},
 each of which is mowed by its own passes, in its own direction.
 
+The proofs of Propositions~\ref{prop:trapezoids}, \ref{prop:merge}
+and~\ref{prop:endjump} can be skipped at a first reading: the later chapters
+use only the list of cells that this chapter produces, each with the direction
+of its passes.
+
+\section{Why split a lawn}
+\label{sec:whysplit}
+
+Two things can go wrong when a single set of parallel passes has to mow the
+whole interior. The first one costs time: too many turns.
+
+\begin{example}{One set of passes or two}{lsplit}
+  Two headland passes leave, in the L-shape, an interior made of a lower arm of
+  \SI{\cnum{lclowL}}{\metre} by \SI{\cnum{lclowW}}{\metre} and, above its left
+  end, an upper arm of \SI{\cnum{lcupW}}{\metre} by \SI{\cnum{lcupL}}{\metre}
+  (Figure~\ref{fig:lshapecells}).
+
+  \emph{One set of passes.} The best single direction is horizontal
+  (Figure~\ref{fig:direction}). It gives \cnum{lconeN} passes, so
+  \cnum{lconeNt} turns. The \cnum{lcnshort} passes of the upper arm are only
+  \SI{\cnum{lcshort}}{\metre} long. Each of them takes
+  $\cnum{lcshort}/\cnum{mvmow} = \SI{\cnum{lcshortt}}{\second}$, and the
+  three-point turn to the next one \SI{\cnum{Tone}}{\second}: in this arm the
+  mower turns for about twice as long as it mows.
+
+  \emph{Two sets.} Cut along the vertical line through the inner corner, the
+  interior becomes two rectangles, and each can have its passes along its long
+  side: \cnum{lcleftN} vertical passes on the left, \cnum{lcrightN} horizontal
+  ones on the right. This makes $\cnum{lcleftN} + \cnum{lcrightN} =
+  \cnum{lctwoN}$ passes and $\cnum{lcleftNt} + \cnum{lcrightNt} =
+  \cnum{lctwoNt}$ turns. The five turns saved take $5 \times \cnum{Tone} =
+  \SI{\cnum{lcgainturns}}{\second}$. The price is one more drive with the
+  blades off, from the first rectangle to the second.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/lshape_cells}
+  \caption{The interior of the L-shape left by two headland passes. Left: one
+    set of horizontal passes (blue: the swaths). Right: the two cells that the
+    planner of this chapter makes, with the number of each cell and the
+    direction of its passes.}
+  \label{fig:lshapecells}
+\end{figure}
+
+The second thing that can go wrong is a hole in the way. A mower that follows
+the horizontal line of Figure~\ref{fig:monotone}~(c) from the left must stop at
+the pond. The turns of Chapter~\ref{ch:swaths} take it to a neighbouring line,
+on the same side of the pond; none of them takes it to the other side. The
+grass on the left of the pond and the grass on its right need two sets of
+passes, that is, two cells.
+
 \section{Monotone regions}
 
-In this chapter a \emph{region} is a polygon with holes
+Which regions can be mowed by a single set of passes, each turn joining two
+passes on the same side? Those that no line of the passes leaves and enters
+again. In this chapter a \emph{region} is a polygon with holes
 (Definition~\ref{def:lawn}), such as a lawn or its interior, taken with its
 boundary, so that it is closed.
 
@@ -25,35 +79,38 @@ boundary, so that it is closed.
 \end{definition}
 
 \begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=0.8, >=Stealth, font=\small]
-    \begin{scope}
-      \fill[green!15] (0,0) -- (5,0.3) -- (5.5,2.0) -- (3.5,3.2) -- (0.4,2.6)
-        -- cycle;
-      \draw[thick, green!40!black] (0,0) -- (5,0.3) -- (5.5,2.0) -- (3.5,3.2)
-        -- (0.4,2.6) -- cycle;
-      \draw[blue!70!black] (-0.5,1.4) -- (6.0,1.4);
-      \draw[very thick, blue!70!black] (0.215,1.4) -- (5.324,1.4);
-      \node at (2.7,-0.7) {(a) monotone};
-    \end{scope}
-    \begin{scope}[xshift=7.5cm]
-      \fill[green!15, even odd rule] (0,0) rectangle (5.5,3.2)
-        (2.0,1.0) -- (3.6,0.8) -- (3.9,2.1) -- (2.3,2.3) -- cycle;
-      \draw[thick, green!40!black] (0,0) rectangle (5.5,3.2);
-      \fill[blue!20] (2.0,1.0) -- (3.6,0.8) -- (3.9,2.1) -- (2.3,2.3) -- cycle;
-      \draw[thick, green!40!black] (2.0,1.0) -- (3.6,0.8) -- (3.9,2.1)
-        -- (2.3,2.3) -- cycle;
-      \node[blue!60!black] at (3.0,1.85) {pond};
-      \draw[blue!70!black] (-0.5,1.4) -- (6.0,1.4);
-      \draw[very thick, blue!70!black] (0,1.4) -- (2.092,1.4)
-        (3.738,1.4) -- (5.5,1.4);
-      \node at (2.75,-0.7) {(b) not monotone};
-    \end{scope}
+  \begin{tikzpicture}[scale=0.165, >=Stealth, font=\small]
+    \filldraw[thick, draw=green!40!black, fill=green!15] (0,0) -- (24,0)
+      -- (24,9) -- (11,9) -- (11,20) -- (0,20) -- cycle;
+    \draw[blue!70!black] (-1.5,4.5) -- (25.5,4.5) (-1.5,14) -- (25.5,14);
+    \draw[line width=1.6pt, blue!70!black] (0,4.5) -- (24,4.5)
+      (0,14) -- (11,14);
+    \node at (12,-3.4) {(a) $\theta = 0$: monotone};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.165, >=Stealth, font=\small]
+    \filldraw[thick, draw=green!40!black, fill=green!15] (0,0) -- (24,0)
+      -- (24,9) -- (11,9) -- (11,20) -- (0,20) -- cycle;
+    \draw[blue!70!black] (4.5,21.5) -- (25.5,0.5);
+    \draw[line width=1.6pt, blue!70!black] (6,20) -- (11,15) (17,9) -- (24,2);
+    \node at (12,-3.4) {(b) $\theta = 135°$: not monotone};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.165, >=Stealth, font=\small]
+    \fill[green!15] (0,0) rectangle (24,20);
+    \draw[thick, green!40!black] (0,0) rectangle (24,20);
+    \filldraw[thick, draw=green!40!black, fill=blue!20] (9,6) -- (16,5)
+      -- (17,12) -- (10,13) -- cycle;
+    \node[blue!60!black] at (13,11) {pond};
+    \draw[blue!70!black] (-1.5,8) -- (25.5,8);
+    \draw[line width=1.6pt, blue!70!black] (0,8) -- (9.286,8)
+      (16.429,8) -- (24,8);
+    \node at (12,-3.4) {(c) $\theta = 0$: not monotone};
   \end{tikzpicture}
-  \caption{Monotone regions, for horizontal lines. (a) Every horizontal line
-    meets the region in one segment (thick). (b) Around a hole, a horizontal
-    line through the pond meets the region in two segments: one set of
-    passes along such lines cannot be driven one after the other.}
+  \caption{Lines in the direction $\theta$ (blue), and the segments in which
+    they meet the region (thick). (a) Every horizontal line meets the L-shape
+    in one segment at most. (b) This line leaves the upper arm and enters the
+    lower one: two segments. (c) A horizontal line through the pond meets the
+    region in two segments: one set of passes along such lines cannot be driven
+    one after the other.}
   \label{fig:monotone}
 \end{figure}
 
@@ -62,23 +119,46 @@ $\theta$ carries at most one swath (Definition~\ref{def:swath}). The passes can
 then be driven as in Chapter~\ref{ch:swaths}: every turn joins the ends of two
 passes on the same side of the region. (For horizontal lines, other books call
 such a region \emph{$y$-monotone}, after the direction perpendicular to the
-lines.) A convex region is monotone in every direction
-(Proposition~\ref{prop:mconvexsets}~(iii)). The interior of the L-shape is
-monotone in the direction of either arm; the rectangle with a pond of
-Figure~\ref{fig:decomposition} is monotone in no direction, since every line
-through the pond meets the region on both sides of it.
+lines.)
+
+Three kinds of regions are worth keeping in mind:
+\begin{itemize}
+  \item A \emph{convex} region is monotone in every direction
+    (Proposition~\ref{prop:mconvexsets}~(iii)).
+  \item The \emph{L-shape} is not convex, and is monotone in some directions
+    only. A line at an angle from $0°$ to $90°$, followed upwards or to the
+    right, never comes back from the missing corner, at the top right: on the
+    line, neither $x$ nor $y$ decreases. So the L-shape is monotone in these
+    directions. Strictly between $90°$ and $180°$, a line that passes just above
+    the inner corner crosses the missing corner between the two arms (b).
+  \item A region \emph{with a hole} is monotone in no direction. In any
+    direction, take a line through a point of the hole. The hole, with its
+    edges, lies inside the border and does not touch another hole
+    (Definition~\ref{def:lawn}); so the line meets the region just before its
+    first point on the hole and again just after its last one, and leaves the
+    region in between.
+\end{itemize}
 
 \section{The boustrophedon decomposition}
 \label{sec:boustrophedon}
 
 In the frame where $\theta$ points along the $\ax{x}$ axis, call the lines
-parallel to $\theta$ \emph{horizontal}. The boustrophedon decomposition,
-introduced by Choset and Pignon~\cite{choset1997coverage} and described again by
-Choset~\cite{choset2000coverage} (``boustrophedon'', as the ox turns at the end
-of the furrow), cuts a polygon with holes into monotone cells in two steps.
-It is one of the cellular decompositions reviewed by Galceran and
-Carreras~\cite{galceran2013survey}, together with the other approaches to
-coverage.
+parallel to $\theta$ \emph{horizontal}. Where must the region be cut? Let a
+horizontal line, the \emph{sweep line}, move up over the region. (Its direction
+$\theta$ is called the \emph{direction of the sweep}, although the line moves
+perpendicular to it.) As long as the line meets the region in one segment,
+there is nothing to cut. When this segment splits in two, at the lowest point
+of a hole for instance, a cell must end and two others begin. The segments can
+split, join, appear or disappear only at the height of a vertex: between two
+such heights the edges that the line meets stay the same, and do not cross.
+So it is enough to stop the line at each vertex.
+
+The \emph{boustrophedon decomposition} (``as the ox turns'' at the end of the
+furrow), introduced by Choset and Pignon~\cite{choset1997coverage} and described
+again by Choset~\cite{choset2000coverage}, follows this idea to cut a polygon
+with holes into monotone cells, in two steps. It is one of the cellular
+decompositions reviewed by Galceran and Carreras~\cite{galceran2013survey},
+together with the other approaches to coverage.
 
 \begin{description}
   \item[Cut.]
@@ -99,6 +179,110 @@ coverage.
 Two pieces, or a cell and a piece, are \emph{neighbours} across a line if
 their sides on that line share a segment of positive length (pieces that
 share only a point are not).
+
+\begin{example}[unbreakable]{A pond, vertex after vertex}{pondsweep}
+  The region of Figure~\ref{fig:decomposition} is a rectangle of
+  \SI{20}{\metre} by \SI{14}{\metre} with a pond of vertices $(7, 5)$, $(12,
+  4)$, $(13, 9)$ and $(8, 10)$. The sweep line is horizontal. It stops at the
+  six heights $0, 4, 5, 9, 10, 14$, which cut the region into eight pieces, $a$
+  to $h$. The piece $b$, for instance, lies between $y = 4$ and $y = 5$, from
+  the left border to the pond: its bottom side goes from $x = 0$ to $x = 12$,
+  its top side from $x = 0$ to $x = 7$. We follow the merge from line to line.
+  \begin{center}
+  \begin{tabular}{@{}rllll@{}}
+    \toprule
+    $y$ & vertex & below & above & what the merge does \\
+    \midrule
+    $0$ & bottom of the rectangle & none & $a$ & $a$ starts the cell $1$ \\
+    $4$ & $(12, 4)$ & $a$ & $b$, $c$ & $a$ has two neighbours above: \\
+        & & & & $b$ starts the cell $2$, $c$ the cell $3$ \\
+    $5$ & $(7, 5)$ & $b$, $c$ & $d$, $e$ & one to one: $d$ joins $b$ in the
+      cell $2$, \\
+        & & & & $e$ joins $c$ in the cell $3$ \\
+    $9$ & $(13, 9)$ & $d$, $e$ & $f$, $g$ & one to one: $f$ joins the cell
+      $2$, \\
+        & & & & $g$ the cell $3$ \\
+    $10$ & $(8, 10)$ & $f$, $g$ & $h$ & $h$ has two neighbours below: \\
+        & & & & $h$ starts the cell $4$ \\
+    $14$ & top of the rectangle & $h$ & none & the cell $4$ ends \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  The result is four cells: $1 = a$, $2 = b \cup d \cup f$ on the left of the
+  pond, $3 = c \cup e \cup g$ on its right, $4 = h$. The two cuts that
+  remain go through the lowest and the highest vertex of the pond.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/decomposition}
+  \caption{The region of Example~\ref{ex:pondsweep}. Left: cut by the
+    horizontal lines through its vertices (dashed red) into eight pieces. Right:
+    merged into four monotone cells. At the red dots, a horizontal line that
+    moves up goes from meeting the region in one segment to meeting it in two,
+    or from two to one.}
+  \label{fig:decomposition}
+\end{figure}
+
+What if several vertices are at the same height? One line passes through all of
+them, and the rule looks at all the pieces that touch this line. In
+Figure~\ref{fig:sameheight}~(a) the bottom edge of the pond is horizontal: the
+piece below it has two neighbours above, and two cells start, as at a single
+vertex.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.62\textwidth}
+  \begin{tikzpicture}[scale=0.75, >=Stealth, font=\small]
+    \fill[green!15] (0,0) rectangle (4,4);
+    \draw[thick, green!40!black] (0,0) rectangle (4,4);
+    \filldraw[thick, draw=green!40!black, fill=blue!20] (1.4,1.3)
+      rectangle (2.7,2.7);
+    \draw[dashed, red!70!black] (-0.3,1.3) -- (4.3,1.3)
+      (-0.3,2.7) -- (4.3,2.7);
+    \fill[red!70!black] (1.4,1.3) circle (0.08) (2.7,1.3) circle (0.08);
+    \node at (2,0.65) {1};
+    \node at (0.7,2) {2};
+    \node at (3.35,2) {3};
+    \node at (2,3.35) {4};
+    \node at (2,-0.5) {(a)};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.75, >=Stealth, font=\small]
+    \fill[green!15] (0,0) rectangle (5.2,4);
+    \draw[thick, green!40!black] (0,0) rectangle (5.2,4);
+    \filldraw[thick, draw=green!40!black, fill=blue!20] (1.5,0.6)
+      -- (2.2,1.3) -- (1.5,2) -- (0.8,1.3) -- cycle;
+    \filldraw[thick, draw=green!40!black, fill=blue!20] (3.6,2)
+      -- (4.3,2.7) -- (3.6,3.4) -- (2.9,2.7) -- cycle;
+    \draw[dashed, red!70!black] (-0.3,0.6) -- (5.5,0.6)
+      (-0.3,2) -- (5.5,2) (-0.3,3.4) -- (5.5,3.4);
+    \fill[red!70!black] (1.5,2) circle (0.08) (3.6,2) circle (0.08);
+    \node at (0.45,1.6) {$A$};
+    \node at (3.6,1.3) {$B$};
+    \node at (1.5,2.7) {$C$};
+    \node at (4.75,2.4) {$D$};
+    \node at (2.6,-0.5) {(b)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\textwidth}
+  \caption{Two vertices at the same height (red dots); only the cuts that
+    remain are drawn. (a) A pond with horizontal edges: four cells. (b) The top
+    of one pond (blue) at the height of the bottom of the other: no merge across
+    the line in the middle, six cells.}
+  \label{fig:sameheight}
+  \end{minipage}
+\end{figure}
+
+In Figure~\ref{fig:sameheight}~(b), one pond ends at the height where another
+one begins. Two cells end below the line, $A$ and $B$, and there are two pieces
+above it, $C$ and $D$. The piece $C$ has two neighbours below, $A$ and $B$; the
+cell $B$ has two above, $C$ and $D$. The only neighbour of $A$ is $C$, but $A$
+is not the only neighbour of $C$: they are not merged. The only neighbour of $D$
+is $B$, but $B$ has two: they are not merged either. So $C$ and $D$ both start a
+new cell, and there are six cells in all.
+
+In Example~\ref{ex:pondsweep} every piece had two horizontal sides and two other
+straight sides. This is always so (one of the horizontal sides can shrink to a
+point), and such a piece is easy to mow in any direction.
 
 \begin{proposition}{Pieces are trapezoids}{trapezoids}
   Each piece of a strip between two consecutive vertex lines is a trapezoid
@@ -195,6 +379,11 @@ share only a point are not).
   therefore the piece is monotone in every direction.
 \end{proof}
 
+A single piece is monotone. But a cell can be made of many pieces, one on top
+of the other, as the cell $2$ of Example~\ref{ex:pondsweep}: is it still
+monotone? Yes, because at each merge the two parts share a segment of the line
+between them (Figure~\ref{fig:merge}).
+
 \begin{proposition}{Merging keeps monotone cells}{merge}
   Let $A$ be a monotone cell contained in the half-plane $y \le
   y_{\mathrm{cut}}$, with its top on the line $y = y_{\mathrm{cut}}$, and
@@ -206,6 +395,28 @@ share only a point are not).
   the direction of the sweep. The cells cover the region, and two cells have
   only boundary points in common.
 \end{proposition}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.47\textwidth}
+  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
+    \fill[green!20] (0,0) -- (4,0) -- (4.3,1.5) -- (-0.3,1.5) -- cycle;
+    \fill[green!35] (0.3,1.5) -- (3.6,1.5) -- (3.2,3) -- (0.8,3) -- cycle;
+    \draw[dashed, red!70!black] (-0.8,1.5) -- (5.0,1.5);
+    \draw[line width=1.6pt, blue!70!black] (-0.16,0.8) -- (4.16,0.8)
+      (0.62,2.45) -- (3.35,2.45) (-0.3,1.5) -- (4.3,1.5);
+    \node at (2,0.35) {$A$};
+    \node at (2,2.05) {$B$};
+    \node[right] at (5.0,1.5) {$y = y_{\mathrm{cut}}$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\textwidth}
+  \caption{A monotone cell $A$ and a monotone piece $B$, neighbours across the
+    line $y = y_{\mathrm{cut}}$. A horizontal line (blue: three of them)
+    meets $A$ only, or $B$ only, or, at $y = y_{\mathrm{cut}}$, two segments
+    that overlap: always a single segment.}
+  \label{fig:merge}
+  \end{minipage}
+\end{figure}
 
 \begin{proof}
   \emph{Step 1: the union of two neighbours.}
@@ -238,86 +449,99 @@ where a cell has two pieces above it, joining the cell to one of them would be
 an arbitrary choice, and the ends of the passes would jump at the line: below
 it the passes extend under both pieces, above it they stop at the end of one.
 
-When does a piece below a line have two neighbours above it? Along the line,
+Which cuts remain in the end? A cut remains where a piece has two neighbours
+across the line. When does a piece below a line have two neighbours above it?
+Along the line,
 the top side of the piece is one segment. Two pieces above touch it only if,
 at some point of that segment, the region above the line stops while the
 region below goes on: the boundary touches the line there from above. This
-happens in two cases:
+happens in two cases (Figure~\ref{fig:criticalpoint}):
 \begin{itemize}
   \item at a vertex on the line whose two edges both go up, such as the lowest
-    vertex of a hole (Figure~\ref{fig:criticalpoint}, b);
+    vertex of a hole (a);
   \item along a horizontal edge of the boundary (or several in a row) that has
     the region below the edge and, above the line, on both sides of the edge,
-    such as a horizontal bottom edge of a hole.
+    such as a horizontal bottom edge of a hole (c).
 \end{itemize}
-The same holds upside down for a piece above with two neighbours below. Such
-a place is a \emph{critical point} of the sweep: when a horizontal line moves
+The same holds upside down for a piece above with two neighbours below (b).
+Such a place is a \emph{critical point} of the sweep: when the sweep line moves
 up past this place, a segment in which the line meets the region splits into
-two, or two segments join into one. (The number of segments also changes at the
-bottom and at the top of a bump of the border, where a segment appears or
-disappears. No piece has two neighbours there, so we do not call these places
-critical.)
+two, or two segments join into one. (The number of segments also changes where
+a part of the region begins or ends, such as at the lowest and at the highest
+point of the border: there a segment appears or disappears. No piece has two
+neighbours there, so we do not call these places critical.)
 
 A horizontal edge that has the region below it, and above the line on one side
-only, is not a critical point. This is the case of the edge at the inner
+only, is not a critical point (d). This is the case of the edge at the inner
 corner of the L-shape: the piece below has a single neighbour above
 (Section~\ref{sec:endrule} deals with that case).
 
-At every vertex line without a critical point, each piece has at most one
-neighbour across the line, and is then the only neighbour of that piece (a
-piece has none where the region ends, at the top or the bottom of a bump of the
-border). So with the one-to-one rule alone, all these cut lines disappear in
-the merge, and on the line of a critical point only the cut between the pieces
-that meet there remains (the next section adds a second rule).
-In Figure~\ref{fig:decomposition}, the eight pieces of the rectangle
-with a pond become four cells, and the cuts that remain go through the lowest
-and the highest vertex of the pond (Figure~\ref{fig:criticalpoint}).
-
 \begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=0.85, >=Stealth, font=\small]
-    \begin{scope}
-      \fill[green!20] (0,0) -- (4,0) -- (4.3,1.5) -- (-0.3,1.5) -- cycle;
-      \fill[green!35] (0.3,1.5) -- (3.6,1.5) -- (3.2,3) -- (0.8,3) -- cycle;
-      \draw[dashed, red!70!black] (-0.8,1.5) -- (5.0,1.5);
-      \node at (2,0.7) {$A$};
-      \node at (2,2.2) {$B$};
-      \node[right] at (5.0,1.5) {$y = y_{\mathrm{cut}}$};
-      \node at (2,-0.6) {(a) a merge};
-    \end{scope}
-    \begin{scope}[xshift=8cm]
-      \fill[green!20] (0,0) rectangle (5,4);
-      \fill[blue!20] (2.5,1.4) -- (3.6,2.3) -- (2.5,3.4) -- (1.4,2.3) -- cycle;
-      \draw[thick, green!40!black] (2.5,1.4) -- (3.6,2.3) (2.5,1.4)
-        -- (1.4,2.3);
-      \draw[dashed, red!70!black] (-0.5,1.4) -- (5.5,1.4);
-      \fill[red!70!black] (2.5,1.4) circle (0.07);
-      \node at (2.5,0.7) {one piece};
-      \node at (0.8,2.4) {left};
-      \node at (4.2,2.4) {right};
-      \node[blue!60!black] at (2.5,2.3) {pond};
-      \node at (2.5,-0.6) {(b) a critical point};
-    \end{scope}
+  \begin{tikzpicture}[scale=0.82, >=Stealth, font=\small]
+    \fill[green!20] (0,0) rectangle (4,2.8);
+    \filldraw[thick, draw=green!40!black, fill=white] (0.9,2.8) -- (2,1.4)
+      -- (3.1,2.8);
+    \draw[dashed, red!70!black] (-0.1,1.4) -- (4.1,1.4);
+    \fill[red!70!black] (2,1.4) circle (0.08);
+    \draw[line width=1.6pt, blue!70!black] (0,0.8) -- (4,0.8)
+      (0,2.1) -- (1.45,2.1) (2.55,2.1) -- (4,2.1);
+    \node at (2,-0.4) {(a) one, then two};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.82, >=Stealth, font=\small]
+    \fill[green!20] (0,0) rectangle (4,2.8);
+    \filldraw[thick, draw=green!40!black, fill=white] (0.9,0) -- (2,1.4)
+      -- (3.1,0);
+    \draw[dashed, red!70!black] (-0.1,1.4) -- (4.1,1.4);
+    \fill[red!70!black] (2,1.4) circle (0.08);
+    \draw[line width=1.6pt, blue!70!black] (0,2.1) -- (4,2.1)
+      (0,0.7) -- (1.45,0.7) (2.55,0.7) -- (4,0.7);
+    \node at (2,-0.4) {(b) two, then one};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.82, >=Stealth, font=\small]
+    \fill[green!20] (0,0) rectangle (4,2.8);
+    \filldraw[thick, draw=green!40!black, fill=white] (1.2,2.8) -- (1.2,1.4)
+      -- (2.8,1.4) -- (2.8,2.8);
+    \draw[dashed, red!70!black] (-0.1,1.4) -- (4.1,1.4);
+    \draw[line width=1.6pt, red!70!black] (1.2,1.4) -- (2.8,1.4);
+    \draw[line width=1.6pt, blue!70!black] (0,0.8) -- (4,0.8)
+      (0,2.1) -- (1.2,2.1) (2.8,2.1) -- (4,2.1);
+    \node at (2,-0.4) {(c) one, then two};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=0.82, >=Stealth, font=\small]
+    \fill[green!20] (0,0) -- (4,0) -- (4,1.4) -- (2,1.4) -- (2,2.8)
+      -- (0,2.8) -- cycle;
+    \draw[thick, green!40!black] (4,0) -- (4,1.4) -- (2,1.4) -- (2,2.8);
+    \draw[dashed, red!70!black] (-0.1,1.4) -- (2,1.4);
+    \draw[line width=1.6pt, blue!70!black] (0,0.8) -- (4,0.8)
+      (0,2.1) -- (2,2.1);
+    \node at (2,-0.4) {(d) one, then one};
   \end{tikzpicture}
-  \caption{(a) A monotone cell $A$ and a monotone piece $B$ that touch along
-    the line $y = y_{\mathrm{cut}}$, each the only neighbour of the other:
-    their union is
-    monotone, and the cut between them disappears. (b) At the lowest vertex
-    of a hole (red), both edges go up and the region is on both sides: the
-    piece below has two neighbours above, the merge stops, and the cut
-    through this critical point remains.}
+  \caption{What a horizontal line that moves up meets (region green, segments
+    blue) below and above the line of a vertex (dashed). (a) A critical point
+    (red) at the lowest vertex of a hole (white), (b) at the highest one, (c)
+    along a horizontal edge. (d) An inner corner like that of the L-shape: the
+    segment becomes shorter, but does not split, and the place is not critical.}
   \label{fig:criticalpoint}
 \end{figure}
+
+At every vertex line without a critical point, each piece has at most one
+neighbour across the line, and is then the only neighbour of that piece (a
+piece has none where the region ends, as at the top of the border). So with the
+one-to-one rule alone, all these cut lines disappear in the merge: this is what
+happened at $y = 5$ and $y = 9$ in Example~\ref{ex:pondsweep}. On the line of a
+critical point only the cut between the pieces that meet there remains (the next
+section adds a second rule).
 
 \section{Keeping the ends of the passes in line}
 \label{sec:endrule}
 
-The interior of the L-shape is monotone for $\theta = 0$, so the merge
-alone gives a single cell, the union of the two cells of
-Figure~\ref{fig:decomposition}, bottom left. Yet the
-passes of the lower arm end \SI{13}{\metre} further right than those of
-the upper arm, and the order with jumps mixes long and short
-passes. The planner adds a rule.
+The interior of the L-shape is monotone for $\theta = 0$, so the merge alone
+gives a single cell: the one of Figure~\ref{fig:lshapecells}, left, with the
+short passes of Example~\ref{ex:lsplit}. The passes of the lower arm end
+\SI{13}{\metre} further right than those of the upper arm, and the order with
+jumps mixes long and short passes. How can the planner notice this during the
+sweep? By comparing, at each cut line, the ends of the cell below and of the
+piece above.
 
 \begin{definition}{End jump}{endjump}
   Across a cut line, the \emph{end jump} between a cell $A$ below and a
@@ -327,12 +551,20 @@ passes. The planner adds a rule.
 \end{definition}
 
 The planner merges $A$ and $B$ only if their end jump is at most
-$j_{\max}$, \SI{1}{\metre} by default.
+$j_{\max}$, \SI{1}{\metre} by default. In the interior of the L-shape, the top
+side of $A$ goes from $x = \cnum{lcxa}$ to $x = \cnum{lcxc}$ and the bottom side
+of $B$ from $x = \cnum{lcxa}$ to $x = \cnum{lcxb}$. The left ends are at the
+distance $0$, the right ends at the distance $\cnum{lcxc} - \cnum{lcxb} =
+\SI{\cnum{lcrightxW}}{\metre}$. So the end jump is
+\SI{\cnum{lcrightxW}}{\metre}, more than $j_{\max}$, and $B$ starts a new cell.
+In Example~\ref{ex:pondsweep}, on the contrary, the top side of $b$ and the
+bottom side of $d$ both go from $x = 0$ to $x = 7$: the end jump is $0$, and the
+same holds for the other merges. The new rule changes nothing there.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.3, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=0.27, >=Stealth, font=\small]
     \fill[green!20] (0,0) rectangle (24,9);
     \fill[green!35] (0,9) rectangle (11,20);
     \draw[thick, green!40!black] (0,0) -- (24,0) -- (24,9) -- (11,9)
@@ -358,13 +590,44 @@ $j_{\max}$, \SI{1}{\metre} by default.
   \end{minipage}
 \end{figure}
 
-When $A$ and $B$ are each the only neighbour of the other, the end jump
-measures a length of boundary. The two sides are on the same
-line. Where one of them goes on and the other has stopped, the region is on
-one side of the line only: a piece on the other side would be a second
-neighbour. So this part of the line is on the boundary. Therefore the end jump
-is the length of boundary on the line at the left end or at the right end,
-whichever is larger.
+The \SI{13}{\metre} are the length of the edge of the boundary that lies on the
+cut line. This is general, and says which cuts the rule adds: those along the
+long edges parallel to the passes.
+
+\begin{proposition}{What the end jump measures}{endjump}
+  Let the cell $A$ and the piece $B$ be each the only neighbour of the other
+  across a cut line. Then, at the left ends and at the right ends of their two
+  sides on this line, the part of the line between the two ends belongs to the
+  boundary of the region. The end jump is the length of the longer of these two
+  parts.
+\end{proposition}
+
+\begin{proof}
+  We look at the right ends; exchanging left and right gives the proof for the
+  left ones. If the two right ends are the same point, there is nothing to
+  prove. Suppose first that the side of $A$ goes further right than the side of
+  $B$, and let $I$ be the segment of the line between the two right ends. We
+  show that the region is below $I$, but not above.
+
+  \emph{Below $I$.} The segment $I$ is a part of the top side of $A$, so there
+  are points of the region just below each point of $I$.
+
+  \emph{Above $I$.} If the bottom side of a piece shared a segment of positive
+  length with $I$, this piece would share it with $A$, and would be a second
+  neighbour of $A$, against the hypothesis. So the pieces above the line touch
+  $I$ in isolated points at most (such as the lowest vertex of a triangle).
+  There are finitely many pieces; hence, except at finitely many points of $I$,
+  the points just above $I$ are outside the region.
+
+  \emph{Conclusion.} Except at finitely many points, each point of $I$ has
+  points of the region and points outside it as near as we like; therefore this
+  point is on the boundary. The boundary is closed, so the points left out are
+  on it too. If the side of $B$ goes further right instead, exchange above and
+  below, and $A$ and $B$.
+
+  By Definition~\ref{def:endjump}, the end jump is the larger of the lengths of
+  the two parts.
+\end{proof}
 
 On a curved boundary such edges are short or absent, and the cells still
 merge. Where the boundary has a long edge parallel to the passes, as at the
@@ -377,7 +640,11 @@ two arms.
     \item \emph{An edge almost parallel to the passes.} Along an edge at the
       angle $\alpha > 0$ to the passes, the ends of two neighbouring passes are
       $\lambda/\tan\alpha$ apart ($\lambda$: spacing of the passes), a distance
-      that grows without bound when $\alpha$ tends to $0$. But no cut line
+      that grows without bound when $\alpha$ tends to $0$: for the default
+      mower,
+      $\cnum{lambda}/\tan 5° =
+      \SI{\fpeval{round(\cnum{lambda} / tand(5), 1)}}{\metre}$ at $5°$. But no
+      cut line
       contains the edge, so the end jump is $0$ at both its ends. If the
       inner corner of Figure~\ref{fig:endjump} is raised by a few centimetres,
       the merge gives a single cell again.
@@ -390,81 +657,137 @@ two arms.
   Such cells are still monotone and can be mowed, usually with longer turns.
 \end{aside}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{figures/decomposition}
-  \caption{Top: a \SI{20}{\metre} by \SI{14}{\metre} region with a pond, cut
-    by the horizontal lines through its vertices (dashed red) into eight
-    trapezoids, then merged into four
-    monotone cells. The cuts left go through the critical points (red dots):
-    there, a horizontal line that moves up goes from meeting the region in
-    one segment to meeting it in two, or from two to one. Bottom: the
-    interior of the L-shape left by two headland
-    passes. Left: with $\theta = 0$, one-to-one merging alone would give a
-    single cell; the rule on the ends of the passes
-    (Section~\ref{sec:endrule}) keeps the two arms apart. Right: the
-    decomposition the planner keeps, the cut vertical and each cell with its
-    own direction (blue: the swaths).}
-  \label{fig:decomposition}
-\end{figure}
-
 \section{Choosing the cuts and the directions}
 \label{sec:cuts}
 
-The decomposition depends on the direction of the sweep, and each cell can
-then be mowed in its own direction, as long as it is monotone in that
-direction. Oksanen and Visala~\cite{oksanen2009coverage} plan agricultural
-fields in the same spirit: a trapezoidal decomposition of the field, and a
-search for the best driving direction of each part. The planner tries the
-same candidate directions as in Chapter~\ref{ch:swaths} (the edges of the
-convex hull longer than \SI{0.5}{\metre}, and every $15°$), and for each of
-them:
+Two choices are left. The first is the direction of the sweep: on the L-shape,
+a horizontal sweep line cuts along the horizontal edge at the inner corner,
+and a vertical one along the vertical edge. The second is the direction of the
+passes in each cell: it can differ from the direction of the sweep and from one
+cell to the next, as long as the cell is monotone in it. Oksanen and
+Visala~\cite{oksanen2009coverage} plan agricultural fields in the same spirit: a
+trapezoidal decomposition of the field, and a search for the best driving
+direction of each part.
 
+The planner makes both choices by comparing estimated times. If the passes of a
+cell in the direction $\theta$ follow $N$ swaths of lengths $\ell_1, \dots,
+\ell_N$, the estimate of this cell is that of Figure~\ref{fig:direction}:
+\[
+  t_{\mathrm{est}}(\theta) = \frac{\ell_1 + \dots + \ell_N}{v_{\mathrm{mow}}} +
+  (N - 1)\, T(1) ,
+\]
+the passes at mowing speed, and a turn to the next pass after each of them but
+the last ($T(1) = \SI{\cnum{Tone}}{\second}$ for the default mower,
+Definition~\ref{def:passorder}). With the order with jumps, $T(1)$ is replaced
+by the time of a turn over the smallest jump that the mower turns forward: three
+passes for the default mower, $T(3) = \SI{\cnum{Tthree}}{\second}$.
+
+The planner tries the same candidate directions as in Chapter~\ref{ch:swaths}
+(the edges of the convex hull longer than \SI{0.5}{\metre}, and every $15°$) for
+the sweep. For each of them, it does the following.
 \begin{description}
   \item[Decomposes.]
     \leavevmode\\
-    It cuts and merges as above, then merges each cell smaller than $4w^2$
-    (\SI{\cnum{mincell}}{\metre\squared} for the default mower) into a
-    neighbour: the one with the
-    longest
-    shared boundary for which the union is a single polygon and is still
-    monotone in the direction of the sweep (tested on lines
-    \SI{0.2}{\metre} apart).
+    It cuts and merges as above. A very small cell is not worth a drive to it:
+    each cell smaller than $4w^2$ (\SI{\cnum{mincell}}{\metre\squared} for the
+    default mower) is merged into a neighbour. Among the neighbours for which
+    the union is a single polygon, still monotone in the direction of the sweep,
+    the planner takes the one with the longest shared boundary.
   \item[Chooses a direction per cell.]
     \leavevmode\\
-    Among the candidate directions of the cell in which it is monotone, the
-    one with the smallest estimated time (the estimate of
-    Figure~\ref{fig:direction}; with the order with jumps, each turn is
-    counted as a turn over the smallest jump that the mower turns forward,
-    three passes for the default mower); if there is none, the direction of the
-    sweep, in which the cell is monotone by Proposition~\ref{prop:merge} (up to
-    the test on lines above, if a small cell has been merged into it). The
-    candidate directions are tested on lines \SI{0.2}{\metre} apart too. A
-    strip lower than this, in which the lines meet the cell twice, can escape
-    the test: in Figure~\ref{fig:gardencells}, right, the horizontal lines
-    that cross the lowest few centimetres of the headland of the tree meet the
-    cell $3$ on both sides of this headland.
+    Among the candidate directions of the cell in which it is monotone, it
+    takes the one with the smallest $t_{\mathrm{est}}$. If there is none, it
+    takes the direction of the sweep, in which the cell is monotone by
+    Proposition~\ref{prop:merge}.
   \item[Estimates the time.]
     \leavevmode\\
-    The sum of the estimates of the cells, plus \SI{30}{\second} per cell
-    for reaching it.
+    It adds the estimates of the cells, plus \SI{30}{\second} per cell for
+    reaching it.
 \end{description}
+It keeps the decomposition with the smallest total. One detail: the planner
+tests whether a cell is monotone on lines \SI{0.2}{\metre} apart only. A strip
+lower than this, in which the lines meet the cell twice, can escape the test: in
+Figure~\ref{fig:gardencells}, right, the horizontal lines that cross the lowest
+few centimetres of the headland of the tree meet the cell $3$ on both sides of
+this headland. (For the same reason, after the merge of a small cell, the cell
+can fail to be monotone in the direction of the sweep in such a strip.)
 
-It keeps the decomposition with the smallest estimate. For the default
-mower, on the L-shape with two headland passes, it
-cuts vertically: the upper arm and the part of the lower arm below it make
-one cell of \SI{\cnum{decvert}}{\metre\squared}, mowed with vertical
-passes, and the rest of the lower arm a cell of
-\SI{\cnum{dechoriz}}{\metre\squared}, with
-horizontal passes (Figure~\ref{fig:decomposition}, bottom right). On the
-garden it finds four cells (Figure~\ref{fig:gardencells}). There, the headland
+\begin{example}{The L-shape, by hand}{lcut}
+  Take the default mower, the lateral order and the interior of
+  Example~\ref{ex:lsplit}, cut along the vertical line through the inner corner
+  into two rectangles (Figure~\ref{fig:lshapecells}, right).
+
+  \emph{The right cell, horizontal passes.} It is
+  \SI{\cnum{lcrightxW}}{\metre} long and has the width $W =
+  \SI{\cnum{lcrightW}}{\metre}$ across the passes. By
+  Proposition~\ref{prop:passcount},
+  \[
+    N = 1 + \Bigl\lceil \frac{\cnum{lcrightW} - \cnum{mw} + 2 \times
+      \cnum{om}}{\cnum{lambda}} \Bigr\rceil = 1 + \lceil \cnum{lcrightq} \rceil
+      = \cnum{lcrightN} .
+  \]
+  Each swath stops $r = \SI{\cnum{mr}}{\metre}$ before each end of the cell, so
+  its length is $\cnum{lcrightxW} - 2 \times \cnum{mr} =
+  \SI{\cnum{lcrightlen}}{\metre}$. The estimate is
+  \[
+    t_{\mathrm{est}} = \frac{\cnum{lcrightN} \times
+      \cnum{lcrightlen}}{\cnum{mvmow}} + \cnum{lcrightNt} \times \cnum{Tone}
+      = \cnum{lcrightmow} + \cnum{lcrightturns} =
+      \SI{\cnum{lcrighttime}}{\second} .
+  \]
+
+  \emph{The other cases}, computed in the same way:
+  \begin{center}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    cell & passes & $W$ & $N$ & length of the passes & $t_{\mathrm{est}}$ \\
+    \midrule
+    right & horizontal & \SI{\cnum{lcrightW}}{\metre} & \cnum{lcrightN} &
+      $\cnum{lcrightN} \times \cnum{lcrightlen} =
+      \SI{\cnum{lcrightsum}}{\metre}$ &
+      \SI{\cnum{lcrighttime}}{\second} \\
+    right & vertical & \SI{\cnum{lcrightxW}}{\metre} & \cnum{lcrightxN} &
+      $\cnum{lcrightxN} \times \cnum{lcrightxlen} =
+      \SI{\cnum{lcrightxsum}}{\metre}$ &
+      \SI{\cnum{lcrightxtime}}{\second} \\
+    left & horizontal & \SI{\cnum{lcleftxW}}{\metre} & \cnum{lcleftxN} &
+      $\cnum{lcleftxN} \times \cnum{lcleftxlen} =
+      \SI{\cnum{lcleftxsum}}{\metre}$ &
+      \SI{\cnum{lcleftxtime}}{\second} \\
+    left & vertical & \SI{\cnum{lcleftW}}{\metre} & \cnum{lcleftN} &
+      $\cnum{lcleftN} \times \cnum{lcleftlen} =
+      \SI{\cnum{lcleftsum}}{\metre}$ &
+      \SI{\cnum{lclefttime}}{\second} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  In each cell the length of the passes changes by less than \SI{10}{\percent}
+  with the direction, while the number of turns more than doubles. So the right
+  cell gets horizontal passes and the left one vertical passes.
+
+  \emph{The total} for the two cells is $\cnum{lcrighttime} + \cnum{lclefttime}
+  + 2 \times 30 = \SI{\cnum{lctotal}}{\second}$. For the whole interior as a
+  single cell with its \cnum{lconeN} horizontal passes, of total length
+  \SI{\cnum{lconesum}}{\metre}, it is $\cnum{lconesum}/\cnum{mvmow} +
+  \cnum{lconeNt} \times \cnum{Tone} + 30 = \SI{\cnum{lconetotal}}{\second}$. By
+  these estimates, two cells save \SI{\cnum{lcgain}}{\second}.
+
+  \emph{The other cut}, horizontal, along the top of the lower arm, gives
+  $\cnum{lclowN} + \cnum{lcupN}$ passes too, and
+  \SI{\cnum{lcother}}{\second}, only \SI{\cnum{lcothermore}}{\second} more. The
+  planner keeps the vertical one.
+\end{example}
+
+The two cells of the L-shape have the areas \SI{\cnum{decvert}}{\metre\squared}
+(left) and \SI{\cnum{dechoriz}}{\metre\squared} (right). On the garden the
+planner finds four cells (Figure~\ref{fig:gardencells}). There, the headland
 around each hole joins the headland along the border: the interior has two
 deep notches instead of holes, and some lines still meet it in several
 segments.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/garden_cells}
+  \includegraphics[width=0.8\textwidth]{figures/garden_cells}
   \caption{The interior of the garden left by two headland passes, cut into
     cells (labels: the cell and the direction of its passes; blue: the
     swaths). Left: every cell mowed in the direction of the sweep. Right:
@@ -477,15 +800,24 @@ segments.
 \section{Mowing cell by cell}
 \label{sec:cellbycell}
 
-The planner of this chapter mows the headland, then the cells one after
-the other, each time the cell whose two outermost swaths (the first and
-the last by lateral position) have an end closest to the mower; with the
-order with jumps, the cell may then be entered elsewhere, at an end of the
-first or the last pass of its order. Each cell is
-mowed by the passes of Chapter~\ref{ch:swaths}, entered by the way whose
-entry the mower reaches fastest, and the mower drives to the next cell
-with the blades off. This order of the cells is greedy; Chapter~\ref{ch:order}
-chooses the order by an exact method.
+In which order are the cells mowed? This chapter takes a simple rule; the next
+one chooses the order by an exact method. The planner mows the headland, then
+the cells one after the other. Each time, it goes to the nearest cell: the one
+whose two outermost swaths (the first and the last by lateral position) have an
+end closest to the mower. A rule of this kind, which takes the best next step
+without looking further, is called \emph{greedy}. Each cell is mowed by the
+passes of Chapter~\ref{ch:swaths}, entered by the way whose entry the mower
+reaches fastest, and the mower drives to the next cell with the blades off.
+(With jumps, the first and the last pass driven need not be the outermost.)
+
+On the L-shape with the lateral order, for instance, the headland ends with the
+rear axle at $(\cnum{cpendx}, \cnum{cpendy})$. The nearest end of an outermost
+swath is at \SI{\cnum{cpgapright}}{\metre} in the right cell and at
+\SI{\cnum{cpgapleft}}{\metre} in the left one (Figure~\ref{fig:lshapecells},
+right). So the mower goes to the right cell, in
+\SI{\cnum{cptransferright}}{\second}; only the left cell remains, which it
+reaches from the last pass of the right one in
+\SI{\cnum{cptransferleft}}{\second}.
 
 A pass may now end on a cut, inside the lawn, rather than on the headland.
 The turn there runs over the neighbouring cell, which is lawn: the
@@ -518,11 +850,15 @@ with jumps.
 \end{center}
 
 On the L-shape the two cells save \SI{\cnum{cpsavingadjacent}}{\minute}
-over the single cell of Chapter~\ref{ch:swaths} with the lateral order, and
-\SI{\cnum{cpsavingskip}}{\minute} with the order with jumps
-(\SI{\cnum{patl_shapeskiptime}}{\minute} there,
-\SI{\cnum{cpl_shapeskiptime}}{\minute} here): with the ends of the passes in
-line, the jumps pay off again. The
+over the single cell of Chapter~\ref{ch:swaths} with the lateral order. This is
+\SI{\fpeval{round(60 * \cnum{cpsavingadjacent}, 0)}}{\second}, more than the
+\SI{\cnum{lcgain}}{\second} estimated in Example~\ref{ex:lcut}, mainly because
+the drives to the two cells take less than the \SI{30}{\second} counted for
+each. With the
+order with jumps, they save
+\SI{\cnum{cpsavingskip}}{\minute} (\SI{\cnum{patl_shapeskiptime}}{\minute}
+there, \SI{\cnum{cpl_shapeskiptime}}{\minute} here): with the ends of the passes
+in line, the jumps pay off again. The
 rectangle is a single cell, and its plan is that of
 Chapter~\ref{ch:swaths}. For the first time the planner has a plan for the
 garden, on all sides of its holes, with no collision, in
@@ -548,7 +884,7 @@ through it, and the first two passes along each side leave a band up to
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/cell_plans}
+  \includegraphics[width=0.65\textwidth]{figures/cell_plans}
   \caption{Plans cell by cell. Top: the L-shape in two cells with the order
     with jumps (three headland passes); the vertical passes of the left
     cell turn in the headland at both ends. Bottom: the garden in four
@@ -572,6 +908,5 @@ through it, and the first two passes along each side leave a band up to
   \code{decompose} (the merge, Propositions~\ref{prop:trapezoids}
   and~\ref{prop:merge}, with the end jump of Definition~\ref{def:endjump}),
   \code{is\_monotone}, \code{merge\_small}, \code{best\_cell\_direction},
-  \code{best\_decomposition} and \code{plan\_cells}, the planner of this
-  chapter.
+  \code{best\_decomposition} and \code{plan\_cells} (the planner).
 \end{incode}

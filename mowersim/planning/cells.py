@@ -227,14 +227,16 @@ def plan_cells(lawn, mower: Mower, pattern: str = "adjacent", overlap: float = 0
     closest to the mower (a greedy order; chapter 9 chooses the order by an exact
     method). Returns (trajectory, info)."""
     from .common import Checker
-    from .headland import headland_passes_needed, link_rings, plan_headland
+    from .headland import (headland_passes_needed, lateral_half_width, link_rings,
+                           plan_headland)
     from .swaths import plan_passes, turn_ahead
     checker = Checker(lawn, mower, margin=margin)
     s = mower.cutting_width - overlap
     if headland_passes is None:
         j = 1 if pattern == "adjacent" else min_forward_jump(mower, s)
         ahead = max(turn_ahead(mower, j * s), turn_ahead(mower, (j + 1) * s))
-        headland_passes = headland_passes_needed(mower, ahead, 0.515 + margin + 0.05, s, margin)
+        headland_passes = headland_passes_needed(
+            mower, ahead, lateral_half_width(mower) + margin + 0.05, s, margin)
     hl = plan_headland(lawn, mower, passes=headland_passes, overlap=overlap, margin=margin,
                        checker=checker)
     traj = link_rings(hl.rings, mower, checker)

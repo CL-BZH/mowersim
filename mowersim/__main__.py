@@ -7,14 +7,18 @@
     python -m mowersim evaluate lawns/rectangle.json traj.json
     python -m mowersim plan lawns/rectangle.json --pattern skip --png plan.png
 
-Every command accepts ``--mower config.json``, before or after the command, to use
-your own dimensions.
+The dimensions and speeds of the mower are read from ``mower.json`` in the current
+directory; without this file, the default values of the class ``Mower`` are used.
+Every command also accepts ``--mower config.json``, before or after the command, to
+read another file.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import sys
+from pathlib import Path
 
 import matplotlib
 
@@ -27,7 +31,11 @@ from .paths import candidates, path_time
 
 
 def _mower(a) -> Mower:
-    return Mower.from_file(a.mower) if a.mower else Mower()
+    """The file given with --mower, else mower.json in the current directory, else the
+    default values. The file used is named on stderr, so the output stays the same."""
+    path = a.mower or ("mower.json" if Path("mower.json").is_file() else None)
+    print(f"mower: {path or 'default values'}", file=sys.stderr)
+    return Mower.from_file(path) if path else Mower()
 
 
 def _save_or_show(fig, path):
@@ -121,7 +129,7 @@ def cmd_plan(a):
     from .viz import animate, plot_result
     lawn, m = Lawn.from_file(a.lawn), _mower(a)
     traj, info = plan(lawn, m, pattern=a.pattern, order=a.order, smooth=a.smooth,
-                      directions=a.directions)
+                      directions=a.directions, margin=a.margin)
     breakdown = {k: round(v, 1) for k, v in time_breakdown(traj, m).items()}
     if a.follow is not None:
         from .follow import Follower, follow
@@ -150,7 +158,8 @@ def cmd_plan(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m mowersim")
-    ap.add_argument("--mower", help="JSON file with the mower's dimensions and speeds")
+    ap.add_argument("--mower", help="JSON file with the mower's dimensions and speeds "
+                                    "(default: mower.json in the current directory)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("show")
     s.add_argument("lawn")
@@ -187,6 +196,9 @@ def main(argv=None):
                    help="order of the passes (course, chapter 7); best tries both")
     s.add_argument("--order", choices=("optimal", "greedy"), default="optimal",
                    help="order of the cells (course, chapter 9)")
+    s.add_argument("--margin", type=float, default=0.05, metavar="M",
+                   help="distance in m kept between the mower and the boundary (default "
+                        "0.05; more if the position is not exact, course, chapter 11)")
     s.add_argument("--smooth", action="store_true",
                    help="curvature ramps for a steering of limited speed (course, chapter 10)")
     s.add_argument("--directions", choices=("estimate", "search"), default="estimate",
@@ -203,7 +215,8 @@ def main(argv=None):
     s.set_defaults(func=cmd_plan)
     for s in sub.choices.values():   # --mower also after the command (does not override)
         s.add_argument("--mower", default=argparse.SUPPRESS,
-                       help="JSON file with the mower's dimensions and speeds")
+                       help="JSON file with the mower's dimensions and speeds "
+                            "(default: mower.json in the current directory)")
     a = ap.parse_args(argv)
     if getattr(a, "png", None):
         matplotlib.use("Agg")

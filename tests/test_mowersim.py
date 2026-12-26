@@ -767,3 +767,25 @@ def test_smoothed_ring_round_the_tree_stays_near_the_ring():
     assert path_distance(ring.start, ring.segments, kept.segments) <= MAX_SHIFT
     assert stats.failed == 1 and evaluate(lawn, M, kept).cut_area == pytest.approx(
         evaluate(lawn, M, ring.trajectory).cut_area)
+
+
+def test_command_line_reads_mower_json(tmp_path, monkeypatch, capsys):
+    """The mower of a command: --mower, else mower.json in the current directory, else
+    the default values."""
+    import json
+    from mowersim.__main__ import main
+    monkeypatch.chdir(tmp_path)
+
+    def width(*args):
+        main([*args, "mower", "--png", "m.png"])
+        return json.loads(capsys.readouterr().out.split("minimum")[0])["body_width"]
+
+    assert width() == Mower().body_width
+    (tmp_path / "mower.json").write_text(json.dumps({**Mower().to_dict(), "body_width": 1.1}))
+    assert width() == 1.1
+    (tmp_path / "other.json").write_text(json.dumps({**Mower().to_dict(), "body_width": 1.2}))
+    assert width("--mower", "other.json") == 1.2
+
+
+def test_mower_json_is_the_default_mower():
+    assert Mower.from_file("mower.json") == Mower()

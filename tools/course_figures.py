@@ -2039,6 +2039,21 @@ def numbers_far_turn():
     x = Trajectory(pose, new).sample(0.1).x
     put("ftout", float(np.max(x)) - lawn.outer[:, 0].max(), "{:.0f}")
     put("ftcoll", evaluate(lawn, M, Trajectory(pose, new)).collisions, "{:d}")
+    fig, ax = plt.subplots(figsize=(7.2, 1.5))
+    draw_lawn(ax, lawn)
+    for segs, color, name in ((new, "#ef6c00", "after the adjustment"),
+                              (run, "#1565c0", "planned")):
+        smp = Trajectory(pose, segs).sample(0.05)
+        ax.plot(smp.x, smp.y, color=color, lw=1.2, label=name)
+    ax.plot([smp.x[0], smp.x[-1]], [smp.y[0], smp.y[-1]], "o", color="#c62828", ms=3,
+            zorder=5)
+    ax.set_xlim(-1, 119)
+    ax.set_ylim(-1, 13)
+    ax.set_aspect("equal")
+    ax.tick_params(labelsize=7)
+    ax.legend(fontsize=7, loc="lower right", ncol=2, frameon=False)
+    fig.tight_layout()
+    save(fig, "far_turn.pdf")
 
 
 # ---------------------------------------------------------------- chapter 11

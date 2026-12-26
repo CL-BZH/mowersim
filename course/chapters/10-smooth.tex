@@ -949,7 +949,18 @@ Planned, the run from the middle of one pass to the middle of the next one is
 an arc, a short line, an arc and half a pass. The adjustment
 (Section~\ref{sec:smoothing}) ends on a run of \SI{\cnum{ftlen}}{\metre}: the
 mower drives \SI{\cnum{ftline}}{\metre} straight on, \SI{\cnum{ftout}}{\metre}
-beyond the edge of the lawn, turns, and drives \SI{\cnum{ftline}}{\metre} back.
+beyond the edge of the lawn, turns, and drives \SI{\cnum{ftline}}{\metre} back
+(Figure~\ref{fig:farturn}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/far_turn}
+  \caption{One run of the rectangle (axes in metres), from the middle of a pass to
+    the middle of the next one driven (red dots): planned (blue), and after an
+    adjustment that does not look at the boundary (orange).}
+  \label{fig:farturn}
+\end{figure}
+
 This run is a solution of the three equations: it ends at its anchor, with the
 right heading. The equations cannot tell a long solution from a short one,
 because the two lines are driven in opposite directions: if both become longer

@@ -1521,7 +1521,7 @@ the points that are far ahead of the rear axle the most.
   \[
     b_{\max} + |e_y| + a_{\max}\,|\sin e_\theta|
   \]
-  away from the line of the path. Hence, if the path is planned at the distance
+  away from the line of the path (Figure~\ref{fig:outlineshift}). Hence, if the path is planned at the distance
   $b_{\max} + m$ from a straight boundary, the outline does not cross the
   boundary as long as $|e_y| + a_{\max}\,|\sin e_\theta| \le m$.
 \end{proposition}
@@ -1543,6 +1543,44 @@ the points that are far ahead of the rear axle the most.
   If the last sum is at most $b_{\max} + m$, no point of the outline is beyond
   the boundary.
 \end{proof}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=2.1, >=Stealth, font=\small]
+    % lateral error -0.2 m, heading error -9 degrees, enlarged for the drawing;
+    % path at b_max + m from the boundary, here with m = 0.6 m
+    \def\ey{0.2} \def\et{9} \def\yp{1.115}
+    \coordinate (P) at (0,{\yp-\ey});
+    \fill[pattern=north east lines, pattern color=black!40] (-1.2,-0.18)
+      rectangle (3.4,0);
+    \draw[thick, green!40!black] (-1.2,0) -- (3.4,0) node[right] {boundary};
+    \draw[densely dashed, blue!70!black] (-1.2,\yp) -- (3.4,\yp)
+      node[right] {path};
+    % planned outline
+    \draw[densely dotted] (-0.45,{\yp-0.475}) rectangle (1.55,{\yp+0.475});
+    \begin{scope}[shift={(P)}, rotate=-\et]
+      \draw[fill=orange!20, draw=orange!60!black, fill opacity=0.7]
+        (-0.45,-0.475) rectangle (1.55,0.475);
+      \draw[fill=black!15, draw=black!60, fill opacity=0.7] (0.27,-0.515)
+        rectangle (0.83,0.515);
+      \draw[->, thick, blue!70!black] (0,0) -- (1.55,0);
+      \coordinate (F) at (1.55,0);
+      \coordinate (Fc) at (1.55,-0.475);
+    \end{scope}
+    \fill (P) circle (0.025) node[below] {$P$};
+    \draw[<->] (0,\yp) -- (P) node[midway, left] {$|e_y|$};
+    \draw[densely dotted] (P) -- (2.4,{\yp-\ey});
+    \draw[densely dotted] (F) -- (2.4,0 |- F);
+    \draw[<->] (2.3,{\yp-\ey}) -- (2.3,0 |- F) node[midway, right]
+      {$a_{\max}\,|\sin e_\theta|$};
+    \fill[red!70!black] (Fc) circle (0.03) node[right] {front corner};
+    \draw[<->] (-0.9,0) -- (-0.9,\yp) node[midway, left] {$b_{\max} + m$};
+  \end{tikzpicture}
+  \caption{The outline of the mower where the plan puts it (dotted) and with a
+    lateral and a heading error towards the boundary (enlarged). The two errors
+    add up at the front corner.}
+  \label{fig:outlineshift}
+\end{figure}
 
 For the default mower $a_{\max} = L + L_{\mathrm{front}} =
 \SI{\cnum{af}}{\metre}$, at the front of the body. An error of $1°$ on the
@@ -1665,7 +1703,7 @@ plans of the three example lawns, made of arcs and lines
   \bottomrule
 \end{tabular}
 \end{center}
-On the rectangle and on the L-shape, each \SI{10}{\centi\metre} of margin cost
+On the rectangle and on the L-shape, each \SI{10}{\centi\metre} of margin costs
 about two and a half points of coverage, and the time hardly changes. On the
 garden nearly all the loss comes between a margin of \SI{5}{\centi\metre} and one of
 \SI{15}{\centi\metre}. The reason is the tip on the left, which imposes a slack
@@ -1693,7 +1731,7 @@ is to measure what the mower really does, far from any obstacle:
     the planner with the option \code{-{}-margin} (in metres).
 \end{enumerate}
 
-\begin{inwords}
+\begin{inwords}[unbreakable]
   A controller that steers the curvature of the path and corrects the
   errors gently follows a path with ramps within a few centimetres, when it
   knows its pose and starts near the path. With

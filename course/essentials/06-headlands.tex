@@ -160,7 +160,10 @@ changing its heading.}
         distance $g_b$ before the corner and join the outgoing edge $g_b$ after
         it with the fastest candidate path (Reeds--Shepp or Dubins word, a stop
         counted at each end where the mower is in reverse) that stays on the
-        lawn, increasing $g_b$ until one fits.
+        lawn, increasing $g_b$ until one fits. At the corners of the first ring
+        that turn left by $90°$, on the rectangle and on the L-shape, the
+        mower drives forward, turns by more than the corner, and backs onto
+        the next edge: one stop in the manoeuvre and one more on this edge.
   \item Otherwise, cut the ring there and leave the patch uncut.
 \end{steps}
 \end{essmethod}

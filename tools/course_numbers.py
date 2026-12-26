@@ -621,6 +621,82 @@ def headland(M, put):
     put("hpstop", a + MARGIN, "{:.3f}")
     put("hpdeckback", a + MARGIN - df, "{:.3f}")
     put("hpfixed", rnd(df, 2) + rnd(c1, 3) + rnd(w / 2, 3))
+    headland_by_hand(M, put, c1)
+
+
+def headland_by_hand(M, put, c1):
+    """Chapter 6: the rectangle offset (ex:offsetrect), three moments of a
+    quarter turn (ex:swingmoments), a round lawn (ex:roundlawn), the least shift
+    (ex:leastshift) and the reach of the turn at the end of a pass."""
+    from mowersim import Pose, Trajectory
+    from mowersim.planning.common import lateral_half_width
+    from mowersim.planning.swaths import fastest_turn, turn_ahead
+    c, b, R = rnd(c1, 3), lateral_half_width(M), rnd(M.min_radius, 2)
+    s = M.cutting_width - OVERLAP
+    af, bf = M.wheelbase + M.front_overhang, M.body_width / 2
+    put("heoL", 20 - 2 * c)
+    put("heoW", 12 - 2 * c)
+    put("heomit", c * math.sqrt(2), "{:.3f}")
+    put("heox", 10 + c, "{:.3f}")
+    put("heoy", 7 + c, "{:.3f}")
+    # room left before the line of the right side, at the two ends of the turn
+    put("hestart", (R + b) - af, "{:.3f}")
+    put("heend", (R + b) - (R + bf), "{:.3f}")
+
+    def excess(radius):                       # e(R): the front corner decides
+        return math.hypot(af, radius + bf) - (radius + b)
+    # a round lawn of radius 3 m: two pushes
+    r1 = 3 - c
+    put("herone", r1, "{:.3f}")
+    put("heronefar", rnd(math.hypot(af, r1 + bf), 3), "{:.3f}")
+    put("heroneout", rnd(math.hypot(af, r1 + bf), 3) - 3, "{:.3f}")
+    e1 = rnd(excess(r1), 3)
+    put("herones", e1, "{:.3f}")
+    push = rnd(e1 + 0.05, 3)
+    put("heronep", push, "{:.3f}")
+    r2 = rnd(r1 - push, 3)
+    put("hertwo", r2, "{:.3f}")
+    e2 = rnd(excess(r2), 3)
+    put("hertwos", e2, "{:.3f}")
+    push2 = rnd(e2 + 0.05 - push, 3)
+    put("hertwop", push2, "{:.3f}")
+    r3 = rnd(r2 - push2, 3)
+    put("herthree", r3, "{:.3f}")
+    far = rnd(math.hypot(af, r3 + bf), 3)
+    put("herthreefar", far, "{:.3f}")
+    put("herthreeroom", 3 - far, "{:.3f}")
+    # the least excess of a shift back: 0.1 m to the side, arcs of 8 Rmin
+    Rs = rnd(8 * M.min_radius, 2)
+    al = rnd(deg(math.acos(1 - 0.1 / (2 * Rs))), 2)
+    ps = rnd(deg(math.atan(af / (Rs + bf))), 2)
+    rho = rnd(math.hypot(af, Rs + bf), 4)
+    put("hesR", Rs)
+    put("hesRtwo", 2 * Rs)
+    put("hesRb", Rs + b, "{:.3f}")
+    put("hesRbf", Rs + bf, "{:.3f}")
+    put("hesal", al)
+    put("hesps", ps)
+    put("hesdiff", ps - al)
+    put("hesrho", rho, "{:.4f}")
+    assert abs(rho * math.cos(math.radians(ps - al)) - (Rs + b) - 0.053) < 5e-4
+    put("hesad", 2 * Rs * math.sin(math.radians(al)))
+    # the turn at the end of a pass: angles of the arcs, second cusp, rear corner
+    turn = fastest_turn(M, s)
+    assert [(g.curvature > 0, g.reverse) for g in turn] == [
+        (True, False), (False, True), (True, False)]
+    ang = [deg(g.length * M.max_curvature) for g in turn]
+    for key, a in zip(("one", "two", "three"), ang):
+        put(f"heta{key}", a, "{:.1f}")
+    cusp = Trajectory(Pose(0, 0, 0)).extend(turn[:2]).end
+    th, x = rnd(deg(cusp.theta), 1), rnd(cusp.x, 3)
+    put("hetth", th, "{:.1f}")
+    put("hetx", x, "{:.3f}")
+    put("hety", cusp.y, "{:.3f}")
+    p1 = rnd(-M.rear_overhang * math.cos(math.radians(th)), 3)
+    p2 = rnd(bf * math.sin(math.radians(th)), 3)
+    put("hetpone", p1, "{:.3f}")
+    put("hetptwo", p2, "{:.3f}")
+    assert abs(x + p1 + p2 - rnd(turn_ahead(M, s), 3)) < 1e-9
 
 
 def swaths(M, put):

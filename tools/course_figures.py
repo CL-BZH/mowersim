@@ -417,6 +417,16 @@ def fig_corner():
         how = f"manoeuvre with reverse, $g_b$ = {vx.t_in:.1f} m"
         put("cornergb", vx.t_in, "{:.0f}" if abs(vx.t_in - round(vx.t_in)) < 1e-9
             else "{:.1f}")
+        put("cornertries", round(vx.t_in / 0.2) + 1, "{:d}")
+        # forward left, reverse right, reverse left: a stop between the first two, and
+        # one more on the next edge, which is driven forward
+        assert [(sg.curvature > 0, sg.reverse) for sg in vx.move] == [
+            (True, False), (False, True), (True, True)]
+        for key, sg in zip(("one", "two", "three"), vx.move):
+            put(f"cornerl{key}", sg.length)
+            put(f"cornera{key}", math.degrees(sg.length * M.max_curvature), "{:.0f}")
+        put("cornertime", path_time(vx.move, M.v_mow, M.v_turn, M.v_reverse, M.t_shift,
+                                    False, False), "{:.0f}")
     found = vx
     for ax, case in zip(axes, (cases[0], "found")):
         draw_lawn(ax, lawn)
@@ -448,10 +458,12 @@ def fig_corner():
     save(fig, "corner.pdf")
 
 
-def slack_totals(lawn, c1):
-    """The total area charged to the slack kept, and to the least slack with which
-    every corner of the first ring fits (Section sec:border). A slack with which a
-    piece of the ring collides is refused, so it is not one of these two."""
+def slack_totals(lawn, name, rows):
+    """The totals of the slack rule on a lawn, slack by slack (ex:slackrun): breaks,
+    length trimmed off the first ring, areas, number of pieces that still collide. The
+    keys of the rows printed end with the slack in centimetres. For the garden, also
+    the least slack with which every corner of the first ring fits. A slack with
+    which a piece of the ring collides is refused."""
     from mowersim.planning.common import Checker, lawn_polygon
     from mowersim.planning.headland import rings_at
     ck, base = Checker(lawn, M, 0.05), lateral_half_width(M) + 0.05
@@ -459,15 +471,25 @@ def slack_totals(lawn, c1):
     for slack in np.arange(0, 0.501, 0.05):
         c = base + float(slack)
         rings = rings_at(lawn, c, M, ck, c, False)
-        if not all(ck.free(*p) for r in rings for p in r.pieces):
-            continue
+        hits = sum(not ck.free(*p) for r in rings for p in r.pieces)
         breaks = sum(r.failed for r in rings)
-        total = slack * border + 4 * breaks + s * sum(r.trimmed for r in rings)
-        if abs(c - c1) < 1e-9:
-            put("hlgardentotal", total, "{:.1f}")
+        trimmed = sum(r.trimmed for r in rings)
+        total = slack * border + 4 * breaks + s * trimmed
+        cm = round(100 * slack)
+        if cm in rows:
+            key = f"sl{name}"
+            put(f"{key}F{cm}", breaks, "{:d}")
+            put(f"{key}T{cm}", trimmed, "{:.3f}")
+            put(f"{key}strip{cm}", slack * border)
+            put(f"{key}patch{cm}", 4 * breaks, "{:d}")
+            put(f"{key}trim{cm}", s * trimmed)
+            put(f"{key}total{cm}", total)
+            put(f"{key}hits{cm}", hits, "{:d}")
+        if hits:
+            continue
         if breaks == 0:
-            put("hlgardenfit", slack)
-            put("hlgardenfittotal", total, "{:.1f}")
+            if name == "garden":
+                put("hlgardenfit", slack)
             return
 
 
@@ -488,6 +510,10 @@ def swept_share(lawn, traj, step=0.05):
     return 100 * union_all(bands).intersection(lawn_polygon(lawn)).area / lawn.area
 
 
+# the slacks (cm) printed in the table of ex:slackrun
+SLACK_ROWS = {"rectangle": (0, 5), "garden": (0, 5, 10, 15, 45)}
+
+
 def fig_headlands():
     ratios = [np.ptp(example_lawns()[n].outer, axis=0) for n in ("rectangle", "l_shape",
                                                                    "garden")]
@@ -505,8 +531,8 @@ def fig_headlands():
         put(f"hl{name}coll", res.collisions, "{:d}")
         put(f"hl{name}time", res.time / 60)
         put(f"hl{name}cutrings", sum(r.failed for r in h.rings), "{:d}")
-        if name == "garden":
-            slack_totals(lawn, h.first_offset)
+        if name in SLACK_ROWS:
+            slack_totals(lawn, name, SLACK_ROWS[name])
         draw_lawn(axes[row, 0], lawn)
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_coverage(axes[row, 1], res, lawn)

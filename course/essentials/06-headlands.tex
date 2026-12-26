@@ -36,8 +36,8 @@ margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
 by the planner in steps of \SI{5}{\centi\metre}, minimising
 $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
 the length of the boundary, $F$ the breaks: corners without a collision-free
-path, or pieces of a ring along which the mower comes closer than $m$ to the
-boundary, which are kept, counted \SI{4}{\metre\squared} each,
+path, counted \SI{4}{\metre\squared} each; a slack with which the mower comes
+closer than $m$ to the boundary along the first ring is refused;
 $\ell_{\mathrm{trim}}$ the length trimmed off the rings). On the example lawns
 $\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
 $\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
@@ -188,8 +188,9 @@ for the smallest such $n$,
   {\lambda}\Bigr\rceil\Bigr).
 \]
 Since the main passes overlap the last ring by $o$, the condition the
-interior actually needs is $\zeta_1+(n-1)\lambda+w/2-o\ge a_{\mathrm{turn}}+m-
-(d+r)$; it holds in the examples ($\cnum{condtwo}\ge\cnum{condtwoneed}$
+interior actually needs, and with which the code counts the rings, is
+$\zeta_1+(n-1)\lambda+w/2-o\ge a_{\mathrm{turn}}+m-(d+r)$; it holds in the
+examples ($\cnum{condtwo}\ge\cnum{condtwoneed}$
 with two rings). Where the border is oblique the turn needs more room,
 and the passes are shortened until every turn fits.
 \end{essthm}

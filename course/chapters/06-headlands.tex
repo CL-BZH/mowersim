@@ -637,12 +637,7 @@ some; the code counts each effect as an area left uncut:
     Where a corner of the first ring cannot be driven without the outline
     leaving the lawn (Section~\ref{sec:corners} shows how corners are
     driven), the ring is cut there, and a patch around the corner is left
-    uncut; the code counts \SI{4}{\metre\squared} per break. A piece of the
-    ring along which the outline of the mower still comes closer than $m$ to
-    the boundary also counts as one break, but the piece is kept as it is. This
-    can happen at $\varepsilon = 0$, where the side of the mower runs exactly at
-    the margin and nothing is left for the errors: the raster of the collision
-    test, and the arcs that only follow the ring approximately. Let $F$ be the
+    uncut; the code counts \SI{4}{\metre\squared} per break. Let $F$ be the
     number of breaks.
   \item[Trimming.]
     \leavevmode\\
@@ -658,10 +653,19 @@ The planner tries $\varepsilon = 0, \SI{5}{\centi\metre}, \dots,
 \]
 It stops at the first slack without a break: then $F = 0$ and
 $\ell_{\mathrm{trim}} = 0$, and a larger slack can only make the total larger.
-The total is an estimate of the area lost, not a proof that the mower stays on
-the lawn: a plan with a piece that comes too close is found out by the collision
-count of Chapter~\ref{ch:measuring}. For the default mower, on the three example
-lawns, it keeps $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
+
+One case is set aside before the totals are compared. Along a ring, the outline
+of the mower can still come closer than $m$ to the boundary, away from every
+corner. This happens at $\varepsilon = 0$ on lawns with a wavy border: the side
+of the mower runs exactly at the margin, and nothing is left for the errors, the
+raster of the collision test and the arcs that only follow the ring
+approximately. A slack for which this happens on the first ring is refused, as
+long as it does not happen for all of them. And whatever the slack, a piece of a
+ring that comes too close somewhere is cut there, and only its longest stretch
+that stays on the lawn is kept. The passes along the boundary therefore always
+pass the collision test with the margin $m$.
+
+For the default mower, on the three example lawns, the planner keeps $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
 \SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
 L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
 sharp tip, for a total of \SI{\cnum{hlgardentotal}}{\metre\squared}. The
@@ -1099,11 +1103,10 @@ forward legs of the turns.) The $k$-th headland pass cuts up to $\zeta_1 + (k
 Chapter~\ref{ch:swaths} places the main passes in an interior that
 overlaps the cut of the last ring by $o$, so the condition it needs is
 stronger by $o$: $\zeta_1 + (n - 1)\lambda + w/2 - o \ge a_{\mathrm{turn}} + m
-- (d + r)$. The code counts the passes with the weaker condition of
-Proposition~\ref{prop:headlandcount}; Section~\ref{sec:swaths} checks the
-stronger one for the default mower. Where the stronger condition fails, the
-turns can lack up to $o$ of room, and the planner shortens the passes
-(Section~\ref{sec:noturn}).
+- (d + r)$. The code counts the passes with this stronger condition: in the
+formula of Proposition~\ref{prop:headlandcount}, $o$ is added to the numerator.
+With the weaker condition the turns could lack up to $o$ of room.
+Section~\ref{sec:swaths} checks the stronger condition for the default mower.
 
 \begin{figure}[H]
   \centering
@@ -1205,7 +1208,8 @@ cut by the two rings, and their time.
   Proposition~\ref{prop:fillet}), \code{push\_tight\_bends},
   \code{shift\_arcs} (Proposition~\ref{prop:scurve}), \code{corner\_path},
   \code{solve\_corner\_shift}, \code{solve\_corner}, \code{build\_ring},
-  \code{plan\_headland}, \code{headland\_passes\_needed}
+  \code{plan\_headland}, \code{keep\_on\_lawn} (a ring cut where it comes too
+  close to the boundary), \code{headland\_passes\_needed}
   (Proposition~\ref{prop:headlandcount}) and \code{link\_rings}.
   \code{mowersim/planning/common.py}: the collision checker \code{Checker}
   (footprint outline and interior points against the lawn shrunk by the

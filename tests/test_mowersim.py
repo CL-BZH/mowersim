@@ -556,3 +556,76 @@ def test_mower_rejects_geometries_the_course_does_not_cover():
         Mower(deck_offset=0.2)                      # deck within a blade radius of the axle
     with pytest.raises(ValueError):
         Mower(blade_lateral=(0.3, -0.3))            # blade circles do not overlap
+
+
+# ----------------------------------------------- three cases found by a systematic search
+def test_shortest_path_to_goals_of_one_or_two_pieces():
+    """Goals reached by one arc, one line, or two pieces: the returned path is never
+    longer than the word that made the goal (rounding used to turn an angle 0 into a
+    full turn)."""
+    from mowersim.paths import Word, drive
+    # one left arc of angle 1 on a circle of radius 1
+    arc = candidates(Pose(0, 0, 0), Pose(math.sin(1), 1 - math.cos(1), 1), 1.0, False)[0]
+    assert arc.length == pytest.approx(1)
+    rng = random.Random(6)
+    for rev in (False, True):
+        for letters in ("S", "L", "R", "LS", "SL", "RS", "SR", "LR", "RL"):
+            for _ in range(200):
+                p = random_pose(rng)
+                w = Word(letters, tuple(rng.uniform(0, 1.5) * (rng.choice([1, -1]) if rev else 1)
+                                        for _ in letters))
+                goal = drive(p, w.segments(1.0))
+                assert candidates(p, goal, 1.0, rev)[0].length <= w.length + 1e-5
+
+
+def _wavy_lawn(seed_number: int) -> Lawn:
+    """Lawn number ``seed_number`` of a series of random smooth lawns."""
+    t = np.linspace(0, 2 * np.pi, 120, endpoint=False)
+    rng, n = np.random.default_rng(5), 0
+    while True:
+        a = rng.normal(0, 0.12, (4, 2))
+        r = 8 * rng.choice([1, 1.6]) * (1 + sum(a[k, 0] * np.cos((k + 1) * t)
+                                                + a[k, 1] * np.sin((k + 1) * t)
+                                                for k in range(4)))
+        if r.min() < 2:
+            continue
+        n += 1
+        if n == seed_number:
+            return Lawn.make(np.c_[r * np.cos(t), r * np.sin(t)])
+
+
+@pytest.mark.parametrize("number", [3, 7, 23])
+def test_headland_stays_on_the_lawn_along_a_wavy_border(number):
+    # with no slack, a part of the first ring of these lawns leaves the lawn
+    from mowersim.planning.common import Checker, lateral_half_width
+    from mowersim.planning.headland import (keep_on_lawn, link_rings, plan_headland,
+                                            rings_at)
+    lawn = _wavy_lawn(number)
+    checker = Checker(lawn, M, margin=0.05)
+    h = plan_headland(lawn, M, passes=2, checker=checker)
+    assert all(checker.free(*piece) for r in h.rings for piece in r.pieces)
+    assert evaluate(lawn, M, link_rings(h.rings, M, checker)).collisions == 0
+    # a ring that collides is opened and cut to a stretch that stays on the lawn
+    c = lateral_half_width(M) + 0.05
+    ring, = rings_at(lawn, c, M, checker, c, False)
+    assert ring.closed and not checker.free(ring.start, ring.segments)
+    kept = keep_on_lawn(ring, checker)
+    assert not kept.closed and 0 < kept.trimmed < ring.trajectory.length
+    assert all(checker.free(*piece) for piece in kept.pieces)
+    assert kept.trajectory.length + kept.trimmed == pytest.approx(ring.trajectory.length)
+
+
+def test_headland_passes_leave_room_for_the_overlap():
+    from mowersim.planning.common import deck_front, lateral_half_width
+    from mowersim.planning.headland import headland_passes_needed
+    from mowersim.planning.swaths import turn_ahead
+    for rear in np.arange(0.30, 0.90, 0.05):
+        m = Mower(rear_overhang=float(rear))
+        w, o, margin = m.cutting_width, 0.05, 0.05
+        s, c1, ahead = w - o, lateral_half_width(m) + 0.10, turn_ahead(m, w - o)
+        n = headland_passes_needed(m, ahead, c1, s, margin)
+        # where the passes stop cutting, the overlap taken off the cut of the last ring
+        def stop(k):
+            return c1 + (k - 1) * s + w / 2 - o
+        assert stop(n) >= ahead + margin - deck_front(m) - 1e-9
+        assert n == 1 or stop(n - 1) < ahead + margin - deck_front(m)

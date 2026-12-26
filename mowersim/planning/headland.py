@@ -25,7 +25,7 @@ against the corners that fail (plan_headland; course, section 6.2).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from shapely.geometry import LinearRing
@@ -165,10 +165,11 @@ class Ring:
     corners: int
     failed: int                # corners with no collision-free path: the ring is cut there
     trimmed: float = 0.0       # length cut off the open pieces to keep them on the lawn
+    cut: bool = False          # a closed loop opened where it left the lawn (keep_on_lawn)
 
     @property
     def closed(self) -> bool:
-        return self.failed == 0
+        return self.failed == 0 and not self.cut
 
     @property
     def start(self) -> Pose:
@@ -369,8 +370,8 @@ def cut_segments(start: Pose, segs: list[Segment], s_a: float, s_b: float):
 
 
 def trim_piece(start: Pose, segs: list[Segment], checker: Checker, step: float = 0.05):
-    """Keep the longest collision-free stretch of an open piece: at a break the
-    piece may end (or start) too close to the corner for the mower's outline."""
+    """Keep the longest collision-free stretch of a piece: at a break the piece may
+    end (or start) too close to the corner for the mower's outline."""
     smp = Trajectory(start, list(segs)).sample(step)
     ok = checker.free_poses(smp.x, smp.y, smp.theta)
     if ok.all():
@@ -436,10 +437,40 @@ def headland_passes_needed(mower: Mower, turn_ahead: float, c1: float, spacing: 
 
     A pass must end ``turn_ahead + margin`` from the border (the turn sticks out
     ``turn_ahead`` beyond the rear axle); its blades cut up to ``deck_front`` ahead of
-    the rear axle. Ring k cuts up to c1 + (k - 1) s + w / 2 from the border."""
+    the rear axle. Ring k cuts up to c1 + (k - 1) s + w / 2 from the border, and the
+    passes go over this cut by the overlap o = w - s: they end where their blades reach
+    c1 + (n - 1) s + w / 2 - o (course, chapters 6 and 7)."""
     need = turn_ahead + margin - deck_front(mower)          # uncut depth to fill
-    reach1 = c1 + mower.cutting_width / 2
+    reach1 = c1 + spacing - mower.cutting_width / 2         # c1 + w / 2 - o
     return max(1, math.ceil((need - reach1) / spacing) + 1)
+
+
+def keep_on_lawn(ring: Ring, checker: Checker, step: float = 0.02) -> Ring:
+    """The ring, each piece that collides being cut to its longest free stretch. A
+    closed ring that collides is first opened there, so that its longest free stretch
+    is not cut in two by the point where the loop starts."""
+    if all(checker.free(*pc) for pc in ring.pieces):
+        return ring
+    pieces, trimmed = [], ring.trimmed
+    for start, segs in ring.pieces:
+        before = sum(sg.length for sg in segs)
+        if ring.closed:
+            smp = Trajectory(start, list(segs)).sample(step)
+            bad = np.flatnonzero(~checker.free_poses(smp.x, smp.y, smp.theta))
+            if len(bad):
+                at = float(smp.s[bad[0]])
+                p, tail = cut_segments(start, segs, at, before)
+                start, segs = p, tail + cut_segments(start, segs, 0.0, at)[1]
+        # the ends found by sampling may still collide between two samples: shorten them
+        while segs and not checker.free(start, segs):
+            start, segs = trim_piece(start, segs, checker, step)
+            length = sum(sg.length for sg in segs)
+            start, segs = (cut_segments(start, segs, step, length - step)
+                           if length > 4 * step else (start, []))
+        trimmed += before - sum(sg.length for sg in segs)
+        if segs:
+            pieces.append((start, segs))
+    return replace(ring, pieces=pieces, trimmed=trimmed, cut=True)
 
 
 def rings_at(lawn: Lawn, offset: float, mower: Mower, checker: Checker, need: float,
@@ -462,12 +493,13 @@ def plan_headland(lawn: Lawn, mower: Mower, passes: int = 2, overlap: float = 0.
     """Headland rings. The first ring keeps the clearance h + margin + e from the
     border. The extra slack e (by steps of 5 cm) is the one that minimises
     e P + break_cost F + s T, where P is the length of the border, F the number
-    of corners left without a collision-free path (each one cuts its ring) plus
-    the number of pieces that still collide (the outline grazes the margin when
-    e = 0), and T the length trimmed off the open pieces to keep them on the
-    lawn (a band of width s left uncut): the
-    slack leaves a strip of area about e P uncut, a break a patch of about
-    ``break_cost`` square metres. ``min_slack`` leaves room for the ramps of
+    of corners left without a collision-free path (each one cuts its ring) and T the
+    length trimmed off the open pieces to keep them on the lawn (a band of width s
+    left uncut): the slack leaves a strip of area about e P uncut, a break a patch of
+    about ``break_cost`` square metres. A slack with which some piece of the first ring
+    still collides (the outline grazes the margin when e = 0) is refused as long as
+    another one has none; in every ring, a piece that collides is cut to its longest
+    free stretch (keep_on_lawn). ``min_slack`` leaves room for the ramps of
     chapter 10, which push the curved parts of a ring slightly outwards."""
     checker = checker or Checker(lawn, mower, margin=margin)
     s = mower.cutting_width - overlap
@@ -477,18 +509,20 @@ def plan_headland(lawn: Lawn, mower: Mower, passes: int = 2, overlap: float = 0.
     for slack in np.arange(min_slack, max_slack + 1e-9, 0.05):
         rings = rings_at(lawn, base + float(slack), mower, checker, base + float(slack),
                          mow_reverse)
-        failed = sum(r.failed + sum(not checker.free(*pc) for pc in r.pieces)
-                     for r in rings) if rings else 10 ** 6
+        failed = sum(r.failed for r in rings)
+        hits = sum(not checker.free(*pc) for r in rings for pc in r.pieces)
         trimmed = sum(r.trimmed for r in rings)
-        score = (slack * border + break_cost * failed + s * trimmed, failed)
+        score = (not rings or hits > 0, slack * border + break_cost * failed + s * trimmed,
+                 failed)
         if best is None or score < best[0]:
             best = (score, base + float(slack), rings)
-        if failed == 0:
+        if rings and failed == 0 and hits == 0:
             break
     _, c1, first = best
     rings = list(first)
     for k in range(1, passes):
         rings += rings_at(lawn, c1 + k * s, mower, checker, c1, mow_reverse)
+    rings = [r for r in (keep_on_lawn(r, checker) for r in rings) if r.pieces]
     inner = c1 + (passes - 1) * s + mower.cutting_width / 2 - overlap
     interior = lawn_polygon(lawn).buffer(-inner, join_style="mitre", mitre_limit=10)
     strip = c1 - mower.cutting_width / 2

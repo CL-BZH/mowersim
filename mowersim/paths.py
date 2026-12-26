@@ -34,7 +34,9 @@ TOL = 1e-6
 def mod2pi(a: float) -> float:
     """Angle in [0, 2 pi)."""
     v = math.fmod(a, 2 * PI)
-    return v + 2 * PI if v < 0 else v
+    if v < 0:
+        v += 2 * PI
+    return 0.0 if v > 2 * PI - 1e-9 else v
 
 
 def pify(a: float) -> float:
@@ -100,22 +102,20 @@ def dubins_words(x: float, y: float, phi: float) -> list[Word]:
     cab = math.cos(a - b)
     out = []
 
-    tmp = 2 + d * d - 2 * cab + 2 * d * (sa - sb)                       # LSL
-    if tmp >= 0:
-        q = math.atan2(cb - ca, d + sa - sb)
-        out.append(Word("LSL", (mod2pi(-a + q), math.sqrt(tmp), mod2pi(b - q))))
-    tmp = 2 + d * d - 2 * cab + 2 * d * (sb - sa)                       # RSR
-    if tmp >= 0:
-        q = math.atan2(ca - cb, d - sa + sb)
-        out.append(Word("RSR", (mod2pi(a - q), math.sqrt(tmp), mod2pi(-b + q))))
+    p, q = polar(d + sa - sb, cb - ca)                                  # LSL
+    q = q if p > 1e-9 else a                        # one circle: a single arc
+    out.append(Word("LSL", (mod2pi(-a + q), p, mod2pi(b - q))))
+    p, q = polar(d - sa + sb, ca - cb)                                  # RSR
+    q = q if p > 1e-9 else a
+    out.append(Word("RSR", (mod2pi(a - q), p, mod2pi(-b + q))))
     tmp = -2 + d * d + 2 * cab + 2 * d * (sa + sb)                      # LSR
-    if tmp >= 0:
-        p = math.sqrt(tmp)
+    if tmp >= -1e-12:
+        p = math.sqrt(max(tmp, 0.0))
         q = math.atan2(-ca - cb, d + sa + sb) - math.atan2(-2.0, p)
         out.append(Word("LSR", (mod2pi(-a + q), p, mod2pi(-b + q))))
     tmp = d * d - 2 + 2 * cab - 2 * d * (sa + sb)                       # RSL
-    if tmp >= 0:
-        p = math.sqrt(tmp)
+    if tmp >= -1e-12:
+        p = math.sqrt(max(tmp, 0.0))
         q = math.atan2(ca + cb, d - sa - sb) - math.atan2(2.0, p)
         out.append(Word("RSL", (mod2pi(a - q), p, mod2pi(b - q))))
     tmp = (6 - d * d + 2 * cab + 2 * d * (sa - sb)) / 8                 # RLR

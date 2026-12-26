@@ -1,6 +1,6 @@
 """Shared tools of the planners: the lawn as a Shapely polygon, a fast collision
-checker for the mower's footprint, and the search for a collision-free
-Reeds-Shepp connection between two poses.
+checker for the mower's footprint, and the search for a fast collision-free
+connection between two poses.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from ..coverage import Raster
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
 from ..mower import Mower
-from ..paths import candidates, path_time
+from ..paths import by_time, path_time
 
 
 def lawn_polygon(lawn: Lawn) -> Polygon:
@@ -124,43 +124,45 @@ class Connection:
 
 def connect(start: Pose, goal: Pose, mower: Mower, checker: Checker | None,
             mow: bool = True, mow_reverse: bool = False, reverse: bool = True,
-            max_words: int = 48, smooth: bool = False, smooth_words: int = 8) -> Connection | None:
-    """Fastest Reeds-Shepp candidate word from start to goal whose footprint stays on
-    the lawn (None if every candidate collides). Blades follow ``mow`` forward and
-    ``mow_reverse`` in reverse. With ``smooth``, the ``smooth_words`` fastest words
-    are given curvature ramps (straight at both ends, course chapter 10) and the
-    fastest smoothed path that reaches the goal and stays on the lawn is kept."""
+            smooth: bool = False, smooth_words: int = 8, before: bool | None = False,
+            after: bool | None = False) -> Connection | None:
+    """Fastest candidate word (Reeds-Shepp and Dubins) from start to goal whose footprint
+    stays on the lawn (None if every candidate collides). Blades follow ``mow`` forward
+    and ``mow_reverse`` in reverse.
+
+    ``before`` and ``after`` give the direction of travel just before the start and just
+    after the goal: False forward (the default: a connection joins two passes driven
+    forward), True in reverse, None if the mower does not move there. The time of the
+    connection counts the stop at an end where the direction changes (paths.path_time).
+
+    With ``smooth``, the ``smooth_words`` fastest words are given curvature ramps
+    (straight at both ends, course chapter 10) and the fastest smoothed path that
+    reaches the goal and stays on the lawn is kept; the stops are counted alike."""
+    speeds = (mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift)
     if (math.hypot(goal.x - start.x, goal.y - start.y) < 1e-9
             and abs(math.remainder(goal.theta - start.theta, 2 * math.pi)) < 1e-9):
-        return Connection([], 0.0)             # already there
+        return Connection([], path_time([], *speeds, before, after))   # already there
+    words = [(t, [Segment(s.curvature, s.length, s.reverse,
+                          mow=(mow_reverse if s.reverse else mow))
+                  for s in w.segments(mower.min_radius)])
+             for t, w in by_time(start, goal, mower, reverse, before, after)]
+    if not smooth:
+        for t, segs in words:                    # fastest first
+            if checker is None or checker.free(start, segs):
+                return Connection(segs, t)
+        return None
+    from ..smooth import smooth_run
     best = None
-    words = []
-    for w in candidates(start, goal, mower.min_radius, reverse)[:max_words]:
-        segs = [Segment(s.curvature, s.length, s.reverse,
-                        mow=(mow_reverse if s.reverse else mow))
-                for s in w.segments(mower.min_radius)]
-        words.append((path_time(segs, mower.v_mow, mower.v_turn, mower.v_reverse,
-                                mower.t_shift), segs))
-    words.sort(key=lambda x: x[0])
-    if smooth:
-        from ..smooth import smooth_run
-        for t0, segs in words[:smooth_words]:
-            if best is not None and t0 >= best.time:
-                break                      # ramps only add time
-            res = smooth_run(start, segs, goal, mower)
-            if not res.ok:
-                continue
-            t = path_time(res.segments, mower.v_mow, mower.v_turn, mower.v_reverse,
-                          mower.t_shift)
-            if (best is None or t < best.time) and (checker is None
-                                                    or checker.free(start, res.segments)):
-                best = Connection(res.segments, t)
-        return best
-    for t, segs in words:
-        if best is not None and t >= best.time:
-            break
-        if checker is None or checker.free(start, segs):
-            best = Connection(segs, t)
+    for t0, segs in words[:smooth_words]:
+        if best is not None and t0 >= best.time:
+            break                                # ramps only add time
+        res = smooth_run(start, segs, goal, mower)
+        if not res.ok:
+            continue
+        t = path_time(res.segments, *speeds, before, after)
+        if (best is None or t < best.time) and (checker is None
+                                                or checker.free(start, res.segments)):
+            best = Connection(res.segments, t)
     return best
 
 

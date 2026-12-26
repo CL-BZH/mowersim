@@ -3,9 +3,9 @@
 The swaths are the lines of the deck's centre, parallel to a direction theta
 and ``s`` apart, clipped to the region still to mow (the interior left by the
 headland). The rear axle runs ``d`` behind the deck's centre. Consecutive
-passes in the mowing order are joined by the fastest Reeds-Shepp turn that
-keeps the mower on the lawn; if none exists, both ends are pulled back along
-their passes until one does.
+passes in the mowing order are joined by the fastest candidate turn (Reeds-Shepp
+or Dubins word) that keeps the mower on the lawn; if none exists, both ends are
+pulled back along their passes until one does.
 
 Two orders (course, chapter 7):
 
@@ -26,7 +26,7 @@ from shapely.geometry import LineString
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
 from ..mower import Mower
-from ..paths import path_time
+from ..paths import end_directions, path_time
 from .common import Checker, Connection, connect, lateral_half_width, polygons, unit
 
 
@@ -80,8 +80,8 @@ def swaths(region, theta: float, mower: Mower, overlap: float = 0.05,
 def fastest_turn(mower: Mower, jump: float, reverse: bool = True,
                  smooth: bool = False) -> list[Segment]:
     """Fastest turn from the end of a pass to a pass ``jump`` to the side driven
-    the other way (its rear axle 2 d further out, see turn_ahead); with
-    ``smooth``, with curvature ramps (course, chapter 10)."""
+    the other way (its rear axle 2 d further out, see turn_ahead), both passes driven
+    forward; with ``smooth``, with curvature ramps (course, chapter 10)."""
     return list(_fastest_turn(mower, round(jump, 6), reverse, smooth))
 
 
@@ -93,13 +93,15 @@ def _fastest_turn(mower: Mower, jump: float, reverse: bool, smooth: bool) -> tup
         if conn is not None:
             return tuple(conn.segments)
     from ..paths import fastest
-    return tuple(fastest(a, b, mower, reverse=reverse))
+    return tuple(fastest(a, b, mower, reverse=reverse, before=False, after=False))
 
 
 def turn_time(mower: Mower, jump: float, reverse: bool = True, smooth: bool = False) -> float:
-    """Time of the fastest turn over ``jump`` (see fastest_turn)."""
+    """Time of the fastest turn over ``jump`` (see fastest_turn), with the stops where it
+    meets the two passes, driven forward, if it starts or ends in reverse."""
     p = fastest_turn(mower, jump, reverse, smooth)
-    return path_time(p, mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift)
+    return path_time(p, mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift,
+                     before=False, after=False)
 
 
 def min_forward_jump(mower: Mower, spacing: float, smooth: bool = False) -> int:
@@ -214,6 +216,7 @@ class PassPlan:
     turn_failures: int
     swaths: list[Swath]
     order: list[int]
+    transfer: Connection | None = None      # from the start to the first pass
 
 
 def _pass_poses(x: Swath, theta: float, forward: bool, d: float):
@@ -225,11 +228,13 @@ def _pass_poses(x: Swath, theta: float, forward: bool, d: float):
 
 def join(end: Pose, last_len: float, p_start, h: float, length: float, mower: Mower,
          checker: Checker, mow_reverse: bool = False, max_backoff: float = 3.0,
-         step: float = 0.25, smooth: bool = False):
-    """Fastest collision-free turn from the end of a pass to the start of the next.
+         step: float = 0.25, smooth: bool = False, arrived: bool | None = False):
+    """Fastest collision-free turn from the end of a pass to the start of the next, both
+    driven forward (the stops at the two ends of the turn are counted).
     If none exists, the previous pass is stopped ``cp`` early and the next one
     started ``cn`` late, trying the pairs (cp, cn) by increasing cp + cn.
-    Returns (connection, cp, cn) or None."""
+    ``arrived`` is the direction of travel before the previous pass: it counts when
+    nothing is left of this pass. Returns (connection, cp, cn) or None."""
     e = unit(h)
     grid = np.arange(0.0, max_backoff + 1e-9, step)
     pairs = sorted(((cp, cn) for cp in grid for cn in grid if cp <= last_len and cn <= length),
@@ -238,7 +243,9 @@ def join(end: Pose, last_len: float, p_start, h: float, length: float, mower: Mo
     for cp, cn in pairs:
         s0 = Pose(end.x - cp * u[0], end.y - cp * u[1], end.theta)
         g = Pose(*(p_start + cn * e), h)
-        conn = connect(s0, g, mower, checker, mow=True, mow_reverse=mow_reverse, smooth=smooth)
+        conn = connect(s0, g, mower, checker, mow=True, mow_reverse=mow_reverse, smooth=smooth,
+                       before=False if last_len > cp else arrived,
+                       after=False if length > cn else None)
         if conn is not None:
             return conn, float(cp), float(cn)
     return None
@@ -247,11 +254,14 @@ def join(end: Pose, last_len: float, p_start, h: float, length: float, mower: Mo
 def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pose,
                 pattern: str = "adjacent", overlap: float = 0.05, mow_reverse: bool = False,
                 max_backoff: float = 3.0, step: float = 0.25,
-                variant: tuple[bool, bool] | None = None, smooth: bool = False) -> PassPlan:
+                variant: tuple[bool, bool] | None = None, smooth: bool = False,
+                before: bool | None = None, after: bool | None = False) -> PassPlan:
     """Mow the swaths of ``region`` in the given order, starting from ``start``.
     The order may be run backwards and the first pass driven either way: the
     variant (backwards, first pass forward) with the fastest transfer from
-    ``start`` is kept, unless ``variant`` imposes one."""
+    ``start`` is kept, unless ``variant`` imposes one. ``before`` is the direction of
+    travel on arrival at ``start`` (None: the mower stands there), ``after`` the one in
+    which the first pass is left (forward, unless this pass has length 0)."""
     from .search import hybrid_astar
     s = mower.cutting_width - overlap
     sw = swaths(region, theta, mower, overlap)
@@ -264,30 +274,35 @@ def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pos
     for rev, first_forward in variants:
         order = base[::-1] if rev else base
         p0, _, h0, _, _ = _pass_poses(sw[order[0]], theta, first_forward, d)
-        conn = connect(start, Pose(*p0, h0), mower, checker, mow=False, smooth=smooth)
+        conn = connect(start, Pose(*p0, h0), mower, checker, mow=False, smooth=smooth,
+                       before=before, after=after)
         if conn is not None and (best is None or conn.time < best[0].time):
             best = (conn, order, first_forward)
     if best is None:                       # no direct path: search
         rev, first_forward = variants[0]
         order = base[::-1] if rev else base
         p0, _, h0, _, _ = _pass_poses(sw[order[0]], theta, first_forward, d)
-        path = hybrid_astar(start, Pose(*p0, h0), mower, checker)
+        path = hybrid_astar(start, Pose(*p0, h0), mower, checker, before=before, after=after)
         no_path = int(path is None)
-        best = (Connection(path or [], 0.0), order, first_forward)
+        t = path_time(path or [], mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift,
+                      before, after)
+        best = (Connection(path or [], t), order, first_forward)
     conn, order, first_forward = best
     traj = Trajectory(start).extend(conn.segments)
     backed = 0
     failures = no_path
-    prev = None                            # (end pose, length) of the previous pass
+    prev = None              # previous pass: end pose, length, direction of travel before it
     for rank, j in enumerate(order):
         forward = (rank % 2 == 0) == first_forward
         p_start, p_end, h, e, length = _pass_poses(sw[j], theta, forward, d)
         cn = 0.0
         if prev is not None:
             res = join(prev[0], prev[1], p_start, h, length, mower, checker, mow_reverse,
-                       max_backoff, step, smooth)
+                       max_backoff, step, smooth, arrived=prev[2])
             if res is None:                # around an obstacle
-                path = hybrid_astar(prev[0], Pose(*p_start, h), mower, checker)
+                path = hybrid_astar(prev[0], Pose(*p_start, h), mower, checker,
+                                    before=False if prev[1] > 0 else prev[2],
+                                    after=False if length > 0 else None)
                 if path is None:
                     failures += 1
                     continue
@@ -299,9 +314,10 @@ def plan_passes(region, theta: float, mower: Mower, checker: Checker, start: Pos
                 last = traj.segments[-1]
                 traj.segments[-1] = Segment(0.0, last.length - cp, mow=True)
             traj.extend(conn.segments)
+        arrived = end_directions(traj.segments)[1] if traj.length > 0 else before
         traj.then(0.0, length - cn, mow=True)
-        prev = (Pose(*p_end, h), length - cn)
-    return PassPlan(traj, theta, len(sw), backed, failures, sw, order)
+        prev = (Pose(*p_end, h), length - cn, arrived)
+    return PassPlan(traj, theta, len(sw), backed, failures, sw, order, best[0])
 
 
 def plan_simple(lawn: Lawn, mower: Mower, pattern: str = "adjacent", theta: float | None = None,
@@ -325,7 +341,8 @@ def plan_simple(lawn: Lawn, mower: Mower, pattern: str = "adjacent", theta: floa
                        checker=checker)
     traj = link_rings(hl.rings, mower, checker)
     th = best_direction(hl.interior, mower, overlap, pattern) if theta is None else theta
-    pp = plan_passes(hl.interior, th, mower, checker, traj.end, pattern, overlap)
+    pp = plan_passes(hl.interior, th, mower, checker, traj.end, pattern, overlap,
+                     before=end_directions(traj.segments)[1])
     traj.extend(pp.trajectory.segments)
     info = dict(theta=th, headland_passes=headland_passes, passes=pp.passes,
                 backed_off=pp.turns_backed_off, failures=pp.turn_failures,

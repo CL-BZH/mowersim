@@ -82,6 +82,16 @@ def test_example_lawns_round_trip(tmp_path):
         assert again.contains([[again.start.x, again.start.y]])[0]
 
 
+def test_no_vertex_is_lost_in_map_coordinates():
+    # a tolerance relative to the coordinates would take the first and the last vertex,
+    # 12 m apart, for the same point: area 120 instead of 240
+    x, y = 5e5, 4.6e6
+    outer = [(x, y), (x + 20, y), (x + 20, y + 12), (x, y + 12)]
+    for border in (outer, outer + outer[:1], outer[::-1]):      # with the first repeated
+        lawn = Lawn.make(border)
+        assert len(lawn.outer) == 4 and lawn.area == pytest.approx(240, abs=1e-6)
+
+
 # --------------------------------------------------------------------- mower
 def test_mower_derived_quantities():
     assert M.min_radius == pytest.approx(M.wheelbase / math.tan(math.radians(M.max_steer_deg)))
@@ -406,7 +416,7 @@ def test_held_karp_matches_brute_force():
                  Pose(rng.uniform(0, 20), rng.uniform(0, 20), 0.0), rng.uniform(0, 10))
              for _ in range(3)] for _ in range(4)]
 
-    def cost(p, q):
+    def cost(p, q, before=False, after=False):
         return math.hypot(p.x - q.x, p.y - q.y)
     start = Pose(0, 0, 0)
     seq, total = order_cells(start, ways, cost)
@@ -629,3 +639,94 @@ def test_headland_passes_leave_room_for_the_overlap():
             return c1 + (k - 1) * s + w / 2 - o
         assert stop(n) >= ahead + margin - deck_front(m) - 1e-9
         assert n == 1 or stop(n - 1) < ahead + margin - deck_front(m)
+
+
+# -------------------------------------------- stops at the ends of a connection, loops
+SPEEDS = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
+
+
+def test_path_time_counts_the_stops_at_the_two_ends():
+    from mowersim.kinematics import Segment
+    fwd, rev = Segment(0.0, 1.2), Segment(0.0, 0.6, reverse=True)
+    assert path_time([rev], *SPEEDS) == pytest.approx(1)                  # alone
+    assert path_time([rev], *SPEEDS, before=False) == pytest.approx(1 + M.t_shift)
+    assert path_time([rev], *SPEEDS, before=False, after=False) == pytest.approx(
+        1 + 2 * M.t_shift)
+    assert path_time([rev], *SPEEDS, before=True, after=False) == pytest.approx(1 + M.t_shift)
+    assert path_time([fwd], *SPEEDS, before=False, after=False) == pytest.approx(1)
+    assert path_time([], *SPEEDS, before=True, after=False) == M.t_shift  # nothing between
+    # the time of a path is the sum of the times of its parts, each with its two ends,
+    # when every stop at a junction is given to one of the two parts
+    whole = [fwd, rev, rev, fwd]
+    assert path_time(whole, *SPEEDS) == pytest.approx(
+        path_time([fwd], *SPEEDS) + path_time([rev, rev], *SPEEDS, before=False, after=False)
+        + path_time([fwd], *SPEEDS))
+
+
+def test_connect_counts_the_stops_at_its_two_ends():
+    from mowersim.kinematics import Segment
+    from mowersim.planning.common import connect
+    rng, fewer = random.Random(7), 0
+    before_after = [Segment(0.0, 1.0)]                       # a pass on each side
+    for _ in range(60):
+        a, b = random_pose(rng, 2.5), random_pose(rng, 2.5)
+        c = connect(a, b, M, None)
+        whole = before_after + c.segments + before_after
+        assert c.time == pytest.approx(path_time(whole, *SPEEDS) - 2 * 1.0 / M.v_mow)
+        alone = connect(a, b, M, None, before=None, after=None)
+        joined = path_time(alone.segments, *SPEEDS, before=False, after=False)
+        assert c.time <= joined + 1e-9
+        fewer += c.time < joined - 1e-9
+    assert fewer > 5           # the fastest path alone is often not the one to use
+
+
+def test_forward_loop_is_the_fastest_turn_over_2_59_m():
+    from mowersim.planning.swaths import fastest_turn, turn_time
+    a, b = Pose(0, 0, 0), Pose(2 * M.deck_offset, 2.59, math.pi)
+    loop = fastest_turn(M, 2.59)
+    assert not any(sg.reverse for sg in loop) and len(loop) == 3
+    assert loop[1].length > math.pi * M.min_radius                 # middle arc > pi
+    assert turn_time(M, 2.59) == pytest.approx(8.36, abs=0.01)
+    rs = min(path_time(w.segments(M.min_radius), *SPEEDS)
+             for w in candidates(a, b, M.min_radius))
+    assert rs == pytest.approx(9.68, abs=0.01)
+    # that word ends in reverse: between two passes, it needs one more stop
+    joined = min(path_time(w.segments(M.min_radius), *SPEEDS, before=False, after=False)
+                 for w in candidates(a, b, M.min_radius))
+    assert joined == pytest.approx(10.55, abs=0.01)
+    # the shortest path is still a Reeds-Shepp word, with reverse
+    assert any(sg.reverse for sg in shortest(a, b, M.min_radius))
+
+
+def test_dubins_words_never_make_the_fastest_path_slower():
+    rng = random.Random(8)
+    gained = 0
+    for _ in range(300):
+        a, b = random_pose(rng, 4.0), random_pose(rng, 4.0)
+        t = path_time(fastest(a, b, M), *SPEEDS)
+        rs = min(path_time(w.segments(M.min_radius), *SPEEDS)
+                 for w in candidates(a, b, M.min_radius))
+        dub = min(path_time(w.segments(M.min_radius), *SPEEDS)
+                  for w in candidates(a, b, M.min_radius, reverse=False))
+        assert t == pytest.approx(min(rs, dub), abs=1e-9)
+        assert (candidates(a, b, M.min_radius, loops=True)[0].length
+                == pytest.approx(candidates(a, b, M.min_radius)[0].length, abs=1e-9))
+        gained += dub < rs - 1e-6
+    assert gained > 0
+
+
+@pytest.mark.parametrize("name", ["rectangle", "l_shape", "garden"])
+def test_estimated_times_add_up_to_the_time_of_the_plan(name):
+    """Headland + cells + transfers, each with the stops at its ends, is the time that
+    evaluate measures. Only a transfer without a collision-free direct path differs: its
+    estimate is replaced by the time of the path that Hybrid A* finds."""
+    from mowersim.planning.planner import plan
+    lawn = example_lawns()[name]
+    for pattern in ("adjacent", "skip"):
+        traj, info = plan(lawn, M, pattern)
+        assert info["failures"] == 0
+        measured = evaluate(lawn, M, traj, check_collisions=False).time
+        late = sum(planned - guess for guess, planned in info["transfers"])
+        assert measured == pytest.approx(info["time_estimate"] + late, abs=1e-6)
+        if name != "garden":                 # every transfer is direct
+            assert late == pytest.approx(0, abs=1e-9)

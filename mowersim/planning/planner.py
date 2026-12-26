@@ -7,7 +7,8 @@ generalised travelling salesman problem (one "city" to visit per cell, among
 four poses); with a handful of cells it is solved exactly by dynamic
 programming over the subsets of cells (Held and Karp). The cost of a transfer
 is estimated without searching (course, chapter 9); the transfers are then
-planned: the fastest collision-free Reeds-Shepp path, or Hybrid A*.
+planned: the fastest collision-free candidate word, or Hybrid A*. A transfer that
+starts or ends in reverse is charged the stop where it meets the pass.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ import numpy as np
 from ..geometry import Lawn, Pose
 from ..kinematics import Trajectory
 from ..mower import Mower
-from ..paths import fastest, path_time
+from ..paths import by_time, end_directions, path_time
 from .cells import Cell, best_decomposition
 from .common import Checker, connect, lateral_half_width
 from .search import grid_distance
@@ -36,6 +37,8 @@ class Way:
     entry: Pose                      # rear axle at the start of the first pass
     exit: Pose                       # rear axle at the end of the last pass
     time: float = 0.0                # time to mow the cell this way, from its entry
+    first: bool | None = False       # direction of travel at the entry and at the exit
+    last: bool | None = False        # (False: forward, see paths.path_time)
 
 
 def cell_ways(cell: Cell, mower: Mower, pattern: str, overlap: float,
@@ -62,28 +65,32 @@ def cell_ways(cell: Cell, mower: Mower, pattern: str, overlap: float,
             m = mower
             way.time = path_time(pp.trajectory.segments, m.v_mow, m.v_turn, m.v_reverse,
                                  m.t_shift)
+            way.first, way.last = end_directions(pp.trajectory.segments)
         out.append(way)
     return out
 
 
 class TransferCost:
     """Estimated time of a transfer between two poses, blades off: the larger of
-    the fastest Reeds-Shepp time (ignoring obstacles) and the grid distance
+    the time of the fastest candidate word (ignoring obstacles) and the grid distance
     around the obstacles at mowing speed (ignoring the turning radius). Both are
     optimistic; their maximum is the better estimate. With ``direct``, the time
-    of the fastest collision-free Reeds-Shepp path is used when there is one."""
+    of the fastest collision-free word is used when there is one. ``before`` and
+    ``after`` are the directions of travel around the transfer (as in ``connect``):
+    the stops at its two ends are counted."""
 
     def __init__(self, mower: Mower, checker: Checker, direct: bool = True):
         self.mower, self.checker, self.direct = mower, checker, direct
         self._grids: dict = {}
 
-    def __call__(self, a: Pose, b: Pose) -> float:
+    def __call__(self, a: Pose, b: Pose, before: bool | None = False,
+                 after: bool | None = False) -> float:
         m = self.mower
-        if self.direct:                  # a collision-free Reeds-Shepp path: exact
-            conn = connect(a, b, m, self.checker, mow=False)
+        if self.direct:                  # a collision-free direct path: exact
+            conn = connect(a, b, m, self.checker, mow=False, before=before, after=after)
             if conn is not None:
                 return conn.time
-        rs = path_time(fastest(a, b, m), m.v_mow, m.v_turn, m.v_reverse, m.t_shift)
+        free = by_time(a, b, m, before=before, after=after)[0][0]
         key = (round(b.x, 3), round(b.y, 3))
         if key not in self._grids:
             self._grids[key] = grid_distance(self.checker, b)
@@ -92,23 +99,26 @@ class TransferCost:
         cell = r.res * k
         i, j = int((a.y - r.y0) / cell), int((a.x - r.x0) / cell)
         g = dist[i, j] if 0 <= i < dist.shape[0] and 0 <= j < dist.shape[1] else math.inf
-        return max(rs, g / m.v_mow if np.isfinite(g) else rs)
+        return max(free, g / m.v_mow if np.isfinite(g) else free)
 
 
-def order_cells(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[int, int]], float]:
+def order_cells(start: Pose, ways: list[list[Way]], cost,
+                before: bool | None = False) -> tuple[list[tuple[int, int]], float]:
     """Exact order of the cells and way of mowing each (Held-Karp dynamic
     programming over subsets): the sequence of (cell, way) that minimises the
     total estimated transfer time from ``start`` plus the time of each cell in
-    the way chosen."""
+    the way chosen. ``cost(p, q, before, after)`` is the time of a transfer from p to
+    q between these two directions of travel; ``before`` is the one at ``start``."""
     n = len(ways)
     if n == 0:
         return [], 0.0
-    c_start = [[cost(start, w.entry) + w.time for w in ways[i]] for i in range(n)]
+    c_start = [[cost(start, w.entry, before, w.first) + w.time for w in ways[i]]
+               for i in range(n)]
     c = {}
     for i, j in itertools.permutations(range(n), 2):
         for a, wa in enumerate(ways[i]):
             for b, wb in enumerate(ways[j]):
-                c[i, a, j, b] = cost(wa.exit, wb.entry) + wb.time
+                c[i, a, j, b] = cost(wa.exit, wb.entry, wa.last, wb.first) + wb.time
     best = {}                                    # (mask, i, a) -> (cost, previous)
     for i in range(n):
         for a in range(len(ways[i])):
@@ -140,15 +150,16 @@ def order_cells(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[in
     return seq[::-1], total
 
 
-def greedy_order(start: Pose, ways: list[list[Way]], cost) -> tuple[list[tuple[int, int]], float]:
+def greedy_order(start: Pose, ways: list[list[Way]], cost,
+                 before: bool | None = False) -> tuple[list[tuple[int, int]], float]:
     """Each time the nearest (cell, way) not yet mowed (transfer plus cell time)."""
     todo, here, seq, total = set(range(len(ways))), start, [], 0.0
     while todo:
-        t, i, a = min((cost(here, w.entry) + w.time, i, a)
+        t, i, a = min((cost(here, w.entry, before, w.first) + w.time, i, a)
                       for i in todo for a, w in enumerate(ways[i]))
         seq.append((i, a))
         total += t
-        here = ways[i][a].exit
+        here, before = ways[i][a].exit, ways[i][a].last
         todo.remove(i)
     return seq, total
 
@@ -162,7 +173,12 @@ def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal"
     and the order of the passes are planned with curvature ramps, and the whole
     path is then smoothed (course, chapter 10). ``directions`` chooses the
     direction of each cell by the ``estimate``, a learned ``model`` or by
-    ``search`` (planning each candidate, chapter 12). Returns (trajectory, info)."""
+    ``search`` (planning each candidate, chapter 12). Returns (trajectory, info).
+
+    ``info["time_estimate"]`` is the time of the headland plus the cost minimised by
+    the order of the cells; ``info["transfers"]`` lists the (estimated, planned) times
+    of the transfers. Without ``smooth``, the time of the trajectory is the estimate plus
+    the differences planned - estimated, which are 0 for every direct transfer."""
     if pattern == "best":
         from ..coverage import evaluate
         plans = [plan(lawn, mower, p, order, overlap, margin, headland_passes, smooth,
@@ -193,21 +209,28 @@ def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal"
     ways = [cell_ways(c, mower, pattern, overlap, smooth, checker) for c in cells]
     cost = TransferCost(mower, checker)
     solve = order_cells if order == "optimal" else greedy_order
-    seq, total = solve(traj.end, ways, cost)
+    speeds = (mower.v_mow, mower.v_turn, mower.v_reverse, mower.t_shift)
+    before = end_directions(traj.segments)[1]
+    seq, total = solve(traj.end, ways, cost, before)
+    time_estimate = path_time(traj.segments, *speeds) + total
     estimate = total - sum(ways[i][a].time for i, a in seq)   # the transfers alone
-    plans = []
+    plans, transfers = [], []
     for i, a in seq:
-        c = cells[i]
+        c, way = cells[i], ways[i][a]
+        guess = cost(traj.end, way.entry, before, way.first)
         pp = plan_passes(c.polygon, c.theta, mower, checker, traj.end, pattern, overlap,
-                         variant=ways[i][a].variant, smooth=smooth)
+                         variant=way.variant, smooth=smooth, before=before, after=way.first)
         traj.extend(pp.trajectory.segments)
+        before = way.last
         plans.append((c, pp))
+        transfers.append((guess, pp.transfer.time))
     stats = None
     if smooth:
         from ..smooth import smooth as smooth_path
         traj, stats = smooth_path(traj, mower, checker)
     info = dict(pattern=pattern, headland_passes=headland_passes, cells=cells, headland=hl,
                 plans=plans, sequence=seq, transfer_estimate=estimate, smooth_stats=stats,
+                time_estimate=time_estimate, transfers=transfers,
                 failures=sum(pp.turn_failures for _, pp in plans),
                 passes=sum(pp.passes for _, pp in plans))
     return traj, info

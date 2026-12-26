@@ -10,8 +10,8 @@ change of direction. Two ideas make it fast:
   Reeds-Shepp length to the goal ignoring obstacles, and the obstacle-aware
   grid distance to the goal ignoring the turning radius, both divided by the
   highest speed;
-* every few expansions it tries to finish with a direct Reeds-Shepp path
-  (``connect``), which succeeds as soon as the goal is in sight.
+* every few expansions it tries to finish with a direct path (``connect``: one
+  Reeds-Shepp or Dubins word), which succeeds as soon as the goal is in sight.
 """
 from __future__ import annotations
 
@@ -62,12 +62,15 @@ def grid_distance(checker: Checker, goal: Pose, res: float = 0.25) -> tuple:
 def hybrid_astar(start: Pose, goal: Pose, mower: Mower, checker: Checker,
                  step: float = 0.6, xy_res: float = 0.3, theta_bins: int = 72,
                  shot_every: int = 10, max_expansions: int = 6000,
-                 trace: list | None = None) -> list[Segment] | None:
+                 trace: list | None = None, before: bool | None = False,
+                 after: bool | None = False) -> list[Segment] | None:
     """Segments (blades off) of a collision-free path from start to goal, or None.
+    ``before`` and ``after`` are the directions of travel around it, as in ``connect``:
+    a change of direction at the start or at the goal costs ``t_shift`` too.
     If ``trace`` is a list, the expanded poses are appended to it."""
     if not checker.free_poses(goal.x, goal.y, goal.theta)[0]:
         return None
-    direct = connect(start, goal, mower, checker, mow=False)
+    direct = connect(start, goal, mower, checker, mow=False, before=before, after=after)
     if direct is not None:
         return direct.segments
     k = mower.max_curvature
@@ -89,7 +92,7 @@ def hybrid_astar(start: Pose, goal: Pose, mower: Mower, checker: Checker,
                 int(math.floor(pify(p.theta) / (2 * math.pi) * theta_bins)) % theta_bins)
 
     # node: (pose, cost, parent index, segment from parent, reverse flag)
-    nodes = [(start, 0.0, -1, None, None)]
+    nodes = [(start, 0.0, -1, None, before)]
     best = {key(start): 0.0}
     heap = [(h(start), 0, 0)]
     counter = 1
@@ -101,7 +104,7 @@ def hybrid_astar(start: Pose, goal: Pose, mower: Mower, checker: Checker,
         if trace is not None:
             trace.append(pose)
         if expansions % shot_every == 0:
-            shot = connect(pose, goal, mower, checker, mow=False)
+            shot = connect(pose, goal, mower, checker, mow=False, before=rev, after=after)
             if shot is not None:
                 return _path(nodes, idx) + shot.segments
         for backwards in (False, True):

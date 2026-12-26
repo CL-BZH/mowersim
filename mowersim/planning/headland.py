@@ -12,7 +12,7 @@ built in three steps (course, chapter 6):
 3. every other vertex is a *corner*: the planner first tries to shift inwards with
    an S-curve, turn with an arc and shift back (solve_corner_shift); otherwise
    the mower stops following the ring at a distance g_b before it and joins the
-   ring again at g_b after it with the fastest Reeds-Shepp manoeuvre that keeps
+   ring again at g_b after it with the fastest candidate manoeuvre that keeps
    the whole mower on the lawn; g_b grows from 0 until such a manoeuvre exists. A
    corner where nothing fits cuts the ring.
 
@@ -34,7 +34,8 @@ from shapely.geometry.polygon import orient
 from ..geometry import Lawn, Pose
 from ..kinematics import Segment, Trajectory
 from ..mower import Mower
-from .common import (Checker, connect, deck_front, lateral_half_width, lawn_polygon,
+from ..paths import end_directions, path_time
+from .common import (Checker, Connection, connect, deck_front, lateral_half_width, lawn_polygon,
                      polygons, unit)
 
 CORNER_DEG = 20.0          # a vertex turning more than this is a corner, not a bend
@@ -540,8 +541,9 @@ def reverse_piece(start: Pose, segs: list[Segment]) -> tuple[Pose, list[Segment]
 def link_rings(rings: list[Ring], mower: Mower, checker: Checker, start: Pose | None = None,
                mow_reverse: bool = False) -> Trajectory:
     """Drive the rings one after the other (outer rings first), joining them with the
-    fastest collision-free Reeds-Shepp connection (blades off). A closed ring may be
-    entered anywhere on a straight part; an open piece at either end."""
+    fastest collision-free connection (blades off), the stops where a connection meets
+    the rings included. A closed ring may be entered anywhere on a straight part; an open
+    piece at either end."""
     traj = None
     for ring in rings:
         for piece in ring.pieces:
@@ -550,29 +552,29 @@ def link_rings(rings: list[Ring], mower: Mower, checker: Checker, start: Pose | 
                 continue
             if traj is None:
                 traj = Trajectory(start)
-            here = traj.end
+            here, before = traj.end, end_directions(traj.segments)[1]
             if ring.closed:
-                entry, conn = best_entry(here, ring, mower, checker, mow_reverse)
+                entry, conn = best_entry(here, ring, mower, checker, mow_reverse, before)
                 options = [] if conn is None else [(conn, entry)]
             else:
                 options = []
                 for p0, segs in (piece, reverse_piece(*piece)):
                     if not checker.free(p0, segs):   # driven backwards the mower faces
                         continue                     # the other way: check it again
-                    conn = connect(here, p0, mower, checker, mow=False)
+                    conn = connect(here, p0, mower, checker, mow=False, before=before,
+                                   after=end_directions(segs)[0])
                     if conn is not None:
                         options.append((conn, segs))
             if not options:                # no direct path: search around obstacles
                 from .search import hybrid_astar
-                from ..paths import path_time
                 cands = [piece] if ring.closed else [
                     c for c in (piece, reverse_piece(*piece)) if checker.free(*c)]
                 for p0, segs in cands:
-                    path = hybrid_astar(here, p0, mower, checker)
+                    after = end_directions(segs)[0]
+                    path = hybrid_astar(here, p0, mower, checker, before=before, after=after)
                     if path is not None:
                         t = path_time(path, mower.v_mow, mower.v_turn, mower.v_reverse,
-                                      mower.t_shift)
-                        from .common import Connection
+                                      mower.t_shift, before, after)
                         options.append((Connection(path, t), segs))
             if not options:
                 continue                   # unreachable: left uncut, reported
@@ -599,9 +601,9 @@ def rotate_ring(ring: Ring, at: float) -> tuple[Pose, list[Segment]]:
 
 
 def best_entry(here: Pose, ring: Ring, mower: Mower, checker: Checker,
-               mow_reverse: bool, tries: int = 12):
+               mow_reverse: bool, before: bool | None = False, tries: int = 12):
     """Try several entry points along the ring (closest first); keep the fastest
-    collision-free connection."""
+    collision-free connection. ``before``: direction of travel on arrival at ``here``."""
     total = sum(s.length for s in ring.segments)
     cand = []
     for at in np.linspace(0, total, 60, endpoint=False):
@@ -611,7 +613,8 @@ def best_entry(here: Pose, ring: Ring, mower: Mower, checker: Checker,
     cand.sort(key=lambda c: c[0])
     best = (None, None)
     for _, p, segs in cand[:tries]:
-        conn = connect(here, p, mower, checker, mow=False, mow_reverse=False)
+        conn = connect(here, p, mower, checker, mow=False, mow_reverse=False, before=before,
+                       after=end_directions(segs)[0])
         if conn is not None and (best[1] is None or conn.time < best[1].time):
             best = (segs, conn)
     return best

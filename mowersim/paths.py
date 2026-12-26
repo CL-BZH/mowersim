@@ -15,6 +15,10 @@ for a straight line, negative when driving in reverse.
       which solves the problem for the goal (-x, y, -phi);
     - reflection: swap L and R, which solves it for (x, -y, -phi).
 
+The shortest path with reverse is never one of the Dubins words that loop (three
+arcs, the middle one longer than half a turn), but such a loop can be the fastest:
+``by_time`` and ``fastest`` compare both families.
+
 Every candidate is checked by driving it (kinematics.advance) and comparing
 the end pose with the goal, so a word is only returned if it really gets
 there.
@@ -292,11 +296,18 @@ def reeds_shepp_words(x: float, y: float, phi: float) -> list[Word]:
 
 
 # ================================================================ public API
-def candidates(start: Pose, goal: Pose, radius: float, reverse: bool = True) -> list[Word]:
+def candidates(start: Pose, goal: Pose, radius: float, reverse: bool = True,
+               loops: bool = False) -> list[Word]:
     """All words that really drive from start to goal (checked by integration),
-    shortest first. ``reverse=False`` gives the Dubins words."""
+    shortest first: the Reeds-Shepp words, or the Dubins words if ``reverse=False``.
+    ``loops=True`` adds the Dubins words to the Reeds-Shepp words. They are never
+    shorter than the shortest Reeds-Shepp word, but some of them (three arcs, the
+    middle one longer than half a turn) are not in the list of Reeds and Shepp and
+    can be faster, since the mower never stops."""
     x, y, phi = normalise(start, goal, radius)
-    words = reeds_shepp_words(x, y, phi) if reverse else dubins_words(x, y, phi)
+    words = reeds_shepp_words(x, y, phi) if reverse else []
+    if loops or not reverse:
+        words = words + dubins_words(x, y, phi)
     good = {}
     for w in words:
         if reaches(start, goal, w.segments(radius)):
@@ -315,24 +326,47 @@ def shortest(start: Pose, goal: Pose, radius: float, reverse: bool = True,
 
 
 def path_time(segments: list[Segment], v_straight: float, v_turn: float, v_reverse: float,
-              t_shift: float) -> float:
+              t_shift: float, before: bool | None = None, after: bool | None = None) -> float:
     """Driving time: straight and arc speeds forward, one speed in reverse, plus a fixed
-    time at every change of direction."""
+    time at every change of direction.
+
+    ``before`` and ``after`` say how the mower drives just before and just after these
+    segments: False forward, True in reverse, None (the default) if it does not move
+    there. The mower also stops at an end where the direction changes, and this stop
+    belongs to the time of the connection: a turn that ends in reverse before a pass
+    driven forward costs one ``t_shift`` more than the turn alone."""
     t = 0.0
     for seg in segments:
         v = v_reverse if seg.reverse else (v_straight if seg.curvature == 0 else v_turn)
         t += seg.length / v
-    moving = [seg.reverse for seg in segments if seg.length > 0]
+    moving = [before, *(seg.reverse for seg in segments if seg.length > 0), after]
+    moving = [r for r in moving if r is not None]
     return t + t_shift * sum(a != b for a, b in zip(moving, moving[1:]))
 
 
-def fastest(start: Pose, goal: Pose, mower, reverse: bool = True,
-            mow: bool = False) -> list[Segment]:
-    """Among the Reeds-Shepp (or Dubins) candidate words, the one that takes the least
-    time for this mower. The shortest path is not always the fastest: a change of
-    direction costs ``t_shift`` seconds and reverse is slower. (This picks the best of
-    the candidate words; it is not a time-optimal planner.)"""
-    words = candidates(start, goal, mower.min_radius, reverse)
-    best = min(words, key=lambda w: path_time(w.segments(mower.min_radius), mower.v_mow,
-                                              mower.v_turn, mower.v_reverse, mower.t_shift))
-    return best.segments(mower.min_radius, mow)
+def end_directions(segments: list[Segment]) -> tuple[bool | None, bool | None]:
+    """Directions of travel at the start and at the end of a path: False forward, True in
+    reverse, None if it does not move (as ``before`` and ``after`` in path_time)."""
+    moving = [seg.reverse for seg in segments if seg.length > 0]
+    return (moving[0], moving[-1]) if moving else (None, None)
+
+
+def by_time(start: Pose, goal: Pose, mower, reverse: bool = True, before: bool | None = None,
+            after: bool | None = None) -> list[tuple[float, Word]]:
+    """The candidate words for a fast path, each with its time for this mower, fastest
+    first: the Reeds-Shepp words and the Dubins words (only these if ``reverse=False``).
+    ``before`` and ``after``: the directions of travel around the path, see path_time."""
+    timed = [(path_time(w.segments(mower.min_radius), mower.v_mow, mower.v_turn,
+                        mower.v_reverse, mower.t_shift, before, after), w)
+             for w in candidates(start, goal, mower.min_radius, reverse, loops=True)]
+    return sorted(timed, key=lambda x: x[0])
+
+
+def fastest(start: Pose, goal: Pose, mower, reverse: bool = True, mow: bool = False,
+            before: bool | None = None, after: bool | None = None) -> list[Segment]:
+    """Among the candidate words of ``by_time``, the one that takes the least time for
+    this mower. The shortest path is not always the fastest: a change of direction costs
+    ``t_shift`` seconds and reverse is slower. (This picks the best of the candidate
+    words; it is not a time-optimal planner.)"""
+    return by_time(start, goal, mower, reverse, before, after)[0][1].segments(
+        mower.min_radius, mow)

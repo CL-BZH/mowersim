@@ -1,7 +1,7 @@
 """A deliberately simple trajectory, to exercise the simulator: back and forth.
 
 This is *not* a planner. It mows parallel passes across the bounding box of
-the lawn and joins them with the fastest Reeds-Shepp turn. On a rectangle it
+the lawn and joins them with the fastest turn (paths.fastest). On a rectangle it
 shows the two problems a real planner must solve:
 
 * ``room_for_turns=False``: the passes run to the edge, and the turns at their
@@ -44,7 +44,7 @@ def turn_extent(mower: Mower, spacing: float) -> tuple[float, float, float]:
     (rear axle at the origin, heading +x) to the next pass (y = spacing, heading -x):
     how far it goes beyond x = 0 forward, above y = spacing and below y = 0."""
     a, b = Pose(0.0, 0.0, 0.0), Pose(0.0, spacing, math.pi)
-    traj = Trajectory(a).extend(fastest(a, b, mower))
+    traj = Trajectory(a).extend(fastest(a, b, mower, before=False, after=False))
     smp = traj.sample(0.02)
     pts = mower.footprint_points(0.05)
     world = np.vstack([to_world(pts, x, y, t) for x, y, t in zip(smp.x, smp.y, smp.theta)])
@@ -83,7 +83,7 @@ def back_and_forth(lawn: Lawn, mower: Mower, overlap: float = 0.05,
         east = i % 2 == 0
         if i > 0:
             goal = Pose(west_x if east else east_x, float(y), 0.0 if east else math.pi)
-            for seg in fastest(traj.end, goal, mower):
+            for seg in fastest(traj.end, goal, mower, before=False, after=False):
                 traj.then(seg.curvature, seg.length, seg.reverse,
                           mow=(not seg.reverse) or mow_reverse)
         traj.then(0.0, east_x - west_x, mow=True)

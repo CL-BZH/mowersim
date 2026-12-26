@@ -25,6 +25,7 @@ from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 
 from ..mower import Mower
+from ..paths import end_directions
 from .common import polygons
 from .swaths import candidate_directions, estimate_time, min_forward_jump, swaths, turn_time
 
@@ -250,7 +251,8 @@ def plan_cells(lawn, mower: Mower, pattern: str = "adjacent", overlap: float = 0
         todo.remove(c)
         if not swaths(c.polygon, c.theta, mower, overlap):
             continue
-        pp = plan_passes(c.polygon, c.theta, mower, checker, here, pattern, overlap)
+        pp = plan_passes(c.polygon, c.theta, mower, checker, here, pattern, overlap,
+                         before=end_directions(traj.segments)[1])
         traj.extend(pp.trajectory.segments)
         plans.append((c, pp))
     info = dict(headland_passes=headland_passes, cells=cells, headland=hl, plans=plans,

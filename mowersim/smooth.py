@@ -236,8 +236,9 @@ def smooth(traj: Trajectory, mower: Mower, checker=None, anchor: float = 1.5,
     """Rate-limited version of a whole trajectory. Anchors: the middle of every
     straight segment at least ``anchor`` long (curvature 0 there, pose kept),
     and the two ends. For each run between two anchors, the planner tries the
-    run itself, then the other Reeds-Shepp words between the ends of its
-    half-straights, fastest first (up to ``words``; only for runs of at most six
+    run itself, then the other words (Reeds-Shepp and Dubins, so also the loops
+    driven forward only) between the ends of its half-straights, fastest first, with
+    the stops where a word meets them (up to ``words``; only for runs of at most six
     segments and 15 m, or with the blades off: turns and transfers, not the
     curved parts of a headland), also from 0.5, 1 and 1.5 m earlier on the
     incoming straight to as much later on the outgoing one, and keeps the first
@@ -261,7 +262,7 @@ def smooth(traj: Trajectory, mower: Mower, checker=None, anchor: float = 1.5,
 
 def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, stats,
                  depth: int = 0) -> list[Segment]:
-    from .paths import candidates, path_time
+    from .paths import by_time, end_directions
     m = mower
     goal = end_pose(pose, run)
     # a step that a ramp piece makes (at most the steering's change over 15 cm, as in
@@ -291,10 +292,9 @@ def _smooth_part(pose, run, mower, checker, k_in, k_out, words, fine_anchor, sta
             p1 = end_pose(pose, h2)
             p2 = end_pose(pose, head + mid + ([Segment(0.0, b, tail[0].reverse)]
                                               if tail else []))
-            alt = sorted(candidates(p1, p2, m.min_radius),
-                         key=lambda w: path_time(w.segments(m.min_radius), m.v_mow,
-                                                 m.v_turn, m.v_reverse, m.t_shift))
-            attempts += [(h2 + w.segments(m.min_radius, mow) + t2, 5) for w in alt[:words]]
+            alt = by_time(p1, p2, m, before=end_directions(h2)[1],
+                          after=end_directions(t2)[0])
+            attempts += [(h2 + w.segments(m.min_radius, mow) + t2, 5) for _, w in alt[:words]]
     collided = False
     for n_att, (att, steps) in enumerate(attempts):
         if n_att == 1 and collided:

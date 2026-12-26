@@ -38,7 +38,9 @@ def orient(poly, ccw: bool) -> np.ndarray:
     """Return the polygon as an (n, 2) array, without a repeated last vertex, in the
     requested orientation."""
     p = np.asarray(poly, dtype=float)
-    if len(p) > 1 and np.allclose(p[0], p[-1]):
+    # a tolerance of 1 micrometre, not relative to the coordinates: in a map projection
+    # (millions of metres) a relative one would take two real vertices for the same point
+    if len(p) > 1 and np.allclose(p[0], p[-1], rtol=0, atol=1e-6):
         p = p[:-1]
     if len(p) < 3:
         raise ValueError("a polygon needs at least 3 vertices")

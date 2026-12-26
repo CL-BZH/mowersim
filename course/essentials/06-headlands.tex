@@ -161,14 +161,13 @@ changing its heading.}
         it with the fastest candidate path (Reeds--Shepp or Dubins word, a stop
         counted at each end where the mower is in reverse) that stays on the
         lawn, increasing $g_b$ until one fits. At the corners of the first ring
-        that turn left by $90°$, on the rectangle and on the L-shape, the
-        mower drives forward, turns by more than the corner, and backs onto
-        the next edge: one stop in the manoeuvre and one more on this edge.
+        that turn left by $90°$, on the rectangle and on the L-shape, the mower
+        ends in reverse: one stop in the manoeuvre, one more on the next edge.
   \item Otherwise, cut the ring there and leave the patch uncut.
 \end{steps}
 \end{essmethod}
 
-\essfig[0.85\linewidth]{figures/corner}{The bottom-right corner of the
+\essfig[0.72\linewidth]{figures/corner}{The bottom-right corner of the
 rectangle on the first ring. Left: a plain arc at full lock swings the front
 corner out of the lawn (red). Right: what the planner does, a manoeuvre with a
 reverse leg started \SI{\cnum{cornergb}}{\metre} before the corner (course,

@@ -21,7 +21,9 @@ asks the steering to turn at most at the rate $\dot\delta_{\max}$. (This is
 sufficient; exactly, $|d\kappa/ds|\le\mu/\cos^2\delta$ is needed.)
 \esswords{the faster the mower drives, the more metres it needs to
 change its curvature; the arcs and lines of the earlier chapters, whose
-curvature jumps, cannot be followed exactly.}
+curvature jumps, cannot be followed exactly. If the steering of the default
+mower starts to turn only where a quarter turn at full lock begins, the mower
+ends \SI{\cnum{ltcm}}{\centi\metre} beside the planned line.}
 \end{essthm}
 
 \begin{essproof}[2]{Differentiate $\tan\delta=L\kappa$}{prop:sharpness}
@@ -69,7 +71,8 @@ $y=M_y$, driven from its end to its start. This path has a continuous
 curvature, turns the heading by $\pi$, ends at $(0,2M_y)$, reaches
 $x=M_x+\Rmin$, and has length $2\ell_c+\Rmin(\pi-2\theta_c)=
 \pi\Rmin+\ell_c$. The half-turn at full lock is shorter by $\ell_c$,
-narrower and reaches less far: $M_y>\Rmin$ and $M_x>0$.
+narrower and reaches less far: $M_y>\Rmin$ and $M_x>0$. For small
+$\theta_c$, $M_x\approx\ell_c/2$ and $M_y-\Rmin\approx\mu\ell_c^3/24$.
 \end{essthm}
 
 \essfig[0.42\linewidth]{figures/ccuturn}{A U-turn with ramps (orange:
@@ -106,8 +109,8 @@ $\SI{\cnum{uextra}}{\second}$ more.
 \end{essmethod}
 
 \essfig[\linewidth]{figures/clothoid}{Turns as arcs and lines (dashed
-grey) and with ramps (blue forward, red reverse); the second and fourth
-panels give the curvature along each path (course,
+grey) and with ramps (blue forward, red reverse). Left: the paths; right: the
+curvature along each path (course,
 Figure~\bk{fig:clothoid}).}
 
 \begin{essex}[2]{Headland passes with ramps}{ex:rampheadland}
@@ -135,10 +138,13 @@ without ramps: the steering cannot follow that plan.
         the start, and count the rings with their reach.
   \item The adjustment only fixes the ends of a run: on a curved ring of the
         headland it can end on a path far from the ring, which leaves grass
-        uncut. The code refuses a smoothed stretch of the headland (a single
-        corner excepted) that goes
-        more than \SI{\cnum{smlimit}}{\metre} from the planned one, and keeps
-        it as planned. Where the adjustment fails, jumps are left: count them.
+        uncut. (Even a straight piece of a millimetre between two arcs gets two
+        ramps: round the tree of the garden, a ring of
+        \SI{\cnum{smtreelen}}{\metre} becomes one of
+        \SI{\cnum{smtreefar}}{\metre}.) The code refuses a smoothed stretch of
+        the headland (a single corner excepted) that goes more than
+        \SI{\cnum{smlimit}}{\metre} from the planned one, and keeps it as
+        planned. Where the adjustment fails, jumps are left: count them.
   \item On a ramp the steering turns at $\dot\delta_{\max}\cos^2\delta$,
         so reaching full lock takes $\SI{\cnum{ramptime}}{\second}$, not
         $\delta_{\max}/\dot\delta_{\max}=\SI{\cnum{locktime}}{\second}$.

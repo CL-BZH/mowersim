@@ -1586,9 +1586,9 @@ def _profile(segs):
 def fig_clothoid():
     from mowersim.planning.swaths import fastest_turn
     d, sp = M.deck_offset, M.cutting_width - 0.05
-    fig, axs = plt.subplots(1, 4, figsize=(10.0, 3.0),
-                            gridspec_kw=dict(width_ratios=[1.0, 1.0, 0.85, 1.0]))
-    axes = np.array([[axs[0], axs[2]], [axs[1], axs[3]]])
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.2),
+                            gridspec_kw=dict(height_ratios=[1.0, 1.25]))
+    axes = axs.T                                    # a row: the path, its curvature
     for col, jump in enumerate((1, 4)):
         a, b = Pose(0, 0, 0), Pose(2 * d, jump * sp, math.pi)
         raw = fastest_turn(M, jump * sp)
@@ -1607,11 +1607,11 @@ def fig_clothoid():
                    f"{path_time(raw, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s "
                    f"→ {path_time(smo, M.v_mow, M.v_turn, M.v_reverse, M.t_shift):.2f} s",
                    mowers=False)
-        ax.title.set_fontsize(8)
+        ax.title.set_fontsize(9)
         ax.tick_params(labelsize=7)
         lo, hi = ax.get_ylim()
         ax.set_ylim(min(lo, -0.3), hi)              # room for the label "start"
-        ax.legend(fontsize=6.5, loc="lower right")
+        ax.legend(fontsize=7, loc="lower right")
         ax = axes[1, col]
         for segs, style, label in ((raw, dict(color="0.55", ls="--"), "arcs and lines"),
                                    (smo, dict(color="#1565c0"), "with ramps")):
@@ -1621,13 +1621,13 @@ def fig_clothoid():
             [smo[i].reverse != smo[i + 1].reverse for i in range(len(smo) - 1)]]
         for c in cusp:
             ax.axvline(c, color="k", lw=0.6, ls=":")
-        ax.set_xlabel("distance driven (m)", fontsize=8)
-        ax.set_ylabel("curvature (1/m)", fontsize=8)
+        ax.set_xlabel("distance driven (m)", fontsize=9)
+        ax.set_ylabel("curvature (1/m)", fontsize=9)
         ax.set_title(f"curvature, {'next pass' if jump == 1 else 'four passes over'}",
-                     fontsize=8)
+                     fontsize=9)
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=6.5, loc="center",
-                  bbox_to_anchor=(0.28, 0.2) if jump == 1 else (0.66, 0.35))
+        ax.legend(fontsize=7, loc="center",
+                  bbox_to_anchor=(0.24, 0.2) if jump == 1 else (0.66, 0.35))
         ax.tick_params(labelsize=7)
     fig.tight_layout(w_pad=0.8)
     save(fig, "clothoid.pdf")
@@ -1658,7 +1658,7 @@ def fig_smooth_turns():
     put("smahead3p", turn_ahead(M, sp, smooth=True), "{:.3f}")
     put("smaheadfwd", max(turn_ahead(M, jf * sp, smooth=True),
                           turn_ahead(M, (jf + 1) * sp, smooth=True)), "{:.3f}")
-    for key in ("3p", "fwd"):                       # example 10.5: the headland passes
+    for key in ("3p", "fwd"):                       # the headland passes with ramps
         a = float(NUMS[_GROUP[0]][f"smahead{key}"])
         c1 = lateral_half_width(M) + 0.05 + 0.05
         put(f"smhl{key}", 1 + math.ceil((a + 0.05 - round(M.deck_offset + M.blade_radius + c1
@@ -1727,7 +1727,7 @@ def _smooth_plan(name):
 
 
 def fig_smooth_plans():
-    for name in ("rectangle", "l_shape", "garden"):  # the table of section 10.4
+    for name in ("rectangle", "l_shape", "garden"):  # the table of section 10.5
         t_arcs = _final(name)[3].time
         t_ramps = _smooth_plan(name)[3].time
         put(f"sm{name}cost", 100 * (t_ramps - t_arcs) / t_arcs, "{:.0f}")
@@ -1756,7 +1756,7 @@ def fig_smooth_plans():
 
 
 def numbers_smooth():
-    """Where the cost of the ramps comes from (section 10.4): the plan without ramps
+    """Where the cost of the ramps comes from (section 10.5): the plan without ramps
     with as many headland passes, the plan of chapter 9 smoothed afterwards, and the
     parts of the garden's path left without ramps, driven by the controller."""
     from mowersim.follow import Follower, follow
@@ -1798,7 +1798,7 @@ def numbers_smooth():
     kept, stats = smooth(ring.trajectory, M, ck)
     assert ck.free(far.start, far.segments) and stats.failed == 1
     put("smlimit", MAX_SHIFT, "{:.1f}")
-    put("smtreelen", ring.trajectory.length, "{:.1f}")
+    put("smtreelen", ring.trajectory.length)
     put("smtreefar", far.length, "{:.1f}")
     put("smtreedist", path_distance(ring.start, ring.segments, far.segments), "{:.1f}")
     # at the corners of the rectangle, where the code does not limit it
@@ -1809,6 +1809,25 @@ def numbers_smooth():
         moved.append(path_distance(r.start, r.segments, ramps.segments))
     put("smcornerfirst", moved[0])
     put("smcornerother", 100 * max(moved[1:]), "{:.0f}")
+
+
+def numbers_garden_jumps():
+    """The jumps of curvature left on the path of the garden (section 10.5): most are at
+    a very short line between two arcs; the largest one is an S without a line."""
+    from mowersim.smooth import sharpness
+    segs = [sg for sg in _smooth_plan("garden")[1].segments if sg.length > 1e-9]
+    jumps = [(a, b) for a, b in zip(segs, segs[1:]) if a.reverse == b.reverse
+             and abs(b.curvature - a.curvature) > sharpness(M, b.reverse) * 0.15]
+    assert len(jumps) == int(NUMS[_GROUP[0]]["smgardenjumps"])
+    put("gjshort", sum(any(sg.curvature == 0 and sg.length < 0.05 for sg in j)
+                       for j in jumps), "{:d}")
+    a, b = max(jumps, key=lambda j: abs(j[1].curvature - j[0].curvature))
+    assert not a.reverse and a.curvature < 0 < b.curvature
+    put("gjfrom", a.curvature)
+    put("gjto", b.curvature)
+    put("gjjump", b.curvature - a.curvature)
+    put("gjneed", (b.curvature - a.curvature) / sharpness(M))
+    put("gjlen", b.length)
 
 
 # ---------------------------------------------------------------- chapter 11
@@ -2608,9 +2627,10 @@ def fig_ramp():
     ax2.plot([x[-1]], [y[-1]], "o", color="#1565c0", ms=4)
     ax2.annotate(f"$(x_c, y_c)$ = ({x[-1]:.3f}, {y[-1]:.3f})\n"
                  f"$\\theta_c$ = {math.degrees(th[-1]):.1f}°",
-                 (x[-1], y[-1]), xytext=(-110, 18), textcoords="offset points", fontsize=7,
+                 (x[-1], y[-1]), xytext=(-75, -34), textcoords="offset points", fontsize=7,
                  arrowprops=dict(arrowstyle="-", lw=0.5))
     ax2.set_aspect("equal")
+    ax2.set_ylim(-0.12, 0.27)
     ax2.set_xlabel("$x$ (m)")
     ax2.set_ylabel("$y$ (m)")
     ax2.legend(fontsize=7, frameon=False, loc="upper left")
@@ -2619,6 +2639,298 @@ def fig_ramp():
     ax1.tick_params(labelsize=7)
     fig.tight_layout()
     save(fig, "ramp.pdf")
+
+
+def _ramp_data():
+    """kmax, the bound mu of the rate of change of the curvature, the length of the
+    ramp from straight to full lock, and this ramp (s, k, th, x, y)."""
+    kmax = M.max_curvature
+    mu = math.radians(M.max_steer_rate_deg) / (M.wheelbase * M.v_turn)
+    return kmax, mu, kmax / mu, _clothoid(0.0, mu, kmax / mu)
+
+
+def fig_late():
+    """A quarter turn planned without ramps, and the path of a mower whose steering
+    starts to turn at the planned start of the arc and turns at its limited rate."""
+    R, v = M.min_radius, M.v_turn
+    om, dmax = math.radians(M.max_steer_rate_deg), math.radians(M.max_steer_deg)
+    t = np.linspace(0, dmax / om, 4001)
+    th = -v / (M.wheelbase * om) * np.log(np.cos(om * t))
+    dt = t[1]
+    x = np.r_[0, np.cumsum((np.cos(th[1:]) + np.cos(th[:-1])) / 2 * v * dt)]
+    y = np.r_[0, np.cumsum((np.sin(th[1:]) + np.sin(th[:-1])) / 2 * v * dt)]
+    cx, cy = x[-1] - R * math.sin(th[-1]), y[-1] + R * math.cos(th[-1])
+    put("ltdist", v * t[-1])
+    put("lthead", math.degrees(th[-1]), "{:.1f}")
+    put("ltfac", v / (M.wheelbase * om), "{:.4f}")
+    put("ltlog", -math.log(math.cos(dmax)), "{:.4f}")
+    put("ltrad", th[-1], "{:.4f}")
+    put("ltplan", math.degrees(v * t[-1] / R), "{:.1f}")
+    put("ltcm", 100 * math.hypot(cx, cy - R), "{:.0f}")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0),
+                                   gridspec_kw={"width_ratios": [1, 1.1]})
+    s = v * t
+    ax1.plot([-0.5, 0, 0, 1.5], [0, 0, 40, 40], color="0.5", ls="--", lw=1.2,
+             label="planned")
+    ax1.plot(np.r_[-0.5, s, 1.5], np.degrees(np.r_[0, om * t, dmax]), color="#1565c0",
+             lw=1.8, label="driven")
+    ax1.set_xticks([-0.5, 0, 0.5, 1, 1.5])
+    ax1.set_xlabel("distance driven from the start of the arc (m)")
+    ax1.set_ylabel(r"steering angle $\delta$ (degrees)")
+    ax1.set_title("(a) the steering angle", fontsize=9)
+    ax1.legend(fontsize=7, frameon=False, loc="lower right")
+    ax1.grid(alpha=0.3)
+    a = np.linspace(0, math.pi / 2, 200)
+    top = 2.3
+    ax2.plot(np.r_[-0.7, R * np.sin(a), R], np.r_[0, R - R * np.cos(a), top], color="0.5",
+             ls="--", lw=1.2, label="planned")
+    b = np.linspace(th[-1], math.pi / 2, 200)
+    ax2.plot(np.r_[-0.7, x, cx + R * np.sin(b)], np.r_[0, y, cy - R * np.cos(b)],
+             color="#1565c0", lw=1.8, label="driven")
+    ax2.plot([x[-1]], [y[-1]], "o", color="#1565c0", ms=4)
+    ax2.annotate("full lock", (x[-1], y[-1]), xytext=(3, -10), textcoords="offset points",
+                 fontsize=7, color="#1565c0")
+    ax2.plot([0], [R], "+", color="0.4", ms=7)
+    ax2.plot([cx], [cy], "+", color="#1565c0", ms=7)
+    ax2.text(cx / 2, R + 0.1, "centres", ha="center", fontsize=7)
+    ax2.annotate("", xy=(R, cy), xytext=(cx + R, cy),
+                 arrowprops=dict(arrowstyle="<->", lw=0.8, shrinkA=0, shrinkB=0))
+    ax2.text(cx + R + 0.05, cy, f"{cx:.2f} m", va="center", fontsize=7)
+    ax2.set_aspect("equal")
+    ax2.set_xlim(-0.75, 2.4)
+    ax2.set_ylim(-0.25, 2.4)
+    ax2.set_xlabel("$x$ (m)")
+    ax2.set_ylabel("$y$ (m)")
+    ax2.set_title("(b) the path", fontsize=9)
+    ax2.legend(fontsize=7, frameon=False, loc="upper left")
+    for ax in (ax1, ax2):
+        ax.tick_params(labelsize=7)
+    fig.tight_layout(w_pad=2)
+    save(fig, "late.pdf")
+
+
+def numbers_ramp():
+    """The ramp followed by hand (section 10.1) and the U-turn (section 10.2)."""
+    kmax, mu, lc, (s, k, th, x, y) = _ramp_data()
+    for i in range(5):
+        d = i * lc / 4
+        put(f"rps{i}", d)
+        put(f"rpk{i}", mu * d, "{:.3f}")
+        put(f"rpd{i}", math.degrees(math.atan(M.wheelbase * mu * d)), "{:.1f}")
+        put(f"rpt{i}", math.degrees(mu * d * d / 2), "{:.1f}")
+        put(f"rpy{i}", 100 * np.interp(d, s, y), "{:.1f}")
+    thc = th[-1]
+    put("rpx", lc * (1 - thc ** 2 / 10), "{:.3f}")
+    put("rpy", lc * thc / 3, "{:.3f}")
+    R = 1 / kmax
+    put("rparcy", R * (1 - math.cos(lc / R)), "{:.3f}")
+    Mx, My = x[-1] - R * math.sin(thc), y[-1] + R * math.cos(thc)
+    turn = math.pi - 2 * thc
+    put("ulast", 180 - math.degrees(thc), "{:.1f}")
+    put("uarcdeg", math.degrees(turn), "{:.1f}")
+    put("uarclen", R * turn, "{:.3f}")
+    put("ureach", Mx + R)
+    put("utimeramps", (R * turn + 2 * lc) / M.v_turn, "{:.1f}")
+    put("utimehalf", math.pi * R / M.v_turn, "{:.1f}")
+    put("ushiftcm", 100 * (My - R), "{:.1f}")
+    a = math.radians(20)                            # a turn too short for full lock
+    kp = math.sqrt(a * mu)
+    put("smallrad", a, "{:.3f}")
+    put("smallk", kp, "{:.3f}")
+    put("smallR", 1 / kp)
+    put("smalllen", kp / mu)
+
+
+def _corner_run():
+    """The run of the example on the adjustment: 2 m, a quarter turn at full lock, 2 m."""
+    from mowersim.kinematics import Segment
+    R = M.min_radius
+    return [Segment(0.0, 2.0), Segment(1 / R, math.pi / 2 * R), Segment(0.0, 2.0)]
+
+
+def fig_adjust():
+    """A quarter turn between two anchors: ramps put in, then the lines shortened."""
+    from mowersim.smooth import build, end_pose, smooth_run
+    kmax, mu, lc, ramp_ = _ramp_data()
+    run, start = _corner_run(), Pose(0, 0, 0)
+    goal = end_pose(start, run)
+    first = build(run, M)
+    e = end_pose(start, first)
+    put("adarc", run[1].length, "{:.3f}")
+    put("adhalf", lc / 2, "{:.3f}")
+    put("adline", 2 - lc / 2, "{:.3f}")
+    put("adrest", run[1].length - lc, "{:.3f}")
+    put("adrestdeg", math.degrees((run[1].length - lc) * kmax), "{:.1f}")
+    put("adrampdeg", math.degrees(ramp_[2][-1]) * 2, "{:.1f}")
+    put("adgoal", goal.x, "{:.3f}")
+    put("adend", e.x, "{:.3f}")
+    Mx = ramp_[3][-1] - math.sin(ramp_[2][-1]) / kmax
+    put("adcx", 2 - lc / 2 + Mx, "{:.3f}")
+    put("aderr", e.x - goal.x, "{:.3f}")
+    put("adcm", 100 * (e.x - goal.x), "{:.0f}")
+    put("adnew", 2 - (e.x - goal.x), "{:.3f}")
+    from mowersim.kinematics import Segment
+    done = build([Segment(0.0, 2 - (e.x - goal.x)), run[1],
+                  Segment(0.0, 2 - (e.y - goal.y))], M)
+    q = end_pose(start, done)
+    assert math.hypot(q.x - goal.x, q.y - goal.y) < 1e-6
+    code = smooth_run(start, run, goal, M)          # the search of the code
+    lines = [sg.length for sg in code.segments if sg.curvature == 0]
+    assert code.ok and max(abs(ln + lc / 2 - 2 + e.x - goal.x) for ln in lines) < 5e-4
+    # one centimetre more of the arc turns and moves the end of the run
+    c = np.array([2 - lc / 2 + Mx, e.y - Mx - (2 - lc / 2)])
+    put("adturn", math.degrees(0.01 * kmax), "{:.1f}")
+    put("admove", kmax * math.hypot(e.x - c[0], e.y - c[1]), "{:.1f}")
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1, 1]})
+    for k, ax in enumerate(axes):
+        for segs, style, label in (
+                (run, dict(color="0.5", ls="--", lw=1.2), "planned run"),
+                (first, dict(color="#e65100", lw=1.4), "ramps put in"),
+                (done, dict(color="#1565c0", lw=1.8), "lines shortened")):
+            sm = Trajectory(start, segs).sample(0.01)
+            ax.plot(sm.x, sm.y, label=label, **style)
+            f = end_pose(start, segs)
+            if k == 1:
+                ax.plot([f.x], [f.y], "o", ms=5, color=style["color"],
+                        zorder=4 if segs is not run else 3)
+        ax.set_aspect("equal")
+        ax.set_xlabel("$x$ (m)")
+        ax.set_ylabel("$y$ (m)")
+        ax.tick_params(labelsize=7)
+    ax = axes[0]
+    ax.plot([0], [0], "o", ms=5, color="#c62828")
+    ax.text(0.03, 0.14, "anchor", fontsize=7, color="#c62828")
+    ax.plot([goal.x], [goal.y], "o", ms=5, color="#c62828")
+    ax.text(goal.x - 0.12, goal.y - 0.05, "anchor", fontsize=7, color="#c62828", ha="right")
+    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    ax.set_title("(a) the whole run", fontsize=9)
+    ax = axes[1]
+    g = goal.x
+    ax.set_xlim(g - 0.045, g + 0.045)
+    ax.set_ylim(g - 0.045, g + 0.045)
+    ax.set_xticks([round(g + d, 2) for d in (-0.04, -0.02, 0, 0.02, 0.04)])
+    ax.set_yticks([round(g + d, 2) for d in (-0.04, -0.02, 0, 0.02, 0.04)])
+    ax.annotate("", xy=(g + 0.001, g), xytext=(e.x, g),
+                arrowprops=dict(arrowstyle="->", lw=0.9, shrinkA=0, shrinkB=4))
+    ax.text(g - 0.004, g, r"$\ell_1$ shorter", fontsize=7, ha="right", va="center")
+    ax.annotate("", xy=(e.x, g), xytext=(e.x, e.y),
+                arrowprops=dict(arrowstyle="->", lw=0.9, shrinkA=4, shrinkB=0))
+    ax.text(e.x + 0.002, g + 0.009, r"$\ell_3$ shorter", fontsize=7, va="center")
+    ax.set_title("(b) the end of the run", fontsize=9)
+    fig.tight_layout(w_pad=2)
+    save(fig, "adjust.pdf")
+
+
+def numbers_stages():
+    """The forward turn four passes over: the ramps put in at once, where the search
+    gets stuck, and in five stages (example on the continuation)."""
+    from dataclasses import replace
+
+    from mowersim.kinematics import Segment
+    from mowersim.planning.swaths import fastest_turn
+    from mowersim.smooth import build, end_pose, smooth_run
+    lc = _ramp_data()[2]
+    jump = 4 * (M.cutting_width - 0.05)
+    start, goal = Pose(0, 0, 0), Pose(2 * M.deck_offset, jump, math.pi)
+    run = fastest_turn(M, jump)
+    assert [sg.curvature > 0 for sg in run] == [True, False, True]
+    e = end_pose(start, build(run, M))
+    put("ststartdist", math.hypot(e.x - goal.x, e.y - goal.y))
+    put("ststartdeg", abs(math.degrees(math.remainder(e.theta - goal.theta, 2 * math.pi))),
+        "{:.0f}")
+    once = smooth_run(start, run, goal, M, steps=1)
+    assert not once.ok
+    q = end_pose(start, once.segments)
+    put("stfailcm", 100 * math.hypot(q.x - goal.x, q.y - goal.y), "{:.0f}")
+    put("stfaildeg", abs(math.degrees(math.remainder(q.theta - goal.theta, 2 * math.pi))),
+        "{:.1f}")
+    # a ramp of a fraction c of its length is a whole ramp of a steering 1/c times faster
+    lens = [sg.length for sg in run]
+    gaps = []
+    for i in range(6):
+        if i:
+            m = replace(M, max_steer_rate_deg=M.max_steer_rate_deg * 5 / i)
+            segs = [Segment(sg.curvature, ln, sg.reverse, sg.mow)
+                    for sg, ln in zip(run, lens)]
+            b = end_pose(start, build(segs, m))
+            gaps.append(100 * math.hypot(b.x - goal.x, b.y - goal.y))
+            r = smooth_run(start, segs, goal, m, steps=1)
+            assert r.ok and len(r.segments) == 51
+            h = lc * i / 5
+            lens = [r.segments[12].length + h / 2, r.segments[25].length + h,
+                    r.segments[38].length + h / 2]
+        for j in range(3):
+            put(f"st{i}l{j + 1}", lens[j])
+    assert max(gaps) - min(gaps) < 1                # the same at each stage, in cm
+    put("stgap", np.mean(gaps), "{:.0f}")
+    whole = smooth_run(start, run, goal, M)         # the search as the code runs it
+    assert whole.ok and abs(whole.segments[12].length + lc / 2 - lens[0]) < 1e-5
+
+
+def fig_tree_ring():
+    """The second headland pass round the tree of the garden, and the path on which the
+    adjustment ends when nothing limits its distance to the ring."""
+    from mowersim.coverage import cut_cells, sample_step
+    from mowersim.planning.common import Checker
+    from mowersim.planning.headland import plan_headland
+    from mowersim.smooth import curvature_jumps, path_distance, sharpness, smooth
+    lawn = example_lawns()["garden"]
+    ck, tree = Checker(lawn, M, margin=0.05), np.array([10.5, 12.5])
+
+    def reach(r):
+        s = r.trajectory.sample(0.1)
+        return float(np.hypot(s.x - tree[0], s.y - tree[1]).max())
+    rings = plan_headland(lawn, M, passes=3, checker=ck).rings
+    ring = max((r for r in rings if r.closed and reach(r) < 4), key=reach)
+    far, _ = smooth(ring.trajectory, M, ck, max_shift=math.inf)
+    arcs = [sg for sg in ring.segments if sg.curvature != 0]
+    lines = [sg for sg in ring.segments[1:-1] if sg.curvature == 0]
+    k = abs(arcs[0].curvature)
+    assert max(sg.length for sg in lines) < 1e-3
+    put("trarcs", len(arcs), "{:d}")
+    put("trpieces", len(lines) + 1, "{:d}")         # the first and the last make one
+    put("trjumps", curvature_jumps(ring.segments, M), "{:d}")
+    put("trarclen", np.mean([sg.length for sg in arcs]))
+    put("trk", k)
+    put("trramp", k / sharpness(M))
+    put("trR", ring.trajectory.length / (2 * math.pi))
+    put("trRfar", far.length / (2 * math.pi))
+    ras = Raster.of(lawn, 0.05, pad=1.0)
+
+    def cut(ts):
+        return (sum(cut_cells(t.sample(sample_step(M, 0.05)), M, ras) for t in ts) > 0)
+    others = [r.trajectory for r in rings if r is not ring]
+    lost = cut(others + [ring.trajectory]) & ~cut(others + [far]) & ras.mask
+    put("trlost", lost.sum() * 0.05 ** 2, "{:.0f}")
+    # the point of one path that is the farthest from the other
+    a, b = (np.c_[p.x, p.y] for p in (t.sample(0.05) for t in (ring.trajectory, far)))
+    d = np.hypot(b[:, None, 0] - a[None, :, 0], b[:, None, 1] - a[None, :, 1])
+    i = int(d.min(1).argmax())
+    j = int(d[i].argmin())
+    assert abs(d[i, j] - path_distance(ring.start, ring.segments, far.segments)) < 0.02
+    fig, ax = plt.subplots(figsize=(4.0, 4.4))
+    draw_lawn(ax, lawn)
+    ny, nx = ras.shape
+    ax.imshow(np.where(lost, 1.0, np.nan), origin="lower", cmap="Reds", vmin=0, vmax=2.2,
+              extent=(ras.x0, ras.x0 + nx * ras.res, ras.y0, ras.y0 + ny * ras.res),
+              interpolation="nearest", zorder=2)
+    ax.plot(a[:, 0], a[:, 1], color="#1565c0", lw=1.8, zorder=4, label="planned ring")
+    ax.plot(b[:, 0], b[:, 1], color="#e65100", lw=1.8, zorder=4, label="refused path")
+    ax.plot([ring.start.x], [ring.start.y], "o", color="#c62828", ms=5, zorder=5)
+    ax.annotate("", xy=b[i], xytext=a[j], zorder=6,
+                arrowprops=dict(arrowstyle="<->", lw=0.9, shrinkA=0, shrinkB=0))
+    mid = (a[j] + b[i]) / 2
+    ax.text(mid[0] + 0.15, mid[1] - 0.1, f"{d[i, j]:.1f} m", fontsize=8, va="top", zorder=6)
+    ax.text(*tree, "tree", ha="center", va="center", fontsize=8, zorder=6)
+    lo, hi = np.minimum(a.min(0), b.min(0)) - 0.7, np.maximum(a.max(0), b.max(0)) + 0.7
+    ax.set_xlim(lo[0], hi[0])
+    ax.set_ylim(lo[1], hi[1])
+    ax.set_xlabel("$x$ (m)")
+    ax.set_ylabel("$y$ (m)")
+    ax.tick_params(labelsize=7)
+    ax.legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+    fig.tight_layout()
+    save(fig, "tree_ring.pdf")
 
 
 def fig_ccuturn():
@@ -2780,8 +3092,9 @@ FIGURES = {
     "ch8": [fig_decomposition, fig_lshape_cells, fig_garden_cells, fig_cell_plans],
     "ch9": [fig_small_grid, fig_hybrid, numbers_free, fig_final, fig_breakdown,
             numbers_l_shape, numbers_order, numbers_more_rings],
-    "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,
-             numbers_smooth],
+    "ch10": [fig_late, fig_ramp, numbers_ramp, fig_ccuturn, fig_adjust, numbers_stages,
+             fig_clothoid, fig_smooth_turns, fig_tree_ring, fig_smooth_plans,
+             numbers_smooth, numbers_garden_jumps],
     "ch11": [numbers_following, fig_controllers, fig_following],
     "ch12": [fig_random_cells, fig_learning, fig_search_plans],
 }

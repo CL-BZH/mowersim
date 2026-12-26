@@ -854,6 +854,13 @@ side of the line $C_0C_1$; Theorem~\ref{thm:dubins} keeps the one whose middle
 arc is longer than $\pi$. The turn into the next pass, in
 Section~\ref{sec:nextpass}, is of this kind.
 
+The distance that decides is $D$, between the centres, not the distance from the
+start to the goal. In the table, the goal is at the distance $\sqrt{4^2 +
+1.5^2} = 4.27$ from the start, more than $4$, and $\pw{LRL}$ reaches it. And
+$\pw{LSR}$ reaches the goal $(-1, 0, 0)$, at the distance $1$ only: the centres
+are $(0, 1)$ and $(-1, -1)$, so $D = \sqrt{1^2 + 2^2} = \sqrt 5 \ge 2$, and the
+straight line has the length $\sqrt{5 - 4} = 1$.
+
 The code does what the table does: it computes all six words
 (\code{dubins\_words}), keeps those that exist and really reach the goal, and
 returns the shortest.
@@ -935,9 +942,15 @@ a word: $\pw{L}^+\pw{R}^-\pw{L}^+$ is of the form $\pw{C|C|C}$, with two cusps.
   is an arc of a quarter turn.
 \end{theorem}
 
-The proof~\cite{reeds1990optimal} is beyond this course too; Section~15.3
-of LaValle's \emph{Planning Algorithms}~\cite{lavalle2006planning} lists the
-48 words, with the range of each of their arcs. The theorem says ``at least
+The proof~\cite{reeds1990optimal} is beyond this course too. It first shows
+that a path with three cusps or more can be replaced by one with at most two
+that is not longer. Between the cusps, Theorem~\ref{thm:dubins} then leaves at
+most three pieces, and each of the words obtained in this way is replaced by a
+word of the list, not longer either. Reeds and Shepp found the list itself with
+a computer: for random goals, they tried whether two words of a list, driven
+one after the other, make a path shorter than all the words of the list; if so,
+the list is not complete. Section~15.3 of LaValle's \emph{Planning
+Algorithms}~\cite{lavalle2006planning} lists the 48 words, with the range of each of their arcs. The theorem says ``at least
 one'', where Theorem~\ref{thm:dubins} says ``every'': with reverse, there can
 be infinitely many shortest paths, most of them with more than two cusps
 (Proposition~\ref{prop:threepointturn}). Two of the 48 words,
@@ -969,7 +982,9 @@ path that only drives forward.
 % keep this sentence and Figure fig:rsexamples on one page
 \par\vspace{0pt plus 2cm}\pagebreak[1]\vspace{0pt plus -2cm}
 Figure~\ref{fig:rsexamples} shows shortest Reeds--Shepp paths to six
-goals.
+goals. Two interactive demonstrations, in which the goal can be moved with the
+mouse, are online: one for the Dubins car~\cite{becker2017dubins}, one with
+reverse~\cite{bernardini2023reeds}.
 
 \begin{figure}[H]
   \centering
@@ -1118,7 +1133,8 @@ turn the same way with one where they turn opposite ways: $\pw{CSC}$
 $\pw{LSR}$), $\pw{C|C}_{\pi/2}\pw{SC}$ ($\pw{LRSL}$ and $\pw{LRSR}$) and
 $\pw{CSC}_{\pi/2}\pw{|C}$ ($\pw{LSRL}$ and
 $\pw{LSLR}$). The other six need one: twelve base formulas in all, which applied
-to the four goals give the 48 words.
+to the four goals give the 48 words. (Reeds and Shepp use one more symmetry, the
+word read from its last letter to its first, and need nine.)
 
 One formula per word is a choice. The 20 words without a straight line can
 reach the same goal with several sets of lengths: in $\pw{C|C|C}$, for
@@ -1142,6 +1158,26 @@ out is of two kinds.
     these two kinds, and for each path one of those that the code computes
     reached the same pose without being longer.
 \end{itemize}
+Reeds and Shepp make the same choice. They count 68 formulas for the 48 words:
+two for each of the 20 words of the families $\pw{C|C|C}$, $\pw{C|CC}$,
+$\pw{CC|C}$, $\pw{CC}_u\pw{|C}_u\pw{C}$ and
+$\pw{C|C}_{\pi/2}\pw{SC}_{\pi/2}\pw{|C}$, one for each other word. They write
+that one formula for each word was enough in all their trials, and that they
+have not proved it. For the first three of these families, the second formula is
+the long middle arc excluded above; for the fourth, it is the larger $u$. For
+the last one, the second formula gives no path of the family. The arcs next to
+the straight line are quarter turns, so the segment that joins the centres of
+the first two arcs, and the one that joins the centres of the last two, are
+parallel to the straight line; each has the length $2$. Between the second
+centre and the third, the straight line, of length $\ell$, counts for $\ell$ in
+its own direction and for $1 + 1 = 2$ across, since these two centres are on
+opposite sides of the line. Therefore the distance $D$ between the first centre
+and the last satisfies
+\[
+  D^2 = (2 + \ell + 2)^2 + 2^2 , \qquad \text{that is,} \qquad
+  \ell = -4 \pm \sqrt{D^2 - 4} ,
+\]
+and the minus sign gives a negative length.
 
 \paragraph{How the code makes sure every word is right.}
 Two kinds of formulas are at work in the planner, and it helps to keep
@@ -1549,6 +1585,37 @@ arc is shorter, but there are two more stops.
   \label{fig:fourcusps}
   \end{minipage}
 \end{figure}
+
+What makes these paths shortest is not the goal, but that the heading turns all
+the time to the same side, by a half turn at most. This holds for any number of
+arcs, as Reeds and Shepp~\cite{reeds1990optimal} noticed:
+
+\begin{proposition}[unbreakable]{Arcs separated by cusps}{cuspchain}
+  Let a path be made of arcs of radius $R$, the minimum turning radius,
+  alternately to the left and to the right, with a cusp between any two
+  successive arcs. If its length is at most $\pi R$, it is a shortest path
+  between its two ends, with reverse allowed.
+\end{proposition}
+
+\begin{proof}
+  Take $R = 1$ (Proposition~\ref{prop:normalise}), and let $\alpha \le \pi$ be
+  the length of the path. From one arc to the next, both the side and the
+  direction of travel change, so the heading keeps turning the same way: it
+  increases all along the path (on $\pw{L}^+$ and $\pw{R}^-$) or decreases all
+  along (on $\pw{R}^+$ and $\pw{L}^-$), by the distance driven. In all, the
+  heading changes by $\alpha$ or by $-\alpha$; by reflection
+  (Proposition~\ref{prop:symmetries}~(ii)), we may take $\alpha$. On any
+  other drivable path between the same two poses, the heading changes by
+  $\alpha + 2k\pi$ for some integer $k$. For $k = 0$ this is $\alpha$, and for
+  $k \ne 0$,
+  \[
+    |\alpha + 2k\pi| \ge 2|k|\pi - \alpha \ge 2\pi - \alpha \ge \alpha ,
+  \]
+  since $\alpha \le \pi$. As in Step~1 of the proof of
+  Proposition~\ref{prop:threepointturn}, a path is at least as long as the
+  absolute value of its change of heading. Therefore the length of the other
+  path is at least $\alpha$.
+\end{proof}
 
 \begin{proposition}{Bulb turn}{bulb}
   Let $R > 0$ and $0 \le \Delta < 2R$, and let the angle $\chi$ be given by

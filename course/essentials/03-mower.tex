@@ -3,7 +3,8 @@
 position of the middle $P$ of its rear axle and its heading. Rolling
 without slipping makes $P$ move along the mower and turn at the
 curvature $\tan\delta/L$: the mower turns about a centre on the line of
-its rear axle, drives exact circles at constant steering, and its deck,
+its rear axle, follows a circle when the steering is held at a constant
+angle (a straight line at angle zero), and its deck,
 ahead of the axle, sweeps a little more than its width per metre in a
 turn.}
 
@@ -11,12 +12,14 @@ turn.}
 
 \begin{essdef}[3]{Mower frame and pose}{def:pose}
 The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn, with axes
-$\ax{x}$ and $\ax{y}$. The \emph{mower frame} $\mathcal{M}$ has its origin
+$\ax{x}$ and $\ax{y}$ (the $\ax{x}$ axis turned by $90°$
+counter-clockwise). The \emph{mower frame} $\mathcal{M}$ has its origin
 at the middle $P$ of the rear axle, its $\ax{a}$ axis forward and its
 $\ax{b}$ axis to the left (axes in sans serif, coordinates in italics).
 The \emph{pose} is $q=(x,y,\theta)$: the coordinates of $P$ in
-$\mathcal{L}$ and the \emph{heading} $\theta$, the angle from the
-$\ax{x}$ axis to the $\ax{a}$ axis. With $\bu=(\cos\theta,\sin\theta)$
+$\mathcal{L}$ and the \emph{heading} $\theta$, the angle, counted
+counter-clockwise, from the $\ax{x}$ axis to the $\ax{a}$ axis. With
+$\bu=(\cos\theta,\sin\theta)$
 and $\bn=(-\sin\theta,\cos\theta)$, the point $(a,b)_{\mathcal{M}}$ is
 $P+a\,\bu+b\,\bn=(x+a\cos\theta-b\sin\theta,\,
 y+a\sin\theta+b\cos\theta)_{\mathcal{L}}$.
@@ -79,17 +82,18 @@ $R=|C - P|=1/|\kappa|$ from $P$.}
 \begin{essthm}[3]{Kinematic bicycle model}{thm:bicycle}
 Let $v$ be the signed speed of $P$ (negative in reverse), $L$ the
 wheelbase and $\delta$ the steering angle of the virtual front wheel
-(the two front wheels replaced by one at the middle of the front axle).
-If no wheel slips sideways,
+(the two front wheels replaced by one at the middle of the front axle),
+positive to the left, with $|\delta|<90°$. If no wheel slips sideways,
 \[
   \dot x=v\cos\theta,\qquad\dot y=v\sin\theta,\qquad
   \dot\theta=v\,\frac{\tan\delta}{L}.
 \]
 With the signed distance $s(t)=\int_0^tv\,d\tau$, while the mower moves
-the heading turns at the rate $\kappa=d\theta/ds=\tan\delta/L$, the
-\emph{curvature} of the path of $P$.
-\esswords{$P$ moves straight ahead like the back of a bicycle; how fast
-its path bends depends only on the steering angle and the wheelbase, not
+without changing direction the heading turns at the rate
+$\kappa=d\theta/ds=\tan\delta/L$, the \emph{curvature} of the path of $P$.
+\esswords{$P$ moves along the mower, straight ahead or straight back, like the
+back wheel of a bicycle; how much its path bends per metre depends only on the
+steering angle and the wheelbase, not
 on the speed.}
 \end{essthm}
 
@@ -106,8 +110,9 @@ $Q=P+a\bu+b\bn$ with $\dot\bu=\omega\bn$, $\dot\bn=-\omega\bu$). The rear
 wheels at $P\pm\frac T2\bn$ point along $\bu$, and turning only adds to
 their velocity a part along $\bu$, so the sideways part of $\bv_P$ must
 vanish: $\bv_P=v\bu$. The front point $F=P+L\bu$ moves at $v\bu+\omega
-L\bn$, which must point along the front wheel, at $\delta$ from $\bu$:
-$\tan\delta=\omega L/v$.
+L\bn$, with no part across the front wheel, that is along
+$-\sin\delta\,\bu+\cos\delta\,\bn$: $-v\sin\delta+\omega L\cos\delta=0$, so
+$\omega=v\tan\delta/L$.
 \end{essproof}
 
 \esssection{Turning}
@@ -115,9 +120,9 @@ $\tan\delta=\omega L/v$.
 \begin{essthm}[3]{Instantaneous centre of rotation}{prop:icr}
 In the setting of the bicycle model, if $\kappa\ne0$ the mower turns
 about the point $C=P+\frac1\kappa\bn$, on the line of the rear axle, at
-the distance $R=1/|\kappa|$ from $P$ (on the left if $\kappa>0$). Every
-point $Q$ of the mower moves perpendicular to $Q-C$, at the speed
-$|\omega|\,|Q-C|$.
+the distance $R=1/|\kappa|$ from $P$ (on the left if $\kappa>0$, on the
+right if $\kappa<0$, forward and in reverse). Every point $Q$ of the mower
+moves perpendicular to $Q-C$, at the speed $|\omega|\,|Q-C|$.
 \end{essthm}
 
 \begin{essthm}[2]{Ackermann steering}{prop:ackermann}
@@ -125,7 +130,9 @@ For the two front wheels, at lateral positions $\pm T/2$ ($T$ the
 track), to roll without slipping about the same centre $C$ in a left
 turn of radius $R>T/2$, their angles must be
 $\tan\delta_\ell=L/(R-T/2)$ (inner wheel) and $\tan\delta_r=L/(R+T/2)$
-(outer wheel), while the virtual wheel has $\tan\delta=L/R$. Moreover
+(outer wheel), while the virtual wheel has $\tan\delta=L/R$. A right turn
+is the mirror image: the left wheel is the outer one and all the angles are
+negative. In both turns,
 $\cot\delta=\frac12(\cot\delta_\ell+\cot\delta_r)$ and
 $\cot\delta_r-\cot\delta_\ell=T/L$ (course, Proposition~\bk{prop:cotmean}).
 \esswords{the inner wheel turns more than the outer one; the bicycle
@@ -279,14 +286,16 @@ for $K$.
 \begin{esspitfall}
 \begin{tight}
   \item The reference point is the middle of the \emph{rear} axle: it is the
-  only point whose path has the curvature $\tan\delta/L$
-        (the other points of the rear-axle line also move along the
+  only point whose path has the curvature $\tan\delta/L$ at every
+        steering angle $\delta$ (course, Proposition~\bk{prop:whyrear}; the
+        other points of the rear-axle line also move along the
         mower, but on circles of other radii). The deck, the front and the
         corners do not follow its path.
   \item $\Rmin$ is the turning radius of $P$, not of the outer front
         corner or of the blades.
   \item The curvature is $\tan\delta/L$, not $\delta/L$; the virtual
-        wheel's angle lies between those of the two real front wheels.
+        wheel's angle lies, in a turn, between those of the two real front
+        wheels.
   \item In reverse with the wheels turned left, the nose swings to the
         right.
 \end{tight}

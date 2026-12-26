@@ -85,8 +85,9 @@ class Mower:
         return math.atan(self.wheelbase * curvature)
 
     def ackermann_angles(self, curvature: float) -> tuple[float, float]:
-        """Angles of the left and right front wheels (rad). With Ackermann steering
-        both wheels point at the same instantaneous centre of rotation."""
+        """Angles of the left and right front wheels (rad), > 0 to the left. With
+        Ackermann steering the axes of both wheels pass through the instantaneous
+        centre of rotation. The turning radius must be larger than half the track."""
         if curvature == 0:
             return 0.0, 0.0
         r = 1.0 / curvature          # signed: > 0 for a left turn

@@ -9,7 +9,7 @@ blades go in a turn, and how much grass they cut per metre.
 
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[scale=4.6, >=Stealth, font=\small]
+  \begin{tikzpicture}[scale=4.2, >=Stealth, font=\small]
     % body
     \draw[fill=orange!30, draw=orange!60!black] (-0.45,-0.475)
       rectangle (1.55,0.475);
@@ -95,9 +95,10 @@ rear axle to $L_{\mathrm{front}}$ ahead of the front axle and is
 $W_{\mathrm{body}}$ wide; the deck housing is the rectangle around the two
 blade circles, $m_{\mathrm{deck}}$ beyond them on every side. Together they
 are the \emph{footprint} of the mower, the part that must stay on the lawn
-(Figure~\ref{fig:mower}). The two blade circles overlap (their centres are a
-distance $c < 2r$
-apart), so they cut a band without a gap between them.
+(Figure~\ref{fig:mower}). The model does not count the front wheels, whose
+corners can stick out of the body when they are steered. The two blade circles
+overlap (their centres are a distance $c < 2r$ apart), so,
+driving straight, they cut a band without a gap between them.
 
 The dimensions are parameters; the default values describe a typical
 tractor-style ride-on mower:
@@ -116,7 +117,7 @@ tractor-style ride-on mower:
     \SI{\cnum{md}}{\metre} \\
   $r$ & radius of the circle swept by a blade tip & \SI{\cnum{mr}}{\metre}
     \\
-  $y_1, y_2$ & lateral positions of the blade centres &
+  $y_1, y_2$ & lateral positions of the blade centres, $y_1 > y_2$ &
     $\pm\SI{\cnum{my}}{\metre}$ \\
   $c$ & distance between the blade centres, $y_1 - y_2$ &
     \SI{\cnum{mc}}{\metre} \\
@@ -133,18 +134,17 @@ tractor-style ride-on mower:
 \end{center}
 
 \begin{definition}{Mower frame and pose}{pose}
-  The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn, with its
-  $\ax{x}$ and $\ax{y}$ axes. The \emph{mower frame} $\mathcal{M}$ is carried
-  by the
-  mower: its origin is the middle $P$ of the rear axle, its $\ax{a}$ axis points
+  The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn; its $\ax{y}$
+  axis is its $\ax{x}$ axis turned by $90°$ counter-clockwise, seen from above.
+  The \emph{mower frame} $\mathcal{M}$ is carried by the mower: its origin is
+  the middle $P$ of the rear axle, its $\ax{a}$ axis points
   forward and its $\ax{b}$ axis to the left (Figures~\ref{fig:mower}
   and~\ref{fig:pose}). The \emph{pose} of the mower is $q = (x, y,
   \theta)$: the coordinates $(x, y)$ of $P$ in $\mathcal{L}$ and the
-  \emph{heading} $\theta$, the angle from the $\ax{x}$ axis of $\mathcal{L}$ to
-  the $\ax{a}$ axis of $\mathcal{M}$. With the forward and left unit vectors
-  $\bu =
-  (\cos\theta, \sin\theta)$
-  and $\bn = (-\sin\theta, \cos\theta)$, the point with coordinates $(a,
+  \emph{heading} $\theta$, the angle, counted counter-clockwise, from the
+  $\ax{x}$ axis of $\mathcal{L}$ to the $\ax{a}$ axis of $\mathcal{M}$. With the
+  forward and left unit vectors $\bu = (\cos\theta, \sin\theta)$ and $\bn =
+  (-\sin\theta, \cos\theta)$, the point with coordinates $(a,
   b)$ in $\mathcal{M}$ is $P + a\,\bu + b\,\bn$; where a point is written
   in both frames, a subscript names the frame:
   \[
@@ -281,7 +281,14 @@ $\ax{x}$ axis and by $a\sin\theta$ along the $\ax{y}$ axis. The step
 $b\,\bn$, perpendicular to it, makes the angle $\theta$ with the vertical:
 it moves by $b\cos\theta$ up and by $b\sin\theta$ to the left. Adding the
 steps gives the offsets $a\cos\theta - b\sin\theta$ and $a\sin\theta +
-b\cos\theta$ of the point from $P$, the two coordinates in the formula.
+b\cos\theta$ of the point from $P$, the two coordinates in the formula. The
+figure is drawn for $a, b > 0$ and $0 < \theta < 90°$; the formula holds for
+all values, since it only adds the coordinates of $a\,\bu = (a\cos\theta,
+a\sin\theta)$ and $b\,\bn = (-b\sin\theta, b\cos\theta)$ to those of $P$.
+
+Two values of $\theta$ that differ by a multiple of $2\pi$ describe the same
+heading. During a motion, $\theta$ is chosen so that it changes continuously
+with time, without jumps of $2\pi$; it can then be differentiated.
 
 The vectors $\bu = (\cos\theta, \sin\theta)$ (forward) and $\bn =
 (-\sin\theta, \cos\theta)$ (to the left) of Definition~\ref{def:pose} are
@@ -293,9 +300,10 @@ difference $Q - P$ of two points is the vector from $P$ to $Q$.
 
 \section{Rolling without slipping}
 
-A wheel that rolls without slipping moves in the direction it points: its
-centre has no velocity across the wheel. This single physical assumption,
-applied to the rear and front wheels, gives the whole motion model. The real
+A wheel that rolls without slipping moves in the direction it points,
+forwards or backwards: its centre has no velocity across the wheel. This
+physical assumption, applied to the rear and front wheels of a rigid mower on
+flat ground, gives the whole motion model. The real
 mower has two front wheels; the model first replaces them by one virtual
 wheel in the middle of the front axle (a ``bicycle''), and
 Section~\ref{sec:ackermann} comes back to the two real wheels.
@@ -418,8 +426,8 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 
 \begin{theorem}[unbreakable]{Kinematic bicycle model}{bicycle}
   Let $v$ be the signed speed of $P$ (negative in reverse) and $\delta$ the
-  steering angle of the virtual front wheel. If no wheel slips sideways, the
-  pose evolves as
+  steering angle of the virtual front wheel (positive to the left, $|\delta| <
+  90°$). If no wheel slips sideways, the pose evolves as
   \[
     \dot x = v\cos\theta, \qquad
     \dot y = v\sin\theta, \qquad
@@ -429,17 +437,20 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   of $v$ tells forward from reverse. Let
   $s(t) = \int_0^t v(\tau)\,d\tau$ be the \emph{signed distance}
   travelled by $P$: it grows when the mower drives forward, decreases when
-  it reverses, and $ds = v\,dt$. Equivalently, while the mower moves
-  ($v \neq 0$), as a function of $s$, the heading turns at the rate
+  it reverses, and $ds = v\,dt$. As long as the mower moves without changing
+  direction ($v$ keeps its sign and is not $0$), $\theta$ is a function of
+  $s$, with the derivative
   \[
     \kappa \;=\; \frac{d\theta}{ds} \;=\; \frac{\tan\delta}{L},
   \]
-  the \emph{curvature} of the path of $P$.
+  the \emph{curvature} of the path of $P$, positive when the front wheel is
+  turned to the left, forward and in reverse.
 \end{theorem}
 
 \begin{proof}
   We first find the velocity of any point of the mower, then write that the
-  rear wheels do not slip, then that the front wheel does not.
+  rear wheels do not slip, then that the front wheel does not, and last we
+  pass from the time $t$ to the distance $s$.
 
   \emph{Velocity of a point.} The mower is a rigid body turning at the angular
   rate $\omega = \dot\theta$. The velocity of any of its points $Q$ is therefore
@@ -574,8 +585,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \label{fig:rigidvel}
 \end{figure}
 
-  \emph{Rear wheels.} So far nothing says that $P$ moves along the mower:
-  a priori it could also slide sideways. Write its velocity as
+  \emph{Rear wheels.} Figure~\ref{fig:rigidvel} is drawn with $\bv_P$ along
+  the mower, but so far nothing says that $P$ moves that way: a priori it could
+  also slide sideways. Write its velocity as
   $\bv_P = v\,\bu + v_\perp\,\bn$, with $v$ its component along the mower
   and $v_\perp$ its component across. The centres of the rear wheels are
   $P \pm \tfrac T2\,\bn$ ($+$ for the left wheel, $-$ for the right one), so
@@ -592,9 +604,11 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   $v_\perp = 0$: $\bv_P = v\,\bu$, where $v$ is the signed speed of $P$, and
   this is $\dot x = v\cos\theta$, $\dot y = v\sin\theta$. The two rear wheels
   roll along $\bu$ at the speeds $v - \tfrac T2\,\omega$ (left) and
-  $v + \tfrac T2\,\omega$ (right): in a left turn ($\omega > 0$), the inner
-  wheel is slower and the outer one faster, on arcs concentric with the
-  path of $P$ (Figure~\ref{fig:rearwheels}).
+  $v + \tfrac T2\,\omega$ (right). For example, driving forward in a left
+  turn ($v > 0$, $\omega > 0$), the left wheel, on the inner side, is slower
+  than the right one; as long as the steering does not change, the wheels
+  follow circles concentric with the path of $P$
+  (Figure~\ref{fig:rearwheels}).
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.47\textwidth}
@@ -632,8 +646,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.5\textwidth}
-  \caption{The rear axle in a left turn about $C$ (the mower heading to
-    the right), with the tracks it has left behind. $P$ moves at the speed
+  \caption{The rear axle in a left turn about $C$, driving forward (the
+    mower heading to the right), with the tracks it has left behind. $P$ moves
+    at the
+    speed
     $v = \omega R$ on a circle of radius $R$ (green). The turning adds
     $\mp\tfrac T2\,\omega\,\bu$ to the velocity of the rear wheels, along
     the mower, so they still roll without slipping: the inner wheel is
@@ -650,11 +666,15 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \[
     \bv_F = v\,\bu + \omega L\, J \bu = v\,\bu + \omega L\, \bn .
   \]
-  The wheel points along $\cos\delta\,\bu + \sin\delta\,\bn$, so $\bv_F$ must be
-  parallel to it: $(v, \omega L) \parallel (\cos\delta, \sin\delta)$, that
-  is $\omega L\cos\delta = v\sin\delta$, or $\omega = v\tan\delta / L$.
-  Finally, since $ds = v\,dt$, $\kappa = d\theta/ds = \dot\theta / v =
-  \tan\delta / L$ whenever the mower moves ($v \neq 0$).
+  The wheel points along $\cos\delta\,\bu + \sin\delta\,\bn$, so the direction
+  across it is $-\sin\delta\,\bu + \cos\delta\,\bn$ (the same vector turned by
+  $+90°$). Rolling without slipping, $\bv_F$ has no component across the wheel:
+  its scalar product with this direction is zero,
+  \[
+    -v\sin\delta + \omega L\cos\delta = 0 .
+  \]
+  Since $|\delta| < 90°$, $\cos\delta \neq 0$; dividing by $L\cos\delta$ gives
+  $\dot\theta = \omega = v\tan\delta / L$, the third equation.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.47\textwidth}
@@ -708,14 +728,21 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \label{fig:frontwheel}
   \end{minipage}
 \end{figure}
+
+  \emph{Curvature.} As long as $v$ keeps its sign and is not $0$, the signed
+  distance $s$ is strictly monotone in time, because $\dot s = v$. So the time
+  is a function of $s$, with derivative $dt/ds = 1/v$, and by the chain rule
+  $\kappa = d\theta/ds = \dot\theta\,dt/ds = \dot\theta / v = \tan\delta / L$.
 \end{proof}
 
 \begin{inwords}
-  The middle of the rear axle always moves straight ahead, like the back of
-  a bicycle: its path is tangent to the mower. How fast the path bends
-  depends only on the steering angle and the wheelbase, not on the speed. A
-  constant steering angle gives a circle; driving faster only goes around it
-  sooner.
+  The middle of the rear axle always moves along the mower, straight ahead or
+  straight back, like the back wheel of a bicycle: its path is tangent to the
+  mower. How much the path bends per metre depends only on the steering angle
+  and the wheelbase, not on the speed. A constant steering angle gives a circle
+  (a straight line if the angle is zero); driving faster only goes around it
+  sooner. When $P$ stands still ($v = 0$), $\dot\theta = 0$ too: the mower
+  cannot turn on the spot.
 \end{inwords}
 
 \begin{aside}{Exact, not approximate}
@@ -725,9 +752,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   $\omega$ change with time, so the translation and the rotation of one
   instant are not those of the next. An approximation appears only when a
   velocity is used over a finite time step $\Delta t$, as in
-  $Q(t + \Delta t) \approx Q(t) + \Delta t\, \bv_Q(t)$: the point actually
-  moves along a curve, not along its tangent, and the error is proportional
-  to $\Delta t^2$. For a constant steering angle,
+  $Q(t + \Delta t) \approx Q(t) + \Delta t\, \bv_Q(t)$: in general the point
+  moves along a curve, not along its tangent, and the error is of the order
+  of $\Delta t^2$ when $\bv_Q$ is differentiable (Taylor's formula). For a
+  constant steering angle,
   Section~\ref{sec:arc} avoids this error by integrating the motion exactly.
 
   A finite move from one pose to another is also, exactly, a rotation and a
@@ -741,22 +769,59 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   the matrix $\mathrm{Id} - \mathrm{Rot}$ has determinant $2 -
   2\cos\Delta\theta \neq 0$, so there is exactly one such point.
   But this rotation only says where the mower ends, not how it got there:
-  the path between the two poses is given by the bicycle model.
+  the path between the two poses depends on how the mower was driven and
+  steered, through the bicycle model.
 \end{aside}
 
 Why is the pose the position of the middle of the rear axle, and not of
-another point? The point $Q = P + a\,\bu + b\,\bn$ has the velocity $\bv_Q =
-\bv_P +
-\omega\,J(a\,\bu + b\,\bn) = (v - \omega b)\,\bu + \omega a\,\bn$, since
-$J\bu = \bn$ and $J\bn = -\bu$: it is along the heading for every $\omega$
-if and only if $a = 0$. So the points of the line of the rear axle are the
-only ones whose paths are always tangent to the heading, and among them $P$
-is the one whose path has exactly the curvature $\kappa = \tan\delta/L$, in
-left and right turns alike (the point $(0, b)$ turns about the centre of
-rotation of Proposition~\ref{prop:icr} below, at the distance
-$|1/\kappa - b|$). Every
-point off that line (the front, the deck) swings outwards or inwards in a
-turn.
+another point? The points of the line of the rear axle are the only ones that
+always move along the heading, and among them $P$ is the only one whose path
+has the curvature $\tan\delta/L$.
+
+\begin{proposition}{Why the middle of the rear axle}{whyrear}
+  Let the mower follow the bicycle model (Theorem~\ref{thm:bicycle}), and let
+  $Q$ be the point with coordinates $(a, b)$ in the mower frame.
+  \begin{enumerate}[label=(\roman*)]
+    \item Its velocity is $\bv_Q = (v - \omega b)\,\bu + \omega a\,\bn$. It
+      is along the heading in every motion if and only if $a = 0$, that is, if
+      $Q$ is on the line of the rear axle.
+    \item Let $a = 0$. While $v \neq 0$ and $\kappa b \neq 1$, the curvature
+      of the path of $Q$, defined as for $P$ with the signed distance
+      travelled by $Q$, is $\kappa/(1 - \kappa b)$. It is equal to $\kappa =
+      \tan\delta/L$ at every steering angle if and only if $b = 0$, that is,
+      if $Q = P$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) In the proof of Theorem~\ref{thm:bicycle}, $\bv_Q = \bv_P +
+  \omega\,J(Q - P)$ and $\bv_P = v\,\bu$. With $Q - P = a\,\bu + b\,\bn$,
+  $J\bu = \bn$ and $J\bn = -\bu$,
+  \[
+    \bv_Q = v\,\bu + \omega\,J(a\,\bu + b\,\bn)
+    = v\,\bu + \omega a\,\bn - \omega b\,\bu
+    = (v - \omega b)\,\bu + \omega a\,\bn .
+  \]
+  Its component across the heading is $\omega a$. It is zero in every motion
+  if $a = 0$; if $a \neq 0$, it is not zero in a motion with $\omega \neq 0$,
+  that is, with $v \neq 0$ and $\delta \neq 0$.
+
+  (ii) With $a = 0$ and $\omega = v\kappa$, part (i) gives $\bv_Q =
+  v(1 - \kappa b)\,\bu$, so the signed speed of $Q$ along the heading is
+  $v(1 - \kappa b)$, which is not $0$. The heading of the mower turns at the
+  rate $\dot\theta = v\kappa$; per metre travelled by $Q$ it turns by
+  \[
+    \frac{\dot\theta}{v(1 - \kappa b)} = \frac{\kappa}{1 - \kappa b} .
+  \]
+  For $b = 0$ this is $\kappa$. For $b \neq 0$ and $\kappa \neq 0$, the
+  denominator $1 - \kappa b$ is not $1$, so the quotient is not $\kappa$.
+\end{proof}
+
+A point off the line of the rear axle, such as the front of the mower or the
+centre of the deck, also moves across the mower in a turn, at the speed
+$|\omega a|$. Driving forward, a point ahead of the axle ($a > 0$) moves
+towards the inner side of the turn, and a point behind the axle ($a < 0$),
+such as the back of the body, towards the outer side.
 
 \section{The centre of rotation and the steering geometry}
 \label{sec:ackermann}
@@ -767,8 +832,10 @@ turn.
     C = P + \frac1\kappa\, \bn,
   \]
   on the line of the rear axle, at the distance $R = 1/|\kappa|$ from $P$
-  (on the left if $\kappa > 0$). Every point $Q$ of the mower moves
-  perpendicular to $Q - C$, at the speed $|\omega|\,|Q - C|$.
+  (on the left if $\kappa > 0$, on the right if $\kappa < 0$). Every point $Q$
+  of the mower moves perpendicular to $Q - C$, at the speed $|\omega|\,|Q -
+  C|$. When the mower moves ($v \neq 0$), $C$ is the only point of the mower
+  frame with velocity zero.
 \end{proposition}
 
 \begin{proof}
@@ -780,7 +847,7 @@ turn.
   $\ax{b}$ axis of the mower frame, which is the line of the rear
   axle.
 
-  \emph{The point $C$ does not move.} By Theorem~\ref{thm:bicycle}, $\bv_P =
+  \emph{The point $C$ has velocity zero.} By Theorem~\ref{thm:bicycle}, $\bv_P =
   v\,\bu$ and $\omega = \dot\theta = v\kappa$. With $C - P = \bn/\kappa$ and
   $J \bn = -\bu$,
   \[
@@ -797,17 +864,39 @@ turn.
   so $\bv_Q = \omega\,J(Q - C)$. The rotation $J$ keeps the length of a vector
   and turns it by $90°$, so $\bv_Q$ is perpendicular to $Q - C$ and its norm is
   $|\omega|\,|Q - C|$: at this instant, $Q$ moves as if on a circle of
-  centre $C$.
+  centre $C$. If $v \neq 0$, then $\omega = v\kappa \neq 0$, so this norm is
+  zero only for $Q = C$.
 
   \emph{Where $C$ is.} $C - P = \bn/\kappa$ has length $1/|\kappa| = R$, and it
   points along $\bn$, to the left, when $\kappa > 0$, and to the right when
   $\kappa < 0$.
 \end{proof}
 
-The word \emph{instantaneous} matters: $C$ stays fixed only while $\kappa$
-does. When the steering turns, $\kappa$ changes, and $C$ slides along the
-line of the rear axle; for $\kappa = 0$ it is at infinity, and the mower
-moves in a straight line (Figure~\ref{fig:icrslide}).
+Left and right are those of the mower, whether it drives forward or in
+reverse: in a \emph{left turn} $\kappa > 0$, the front wheels are turned to
+the left and $C$ is on the left. Driving forward, $\omega = v\kappa > 0$ and
+the heading turns counter-clockwise; in reverse with the same steering, $v <
+0$, so $\omega < 0$ and the heading turns clockwise, about the same centre. A
+\emph{right turn} is the mirror image, with $\kappa < 0$.
+
+The word \emph{instantaneous} matters. The velocity $\bv_C = \bm 0$ is that of
+the point carried by the mower frame that is at $C$ at this instant; the place
+of the centre itself can change. Its rate of change is, with $\dot P = v\,\bu$,
+$\dot\bn = -\omega\,\bu$ and $\omega = v\kappa$,
+\[
+  \dot C = \dot P + \frac1\kappa\,\dot\bn
+      + \frac{d}{dt}\Bigl(\frac1\kappa\Bigr)\,\bn
+    = v\,\bu - \frac{v\kappa}{\kappa}\,\bu
+      + \frac{d}{dt}\Bigl(\frac1\kappa\Bigr)\,\bn
+    = \frac{d}{dt}\Bigl(\frac1\kappa\Bigr)\,\bn .
+\]
+So $C$ stays fixed on the lawn while $\kappa$ is constant. When the steering
+turns, $\kappa$ changes, and $C$ slides along the line of the rear axle (its
+velocity is along $\bn$); it goes to infinity as $\kappa \to 0$, and for
+$\kappa = 0$ the mower moves in a straight line
+(Figure~\ref{fig:icrslide}). Figure~\ref{fig:icr} shows how the perpendiculars
+to the wheels find $C$, for the bicycle model (left) and for the two real front
+wheels of Proposition~\ref{prop:ackermann} below (right).
 
 \begin{figure}[H]
   \centering
@@ -847,8 +936,8 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
     the virtual front wheel (coloured bars at $F$, the middle of the front
     axle), the mower heading up the page. $C$ is where the perpendicular to
     the wheel through $F$ (dashed) meets the line of the rear axle, at $R =
-    L/\tan\delta$ from $P$. As $\delta \to 0$, $C$ slides away to the
-    left; in a right turn, it is on the other side.}
+    L/\tan\delta$ from $P$. As $\delta$ decreases to $0$, $C$
+    slides away to the left; in a right turn, it is on the other side.}
   \label{fig:icrslide}
 \end{figure}
 
@@ -965,39 +1054,65 @@ moves in a straight line (Figure~\ref{fig:icrslide}).
 \end{figure}
 
 \begin{proposition}{Ackermann steering}{ackermann}
-  For the two front wheels, at lateral positions $\pm T/2$, to roll without
-  slipping about the same centre $C$ (a left turn of radius $R > T/2$), their
-  steering angles must be
+  Let $\kappa \neq 0$ and $R = 1/|\kappa| > T/2$. The two front wheels, with
+  their centres at the lateral positions $\pm T/2$ on the front axle, roll
+  without slipping about the same centre $C$ as the rear wheels if and only if
+  their steering angles (between $-90°$ and $90°$, positive to the left)
+  satisfy, in a left turn ($\kappa > 0$),
   \[
     \tan\delta_\ell = \frac{L}{R - T/2}, \qquad
     \tan\delta_r = \frac{L}{R + T/2},
   \]
-  while the virtual wheel of the bicycle model has $\tan\delta = L/R$.
+  and in a right turn ($\kappa < 0$)
+  \[
+    \tan\delta_\ell = -\frac{L}{R + T/2}, \qquad
+    \tan\delta_r = -\frac{L}{R - T/2},
+  \]
+  while the virtual wheel of the bicycle model has $\tan\delta = L/R$ in a
+  left turn and $\tan\delta = -L/R$ in a right turn. In both cases the wheel
+  on the inner side of the turn is turned more than the outer one.
 \end{proposition}
 
 \begin{proof}
-  In the mower frame, $C = (0, R)$ and the left front wheel is at
-  $(L, T/2)$. By Proposition~\ref{prop:icr}, the wheel's centre moves
-  perpendicular to $(L, T/2) - C = (L, T/2 - R)$, that is along
-  $J(L, T/2 - R) = (R - T/2, L)$. To roll without slipping, the wheel must
-  point along this velocity, so its angle with the $\ax{a}$ axis (the
-  forward direction of the mower) satisfies
-  $\tan\delta_\ell = L/(R - T/2)$. The right wheel, at $(L, -T/2)$, is
-  treated the same way with $T/2$ replaced by $-T/2$.
+  In the mower frame, $C = (0, 1/\kappa)$. The centre of a front wheel is at
+  $(L, b)$, with $b = T/2$ for the left wheel and $b = -T/2$ for the right
+  one. By Proposition~\ref{prop:icr}, this centre moves perpendicular to $(L,
+  b) - C = (L, b - 1/\kappa)$, that is along $J(L, b - 1/\kappa) = (1/\kappa -
+  b, L)$ (Figure~\ref{fig:icr}, right, for a left turn). The number $1/\kappa -
+  b$ is not $0$, because $|1/\kappa| = R > T/2 =
+  |b|$. The wheel rolls without slipping if and only if it points along this
+  line, so if and only if its angle with the $\ax{a}$ axis (the forward
+  direction of the mower) has the tangent $L/(1/\kappa - b)$. Hence
+  \[
+    \tan\delta_\ell = \frac{L}{1/\kappa - T/2}, \qquad
+    \tan\delta_r = \frac{L}{1/\kappa + T/2} .
+  \]
+  In a left turn $1/\kappa = R$, and these are the first two formulas. In a
+  right turn $1/\kappa = -R$: the denominators are $-(R + T/2)$ and
+  $-(R - T/2)$. The virtual wheel has $\tan\delta = \kappa L = \pm L/R$
+  (Theorem~\ref{thm:bicycle}).
+
+  In absolute value, the tangent is $L/(R - T/2)$ for the inner wheel (the left
+  one in a left turn, the right one in a right turn), larger than $L/(R + T/2)$
+  for the outer wheel; therefore, the tangent being increasing between $-90°$
+  and $90°$, the inner wheel has the larger angle in absolute value.
 \end{proof}
 
 The front wheels are therefore not parallel in a turn, and a steering is
 built so that they are not. Each wheel turns about its own pivot, through a
 steering arm; a tie rod joins the two arms, and the arms are angled inwards
-so that the four pieces form a trapezoid, not a parallelogram. When the
+so that the axle, the two arms and the tie rod form a trapezoid, not a
+parallelogram. When the
 steering turns, the trapezoid deforms unevenly and the inner wheel turns
 more than the outer one. A parallelogram would keep the wheels parallel, and
-then their two perpendiculars could not meet the rear axle at the same
+then their two perpendiculars, parallel too, could not meet the line of the
+rear axle at the same
 point: at least one front wheel would slide sideways in every turn, wearing
 its tyre and, on a lawn, tearing the grass. A real linkage reproduces the
-angles of Proposition~\ref{prop:ackermann} only approximately, exactly at
-one or two steering angles, which is close enough for the tyres to deform
-slightly instead of sliding.
+angles of Proposition~\ref{prop:ackermann} only approximately: exactly when
+the wheels are straight and, for some trapezoids, at one other angle on each
+side. The model leaves out the small sideways slip or deformation of the tyres
+that remains.
 
 \begin{example}[unbreakable]{Full lock}{fulllock}
   With $L = \SI{\cnum{mL}}{\metre}$ and $\delta_{\max} = \cnum{mdmax}°$,
@@ -1007,7 +1122,11 @@ slightly instead of sliding.
     = \frac{\cnum{mL}}{\cnum{flTan}} = \SI{\cnum{flR}}{\metre},
     \qquad \kmax = \frac1{\Rmin} = \SI{\cnum{flk}}{\per\metre}.
   \]
-  With $T = \SI{\cnum{mT}}{\metre}$, the real front wheels are then at
+  No turn is tighter: $|\kappa| = \tan|\delta|/L$ grows with $|\delta|$, so
+  $|\delta| \le \delta_{\max}$ gives $|\kappa| \le \kmax$ and $R \ge \Rmin$.
+  With $T = \SI{\cnum{mT}}{\metre}$, the radius $\Rmin$ is larger than $T/2 =
+  \SI{\cnum{mThalf}}{\metre}$, as Proposition~\ref{prop:ackermann} requires,
+  and at full lock to the left the real front wheels are at
   \[
     \delta_\ell = \arctan\frac{\cnum{mL}}{\cnum{flR} - \cnum{mThalf}}
       = \cnum{fldl}°,
@@ -1022,7 +1141,7 @@ slightly instead of sliding.
   two.
 \end{example}
 
-\begin{aside}[unbreakable]{A single point at infinity}
+\begin{aside}{A single point at infinity}
   Figure~\ref{fig:icrslide} suggests that the two ends of the line of the
   rear axle are joined. Turn the wheel from a little to the left to a little
   to the right: $C$ runs off to the left, and comes back from the right. In
@@ -1071,8 +1190,8 @@ slightly instead of sliding.
   The line of the rear axle closed into a circle: each position of $C$ on
   the line (dots on the line, for $\delta = \pm 40°$, $\pm 30°$, $\pm 20°$
   and $\pm 15°$, with the colours of Figure~\ref{fig:icrslide}) is joined
-  to the top of the circle, and the segment meets the circle once (dots on
-  the circle). As
+  to the top of the circle, and the segment meets the circle at one point
+  below the top (dots on the circle). As
   $C$ runs off to either end of the line, its point on the circle climbs to
   the top, the single point at infinity.
 
@@ -1081,8 +1200,9 @@ slightly instead of sliding.
     \item $C$ is where the line through $F$ perpendicular to the front
       wheel meets the line of the rear axle. These perpendiculars are all
       the lines through $F$, each given by the angle $\delta$ up to a half
-      turn; each meets the rear axle in one point, except the one for
-      $\delta = 0$, which is parallel to it. Adding one point at infinity,
+      turn; each meets the line of the rear axle in one point, except the one
+      for $\delta = 0$, which is parallel to that line. Adding one point
+      at infinity,
       shared by the two ends of the line, makes the correspondence complete:
       the lines through $F$ form a circle (the angle $\delta$ modulo $\pi$),
       and so do the positions of $C$.
@@ -1090,11 +1210,13 @@ slightly instead of sliding.
       infinitely far away is a translation. With $\omega = \kappa v$ and the
       rigid-body velocity of Theorem~\ref{thm:bicycle},
       $\bv_Q = v\,\bu + \kappa v\,J(Q - P)$, which tends to $v\,\bu$ for
-      every point $Q$ as $\kappa \to 0$, from either side: driving straight
+      every point $Q$ as $\kappa \to 0$, $v$ being fixed, from either side:
+      driving straight
       is turning about the point at infinity.
   \end{itemize}
-  This is also why the code describes a turn by its curvature $\kappa$, never
-  by its radius: $\kappa$ is an honest coordinate on that circle near
+  This is also why each segment of a trajectory in the code stores its
+  curvature $\kappa$, not a radius: $\kappa$ is an honest coordinate on that
+  circle near
   straight driving, where $R$ is not.
 \end{aside}
 
@@ -1108,18 +1230,24 @@ wheel $\cnum{lkout10}°$, $\cnum{lkout20}°$, $\cnum{lkout30}°$ and
 $\cnum{lkout40}°$ when the inner wheel is at $10°$, $20°$, $30°$ and $40°$,
 against $\cnum{lkack10}°$, $\cnum{lkack20}°$, $\cnum{lkack30}°$ and
 $\cnum{lkack40}°$ for exact Ackermann
-steering (the wheels turn about the kingpins, so in Ackermann steering
-and in Proposition~\ref{prop:cotmean} below the track $T$ is then replaced
-by the distance $T_K$ between the kingpins). When the
+steering. In these Ackermann angles, and in
+Proposition~\ref{prop:cotmean} below, the track $T$ is replaced by the distance
+$T_K$ between the kingpins. The reason is that a wheel turns about its kingpin,
+which
+lies on the axis of the wheel (Figure~\ref{fig:linkage}): the line
+perpendicular to the wheel through its centre is also the one through its
+kingpin. This line must pass through $C$, so the formulas hold with the
+kingpins, at the lateral positions $\pm T_K/2$, in the place of the wheel
+centres. When the
 tie rod is in front of the axle, the arms point forwards and outwards
 instead, along the same lines. On some ride-on mowers the steering column
 turns a plate between the wheels, with one rod from the plate to each arm;
-the same idea, two arms angled inwards, still makes the inner wheel turn
+the same idea, two arms angled inwards, can still make the inner wheel turn
 more.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/linkage}
+  \includegraphics[width=0.95\textwidth]{figures/linkage}
   \caption{A steering trapezoid seen from above, to scale (wheelbase
     \SI{\cnum{mL}}{\metre}, kingpins \SI{\cnum{lkK}}{\metre} apart, arms of
     \SI{\cnum{lkarm}}{\centi\metre}). Each front wheel turns about its kingpin
@@ -1135,7 +1263,8 @@ more.
 \end{figure}
 
 \begin{proposition}{Bicycle angle from the two wheel angles}{cotmean}
-  Under Ackermann steering,
+  Under Ackermann steering, in a left or a right turn ($\kappa \neq 0$, $R >
+  T/2$, angles positive to the left as in Proposition~\ref{prop:ackermann}),
   \[
     \cot\delta = \frac{\cot\delta_\ell + \cot\delta_r}{2}
     \qquad\text{and}\qquad
@@ -1144,9 +1273,12 @@ more.
 \end{proposition}
 
 \begin{proof}
-  By Proposition~\ref{prop:ackermann}, $\cot\delta_\ell = (R - T/2)/L$ and
-  $\cot\delta_r = (R + T/2)/L$, while $\cot\delta = R/L$. Their mean is
-  $R/L$, and their difference is $T/L$.
+  The angles are not $0$, so their cotangents exist. The proof of
+  Proposition~\ref{prop:ackermann} gives, for both signs of $\kappa$,
+  $\cot\delta_\ell = (1/\kappa - T/2)/L$ and $\cot\delta_r = (1/\kappa +
+  T/2)/L$, and $\tan\delta = \kappa L$ gives $\cot\delta = (1/\kappa)/L$. The
+  mean of the first two is $(1/\kappa)/L = \cot\delta$, and their difference is
+  $T/L$.
 \end{proof}
 
 With the values of the default mower at full lock
@@ -1169,19 +1301,21 @@ the second relation. In the example above, with kingpins
 \SI{\cnum{lkK}}{\metre} apart, the inner wheel at $30°$ puts the outer one
 at $\cnum{lkout30}°$, not $\cnum{lkack30}°$, so that $\cot \cnum{lkout30}° -
 \cot 30° = \cnum{lkcout} - \cnum{lkc30} = \cnum{lkcdiff}$ instead of $T_K/L =
-\cnum{lkK}/\cnum{mL} = \cnum{lkKL}$. The two wheels then turn about
-slightly different centres, and the angle $\delta$ of the bicycle model is
+\cnum{lkK}/\cnum{mL} = \cnum{lkKL}$. The perpendiculars to the two wheels then
+meet the line of the rear axle at slightly different points, and the angle
+$\delta$ of the bicycle model is
 no longer defined exactly. Two estimates are natural. Measuring both wheel
 angles and taking the mean of their cotangents gives $\cot\delta =
 (\cnum{lkc30} + \cnum{lkcout})/2 = \cnum{lkmean}$, so $\delta =
-\cnum{lkmeandelta}°$, a centre of rotation between those of
-the two wheels. Measuring the inner wheel
+\cnum{lkmeandelta}°$: the centre of rotation is taken halfway between these
+two points. Measuring the inner wheel
 alone and using both relations as if the steering were exact gives
 $\cot\delta = \cot 30° + T_K/(2L) = \cnum{lkc30} + \cnum{lkhalfKL} =
 \cnum{lkexact}$, so $\delta = \cnum{lkexactdelta}°$. The surest is to
 calibrate: drive a circle at a given
-setting of the steering, measure its radius $R$ (Appendix~\ref{ch:appendix}),
-and set $\delta = \arctan(L/R)$.
+setting of the steering, measure the radius $R$ of the circle of $P$
+(Appendix~\ref{ch:appendix}),
+and set $\delta = \arctan(L/R)$ (with a minus sign for a circle to the right).
 
 \section{Exact motion along an arc}
 \label{sec:arc}

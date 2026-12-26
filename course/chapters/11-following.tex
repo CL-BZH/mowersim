@@ -11,45 +11,8 @@ mower strays, what it leaves uncut, and when it touches the boundary.
 \section{The loop}
 \label{sec:loop}
 
-The simulation repeats, every $\Delta t = \SI{20}{\milli\second}$:
-
-\begin{description}
-  \item[Localisation.]
-    \leavevmode\\
-    Every \SI{0.1}{\second}, a new estimate of the pose arrives: the true
-    pose plus Gaussian errors, of standard deviation $\sigma_p$ on each
-    coordinate and $\sigma_\theta$ on the heading. The values used below
-    are assumptions of the simulation: about \SI{2}{\centi\metre} for
-    satellite positioning with corrections (RTK), a metre or more without
-    corrections. In between, the estimate is carried
-    forward by the motion the mower knows it has made (odometry).
-  \item[Control.]
-    \leavevmode\\
-    The controller compares the estimate with the path and asks for a
-    curvature, hence a steering angle.
-  \item[Steering.]
-    \leavevmode\\
-    The steering turns towards that angle at most at the rate
-    $\dot\delta_{\max}$ (Chapter~\ref{ch:smooth}), and never beyond
-    $\delta_{\max}$: a curvature larger than $\kmax$ is not driven.
-  \item[Motion.]
-    \leavevmode\\
-    The mower drives $v\,\Delta t$ on the arc of its current curvature,
-    at the speed of the plan at the closest point of the path.
-\end{description}
-
-The path is driven piece by piece between its changes of direction: at
-the end of a piece, the mower stops, waits $t_{\mathrm{shift}}$ and turns
-the steering towards the start of the next piece while standing. The
-\emph{closest point} of the path is the sample of the path (every
-\SI{2}{\centi\metre}) closest to the \emph{estimated} pose, searched
-forward only, over the next \SI{4}{\metre} from the previous one; a piece
-ends when the estimated pose passes its end, within its last
-\SI{0.5}{\metre}. The
-executed motion is again a list of short arcs, whose coverage and collisions are
-measured as those of a plan (Figure~\ref{fig:loop}). Its time is the clock of
-the simulation: Definition~\ref{def:time} would count as an arc, at the speed
-of arcs, every step of a straight pass on which the steering corrects a little.
+The simulation repeats the same four steps every $\Delta t =
+\SI{20}{\milli\second}$ (Figure~\ref{fig:loop}).
 
 \begin{figure}[H]
   \centering
@@ -77,6 +40,47 @@ of arcs, every step of a straight pass on which the steering corrects a little.
     mower moves; the estimate of its new pose carries noise.}
   \label{fig:loop}
 \end{figure}
+
+\begin{description}
+  \item[Localisation.]
+    \leavevmode\\
+    Every \SI{0.1}{\second} (or one step later), a new estimate of the pose
+    arrives: the true pose plus normal (Gaussian) errors, drawn independently
+    of all the others, of mean $0$ and of standard deviation $\sigma_p$ on each
+    coordinate and $\sigma_\theta$ on the heading. The values used below
+    are assumptions of the simulation: about \SI{2}{\centi\metre} for
+    satellite positioning with corrections (RTK), a metre or more without
+    corrections. In between, the estimate is carried forward by the motion
+    that the mower has made since (odometry), which is supposed to be known
+    exactly.
+  \item[Control.]
+    \leavevmode\\
+    The controller compares the estimate with the path and asks for a
+    curvature, hence a steering angle.
+  \item[Steering.]
+    \leavevmode\\
+    The steering turns towards that angle at most at the rate
+    $\dot\delta_{\max}$ (Chapter~\ref{ch:smooth}), and never beyond
+    $\delta_{\max}$: a curvature larger than $\kmax$ is not driven.
+  \item[Motion.]
+    \leavevmode\\
+    The mower drives $v\,\Delta t$ on the arc of its current curvature,
+    at the speed of the plan at the closest point of the path. The wheels do
+    not slip, and the speed changes at once.
+\end{description}
+
+The path is driven piece by piece between its changes of direction: at
+the end of a piece, the mower stops, waits $t_{\mathrm{shift}}$ and turns
+the steering towards the start of the next piece while standing. The
+\emph{closest point} of the path is the sample of the path (every
+\SI{2}{\centi\metre} or less) closest to the \emph{estimated} pose, searched
+forward only, over at most the next \SI{4}{\metre} from the previous one; a
+piece ends when the closest point is its last sample, or when, within its last
+\SI{0.5}{\metre}, the estimated pose passes its end. The
+executed motion is again a list of short arcs, whose coverage and collisions are
+measured as those of a plan. Its time is the clock of
+the simulation: Definition~\ref{def:time} would count as an arc, at the speed
+of arcs, every step of a straight pass on which the steering corrects a little.
 
 \section{Feedback with feedforward}
 
@@ -118,15 +122,27 @@ travel; Figure~\ref{fig:errors}).
   \label{fig:errors}
 \end{figure}
 
-The next proposition assumes that the closest point is unique. In the loop, the
-path of the proposition is the stretch on which the closest point is searched:
-the next \SI{4}{\metre} of the current piece, not the whole path. A neighbouring
-pass, which belongs to another part of the path, is then not taken for the pass
-that is being driven, even when it is close to the mower.
+The next proposition assumes that the closest point is unique, and that it is
+not an end of the path. In the loop, the path of the proposition is not the
+whole path, but the stretch on which the closest point is searched. This
+stretch starts at the previous closest point, which the mower leaves behind as
+it advances, and goes on for at most \SI{4}{\metre} along the current piece. A
+neighbouring pass is not on this stretch, even when it is close to the mower:
+the stretch is too short to come back beside its start. Indeed, the
+curvature of the path is at most $\kmax = 1/\Rmin$, so after a distance $u$ the
+path has turned by at most $u/\Rmin$. After a distance $s$, it has advanced, in
+the direction that it had at the start, by at least
+\[
+  \int_0^s \cos\frac{u}{\Rmin}\,du = \Rmin\sin\frac{s}{\Rmin} ,
+\]
+which is positive as long as $0 < s < \pi\Rmin$. For the default mower,
+$\pi\Rmin = \SI{\fpeval{round(pi*\cnum{flR}, 2)}}{\metre}$, more than the
+\SI{4}{\metre} of the search.
 
-\begin{proposition}{How the errors change}{errordyn}
+\begin{proposition}[unbreakable]{How the errors change}{errordyn}
   Let the mower drive forward a distance $s$ near a path, with $|e_y| <
-  1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along the path of
+  1/|\kappa_{\mathrm{ref}}|$ (any $e_y$ if $\kappa_{\mathrm{ref}} = 0$), and let
+  $\tau$ be the distance along the path of
   the closest point. Suppose that this point is the only closest point of the
   path, that it is not an end of the path, and that the curvature of the path
   is continuous near it. Then
@@ -155,7 +171,7 @@ that is being driven, even when it is close to the mower.
   \emph{Step 1: notation.} Let $Q(\tau)$ be the point of the path at the
   distance $\tau$ along the path, $\bm t(\tau)$ the unit tangent there, and
   $\bn(\tau) = J\bm t(\tau)$ the unit normal to the left, where $J$ is the
-  rotation by $+90°$ (Theorem~\ref{thm:bicycle}). Then
+  rotation by $+90°$ (Theorem~\ref{thm:bicycle}). Near the closest point,
   \[
     \frac{dQ}{d\tau} = \bm t, \qquad
     \frac{d\bm t}{d\tau} = \kappa_{\mathrm{ref}}\,\bn, \qquad
@@ -196,7 +212,10 @@ that is being driven, even when it is close to the mower.
   partial derivatives there; and the path has no other closest point to $P$.
   Hence, by Proposition~\ref{prop:mclosestpoint}~(ii), which rests on the
   implicit function theorem (Theorem~\ref{thm:mimplicit}), $\tau$ is a
-  continuously differentiable function of $P$. So is $e_y = (P - Q(\tau)) \cdot \bn(\tau)$, by~$(*)$.
+  function of $P$ with continuous partial derivatives. By~$(*)$, $e_y = (P -
+  Q(\tau)) \cdot \bn(\tau)$; therefore $e_y$ is such a function too. Since the
+  position of $P$ is a differentiable function of the distance $s$ driven, so
+  are $\tau$ and $e_y$, by the chain rule (Section~\ref{sec:mcalculus}).
 
   \emph{Step 4: differentiate $(*)$ in the distance $s$ driven.} The
   derivative $dP/ds$ is the unit vector $\bu$ of the heading. By the chain
@@ -216,11 +235,19 @@ that is being driven, even when it is close to the mower.
       second.
   \end{itemize}
 
-  \emph{Step 5: the heading error.} When $s$ grows by $ds$, the heading of the
-  mower turns by $\kappa\,ds$, and that of the path by
-  $\kappa_{\mathrm{ref}}\,d\tau$. The difference is $de_\theta = \kappa\,ds -
-  \kappa_{\mathrm{ref}}\,d\tau$; dividing by $ds$ and using the second formula
-  gives the third.
+  \emph{Step 5: the heading error.} Let $\theta$ be the heading of the mower and
+  $\theta_{\mathrm{ref}}(\tau)$ the direction of the path at $Q(\tau)$, so that
+  $e_\theta = \theta - \theta_{\mathrm{ref}}(\tau)$. By
+  Theorem~\ref{thm:bicycle}, $d\theta/ds = \kappa$, and by the definition of the
+  curvature of the path, $d\theta_{\mathrm{ref}}/d\tau = \kappa_{\mathrm{ref}}$.
+  Hence, by the chain rule and the second formula,
+  \[
+    \frac{de_\theta}{ds} = \frac{d\theta}{ds} -
+      \frac{d\theta_{\mathrm{ref}}}{d\tau}\,\frac{d\tau}{ds} =
+      \kappa - \kappa_{\mathrm{ref}}\,\frac{\cos e_\theta}{1 -
+      \kappa_{\mathrm{ref}}\,e_y} ,
+  \]
+  which is the third formula.
 
   \emph{Step 6: small errors.} To first order in $e_y$ and $e_\theta$, $\sin
   e_\theta \approx e_\theta$, $\cos e_\theta \approx 1$ and $1/(1 -
@@ -228,6 +255,12 @@ that is being driven, even when it is close to the mower.
   $d\tau/ds \approx 1 + \kappa_{\mathrm{ref}}\,e_y$ and $de_\theta/ds \approx
   \kappa - \kappa_{\mathrm{ref}}(1 + \kappa_{\mathrm{ref}}\,e_y)$.
 \end{proof}
+
+The paths of the code are made of short arcs, so their curvature jumps where two
+arcs meet. The proposition applies on each arc in turn. From one arc to the
+next, the closest point does not jump
+(Proposition~\ref{prop:mclosestpoint}~(i)) and the tangent is the same; so
+$e_y$, $e_\theta$ and $\tau$ do not jump, only $d\tau/ds$ and $de_\theta/ds$ do.
 
 The controller asks for a curvature made of three terms:
 \[
@@ -238,16 +271,16 @@ The first (\emph{feedforward}) steers the curvature of the path before any
 error appears; the two others (\emph{feedback}) correct the lateral error and
 the heading error. The distance $\ell_s$ sets how firmly: a short $\ell_s$
 corrects fast but asks the steering for quick changes that its rate limit
-cannot follow, and amplifies the noise of the estimate; the code uses $\ell_s =
-\SI{1}{\metre}$. The next proposition explains the coefficients $1/\ell_s^2$
-and $2/\ell_s$: with them, the error dies out without oscillating around a
-straight path.
+cannot follow, and lets more of the errors of the estimated position into the
+driven path; the code uses $\ell_s = \SI{1}{\metre}$. The next proposition
+explains the coefficients $1/\ell_s^2$ and $2/\ell_s$: with them, the error dies
+out without oscillating around a straight path.
 
 \begin{proposition}[unbreakable]{A critically damped correction}{feedback}
-  Suppose that the mower drives the curvature $\kappa =
+  Let $\ell_s > 0$. Suppose that the mower drives the curvature $\kappa =
   \kappa_{\mathrm{ref}} - e_y/\ell_s^2 - 2\sin e_\theta/\ell_s$ (the steering
-  is fast
-  enough and not at full lock) from an exact estimate of its pose. Let
+  is fast enough, and this curvature is at most $\kmax$ in size) from an exact
+  estimate of its pose, as in Proposition~\ref{prop:errordyn}. Let
   $e_{y,0}$ and $e_{\theta,0}$ be the errors at $s = 0$, and $e_* =
   e_{y,0}/\ell_s + e_{\theta,0}$. To first order in the errors:
   \begin{enumerate}[label=(\roman*)]
@@ -255,9 +288,9 @@ straight path.
       \[
         e_y(s) = (e_{y,0} + e_*\,s)\, e^{-s/\ell_s} ;
       \]
-      the error crosses zero at most once, and not at all if $e_{y,0}$ and
-      $e_*$ have the same sign or if $e_* = 0$ (in particular, for a
-      mower that starts parallel to the path);
+      starting from $e_{y,0} \ne 0$, the error crosses zero at most once, and
+      not at all if $e_{y,0}$ and $e_*$ have the same sign or if $e_* = 0$ (in
+      particular, not for a mower that starts parallel to the path);
     \item on an arc of the path ($\kappa_{\mathrm{ref}} \ne 0$ constant),
       \[
         e_y(s) = \Bigl(e_{y,0}\cos(\kappa_{\mathrm{ref}}\,s) +
@@ -265,13 +298,18 @@ straight path.
         \sin(\kappa_{\mathrm{ref}}\,s)\Bigr)\, e^{-s/\ell_s} .
       \]
   \end{enumerate}
-  In both cases the error dies out over a few times the distance $\ell_s$.
+  In both cases the error dies out over a few times the distance $\ell_s$:
+  \[
+    |e_y(s)| \le \bigl(|e_{y,0}| + |e_*|\,s\bigr)\, e^{-s/\ell_s} \qquad
+    \text{for every } s \ge 0 .
+  \]
 \end{proposition}
 
 \begin{proof}
   We first find an equation for $e_y$ alone (Step~1). Multiplying $e_y$ by
   $e^{s/\ell_s}$ makes this equation simpler (Step~2), and we solve it on a
-  straight stretch (Step~3), then on an arc (Step~4).
+  straight stretch (Step~3), then on an arc (Step~4). The bound follows from the
+  two formulas (Step~5).
 
   \emph{Step 1: an equation for $e_y$ alone.} By
   Proposition~\ref{prop:errordyn}, $de_y/ds = \sin e_\theta$. Differentiating,
@@ -303,37 +341,15 @@ straight path.
   e_*\,s$, which gives the formula of~(i). Since $e^{-s/\ell_s} > 0$,
   $e_y$ has the sign of $f$:
   \begin{itemize}
-    \item if $e_* = 0$, $f$ is the constant $e_{y,0}$ and does not vanish
-      (for $e_{y,0} \ne 0$);
+    \item if $e_* = 0$, $f$ is the constant $e_{y,0} \ne 0$ and does not
+      vanish;
     \item if $e_* \ne 0$, $f$ vanishes only at $s = -e_{y,0}/e_*$,
       which is positive only when $e_{y,0}$ and $e_*$ have opposite signs.
   \end{itemize}
   So the error crosses zero at most once, and not at all when $e_{y,0}$ and
-  $e_*$ have the same sign (Figure~\ref{fig:damped}).
-
-  \emph{Step 4: arc.} Let $f_1(s) = e_{y,0}\cos(\kappa_{\mathrm{ref}}\,s) +
-  (e_*/\kappa_{\mathrm{ref}})\sin(\kappa_{\mathrm{ref}}\,s)$. This
-  function satisfies $f_1'' = -\kappa_{\mathrm{ref}}^2\,f_1$, $f_1(0) =
-  e_{y,0}$ and $f_1'(0) = e_*$, like $f$. We show that $f = f_1$. The
-  difference $f_2 = f - f_1$ satisfies $f_2'' = -\kappa_{\mathrm{ref}}^2\,f_2$
-  and $f_2(0) = f_2'(0) = 0$, so
-  \[
-    \bigl(f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}\bigr)' =
-    2f_2'\,f_2'' + 2\kappa_{\mathrm{ref}}^2\,f_2\,f_2' = 2f_2'\,\bigl(f_2'' +
-    \kappa_{\mathrm{ref}}^2\,f_2\bigr) = 0 .
-  \]
-  The sum of squares $f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}$ is
-  therefore constant, equal to its value $0$ at $s = 0$. Hence $f_2 = 0$ and
-  $f = f_1$, which gives the formula of~(ii).
-\end{proof}
-
-On an arc the error can cross zero more than once, but this does not matter in
-practice. Two crossings are $\pi/|\kappa_{\mathrm{ref}}|$ apart, half a turn of
-the circle; the path has curvature at most $\kmax$, so this distance is at
-least $\pi\Rmin$, and over it the factor $e^{-s/\ell_s}$ has made the error
-negligible ($e^{-\pi\Rmin/\ell_s} \approx
-\fpeval{round(exp(-pi*\cnum{flR}), 4)}$ for the default mower, with $\ell_s =
-\SI{1}{\metre}$).
+  $e_*$ have the same sign (Figure~\ref{fig:damped}). For a mower that starts
+  parallel to the path, $e_{\theta,0} = 0$ and $e_* = e_{y,0}/\ell_s$ has the
+  sign of $e_{y,0}$.
 
 \begin{figure}[H]
   \centering
@@ -366,27 +382,172 @@ negligible ($e^{-\pi\Rmin/\ell_s} \approx
   \label{fig:damped}
 \end{figure}
 
-The same law holds in reverse, with every quantity
-counted along the
-direction of travel, as above: Propositions~\ref{prop:errordyn}
-and~\ref{prop:feedback} only concern the path of $P$. Only the steering
-angle that gives a curvature changes sign: Theorem~\ref{thm:bicycle}
-counts $\kappa = \tan\delta/L$ along the heading, and in reverse the
-direction of travel is opposite to the heading, so the curvature counted
-along it is $-\tan\delta/L$, and the controller asks for $\delta =
--\arctan(L\kappa)$.
+  \emph{Step 4: arc.} Let $f_1(s) = e_{y,0}\cos(\kappa_{\mathrm{ref}}\,s) +
+  (e_*/\kappa_{\mathrm{ref}})\sin(\kappa_{\mathrm{ref}}\,s)$. This
+  function satisfies $f_1'' = -\kappa_{\mathrm{ref}}^2\,f_1$, $f_1(0) =
+  e_{y,0}$ and $f_1'(0) = e_*$, like $f$. We show that $f = f_1$. The
+  difference $f_2 = f - f_1$ satisfies $f_2'' = -\kappa_{\mathrm{ref}}^2\,f_2$
+  and $f_2(0) = f_2'(0) = 0$, so
+  \[
+    \bigl(f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}\bigr)' =
+    2f_2'\,f_2'' + 2\kappa_{\mathrm{ref}}^2\,f_2\,f_2' = 2f_2'\,\bigl(f_2'' +
+    \kappa_{\mathrm{ref}}^2\,f_2\bigr) = 0 .
+  \]
+  The sum of squares $f_2'^{\,2} + \kappa_{\mathrm{ref}}^2\,f_2^{\,2}$ is
+  therefore constant, equal to its value $0$ at $s = 0$. Hence $f_2 = 0$ and
+  $f = f_1$, which gives the formula of~(ii).
+
+  \emph{Step 5: the bound.} On a straight stretch, $|f(s)| = |e_{y,0} + e_*\,s|
+  \le |e_{y,0}| + |e_*|\,s$. On an arc, $|\cos(\kappa_{\mathrm{ref}}\,s)| \le 1$
+  and $|\sin(\kappa_{\mathrm{ref}}\,s)| \le |\kappa_{\mathrm{ref}}|\,s$, so
+  $|f(s)| \le |e_{y,0}| + |e_*|\,s$ again. Multiplying by $e^{-s/\ell_s}$ gives
+  the bound. After $s = 5\ell_s$, for example, this factor is $e^{-5} < 0.01$.
+\end{proof}
+
+A correction such as~(i) is called \emph{critically damped}: $2/\ell_s$ is the
+smallest coefficient of the heading error for which the error does not
+oscillate, when the coefficient of $e_y$ is $1/\ell_s^2$. With $2c/\ell_s$
+instead, $0 < c < 1$, the equation of Step~1 on a straight stretch becomes
+\[
+  \frac{d^2 e_y}{ds^2} + \frac{2c}{\ell_s}\frac{de_y}{ds} +
+    \frac{e_y}{\ell_s^2} = 0 ,
+  \qquad\text{with the solution}\quad
+  e_y(s) = e^{-cs/\ell_s}\,\sin\Bigl(\frac{\sqrt{1 - c^2}}{\ell_s}\,s\Bigr) ,
+\]
+which crosses zero again and again.
+
+On an arc the error can cross zero more than once, but this does not matter in
+practice. Two crossings are $\pi/|\kappa_{\mathrm{ref}}|$ apart, half a turn of
+the circle; the path has curvature at most $\kmax$, so this distance is at
+least $\pi\Rmin$, and over it the factor $e^{-s/\ell_s}$ has made the error
+negligible ($e^{-\pi\Rmin/\ell_s} \approx
+\fpeval{round(exp(-pi*\cnum{flR}), 4)}$ for the default mower, with $\ell_s =
+\SI{1}{\metre}$).
+
+\paragraph{How small must the errors be?} The formulas of
+Proposition~\ref{prop:feedback} are those of the equations to first order.
+Solved numerically with $\ell_s = \SI{1}{\metre}$, from errors of up to
+\SI{0.3}{\metre} and \SI{0.3}{\radian}, the exact equations give the same $e_y$
+within \SI{1}{\milli\metre} on a straight stretch, and within
+\SI{1.5}{\centi\metre} on an arc at full lock. The other limit is the steering:
+far from the path, the controller asks for more than full lock.
+
+\begin{proposition}{Far from the path}{farfrompath}
+  Let the path be a straight line. Suppose that the mower drives the curvature
+  of Proposition~\ref{prop:feedback}, cut to $\kmax$ or $-\kmax$ where it is
+  larger than $\kmax$ in size, and that it starts parallel to the path, in the
+  same direction ($e_{\theta,0} = 0$), at the distance $|e_{y,0}|$.
+  \begin{enumerate}[label=(\roman*)]
+    \item The curvature asked for at the start can be driven if and only if
+      $|e_{y,0}| \le \kmax\,\ell_s^2$.
+    \item If $|e_{y,0}| \ge 2\Rmin + \kmax\,\ell_s^2 + 2\ell_s$, the mower turns
+      in circles at full lock and never reaches the path.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) On a straight path $\kappa_{\mathrm{ref}} = 0$, and $\sin e_{\theta,0} =
+  0$; so the curvature asked for is $-e_{y,0}/\ell_s^2$, which is at most
+  $\kmax$ in size if and only if $|e_{y,0}| \le \kmax\,\ell_s^2$.
+
+  (ii) Suppose that the mower starts on the left of the path, $e_{y,0} > 0$ (on
+  the right, exchange left and right). The curvature asked for is negative, to
+  the right, and beyond full lock, by~(i). As long as the mower drives at full
+  lock to the right, it is on a circle of radius $\Rmin$, whose first point is
+  the farthest from the path, since the mower starts parallel to the path. So
+  $e_y \ge e_{y,0} - 2\Rmin \ge \kmax\,\ell_s^2 + 2\ell_s$ on this circle, and
+  the curvature asked for is
+  \[
+    -\frac{e_y}{\ell_s^2} - \frac{2\sin e_\theta}{\ell_s} \le
+    -\frac{\kmax\,\ell_s^2 + 2\ell_s}{\ell_s^2} + \frac{2}{\ell_s} = -\kmax .
+  \]
+  It is still full lock to the right, or more, at every point of the circle;
+  therefore the mower never leaves the circle.
+\end{proof}
+
+For the default mower and $\ell_s = \SI{1}{\metre}$, the limit of~(i) is
+$\kmax\,\ell_s^2 = \SI{\fpeval{round(\cnum{flkthree}, 2)}}{\metre}$, and that
+of~(ii) is $2 \times \cnum{flR} + \cnum{flkthree} + 2 =
+\SI{\fpeval{round(2*\cnum{flR} + \cnum{flkthree} + 2, 2)}}{\metre}$.
+Condition~(ii) is sufficient, not necessary: in the simulation, a mower that
+starts \SI{4.5}{\metre} from a straight path still reaches it, and one that
+starts at \SI{5}{\metre} turns in circles. The controller is made for errors of
+some decimetres; far from the path, a path back must be planned first.
+
+On an arc driven at full lock ($|\kappa_{\mathrm{ref}}| = \kmax$),
+Proposition~\ref{prop:feedback}~(ii) fails on one side, however small the error.
+A mower that is outside the arc, parallel to it, would have to turn more tightly
+than it can. At first it drives at full lock, like the path: the controller can
+do nothing more, and the error decreases only because the two circles, of the
+same radius but with different centres, come closer to each other.
+
+The next proposition shows what the feedforward brings: without it, the error
+does not die out on an arc.
+
+\begin{proposition}[unbreakable]{Without the feedforward}{nofeedforward}
+  Let the path be an arc of constant curvature $\kappa_{\mathrm{ref}} \ne 0$.
+  Suppose that the mower drives the curvature $\kappa = -e_y/\ell_s^2 -
+  2\sin e_\theta/\ell_s$, with $\ell_s > 0$, from an exact estimate of its pose.
+  Then it can stay on a circle with the same centre as the arc, outside the arc,
+  at the distance
+  \[
+    \frac{x}{|\kappa_{\mathrm{ref}}|} , \qquad
+    x = \frac{\sqrt{1 + 4\kappa_{\mathrm{ref}}^2\,\ell_s^2} - 1}{2} > 0 ,
+  \]
+  and on no other circle with this centre, driven in the direction of the arc.
+\end{proposition}
+
+\begin{proof}
+  The arc has the radius $1/|\kappa_{\mathrm{ref}}|$. Let the mower drive a
+  circle with the same centre, of radius $(1 + x)/|\kappa_{\mathrm{ref}}|$ with
+  $x > -1$, in the direction of the arc. The curvature of this circle is
+  $\kappa_{\mathrm{ref}}/(1 + x)$. The closest point of the arc is on the same
+  radius, so $e_\theta = 0$, and the distance is $|x|/|\kappa_{\mathrm{ref}}|$.
+  The outside of a left turn ($\kappa_{\mathrm{ref}} > 0$) is on the right, that
+  of a right turn on the left; hence, in both cases, $e_y =
+  -x/\kappa_{\mathrm{ref}}$. The controller asks for the curvature
+  $-e_y/\ell_s^2 = x/(\kappa_{\mathrm{ref}}\,\ell_s^2)$. The mower stays on the
+  circle if and only if this is the curvature of the circle:
+  \[
+    \frac{x}{\kappa_{\mathrm{ref}}\,\ell_s^2} =
+      \frac{\kappa_{\mathrm{ref}}}{1 + x}
+    \iff x\,(1 + x) = \kappa_{\mathrm{ref}}^2\,\ell_s^2
+    \iff x = \frac{-1 \pm \sqrt{1 + 4\kappa_{\mathrm{ref}}^2\,\ell_s^2}}{2} .
+  \]
+  The solution with the sign $-$ is smaller than $-1$, and is excluded; the
+  other one is positive, so the circle is outside the arc.
+\end{proof}
+
+At full lock, with $\ell_s = \SI{1}{\metre}$, the default mower would drive
+$\SI{\fpeval{round((sqrt(1+4*\cnum{flkthree}^2)-1)/2/\cnum{flkthree},
+2)}}{\metre}$ outside the arc; in the simulation without the feedforward, the
+error does tend to this value.
+
+In reverse, the same law holds with every quantity counted along the direction
+of travel. In the proof of Proposition~\ref{prop:errordyn}, $s$ is then the
+distance driven backwards, counted positive, and $\bu$ and $\theta$ are replaced
+by the direction of travel, opposite to the heading; the rest does not change,
+and Proposition~\ref{prop:feedback} follows as before. Only the steering angle
+that gives a curvature changes sign: Theorem~\ref{thm:bicycle} counts $\kappa =
+\tan\delta/L$ along the heading. The direction of travel turns by the same angle
+as the heading, but the signed distance of the theorem decreases in reverse; so
+the curvature counted along the direction of travel is $-\tan\delta/L$, and the
+controller asks for $\delta = -\arctan(L\kappa)$.
 
 \section{Pure pursuit}
 
 A classic alternative, \emph{pure pursuit}~\cite{coulter1992implementation},
-aims at a goal point on the path ahead of the mower and drives the arc that
-reaches it. Coulter takes the goal point at the lookahead distance $\ell_d$
+aims at a goal point on the path ahead of the mower and asks for the curvature
+of the arc that reaches it. The goal point moves ahead with the mower, and the
+arc is computed again at every step: the mower drives only the beginning of each
+arc. Coulter takes the goal point at the lookahead distance $\ell_d$
 from the vehicle, searching forward from the closest point of the path;
 the code here takes it $\ell_d$ further along the path than the closest
 point, with $\ell_d = \ell_0 \max(v/v_{\mathrm{turn}}, 1)$ and $\ell_0 =
 \SI{\cnum{ldzero}}{\metre}$: \SI{\cnum{ldzero}}{\metre} in arcs and in
 reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
-\SI{\cnum{ldstraight}}{\metre}$ on forward straight lines.
+\SI{\cnum{ldstraight}}{\metre}$ on forward straight lines. Near the end of a
+piece, the goal point is taken on the straight line that continues the piece.
 
 \begin{proposition}{The arc through the goal point}{purepursuit}
   Let the goal point be at the distance $a_g > 0$ ahead of $P$ along the
@@ -394,7 +555,8 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
   the left), so at the distance $\ell_g = \sqrt{a_g^2 + b_g^2}$ from $P$. The
   arc that starts at $P$ along the direction of travel and passes through
   the goal point has the curvature $\kappa = 2 b_g / \ell_g^2$
-  (Figure~\ref{fig:purepursuit}).
+  (Figure~\ref{fig:purepursuit}). The mower can drive this arc if and only if
+  $2|b_g| \le \kmax\,\ell_g^2$.
 \end{proposition}
 
 \begin{proof}
@@ -410,8 +572,12 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
     a_g^2 + b_g^2 - \frac{2b_g}{\kappa} = 0 .
   \]
   Since $a_g^2 + b_g^2 = \ell_g^2$, this gives $\ell_g^2 = 2b_g/\kappa$, that is
-  $\kappa = 2b_g/\ell_g^2$.
+  $\kappa = 2b_g/\ell_g^2$. The mower can drive the curvatures of size at most
+  $\kmax$, and $2|b_g|/\ell_g^2 \le \kmax$ is the condition of the statement.
 \end{proof}
+
+Where the condition does not hold, the steering stays at full lock, and the
+mower passes beside the goal point.
 
 \begin{figure}[H]
   \centering
@@ -445,9 +611,9 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
       {goal point};
   \end{tikzpicture}
   \caption{Pure pursuit: the goal point lies on the path (blue), ahead of
-    the closest point to $P$; the mower drives the arc (orange) that starts
-    along
-    its direction of travel and passes through the goal, at the distance
+    the closest point to $P$; the controller asks for the arc (orange) that
+    starts along the
+    direction of travel and passes through the goal, at the distance
     $\ell_g$, $a_g$ ahead and $b_g$ to the left. Its centre is on the line of
     the
     rear
@@ -455,10 +621,16 @@ reverse, and $\cnum{ldzero} \times \cnum{mvmow}/\cnum{mvturn} =
   \label{fig:purepursuit}
 \end{figure}
 
-Pure pursuit needs no curvature of the path, only points of it, which makes
-it robust; but it starts turning when the goal point enters a bend, before
-the mower reaches it, and so cuts the inside of every bend.
-Figure~\ref{fig:controllers} compares the two on a forward turn.
+Pure pursuit needs no curvature of the path, only points of it, so it can follow
+a path given by a list of points. But it starts turning when the goal point
+enters a bend, before the mower reaches the bend, and so runs inside the path
+there; and it straightens when the goal point leaves the bend, too early again,
+and so runs outside the path at the exit. (Well inside a long arc, the goal
+point is on the circle that the mower drives, and pure pursuit asks for the
+curvature of the path.)
+
+Figure~\ref{fig:controllers} compares the two controllers on a forward turn.
+\nopagebreak
 
 \begin{figure}[H]
   \centering
@@ -469,10 +641,12 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
     the pose. Left: the paths, with the entry of the turn enlarged in the
     inset, where pure pursuit runs inside the turn. Right: the distance to
     the path. Feedback
-    with feedforward converges as in Proposition~\ref{prop:feedback} and
+    with feedforward converges nearly as in Proposition~\ref{prop:feedback}
+    (the steering takes some time to turn) and
     stays within \SI{\cnum{ctrlturnfb}}{\centi\metre} through the turn; pure
-    pursuit converges faster here, but cuts the turn by up to
-    \SI{\cnum{ctrlturnpp}}{\centi\metre}.}
+    pursuit converges faster here, but runs up to
+    \SI{\cnum{ctrlturnpp}}{\centi\metre} inside the turn at the entry, and
+    nearly as much outside at the exit.}
   \label{fig:controllers}
 \end{figure}
 
@@ -481,8 +655,9 @@ Figure~\ref{fig:controllers} compares the two on a forward turn.
 
 The plan of the rectangle with ramps (Chapter~\ref{ch:smooth}) was driven
 by both controllers with four levels of localisation error, three times each
-with different random errors. The distance to the path is measured from the
-rear axle to the planned path; the table gives its rms and its 95th
+with different random errors (without errors, the three runs are the same). The
+distance to the path is measured from the
+true position of $P$ to the planned path; the table gives its rms and its 95th
 percentile averaged over the three runs, and its largest value over the
 three. The clearance is the smallest distance from the mower's outline to
 the boundary over the three runs (negative: the outline is off the lawn), and
@@ -544,9 +719,11 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
   \item[With satellite positioning with corrections]
     \leavevmode\\
     ($\sigma_p = \SI{2}{\centi\metre}$, $\sigma_\theta = 0.5°$), the
-    feedback controller stays within \SI{\cnum{folfb2max}}{\centi\metre}; its
-    outline comes within \SI{\cnum{folfb2clearv}}{\centi\metre} of the boundary
-    (the plan keeps a margin of \SI{\cnum{mgcm}}{\centi\metre}).
+    feedback controller stays within \SI{\cnum{folfb2max}}{\centi\metre} of the
+    path in the three runs; the outline of the mower comes within
+    \SI{\cnum{folfb2clearv}}{\centi\metre} of the boundary, against
+    \SI{\cnum{followplanclear}}{\centi\metre} for the plan (which has to keep a
+    margin of \SI{\cnum{mgcm}}{\centi\metre}).
   \item[With errors of \SI{5}{\centi\metre} and more,]
     \leavevmode\\
     the largest deviations reach \SI{\cnum{folfb5max}}{\centi\metre}
@@ -554,34 +731,45 @@ in \cnum{followtimemin} to \SI{\cnum{followtimemax}}{\minute}.
     \SI{10}{\centi\metre}), and the smallest clearance of the outline is
     \SI{\cnum{folfb5clearv}}{\centi\metre}
     (\SI{\cnum{folfb10clearv}}{\centi\metre} with errors of
-    \SI{10}{\centi\metre}; negative: across the boundary). The plan keeps the
-    outline $m = \SI{\cnum{mgcm}}{\centi\metre}$ from the boundary, so in
-    these runs it came $\cnum{mgcm} - (\cnum{folfb5clearv})$ and
-    $\cnum{mgcm} - (\cnum{folfb10clearv})$ centimetres closer than
-    planned: about twice $\sigma_p$. To keep the outline on the lawn, the
-    margin must therefore be at least about $2\sigma_p$ (not only
-    \SI{\cnum{mgcm}}{\centi\metre}), which means a wider uncut strip along the
-    boundary.
+    \SI{10}{\centi\metre}; negative: across the boundary).
 \end{description}
 
-The coverage hardly changes, and even grows a little: the wandering passes
-cut some of the strip along the boundary that the plan leaves. The raster of
-\SI{\cnum{hcm}}{\centi\metre} cannot see the thinner gaps that open between two
+\paragraph{The margin that the errors need.} Three runs are few: the closest
+approach to the boundary is an extreme value, and more runs give worse ones.
+Over twelve runs of the feedback controller, the smallest clearance is
+\SI{\cnum{folfb2clearall}}{\centi\metre} with errors of \SI{2}{\centi\metre},
+\SI{\cnum{folfb5clearall}}{\centi\metre} with \SI{5}{\centi\metre} and
+\SI{\cnum{folfb10clearall}}{\centi\metre} with \SI{10}{\centi\metre}. The plan
+was made with the margin $m = \SI{\cnum{mgcm}}{\centi\metre}$. To keep the
+outline on the lawn in these runs, the margin would have to be larger by the
+distance that the outline crossed the boundary, that is, $m$ about
+\SI{\cnum{folfb2marginall}}{\centi\metre},
+\SI{\cnum{folfb5marginall}}{\centi\metre} and
+\SI{\cnum{folfb10marginall}}{\centi\metre}: three to five times $\sigma_p$. This
+is an order of magnitude for this lawn, not a guarantee: normal errors have no
+largest value. A larger margin means a wider uncut strip along the boundary.
+
+\paragraph{The gaps between passes.} The coverage hardly changes. With the
+feedback controller it is even a little larger than that of the plan: the
+wandering passes cut some grass that the plan leaves, about half of it in the
+strip along the boundary, and leave a little that the plan cuts. But the raster
+of \SI{\cnum{hcm}}{\centi\metre} can miss the thinner gaps that open between two
 passes; a simple model estimates them.
 
 \begin{proposition}[unbreakable]{Gaps between passes}{gaps}
-  If the lateral errors of two neighbouring passes are independent, normal,
-  with mean $0$ and standard deviation $\sigma_e$, a gap opens between them
-  where the errors move them apart by more than the overlap $o$, which
-  happens along an expected fraction
+  Let two neighbouring passes be parallel, with the planned overlap $o$. Suppose
+  that, at every point along them, their lateral errors are independent of each
+  other and normal, with mean $0$ and the same standard deviation $\sigma_e >
+  0$. A gap opens between the passes where the errors move them apart by more
+  than $o$, which happens along an expected fraction
   \[
     p = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
   \]
   of their length, where $\Phi_{\mathcal N}$ is the standard normal
-  distribution function. To keep this fraction at most $p_{\max}$, with $0 <
-  p_{\max} < 1$, the overlap must be at least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi_{\mathcal N}(-z)
-  = p_{\max}$
-  (Figure~\ref{fig:gapmodel}).
+  distribution function (Figure~\ref{fig:gapmodel}). This fraction is at most
+  $p_{\max}$, with $0 < p_{\max} < 1$, if and only if the overlap is at least
+  $\sqrt 2\, \sigma_e\, z$, where $z$ is the number with $\Phi_{\mathcal N}(-z)
+  = p_{\max}$.
 \end{proposition}
 
 \begin{figure}[H]
@@ -621,14 +809,15 @@ passes; a simple model estimates them.
   \emph{Step 1: when a gap opens.} Measure the lateral positions across the
   passes. Let the two passes be planned at $\varpi$ and $\varpi + \lambda$,
   with $\lambda = w - o$, and driven with the lateral errors $\xi_1$ and
-  $\xi_2$. They cut the bands
+  $\xi_2$ (Figure~\ref{fig:gapmodel}). They cut the bands
   \[
     \bigl[\varpi + \xi_1 - \tfrac w2,\ \varpi + \xi_1 + \tfrac w2\bigr]
     \quad\text{and}\quad
     \bigl[\varpi + \lambda + \xi_2 - \tfrac w2,\
       \varpi + \lambda + \xi_2 + \tfrac w2\bigr].
   \]
-  A gap opens if and only if the second band starts after the first ends:
+  There is a gap between the passes when the second band starts after the first
+  ends:
   \[
     \varpi + \lambda + \xi_2 - \tfrac w2 > \varpi + \xi_1 + \tfrac w2
     \iff \xi_2 - \xi_1 > w - \lambda = o .
@@ -652,16 +841,18 @@ passes; a simple model estimates them.
   Proposition~\ref{prop:mmeanint}, the mean of the total length of the gaps is
   $\int_0^\ell p\,ds = p\,\ell$, that is, the fraction $p$ of the length.
 
-  \emph{Step 4: the overlap.} We want $p \le p_{\max} = \Phi_{\mathcal N}(-z)$.
-  Since $\Phi_{\mathcal N}$ is increasing
-  (Proposition~\ref{prop:mnormal}~(iii)), this holds if and only if
+  \emph{Step 4: the overlap.} We want $p \le p_{\max}$. The function
+  $\Phi_{\mathcal N}$ is increasing and takes the value $p_{\max}$ exactly once
+  (Proposition~\ref{prop:mnormal}~(iii)), at a number that we write $-z$. So $p
+  \le p_{\max} = \Phi_{\mathcal N}(-z)$ holds if and only if
   $-o/(\sqrt2\,\sigma_e) \le -z$, that is, $o \ge \sqrt2\,\sigma_e\,z$.
 \end{proof}
 
 \begin{example}[unbreakable]{The overlap the errors need}{overlap}
-  The band is cut by the deck, $d$ ahead of the rear axle, so its lateral
-  error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes, where
-  the gaps of Proposition~\ref{prop:gaps} open, the simulation gives an rms
+  The band is cut by the deck, whose centre is $d$ ahead of the rear axle, so
+  its lateral
+  error is $e_y + d\sin e_\theta$, not $e_y$. On the straight passes, to which
+  Proposition~\ref{prop:gaps} applies, the simulation gives an rms
   of this error of about $\sigma_e = \SI{\cnum{folfb2deck}}{\centi\metre}$
   with corrected positioning ($\sigma_p = \SI{2}{\centi\metre}$) and
   \SI{\cnum{folfb5deck}}{\centi\metre} with $\sigma_p =
@@ -676,28 +867,40 @@ passes; a simple model estimates them.
       \cnum{folfb5deck}}\Bigr) = \Phi_{\mathcal N}(-\cnum{gapzdeck5}) =
       \SI{\cnum{gappdeck5}}{\percent}
   \end{gather*}
-  of the length has a gap, mostly of a centimetre or two. To bring the
-  fraction down to \SI{1}{\percent} ($z = 2.33$), the overlap must be
-  $1.414 \times 2.33 \times \sigma_e = 3.3\,\sigma_e$:
-  \SI{\cnum{overlapdeck2}}{\centi\metre} with corrected positioning and
-  \SI{\cnum{overlapdeck5}}{\centi\metre} with errors of
-  \SI{5}{\centi\metre}. The rms distances of the table, measured at the
-  rear axle over the whole path, turns included, are larger
-  (\cnum{folfb2rms} and \SI{\cnum{folfb5rms}}{\centi\metre}); taken for
-  $\sigma_e$ they give the upper estimates $p = \SI{\cnum{gappfb2}}{\percent}$
-  and \SI{\cnum{gappfb5}}{\percent}, and overlaps of
-  \SI{\cnum{overlapfb2}}{\centi\metre} and
+  of the length has a gap. To bring the fraction down to \SI{1}{\percent} ($z =
+  2.33$), the overlap must be $1.414 \times 2.33 \times \sigma_e =
+  3.3\,\sigma_e$: \SI{\cnum{overlapdeck2}}{\centi\metre} with corrected
+  positioning and \SI{\cnum{overlapdeck5}}{\centi\metre} with errors of
+  \SI{5}{\centi\metre}. The rms distances of the table, measured at the rear
+  axle over the whole path, turns included, are larger (\cnum{folfb2rms} and
+  \SI{\cnum{folfb5rms}}{\centi\metre}); taken for $\sigma_e$, they would give $p
+  = \SI{\cnum{gappfb2}}{\percent}$ and \SI{\cnum{gappfb5}}{\percent}, and
+  overlaps of \SI{\cnum{overlapfb2}}{\centi\metre} and
   \SI{\cnum{overlapfb5}}{\centi\metre}.
+
+  \emph{Is the model right?} In the same runs, neighbouring passes really have a
+  gap along \SI{\cnum{folfb2gap}}{\percent} and
+  \SI{\cnum{folfb5gap}}{\percent} of their length, mostly narrower than
+  \SI{2}{\centi\metre}. With errors of \SI{5}{\centi\metre} the model is close.
+  With corrected positioning the model gives far too little, because the
+  standard deviation of the errors is not the same all along a pass, as the
+  proposition supposes: the errors are the largest just after a turn, and all
+  the gaps of these runs open in the first two metres of a pass. So a very small
+  $p$ is not to be trusted.
 \end{example}
 
 Errors at successive points of a pass are not independent (the controller
 smooths them over about $\ell_s$), so the gaps come in streaks rather than
-scattered points, but their total length follows the same fraction. The
+scattered points; but the proposition only needs the independence of the errors
+of the two passes, and the mean of the total length of the gaps is still the
+fraction $p$ of the length. The
 simulation (Figure~\ref{fig:following}) is kind on one point: it draws a new,
-independent error every \SI{0.1}{\second},
-and the controller averages these errors out. An error that lasts, such as the
+independent error every \SI{0.1}{\second}, and the controller averages these
+errors out in part: $\sigma_e$ is less than half of $\sigma_p$ above. An
+error that lasts, such as the
 slow drift of a satellite position, is not averaged: the controller follows the
-estimate, so a shift of the estimate shifts the driven path by as much. Two
+estimate, so a shift of the estimate shifts the driven path by as much, in the
+opposite direction. Two
 neighbouring passes driven some minutes apart can then be shifted differently,
 and the overlaps above can be too small for such errors.
 
@@ -715,12 +918,13 @@ and the overlaps above can be too small for such errors.
 
 \begin{inwords}
   A controller that steers the curvature of the path and corrects the
-  errors gently follows a path with ramps within a few centimetres. With
+  errors gently follows a path with ramps within a few centimetres, when it
+  knows its pose and starts near the path. With
   satellite positioning with corrections, the noise of the estimate costs
-  little; with a less precise estimate, the passes wander, gaps open
-  between them, and the mower comes closer to the boundary than planned. The
-  overlap between passes and the margin to the boundary are the insurance
-  against these errors, and their size follows from the size of the errors.
+  little on the passes; with a less precise estimate, the passes wander and gaps
+  open between them. In both cases the mower comes closer to the boundary than
+  planned. The overlap between passes and the margin to the boundary are the
+  insurance against these errors, and must grow with them.
 \end{inwords}
 
 \begin{incode}

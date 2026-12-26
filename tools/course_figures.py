@@ -1136,7 +1136,7 @@ def fig_controllers():
         axes[1].plot(dist, run.errors * 100, color=color, lw=1.2, label=label)
         turn = (dist >= 6.0) & (dist <= 6.0 + sum(sg.length for sg in segs[1:-1]))
         put(f"ctrlturn{'fb' if ctrl == 'feedback' else 'pp'}", 100 * run.errors[turn].max(),
-            "{:.0f}")
+            "{:.1f}")
     axes[0].set_aspect("equal")
     zoom.set_xlim(6.0, 7.6)
     zoom.set_ylim(-0.05, 0.75)
@@ -1176,29 +1176,71 @@ def _clearance(lawn, traj, spacing=0.05):
     return best
 
 
-def _deck_rms(traj, run):
-    """Rms lateral error of the deck, e_y + d sin(e_theta), on the straight mowing
-    passes driven forward (the band the blades cut), from the driven poses."""
+def _straight_errors(traj, run):
+    """The steps of a run on the straight mowing stretches driven forward: one row
+    per step, with the index of the stretch, its length, its heading, the lateral
+    position of its line, and for the deck centre the coordinate along the stretch
+    (in the direction of the heading, from the origin) and the lateral error
+    e_y + d sin(e_theta), all from the driven (true) poses.
+
+    The closest point of the path is searched forward only, as in ``follow``: the
+    path crosses itself in the turns, and the closest point of the whole piece can
+    then be on another part of the path."""
     from mowersim.follow import pieces
     from mowersim.kinematics import advance
     from mowersim.paths import pify
     d = M.deck_offset
-    pcs = pieces(traj, M)
-    pose, idx, segs, ed = traj.start, 0, run.trajectory.segments, []
-    for p_i, pc in enumerate(pcs):
+    pose, idx, segs, rows = traj.start, 0, run.trajectory.segments, []
+    for p_i, pc in enumerate(pieces(traj, M)):
         n = int((run.piece == p_i).sum())
-        straight = ((pc.curvature == 0) & pc.mow) if not pc.reverse else np.zeros(len(pc.s), bool)
+        straight = (pc.curvature == 0) & pc.mow & (not pc.reverse)
+        stretch = 1000 * p_i + np.cumsum(np.r_[0, np.diff(straight.astype(int)) != 0])
+        length = {int(k): np.ptp(pc.s[stretch == k]) for k in np.unique(stretch)}
+        i = 0
         for j in range(n):
-            i = int(np.argmin((pc.x - pose.x) ** 2 + (pc.y - pose.y) ** 2))
+            w = slice(i, i + 200)
+            i += int(np.argmin((pc.x[w] - pose.x) ** 2 + (pc.y[w] - pose.y) ** 2))
             if straight[i] and 0 < i < len(pc.s) - 1:
                 ux, uy = math.cos(pc.theta[i]), math.sin(pc.theta[i])
                 e = -uy * (pose.x - pc.x[i]) + ux * (pose.y - pc.y[i])
-                ed.append(e + d * math.sin(pify(pose.theta - pc.theta[i])))
+                e += d * math.sin(pify(pose.theta - pc.theta[i]))
+                along = ux * pose.x + uy * pose.y + d * math.cos(pose.theta - pc.theta[i])
+                rows.append((stretch[i], length[int(stretch[i])], pc.theta[i],
+                             -uy * pc.x[i] + ux * pc.y[i], along, e))
             if j < n - 1:
                 sg = segs[idx]
                 pose = advance(pose, sg.curvature, sg.signed_length)
                 idx += 1
-    return float(np.sqrt(np.mean(np.square(ed))))
+    return np.array(rows)
+
+
+def _gaps(rows, step=0.05):
+    """For the pairs of neighbouring straight passes (parallel stretches longer than
+    3 m, whose planned bands overlap by the default overlap), sampled every ``step``
+    metres where both are driven: the width of the gap between the two cut bands
+    (negative: overlap)."""
+    from course_numbers import OVERLAP
+    w = M.cutting_width
+    passes = []
+    for k in np.unique(rows[:, 0]):
+        q = rows[rows[:, 0] == k]
+        if q[0, 1] > 3:
+            passes.append(q)
+    out = []
+    for i, p in enumerate(passes):
+        th, c = p[0, 2], p[:, 3].mean()
+        for q in passes[i + 1:]:
+            same = math.cos(q[0, 2] - th)
+            sign = 1.0 if same > 0 else -1.0        # driven the same way or the other way
+            lam = sign * q[:, 3].mean() - c
+            if abs(same) < 0.9999 or abs(w - abs(lam) - OVERLAP) > 0.01:
+                continue
+            a, b = p[np.argsort(p[:, 4])], q[np.argsort(sign * q[:, 4])]
+            sa, sb = a[:, 4], sign * b[:, 4]
+            g = np.arange(max(sa[0], sb[0]), min(sa[-1], sb[-1]), step)
+            apart = sign * np.interp(g, sb, b[:, 5]) - np.interp(g, sa, a[:, 5])
+            out.append(abs(lam) + math.copysign(1.0, lam) * apart - w)
+    return np.concatenate(out)
 
 
 def _follow_table(name="rectangle"):
@@ -1206,11 +1248,12 @@ def _follow_table(name="rectangle"):
     lawn, traj, info, res = _smooth_plan(name)
     put("followplancut", 100 * res.coverage, "{:.1f}")
     put("followplantime", res.time / 60)
+    put("followplanclear", 100 * _clearance(lawn, traj), "{:.1f}")
     cuts, times = [], []
     rows = []
     for ctrl in ("feedback", "pure_pursuit"):
         for pos, head in ((0.0, 0.0), (0.02, 0.5), (0.05, 1.0), (0.10, 2.0)):
-            stats = []
+            stats, gaps, deck = [], [], []
             for seed in range(3):
                 run = follow(traj, M, Follower(controller=ctrl, noise_pos=pos,
                                                noise_heading_deg=head, seed=seed))
@@ -1218,9 +1261,11 @@ def _follow_table(name="rectangle"):
                 e = run.errors
                 stats.append((np.sqrt((e ** 2).mean()), np.percentile(e, 95), e.max(),
                               r.coverage, r.collisions, run.time / 60,
-                              _clearance(lawn, run.trajectory),
-                              _deck_rms(traj, run) if ctrl == "feedback" and pos in (0.02, 0.05)
-                              else 0.0))
+                              _clearance(lawn, run.trajectory)))
+                if ctrl == "feedback" and pos in (0.02, 0.05):
+                    rows_s = _straight_errors(traj, run)
+                    deck.append(np.sqrt((rows_s[:, 5] ** 2).mean()))
+                    gaps.append(_gaps(rows_s))
                 cuts.append(r.coverage)
                 times.append(run.time / 60)
             st = np.array(stats)
@@ -1234,7 +1279,11 @@ def _follow_table(name="rectangle"):
             put(k + "clearv", 100 * st[:, 6].min(), "{:.1f}")
             put(k + "coll", m[4], "{:.0f}")
             if ctrl == "feedback" and pos in (0.02, 0.05):
-                put(k + "deck", 100 * m[7], "{:.1f}")
+                put(k + "deck", 100 * np.mean(deck), "{:.1f}")
+                g = np.concatenate(gaps)
+                put(k + "gap", 100 * (g > 0).mean(), "{:.1f}")
+                print("gaps", pos, "narrower than 2 cm:", (g[g > 0] < 0.02).mean(),
+                      "per run", [round(100 * float((x > 0).mean()), 2) for x in gaps])
             print(f"{name} {ctrl:12s} {pos:.2f} {head:.1f}  rms {100 * m[0]:.1f} cm  p95 "
                   f"{100 * m[1]:.1f}  max mean {100 * m[2]:.1f} max {100 * st[:, 2].max():.1f}"
                   f"  cut {100 * m[3]:.2f}% [{100 * st[:, 3].min():.2f}, "
@@ -1242,8 +1291,17 @@ def _follow_table(name="rectangle"):
                   f"{st[:, 4].astype(int).tolist()}  {m[5]:.2f} min [{st[:, 5].min():.2f}, "
                   f"{st[:, 5].max():.2f}]  clearance {[round(100 * c, 1) for c in st[:, 6]]} cm"
                   f"  (plan {100 * res.coverage:.2f}%)", flush=True)
+    for pos, head in ((0.02, 0.5), (0.05, 1.0), (0.10, 2.0)):   # nine more runs of each
+        clear = [_clearance(lawn, follow(traj, M, Follower(
+            noise_pos=pos, noise_heading_deg=head, seed=seed)).trajectory)
+            for seed in range(3, 12)]
+        k = f"folfb{int(round(100 * pos))}"
+        worst = min(100 * min(clear), float(NUMS[_GROUP[0]][k + "clearv"]))
+        put(k + "clearall", worst, "{:.1f}")
+        put(k + "marginall", 5.0 - worst, "{:.0f}")
+        print(pos, "clearance of nine more runs", [round(100 * c, 1) for c in clear], flush=True)
     from scipy.stats import norm
-    for p in (2, 5):                                # example 11.4: the gaps
+    for p in (2, 5):                                # the example of the gaps
         s = float(NUMS[_GROUP[0]][f"folfb{p}rms"])
         from course_numbers import OVERLAP
         z = 100 * OVERLAP / (math.sqrt(2) * s)
@@ -1253,8 +1311,8 @@ def _follow_table(name="rectangle"):
         sd = float(NUMS[_GROUP[0]][f"folfb{p}deck"])  # at the deck, on the straight passes
         zd = 100 * OVERLAP / (math.sqrt(2) * sd)
         put(f"gapzdeck{p}", zd)
-        put(f"gappdeck{p}", 100 * norm.cdf(-zd), "{:.1f}" if p == 2 else "{:.0f}")
-        put(f"overlapdeck{p}", math.sqrt(2) * norm.ppf(0.99) * sd, "{:.1f}" if p == 2 else "{:.0f}")
+        put(f"gappdeck{p}", 100 * norm.cdf(-zd), "{:.3f}" if p == 2 else "{:.0f}")
+        put(f"overlapdeck{p}", math.sqrt(2) * norm.ppf(0.99) * sd, "{:.1f}")
     put("followcutmin", 100 * min(cuts), "{:.1f}")
     put("followcutmax", 100 * max(cuts), "{:.1f}")
     put("followtimemin", min(times))

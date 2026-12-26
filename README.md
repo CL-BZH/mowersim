@@ -20,12 +20,15 @@ grass cut (green once, orange twice or more, red missed).*
 
 | lawn | grass cut | time | collisions |
 |---|---|---|---|
-| rectangle, 20 m × 12 m | 91.9% | 5.7 min | 0 |
-| L-shape | 92.3% | 8.3 min | 0 |
-| garden with a tree and a flower bed | 92.3% | 15.6 min | 0 |
+| rectangle, 20 m × 12 m | 89.3% | 5.6 min | 0 |
+| L-shape | 89.7% | 8.3 min | 0 |
+| garden with a tree and a flower bed | 86.7% | 15.2 min | 0 |
 
-What is left uncut is mostly a 13 cm strip along the boundary, out of reach of the
-blades (the job of a string trimmer), and the corners. The default mower is a
+What is left uncut is mostly a strip along the boundary, out of reach of the blades
+(the job of a string trimmer), and the corners. The strip is 23 cm wide along a
+straight border, because the planner keeps the mower 15 cm away from the boundary.
+This margin covers the errors of the position; the course says how to choose it
+(Section 11.6). The default mower is a
 typical tractor-style ride-on: 1.20 m wheelbase, 40° maximum steering angle, two
 blades that cut a band of 0.97 m.
 
@@ -56,7 +59,7 @@ Options of `plan`:
 | `--pattern adjacent\|skip\|best` | order of the passes: neighbours, with jumps, or the faster of the two |
 | `--order optimal\|greedy` | order of the cells |
 | `--directions estimate\|search` | direction of the passes: by a quick estimate, or by planning each candidate |
-| `--margin M` | distance in metres kept between the mower and the boundary (default 0.05); to be increased when the position is not exact |
+| `--margin M` | distance in metres kept between the mower and the boundary (default 0.15; how to choose it: Section 11.6 of the course) |
 | `--smooth` | ramps of curvature, for a steering that turns at a limited speed |
 | `--follow SIGMA` | drive the plan with a simulated controller, SIGMA metres of error on the position and 1° on the heading (`--follow-heading DEG` to change it) |
 | `--save traj.json`, `--png`, `--gif` | save the trajectory, a picture, an animation |

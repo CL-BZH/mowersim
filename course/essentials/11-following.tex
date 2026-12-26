@@ -5,7 +5,7 @@ lateral and heading errors chosen to be critically damped. From an exact pose
 and near the path, it follows a
 path with ramps within a few centimetres. Localisation errors make the
 passes wander; the overlap between passes must grow with them, or gaps
-open.}
+open, and so must the margin between the mower and the boundary.}
 
 \begin{essmethod}[2]{The simulated loop}{sec:loop}
 Every $\Delta t=\SI{20}{\milli\second}$:
@@ -236,12 +236,7 @@ $\SI{\cnum{folfb5rms}}{\centi\metre}$ with \SI{5}{\centi\metre} and $1°$,
 when the outline leaves the lawn (\cnum{folfb5coll}
 collision samples on average over three runs). Pure pursuit does worse at every
 level
-($\SI{\cnum{folpp0rms}}{\centi\metre}$ with an exact pose). Over twelve runs
-of the feedback controller, a margin $m$ of about
-\SI{\cnum{folfb2marginall}}{\centi\metre} with errors of \SI{2}{\centi\metre},
-\SI{\cnum{folfb5marginall}}{\centi\metre} with \SI{5}{\centi\metre} and
-\SI{\cnum{folfb10marginall}}{\centi\metre} with \SI{10}{\centi\metre} would have
-kept the outline on the lawn. The
+($\SI{\cnum{folpp0rms}}{\centi\metre}$ with an exact pose). The
 coverage hardly changes (\cnum{followcutmin}\% to \cnum{followcutmax}\%,
 against \cnum{followplancut}\% planned). The raster can miss the
 thin gaps that open between passes: hence the model below.
@@ -276,6 +271,40 @@ simulated runs the gaps take \cnum{folfb2gap}\% and \cnum{folfb5gap}\% of the
 length: a very small $p$ is not to be trusted, since the errors are larger than
 $\sigma_e$ just after a turn.
 \end{essex}
+
+\esssection{Choosing the margin}
+
+\begin{essthm}[2]{How far the errors move the outline}{prop:outlineshift}
+Let the mower drive along a straight path with the lateral error $e_y$ and the
+heading error $e_\theta$, and let $a_{\max}$ and $b_{\max}$ be the largest $|a|$
+and $|b|$ over the points $(a,b)$ of its outline, in the mower frame. Every
+point of the outline is at most $b_{\max}+|e_y|+a_{\max}\,|\sin e_\theta|$ away
+from the line of the path. So a path planned at $b_{\max}+m$ from a straight
+boundary keeps the outline on the lawn as long as
+$|e_y|+a_{\max}\,|\sin e_\theta|\le m$.
+\esswords{the front corners, $a_{\max}=\SI{\cnum{af}}{\metre}$ ahead of the rear
+axle, move by \SI{\cnum{mgheadone}}{\centi\metre} for each degree of heading.}
+\end{essthm}
+
+\begin{essmethod}[3]{Choosing the margin $m$}{sec:margin}
+Add the errors that can push the outline towards the boundary at the same time:
+\begin{steps}
+  \item the noise of the estimate, as the controller leaves it. In a hundred
+        simulated runs, a margin of \SI{\cnum{mr2ninety}}{\centi\metre} was
+        enough for 95 of them with errors of \SI{2}{\centi\metre} and $0.5°$,
+        \SI{\cnum{mr5ninety}}{\centi\metre} with \SI{5}{\centi\metre} and
+        $1°$, \SI{\cnum{mr10ninety}}{\centi\metre} with
+        \SI{10}{\centi\metre} and $2°$;
+  \item the errors that last: slow drift of the satellite position, and the tilt
+        of the antenna on a slope (its height times the sine of the angle);
+  \item the errors of the map of the lawn.
+\end{steps}
+Better still, drive the real mower along a string, in both directions and on
+several days, and take a little more than the largest error measured. The
+default is $m=\SI{\cnum{mgcm}}{\centi\metre}$. A larger margin costs grass
+along the boundary, and hardly any time. No margin covers a lost satellite
+signal: the mower must slow down or stop.
+\end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}

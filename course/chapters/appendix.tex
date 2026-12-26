@@ -149,7 +149,7 @@ in the later chapters too. The last column gives the place of the definition.
   $\zeta_k$, $n$ & clearance of headland pass $k$, number of headland passes &
     Sections~\ref{sec:offset}, \ref{sec:howmany} \\
   $m$ & safety margin between the mower and the boundary &
-    Section~\ref{sec:border} \\
+    Sections~\ref{sec:border}, \ref{sec:margin} \\
   $\varepsilon$ & slack added to the first clearance (in proofs, any small
     positive number) & Section~\ref{sec:border} \\
   $b_{\max}$ & half-width of the mower & Section~\ref{sec:border} \\
@@ -226,6 +226,8 @@ in the later chapters too. The last column gives the place of the definition.
         Sections~\ref{sec:loop}, \ref{sec:errors} \\
   $\xi_1$, $\xi_2$ & lateral errors of two neighbouring passes &
     Section~\ref{sec:errors} \\
+  $a_{\max}$ & largest $|a|$ over the outline of the mower &
+    Proposition~\ref{prop:outlineshift} \\
   $\mathcal N(\bar\xi, \sigma^2)$, $\Phi_{\mathcal N}$ & normal law,
     distribution function of the standard normal law &
     Definition~\ref{def:mnormal} \\
@@ -388,6 +390,10 @@ per second).
 
 The file also has \code{wheel\_diameter} and \code{wheel\_width}, which serve in
 the drawings only.
+The margin $m$ kept between the mower and the boundary is not a dimension of the
+mower, and is not in the file. The command \code{plan} takes it from the option
+\code{-{}-margin} (in metres, \SI{\cnum{mgm}}{\metre} by default);
+Section~\ref{sec:margin} explains how to choose it.
 
 \emph{The largest steering angle} is hard to measure on the wheels, because the
 two front wheels do not turn by the same angle (Section~\ref{sec:ackermann}).

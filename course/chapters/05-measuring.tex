@@ -1023,9 +1023,7 @@ What is guaranteed, and what is not?
 A real robot also needs
 a safety margin for its localisation error: the planner keeps the mower a
 margin $m$ away from the boundary (Section~\ref{sec:border}), and
-Section~\ref{sec:errors} measures how close to the boundary the mower
-comes for several sizes of the localisation error, and so by how much $m$ must
-grow with this error.
+Section~\ref{sec:margin} shows how to choose $m$ from the size of the errors.
 
 \section{How short can a complete path be?}
 \label{sec:lowerbound}
@@ -1828,7 +1826,7 @@ measures.
     axle (blue forward, red reverse) and the mower at its start. Right: the
     cut grass (green: once, orange: twice or more, red: missed). Top: the
     passes run to the edge, and the turns drive the mower off the lawn; a
-    strip along the top, a very thin one along the bottom, the corners on
+    strip along the top, a thinner one along the bottom, the corners on
     the left and small pieces at the turns are not cut. Bottom: the passes
     leave room for the turns; the mower stays on the lawn, but strips at both
     ends, along the top and (thinner) along the bottom are not cut.}

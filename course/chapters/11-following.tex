@@ -11,8 +11,9 @@ describes the loop that the simulation repeats (measure, compare, correct). It
 builds two controllers: one corrects the errors measured at the closest point of
 the path, the other aims at a point ahead. Both then drive a whole plan with an
 imperfect estimate of the pose, and we measure the result: how far the mower
-strays, what it leaves uncut, and when it touches the boundary. The last
-question is how much two passes must overlap for these errors.
+strays, what it leaves uncut, and when it touches the boundary. Two
+questions remain: how much two passes must overlap for these errors, and how
+large the margin between the mower and the boundary must be.
 
 The proofs of Propositions~\ref{prop:errordyn}, \ref{prop:farfrompath}
 and~\ref{prop:nofeedforward} can be skipped at a first reading: only their
@@ -1294,25 +1295,14 @@ to \SI{\cnum{followtimemax}}{\minute}.
     \SI{10}{\centi\metre}; negative: across the boundary).
 \end{description}
 
-\paragraph{The margin that the errors need.} Three runs are few: the closest
-approach to the boundary is an extreme value, and more runs give worse ones.
-Over twelve runs of the feedback controller, the smallest clearance is
-\SI{\cnum{folfb2clearall}}{\centi\metre} with errors of \SI{2}{\centi\metre},
-\SI{\cnum{folfb5clearall}}{\centi\metre} with \SI{5}{\centi\metre} and
-\SI{\cnum{folfb10clearall}}{\centi\metre} with \SI{10}{\centi\metre}. The plan
-was made with the margin $m = \SI{\cnum{mgcm}}{\centi\metre}$. To keep the
-outline on the lawn in these runs, the margin would have to be larger by the
-distance that the outline crossed the boundary, that is, $m$ about
-\SI{\cnum{folfb2marginall}}{\centi\metre},
-\SI{\cnum{folfb5marginall}}{\centi\metre} and
-\SI{\cnum{folfb10marginall}}{\centi\metre}: three to five times $\sigma_p$. This
-is an order of magnitude for this lawn, not a guarantee: normal errors have no
-largest value. A larger margin means a wider uncut strip along the boundary.
+In all these runs the outline comes closest to the boundary just after a corner
+of the first headland ring, where the errors are the largest. How large the
+margin must be is the subject of Section~\ref{sec:margin}.
 
 \paragraph{The gaps between passes.} The coverage hardly changes. With the
 feedback controller and errors of at most \SI{5}{\centi\metre}, it is even a
 little larger than that of the plan: the wandering passes cut some grass that
-the plan leaves, about a third of it within \SI{35}{\centi\metre} of the
+the plan leaves, about half of it within \SI{35}{\centi\metre} of the
 boundary, and leave a little that the plan cuts. But the raster of
 \SI{\cnum{hcm}}{\centi\metre} can miss the thinner gaps that open between two
 passes; a simple model estimates them.
@@ -1469,8 +1459,8 @@ grass.
 
   \emph{Is the model right?} In the same runs, neighbouring passes really have a
   gap along \SI{\cnum{folfb2gap}}{\percent} and
-  \SI{\cnum{folfb5gap}}{\percent} of their length, mostly narrower than
-  \SI{2}{\centi\metre}. With errors of \SI{5}{\centi\metre} the model is close.
+  \SI{\cnum{folfb5gap}}{\percent} of their length, more than half of it
+  narrower than \SI{2}{\centi\metre}. With errors of \SI{5}{\centi\metre} the model is close.
   With corrected positioning the model gives far too little, because the
   standard deviation of the errors is not the same all along a pass, as the
   proposition supposes: the errors are the largest just after a turn, and all
@@ -1485,7 +1475,7 @@ of the two passes, and the mean of the total length of the gaps is still the
 fraction $p$ of the length. The
 simulation (Figure~\ref{fig:following}) is kind on one point: it draws a new,
 independent error every \SI{0.1}{\second}, and the controller averages these
-errors out in part: $\sigma_e$ is less than half of $\sigma_p$ above. An
+errors out in part: $\sigma_e$ is about half of $\sigma_p$ above. An
 error that lasts, such as the
 slow drift of a satellite position, is not averaged: the controller follows the
 estimate, so a shift of the estimate shifts the driven path by as much, in the
@@ -1509,6 +1499,187 @@ overlaps above can be too small for such errors.
   \label{fig:following}
 \end{figure}
 
+\section{Choosing the margin}
+\label{sec:margin}
+
+The planner keeps the outline of the mower at the distance $m$ from the boundary
+(Section~\ref{sec:border}), and $m = \SI{\cnum{mgcm}}{\centi\metre}$ in the plans
+of this book. Where does this value come from, and which one should be taken for
+another mower? The margin has to cover the largest distance between the place
+where the outline really is and the place where the plan puts it.
+
+\paragraph{From the errors of the pose to the outline.} Along the boundary, an
+error of position moves the whole outline by as much. An error of heading moves
+the points that are far ahead of the rear axle the most.
+
+\begin{proposition}[unbreakable]{How far the errors move the outline}{outlineshift}
+  Let the mower drive along a straight path, with the lateral error $e_y$ and
+  the heading error $e_\theta$. Let $a_{\max}$ be the largest $|a|$ and
+  $b_{\max}$ the largest $|b|$ over the points $(a, b)$ of its outline, in the
+  mower frame. Then every point of the outline is at most
+  \[
+    b_{\max} + |e_y| + a_{\max}\,|\sin e_\theta|
+  \]
+  away from the line of the path. Hence, if the path is planned at the distance
+  $b_{\max} + m$ from a straight boundary, the outline does not cross the
+  boundary as long as $|e_y| + a_{\max}\,|\sin e_\theta| \le m$.
+\end{proposition}
+
+\begin{proof}
+  Take the path as the axis from which the lateral positions are counted. The
+  middle of the rear axle $P$ is at the lateral position $e_y$, and the heading
+  makes the angle $e_\theta$ with the path. So the point $(a, b)$ of the mower
+  is at the lateral position
+  \[
+    e_y + a \sin e_\theta + b \cos e_\theta
+  \]
+  (Definition~\ref{def:pose}). Since $|\cos e_\theta| \le 1$, the triangle
+  inequality gives
+  \[
+    |e_y + a \sin e_\theta + b \cos e_\theta| \le |e_y| + |a|\,|\sin e_\theta| +
+    |b| \le |e_y| + a_{\max}\,|\sin e_\theta| + b_{\max} .
+  \]
+  If the last sum is at most $b_{\max} + m$, no point of the outline is beyond
+  the boundary.
+\end{proof}
+
+For the default mower $a_{\max} = L + L_{\mathrm{front}} =
+\SI{\cnum{af}}{\metre}$, at the front of the body. An error of $1°$ on the
+heading moves the front corners by $\cnum{af} \sin 1° =
+\SI{\cnum{mgheadone}}{\centi\metre}$, and an error of $0.5°$ by
+\SI{\cnum{mgheadhalf}}{\centi\metre}. The position counts more, but a mower that
+is precise in position and not in heading still needs a margin.
+
+\paragraph{What the noise of the estimate costs.} Here $e_y$ and $e_\theta$ are
+the errors of the real mower, not those of the estimate: the controller averages
+a part of the noise out, but it needs some distance to come back after a corner.
+The simulation shows the result. The plan of the rectangle with ramps, made with
+the margin of \SI{\cnum{mgcm}}{\centi\metre}, was driven a hundred times by the
+feedback controller at each level of error. The margin that a run needs is $m$
+minus the smallest clearance of the run: with this margin instead of $m$, the
+outline would just have touched the boundary.
+
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+  \toprule
+  & & \multicolumn{3}{c}{margin needed (cm)} & \\
+  \cmidrule(lr){3-5}
+  $\sigma_p$ & $\sigma_\theta$ & half of the runs & 95 runs of 100 & all runs &
+    runs off the lawn \\
+  \midrule
+  \SI{2}{\centi\metre} & $0.5°$ & \cnum{mr2median} & \cnum{mr2ninety} &
+    \cnum{mr2max} & \cnum{mr2off} \\
+  \SI{5}{\centi\metre} & $1°$ & \cnum{mr5median} & \cnum{mr5ninety} &
+    \cnum{mr5max} & \cnum{mr5off} \\
+  \SI{10}{\centi\metre} & $2°$ & \cnum{mr10median} & \cnum{mr10ninety} &
+    \cnum{mr10max} & \cnum{mr10off} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+(A margin in a column is enough for the runs named at its head.) The largest
+value of a column depends on a single bad moment of a single run, and it would
+change with other random errors or another plan. It is no guarantee either:
+normal errors have no largest value.
+
+\paragraph{What the simulation leaves out.} Four other errors are added to this
+one on a real lawn.
+\begin{description}
+  \item[Errors that last.]
+    \leavevmode\\
+    The position given by the satellites drifts slowly, by an amount that
+    depends on the receiver and on the place. The controller does not average
+    such an error out: the driven path is shifted by as much
+    (Section~\ref{sec:errors}). An antenna that is not where the program thinks
+    it is, a few centimetres to the left, does the same all the time.
+  \item[The tilt of the antenna.]
+    \leavevmode\\
+    The receiver gives the position of the antenna, not that of the rear axle.
+    On a side slope the antenna leans downhill, by its height times the sine of
+    the angle of the slope: for a height of \SI{1.5}{\metre} and a slope of
+    $3°$, by $1.5 \sin 3° = \SI{\cnum{mgtilt}}{\centi\metre}$. A sensor of inclination allows the
+    program to correct most of this shift.
+  \item[The map of the lawn.]
+    \leavevmode\\
+    The boundary has been measured too, with its own errors. If the border has
+    been walked with the same receiver, its error is about as large as that of
+    the mower, and the polygon cuts across the small bends of the real border.
+  \item[Delays.]
+    \leavevmode\\
+    The estimate describes the mower as it was a moment ago. The delay shifts
+    the mower mostly along its path, which matters when it drives towards the
+    boundary, at the end of a pass.
+\end{description}
+And there is one case that no margin covers. Near trees or a house, the
+corrections or the satellites can be lost, and the error grows to decimetres or
+metres. The mower must then notice it (receivers give an estimate of their own
+precision) and slow down or stop.
+
+\begin{example}[unbreakable]{Where the default margin comes from}{marginsum}
+  Take a mower with corrected positioning ($\sigma_p = \SI{2}{\centi\metre}$,
+  $\sigma_\theta = 0.5°$), whose tilt is corrected to within $1°$, with an
+  antenna \SI{1.5}{\metre} high. The noise needs \SI{\cnum{mr2ninety}}{\centi\metre} in 95
+  runs of 100 (table above). We suppose \SI{3}{\centi\metre} for the slow drift
+  and \SI{3}{\centi\metre} for the map; the tilt that is left gives $1.5 \sin 1°
+  \approx \SI{\cnum{mgtiltone}}{\centi\metre}$. If all of them push the mower
+  towards the boundary at the same time, the margin must be
+  \[
+    \cnum{mr2ninety} + 3 + 3 + \cnum{mgtiltone} = \SI{\fpeval{\cnum{mr2ninety} +
+    6 + \cnum{mgtiltone}}}{\centi\metre} .
+  \]
+  SENTENCE
+\end{example}
+
+\paragraph{What a margin costs.} A larger margin costs grass, not time. The
+strip out of reach of the blades along a straight boundary is $\zeta_1 - w/2 =
+m_{\mathrm{deck}} + m + \varepsilon$ wide (Section~\ref{sec:border}): with the
+slack $\varepsilon = \SI{5}{\centi\metre}$ it goes from
+\SI{\cnum{mgstrip5}}{\metre} for $m = \SI{5}{\centi\metre}$ to
+\SI{\cnum{conestrip}}{\metre} for \SI{\cnum{mgcm}}{\centi\metre} and
+\SI{\cnum{mgstrip25}}{\metre} for \SI{25}{\centi\metre}. The table gives the
+plans of the three example lawns, made of arcs and lines
+(Chapter~\ref{ch:order}).
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+  \toprule
+  & \multicolumn{2}{c}{rectangle} & \multicolumn{2}{c}{L-shape} &
+    \multicolumn{2}{c}{garden} \\
+  \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(l){6-7}
+  margin $m$ & cut (\%) & time (min) & cut (\%) & time (min) & cut (\%) & time
+    (min) \\
+  \midrule
+  \SI{5}{\centi\metre} & \cnum{mgrectangle5cut} & \cnum{mgrectangle5time} &
+    \cnum{mgl_shape5cut} & \cnum{mgl_shape5time} & \cnum{mggarden5cut} &
+    \cnum{mggarden5time} \\
+  \SI{\cnum{mgcm}}{\centi\metre} & \cnum{finrectanglecut} &
+    \cnum{finrectangletime} & \cnum{finl_shapecut} & \cnum{finl_shapetime} &
+    \cnum{fingardencut} & \cnum{fingardentime} \\
+  \SI{25}{\centi\metre} & \cnum{mgrectangle25cut} & \cnum{mgrectangle25time} &
+    \cnum{mgl_shape25cut} & \cnum{mgl_shape25time} & \cnum{mggarden25cut} &
+    \cnum{mggarden25time} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+COSTSENTENCE
+
+\paragraph{Measuring it on a real mower.} The sizes supposed in
+Example~\ref{ex:marginsum} are only a start. The best way to choose the margin
+is to measure what the mower really does, far from any obstacle:
+\begin{enumerate}
+  \item Stretch a string on the lawn, and measure its two ends in the way in
+    which the border of the lawn is measured. Plan a path along the string, with
+    a corner before it.
+  \item Drive this path several times, in both directions, on different days, on
+    the flattest and on the steepest part of the lawn. At several places,
+    measure the distance from the side of the mower to the string.
+  \item Compare with the planned distance. An error that is always on the same
+    side of the string comes from the map, or on a slope from the tilt; one that
+    changes side with the direction of driving comes from the mower, for example
+    from the place of the antenna. These errors can be corrected. The rest has to be covered.
+  \item Take a margin a little larger than the largest error left, and give it to
+    the planner with the option \code{-{}-margin} (in metres).
+\end{enumerate}
+
 \begin{inwords}
   A controller that steers the curvature of the path and corrects the
   errors gently follows a path with ramps within a few centimetres, when it
@@ -1517,7 +1688,10 @@ overlaps above can be too small for such errors.
   little on the passes; with a less precise estimate, the passes wander and gaps
   open between them. In both cases the mower comes closer to the boundary than
   planned. The overlap between passes and the margin to the boundary are the
-  insurance against these errors, and must grow with them.
+  insurance against these errors, and must grow with them. The margin must cover
+  the errors that can push the mower towards the boundary at the same time: the
+  noise, the slow drift, the tilt of the antenna, the map of the lawn. The best
+  value is the one measured on the real mower.
 \end{inwords}
 
 \begin{incode}
@@ -1530,4 +1704,6 @@ overlaps above can be too small for such errors.
   \begin{verbatim}
 python -m mowersim plan lawns/rectangle.json --smooth --follow 0.05
   \end{verbatim}
+  The option \code{-{}-margin} of the same command changes the margin; the
+  default value is \code{MARGIN} in \code{mowersim/mower.py}.
 \end{incode}

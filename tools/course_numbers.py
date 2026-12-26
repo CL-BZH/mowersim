@@ -60,6 +60,54 @@ def mower_table(M, put):
     put("msteerrate", M.max_steer_rate_deg, "{:.0f}")
 
 
+def first_examples(M, put):
+    """Chapter 3: a blade from the pose (ex:pose), the signs (ex:signs), the points of
+    fig:whyrear, the turn of radius 2 m (ex:ackcase) and the point at infinity."""
+    L, T, d, y1 = M.wheelbase, M.track, M.deck_offset, M.blade_lateral[0]
+    put("petwor", 2 * M.blade_radius)
+    # ex:pose: the poses (2, 1, 30 deg) and (6, 2, -90 deg)
+    c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
+    ac, bs, as_, bc = rnd(d * c, 4), rnd(y1 * s, 4), rnd(d * s, 4), rnd(y1 * c, 4)
+    for key, val in (("peac", ac), ("pebs", bs), ("peas", as_), ("pebc", bc),
+                     ("pexone", 2 + ac - bs), ("peyone", 1 + as_ + bc)):
+        put(key, val, "{:.4f}")
+    put("pextwo", 6 + y1, "{:.3f}")
+    put("peytwo", 2 - d)
+    # ex:signs: 30 degrees at 1 m/s, drawn after 2 s
+    tan = math.tan(math.radians(30))
+    put("sgtan", tan, "{:.3f}")
+    k = rnd(tan / L, 3)
+    put("sgk", k, "{:.3f}")
+    put("sgdeg", deg(k), "{:.1f}")
+    put("sgtwo", 2 * k, "{:.3f}")
+    put("sgtwodeg", deg(2 * k), "{:.1f}")
+    put("sgR", L / tan)
+    # fig:whyrear: full lock to the left at 1 m/s
+    k = math.tan(math.radians(M.max_steer_deg)) / L
+    put("wrF", k * L, "{:.3f}")
+    put("wrl", 1 - k * T / 2, "{:.3f}")
+    put("wrr", 1 + k * T / 2, "{:.3f}")
+    put("wrlk", k / (1 - k * T / 2), "{:.3f}")
+    # ex:ackcase: a turn of radius 2 m
+    inner, outer = 2 - T / 2, 2 + T / 2
+    put("achalf", T / 2, "{:.1f}")
+    put("acl", inner, "{:.1f}")
+    put("acr", outer, "{:.1f}")
+    for key, leg in (("l", inner), ("r", outer), ("v", 2)):
+        put("act" + key, L / leg)
+        put("acd" + key, deg(math.atan(L / leg)), "{:.1f}")
+    diff = rnd(deg(math.atan(L / inner)), 1) - rnd(deg(math.atan(L / 2)), 1)
+    put("acdiff", diff, "{:.1f}")
+    put("acslip", math.sin(math.radians(diff)))
+    put("accl", inner / L, "{:.3f}")
+    put("accr", outer / L, "{:.3f}")
+    put("accm", 2 / L, "{:.3f}")
+    # the point at infinity: 1 degree
+    k = math.tan(math.radians(1)) / L
+    put("infk", k, "{:.4f}")
+    put("infR", 1 / k, "{:.0f}")
+
+
 def full_lock(M, put):
     """Chapter 3: full lock (ex:fulllock), the linkage (fig:linkage) and prop:cotmean."""
     L, T = M.wheelbase, M.track
@@ -654,7 +702,7 @@ def later_chapters(M, put):
     put("learnborder", inspect.signature(cell_time).parameters["border"].default)
 
 
-ALL = [raster_cells, next_pass, measuring, headland, swaths, ramps, later_chapters, mower_table, full_lock, one_metre, blade_annulus, disc_gaps]
+ALL = [raster_cells, next_pass, measuring, headland, swaths, ramps, later_chapters, mower_table, first_examples, full_lock, one_metre, blade_annulus, disc_gaps]
 
 
 def compute(M, put):

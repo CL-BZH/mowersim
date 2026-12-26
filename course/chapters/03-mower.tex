@@ -3,9 +3,16 @@
 
 This chapter describes the machine: its dimensions seen from above, how
 rolling without slipping ties its motion to the steering angle, where its
-blades go in a turn, and how much grass they cut per metre.
+blades go in a turn, and how much grass they cut per metre. The planner needs
+all of this: which paths the mower can drive, what they cut, and whether the
+machine stays on the lawn.
 
 \section{The mower seen from above}\label{sec:deck}
+
+Which part of the machine must stay on the lawn, and which part cuts the
+grass? Seen from above, a few lengths answer (Figure~\ref{fig:mower}). They are
+measured from one reference point, the middle $P$ of the rear axle;
+Proposition~\ref{prop:whyrear} gives the reason for this choice.
 
 \begin{figure}[H]
   \centering
@@ -97,11 +104,13 @@ blade circles, $m_{\mathrm{deck}}$ beyond them on every side. Together they
 are the \emph{footprint} of the mower, the part that must stay on the lawn
 (Figure~\ref{fig:mower}). The model does not count the front wheels, whose
 corners can stick out of the body when they are steered. The two blade circles
-overlap (their centres are a distance $c < 2r$ apart), so,
+overlap (their centres are a distance $c < 2r$ apart; by default, $c =
+\SI{\cnum{mc}}{\metre}$ and $2r = \SI{\cnum{petwor}}{\metre}$), so,
 driving straight, they cut a band without a gap between them.
 
 The dimensions are parameters; the default values describe a typical
-tractor-style ride-on mower:
+tractor-style ride-on mower. (The steering angle, and the virtual front wheel
+that it turns, are explained with Figure~\ref{fig:bicycle}.)
 
 \begin{center}
 \begin{tabular}{@{}llr@{}}
@@ -132,6 +141,12 @@ tractor-style ride-on mower:
   \bottomrule
 \end{tabular}
 \end{center}
+
+To plan a path, we must say where the mower is and which way it points, and
+then find where each of its parts is on the lawn: a corner that must not leave
+it, a blade that cuts. Three numbers are enough, the two coordinates of $P$ and
+one angle. The position of any other part then follows, because the mower is
+rigid: seen from the mower, the part is always at the same place.
 
 \begin{definition}{Mower frame and pose}{pose}
   The \emph{lawn's frame} $\mathcal{L}$ is fixed on the lawn; its $\ax{y}$
@@ -286,6 +301,67 @@ figure is drawn for $a, b > 0$ and $0 < \theta < 90°$; the formula holds for
 all values, since it only adds the coordinates of $a\,\bu = (a\cos\theta,
 a\sin\theta)$ and $b\,\bn = (-b\sin\theta, b\cos\theta)$ to those of $P$.
 
+\begin{example}{Where is the left blade?}{pose}
+  In the mower frame of the default mower, the centre of the left blade is at
+  $(a, b) = (\cnum{md}, \cnum{my})$. At the pose $q_1 = (2, 1, 30°)$, the
+  formula of Definition~\ref{def:pose} puts it at
+  \begin{align*}
+    x &= 2 + \cnum{md}\cos 30° - \cnum{my}\sin 30°
+      = 2 + \cnum{peac} - \cnum{pebs} = \cnum{pexone}, \\
+    y &= 1 + \cnum{md}\sin 30° + \cnum{my}\cos 30°
+      = 1 + \cnum{peas} + \cnum{pebc} = \cnum{peyone} .
+  \end{align*}
+  A heading can be negative: at the pose $q_2 = (6, 2, -90°)$, the $\ax{a}$
+  axis is the $\ax{x}$ axis turned by $90°$ \emph{clockwise}. Then $\bu = (0,
+  -1)$ and $\bn = (1, 0)$: the mower points down the page, and its left is the
+  right of the page. The left blade is at $(6, 2) + \cnum{md}\,\bu +
+  \cnum{my}\,\bn = (6 + \cnum{my},\; 2 - \cnum{md}) = (\cnum{pextwo},
+  \cnum{peytwo})$.
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+    \def\smallmower{%
+      \draw[fill=orange!30, draw=orange!60!black] (-0.45,-0.475)
+        rectangle (1.55,0.475);
+      \foreach \px/\py in {0/0.4, 0/-0.4, 1.2/0.4, 1.2/-0.4}
+        \draw[fill=black!80] (\px-0.2,\py-0.075) rectangle
+          (\px+0.2,\py+0.075);
+      \draw[fill=black!20, draw=black!60] (0.27,-0.515) rectangle
+        (0.83,0.515);
+      \foreach \py in {0.235,-0.235}
+        \draw[fill=white, draw=black!70] (0.55,\py) circle (0.25);
+      \draw[->, very thick, blue!70!black] (0,0) -- (1.75,0) coordinate (U);
+      \draw[->, very thick, blue!70!black] (0,0) -- (0,0.8) coordinate (N);
+      \fill (0,0) circle (0.045);
+      \fill[red!70!black] (0.55,0.235) circle (0.05);}
+    \draw[->] (-0.2,0) -- (8.1,0) node[below] {$\ax{x}$};
+    \draw[->] (0,-0.2) -- (0,2.7) node[left] {$\ax{y}$};
+    \foreach \t in {1,...,7}
+      \draw (\t,0.05) -- (\t,-0.05) node[below] {$\t$};
+    \foreach \t in {1,2}
+      \draw (0.05,\t) -- (-0.05,\t) node[left] {$\t$};
+    \draw[densely dotted] (2,0) -- (2,1) -- (0,1);
+    \draw[densely dotted] (6,0) -- (6,2) -- (0,2);
+    \begin{scope}[shift={(2,1)}, rotate=30] \smallmower \end{scope}
+    \node[blue!70!black, below right=-1pt] at (U) {$\bu$};
+    \node[blue!70!black, left] at (N) {$\bn$};
+    \draw[densely dotted] (2,1) ++(30:1.75) -- ++(30:0.65);
+    \draw[densely dotted] (2,1) -- (4.4,1);
+    \draw[->] (4.2,1) arc[start angle=0, end angle=30, radius=2.2];
+    \node[anchor=west] at ($(2,1)+(15:2.2)$) {$30°$};
+    \node at (1.42,0.55) {$q_1$};
+    \begin{scope}[shift={(6,2)}, rotate=-90] \smallmower \end{scope}
+    \node[blue!70!black, left] at (U) {$\bu$};
+    \node[blue!70!black, above] at (N) {$\bn$};
+    \draw[densely dotted] (6.8,2) -- (7.9,2);
+    \draw[->] (7.7,2) arc[start angle=0, end angle=-90, radius=1.7];
+    \node[anchor=north west] at ($(6,2)+(-45:1.68)$) {$-90°$};
+    \node at (5.75,2.65) {$q_2$};
+  \end{tikzpicture}
+  \end{center}
+  The two poses $q_1$ and $q_2$; the red dot is the centre of the left blade.
+\end{example}
+
 Two values of $\theta$ that differ by a multiple of $2\pi$ describe the same
 heading. During a motion, $\theta$ is chosen so that it changes continuously
 with time, without jumps of $2\pi$; it can then be differentiated.
@@ -300,14 +376,233 @@ difference $Q - P$ of two points is the vector from $P$ to $Q$.
 
 \section{Rolling without slipping}
 
-A wheel that rolls without slipping moves in the direction it points,
-forwards or backwards: its centre has no velocity across the wheel. This
+A driver acts on two things: the speed, and the angle of the front wheels.
+Where does the mower then go? We look for the rates of change $\dot x$, $\dot
+y$ and $\dot\theta$ of the three numbers of the pose (a dot is a derivative with
+respect to the time $t$), and the wheels give them. A wheel that rolls without
+slipping moves in the direction it points, forwards or backwards: its centre
+has no velocity across the wheel (Figure~\ref{fig:wheel}). This
 physical assumption, applied to the rear and front wheels of a rigid mower on
-flat ground, gives the whole motion model. The real
-mower has two front wheels; the model first replaces them by one virtual
-wheel in the middle of the front axle (a ``bicycle''), and
-Section~\ref{sec:ackermann} comes back to the two real wheels.
-Figure~\ref{fig:bicycle} shows the quantities involved.
+flat ground, gives the whole motion model.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+      \begin{scope}[rotate=25]
+        \draw[densely dotted, black!60] (-2.2,0) -- (2.2,0);
+        \draw[fill=black!80] (-0.8,-0.2) rectangle (0.8,0.2);
+        \draw[->, very thick, green!50!black] (0.8,0) -- (1.9,0)
+          coordinate (Fw);
+        \draw[->, very thick, green!50!black] (-0.8,0) -- (-1.9,0)
+          coordinate (Bw);
+        \draw[->, very thick, red!70!black] (0,0.2) -- (0,1.1)
+          coordinate (Lw);
+        \draw[->, very thick, red!70!black] (0,-0.2) -- (0,-1.1)
+          coordinate (Rw);
+        \foreach \y in {0.6,-0.6} {
+          \draw[thick, red!70!black] (-0.14,\y-0.14) -- (0.14,\y+0.14);
+          \draw[thick, red!70!black] (-0.14,\y+0.14) -- (0.14,\y-0.14);}
+        \fill[white] (0,0) circle (0.06);
+      \end{scope}
+      \node[green!40!black, above=2pt] at (Fw) {forwards};
+      \node[green!40!black, below=2pt] at (Bw) {backwards};
+      \node[red!70!black, left] at (Lw) {sideways};
+      \node[red!70!black, right] at (Rw) {sideways};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.52\textwidth}
+  \caption{One wheel seen from above. Rolling moves its centre (white dot)
+    along the wheel, forwards or backwards (green). A velocity across the
+    wheel (red, crossed out) would drag the tyre sideways over the ground:
+    this is what the model excludes. A bicycle held upright shows the
+    difference: it is easy to push along its wheels, and hard to push
+    sideways.}
+  \label{fig:wheel}
+  \end{minipage}
+\end{figure}
+
+The assumption is about the centres of the wheels, and the pose only follows
+the point $P$. So a first question comes before the wheels: when $P$ moves and
+the mower turns, how fast does another point of the mower move?
+
+\begin{proposition}{Velocity of a point of the mower}{pointvel}
+  Let $\bv_P$ be the velocity of $P$ and $\omega = \dot\theta$ the angular
+  rate of the mower, positive when the heading turns counter-clockwise. The
+  point $Q$ with the fixed coordinates $(a, b)$ in the mower frame has the
+  velocity
+  \[
+    \bv_Q = \bv_P + \omega\, J(Q - P)
+      = \bv_P + \omega\,(a\,\bn - b\,\bu),
+    \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
+  \]
+  where $J$ turns a vector by $+90°$.
+\end{proposition}
+
+\begin{proof}
+  The matrix $J$ sends the vector $(x, y)$ to $(-y, x)$; so $J\bu =
+  J(\cos\theta, \sin\theta) = (-\sin\theta, \cos\theta) = \bn$ and $J\bn =
+  J(-\sin\theta, \cos\theta) = (-\cos\theta, -\sin\theta) = -\bu$. By
+  Definition~\ref{def:pose}, $Q = P + a\,\bu + b\,\bn$. The coordinates $(a, b)$
+  do not change; only $P$, $\bu = (\cos\theta, \sin\theta)$ and $\bn =
+  (-\sin\theta, \cos\theta)$ change with time. By the chain rule
+  (Figure~\ref{fig:rotunit}),
+  \[
+    \dot \bu = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,\bn
+    = \omega\,J \bu, \qquad
+    \dot \bn = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,\bu
+    = \omega\,J \bn .
+  \]
+  Differentiating $Q$ therefore gives
+  \[
+    \bv_Q = \dot Q = \dot P + a\,\dot\bu + b\,\dot\bn
+      = \bv_P + \omega\,(a\,\bn - b\,\bu) ,
+  \]
+  and, $J$ being linear, $a\,\bn - b\,\bu = a\,J\bu + b\,J\bn = J(a\,\bu +
+  b\,\bn) = J(Q - P)$.
+\end{proof}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.42\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+    \def\t{35}
+    \draw[->] (-1.3,0) -- (1.5,0) node[below] {$\ax{x}$};
+    \draw[->] (0,-0.4) -- (0,1.4) node[left] {$\ax{y}$};
+    \draw[black!35] (0,0) circle (1);
+    % u and n at theta, u a little later (dotted)
+    \draw[->, densely dotted, blue!50] (0,0) -- (\t+18:1);
+    \draw[->, very thick, blue!70!black] (0,0) -- (\t:1)
+      node[right=1pt] {$\bu$};
+    \draw[->, very thick, blue!70!black] (0,0) -- (\t+90:1)
+      node[above left=-1pt] {$\bn$};
+    % their derivatives, tangent to the circle
+    \draw[->, thick, red!70!black] (\t:1) -- ++(\t+90:0.5)
+      node[above right=-2pt] {$\dot \bu = \omega\,\bn$};
+    \draw[->, thick, red!70!black] (\t+90:1) -- ++(\t+180:0.5)
+      node[left] {$\dot \bn = -\omega\,\bu$};
+    % the angle theta
+    \draw[->] (0.3,0) arc[start angle=0, end angle=\t, radius=0.3];
+    \node at (\t/2:0.45) {$\theta$};
+    \draw[black!50] (\t:0.12) -- ($(\t:0.12)+(\t+90:0.12)$)
+      -- (\t+90:0.12);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\textwidth}
+  \caption{The unit vectors $\bu = (\cos\theta, \sin\theta)$ and
+    $\bn = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
+    the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $\bu$ a
+    moment later), so their velocities are tangent to the circle, of length
+    $|\omega|$: $\dot \bu = \omega\,\bn$ and $\dot \bn = -\omega\,\bu$. A vector
+    of fixed length turning at the rate $\omega$ has the derivative
+    $\omega\,J$ times itself, $J$ being the rotation by $+90°$.}
+  \label{fig:rotunit}
+  \end{minipage}
+\end{figure}
+
+The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
+first, $\bv_P$, is the same for
+every point: alone, it would move the whole mower without turning it (a
+translation). The second, $\omega\,J(Q - P)$, is the velocity that $Q$
+would have if $P$ stayed still and the mower turned about $P$ at the rate
+$\omega$: $J(Q - P)$ is $Q - P$ turned by $90°$, so this term is
+perpendicular to $Q - P$, like the velocity of a point moving on a circle
+of centre $P$, and its norm is $|\omega|\,|Q - P|$, the radius times the
+angular rate. So, seen by an observer who moves with $P$ without turning
+(whose axes keep the directions of the lawn's), every point of the mower
+stays at the same distance from $P$ and goes round $P$ at the rate
+$\omega$.
+
+\begin{figure}[H]
+  \centering
+  \def\body{%
+    \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
+      rectangle (1.6,0.55);
+    \draw[black!50] (0,0) -- (1.2,0);
+    \fill (0,0) circle (0.035) node[above left=-1pt] {$P$};}
+  \def\pts{1.2/0, 1.6/0.55, -0.45/-0.55, 0/0.55, 1.6/-0.55}
+  \def\v{0.6}\def\w{0.4}
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
+    }
+    \draw[->, thick, black!60] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(a) $\bv_P$: translation};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!50] (0,0) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, blue!70!black] (\a,\b) -- ++(-\w*\b,\w*\a);
+    }
+    \draw[->] (0.3,0) arc[start angle=0, end angle=60, radius=0.3];
+    \node at (0.42,0.3) {$\omega$};
+    \node[anchor=north] at (0.6,-0.85) {(b) $\omega\,J(Q - P)$: rotation
+      about $P$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
+    \body
+    \pgfmathsetmacro{\R}{\v/\w}
+    \fill[black!60] (0,\R) circle (0.035) node[left] {$C$};
+    \foreach \a/\b in \pts {
+      \draw[densely dotted, black!35] (0,\R) -- (\a,\b);
+      \fill (\a,\b) circle (0.03);
+      \draw[->, thick, red!70!black] (\a,\b) -- ++(\v-\w*\b,\w*\a);
+    }
+    \draw[densely dotted, black!35] (0,\R) -- (0,0);
+    \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
+    \node[anchor=north] at (0.6,-0.85) {(c) $\bv_Q$: the sum};
+  \end{tikzpicture}
+  \caption{The velocity $\bv_Q = \bv_P + \omega\,J(Q - P)$ of a few points $Q$
+    of the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
+    units). (a) The part $\bv_P$ is the same for all points: alone, it slides
+    the mower without turning it. (b) The part $\omega\,J(Q - P)$ is
+    perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
+    its length: alone, it turns the mower about $P$, which does not move.
+    (c) The sum. The velocity of $P$ is along the mower, as the rear wheels
+    require; the velocities of the points off the line of the rear axle are
+    not (the dot above $P$ is on that line: it moves along the mower too,
+    more slowly). All of them are
+    perpendicular to the line to the point $C$, at the distance
+    $v/\omega = 1.5$ from $P$ on the line of the rear axle: at this instant,
+    the mower turns about $C$ (Proposition~\ref{prop:icr}).}
+  \label{fig:rigidvel}
+\end{figure}
+
+With the numbers of Figure~\ref{fig:rigidvel}, $\bv_P = 0.6\,\bu$ and $\omega
+= 0.4$, three points show what the turning adds:
+\begin{itemize}
+  \item the middle of the front axle, $F = P + L\,\bu$, that is $(a, b) = (L,
+    0)$, has $\bv_F = \bv_P + \omega L\,\bn$: the velocity of $P$, plus $\omega
+    L = 0.4 \times 1.2 = 0.48$ across the mower, to the left because $\omega >
+    0$;
+  \item the point $(0, 0.55)$ on the line of the rear axle, to the left of $P$,
+    has $\bv_Q = 0.6\,\bu - 0.4 \times 0.55\,\bu = 0.38\,\bu$: it is only
+    slowed down;
+  \item the front left corner $(1.6, 0.55)$ has both effects: $\bv_Q =
+    0.38\,\bu + 0.4 \times 1.6\,\bn = 0.38\,\bu + 0.64\,\bn$.
+\end{itemize}
+
+The real mower has two front wheels; the model first replaces them by one
+virtual wheel at the middle $F$ of the front axle (a ``bicycle''), and
+Section~\ref{sec:ackermann} comes back to the two real wheels. The
+\emph{steering angle} $\delta$ of the virtual wheel is the angle from the
+forward direction $\bu$ of the mower to the direction in which the wheel
+points: $\delta = 0$ with the wheel straight, $\delta > 0$ when it is turned to
+the left (counter-clockwise), $\delta < 0$ when it is turned to the right.
+
+How much does a path bend? The speed must not enter the answer, since the same
+circle can be driven slowly or fast; so we count the change of heading per
+metre, not per second. Once round a circle of radius $R$, to the left, the
+heading turns by $2\pi$ while $P$ travels $2\pi R$: that is $2\pi/(2\pi R) =
+1/R$ radian per metre. For $R = \SI{2}{\metre}$ it is
+\SI{0.5}{\radian} ($28.6°$) per metre, for $R = \SI{4}{\metre}$ half as much: a
+small circle bends more. This change of heading per metre is the
+\emph{curvature} $\kappa$ of the path. Figure~\ref{fig:bicycle} shows the
+quantities involved.
 
 \begin{figure}[H]
   \centering
@@ -368,13 +663,13 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
       (0,0.68) -- node[above=4pt] {$L$} (\L,0.68);
     \node at (0.6,-1.0) {(a)};
   \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small, baseline=(base)]
+  \begin{tikzpicture}[scale=1.6, >=Stealth, font=\small, baseline=(base)]
     \def\th{30}
     \coordinate (base) at (1.4,-0.55);
     \coordinate (P) at (0.8,0.7);
     % the lawn's frame
     \draw[->] (-0.1,0) -- (3.2,0) node[below] {$\ax{x}$};
-    \draw[->] (0,-0.1) -- (0,2.45) node[left] {$\ax{y}$};
+    \draw[->] (0,-0.1) -- (0,2.15) node[left] {$\ax{y}$};
     \node[below left] at (0,0) {$O$};
     \draw[densely dotted] (P) -- (0.8,0) node[below] {$x$};
     \draw[densely dotted] (P) -- (0,0.7) node[left] {$y$};
@@ -411,13 +706,12 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     the angle $\delta$ and at the distance $L$ (the wheelbase) from $P$.
     Rolling without slipping, $P$ moves along $\bu$, at the velocity
     $\bv_P = v\,\bu$, and $F$ moves along its wheel. The velocity of $F$ is
-    $\bv_F = v\,\bu + \omega L\,\bn$ (the velocity of $P$, plus the turn of
-    $F$ about $P$ at the rate $\omega$); it points along the wheel only if
-    $\omega L / v = \tan\delta$. The path of $P$ (green) is tangent to $\bu$
-    and bends with the curvature $\kappa = \tan\delta / L$. (b) The same
-    model in the lawn's frame, the mower at the pose $(x, y, \theta)$
-    (Definition~\ref{def:pose}). The velocity $\bv_P = v\,\bu$, with
-    $\bu = (\cos\theta, \sin\theta)$, has the components
+    $\bv_F = v\,\bu + \omega L\,\bn$ (Proposition~\ref{prop:pointvel}); it
+    points along the wheel only if $\omega L / v = \tan\delta$. The path of $P$
+    (green) is tangent to $\bu$ and bends with the curvature $\kappa =
+    \tan\delta / L$. (b) The same model in the lawn's frame, the mower at the
+    pose $(x, y, \theta)$ (Definition~\ref{def:pose}). The velocity $\bv_P =
+    v\,\bu$, with $\bu = (\cos\theta, \sin\theta)$, has the components
     $\dot x = v\cos\theta$ and $\dot y = v\sin\theta$ along the lawn's axes,
     and the heading turns at the rate $\dot\theta = \omega =
     v\tan\delta/L$: the three equations of Theorem~\ref{thm:bicycle}.}
@@ -448,142 +742,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
 \end{theorem}
 
 \begin{proof}
-  We first find the velocity of any point of the mower, then write that the
-  rear wheels do not slip, then that the front wheel does not, and last we
-  pass from the time $t$ to the distance $s$.
-
-  \emph{Velocity of a point.} The mower is a rigid body turning at the angular
-  rate $\omega = \dot\theta$. The velocity of any of its points $Q$ is therefore
-  \[
-    \bv_Q = \bv_P + \omega\, J(Q - P),
-    \qquad J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
-  \]
-  ($J$ turns a vector by $+90°$; for example $J \bu = \bn$ and $J \bn = -\bu$).
-  Indeed, by Definition~\ref{def:pose}, $Q = P + a\,\bu + b\,\bn$, where the
-  coordinates $(a, b)$ of $Q$ in the mower frame do not change, since the
-  mower is rigid. Only $P$, $\bu = (\cos\theta, \sin\theta)$ and $\bn =
-  (-\sin\theta, \cos\theta)$ change with time, and differentiating them
-  gives (Figure~\ref{fig:rotunit})
-  \[
-    \dot \bu = \dot\theta\,(-\sin\theta, \cos\theta) = \omega\,\bn
-    = \omega\,J \bu, \qquad
-    \dot \bn = \dot\theta\,(-\cos\theta, -\sin\theta) = -\omega\,\bu
-    = \omega\,J \bn .
-  \]
-  Hence $\bv_Q = \dot Q = \bv_P + a\,\omega\,J \bu + b\,\omega\,J \bn = \bv_P +
-  \omega\,J(a\,\bu + b\,\bn) = \bv_P + \omega\,J(Q - P)$.
-
-\begin{figure}[H]
-  \begin{minipage}[c]{0.42\textwidth}
-  \centering
-  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
-    \def\t{35}
-    \draw[->] (-1.3,0) -- (1.5,0) node[below] {$\ax{x}$};
-    \draw[->] (0,-0.4) -- (0,1.4) node[left] {$\ax{y}$};
-    \draw[black!35] (0,0) circle (1);
-    % u and n at theta, u a little later (dotted)
-    \draw[->, densely dotted, blue!50] (0,0) -- (\t+18:1);
-    \draw[->, very thick, blue!70!black] (0,0) -- (\t:1)
-      node[right=1pt] {$\bu$};
-    \draw[->, very thick, blue!70!black] (0,0) -- (\t+90:1)
-      node[above left=-1pt] {$\bn$};
-    % their derivatives, tangent to the circle
-    \draw[->, thick, red!70!black] (\t:1) -- ++(\t+90:0.5)
-      node[above right=-2pt] {$\dot \bu = \omega\,\bn$};
-    \draw[->, thick, red!70!black] (\t+90:1) -- ++(\t+180:0.5)
-      node[left] {$\dot \bn = -\omega\,\bu$};
-    % the angle theta
-    \draw[->] (0.3,0) arc[start angle=0, end angle=\t, radius=0.3];
-    \node at (\t/2:0.45) {$\theta$};
-    \draw[black!50] (\t:0.12) -- ($(\t:0.12)+(\t+90:0.12)$)
-      -- (\t+90:0.12);
-  \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.55\textwidth}
-  \caption{The unit vectors $\bu = (\cos\theta, \sin\theta)$ and
-    $\bn = (-\sin\theta, \cos\theta)$ turn with the mower. Their tips move on
-    the unit circle at the angular rate $\omega = \dot\theta$ (dotted: $\bu$ a
-    moment later), so their velocities are tangent to the circle, of length
-    $|\omega|$: $\dot \bu = \omega\,\bn$ and $\dot \bn = -\omega\,\bu$. A vector
-    of fixed length turning at the rate $\omega$ has the derivative
-    $\omega\,J$ times itself, $J$ being the rotation by $+90°$.}
-  \label{fig:rotunit}
-  \end{minipage}
-\end{figure}
-
-  The two terms have a simple meaning (Figure~\ref{fig:rigidvel}). The
-  first, $\bv_P$, is the same for
-  every point: alone, it would move the whole mower without turning it (a
-  translation). The second, $\omega\,J(Q - P)$, is the velocity that $Q$
-  would have if $P$ stayed still and the mower turned about $P$ at the rate
-  $\omega$: $J(Q - P)$ is $Q - P$ turned by $90°$, so this term is
-  perpendicular to $Q - P$, like the velocity of a point moving on a circle
-  of centre $P$, and its norm is $|\omega|\,|Q - P|$, the radius times the
-  angular rate. So, seen by an observer who moves with $P$ without turning
-  (whose axes keep the directions of the lawn's), every point of the mower
-  stays at the same distance from $P$ and goes round $P$ at the rate
-  $\omega$. For example, the front point $F = P + L\,\bu$ has
-  $\bv_F = \bv_P + \omega L\,\bn$ (Figure~\ref{fig:bicycle}): the velocity of
-  $P$, plus $\omega L$ across the mower, to the left when $\omega > 0$.
-
-\begin{figure}[H]
-  \centering
-  \def\body{%
-    \draw[black!35, fill=orange!8, rounded corners=2pt] (-0.45,-0.55)
-      rectangle (1.6,0.55);
-    \draw[black!50] (0,0) -- (1.2,0);
-    \fill (0,0) circle (0.035) node[above left=-1pt] {$P$};}
-  \def\pts{1.2/0, 1.6/0.55, -0.45/-0.55, 0/0.55, 1.6/-0.55}
-  \def\v{0.6}\def\w{0.4}
-  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
-    \body
-    \foreach \a/\b in \pts {
-      \fill (\a,\b) circle (0.03);
-      \draw[->, thick, black!60] (\a,\b) -- ++(\v,0);
-    }
-    \draw[->, thick, black!60] (0,0) -- ++(\v,0);
-    \node[anchor=north] at (0.6,-0.85) {(a) $\bv_P$: translation};
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
-    \body
-    \foreach \a/\b in \pts {
-      \draw[densely dotted, black!50] (0,0) -- (\a,\b);
-      \fill (\a,\b) circle (0.03);
-      \draw[->, thick, blue!70!black] (\a,\b) -- ++(-\w*\b,\w*\a);
-    }
-    \draw[->] (0.3,0) arc[start angle=0, end angle=60, radius=0.3];
-    \node at (0.42,0.3) {$\omega$};
-    \node[anchor=north] at (0.6,-0.85) {(b) $\omega\,J(Q - P)$: rotation
-      about $P$};
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}[scale=1.7, >=Stealth, font=\small]
-    \body
-    \pgfmathsetmacro{\R}{\v/\w}
-    \fill[black!60] (0,\R) circle (0.035) node[left] {$C$};
-    \foreach \a/\b in \pts {
-      \draw[densely dotted, black!35] (0,\R) -- (\a,\b);
-      \fill (\a,\b) circle (0.03);
-      \draw[->, thick, red!70!black] (\a,\b) -- ++(\v-\w*\b,\w*\a);
-    }
-    \draw[densely dotted, black!35] (0,\R) -- (0,0);
-    \draw[->, thick, red!70!black] (0,0) -- ++(\v,0);
-    \node[anchor=north] at (0.6,-0.85) {(c) $\bv_Q$: the sum};
-  \end{tikzpicture}
-  \caption{The velocity $\bv_Q = \bv_P + \omega\,J(Q - P)$ of a few points $Q$
-    of the mower (dots), drawn for $v = 0.6$ and $\omega = 0.4$ (in arbitrary
-    units). (a) The part $\bv_P$ is the same for all points: alone, it slides
-    the mower without turning it. (b) The part $\omega\,J(Q - P)$ is
-    perpendicular to the line from $P$ to $Q$ (dotted), and proportional to
-    its length: alone, it turns the mower about $P$, which does not move.
-    (c) The sum. The velocity of $P$ is along the mower, as the rear wheels
-    require; the velocities of the points off the line of the rear axle are
-    not (the dot above $P$ is on that line: it moves along the mower too,
-    more slowly). All of them are
-    perpendicular to the line to the point $C$, at the distance
-    $v/\omega = 1.5$ from $P$ on the line of the rear axle: at this instant,
-    the mower turns about $C$ (Proposition~\ref{prop:icr}).}
-  \label{fig:rigidvel}
-\end{figure}
+  Proposition~\ref{prop:pointvel} gives the velocity of every wheel centre. We
+  write first that the rear wheels do not slip, which fixes the direction of
+  $\bv_P$, then that the front wheel does not, which fixes $\omega$, and last
+  we pass from the time $t$ to the distance $s$.
 
   \emph{Rear wheels.} Figure~\ref{fig:rigidvel} is drawn with $\bv_P$ along
   the mower, but so far nothing says that $P$ moves that way: a priori it could
@@ -655,8 +817,9 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
     the mower, so they still roll without slipping: the inner wheel is
     slowed to $\omega(R - T/2)$, on a circle of radius $R - T/2$ (blue), and
     the outer one sped up to $\omega(R + T/2)$, on a circle of radius $R +
-    T/2$ (orange). The three arcs are concentric; the differential lets the
-    rear wheels turn at these different speeds. Drawn for $R = 2.5\,T$.}
+    T/2$ (orange). The three arcs are concentric; the differential (the gears
+    between the two rear wheels) lets them turn at different speeds. Drawn for
+    $R = 2.5\,T$.}
   \label{fig:rearwheels}
   \end{minipage}
 \end{figure}
@@ -729,6 +892,10 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   \end{minipage}
 \end{figure}
 
+  Figure~\ref{fig:frontwheel} shows the same condition as a right triangle: the
+  two parts of $\bv_F$, of lengths $|v|$ and $|\omega| L$, are the legs, and the
+  angle between $v\,\bu$ and $\bv_F$ is $\delta$.
+
   \emph{Curvature.} As long as $v$ keeps its sign and is not $0$, the signed
   distance $s$ is strictly monotone in time, because $\dot s = v$. So the time
   is a function of $s$, with derivative $dt/ds = 1/v$, and by the chain rule
@@ -744,6 +911,103 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   sooner. When $P$ stands still ($v = 0$), $\dot\theta = 0$ too: the mower
   cannot turn on the spot.
 \end{inwords}
+
+\begin{example}{The four signs}{signs}
+  The default mower drives at \SI{1}{\metre\per\second} with the wheel turned by
+  $30°$. In absolute value, the curvature and the angular rate are
+  \begin{align*}
+    |\kappa| &= \frac{\tan 30°}{L} = \frac{\cnum{sgtan}}{\cnum{mL}}
+      = \SI{\cnum{sgk}}{\per\metre}, \\
+    |\dot\theta| &= |v|\,|\kappa| = 1 \times \cnum{sgk}
+      = \SI{\cnum{sgk}}{\radian\per\second}
+      \quad (\cnum{sgdeg}° \text{ per second}).
+  \end{align*}
+  The signs come from $\kappa = \tan\delta/L$ and $\dot\theta = v\kappa$:
+  \begin{center}
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    & $v$ (m/s) & $\delta$ & $\kappa$ (1/m) & $\dot\theta$ (rad/s) &
+      the heading turns \\
+    \midrule
+    forward, wheel to the left & $1$ & $30°$ & $\cnum{sgk}$ & $\cnum{sgk}$ &
+      counter-clockwise \\
+    reverse, wheel to the left & $-1$ & $30°$ & $\cnum{sgk}$ & $-\cnum{sgk}$ &
+      clockwise \\
+    forward, wheel to the right & $1$ & $-30°$ & $-\cnum{sgk}$ &
+      $-\cnum{sgk}$ & clockwise \\
+    reverse, wheel to the right & $-1$ & $-30°$ & $-\cnum{sgk}$ & $\cnum{sgk}$
+      & counter-clockwise \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  The sign of $\kappa$ tells on which side of the mower the circle lies; it
+  is the same forward and in reverse, because $d\theta$ and $ds$ change sign
+  together. The sign of $\dot\theta$ tells which way the mower turns
+  (Figure~\ref{fig:signs}).
+\end{example}
+
+\begin{figure}[H]
+  \def\R{\cnum{Rthirty}}\def\t{\cnum{sgtwodeg}}
+  % a mower at the origin, heading right: colour, wheel angle
+  \def\sm#1#2{%
+    \draw[#1, fill=#1!12, rounded corners=1.5pt] (-0.45,-0.475)
+      rectangle (1.55,0.475);
+    \foreach \y in {0.4,-0.4}
+      \draw[fill=black!75] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
+    \begin{scope}[shift={(1.2,0)}, rotate=#2]
+      \draw[fill=black!75] (-0.18,-0.05) rectangle (0.18,0.05);
+    \end{scope}}
+  % side of the circle: 1 (left turn) or -1 (right turn)
+  \def\fourth#1{%
+    \coordinate (C) at (0,#1*\R);
+    \begin{scope}[shift={({\R*sin(\t)},{#1*\R*(1-cos(\t))})}, rotate=#1*\t]
+      \sm{green!50!black}{#1*30}
+    \end{scope}
+    \begin{scope}[shift={({-\R*sin(\t)},{#1*\R*(1-cos(\t))})},
+        rotate=-#1*\t]
+      \sm{orange!80!black}{#1*30}
+    \end{scope}
+    \sm{black}{#1*30}
+    \draw[densely dotted] (C) -- (0,0);
+    \draw[->, very thick, green!50!black] (0,0)
+      arc[start angle=-#1*90, delta angle=#1*\t, radius=\R];
+    \draw[->, very thick, orange!80!black] (0,0)
+      arc[start angle=-#1*90, delta angle=-#1*\t, radius=\R];
+    \fill (C) circle (0.05);
+    \fill (0,0) circle (0.05);}
+  \begin{tikzpicture}[scale=1.28, >=Stealth, font=\small]
+    \useasboundingbox (-2.75,-1.15) rectangle (3.05,2.55);
+    \fourth{1}
+    \node[above] at (C) {$C$};
+    \node[below left=-1pt] at (0,0) {$P$};
+    \node[green!40!black, anchor=west] at (2.1,0.4) {forward};
+    \node[orange!70!black, anchor=south] at (-1.75,1.6) {reverse};
+    \node at (0.15,-0.95) {(a) $\delta = 30°$, $\kappa > 0$};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.28, >=Stealth, font=\small]
+    \useasboundingbox (-2.75,-2.95) rectangle (3.05,0.8);
+    \fourth{-1}
+    \node[below] at (C) {$C$};
+    \node[above left=-1pt] at (0,0) {$P$};
+    \node[green!40!black, anchor=west] at (2.1,-0.4) {forward};
+    \node[orange!70!black, anchor=north] at (-1.75,-1.6) {reverse};
+    \node at (0.15,-2.8) {(b) $\delta = -30°$, $\kappa < 0$};
+  \end{tikzpicture}
+  \caption{The four cases of Example~\ref{ex:signs}, to scale, the mower heading
+    to the right at the start (grey) and drawn again after \SI{2}{\second}:
+    forward in green, in reverse in orange. The heading has then turned by
+    $2 \times \cnum{sgk} = \SI{\cnum{sgtwo}}{\radian}$ ($\cnum{sgtwodeg}°$), one
+    way or the other. (a) Wheel to the left: $P$ stays on the circle of centre
+    $C$, on the left of the mower. (b) Wheel to the right: the mirror image,
+    with $C$ on the right. The radius is $1/|\kappa| =
+    \SI{\cnum{sgR}}{\metre}$ in both (Section~\ref{sec:arc} computes the
+    motion).}
+  \label{fig:signs}
+\end{figure}
+
+One case of Figure~\ref{fig:signs} may surprise: in reverse with the wheel to
+the left, $P$ goes back towards the left while the nose of the mower swings to
+the right.
 
 \begin{aside}{Exact, not approximate}
   The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ is exact: it is a statement
@@ -768,13 +1032,83 @@ Figure~\ref{fig:bicycle} shows the quantities involved.
   $(\mathrm{Id} - \mathrm{Rot})\,Z = P_{\mathrm{new}} - \mathrm{Rot}\,P$;
   the matrix $\mathrm{Id} - \mathrm{Rot}$ has determinant $2 -
   2\cos\Delta\theta \neq 0$, so there is exactly one such point.
+  For example, for a half turn ($\Delta\theta = 180°$), $\mathrm{Rot} =
+  -\mathrm{Id}$ and the equation is $2Z = P_{\mathrm{new}} + P$: $Z$ is the
+  middle of the segment from $P$ to $P_{\mathrm{new}}$.
   But this rotation only says where the mower ends, not how it got there:
   the path between the two poses depends on how the mower was driven and
   steered, through the bicycle model.
 \end{aside}
 
 Why is the pose the position of the middle of the rear axle, and not of
-another point? The points of the line of the rear axle are the only ones that
+another point, the middle of the front axle or a rear wheel? Take the mower at
+full lock to the left ($\delta = \cnum{mdmax}°$), driving forward at
+\SI{1}{\metre\per\second}. The curvature is $\tan\cnum{mdmax}°/L =
+\SI{\cnum{flkthree}}{\per\metre}$, so $\omega = v\kappa =
+\SI{\cnum{flkthree}}{\radian\per\second}$, and
+Proposition~\ref{prop:pointvel} gives the velocities of
+Figure~\ref{fig:whyrear}:
+\begin{itemize}
+  \item the middle $F$ of the front axle, $(a, b) = (L, 0)$, has $\bv_F = \bu
+    + \omega L\,\bn = \bu + \cnum{wrF}\,\bn$: it moves at $\cnum{mdmax}°$ to the
+    left of the heading, not along the mower;
+  \item the left rear wheel, $(a, b) = (0, T/2)$, has the velocity $(1 -
+    \omega T/2)\,\bu = \cnum{wrl}\,\bu$: it moves along the mower, but in one
+    second it travels only \SI{\cnum{wrl}}{\metre} while the heading turns by
+    \SI{\cnum{flkthree}}{\radian}, that is $\cnum{flkthree}/\cnum{wrl} =
+    \SI{\cnum{wrlk}}{\radian}$ per metre: its path bends more than that of $P$.
+\end{itemize}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+      \def\L{\cnum{mLone}}\def\R{\cnum{flRfour}}\def\w{\cnum{flk}}
+      \pgfmathsetmacro{\rF}{sqrt(\R*\R+\L*\L)}
+      \pgfmathsetmacro{\aF}{atan2(-\R,\L)}
+      \draw[black!30, fill=orange!8, rounded corners=2pt] (-0.45,-0.475)
+        rectangle (1.55,0.475);
+      % the tracks already driven, about the centre (0, R)
+      \draw[blue!70!black, densely dashed] ({\rF*cos(\aF)},{\R+\rF*sin(\aF)})
+        arc[start angle=\aF, delta angle=-68, radius=\rF];
+      \draw[green!50!black, densely dashed] (0,0)
+        arc[start angle=-90, delta angle=-45, radius=\R];
+      \draw[orange!80!black, densely dashed] (0,0.4)
+        arc[start angle=-90, delta angle=-60, radius=\R-0.4];
+      \draw[black!50] (0,-0.4) -- (0,0.4);
+      \draw[black!50] (0,0) -- (\L,0);
+      \foreach \y in {0.4,-0.4}
+        \draw[fill=black!75] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
+      \begin{scope}[shift={(\L,0)}, rotate=40]
+        \draw[fill=black!75] (-0.18,-0.05) rectangle (0.18,0.05);
+      \end{scope}
+      % velocities, 0.75 of the length for 1 m/s
+      \foreach \a/\b in {0/0, 0/0.4, 0/-0.4, 1.2/0, -0.45/0} {
+        \fill (\a,\b) circle (0.03);
+        \draw[->, very thick, red!70!black] (\a,\b)
+          -- ++({0.75*(1-\w*\b)},{0.75*\w*\a});}
+      \node[red!70!black, right] at (0.54,0.4) {$\cnum{wrl}$};
+      \node[red!70!black, below=1pt] at (0.62,0) {$1$};
+      \node[red!70!black, right] at (0.96,-0.38) {$\cnum{wrr}$};
+      \node[red!70!black, right] at (1.95,0.64) {$\bv_F$};
+      \node[above right=-1pt] at (0,0) {$P$};
+      \node at (1.27,-0.2) {$F$};
+      \node[left] at (-0.45,0.02) {$B$};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+  \caption{Full lock to the left, forward at \SI{1}{\metre\per\second}: the
+    velocities (red) of $P$ and of the two rear wheels, with their speeds in
+    m/s, of $F$, and of the middle $B$ of the back of the body. Dashed: the
+    tracks just driven by $F$ (blue), $P$ (green) and the left rear wheel
+    (orange). The front $F$ moves to the left of the heading, the back $B$ to
+    the right. $P$ and the rear wheels move along the mower, on circles of
+    different radii.}
+  \label{fig:whyrear}
+  \end{minipage}
+\end{figure}
+
+This is general. The points of the line of the rear axle are the only ones that
 always move along the heading, and among them $P$ is the only one whose path
 has the curvature $\tan\delta/L$.
 
@@ -794,12 +1128,10 @@ has the curvature $\tan\delta/L$.
 \end{proposition}
 
 \begin{proof}
-  (i) In the proof of Theorem~\ref{thm:bicycle}, $\bv_Q = \bv_P +
-  \omega\,J(Q - P)$ and $\bv_P = v\,\bu$. With $Q - P = a\,\bu + b\,\bn$,
-  $J\bu = \bn$ and $J\bn = -\bu$,
+  (i) By Theorem~\ref{thm:bicycle}, $\bv_P = v\,\bu$, so
+  Proposition~\ref{prop:pointvel} gives
   \[
-    \bv_Q = v\,\bu + \omega\,J(a\,\bu + b\,\bn)
-    = v\,\bu + \omega a\,\bn - \omega b\,\bu
+    \bv_Q = v\,\bu + \omega\,(a\,\bn - b\,\bu)
     = (v - \omega b)\,\bu + \omega a\,\bn .
   \]
   Its component across the heading is $\omega a$. It is zero in every motion
@@ -808,8 +1140,9 @@ has the curvature $\tan\delta/L$.
 
   (ii) With $a = 0$ and $\omega = v\kappa$, part (i) gives $\bv_Q =
   v(1 - \kappa b)\,\bu$, so the signed speed of $Q$ along the heading is
-  $v(1 - \kappa b)$, which is not $0$. The heading of the mower turns at the
-  rate $\dot\theta = v\kappa$; per metre travelled by $Q$ it turns by
+  $v(1 - \kappa b)$, which is not $0$. The path of $Q$ has the direction of the
+  heading, which turns at the rate $\dot\theta = v\kappa$; per metre travelled
+  by $Q$ it turns by
   \[
     \frac{\dot\theta}{v(1 - \kappa b)} = \frac{\kappa}{1 - \kappa b} .
   \]
@@ -817,14 +1150,36 @@ has the curvature $\tan\delta/L$.
   denominator $1 - \kappa b$ is not $1$, so the quotient is not $\kappa$.
 \end{proof}
 
+At full lock to the left, for example, the left rear wheel has $b = T/2 =
+\SI{\cnum{mThalf}}{\metre}$, and its path has the curvature
+$\cnum{flkthree}/(1 - \cnum{flkthree} \times \cnum{mThalf}) =
+\SI{\cnum{wrlk}}{\per\metre}$, as found above.
+
 A point off the line of the rear axle, such as the front of the mower or the
 centre of the deck, also moves across the mower in a turn, at the speed
 $|\omega a|$. Driving forward, a point ahead of the axle ($a > 0$) moves
 towards the inner side of the turn, and a point behind the axle ($a < 0$),
-such as the back of the body, towards the outer side.
+such as the back of the body, towards the outer side (the points $F$ and $B$ of
+Figure~\ref{fig:whyrear}). In reverse, $\omega$ changes sign, and the two sides
+are exchanged.
 
 \section{The centre of rotation and the steering geometry}
 \label{sec:ackermann}
+
+In a turn, every point of the mower has its own velocity. Is there one picture
+that gives them all, for a blade as for a corner? We look for a point that does
+not move: the whole mower then turns about it. By
+Proposition~\ref{prop:whyrear} (i), the point $(a, b)$ of the mower frame has
+the velocity $(v - \omega b)\,\bu + \omega a\,\bn$. When the mower moves and the
+wheel is not straight, $\omega = v\kappa \neq 0$, and this velocity is zero only
+for
+\[
+  a = 0 \qquad\text{and}\qquad b = \frac{v}{\omega} = \frac{1}{\kappa} .
+\]
+The point is therefore on the line of the rear axle, at $1/\kappa$ from $P$
+counted to the left. For $\delta = 30°$ it is \SI{\cnum{sgR}}{\metre} to the
+left of $P$; for $\delta = -30°$ it is \SI{\cnum{sgR}}{\metre} to the right.
+These are the points $C$ of Figure~\ref{fig:signs}.
 
 \begin{proposition}{Instantaneous centre of rotation}{icr}
   If $\kappa \neq 0$, the mower turns about the point
@@ -839,8 +1194,8 @@ such as the back of the body, towards the outer side.
 \end{proposition}
 
 \begin{proof}
-  The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ of the proof of
-  Theorem~\ref{thm:bicycle} holds for every point with fixed coordinates
+  The formula $\bv_Q = \bv_P + \omega\,J(Q - P)$ of
+  Proposition~\ref{prop:pointvel} holds for every point with fixed coordinates
   $(a, b)$ in the mower frame, even one outside the body of the mower, such
   as $C$: picture the mower frame as a large rigid sheet carried by the
   mower. The point $C$ has the coordinates $(0, 1/\kappa)$: it is on the
@@ -867,9 +1222,9 @@ such as the back of the body, towards the outer side.
   centre $C$. If $v \neq 0$, then $\omega = v\kappa \neq 0$, so this norm is
   zero only for $Q = C$.
 
-  \emph{Where $C$ is.} $C - P = \bn/\kappa$ has length $1/|\kappa| = R$, and it
-  points along $\bn$, to the left, when $\kappa > 0$, and to the right when
-  $\kappa < 0$.
+  \emph{Where $C$ is.} $C - P = \bn/\kappa$ has length $1/|\kappa| = R$; it
+  points along $\bn$, to the left, when $\kappa > 0$, and along $-\bn$, to the
+  right, when $\kappa < 0$.
 \end{proof}
 
 Left and right are those of the mower, whether it drives forward or in
@@ -877,7 +1232,9 @@ reverse: in a \emph{left turn} $\kappa > 0$, the front wheels are turned to
 the left and $C$ is on the left. Driving forward, $\omega = v\kappa > 0$ and
 the heading turns counter-clockwise; in reverse with the same steering, $v <
 0$, so $\omega < 0$ and the heading turns clockwise, about the same centre. A
-\emph{right turn} is the mirror image, with $\kappa < 0$.
+\emph{right turn} is the mirror image, with $\kappa < 0$ and $C$ on the right:
+the heading turns clockwise when the mower drives forward, counter-clockwise in
+reverse (Figure~\ref{fig:signs}).
 
 The word \emph{instantaneous} matters. The velocity $\bv_C = \bm 0$ is that of
 the point carried by the mower frame that is at $C$ at this instant; the place
@@ -1053,6 +1410,105 @@ wheels of Proposition~\ref{prop:ackermann} below (right).
   \label{fig:icr}
 \end{figure}
 
+The two front wheels are not at the same place, so they do not move in the same
+direction, and one steering angle cannot suit both. A turn with round numbers
+shows what each of them needs.
+
+\begin{example}{The front wheels in a turn of radius \SI{2}{\metre}}{ackcase}
+  \emph{To the left} (Figure~\ref{fig:ackcase} (a)). In the mower frame, $C =
+  (0, 2)$, and the front wheels of the default mower are at $(L, T/2) =
+  (\cnum{mLone}, \cnum{achalf})$ (left) and $(L, -T/2) = (\cnum{mLone},
+  -\cnum{achalf})$ (right). The vector from $C$ to the left wheel is
+  $(\cnum{mLone}, -\cnum{acl})$. By Proposition~\ref{prop:icr}, this wheel must
+  move perpendicular to it, that is along $J(\cnum{mLone}, -\cnum{acl}) =
+  (\cnum{acl}, \cnum{mLone})$: \SI{\cnum{acl}}{\metre} forward for
+  \SI{\cnum{mLone}}{\metre} to the left. For the right wheel, the vector from
+  $C$ is $(\cnum{mLone}, -\cnum{acr})$ and the direction $(\cnum{acr},
+  \cnum{mLone})$. For the virtual wheel at $(L, 0)$, the vector is
+  $(\cnum{mLone}, -2)$ and the direction $(2, \cnum{mLone})$. So
+  \[
+    \tan\delta_\ell = \frac{\cnum{mLone}}{\cnum{acl}} = \cnum{actl}, \qquad
+    \tan\delta_r = \frac{\cnum{mLone}}{\cnum{acr}} = \cnum{actr}, \qquad
+    \tan\delta = \frac{\cnum{mLone}}{2} = \cnum{actv},
+  \]
+  that is $\delta_\ell = \cnum{acdl}°$, $\delta_r = \cnum{acdr}°$ and $\delta =
+  \cnum{acdv}°$. The inner wheel, the left one, is nearer to $C$, and must turn
+  more.
+
+  \emph{And if both wheels were turned by $\cnum{acdv}°$?} The left wheel would
+  point $\cnum{acdl}° - \cnum{acdv}° = \cnum{acdiff}°$ away from the direction
+  in which its centre moves. For each metre travelled, the tyre would be dragged
+  $\sin \cnum{acdiff}° = \SI{\cnum{acslip}}{\metre}$ sideways over the grass.
+
+  \emph{To the right} (Figure~\ref{fig:ackcase} (b)). Now $C = (0, -2)$: the
+  picture is the mirror image. The left wheel is the outer one, at $\delta_\ell
+  = -\cnum{acdr}°$, and the right wheel the inner one, at $\delta_r =
+  -\cnum{acdl}°$; the angles are negative, because the wheels are turned to the
+  right.
+\end{example}
+
+\begin{figure}[H]
+  % side of the turn: 1 (left) or -1 (right); the inner front wheel is at
+  % b = side * T/2
+  \def\acktwo#1{%
+    \def\L{\cnum{mLone}}
+    \coordinate (C) at (0,#1*2);
+    \coordinate (I) at (\L,#1*0.4);
+    \coordinate (E) at (\L,-#1*0.4);
+    \draw[black!30, fill=orange!8, rounded corners=2pt] (-0.45,-0.475)
+      rectangle (1.55,0.475);
+    \draw[black!60] (0,-0.4) -- (0,0.4) (\L,-0.4) -- (\L,0.4)
+      (0,0) -- (\L,0);
+    \foreach \y in {0.4,-0.4}
+      \draw[fill=black!75] (-0.18,\y-0.05) rectangle (0.18,\y+0.05);
+    \begin{scope}[shift={(I)}, rotate=#1*\cnum{acdl}]
+      \draw[fill=black!75] (-0.18,-0.05) rectangle (0.18,0.05);
+    \end{scope}
+    \begin{scope}[shift={(E)}, rotate=#1*\cnum{acdr}]
+      \draw[fill=black!75] (-0.18,-0.05) rectangle (0.18,0.05);
+    \end{scope}
+    \draw[dashed] (C) -- (0,-#1*0.4) (C) -- (I) (C) -- (E);
+    \draw[densely dotted] (I) -- ++(0.95,0) (E) -- ++(0.95,0);
+    \draw[->, very thick, blue!70!black] (I) -- ++(#1*\cnum{acdl}:0.8)
+      coordinate (Iv);
+    \draw[->, very thick, blue!70!black] (E) -- ++(#1*\cnum{acdr}:0.8)
+      coordinate (Ev);
+    \draw (I) ++(0.5,0) arc[start angle=0, end angle=#1*\cnum{acdl},
+      radius=0.5];
+    \draw (E) ++(0.5,0) arc[start angle=0, end angle=#1*\cnum{acdr},
+      radius=0.5];
+    \draw[|<->|] (-0.6,#1*0.4) -- node[left] {$\cnum{acl}$} (-0.6,#1*2);
+    \draw[|<->|] (-1.2,-#1*0.4) -- node[left] {$\cnum{acr}$} (-1.2,#1*2);
+    \fill (C) circle (0.03);
+    \fill (0,0) circle (0.03);
+    \node[anchor=east] at (0,0) {$P$};}
+  \begin{tikzpicture}[scale=1.65, >=Stealth, font=\small]
+    \acktwo{1}
+    \node[above] at (C) {$C$};
+    \node[right] at (Iv) {$\delta_\ell = \cnum{acdl}°$};
+    \node[right] at (Ev) {$\delta_r = \cnum{acdr}°$};
+    \draw[|<->|] (0,-0.65) -- node[below] {$\cnum{mLone}$} (\L,-0.65);
+    \node at (0.6,-1.15) {(a) turning left};
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[scale=1.65, >=Stealth, font=\small]
+    \acktwo{-1}
+    \node[below] at (C) {$C$};
+    \node[right] at (Iv) {$\delta_r = -\cnum{acdl}°$};
+    \node[right] at (Ev) {$\delta_\ell = -\cnum{acdr}°$};
+    \draw[|<->|] (0,0.65) -- node[above] {$\cnum{mLone}$} (\L,0.65);
+    \node at (0.6,-2.5) {(b) turning right};
+  \end{tikzpicture}
+  \caption{The two front wheels in a turn of radius \SI{2}{\metre}, the mower
+    heading to the right (Example~\ref{ex:ackcase}; lengths in metres). Each
+    front wheel points along its blue arrow, perpendicular to its dashed line to
+    $C$. The wheel nearer to $C$ is turned by $\cnum{acdl}°$, the other one by
+    $\cnum{acdr}°$; angles to the left are positive, to the right negative.}
+  \label{fig:ackcase}
+\end{figure}
+
+The general case is the same computation, with $R$, $L$ and $T$ in the place of
+the numbers.
+
 \begin{proposition}{Ackermann steering}{ackermann}
   Let $\kappa \neq 0$ and $R = 1/|\kappa| > T/2$. The two front wheels, with
   their centres at the lateral positions $\pm T/2$ on the front axle, roll
@@ -1080,8 +1536,10 @@ wheels of Proposition~\ref{prop:ackermann} below (right).
   b) - C = (L, b - 1/\kappa)$, that is along $J(L, b - 1/\kappa) = (1/\kappa -
   b, L)$ (Figure~\ref{fig:icr}, right, for a left turn). The number $1/\kappa -
   b$ is not $0$, because $|1/\kappa| = R > T/2 =
-  |b|$. The wheel rolls without slipping if and only if it points along this
-  line, so if and only if its angle with the $\ax{a}$ axis (the forward
+  |b|$. (In a right turn it is negative, and the vector $(1/\kappa - b, L)$
+  points backwards; only the line that carries it matters, since a wheel rolls
+  both ways.) The wheel rolls without slipping if and only if it points along
+  this line, so if and only if its angle with the $\ax{a}$ axis (the forward
   direction of the mower) has the tangent $L/(1/\kappa - b)$. Hence
   \[
     \tan\delta_\ell = \frac{L}{1/\kappa - T/2}, \qquad
@@ -1148,9 +1606,13 @@ that remains.
   to the right: $C$ runs off to the left, and comes back from the right. In
   the signed distance $1/\kappa$ along $\bn$ this is a jump from
   $+\infty$ to $-\infty$; in the curvature $\kappa = \tan\delta/L$ nothing
-  happens at all, $\kappa$ goes smoothly through $0$. So the right picture
-  is the line closed by one point at infinity, reached when $\kappa = 0$:
-  the real projective line $\mathbb{R} \cup \{\infty\}$, a circle.
+  happens at all, $\kappa$ goes smoothly through $0$. For example, from $\delta
+  = 1°$ to $\delta = -1°$, $C$ passes from \SI{\cnum{infR}}{\metre} on the left
+  to
+  \SI{\cnum{infR}}{\metre} on the right, while $\kappa$ goes from
+  \SI{\cnum{infk}}{\per\metre} to \SI{-\cnum{infk}}{\per\metre}. So the right
+  picture is the line closed by one point at infinity, reached when $\kappa =
+  0$: the real projective line $\mathbb{R} \cup \{\infty\}$, a circle.
 
   \begin{center}
   \begin{tikzpicture}[scale=0.62, >=Stealth, font=\small]
@@ -1209,7 +1671,7 @@ that remains.
       and so do the positions of $C$.
     \item The point at infinity has a meaning: a rotation about a point
       infinitely far away is a translation. With $\omega = \kappa v$ and the
-      rigid-body velocity of Theorem~\ref{thm:bicycle},
+      velocity formula of Proposition~\ref{prop:pointvel},
       $\bv_Q = v\,\bu + \kappa v\,J(Q - P)$, which tends to $v\,\bu$ for
       every point $Q$ as $\kappa \to 0$, $v$ being fixed, from either side:
       driving straight
@@ -1250,10 +1712,10 @@ steering.
   \label{fig:linkage}
 \end{figure}
 
-In the Ackermann angles of this example, and in
-Proposition~\ref{prop:cotmean} below, the track $T$ is replaced by the distance
-$T_K$ between the kingpins. The reason is that a wheel turns about its kingpin,
-which
+In the Ackermann angles of this example, the track $T$ is replaced by the
+distance $T_K$ between the kingpins; the same will be done below, where
+Proposition~\ref{prop:cotmean} is applied to this linkage. The reason is that a
+wheel turns about its kingpin, which
 lies on the axis of the wheel (Figure~\ref{fig:linkage}): the line
 perpendicular to the wheel through its centre is also the one through its
 kingpin. This line must pass through $C$, so the formulas hold with the
@@ -1265,7 +1727,18 @@ turns a plate between the wheels, with one rod from the plate to each arm;
 the same idea, two arms angled inwards, can still make the inner wheel turn
 more.
 
-\begin{proposition}{Bicycle angle from the two wheel angles}{cotmean}
+The planner and the controller use the single angle $\delta$ of the virtual
+wheel, but the machine has two wheel angles, and neither is $\delta$. How is
+$\delta$ found from them? In the turn of Example~\ref{ex:ackcase},
+$\tan\delta_\ell = \cnum{mLone}/\cnum{acl}$ and $\tan\delta_r =
+\cnum{mLone}/\cnum{acr}$ have the same numerator; their inverses, the
+cotangents, are the simple numbers: $\cot\delta_\ell = \cnum{acl}/\cnum{mLone}
+= \cnum{accl}$ and $\cot\delta_r =
+\cnum{acr}/\cnum{mLone} = \cnum{accr}$. Their mean is $\cnum{accm} =
+2/\cnum{mLone} = \cot\delta$. This is true in every turn.
+
+\begin{proposition}[unbreakable]{Bicycle angle from the two wheel
+    angles}{cotmean}
   Under Ackermann steering, in a left or a right turn ($\kappa \neq 0$, $R >
   T/2$, angles positive to the left as in Proposition~\ref{prop:ackermann}),
   \[

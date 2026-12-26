@@ -696,6 +696,18 @@ def swaths(M, put):
     put("shortjumpalone", path_time(alone.segments(R), *speeds))
     put("shortjumpstop", path_time(alone.segments(R), *speeds, False, False))
     put("shortjumpahead", turn_ahead(M, 2 * s + last))
+    # the length of the shortest forward path: at the limit (two arcs), over that jump
+    # and into the next pass; below the limit it is always the loop R+L+R+
+
+    def forward(jump):
+        return candidates(Pose(0, 0, 0), Pose(2 * d, jump, math.pi), R, reverse=False)[0]
+    limit = 2 * math.sqrt(R * R - d * d)
+    assert all(forward(x / 100).letters == "RLR" for x in range(1, math.ceil(100 * limit)))
+    alpha = math.pi / 2 - math.atan2(limit, 2 * d)
+    assert abs(forward(limit + 1e-9).length - (math.pi + 2 * alpha)) < 1e-3
+    put("looplimlen", (math.pi + 2 * alpha) * R)
+    put("shortjumplen", forward(2 * s + last).length * R)
+    put("onefwdlen", forward(s).length * R)
     loop = [x / 100 for x in range(1, int(200 * R))
             if turn_time(M, x / 100) < rs_time(x / 100) - 1e-9]
     assert loop == [x / 100 for x in range(round(100 * loop[0]), round(100 * loop[-1]) + 1)]

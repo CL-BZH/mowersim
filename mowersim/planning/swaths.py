@@ -11,8 +11,9 @@ Two orders (course, chapter 7):
 
 * ``adjacent``: passes 0, 1, 2, ... joined by three-point turns, since the
   next pass is closer than twice the turning radius;
-* ``skip``: the order of least total turn time; it jumps over a few passes so
-  that every turn is a forward U-turn, but needs a wider headland.
+* ``skip``: the order with the least total turn time found by a local search, for
+  passes ``s`` apart; it jumps over a few passes so that most turns are forward
+  U-turns, but needs a wider headland.
 """
 from __future__ import annotations
 
@@ -158,9 +159,10 @@ def improve_order(order: list[int], cost: dict[int, float]) -> list[int]:
 
 def pass_order(n: int, pattern: str, mower: Mower | None = None,
                spacing: float = 0.92, smooth: bool = False) -> list[int]:
-    """``adjacent``: 0, 1, 2, ...; ``skip``: the order of least total turn time,
-    each turn timed by turn_time for its jump (local search from the adjacent
-    order and from interleaved blocks)."""
+    """``adjacent``: 0, 1, 2, ...; ``skip``: the order with the least total turn time
+    found by a local search (from the adjacent order and from interleaved blocks),
+    each turn timed by turn_time for its jump. Every jump of j passes counts as
+    j * spacing, although the gap before the last pass is usually smaller."""
     if pattern == "adjacent" or n <= 2:
         return list(range(n))
     cost = {j: turn_time(mower, j * spacing, smooth=smooth) for j in range(1, n)}

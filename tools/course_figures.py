@@ -550,8 +550,8 @@ def fig_shift():
     for ax, jump, title in ((axes[0], 1, "next pass: three-point turn"),
                             (axes[1], 4, "four passes over: forward turn")):
         a, b = Pose(-d, 0.0, 0.0), Pose(d, jump * s, math.pi)
-        segs = fastest(a, b, M)
-        t = path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
+        segs = fastest(a, b, M, before=False, after=False)
+        t = path_time(segs, M.v_mow, M.v_turn, M.v_reverse, M.t_shift, False, False)
         for q in (0.0, jump * s):
             ax.plot([-4.5, 0], [q, q], color="#1565c0", lw=1.0, ls=":")
             ax.add_patch(plt.Rectangle((-4.5, q - M.cutting_width / 2), 4.5, M.cutting_width,

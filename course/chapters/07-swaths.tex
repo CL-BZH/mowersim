@@ -488,14 +488,25 @@ For the default mower, the limit is $2\sqrt{\Rmin^2 - d^2} =
 Theorem~\ref{thm:dubins} is shorter. Two passes over, the shortest forward path
 is again a bulb turn.
 
-Below this limit every forward turn has a long loop. The loop can still be
-the fastest turn, because the mower drives it without a stop. For the default
-mower we computed the fastest candidate (Section~\ref{sec:nextpass}) for each
-$\Delta$ from \SI{0.01}{\metre} to $2\Rmin$ by steps of \SI{1}{\centi\metre}: it
-is a loop from $\Delta = \SI{\cnum{loopfrom}}{\metre}$ to
-$\Delta = \SI{\cnum{loopto}}{\metre}$, just below the limit. For $\Delta =
+Below this limit, the shortest forward path of the default mower is a loop
+$\pw{R}^+\pw{L}^+\pw{R}^+$: we computed it for each $\Delta$ from
+\SI{0.01}{\metre} up to the limit by steps of \SI{1}{\centi\metre}. Just below
+the limit, the loop is hardly longer than the turn that it replaces. At the
+limit itself, the straight line of $\pw{R}^+\pw{S}^+\pw{L}^+$ has the length
+$\ell_S = 0$; only the two arcs are left, \SI{\cnum{looplimlen}}{\metre} in all,
+and they are also the word $\pw{R}^+\pw{L}^+\pw{R}^+$ with a last arc of length
+$0$. The nearer the pass, the longer the loop: \SI{\cnum{shortjumplen}}{\metre}
+for $\Delta = \SI{\cnum{shortjump}}{\metre}$, \SI{\cnum{onefwdlen}}{\metre} for
+$\Delta = \lambda$.
+
+So, just below the limit, the loop can still be the fastest turn, because the
+mower drives it without a stop. With the same steps of \SI{1}{\centi\metre},
+from \SI{0.01}{\metre} to $2\Rmin$, the fastest candidate
+(Section~\ref{sec:nextpass}) is a loop from $\Delta =
+\SI{\cnum{loopfrom}}{\metre}$ to $\SI{\cnum{loopto}}{\metre}$, that is, up to
+the limit. For $\Delta =
 \SI{\cnum{shortjump}}{\metre}$, for instance, the loop
-$\pw{R}^+\pw{L}^+\pw{R}^+$ takes \SI{\cnum{shortjumptime}}{\second} and the
+takes \SI{\cnum{shortjumptime}}{\second} and the
 fastest Reeds--Shepp word, a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$,
 \SI{\cnum{shortjumprs}}{\second}. (All these times are times as connections
 between two passes driven forward, Definition~\ref{def:conntime}. Counted
@@ -962,8 +973,10 @@ and the L-shape: the passes run along the long side, in both cases at $\theta =
 \label{sec:noturn}
 
 On a straight stretch of the boundary perpendicular to the passes, the headland
-leaves the room $a_{\mathrm{turn}}$. On an oblique stretch of the boundary, the
-swaths do not stop on the same line: the next pass starts nearer to the
+leaves the room $a_{\mathrm{turn}}$ of the turns for which its passes were
+counted. A turn that reaches further, such as the loop over a shorter jump
+(Section~\ref{sec:plan}), may not fit. On an oblique stretch of the boundary,
+the swaths do not stop on the same line: the next pass starts nearer to the
 boundary, or farther from it, than in Section~\ref{sec:shift}. Near the corners
 of the interior the boundary may be closer than expected. For each turn, the
 planner tries the Reeds--Shepp and the Dubins words from the end of the pass to
@@ -1014,6 +1027,7 @@ either direction; of these four starts the planner keeps the one with the
 fastest connection.
 
 \section{A complete plan}
+\label{sec:plan}
 
 Headland and passes together make a complete plan. Figure~\ref{fig:patterns}
 shows it on the rectangle with both orders and on the L-shape with the
@@ -1055,10 +1069,14 @@ instead of \SI{\cnum{jumpthree}}{\metre}, below the limit of
 \SI{\cnum{rslfrom}}{\metre} given by Proposition~\ref{prop:forwardright}. The
 fastest turn over this jump is a loop of \SI{\cnum{shortjumptime}}{\second},
 but it does not fit: it reaches \SI{\cnum{shortjumpahead}}{\metre} beyond the
-rear axle at the end of the pass, and the three rings leave
-$\cnum{condthree} - \cnum{mgm} + \cnum{dr} =
-\SI{\cnum{roomthree}}{\metre}$, enough for the forward turns over three and
-four passes, for which the rings were counted. The planner takes the fastest
+rear axle at the end of the pass. After three rings the interior begins
+\SI{\cnum{condthree}}{\metre} from the boundary, and the rear axle stops $d + r
+= \SI{\cnum{dr}}{\metre}$ inside it (Section~\ref{sec:swaths}); so, with the
+margin $m = \SI{\cnum{mgm}}{\metre}$, the turn has only
+$\cnum{condthree} + \cnum{dr} - \cnum{mgm} =
+\SI{\cnum{roomthree}}{\metre}$. This is enough for the forward turns over three
+and four passes, which reach \SI{\cnum{afwdtwo}}{\metre} and for which the
+rings were counted. The planner takes the fastest
 word that fits, a three-point turn with a reverse leg, of
 \SI{\cnum{shortjumpplan}}{\second} instead of
 $T(3) = \SI{\cnum{Tthree}}{\second}$. (With both passes shortened by
@@ -1093,9 +1111,9 @@ order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
     except the one from the \cnum{shortjumprank} pass driven, a jump too short
     for a forward turn without a loop, which has a reverse leg. Bottom: the
     L-shape with the lateral order; between the 6th and the 7th pass the
-    mower crosses from one arm to the other, mowing what it has already
-    mowed. Right: the grass cut (green once, orange twice or more, red
-    missed).}
+    mower crosses from one arm to the other, almost everywhere over grass
+    that it has already mowed. Right: the grass cut (green once, orange twice
+    or more, red missed).}
   \label{fig:patterns}
   \end{minipage}
 \end{figure}

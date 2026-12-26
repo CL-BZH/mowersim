@@ -6,7 +6,17 @@ does it cut, how much twice, does the mower stay on the lawn, how long does it
 take, and at most how far is it from the best possible? All planners of the
 later chapters are judged by these measures, computed by the same function.
 
+Three proofs are long: those of Proposition~\ref{prop:step} (how finely the
+path must be sampled), of Theorem~\ref{thm:lowerbound} (the least length of a
+complete path) and of Proposition~\ref{prop:wmax} (decks that are not
+symmetric). They can be skipped at a first reading: the later chapters use only
+the statements.
+
 \section{Trajectories}
+
+What must be written down for a robot to know what to do? Where it starts, and
+then a list of orders, each with four parts: how tightly to turn, how far to
+drive, forward or in reverse, blades on or off.
 
 \begin{definition}{Trajectory}{trajectory}
   A \emph{trajectory} is a start pose $q_0$ and a sequence of segments
@@ -57,6 +67,33 @@ and so is the pose at any distance along a segment. The words of
 Chapter~\ref{ch:paths} are trajectories of this form, and so are straight
 passes.
 
+\begin{example}{Following the orders by hand}{followhand}
+  The trajectory of Figure~\ref{fig:trajectory} starts at $q_0 = (0, 0, 0)$. The
+  exact lengths of its two arcs are $\ell_2 = 1.5 \times \frac\pi2 =
+  \SI{\cnum{mhltwo}}{\metre}$ and $\ell_3 = 1.5 \times \frac\pi3 =
+  \SI{\cnum{mhlthree}}{\metre}$. It is drivable: the largest $|\kappa_i|$ is
+  $1/1.5 = \SI{0.667}{\per\metre}$, less than $\kmax =
+  \SI{\cnum{flkthree}}{\per\metre}$ (Example~\ref{ex:fulllock}).
+  \begin{enumerate}
+    \item Straight ahead for \SI{5}{\metre}: the pose is $(5, 0, 0)$.
+    \item The heading changes by $\kappa_2 \ell_2 = \frac\pi2$, that is $90°$ to
+      the left: the pose is $(5 + 1.5,\ 0 + 1.5,\ 90°) = (6.5, 1.5, 90°)$.
+    \item The signed length is $\sigma_3 \ell_3 = -\ell_3$, so the heading
+      changes by $\kappa_3 \times (-\ell_3) = \frac{-1}{1.5} \times (-1.5 \times
+      \frac\pi3) = +\frac\pi3$, from $90°$ to $150°$: the wheels are turned to
+      the right, and yet, in reverse, the heading turns to the left. By
+      Proposition~\ref{prop:arc}, with $1/\kappa_3 = -1.5$,
+      \begin{align*}
+        x &= 6.5 - 1.5\,(\sin 150° - \sin 90°) = 6.5 - 1.5 \times (0.5 - 1) =
+          7.25 , \\
+        y &= 1.5 + 1.5\,(\cos 150° - \cos 90°) = 1.5 + 1.5 \times (-0.866 - 0) =
+          0.201 .
+      \end{align*}
+  \end{enumerate}
+  The mower stops at $(7.25, 0.201, 150°)$. It has cut grass along the first two
+  segments only.
+\end{example}
+
 One simplification must be kept in mind: at the junction of two segments the
 curvature jumps, which would require the steering wheel to turn
 instantaneously. A real mower turns its wheels at a finite rate, so a
@@ -77,6 +114,11 @@ blades off unless asked otherwise.
 \section{What has been cut}
 \label{sec:cut}
 
+How much of the lawn does a trajectory cut? The blades turn very fast compared
+with the motion of the mower, so at each moment they cut everything under
+their two circles. We say first what this means for one point of the lawn, then
+count cells, as we did for the area of the lawn (Definition~\ref{def:raster}).
+
 \begin{definition}{Cut area}{cut}
   The \emph{blade discs} are the discs of radius $r$ around the blade
   centres (two for the default mower), bounded by the blade circles. A point of
@@ -95,14 +137,84 @@ blades off unless asked otherwise.
   percentage.
 \end{definition}
 
+\begin{example}{Two passes on eighteen cells}{toycut}
+  To count by hand, take cells of side $h = \SI{1}{\metre}$, a lawn of
+  \SI{6}{\metre} by \SI{3}{\metre}, that is $18$ lawn cells, and one single
+  blade of radius $r = \SI{0.8}{\metre}$ (Figure~\ref{fig:toycut}). The blade is
+  engaged when its centre is at $(1, 1)$, driven to $(4, 1)$ and stopped; then
+  engaged again at $(4, 2)$, driven back to $(2, 2)$ and stopped.
+
+  \emph{First pass.} The cell centres nearest to the line $y = 1$ are at the
+  heights $0.5$ and $1.5$, both $0.5$ from this line. At this height, the
+  blade disc reaches $\sqrt{0.8^2 - 0.5^2} = 0.62$ ahead of the blade centre and
+  behind it. So the centres cut have $1 - 0.62 \le x \le 4 + 0.62$, that is $x =
+  0.5, 1.5, 2.5, 3.5, 4.5$: five cells in each of two rows, $10$ cells.
+
+  \emph{Second pass.} Now the heights are $1.5$ and $2.5$, and $2 - 0.62 \le x
+  \le 4.62$, that is $x = 1.5, 2.5, 3.5, 4.5$: $8$ cells. The four of them at
+  the height $1.5$ were cut by the first pass.
+
+  \emph{The measures.} In all, $10 + 8 - 4 = 14$ cells are cut, so
+  $A_{\mathrm{cut}} = \SI{14}{\metre\squared}$: the four cells cut twice count
+  once. The area cut twice is \SI{4}{\metre\squared}, the area missed $18 - 14 =
+  \SI{4}{\metre\squared}$, and the coverage $14/18 = 78\,\%$. The exact area of
+  the grass cut is \SI{10.2}{\metre\squared}: cells almost as large as the
+  blade disc are far too coarse (\emph{Accuracy}, below).
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}
+  \begin{tikzpicture}[scale=1.08, >=Stealth, font=\small]
+    % cells cut once (green) and twice (orange)
+    \foreach \i in {0,...,4} \fill[green!30] (\i,0) rectangle (\i+1,1);
+    \fill[green!30] (0,1) rectangle (1,2);
+    \foreach \i in {1,...,4} {
+      \fill[orange!45] (\i,1) rectangle (\i+1,2);
+      \fill[green!30] (\i,2) rectangle (\i+1,3);}
+    \draw[black!30] (0,0) grid (6,3);
+    \draw[thick] (0,0) rectangle (6,3);
+    \foreach \i in {0,...,5} \foreach \j in {0,1,2}
+      \fill[black!60] (\i+0.5,\j+0.5) circle (0.04);
+    % the grass cut exactly
+    \draw[blue!70!black, thick] (1,0.2) -- (4,0.2)
+      arc[start angle=-90, end angle=90, radius=0.8] -- (1,1.8)
+      arc[start angle=90, end angle=270, radius=0.8] -- cycle;
+    \draw[red!70!black, thick, densely dashed] (2,1.2) -- (4,1.2)
+      arc[start angle=-90, end angle=90, radius=0.8] -- (2,2.8)
+      arc[start angle=90, end angle=270, radius=0.8] -- cycle;
+    \draw[->, blue!70!black, thick] (1,1) -- (4,1);
+    \draw[->, red!70!black, thick, densely dashed] (4,2) -- (2,2);
+    \foreach \x in {0,...,6} \node[below] at (\x,0) {$\x$};
+    \foreach \y in {1,2,3} \node[left] at (0,\y) {$\y$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\textwidth}
+  \caption{Example~\ref{ex:toycut}: the path of the blade centre (arrows) and
+    the outline of the grass under the blade, first pass blue, second red and
+    dashed. Cells whose centre (dot) is cut once: green; twice: orange; never:
+    white.}
+  \label{fig:toycut}
+  \end{minipage}
+\end{figure}
+
 The simulator cannot follow the blades continuously. It computes the pose
 at a sequence of points along the trajectory, the \emph{samples}, spaced
 $\Delta s$ apart, and at each sample marks every cell whose centre lies
 inside a blade disc ($h = \SI{\cnum{hcm}}{\centi\metre}$ by default). The
 spacing must be small enough for the blades not to jump over cells
-between two samples.
+between two samples. With a sample every \SI{0.4}{\metre}, for example, the
+blade discs at two successive samples, of radius \SI{\cnum{mr}}{\metre}, cross
+at $\sqrt{\cnum{mr}^2 - 0.2^2} = \SI{\cnum{mhcoarse}}{\metre}$ from the line of
+the blade centre: halfway between the samples, the grass farther than that from
+the line would never be marked.
 
-\begin{proposition}{Sampling step}{step}
+Let us ask that the blades move by at most half a cell between two samples.
+Straight ahead, every point of the mower moves as far as $P$, so a spacing of
+$h/2$ is enough. In a turn, the tip of the outer blade goes round a larger
+circle than $P$, and moves farther. The spacing must therefore be less than
+$h/2$, by a factor that the next proposition finds.
+
+\begin{proposition}[unbreakable]{Sampling step}{step}
   Let the trajectory be drivable: its arcs have radii $R \ge \Rmin$, the
   minimum turning radius of the mower (Example~\ref{ex:fulllock}), and its
   straight segments are the limit $R = \infty$. Let $\rho_{\mathrm{tip}}$
@@ -191,77 +303,6 @@ wide, a quarter of a cell, along the edge of the marked region.
   reached, so a sharper bound would allow a slightly longer step.)
 \end{inwords}
 
-\paragraph{Where the blades start and stop.} The simulator samples each
-segment of the trajectory separately: every $\Delta s$ or less, and always
-at the start of the segment, so the pose where two segments meet is a
-sample. When the blades are engaged on one of the two segments and not on
-the other (the flags $e_i$ of Definition~\ref{def:trajectory}), this pose
-is where the blades start or stop. The simulator marks the cells under the
-blades at this pose in both cases. If it did not, at the end of a mowing
-run the last sample marked could be up to $\Delta s$ before the pose where
-the blades stop, and the grass in between would be missed. With this pose
-marked, the bound of Proposition~\ref{prop:step} holds up to the very end
-of every mowing run, as it does from its start.
-
-Marking this pose does not mark grass that is not cut. Up to the moment
-the blades stop, they turn over their whole discs, so the discs at that
-pose are cut, like those at any other pose where the blades are engaged
-(Definition~\ref{def:cut}). What the mark adds is only the grass between
-the last sample before the stop and the stop itself
-(Figure~\ref{fig:stoppose}).
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=0.85, font=\small, >=Stealth]
-    % (a) the stop pose is not marked: the strip swept after the last
-    % sample is missed
-    \begin{scope}
-        \fill[red!55] (1.2,1) -- (2.0,1) arc (90:-90:1) -- (1.2,-1)
-          -- cycle;
-        \foreach \x in {0,1.2} \fill[green!35] (\x,0) circle (1);
-        \foreach \x in {0,1.2}
-          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
-        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
-        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
-        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
-        \foreach \x in {0,1.2}
-          \fill[blue!70!black] (\x,0) circle (0.045);
-        \fill[red!70!black] (2.0,0) circle (0.06);
-        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
-        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
-          {stop};
-        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
-        \node[font=\normalsize] at (1.0,-1.45) {(a)};
-    \end{scope}
-    % (b) the stop pose is marked
-    \begin{scope}[xshift=6.6cm]
-        \foreach \x in {0,1.2,2.0} \fill[green!35] (\x,0) circle (1);
-        \foreach \x in {0,1.2}
-          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
-        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
-        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
-        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
-        \foreach \x in {0,1.2}
-          \fill[blue!70!black] (\x,0) circle (0.045);
-        \fill[red!70!black] (2.0,0) circle (0.06);
-        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
-        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
-          {stop};
-        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
-        \node[font=\normalsize] at (1.0,-1.45) {(b)};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{The end of a mowing run, for one blade driven to the right
-    (steps exaggerated). Blue line: the path of the blade centre with the
-    blades engaged, sampled at the blue dots; dotted: after the stop, blades
-    off. (a) If the pose where the blades stop (red dot) were not marked,
-    the last marked disc would be that of the last sample, and the grass
-    swept between it and the stop (red) would be missed. (b) The simulator
-    marks the disc at the stop too: it is cut, since the blade turns over
-    it until that moment. The same holds at the start of a run.}
-  \label{fig:stoppose}
-\end{figure}
-
 \begin{figure}[H]
   \begin{minipage}[c]{0.45\textwidth}
   \centering
@@ -305,7 +346,8 @@ the last sample before the stop and the stop itself
 \begin{proof}
   The first three steps prove~(i): a point of the blade discs moves a little
   faster than $P$, by a factor that we bound. The last three prove~(ii), with
-  the same factor over half a sampling step.
+  the same factor over half a sampling step. Figure~\ref{fig:samplestep} shows
+  the first part, Figure~\ref{fig:nearestsample} the second.
 
   \emph{Step 1: speed of a blade point.} Let $Q$ be a point of a blade disc, and
   let the mower drive on an arc of radius $R$ about $C$, with $P$ at the
@@ -458,50 +500,101 @@ the last sample before the stop and the stop itself
   about \cnum{stper} samples per metre.
 \end{example}
 
+\paragraph{Where the blades start and stop.} The simulator samples each
+segment of the trajectory separately: every $\Delta s$ or less, and always
+at the start of the segment, so the pose where two segments meet is a
+sample. When the blades are engaged on one of the two segments and not on
+the other (the flags $e_i$ of Definition~\ref{def:trajectory}), this pose
+is where the blades start or stop. The simulator marks the cells under the
+blades at this pose in both cases. If it did not, at the end of a mowing
+run the last sample marked could be up to $\Delta s$ before the pose where
+the blades stop, and the grass in between would be missed
+(Figure~\ref{fig:stoppose}, a). With this pose
+marked, the bound of Proposition~\ref{prop:step} holds up to the very end
+of every mowing run, as it does from its start.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85, font=\small, >=Stealth]
+    % (a) the stop pose is not marked: the strip swept after the last
+    % sample is missed
+    \begin{scope}
+        \fill[red!55] (1.2,1) -- (2.0,1) arc (90:-90:1) -- (1.2,-1)
+          -- cycle;
+        \foreach \x in {0,1.2} \fill[green!35] (\x,0) circle (1);
+        \foreach \x in {0,1.2}
+          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
+        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
+        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
+        \foreach \x in {0,1.2}
+          \fill[blue!70!black] (\x,0) circle (0.045);
+        \fill[red!70!black] (2.0,0) circle (0.06);
+        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
+        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
+          {stop};
+        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
+        \node[font=\normalsize] at (1.0,-1.45) {(a)};
+    \end{scope}
+    % (b) the stop pose is marked
+    \begin{scope}[xshift=6.6cm]
+        \foreach \x in {0,1.2,2.0} \fill[green!35] (\x,0) circle (1);
+        \foreach \x in {0,1.2}
+          \draw[blue!70!black, densely dashed] (\x,0) circle (1);
+        \draw[blue!70!black, densely dashed, thick] (2.0,0) circle (1);
+        \draw[blue!70!black, thick] (-1.0,0) -- (2.0,0);
+        \draw[black!50, densely dotted, thick] (2.0,0) -- (3.4,0);
+        \foreach \x in {0,1.2}
+          \fill[blue!70!black] (\x,0) circle (0.045);
+        \fill[red!70!black] (2.0,0) circle (0.06);
+        \draw[red!70!black] (2.05,-0.05) -- (2.95,-0.75);
+        \node[red!70!black, anchor=north west, inner sep=1pt] at (2.95,-0.75)
+          {stop};
+        \node[black!60, anchor=west, font=\footnotesize] at (3.4,0) {off};
+        \node[font=\normalsize] at (1.0,-1.45) {(b)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The end of a mowing run, for one blade driven to the right
+    (steps exaggerated). Blue line: the path of the blade centre with the
+    blades engaged, sampled at the blue dots; dotted: after the stop, blades
+    off. (a) If the pose where the blades stop (red dot) were not marked,
+    the last marked disc would be that of the last sample, and the grass
+    swept between it and the stop (red) would be missed. (b) The simulator
+    marks the disc at the stop too: it is cut, since the blade turns over
+    it until that moment. The same holds at the start of a run.}
+  \label{fig:stoppose}
+\end{figure}
+
+Marking this pose does not mark grass that is not cut. Up to the moment
+the blades stop, they turn over their whole discs, so the discs at that
+pose are cut, like those at any other pose where the blades are engaged
+(Definition~\ref{def:cut}). What the mark adds is only the grass between
+the last sample before the stop and the stop itself
+(Figure~\ref{fig:stoppose}, b).
+
 \paragraph{Counting passes.}
 Definition~\ref{def:cut} says that a point is cut twice if it is cut, then
-left, then cut again; the simulator needs a rule to decide when a cell has
-been ``left''. Call \emph{distance along the trajectory} the total length
-driven since its start, forward and reverse alike (unlike the signed
-distance $s$, it never decreases). For each cell, the simulator lists, in
-increasing order, the
-distances at which the cell was under an engaged blade at a sample. While
-a blade stays over the cell, two successive distances of the list are one
-sampling step apart, at most $\Delta s$. Once the blades have left the
-cell, the next distance comes only when a blade is over the cell again. The
-code starts a new pass when two successive distances are more than
+left, then cut again. The simulator only sees the samples, so it needs a rule to
+decide when a cell has been ``left''. Call \emph{distance along the trajectory}
+the total length driven since its start, forward and reverse alike (unlike the
+signed distance $s$, it never decreases). For each cell, the simulator lists, in
+increasing order, the distances at which the cell was under an engaged blade at
+a sample.
+
+What does such a list look like? A cell whose centre is on the line of a blade
+centre, along a straight pass, is under the blade while the mower drives $2r =
+\SI{\cnum{gdisc}}{\metre}$: that gives about $\cnum{gdisc}/\cnum{stds} \approx
+\cnum{mhunder}$ distances, one sampling step apart. If the next pass cuts the
+cell again \SI{20}{\metre} later, the list jumps by about \SI{20}{\metre}: two
+passes (Figure~\ref{fig:passes}). The code starts a new pass when two successive
+distances are more than
 \[
   g = 2r + g_0
 \]
-apart. Any threshold from $\Delta s$ up would keep the samples of one pass
-together; the code takes a longer one, the length $2r$ of a blade disc in the
-direction of travel plus a margin $g_0 \ge 0$, so that grass that a blade
-leaves and that a blade cuts again almost at once is not counted twice. This
-happens to a few points in a turn: to some that cross the notch between the
-two discs (Proposition~\ref{prop:discgaps}), and, just after the curvature
-changes, to some along an edge of the band that has been cut. The value of
-$g_0$ is a choice, not a consequence of the geometry.
-
-The rule never counts a pass too many. Suppose that two successive distances
-of the list are more than $g$ apart, and $g > \Delta s$ (the blades are much
-larger than a cell). The samples are at most $\Delta s$ apart, so there is a
-sample between these two distances, and at that sample no engaged blade was
-over the cell, since its distance is not in the list. Hence the cell was left
-between the two distances, and the second pass is a genuine one. The rule can
-count too few passes: two genuine passes over a cell that are at most $g$
-apart in distance driven are counted as one. The \emph{area cut
-twice} is the area of the cells cut in two
-passes or more (Figure~\ref{fig:passes}). For the default mower,
-$r = \SI{\cnum{mr}}{\metre}$ and $g_0 = \SI{\cnum{gzero}}{\metre}$, so
-$g = \cnum{gdisc} + \cnum{gzero} = \SI{\cnum{ggap}}{\metre}$.
-
-Such a merge happens at a change of direction. When the mower reverses straight
-back, the blades engaged, over a strip it has just cut, a cell at a distance
-$x_{\mathrm{b}}$ behind the rear edge of the blade circles at the moment the
-mower stops (measured along the direction of travel) is cut again after
-$2x_{\mathrm{b}}$ of driving. If $2x_{\mathrm{b}} \le g$, the gap is too short
-and the two passes count as one: for the default mower, over the $g/2 =
-\SI{\cnum{ghalf}}{\metre}$ behind the blade circles at the turning point.
+apart. For the default mower, $r = \SI{\cnum{mr}}{\metre}$ and $g_0 =
+\SI{\cnum{gzero}}{\metre}$, so $g = \cnum{gdisc} + \cnum{gzero} =
+\SI{\cnum{ggap}}{\metre}$. The \emph{area cut twice} is the area of the cells
+cut in two passes or more.
 
 \begin{figure}[H]
   \centering
@@ -530,6 +623,86 @@ and the two passes count as one: for the default mower, over the $g/2 =
   \label{fig:passes}
 \end{figure}
 
+Why this value of $g$? Any threshold from $\Delta s$ up would keep the samples
+of one pass together. The code takes a longer one, the length $2r$ of a blade
+disc in the direction of travel plus a margin $g_0 \ge 0$, so that grass that a
+blade leaves and that a blade cuts again almost at once is not counted twice.
+This happens to a few points in a turn: to some that cross the notch between the
+two discs (Proposition~\ref{prop:discgaps}), and, just after the curvature
+changes, to some along an edge of the band that has been cut. The value of
+$g_0$ is a choice, not a consequence of the geometry. Can the rule be wrong?
+Only
+in one direction.
+
+\begin{proposition}[unbreakable]{The rule never counts a pass too
+    many}{passrule}
+  Let $g \ge \Delta s$. If the code starts a new pass over a cell that was
+  already cut, then the cell was left since the last sample at which it was
+  marked. The number of passes counted over a cell is therefore at most the
+  number of times it was really cut.
+\end{proposition}
+
+\begin{proof}
+  Let $s_1 < s_2$ be the two successive distances of the list, with $s_2 - s_1 >
+  g \ge \Delta s$. The samples are at most $\Delta s$ apart, so the first
+  sample at a distance greater than $s_1$ is at most at $s_1 + \Delta s < s_2$:
+  it is between the two. Its distance is not in the list, since $s_1$ and $s_2$
+  are successive; so, at that sample, no engaged blade was over the cell: the
+  cell had been left. Each new pass counted is thus a new pass of the blades.
+\end{proof}
+
+For the default mower, $g = \SI{\cnum{ggap}}{\metre}$ is much larger than
+$\Delta s = \SI{\cnum{stds}}{\metre}$. The rule can count too few passes,
+though: two passes over a cell with at most $g$ driven between them are counted
+as one. This happens at a change of direction (Figure~\ref{fig:merge}). Let the
+mower drive straight, stop, and reverse straight back with the blades engaged,
+and let a cell be at the distance $x_{\mathrm{b}}$ behind the blade disc that
+cut it, at the moment the mower stops. The disc left the cell $x_{\mathrm{b}}$
+before the stop and is back over it $x_{\mathrm{b}}$ after the stop: the gap in
+the list is $2x_{\mathrm{b}}$. For $x_{\mathrm{b}} = \SI{0.2}{\metre}$ it is
+\SI{0.4}{\metre}, less than $g$, and the two passes count as one; for
+$x_{\mathrm{b}} = \SI{0.4}{\metre}$ it is \SI{0.8}{\metre}, and the simulator
+counts two. The rule is thus wrong for the cells with $x_{\mathrm{b}} \le g/2 =
+\SI{\cnum{ghalf}}{\metre}$.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.53\textwidth}
+  \begin{tikzpicture}[scale=4.8, >=Stealth, font=\small]
+    \fill[green!25] (-0.62,-0.25) rectangle (0.85,0.25);
+    \fill[green!25] (0.85,0) circle (0.25);
+    \fill[orange!45] (-0.62,-0.25) -- (0.3,-0.25)
+      -- (0.55,-0.25) arc[start angle=-90, end angle=-270, radius=0.25]
+      -- (-0.62,0.25) -- cycle;
+    \fill[yellow!40] (0.55,-0.25) arc[start angle=-90, end angle=-270,
+      radius=0.25] -- (0.85,0.25) arc[start angle=90, end angle=270,
+      radius=0.25] -- cycle;
+    \draw[thick, blue!70!black, fill=white] (0.85,0) circle (0.25);
+    \fill[blue!70!black] (0.85,0) circle (0.012);
+    \draw[->, blue!70!black] (-0.55,0.32) -- (0.55,0.32)
+      node[midway, above] {forward, then stop};
+    \draw[<-, red!70!black] (-0.55,-0.32) -- (0.55,-0.32)
+      node[midway, below] {back, blades engaged};
+    \fill (0.4,0) circle (0.013) node[left] {$X_1$};
+    \fill (0.2,0) circle (0.013) node[left] {$X_2$};
+    \draw[densely dotted] (0.6,0) -- (0.6,-0.16);
+    \draw[densely dotted] (0.4,0) -- (0.4,-0.08) (0.2,0) -- (0.2,-0.16);
+    \draw[<->] (0.4,-0.07) -- node[below, inner sep=1pt] {$0.2$} (0.6,-0.07);
+    \draw[<->] (0.2,0.12) -- node[above, inner sep=1pt] {$0.4$} (0.6,0.12);
+    \draw[densely dotted] (0.2,0) -- (0.2,0.14) (0.6,0) -- (0.6,0.14);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\textwidth}
+  \caption{One blade disc (blue) at the moment the mower stops, before it
+    reverses over the strip that it has just cut; distances in metres. The disc
+    comes back over $X_1$, \SI{0.2}{\metre} behind it, after $2 \times 0.2 =
+    \SI{0.4}{\metre}$ of driving: one pass is counted. For $X_2$ it takes
+    \SI{0.8}{\metre}: two passes. Yellow: the part of the strip where the second
+    pass is not counted, up to $g/2 = \SI{\cnum{ghalf}}{\metre}$ behind the
+    disc; orange: where it is.}
+  \label{fig:merge}
+  \end{minipage}
+\end{figure}
+
 \paragraph{Accuracy.}
 On a straight segment, the sampling misses much less than the bound $h/4$ of
 Proposition~\ref{prop:step} allows. A missed point $X$ is at most $r$ from the
@@ -542,10 +715,16 @@ errors remain: the raster (Theorem~\ref{thm:rastererror}), and the decision
 are at most of the order of $h$ times the length of the edges, and the errors
 of the cells mostly cancel when the edges cross the grid at an angle
 (Figure~\ref{fig:raster}). The tests of the code check the simulator against
-exact areas: a full circle at full lock (an annulus, Example~\ref{ex:uncut})
-within 1\%, and a straight pass at 17° within 0.5\%.
+exact areas: a full circle at full lock (the annulus of Example~\ref{ex:uncut},
+\SI{\cnum{annulussim}}{\metre\squared} measured for
+\SI{\cnum{ucarea}}{\metre\squared}) within 1\%, and a straight pass at 17°
+within 0.5\%.
 
 \section{Staying on the lawn}
+
+A trajectory can cut the whole lawn and still be useless, because the machine
+goes through the fence on the way. The path of $P$ says little about this: what
+must stay on the lawn is the whole mower.
 
 \begin{definition}{Collision}{collision}
   The mower's \emph{footprint} is the union of its body and its deck housing
@@ -555,11 +734,67 @@ within 1\%, and a straight pass at 17° within 0.5\%.
   samples, spaced as in Proposition~\ref{prop:step}, is a collision.
 \end{definition}
 
-The simulator places points along the outlines of the body and of the deck
-housing, at the corners and at most $h$ apart along each side, moves them to
-the sample poses (Definition~\ref{def:pose}), and checks that they all fall in
-lawn cells (Figure~\ref{fig:collision}). If one does not, the simulator
-\emph{reports} a collision.
+\begin{example}{The mower that turns reaches farther}{footcorner}
+  On the \SI{20}{\metre} $\times$ \SI{12}{\metre} rectangle, with its corners at
+  $(0, 0)$ and $(20, 12)$, let the point $P$ of the default mower be at
+  $(\cnum{mhcx}, 6)$ (Figure~\ref{fig:footcorner}).
+  \begin{itemize}
+    \item \emph{Heading $0°$.} The front of the body is $L + L_{\mathrm{front}}
+      = \SI{\cnum{stfront}}{\metre}$ ahead of $P$, at $x = \cnum{mhcx} +
+      \cnum{stfront} = \cnum{mhcfront}$: the mower is on the lawn,
+      \SI{\cnum{mhcgap}}{\centi\metre} from the border.
+    \item \emph{Heading $20°$, with $P$ at the same place.} The front right
+      corner has the coordinates $(\cnum{stfront}, -\cnum{stbodyhalf})$ in the
+      mower frame, so, by Definition~\ref{def:pose}, it is at
+      \[
+        x = \cnum{mhcx} + \cnum{stfront}\cos 20° + \cnum{stbodyhalf}\sin 20°
+        = \cnum{mhcx} + \cnum{mhca} + \cnum{mhcb} = \cnum{mhcend} :
+      \]
+      \SI{\cnum{mhcoff}}{\centi\metre} off the lawn, a collision.
+  \end{itemize}
+  The corner is farther from $P$ than the middle of the front:
+  $\sqrt{(L + L_{\mathrm{front}})^2 + (W_{\mathrm{body}}/2)^2} =
+  \sqrt{\cnum{stfront}^2 + \cnum{stbodyhalf}^2} =
+  \SI{\cnum{stbody}}{\metre}$ against \SI{\cnum{stfront}}{\metre}. A mower that
+  has room to stand at the end of a pass may therefore have no room to turn
+  there: the experiment of Section~\ref{sec:experiment} shows what this costs.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.53\textwidth}
+  \begin{tikzpicture}[scale=2.35, >=Stealth, font=\small]
+    \fill[green!15] (-0.65,-0.85) rectangle (1.6,1.15);
+    \draw[thick, green!40!black] (1.6,-0.85) -- (1.6,1.15)
+      node[pos=0.06, right] {border $x = 20$};
+    \draw[black!60, thick] (-0.45,-0.475) rectangle (1.55,0.475);
+    \draw[red!70!black, thick, densely dashed, rotate=20] (-0.45,-0.475)
+      rectangle (1.55,0.475);
+    \draw[densely dotted] (0,0) -- (1.55,0) (0,0) -- (1.61899,0.08377);
+    \fill (0,0) circle (0.025) node[left] {$P$};
+    \fill[red!75!black] (1.61899,0.08377) circle (0.03);
+    \draw[thin, red!75!black] (1.65,0.1) -- (1.8,0.25)
+      node[right, align=left, inner sep=1pt] {corner,\\off the lawn};
+    \node[black!70, anchor=south east] at (1.55,-0.475) {heading $0°$};
+    \node[red!70!black, rotate=20] at (0.32,0.22) {heading $20°$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\textwidth}
+  \caption{The body of the default mower at two poses with the same point $P$
+    (Example~\ref{ex:footcorner}). At the heading $0°$ (grey) the front is just
+    inside the border (green line). At the heading $20°$ (red, dashed) the front
+    right corner (red dot) is outside.}
+  \label{fig:footcorner}
+  \end{minipage}
+\end{figure}
+
+How does the simulator check this? It places points along the outlines of the
+body and of the deck housing, at the corners and at most $h$ apart along each
+side, moves them to the sample poses (Definition~\ref{def:pose}), and checks
+that they all fall in lawn cells (Figure~\ref{fig:collision}). If one of them
+does not, the simulator \emph{reports} a collision. In
+Example~\ref{ex:footcorner}, the corner at $x = \cnum{mhcend}$ falls in a cell
+that goes from $x = 20$ to $x = 20.05$, whose centre, at $20.025$, is not on the
+lawn: reported.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
@@ -613,7 +848,8 @@ lawn cells (Figure~\ref{fig:collision}). If one does not, the simulator
   \end{minipage}
 \end{figure}
 
-It does so at every sample. Between two samples the outline moves. Let
+The simulator does so at every sample. Between two samples the outlines
+move. Let
 $\rho_{\mathrm{body}}$ be the largest distance from $P$ to a point of the
 footprint. The proof of Proposition~\ref{prop:step}, with
 $\rho_{\mathrm{body}}$ in place of $\rho_{\mathrm{tip}}$, shows that
@@ -624,12 +860,9 @@ between two samples a point of the footprint moves at most
 \]
 (the value of $\Delta s$ substituted).
 For the default mower, the farthest points of the footprint are the front
-corners of the body (the deck housing is nearer to $P$), at
-$L + L_{\mathrm{front}} = \SI{\cnum{stfront}}{\metre}$ ahead of $P$ and
-$W_{\mathrm{body}}/2 = \SI{\cnum{stbodyhalf}}{\metre}$ to the side
-(Section~\ref{sec:deck}), so
-$\rho_{\mathrm{body}} = \sqrt{\cnum{stfront}^2 + \cnum{stbodyhalf}^2} =
-\SI{\cnum{stbody}}{\metre}$, while $\rho_{\mathrm{tip}} =
+corners of the body (the deck housing is nearer to $P$), so
+$\rho_{\mathrm{body}} = \SI{\cnum{stbody}}{\metre}$
+(Example~\ref{ex:footcorner}), while $\rho_{\mathrm{tip}} =
 \SI{\cnum{sttip}}{\metre}$ (Example~\ref{ex:stepnum}). A point of the
 footprint then moves at most
 \[
@@ -641,8 +874,19 @@ footprint then moves at most
 between two samples, less than the side $h$ of a cell.
 
 The test is not exact: it looks at points of the outlines, at samples, and
-compares them with cells and not with the lawn itself. The next proposition
-says how far from the truth it can be.
+compares them with cells and not with the lawn itself. The cells alone can
+already mislead it, both ways. Take again the cell from $x = 20$ to $20.05$,
+with its centre at $20.025$, and suppose that the border is a vertical line that
+crosses this cell.
+\begin{itemize}
+  \item If the border is at $x = 20.03$, the centre is on the lawn. A corner of
+    the mower at $20.04$ is off the lawn by \SI{1}{\centi\metre}, and nothing is
+    reported.
+  \item If the border is at $x = 20.02$, the centre is not on the lawn. A corner
+    at $20.01$ is on the lawn, and a collision is reported: a false alarm.
+\end{itemize}
+How large can such errors be, when the distance between the tested points and
+the distance between the samples are counted too?
 
 \begin{proposition}[unbreakable]{What the collision test guarantees}{colltest}
   Let the trajectory be drivable, sampled every $\Delta s$ or less
@@ -668,7 +912,44 @@ says how far from the truth it can be.
 
 \begin{proof}
   The proof of~(i) goes from a point of an outline to a tested point, then to
-  a sample, then to the centre of a cell, and adds the three distances.
+  a sample, then to the centre of a cell, and adds the three distances
+  (Figure~\ref{fig:threedist}).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+    \fill[green!15] (4.2,0.5) rectangle (6.4,2.7);
+    \draw[black!50] (4.2,0.5) rectangle (6.4,2.7);
+    \coordinate (Q) at (1.0,0.55);
+    \coordinate (Qp) at (1.7,1.45);
+    \coordinate (Qs) at (4.6,2.45);
+    \coordinate (Z) at (5.3,1.6);
+    % the outline at the moment t and at the sample t_*
+    \draw[red!70!black, thick] ($(Q)!-0.4!(Qp)$) -- ($(Q)!1.45!(Qp)$);
+    \draw[blue!70!black, thick, densely dashed]
+      ($(Qs)+(-0.88,-1.28)$) -- ($(Qs)+(0.2,0.291)$);
+    \draw[->] (Q) ++(0.12,-0.1) -- ($(Qp)+(0.12,-0.1)$)
+      node[midway, right] {$\le \frac h2$};
+    \draw[->] ($(Qp)+(0.08,0.03)$) -- ($(Qs)+(-0.08,-0.02)$)
+      node[pos=0.42, above=8pt] {$\le \frac h4\,
+        \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}}$};
+    \draw[->] (Qs) -- ($(Z)+(-0.06,0.06)$) node[pos=0.65, right=3pt]
+      {$\le \frac h{\sqrt2}$};
+    \fill[red!70!black] (Q) circle (0.06) node[left] {$Q(t)$};
+    \fill[red!70!black] (Qp) circle (0.06) node[left] {$Q'(t)$};
+    \fill[blue!70!black] (Qs) circle (0.06) node[right=4pt] {$Q'(t_*)$};
+    \fill (Z) circle (0.06) node[below] {$Z$};
+    \node[anchor=north] at (5.3,0.5) {lawn cell};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\textwidth}
+  \caption{The three distances of the proof of~(i). A point $Q$ of the outline
+    at the moment $t$ (red line) is near a tested point $Q'$; $Q'$ moves little
+    until the sample $t_*$ (blue, dashed: the outline at this sample), where it
+    is in a lawn cell, near the centre $Z$ of this cell. Not to scale.}
+  \label{fig:threedist}
+  \end{minipage}
+\end{figure}
 
   \emph{(i)} Let $Q$ be a point of one of the outlines, and let $t$ be a
   moment. On the side of the outline that contains $Q$, the tested points are
@@ -711,23 +992,29 @@ For the default mower and $h = \SI{\cnum{hcm}}{\centi\metre}$,
   \varepsilon_{\mathrm{col}} = \cnum{stcoldiag} + \cnum{sthalf} +
   \cnum{stcolmove} = \SI{\cnum{stcoldist}}{\metre} .
 \]
-The outlines can thus go over the border or over the edge of a hole without a
-report, but, by~(i), never by more than $\varepsilon_{\mathrm{col}}$. And,
-by~(ii), when a hole
-contains a disc of diameter
-$2\varepsilon_{\mathrm{col}} = \SI{\cnum{stcoldiam}}{\centi\metre}$, as a
-flower bed or the trunk of a grown tree does, the outlines never pass over the
-centre of this disc unnoticed. A thinner obstacle can be driven over without a
-report: a round post of diameter less than $\sqrt2\,h =
-\SI{\cnum{stcolpost}}{\centi\metre}$ can stand between the centres of the
-cells, and is then absent from the raster. Such a post must be drawn wider in
-the file of the lawn, or $h$ taken smaller. By~(iii), a trajectory that keeps
-the outlines more than $h/\sqrt2$ inside the lawn gets no false alarm. Two
-things escape the test altogether. An obstacle that lies wholly under the
-mower at the start, between the outlines, is not seen as long as it does not
-meet them. And the footprint does not count the front wheels
-(Section~\ref{sec:deck}): at full lock, a corner of the inner one reaches about
-\SI{\cnum{stwheel}}{\centi\metre} beyond the side of the body.
+What is guaranteed, and what is not?
+\begin{itemize}
+  \item \emph{Over the edge, but not by much.} The outlines can go over the
+    border or over the edge of a hole without a report, but, by~(i), never by
+    more than $\varepsilon_{\mathrm{col}}$.
+  \item \emph{Large obstacles are seen.} By~(ii), when a hole contains a disc of
+    diameter $2\varepsilon_{\mathrm{col}} =
+    \SI{\cnum{stcoldiam}}{\centi\metre}$, as a flower bed or the trunk of a
+    grown tree does, the outlines never pass over the centre of this disc
+    unnoticed.
+  \item \emph{Thin obstacles can be missed.} A round post of diameter less than
+    $\sqrt2\,h = \SI{\cnum{stcolpost}}{\centi\metre}$ can stand between the
+    centres of the cells, and is then absent from the raster. Such a post must
+    be drawn wider in the file of the lawn, or $h$ taken smaller.
+  \item \emph{False alarms only near the edge.} By~(iii), a trajectory that
+    keeps the outlines more than $h/\sqrt2 = \SI{\cnum{stcoldiag}}{\metre}$
+    inside the lawn gets no false alarm.
+  \item \emph{Two things escape the test.} An obstacle that lies wholly under
+    the mower at the start, between the outlines, is not seen as long as it does
+    not meet them. And the footprint does not count the front wheels
+    (Section~\ref{sec:deck}): at full lock, a corner of the inner one reaches
+    about \SI{\cnum{stwheel}}{\centi\metre} beyond the side of the body.
+\end{itemize}
 
 A real robot also needs
 a safety margin for its localisation error: the planner keeps the mower a
@@ -739,9 +1026,69 @@ grow with this error.
 \section{How short can a complete path be?}
 \label{sec:lowerbound}
 
-A robot that moves from cell to cell on a grid, one cell per move, needs at
-least $N - 1$ moves to visit $N$ cells. The continuous analogue bounds the
-length of any path that cuts the whole lawn.
+A planner finds a path of \SI{300}{\metre} that cuts the whole lawn. Is this
+good, or would \SI{200}{\metre} do? We cannot try all the paths; but we can show
+that no path is shorter than some length. On a grid, this is easy: a robot that
+moves from cell to cell, one cell per move, needs at least $N - 1$ moves to
+visit $N$ cells, because each move adds at most one new cell. The same count
+works on a real lawn: each metre driven adds at most a certain area of new
+grass.
+
+Here is the idea with the default mower and a lawn of
+\SI{\cnum{rectA}}{\metre\squared}. Straight ahead, the blades cut a band of
+width $w = \SI{\cnum{mw}}{\metre}$, so one metre adds at most
+\SI{\cnum{mw}}{\metre\squared} of new grass, and
+\SI{\cnum{rectA}}{\metre\squared} need about $\cnum{rectA}/\cnum{mw} =
+\SI{\cnum{mhideal}}{\metre}$. Two corrections make this an exact statement.
+\begin{itemize}
+  \item At the moment when the blades are engaged, the deck is already over some
+    grass, before the mower has moved. This is at most the area $a_K$ of the
+    deck hull $K$, \SI{\cnum{hlaK}}{\metre\squared}
+    (Proposition~\ref{prop:hullshape}), each time the blades are engaged
+    (Figure~\ref{fig:sweptstraight}).
+  \item In a turn, the deck can sweep more than $w$ per metre: up to
+    $w_{\max} = \weff(\kmax) = \SI{\cnum{weff}}{\metre\squared}$ per metre at
+    full lock (Example~\ref{ex:weffnum}).
+\end{itemize}
+All the rest, passes that overlap, grass driven over again, blades over the
+border, adds less new grass per metre, never more. So the area cut is at most
+$a_K$ for each engagement plus $w_{\max}$ for each metre driven. The theorem
+says this for any deck; its hypotheses are those under which
+Proposition~\ref{prop:weff} bounds the area per metre.
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
+    \def\hull{(-0.25,-0.235) -- (-0.25,0.235) arc[start angle=180,
+      end angle=0, radius=0.25] -- (0.25,-0.235) arc[start angle=0,
+      end angle=-180, radius=0.25] -- cycle}
+    \fill[green!25] (0,-0.485) rectangle (4,0.485);
+    \fill[orange!35] \hull;
+    \begin{scope}[shift={(4,0)}]
+      \fill[green!25] \hull;
+      \draw[thick] \hull;
+    \end{scope}
+    \draw[thick, dashed] \hull;
+    \draw[<->] (0,-0.7) -- (4,-0.7) node[midway, below] {$\ell$};
+    \draw[<->] (4.45,-0.485) -- (4.45,0.485) node[midway, right] {$w$};
+    \draw[densely dotted] (0,0.485) -- (4,0.485) (0,-0.485) -- (4,-0.485);
+    \node at (0,0) {$a_K$};
+    \node at (2,0) {$w\,\ell$};
+    \draw[->, blue!70!black, thick] (1.3,0.75) -- (2.7,0.75);
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+  \caption{The deck hull $K$ driven straight by $\ell$: at the start it
+    covers $a_K$ (orange, dashed outline), and then each metre adds a band of
+    its width $w$ (green). The area swept is exactly $a_K + w\,\ell$. In a
+    turn, $w$ becomes $\weff(\kappa) \le w_{\max}$
+    (Proposition~\ref{prop:weff}), which gives the bound of
+    Theorem~\ref{thm:lowerbound}, at most one $a_K$ per engagement of the
+    blades.}
+  \label{fig:sweptstraight}
+  \end{minipage}
+\end{figure}
 
 \begin{theorem}{Lower bound on the mowing length}{lowerbound}
   Suppose that at every curvature $|\kappa| \le \kmax$, left and right,
@@ -779,50 +1126,17 @@ length of any path that cuts the whole lawn.
   n\,a_K$.
 \end{theorem}
 
-\begin{figure}[H]
-  \begin{minipage}[c]{0.5\textwidth}
-  \centering
-  \begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]
-    \def\hull{(-0.25,-0.235) -- (-0.25,0.235) arc[start angle=180,
-      end angle=0, radius=0.25] -- (0.25,-0.235) arc[start angle=0,
-      end angle=-180, radius=0.25] -- cycle}
-    \fill[green!25] (0,-0.485) rectangle (4,0.485);
-    \fill[orange!35] \hull;
-    \begin{scope}[shift={(4,0)}]
-      \fill[green!25] \hull;
-      \draw[thick] \hull;
-    \end{scope}
-    \draw[thick, dashed] \hull;
-    \draw[<->] (0,-0.7) -- (4,-0.7) node[midway, below] {$\ell$};
-    \draw[<->] (4.45,-0.485) -- (4.45,0.485) node[midway, right] {$w$};
-    \draw[densely dotted] (0,0.485) -- (4,0.485) (0,-0.485) -- (4,-0.485);
-    \node at (0,0) {$a_K$};
-    \node at (2,0) {$w\,\ell$};
-    \draw[->, blue!70!black, thick] (1.3,0.75) -- (2.7,0.75);
-  \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.47\textwidth}
-  \caption{The deck hull $K$ driven straight by $\ell$: at the start it
-    covers $a_K$ (orange, dashed outline), and then each metre adds a band of
-    its width $w$ (green). The area swept is exactly $a_K + w\,\ell$. In a
-    turn, $w$ becomes $\weff(\kappa) \le w_{\max}$
-    (Proposition~\ref{prop:weff}), which gives the bound of
-    Theorem~\ref{thm:lowerbound}, at most one $a_K$ per engagement of the
-    blades.}
-  \label{fig:sweptstraight}
-  \end{minipage}
-\end{figure}
-
 \begin{proof}
   The proof follows the region that the deck hull $K$ covers, step by step
-  (Figure~\ref{fig:sweptproof}). Write $K(t)$ for the position of $K$ at
-  the moment $t$, and $S(t)$ for the set of the points of the lawn that
-  $K$ has covered, up to the moment $t$, while the blades were engaged.
-  The blade discs lie in $K$, so everything the blades cut up to the
-  moment $t$ lies in $S(t)$. Write $|S(t)|$ for its area. It starts at
-  $0$, and it changes only while the blades are engaged. We bound what $S$
-  gains when the blades are engaged (Step~1) and in a short step of the drive
-  (Step~2), then add these gains over one run of the blades (Step~3) and over
+  (Figure~\ref{fig:sweptproof}), and not the blades themselves, because
+  Proposition~\ref{prop:weff} is about $K$. Write $K(t)$ for the position of $K$
+  at the moment $t$, and $S(t)$ for the set of the points of the lawn that $K$
+  has covered, up to the moment $t$, while the blades were engaged. The blade
+  discs lie in $K$, so everything the blades cut up to the moment $t$ lies in
+  $S(t)$. Write $|S(t)|$ for its area. It starts at $0$, and it changes only
+  while the blades are engaged. We bound what $S$ gains when the blades are
+  engaged (Step~1) and in a short step of the drive (Step~2), then add these
+  gains over one run of the blades (Step~3) and over
   the whole trajectory (Step~4).
 
 \begin{figure}[H]
@@ -1010,9 +1324,64 @@ length of any path that cuts the whole lawn.
   turns, which sweep a little more per metre, lower the guaranteed minimum.
 \end{example}
 
-The next proposition says that the maximum $w_{\max}$ exists and where it is
-reached. It extends Proposition~\ref{prop:weffgrows} to a deck that is not
-symmetric.
+What is this bound worth? Let us compare it with a plan that one would make by
+hand.
+
+\begin{example}{The bound and a plan by hand}{boundhand}
+  Cut the same rectangle with parallel passes along its length, even if the
+  mower leaves it.
+
+  \emph{The passes.} The width is \SI{12}{\metre}, and $12/\cnum{mw} =
+  \cnum{mhq}$, so \cnum{mhn} passes are needed. For the blade discs to go from
+  one end of the lawn to the other, $P$ drives $20 - 2r = 20 - \cnum{mhdisc} =
+  \SI{\cnum{mhpass}}{\metre}$ on each: in all, $\cnum{mhn} \times
+  \cnum{mhpass} = \SI{\cnum{mhstraight}}{\metre}$. These passes cut everything
+  but \SI{\cnum{mhuncut}}{\metre\squared} at their ends, where the discs are round.
+  If the blades are engaged on the passes only, $n = \cnum{mhn}$ and the bound
+  is
+  \[
+    \frac{\cnum{rectA} - \cnum{mhn} \times \cnum{hlaK}}{\cnum{weff}} =
+    \SI{\cnum{mhboundn}}{\metre} .
+  \]
+  The plan drives \cnum{mhpct}\,\% more. The \SI{\cnum{mhgap}}{\metre} of
+  difference have two causes. With $w$ in place of $w_{\max}$ the quotient would
+  be \SI{\cnum{mhboundwn}}{\metre}, so
+  \begin{itemize}
+    \item $\cnum{mhboundwn} - \cnum{mhboundn} = \SI{\cnum{mhgapw}}{\metre}$ come
+      from the bound itself, which allows $w_{\max}$ per metre where a straight
+      pass sweeps only $w$;
+    \item $\cnum{mhstraight} - \cnum{mhboundwn} = \SI{\cnum{mhgapover}}{\metre}$
+      come mostly from the overlap: together, the passes are $\cnum{mhn} \times
+      \cnum{mw} = \SI{\cnum{mhnw}}{\metre}$ wide, for \SI{12}{\metre} of lawn.
+  \end{itemize}
+
+  \emph{The turns.} Join the passes by the three-point turn of
+  Example~\ref{ex:threepoint}, with the blades engaged in its two forward arcs,
+  \SI{\cnum{mhturn}}{\metre} together. The \cnum{mhnturn} turns add
+  $\cnum{mhnturn} \times \cnum{mhturn} = \SI{\cnum{mhturns}}{\metre}$ and almost
+  no new grass. Now $\ell_{\mathrm{mow}} = \cnum{mhstraight} + \cnum{mhturns} =
+  \SI{\cnum{mhtotal}}{\metre}$, \cnum{mhmore}\,\% more than even the bound for
+  one engagement, \SI{\cnum{lbound}}{\metre}.
+\end{example}
+
+Can a better path reach the bound? The proof shows what this would take: no
+inequality in it may lose anything. For a symmetric deck, whose $\weff(\kappa)$
+is largest at full lock only (Proposition~\ref{prop:weffgrows}), the mower would
+have to drive at full lock, to one side or the other, all the time that its
+blades are engaged, and the hull $K$ would have to come only over grass where it
+had not been before, and never over the border. A single straight pass breaks
+the first condition; a neighbouring pass that overlaps, or a turn over cut
+grass, breaks the second. The theorem does not say whether some path meets all
+these conditions, nor how long the shortest path is. It says that no path is
+shorter than the bound, which is what we need to judge a plan: a cleverer planner
+that cuts the whole lawn, with the blades engaged once, saves at most $\cnum{mhtotal}
+- \cnum{lbound} = \SI{\cnum{mhdiff}}{\metre}$ on the plan of
+Example~\ref{ex:boundhand}.
+
+For a symmetric deck, $w_{\max} = \weff(\kmax)$. What if the deck is not
+symmetric? The next proposition gives $\weff(\kappa)$ for any two blades, and
+says that the maximum $w_{\max}$ exists and where it is reached. It extends
+Proposition~\ref{prop:weffgrows}.
 
 \begin{proposition}[unbreakable]{The largest area swept per metre}{wmax}
   Let $U_1 = (d, y_1)$ and $U_2 = (d, y_2)$, $y_2 < y_1$, be the outermost
@@ -1073,30 +1442,152 @@ symmetric.
   w_{\max}$.
 \end{proof}
 
-\paragraph{Why $w_{\max}$ and not $w$.} For the default mower, whose deck is
-symmetric, $w_{\max} = \weff(\kmax) = \SI{\cnum{weff}}{\metre} > w$
-(Example~\ref{ex:weffnum}). A turn of such a symmetric deck sweeps more area
-per metre driven than a straight line, because the deck is ahead of the rear
-axle (Proposition~\ref{prop:weffgrows}, Figure~\ref{fig:weff}); with a deck
-that is not symmetric, a turn to one side can sweep less than $w$ per metre,
-but the largest value $w_{\max}$ is never less than $w$. So the
-bound cannot use $w$. For example, let the mower drive half a turn at full
-lock over uncut grass, with the blades engaged once: $P$ drives $\ell = \pi
-\Rmin = \pi \times \cnum{flRfour} = \SI{\cnum{htl}}{\metre}$. The deck hull
-does not come back to where it started, so, by the equality case of
-Proposition~\ref{prop:weff}, $K$ covers exactly $a_K + \weff(\kmax)\,\ell$. The
-blades leave uncut only grass that lay
-in the notch behind them at the start or lies in the notch in front of them at
-the end; on every circle about $C$ that $K$ meets, they pass over all the rest
-of what $K$ covers. With $a_B$ the area of the union of the blade discs, the
-two notches have together the area $a_K - a_B$, so the blades cut at least
-\[
-  a_K + \weff(\kmax)\,\ell - (a_K - a_B) = a_B + \weff(\kmax)\,\ell
-  = \cnum{hlaB} + \cnum{weff} \times \cnum{htl}
-  = \SI{\cnum{htcut}}{\metre\squared} .
-\]
-The bound with $w$ would allow only $a_K + w\,\ell = \cnum{hlaK} + \cnum{mw}
-\times \cnum{htl} = \SI{\cnum{htbound}}{\metre\squared}$: it is false.
+\begin{example}{A deck shifted to the left}{shifteddeck}
+  Shift the deck of the default mower by \SI{\cnum{asyshift}}{\metre} to the
+  left, as after Proposition~\ref{prop:weffgrows}: $y_1 =
+  \SI{\cnum{asyone}}{\metre}$ and $y_2 = \SI{\cnum{asytwo}}{\metre}$, so $y_1 -
+  y_2 = \cnum{mc}$ and $\frac12(y_1 + y_2) = \cnum{asyshift}$. At full lock to
+  the right, $\kappa = -\kmax =
+  \SI{-\cnum{flk}}{\per\metre}$, the two roots are
+  \begin{align*}
+    \sqrt{(\cnum{md} \times \cnum{flk})^2 + (1 + \cnum{asyone} \times
+      \cnum{flk})^2} &= \cnum{mhsrone} , \\
+    \sqrt{(\cnum{md} \times \cnum{flk})^2 + (1 \cnum{asytwo} \times
+      \cnum{flk})^2} &= \cnum{mhsrtwo} ,
+  \end{align*}
+  and
+  \[
+    \weff(-\kmax) = \cnum{mc}\,(1 + \cnum{asyshift} \times \cnum{flk})
+      + \cnum{mr}\,(\cnum{mhsrone} + \cnum{mhsrtwo}) = \cnum{mhsone} +
+      \cnum{mhshalf} = \SI{\cnum{mhsright}}{\metre} .
+  \]
+  To the left, the same formula with $\kappa = \kmax$ gives
+  \SI{\cnum{asyleft}}{\metre}. So $w_{\max} = \SI{\cnum{mhsright}}{\metre}$,
+  reached in the turns to the right (Figure~\ref{fig:weffshift}), and the lower
+  bound for the rectangle falls from \SI{\cnum{lbound}}{\metre} to
+  $(\cnum{rectA} - \cnum{hlaK})/\cnum{mhsright} =
+  \SI{\cnum{mhsbound}}{\metre}$.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}
+  \begin{tikzpicture}[x=3.6cm, y=11cm, >=Stealth, font=\small]
+    \draw[->] (-0.85,0.84) -- (0.95,0.84) node[below] {$\kappa$};
+    \draw[->] (0,0.84) -- (0,1.17) node[above] {$\weff(\kappa)$};
+    \foreach \y in {0.9,1.0,1.1}
+      \draw (0.015,\y) -- (-0.015,\y) node[right=3pt] {$\y$};
+    \draw[densely dotted] (-0.69925,0.84) node[below] {$-\kmax$}
+      -- (-0.69925,1.1378);
+    \draw[densely dotted] (0.69925,0.84) node[below] {$\kmax$}
+      -- (0.69925,1.0065);
+    \draw[thick, blue!70!black, domain=-0.69925:0.69925, samples=60,
+      variable=\k] plot ({\k},{0.47 + 0.25*(sqrt((0.55*\k)^2 +
+      (1 - 0.235*\k)^2) + sqrt((0.55*\k)^2 + (1 + 0.235*\k)^2))});
+    \draw[thick, orange!85!black, densely dashed, domain=-0.69925:0.69925,
+      samples=60, variable=\k] plot ({\k},{0.47*(1 - 0.2*\k) +
+      0.25*(sqrt((0.55*\k)^2 + (1 - 0.435*\k)^2) + sqrt((0.55*\k)^2 +
+      (1 + 0.035*\k)^2))});
+    \fill[orange!85!black] (-0.69925,1.1378) circle (0.05cm)
+      node[above right] {$\cnum{mhsright}$};
+    \fill[orange!85!black] (0.69925,0.8774) circle (0.05cm)
+      node[right] {$\cnum{asyleft}$};
+    \fill[blue!70!black] (0.69925,1.0065) circle (0.05cm)
+      node[right] {$\cnum{weff}$};
+    \fill[blue!70!black] (-0.69925,1.0065) circle (0.05cm)
+      node[left] {$\cnum{weff}$};
+    \node[below] at (-0.35,0.835) {right};
+    \node[below] at (0.35,0.835) {left};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.44\textwidth}
+  \caption{The formula of Proposition~\ref{prop:wmax} (in metres; $\kappa$ in
+    \si{\per\metre}) for the default deck (blue) and for the same deck shifted
+    to the left (orange, dashed). Both curves are convex, so the largest value
+    is at an end: at both ends for the symmetric deck, at full lock to the right
+    for the shifted one. Both pass through $w = \SI{\cnum{mw}}{\metre}$ at
+    $\kappa = 0$.}
+  \label{fig:weffshift}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Why $w_{\max}$ and not $w$.} It is tempting to keep the width $w$ in
+the bound, since a mower drives straight most of the time. But $w_{\max} \ge w$
+always, and for a symmetric deck $w_{\max} > w$, because the deck is ahead of
+the rear axle (Proposition~\ref{prop:weffgrows}, Figure~\ref{fig:weff}): a turn
+sweeps more per metre driven than a straight line, and one turn is enough to
+make the bound with $w$ false.
+
+\begin{example}{Half a turn cuts more than the width allows}{halfturn}
+  Let the default mower drive half a turn at full lock over uncut grass, with
+  the blades engaged once (Figure~\ref{fig:halfturn}). $P$ drives $\ell = \pi
+  \Rmin = \pi \times \cnum{flRfour} = \SI{\cnum{htl}}{\metre}$.
+
+  \emph{What the hull covers.} The deck hull does not come back to where it
+  started, so, by the equality case of Proposition~\ref{prop:weff}, $K$ covers
+  exactly $a_K + \weff(\kmax)\,\ell$.
+
+  \emph{What the blades cut.} They leave uncut only grass that lay in the notch
+  behind them at the start, or lies in the notch in front of them at the end: on
+  every circle about $C$ that $K$ meets, they pass over all the rest of what $K$
+  covers. With $a_B$ the area of the union of the blade discs, the two notches
+  have together the area $a_K - a_B$, so the blades cut at least
+  \[
+    a_K + \weff(\kmax)\,\ell - (a_K - a_B) = a_B + \weff(\kmax)\,\ell
+    = \cnum{hlaB} + \cnum{weff} \times \cnum{htl}
+    = \SI{\cnum{htcut}}{\metre\squared} .
+  \]
+
+  \emph{Comparison.} The bound with $w$ would allow only $a_K + w\,\ell =
+  \cnum{hlaK} + \cnum{mw} \times \cnum{htl} =
+  \SI{\cnum{htbound}}{\metre\squared}$: it is false.
+\end{example}
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.52\textwidth}
+  \begin{tikzpicture}[scale=1.75, >=Stealth, font=\small]
+    \def\R{1.4301}
+    \def\hull{(0.3,-0.235) -- (0.3,0.235) arc[start angle=180, end angle=0,
+      radius=0.25] -- (0.8,-0.235) arc[start angle=0, end angle=-180,
+      radius=0.25] -- cycle}
+    % C at the origin; the mower at the angle \a: P at R(cos a, sin a),
+    % heading a + 90
+    \foreach \a in {0,2,...,180}
+      \fill[green!30] [shift={(\a:\R)}, rotate=\a+90] \hull;
+    % the two notches: rear at the start, front at the end
+    \begin{scope}[shift={(0:\R)}, rotate=90]
+      \fill[red!75!black] (0.3,-0.235) rectangle (0.55,0.235);
+      \fill[green!30] (0.55,0.235) circle (0.25) (0.55,-0.235) circle (0.25);
+      \draw[green!40!black] (0.55,0.235) circle (0.25)
+        (0.55,-0.235) circle (0.25);
+      \draw[thick, densely dashed] \hull;
+    \end{scope}
+    \begin{scope}[shift={(180:\R)}, rotate=270]
+      \fill[red!75!black] (0.55,-0.235) rectangle (0.8,0.235);
+      \fill[green!30] (0.55,0.235) circle (0.25) (0.55,-0.235) circle (0.25);
+      \draw[green!40!black] (0.55,0.235) circle (0.25)
+        (0.55,-0.235) circle (0.25);
+      \draw[thick] \hull;
+    \end{scope}
+    \draw[->, blue!70!black, thick] (0:\R) arc[start angle=0, end angle=180,
+      radius=\R];
+    \fill (0,0) circle (0.025) node[below] {$C$};
+    \fill[blue!70!black] (0:\R) circle (0.03) node[below] {$P$, start};
+    \draw[densely dotted] (0,0) -- node[below] {$\Rmin$} (0:\R);
+    \draw[thin, red!75!black] (1.43,0.34) -- (0.75,0.3)
+      node[left, inner sep=1pt] {notch};
+    \draw[thin, red!75!black] (-1.43,-0.76) -- (-0.9,-0.6)
+      node[right, inner sep=1pt] {notch};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.44\textwidth}
+  \caption{Example~\ref{ex:halfturn}: half a turn to the left at full lock, from
+    the right to the left. Green: the grass cut. Dashed, solid: the deck hull
+    $K$ at the start and at the end, each with its two blade discs. Red: the two
+    notches that the blades leave uncut, behind the discs at the start and in
+    front of them at the end. Blue: the path of $P$.}
+  \label{fig:halfturn}
+  \end{minipage}
+\end{figure}
 
 A trajectory that drives straight part of the time sweeps only $w$ per
 metre there. The proof gives the sharper bound
@@ -1106,6 +1597,10 @@ metre there. The proof gives the sharper bound
 with the curvature $\kappa$ of each step, but it depends on the
 trajectory. With $w_{\max}$ the bound is the same for every trajectory, and
 is known before any path is planned.
+
+The bound gives a scale on which any plan can be placed, also a plan that does
+not cut the whole lawn: how far does it drive, compared with the least distance
+that the theorem allows for the area that it cuts?
 
 \begin{definition}{Efficiency}{efficiency}
   Let $A_{\mathrm{cut}}$ be the cut area of a trajectory
@@ -1129,49 +1624,62 @@ raster: the theorem is about exact areas, while $A_{\mathrm{cut}}$, and the
 $k_i$ that the simulator computes, count cells (Definition~\ref{def:cut}), and
 the two differ as $A_{\mathrm{raster}}$ and $A$ do in
 Theorem~\ref{thm:rastererror}. And $\eta \ge 0$. The reference is a bound and
-not a path: the best path may have an efficiency less than $1$. Only
-the area that $K$ covers \emph{for the first time} at an engagement is
-credited: engaging the blades again over grass that $K$ has already covered
-earns
-nothing and costs nothing. Engaging them over new grass and disengaging them
-without moving earns nothing either; it even costs a little, the area of the
-notches, as we see now.
+not a path: the best path may have an efficiency less than $1$.
 
-The $\max$ is needed because $K$ also contains the two notches between the
-blade discs (Figure~\ref{fig:hull}), which the blades do not cut where
-they stand. With $a_B$ the area of the union of the blade discs, as above,
-the notches have the area $a_K - a_B$ ($a_B = \SI{\cnum{hlaB}}{\metre
-\squared}$ and $a_K - a_B = \SI{\cnum{hlnotch}}{\metre\squared}$ for the
-default mower). Engaged over new grass, the blades cut $a_B$ at once but
-are credited $k_i = a_K$. Driving straight on by $\ell$, they cut
-$a_B + w\,\ell$ in all, while $K$ sweeps $a_K + w\,\ell$: the notch behind
-the blades at the start and the one in front of them at the end are never
-cut. So the run adds $w\,\ell - (a_K - a_B)$ to $A_{\mathrm{cut}} - \sum_i
-k_i$, which is negative only if $\ell < (a_K - a_B)/w$, about
+\begin{example}{Two useless plans}{twoplans}
+  \emph{One single pass.} The default mower drives one straight pass of $\ell =
+  \SI{\cnum{onepassl}}{\metre}$ along the middle of the \SI{20}{\metre} $\times$
+  \SI{12}{\metre} lawn, with the blades engaged once. The hull $K$ sweeps $a_K +
+  w\,\ell$ (Figure~\ref{fig:sweptstraight}). The blades cut all this but the two
+  notches, behind them at the start and in front of them at the end, as in
+  Figure~\ref{fig:halfturn}, so they cut
+  \[
+    A_{\mathrm{cut}} = a_B + w\,\ell = \cnum{hlaB} + \cnum{mw} \times
+    \cnum{onepassl} = \SI{\cnum{onepasscut}}{\metre\squared}
+  \]
+  (exact areas here, not counted on the raster). The coverage is only
+  $\cnum{onepasscut}/\cnum{rectA} = \cnum{onepasscov}\,\%$. But nothing that the
+  mower drives is wasted, and the efficiency is high:
+  \[
+    \eta = \frac{(a_B + w\,\ell - a_K)/w_{\max}}{\ell}
+    = \frac{(\cnum{onepasscut} - \cnum{hlaK})/\cnum{weff}}{\cnum{onepassl}}
+    = \cnum{onepasseta} .
+  \]
+
+  \emph{Three times the same path.} A plan that drives a complete path three
+  times in a row has a coverage of 100\,\%, but at most the efficiency $1/3$:
+  the second and third rounds cut nothing for the first time, so they leave
+  $A_{\mathrm{cut}}$ and $\sum_i k_i$ unchanged and only multiply
+  $\ell_{\mathrm{mow}}$ by $3$.
+\end{example}
+
+So a plan is judged on both its coverage $A_{\mathrm{cut}}/A_{\mathrm{raster}}$
+(Definition~\ref{def:cut}) and its efficiency $\eta$. The efficiency uses the
+cut area $A_{\mathrm{cut}}$, not the area $A$ of the lawn, and says nothing
+about how much of the lawn is cut: it only compares the distance driven with the
+area that this distance cut.
+
+\paragraph{The areas $k_i$ and the $\max$.}
+Only the area that $K$ covers \emph{for the first time} at an engagement is
+subtracted, since the theorem counts this area as cut without driving. Engaging
+the blades again over grass that $K$ has already covered earns nothing and costs
+nothing.
+
+The $\max$ in the definition is there for the two notches between the blade
+discs (Figure~\ref{fig:hull}), which belong to $K$, but which the blades do not
+cut where they stand. For the default mower, $a_B =
+\SI{\cnum{hlaB}}{\metre\squared}$, and the notches have the area $a_K - a_B =
+\SI{\cnum{hlnotch}}{\metre\squared}$. Engaged over new grass, the blades cut
+$a_B$ at once, but $k_i = a_K$ is subtracted. After a straight run of length
+$\ell$ they have cut $a_B + w\,\ell$ in all, as in Example~\ref{ex:twoplans}. So
+the run adds $w\,\ell - (a_K - a_B)$ to $A_{\mathrm{cut}} - \sum_i k_i$, which
+is negative only if $\ell < (a_K - a_B)/w$, about
 \SI{\cnum{hlnotchlen}}{\centi\metre} for the default mower. More generally,
 $A_{\mathrm{cut}} < \sum_i k_i$ needs runs that begin over new grass and then
 cut hardly any: \emph{engage the blades over new grass, drive a few
 centimetres or not at all, or drive on over grass already cut, disengage them,
 move on}. When such runs prevail, the driving has added less than the notches
 cost, and the efficiency is set to $\eta = 0$.
-
-The efficiency uses the cut area $A_{\mathrm{cut}}$, not the area $A$ of
-the lawn, so it says nothing about how much of the lawn is cut: it only
-compares the distance driven with the area that this distance cut. A plan
-is judged on both its coverage $A_{\mathrm{cut}}/A_{\mathrm{raster}}$
-(Definition~\ref{def:cut}) and its efficiency $\eta$, because each one alone
-can be good for a useless
-plan. One straight pass of \SI{\cnum{onepassl}}{\metre} along the middle of
-the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn, with the blades engaged
-once, cuts $a_B + w\,\ell = \SI{\cnum{onepasscut}}{\metre\squared}$ (exact
-areas here, not counted on the raster): its coverage is only
-\cnum{onepasscov}\,\%, but its efficiency is $\eta =
-(w\,\ell - (a_K - a_B))/(w_{\max}\,\ell) =
-\cnum{onepasseta}$, since nothing it drives is wasted. The other way round,
-a plan that drives a complete path three times in a row has a coverage of
-100\,\% but at most the efficiency $1/3$: the second and third rounds cut
-nothing for the first time, so they leave $A_{\mathrm{cut}}$ and $\sum_i k_i$
-unchanged and only multiply $\ell_{\mathrm{mow}}$ by $3$.
 
 The simulator computes the $k_i$ on the raster:
 at each engagement, the lawn cells whose centres are in $K$ and were in
@@ -1195,8 +1703,9 @@ engagements that cut nothing new.
   $a_K/w_{\max} \approx \SI{\cnum{lbengage}}{\metre}$, and not at all if
   $K$ is over grass it has already covered with the blades engaged).
   It is a guaranteed minimum, not a target. A path of parallel passes is
-  longer: it sweeps only $w < w_{\max}$ per metre along the straight passes,
-  neighbouring passes overlap, and the turns go over grass already cut. The
+  longer (Example~\ref{ex:boundhand}): it sweeps only $w < w_{\max}$ per metre
+  along the straight passes, neighbouring passes overlap, and the turns go over
+  grass already cut. The
   efficiency says how much of the mowing distance did useful work.
 \end{inwords}
 
@@ -1209,6 +1718,19 @@ the owner of the lawn. By this definition it depends on the distance driven in
 each of the three kinds and on the number of changes of direction, and on
 nothing else: the area cut twice costs time only through the distance driven
 to cut it.
+
+For example, the trajectory of Figure~\ref{fig:trajectory}
+(Example~\ref{ex:followhand}) has one segment of each kind and one change of
+direction, before its last segment. With the speeds of the default mower it
+takes
+\[
+  \frac{5}{\cnum{mvmow}} + \frac{\cnum{mhltwo}}{\cnum{mvturn}} +
+  \frac{\cnum{mhlthree}}{\cnum{mvrev}} + 1 \times \cnum{mtshift}
+  = \cnum{mhtone} + \cnum{mhttwo} + \cnum{mhtthree} + \cnum{mtshift}
+  = \SI{\cnum{mhtime}}{\second} .
+\]
+The last arc is the shortest of the three segments, but the stop and this arc
+together take more than a third of the time.
 
 \section{A first experiment: back and forth on a rectangle}
 \label{sec:experiment}
@@ -1308,6 +1830,21 @@ measures.
     ends, along the top and (thinner) along the bottom are not cut.}
   \label{fig:demo}
 \end{figure}
+
+Two lines of the table can be checked by hand. In the second version
+(Figure~\ref{fig:demo}, bottom), the blades are off in reverse, so
+$\ell_{\mathrm{mow}} = \cnum{demoroomlen} -
+\cnum{demoroomrev} = \SI{\cnum{demoroommow}}{\metre}$; the area cut is
+$\cnum{rectA} - \cnum{demoroommissed} =
+\SI{\cnum{demoroomcutA}}{\metre\squared}$, a coverage of
+$\cnum{demoroomcutA}/\cnum{rectA} = \cnum{demoroomcut}\,\%$; and
+\[
+  \eta = \frac{(A_{\mathrm{cut}} - \sum_i k_i)/w_{\max}}{\ell_{\mathrm{mow}}}
+  = \frac{(\cnum{demoroomcutA} - \cnum{demoroomkA})/\cnum{weff}}
+    {\cnum{demoroommow}} = \cnum{demoroometa} .
+\]
+This version cuts less of the lawn than the other, and yet has the better
+efficiency: the two measures must be read together.
 
 Neither version is acceptable. Running the passes to the edge cuts most of
 the lawn but drives off it at every turn: on a real lawn, into the flower bed

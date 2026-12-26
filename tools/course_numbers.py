@@ -467,6 +467,88 @@ def measuring(M, put):
     put("onepasseta", (w * lp - (aK - aB)) / (wmax * lp), "{:.2f}")
 
 
+def measuring_by_hand(M, put):
+    """Chapter 5: the small cases worked out by hand."""
+    from shapely.geometry import LineString, box
+    from shapely.ops import unary_union
+    from mowersim.coverage import effective_width, sample_step
+    from mowersim.geometry import Pose
+    from mowersim.paths import fastest
+    r, y, w = M.blade_radius, M.blade_lateral[0], rnd(M.cutting_width, 2)
+    # the trajectory of Figure "trajectory": radius 1.5 m, a quarter turn to the
+    # left, then a sixth of a turn in reverse
+    assert 1 / 1.5 < M.max_curvature
+    l2, l3 = rnd(1.5 * math.pi / 2, 3), rnd(1.5 * math.pi / 3, 3)
+    put("mhltwo", l2, "{:.3f}")
+    put("mhlthree", l3, "{:.3f}")
+    times = [rnd(5 / M.v_mow, 3), rnd(l2 / M.v_turn, 3), rnd(l3 / M.v_reverse, 3)]
+    for key, t in zip(("mhtone", "mhttwo", "mhtthree"), times):
+        put(key, t, "{:.3f}")
+    put("mhtime", sum(times) + M.t_shift)
+    # steps of 0.4 m: where the discs of two successive samples cross
+    put("mhcoarse", math.sqrt(r * r - 0.2 ** 2))
+    # samples while a cell on the line of a blade centre is under the blade
+    put("mhunder", 2 * r / sample_step(M, RES), "{:.0f}")
+    # Example "corner": P at 18.4 m, heading 0 then 20 degrees, border at 20 m
+    front, half, px = M.wheelbase + M.front_overhang, M.body_width / 2, 18.4
+    a, b = rnd(front * math.cos(math.radians(20)), 3), rnd(half * math.sin(math.radians(20)), 3)
+    put("mhcx", px, "{:.1f}")
+    put("mhcfront", px + front)
+    put("mhcgap", 100 * (20 - px - front), "{:.0f}")
+    put("mhca", a, "{:.3f}")
+    put("mhcb", b, "{:.3f}")
+    put("mhcend", px + a + b, "{:.3f}")
+    put("mhcoff", 100 * (px + a + b - 20), "{:.1f}")
+    # Example "boundhand": parallel passes over the 20 m x 12 m rectangle, their
+    # blade discs touching both ends, joined by the fastest turn
+    n = math.ceil(12 / w)
+    pass_length = 20 - 2 * r
+    spacing = (12 - w) / (n - 1)
+    turn = fastest(Pose(0, 0, 0), Pose(0, spacing, math.pi), M, before=False, after=False)
+    forward = rnd(sum(sg.length for sg in turn if not sg.reverse), 2)
+    aK = rnd(2 * 2 * y * r, 3) + rnd(math.pi * r * r, 3)
+    wmax = rnd(effective_width(M, M.max_curvature), 4)
+    bound = rnd((240 - aK) / wmax, 1)
+    straight, turns = n * pass_length, rnd((n - 1) * forward, 1)
+    put("mhideal", 240 / w, "{:.1f}")
+    put("mhq", 12 / w, "{:.1f}")
+    put("mhn", n, "{:d}")
+    put("mhnturn", n - 1, "{:d}")
+    put("mhnw", n * w)
+    put("mhdisc", 2 * r, "{:.1f}")
+    put("mhpass", pass_length, "{:.1f}")
+    put("mhstraight", straight, "{:.1f}")
+    put("mhturn", forward)
+    put("mhturns", turns, "{:.1f}")
+    put("mhtotal", straight + turns, "{:.1f}")
+    put("mhmore", 100 * (straight + turns) / bound - 100, "{:.0f}")
+    put("mhdiff", straight + turns - bound, "{:.1f}")
+    bound_n, bound_wn = rnd((240 - n * aK) / wmax, 1), rnd((240 - n * aK) / w, 1)
+    put("mhboundn", bound_n, "{:.1f}")
+    put("mhboundwn", bound_wn, "{:.1f}")
+    put("mhpct", 100 * straight / bound_n - 100, "{:.0f}")
+    put("mhgap", straight - bound_n, "{:.1f}")
+    put("mhgapw", bound_wn - bound_n, "{:.1f}")
+    put("mhgapover", straight - bound_wn, "{:.1f}")
+    swept = unary_union([LineString([(r, w / 2 + i * spacing + s), (20 - r, w / 2 + i * spacing + s)])
+                         .buffer(r, quad_segs=100) for i in range(n) for s in (y, -y)])
+    put("mhuncut", 240 - swept.intersection(box(0, 0, 20, 12)).area, "{:.1f}")
+    # Example "shifteddeck": the deck of Chapter 3 shifted by 0.2 m, full lock right
+    k, d = rnd(M.max_curvature, 4), M.deck_offset
+    y1, y2 = y + 0.2, -y + 0.2
+    first = rnd((y1 - y2) * (1 + (y1 + y2) / 2 * k), 4)
+    r1 = rnd(math.sqrt((d * k) ** 2 + (1 + y1 * k) ** 2), 4)
+    r2 = rnd(math.sqrt((d * k) ** 2 + (1 + y2 * k) ** 2), 4)
+    put("mhsone", first, "{:.4f}")
+    put("mhsrone", r1, "{:.4f}")
+    put("mhsrtwo", r2, "{:.4f}")
+    second = rnd(r * (r1 + r2), 4)
+    put("mhshalf", second, "{:.4f}")
+    wright = rnd(first + second, 3)
+    put("mhsright", wright, "{:.3f}")
+    put("mhsbound", (240 - aK) / wright, "{:.1f}")
+
+
 SLACK = 0.05          # the usual slack of c_1 (m), planning.planner.plan
 
 
@@ -725,7 +807,7 @@ def later_chapters(M, put):
     put("learnborder", inspect.signature(cell_time).parameters["border"].default)
 
 
-ALL = [raster_cells, next_pass, measuring, headland, swaths, ramps, later_chapters, mower_table, first_examples, full_lock, one_metre, blade_annulus, disc_gaps]
+ALL = [raster_cells, next_pass, measuring, measuring_by_hand, headland, swaths, ramps, later_chapters, mower_table, first_examples, full_lock, one_metre, blade_annulus, disc_gaps]
 
 
 def compute(M, put):

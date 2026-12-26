@@ -33,8 +33,9 @@ times under a blade belong to the same pass unless
 the mower has driven more than $g=2r+g_0$ between them: the length
 $2r$ of a blade disc in the direction of travel plus a margin $g_0$
 ($g=\SI{\cnum{ggap}}{\metre}$ by default). This rule never counts a pass too
-many, but merges two passes at most $g$ apart. In the turns the mower reverses
-with the blades off (many ride-on mowers stop the blades in reverse):
+many (Proposition~\bk{prop:passrule}), but merges two passes at most $g$
+apart. In the turns the mower reverses with the blades off (many ride-on mowers
+stop the blades in reverse):
 that is the flag $e_i$.
 \end{essdef}
 
@@ -169,7 +170,10 @@ For the $\SI{20}{\metre}\times\SI{12}{\metre}$ lawn
 \squared}$, $w_{\max}=\weff(\kmax)=\SI{\cnum{weff}}{\metre}$ and one
 engagement: $\ell_{\mathrm{mow}}\ge\SI{\cnum{lbound}}{\metre}$. With $w$ in
 place of $w_{\max}$ it would be $\SI{\cnum{lboundw}}{\metre}$: the turns,
-which sweep a little more per metre, lower the guaranteed minimum.
+which sweep a little more per metre, lower the guaranteed minimum. For
+comparison, \cnum{mhn} parallel passes mow \SI{\cnum{mhstraight}}{\metre}, and
+\SI{\cnum{mhtotal}}{\metre} with the forward arcs of the three-point turns that
+join them (Example~\bk{ex:boundhand}).
 \end{essex}
 
 \begin{essdef}[3]{Efficiency}{def:efficiency}

@@ -649,12 +649,17 @@ two arms.
       cut line
       contains the edge, so the end jump is $0$ at both its ends. If the
       inner corner of Figure~\ref{fig:endjump} is raised by a few centimetres,
-      the merge gives a single cell again.
-    \item \emph{Passes in another direction than the sweep.} The next section
-      mows each cell in a direction of its own, and merges the smallest cells
-      whatever their end jump. In Figure~\ref{fig:gardencells}, right, the
-      lowest pass of the cell $1$ runs on below the headland of the flower
-      bed; the other ones stop on its left.
+      the merge gives a single cell again. In Figure~\ref{fig:gardencells},
+      left, the passes make an angle of $6°$ with the top edge of the headland
+      of the flower bed: the highest pass of the cell $2$ runs on above this
+      headland; the other ones stop on its right.
+    \item \emph{Small cells, and passes in another direction than the sweep.}
+      The next section merges the smallest cells whatever their end jump, and
+      mows each cell in a direction of its own. In
+      Figure~\ref{fig:gardencells}, right, the narrow strip below the headland
+      of the flower bed is merged into the cell $1$, whose passes stop on the
+      left of this headland: no pass runs along the strip, and a part of it is
+      left to the turns or missed.
   \end{itemize}
   Such cells are still monotone and can be mowed, usually with longer turns.
 \end{aside}
@@ -708,11 +713,14 @@ the sweep. For each of them, it does the following.
 \end{description}
 It keeps the decomposition with the smallest total. One detail: the planner
 tests whether a cell is monotone on lines \SI{0.2}{\metre} apart only. A strip
-lower than this, in which the lines meet the cell twice, can escape the test: in
-Figure~\ref{fig:gardencells}, right, the horizontal lines that cross the lowest
-few centimetres of the headland of the tree meet the cell $3$ on both sides of
-this headland. (For the same reason, after the merge of a small cell, the cell
-can fail to be monotone in the direction of the sweep in such a strip.)
+lower than this, in which the lines meet the cell twice, can escape the test.
+This happens on the garden when the rings are driven closer to the boundary,
+with a margin of \SI{5}{\centi\metre} (\code{margin=0.05} in the code): one of
+the cells is then on the left of the tree, but its lower right corner runs on
+below the headland of the tree, and the horizontal lines that cross the lowest
+few centimetres of this headland meet the cell on both sides of it. (For the
+same reason, after the merge of a small cell, the cell can fail to be monotone
+in the direction of the sweep in such a strip.)
 
 \begin{example}{The L-shape, by hand}{lcut}
   Take the default mower, the lateral order and the interior of
@@ -763,7 +771,7 @@ can fail to be monotone in the direction of the sweep in such a strip.)
     \bottomrule
   \end{tabular}
   \end{center}
-  In each cell the length of the passes changes by less than \SI{10}{\percent}
+  In each cell the length of the passes changes by less than \SI{15}{\percent}
   with the direction, while the number of turns more than doubles. So the right
   cell gets horizontal passes and the left one vertical passes.
 
@@ -782,7 +790,7 @@ can fail to be monotone in the direction of the sweep in such a strip.)
 
 The two cells of the L-shape have the areas \SI{\cnum{decvert}}{\metre\squared}
 (left) and \SI{\cnum{dechoriz}}{\metre\squared} (right). On the garden the
-planner finds four cells (Figure~\ref{fig:gardencells}). There, the headland
+planner finds five cells (Figure~\ref{fig:gardencells}). There, the headland
 around each hole joins the headland along the border: the interior has two
 deep notches instead of holes, and some lines still meet it in several
 segments.
@@ -859,16 +867,20 @@ the drives to the two cells take less than the \SI{30}{\second} counted for
 each. With the
 order with jumps, they save
 \SI{\cnum{cpsavingskip}}{\minute} (\SI{\cnum{patl_shapeskiptime}}{\minute}
-there, \SI{\cnum{cpl_shapeskiptime}}{\minute} here): with the ends of the passes
-in line, the jumps pay off again. The
+there, \SI{\cnum{cpl_shapeskiptime}}{\minute} here). With the ends of the passes
+in line, the jumps pay off fully: they save
+\SI{\fpeval{round(\cnum{cpl_shapeadjacenttime} - \cnum{cpl_shapeskiptime},
+2)}}{\minute} over the lateral order, against
+\SI{\fpeval{round(\cnum{patl_shapeadjacenttime} - \cnum{patl_shapeskiptime},
+2)}}{\minute} with a single cell. The
 rectangle is a single cell, and its plan is that of
 Chapter~\ref{ch:swaths}. For the first time the planner has a plan for the
 garden, on all sides of its holes, with no collision, in
 \SI{\cnum{cpgardenadjacenttime}}{\minute} with the
 lateral order (Figure~\ref{fig:cellplans}, bottom) and
-\SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps. On the garden
-the jumps do not pay with this greedy order of the cells; with the order and
-the ways of mowing the cells of Chapter~\ref{ch:order} they do, in
+\SI{\cnum{cpgardenskiptime}}{\minute} with the order with jumps, which gives
+four cells instead of five. With the order and the ways of mowing the cells of
+Chapter~\ref{ch:order}, the plan with jumps takes
 \SI{\cnum{fingardentime}}{\minute}, which is
 \SI{\fpeval{round(\cnum{cpgardenskiptime} - \cnum{fingardentime},
 2)}}{\minute} less.
@@ -881,15 +893,17 @@ headland. The plan with jumps, which misses
 \SI{\cnum{cpneckarea}}{\metre\squared} between the flower bed and the border
 below it. The passage there is narrower than twice the distance from the third
 headland pass to the boundary, so neither this pass nor the interior goes
-through it, and the first two passes along each side leave a band up to
-\SI{\cnum{cpneckwidth}}{\metre} wide between them.
+through it, and the first two passes along each side leave between them a band
+up to \SI{\cnum{cpneckwidth}}{\metre} wide. The second pass is also cut there,
+where it turns too sharply (Section~\ref{sec:corners}), and its cut leaves a
+patch.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.65\textwidth]{figures/cell_plans}
   \caption{Plans cell by cell. Top: the L-shape in two cells with the order
     with jumps (three headland passes); the vertical passes of the left
-    cell turn in the headland at both ends. Bottom: the garden in four
+    cell turn in the headland at both ends. Bottom: the garden in five
     cells, passes in lateral order. Left: the path of the rear axle (blue
     forward, red reverse, grey blades off). Right: green cut once, orange twice
     or more, red missed.}

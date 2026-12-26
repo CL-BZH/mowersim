@@ -148,10 +148,10 @@ For $\zeta = 0$ the disc is empty and $\Omega_0 = \Omega$; from now on, $\zeta
 
   \emph{The hole.} To the right of the square, the points at the distance
   $\zeta$ are on the line $x = 10 + \zeta = \cnum{heox}$; above the square, on
-  the line $y = 7 + \zeta = \cnum{heoy}$. Must $Y = (10.5, 7.5)$ be excluded? It
-  is only $0.5$ from the line of each of the two sides that meet at $(10, 7)$.
+  the line $y = 7 + \zeta = \cnum{heoy}$. Must $Y = (10.6, 7.6)$ be excluded? It
+  is only $0.6$ from the line of each of the two sides that meet at $(10, 7)$.
   But the nearest point of the hole is this corner itself, at the distance
-  $\sqrt{0.5^2 + 0.5^2} = 0.707 > \cnum{cone}$: $Y$ is allowed. Round the
+  $\sqrt{0.6^2 + 0.6^2} = 0.849 > \cnum{cone}$: $Y$ is allowed. Round the
   corner of the hole, the points at the distance $\zeta$ are on an arc of
   circle, not on two lines that meet. These lines meet at $(\cnum{heox},
   \cnum{heoy})$, which is $\cnum{cone} \times \sqrt2 =
@@ -193,21 +193,21 @@ For $\zeta = 0$ the disc is empty and $\Omega_0 = \Omega$; from now on, $\zeta
       \draw[thick, blue!70!black, dashed] (\z,0) -- (\z,\z) -- (0,\z);
     \end{scope}
     \draw[black!60] (-0.4,-0.4) rectangle (1,1);
-    \draw[densely dotted] (0,0) -- (0.5,0.5);
+    \draw[densely dotted] (0,0) -- (0.6,0.6);
     \draw[<->] (0,-0.2) -- node[below] {$\zeta$} (\z,-0.2);
     \fill (0,0) circle (0.018) node[below left=1pt, fill=white, inner sep=1pt]
       {$(10, 7)$};
-    \fill[red!70!black] (0.5,0.5) circle (0.022);
-    \node[red!70!black, right=2pt, inner sep=1pt] at
-      (0.5,0.49) {$Y$};
+    \fill[red!70!black] (0.6,0.6) circle (0.022);
+    \node[red!70!black, below right=1pt, inner sep=1pt] at
+      (0.6,0.6) {$Y$};
     \fill (\z,\z) circle (0.018);
-    \node[above] at (\z,\z) {sharp corner};
+    \node[above, xshift=-6pt] at (\z,\z) {sharp corner};
   \end{tikzpicture}
   \end{minipage}
   \caption{Example~\ref{ex:offsetrect}. Left: the lawn (green) with its hole
     (hatched), and the boundary of $\Omega_\zeta$ (blue), to scale. Right: the
     corner $(10, 7)$ of the hole (small square on the left), enlarged. The point
-    $Y = (10.5, 7.5)$ is inside the sharp corner of the two lines (dashed), and
+    $Y = (10.6, 7.6)$ is inside the sharp corner of the two lines (dashed), and
     yet farther than $\zeta$ from the hole.}
   \label{fig:offsetrect}
 \end{figure}
@@ -474,8 +474,10 @@ least $b_{\max} + m$ from it, where $m$ is a safety margin and $b_{\max}$ the
 half-width of the mower: the largest $|b|$ over the points $(a, b)$ of its
 outline, in the mower frame. For the default mower the widest part is the
 deck housing, so $b_{\max} = w/2 + m_{\mathrm{deck}} =
-\SI{\cnum{bmax}}{\metre}$, and $m = \SI{\cnum{mgcm}}{\centi\metre}$. In a
-turn, the mower can need more room.
+\SI{\cnum{bmax}}{\metre}$. The margin is a choice: here, $m =
+\SI{\cnum{mgcm}}{\centi\metre}$. It must cover the errors of the real mower,
+which does not follow its path exactly; Section~\ref{sec:margin} explains how to
+choose it. In a turn, the mower can need more room.
 
 Take a quarter turn to the left at full lock, with
 $R = \SI{\cnum{flRtwo}}{\metre}$, that brings the mower back parallel to a fence
@@ -783,7 +785,7 @@ with a slack $\varepsilon \ge 0$, the same all along the ring
     \node[above] at (-0.06,2.2) {outside};
     \fill[red!30] (0,0) rectangle (\cnum{conestrip},0.5);
     \fill[green!40] (\cnum{conestrip},0) rectangle (\cnum{conefar},0.5);
-    \node at (0.62,0.25) {cut by the first headland pass, width $w$};
+    \node at (\cnum{cone},0.25) {cut by the first headland pass, width $w$};
     % the mower's half width, from its right side to P
     \draw[thick, blue!70!black] (\cnum{cone},0.6) -- (\cnum{cone},2.2);
     \node[above, blue!70!black] at (\cnum{cone},2.2) {$P$ on the first pass};
@@ -793,16 +795,18 @@ with a slack $\varepsilon \ge 0$, the same all along the ring
       (\cnum{mgm},0.6) -- (\cnum{mgm},1.6);
     \draw[<->] (0,-0.35) -- (\cnum{cone},-0.35) node[midway, below] {$\zeta_1$};
     \draw[<->] (0,0.75) -- (\cnum{conestrip},0.75);
-    \node[red!70!black, right] at (0.14,0.75) {$\zeta_1 - w/2$: not cut};
+    \node[red!70!black, right] at (\cnum{conestrip},0.75)
+      {$\zeta_1 - w/2$: not cut};
     % the box enlarged on the right
-    \draw[black!60] (-0.01,1.0) rectangle (0.12,1.75);
-    \draw[black!60] (0.12,1.375) -- (1.19,1.375);
-    % the first 12 cm, enlarged 4 times across the boundary
-    \begin{scope}[shift={(1.25,0)}, xscale=4]
-      \fill[pattern=north east lines, pattern color=black!40] (-0.015,0)
+    \draw[black!60] (-0.01,1.0) rectangle (0.25,1.75);
+    \draw[black!60] (0.25,1.375) -- (1.22,1.375);
+    % the first 25 cm, enlarged twice across the boundary
+    \begin{scope}[shift={(1.27,0)}, xscale=2]
+      \fill[pattern=north east lines, pattern color=black!40] (-0.025,0)
         rectangle (0,2.2);
       \draw[thick] (0,0) -- (0,2.2);
-      \fill[red!30] (0,0) rectangle (0.12,0.5);
+      \fill[red!30] (0,0) rectangle (\cnum{conestrip},0.5);
+      \fill[green!40] (\cnum{conestrip},0) rectangle (0.25,0.5);
       \draw[densely dotted] (\cnum{mgm},0.5) -- (\cnum{mgm},1.9)
         (\cnum{mgslack},0.5) -- (\cnum{mgslack},2.2);
       \draw[<->] (0,0.9) -- node[below] {$m$} (\cnum{mgm},0.9);
@@ -810,7 +814,7 @@ with a slack $\varepsilon \ge 0$, the same all along the ring
         (\cnum{mgslack},1.5);
       \node[above, font=\footnotesize, align=center] at (\cnum{mgslack},2.2)
         {side of\\ the mower};
-      \draw[black!60] (-0.015,0) rectangle (0.12,2.2);
+      \draw[black!60] (-0.025,0) rectangle (0.25,2.2);
     \end{scope}
   \end{tikzpicture}
   \caption{Cross-section of the first headland pass, at right angles to the
@@ -821,8 +825,8 @@ with a slack $\varepsilon \ge 0$, the same all along the ring
     so that the side of the mower stays $m + \varepsilon$ from it. The
     blades cut a band of width $w$ centred on the pass; the strip of width
     $\zeta_1 - w/2$ next to the boundary (red) is out of their reach. Right: the
-    first \SI{12}{\centi\metre} next to the boundary (the small box) enlarged
-    4 times across the boundary, with the margin $m$ and the slack
+    first \SI{25}{\centi\metre} next to the boundary (the small box) enlarged
+    twice across the boundary, with the margin $m$ and the slack
     $\varepsilon$ between the boundary and the side of the mower.}
   \label{fig:clearance}
 \end{figure}
@@ -908,7 +912,7 @@ margin $m$, up to the precision of the raster of this test.
         \cnum{slgardenstrip5} &
         \cnum{slgardenpatch5} & \cnum{slgardentrim5} &
         \cnum{slgardenhits5} &
-        $\mathbf{\cnum{slgardentotal5}}$ \\
+        refused (\cnum{slgardentotal5}) \\
       & 0.10 & \cnum{slgardenF10} & \cnum{slgardenT10} &
         \cnum{slgardenstrip10} &
         \cnum{slgardenpatch10} & \cnum{slgardentrim10} &
@@ -918,7 +922,17 @@ margin $m$, up to the precision of the raster of this test.
         \cnum{slgardenstrip15} &
         \cnum{slgardenpatch15} & \cnum{slgardentrim15} &
         \cnum{slgardenhits15} &
-        \cnum{slgardentotal15} \\
+        refused (\cnum{slgardentotal15}) \\
+      & 0.20 & \cnum{slgardenF20} & \cnum{slgardenT20} &
+        \cnum{slgardenstrip20} &
+        \cnum{slgardenpatch20} & \cnum{slgardentrim20} &
+        \cnum{slgardenhits20} &
+        $\mathbf{\cnum{slgardentotal20}}$ \\
+      & 0.25 & \cnum{slgardenF25} & \cnum{slgardenT25} &
+        \cnum{slgardenstrip25} &
+        \cnum{slgardenpatch25} & \cnum{slgardentrim25} &
+        \cnum{slgardenhits25} &
+        \cnum{slgardentotal25} \\
       & 0.45 & \cnum{slgardenF45} & \cnum{slgardenT45} &
         \cnum{slgardenstrip45} &
         \cnum{slgardenpatch45} & \cnum{slgardentrim45} &
@@ -931,33 +945,40 @@ margin $m$, up to the precision of the raster of this test.
   \SI{16}{\metre\squared} of patches, and \SI{\cnum{slrectangleT0}}{\metre} of
   ring trimmed. With \SI{5}{\centi\metre}, every corner can be driven. The strip
   along the boundary costs $0.05 \times 64 =
-  \SI{\cnum{slrectangletotal5}}{\metre\squared}$, ten times less than
-  the breaks: the planner stops there.
+  \SI{\cnum{slrectangletotal5}}{\metre\squared}$, twelve times less than the
+  total without slack: the planner stops there.
 
-  \emph{The garden.} The slack \SI{0.05}{\metre} leaves one break, at the sharp
-  tip on the left, and the total $\cnum{slgardenstrip5} + \cnum{slgardenpatch5}
-  + \cnum{slgardentrim5} = \SI{\cnum{slgardentotal5}}{\metre\squared}$. A larger
-  slack does not always save a break: at \SI{0.15}{\metre}, the ring folds back
-  on itself on each side of the tip, and has three breaks instead of one. The
-  planner goes on up to \SI{\cnum{hlgardenfit}}{\metre}, where every corner can
-  at last be driven; but the strip alone then costs more than three times as
-  much. (The slacks in between are not shown: their totals are all above
-  \SI{35}{\metre\squared}.)
+  \emph{The garden.} The slacks $0$, $0.05$ and \SI{0.15}{\metre} are refused:
+  with each of them, a piece of the ring still comes too close to the boundary.
+  With \SI{0.10}{\metre}, the ring has three breaks, all near the sharp tip on
+  the left, and more than \SI{10}{\metre} of it are trimmed. With
+  \SI{0.20}{\metre}, only two breaks are left, and hardly anything is trimmed:
+  the strip is wider, but the total $\cnum{slgardenstrip20} +
+  \cnum{slgardenpatch20} + \cnum{slgardentrim20} =
+  \SI{\cnum{slgardentotal20}}{\metre\squared}$ is the least of all. A larger
+  slack does not always save a break: at \SI{0.25}{\metre}, there are four.
+  (Section~\ref{sec:corners} explains where the breaks come from.)
+  The planner goes on up to \SI{\cnum{hlgardenfit}}{\metre}, where every
+  corner can at last be driven; but the strip alone then costs much more than
+  the best total. (The slacks between $0.25$ and \SI{\cnum{hlgardenfit}}{\metre}
+  are not shown: their totals are all above \SI{45}{\metre\squared}.)
 \end{example}
 
-For the default mower, on the three example lawns, the planner keeps
-$\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
-\SI{\cnum{hlgardenc}}{\metre}$: every corner fits on the rectangle and the
-L-shape, and the garden accepts \cnum{hlgardencutrings} break, at its
-sharp tip. Along a
+For the default mower, on the rectangle and on the L-shape, the planner keeps
+$\varepsilon = \SI{\cnum{hlrectangleslack}}{\metre}$ and $\zeta_1 =
+\SI{\cnum{hlrectanglec}}{\metre}$, with which every corner fits. On the garden
+it keeps $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$ and $\zeta_1 =
+\SI{\cnum{hlgardenc}}{\metre}$, with two breaks in the first ring. Along a
 straight stretch of the boundary, a strip of width $\zeta_1 - w/2$
-(\SI{\cnum{conestrip}}{\metre} here) is out of reach of the blades: on a real
-lawn, the job of a string trimmer (Figure~\ref{fig:clearance}). Along a curved
-stretch of the boundary the strip is wider. Where the ring turns left, the arcs
-that follow the curve are pushed
+(\SI{\cnum{conestrip}}{\metre} on the first two lawns,
+\SI{\fpeval{round(\cnum{hlgardenc} - \cnum{mwhalf}, 2)}}{\metre} on the garden)
+is out of reach of the blades: on a real lawn, the job of a string trimmer
+(Figure~\ref{fig:clearance}). Along a curved stretch of the boundary the strip
+is wider. Where the ring turns left, the arcs that follow the curve are pushed
 away from the boundary (Section~\ref{sec:curved}). Where the ring turns right,
 round a convex hole for instance, the centre $C$ of the arc is on the side of
-the boundary, and the deck, ahead of the rear axle, is farther from $C$ than the
+the boundary, and the deck, ahead of the rear axle, is farther from $C$ than
+the
 axle: the blade centre nearest to the boundary, $(d, y_2)$ with $y_2 = -(w/2 -
 r)$, is at $\sqrt{d^2 + (R + y_2)^2} > R + y_2$ from $C$.
 
@@ -1149,7 +1170,8 @@ line still suffice? The answer depends on the side to which the ring turns
       \fill[red!70!black] (1.55,-0.475) circle (0.05);
     \end{scope}
     \fill (0,0) circle (0.035) node[left] {$C$};
-    \draw[red!70!black, densely dotted] (0,0) -- (1.55,-2.86);
+    \draw[red!70!black, densely dotted] (0,0) --
+      (1.55,-\cnum{herone}-0.475);
     \node at (0.75,-3.65) {(a)};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=1.02, >=Stealth, font=\small]
@@ -1172,7 +1194,8 @@ line still suffice? The answer depends on the side to which the ring turns
       \fill[red!70!black] (1.55,-0.475) circle (0.05);
     \end{scope}
     \fill (0,0) circle (0.035) node[left] {$C$};
-    \draw[red!70!black, densely dotted] (0,0) -- (1.55,-2.402);
+    \draw[red!70!black, densely dotted] (0,0) --
+      (1.55,-\cnum{herthree}-0.475);
     \node at (0.75,-3.65) {(b)};
   \end{tikzpicture}\hfill
   \begin{tikzpicture}[scale=1.02, >=Stealth, font=\small]
@@ -1184,10 +1207,10 @@ line still suffice? The answer depends on the side to which the ring turns
       \fill[pattern=north east lines, pattern color=black!40] (0,0)
         circle (1.2);
       \draw[thick, green!40!black] (0,0) circle (1.2);
-      \draw[blue!70!black, thick] (0,0) circle (1.815);
-      \draw[red!70!black, densely dashed] (0,0) circle (1.3);
+      \draw[blue!70!black, thick] (0,0) circle (1.2+\cnum{cone});
+      \draw[red!70!black, densely dashed] (0,0) circle (1.2+\cnum{mgslack});
     \end{scope}
-    \begin{scope}[shift={(0,1.815)}]
+    \begin{scope}[shift={(0,1.2+\cnum{cone})}]
       \draw[fill=orange!20, draw=orange!60!black] (-0.45,-0.475) rectangle
         (1.55,0.475);
       \draw[fill=black!15, draw=black!60] (0.27,-0.515) rectangle (0.83,0.515);
@@ -1203,7 +1226,7 @@ line still suffice? The answer depends on the side to which the ring turns
     inwards (dotted: before the push): the circle of the corner is inside the
     lawn. (c) Round a hole of radius \SI{1.2}{\metre}: no
     point of the mower enters the dashed circle, of radius $\rho_{\max} -
-    b_{\max} = \SI{1.3}{\metre}$.}
+    b_{\max} = \SI{\fpeval{1.2 + \cnum{mgslack}}}{\metre}$.}
   \label{fig:push}
 \end{figure}
 
@@ -1242,7 +1265,7 @@ gained is counted.
   The border is a circle of radius \SI{3}{\metre}, drawn as a polygon with so
   many sides that the ring is nearly a circle too, of radius $\rho_{\max}$
   (Example~\ref{ex:bendcorner}). For the default mower and the slack
-  $\varepsilon = \SI{\cnum{hlgardenslack}}{\metre}$:
+  $\varepsilon = \SI{\cnum{hlrectangleslack}}{\metre}$:
   \begin{enumerate}
     \item \emph{Before the push.} The ring has the radius $3 - \zeta_1 = 3 -
       \cnum{cone} = \SI{\cnum{herone}}{\metre}$, and the front right corner
@@ -1287,9 +1310,10 @@ radius $\rho \ge \Rmin$ tangent to the two shifted edges, and shift back
   \begin{minipage}[c]{0.56\textwidth}
   \begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
     \def\a{34.394}
+    \def\z{\cnum{cone}}
     \fill[pattern=north east lines, pattern color=black!40]
-      (-6,-0.9) rectangle (0.9,-0.615) (0.615,-0.615) rectangle (0.9,6.2);
-    \draw[thick, green!40!black] (-6,-0.615) -- (0.615,-0.615) -- (0.615,6.2);
+      (-6,-1) rectangle (1,-\z) (\z,-\z) rectangle (1,6.2);
+    \draw[thick, green!40!black] (-6,-\z) -- (\z,-\z) -- (\z,6.2);
     % the two edges of the ring, and the same shifted
     \draw[densely dotted] (-6,0) -- (0,0) -- (0,6.2);
     \draw[densely dotted, blue!70!black] (-4.6,1) -- (-1,1) -- (-1,4.6);
@@ -1306,7 +1330,7 @@ radius $\rho \ge \Rmin$ tangent to the two shifted edges, and shift back
     \node[blue!70!black] at (-5.0,0.65) {shift};
     \node[blue!70!black] at (-1.95,1.75) {turn};
     \node[blue!70!black, left] at (-1.05,3.6) {shift back};
-    \draw[<->] (-4.9,0) -- (-4.9,-0.615) node[midway, right] {$\zeta_1$};
+    \draw[<->] (-4.9,0) -- (-4.9,-\z) node[midway, right] {$\zeta_1$};
     \fill (0,0) circle (0.045) node[above left] {corner};
     % the mower in the last arc, 24.9 degrees before its end
     \begin{scope}[shift={(-0.2659,4.4568)}, rotate=65.1]
@@ -1406,11 +1430,20 @@ b_{\max})$ otherwise. For the default mower, the least of these values over the
 shifts $\Delta y > 0$ and the radii $R_s$ of the search is
 \SI{\cnum{shiftleast}}{\metre} (for $\Delta y = \SI{0.1}{\metre}$, $R_s =
 8\Rmin$; Example~\ref{ex:leastshift}). On the first ring only the slack
-$\varepsilon$ is free on that side, and \SI{\cnum{hlgardenslack}}{\metre} is
-kept on the three example lawns; therefore no turn with a shift $\Delta y > 0$
-fits there along straight edges. On these lawns, the corners that are not cut
-are all plain arcs or manoeuvres with reverse. With a slack of \SI{0.1}{\metre},
-more than $e(8\Rmin) = \SI{\cnum{sweeight}}{\metre}$, the shift back fits.
+$\varepsilon$ is free on that side. On the rectangle and on the L-shape, the
+slack \SI{\cnum{hlrectangleslack}}{\metre} is less than this value; therefore no
+turn with a shift $\Delta y > 0$ fits there on the first ring. With a slack of
+\SI{0.1}{\metre}, more than $e(8\Rmin) = \SI{\cnum{sweeight}}{\metre}$, the
+shift back fits. This is the case on the garden, whose slack is
+\SI{\cnum{hlgardenslack}}{\metre}, but there the edges are too short. A shift
+and a turn by $90°$ to the right start at least $2R_s\sin\alpha + \rho - \Delta
+y = \SI{\cnum{shiftroom}}{\metre}$ before the corner (for $\Delta y =
+\SI{0.1}{\metre}$, $R_s = 2\Rmin$, $\rho = \Rmin$). At each corner of the flower
+bed, one of the two edges of the first ring is $3 + 2\zeta_1 =
+\SI{\fpeval{3 + 2 * \cnum{hlgardenc}}}{\metre}$ long, and only half of this
+edge, \SI{\cnum{bedhalf}}{\metre}, may be used, since there is a corner at its
+other end too. So, on the first rings of the three lawns, the corners that are
+not cut are all plain arcs or manoeuvres with reverse.
 
 \begin{example}{The gentlest shift}{leastshift}
   Take the smallest shift and the widest arcs, $\Delta y = \SI{0.1}{\metre}$ and
@@ -1430,7 +1463,7 @@ more than $e(8\Rmin) = \SI{\cnum{sweeight}}{\metre}$, the shift back fits.
     \cos\cnum{hesdiff}° - \cnum{hesRb} = \SI{\cnum{shiftleast}}{\metre} ,
   \]
   \SI{3}{\milli\metre} more than the slack of
-  \SI{\cnum{hlgardenslack}}{\metre}.
+  \SI{\cnum{hlrectangleslack}}{\metre}.
 \end{example}
 
 \paragraph{Manoeuvre with reverse.}
@@ -1476,11 +1509,11 @@ round the flower bed of the garden, the manoeuvre starts at the corner itself
 the next edge.
 
 \paragraph{No manoeuvre.}
-At a sharp tip of the border (the left tip of the garden,
-Figure~\ref{fig:headlands}), or where the offset region pinches
-(Figure~\ref{fig:offsets}, middle), the ring can have a corner that turns so
-much that the ring almost comes back on itself, for which neither manoeuvre
-fits. The ring is then cut there: it stops \SI{1}{\metre} before and after the
+Neither manoeuvre may fit: at a sharp tip of the border (the left tip of the
+garden, Figure~\ref{fig:headlands}), or where the offset region pinches
+(Figure~\ref{fig:offsets}, middle) and the ring turns so much that it almost
+comes back on itself (the second ring of the garden, below the flower bed). The
+ring is then cut there: it stops \SI{1}{\metre} before and after the
 corner (less if the edges are shorter), becomes an open path, which the mower
 drives in the direction whose start it reaches faster, and is trimmed at both
 ends to its longest stretch where the mower's outline stays on the lawn.
@@ -1493,6 +1526,35 @@ them. For example, where a right angle has been cut off by an edge of
 $1/\sqrt2 = \SI{0.71}{\metre}$ from each. This is
 not done when those edges are parallel, or when the meeting point is more
 than \SI{4}{\metre} from either corner.
+
+This rule explains the breaks of the first ring of the garden
+(Example~\ref{ex:slackrun}). Near the sharp tip, the bends are pushed inwards
+(Section~\ref{sec:curved}) by distances that change quickly from one vertex to
+the next, and on each side of the tip the pushed ring gets a corner to the right
+and, about \SI{0.5}{\metre} farther, a corner to the left. These two corners are
+merged. But the edge before them and the edge after them are nearly parallel, so
+their lines meet far away, about \SI{3}{\metre} from the two corners. The merged
+ring goes there and comes back: it has a spike (Figure~\ref{fig:tipfold}, left).
+At the end of the spike the ring turns by almost $180°$ and no manoeuvre fits.
+With one spike on each side of the tip, and the tip itself, this makes three
+breaks. With the slack of \SI{\cnum{hlgardenslack}}{\metre}, the spike is a
+little shorter than \SI{2}{\metre}: the corners at its two ends are merged in
+their turn, and the spike disappears (Figure~\ref{fig:tipfold}, right). Two
+breaks are left: the tip, and a vertex below it that turns by little more than
+$20°$, so that it is a corner and no longer a bend, between edges too short for
+a manoeuvre.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/tip_fold}
+  \caption{The first ring at the sharp tip of the garden, for two slacks
+    $\varepsilon$ (axes in metres; the arcs of the bends are not drawn). Green:
+    the lawn; orange: the ring once its bends are pushed inwards; blue: the same
+    ring once its close corners are merged; red dots: the corners where the ring
+    is cut. Left: on each side of the tip, the merged ring has a spike. Right:
+    without the spikes.}
+  \label{fig:tipfold}
+\end{figure}
 
 \section{How many headland passes?}
 \label{sec:howmany}
@@ -1600,7 +1662,7 @@ is: two rings. The next proposition is this count, for any mower.
     \fill[green!55] (\cnum{ringtwoin},1.1) rectangle (\cnum{hpreach},1.5);
     \node at (\cnum{ringtwo},1.3) {ring 2};
     \fill[green!25] (\cnum{hpdeckback},0.4) rectangle (3.2,0.8);
-    \node at (2.95,0.6) {main passes};
+    \node at (2.99,0.6) {main passes};
     \draw[densely dotted] (\cnum{hpdeckback},0) -- (\cnum{hpdeckback},0.9)
     (\cnum{hpstop},0) -- (\cnum{hpstop},0.9)
       (\cnum{hpreach},1.0) -- (\cnum{hpreach},1.6);

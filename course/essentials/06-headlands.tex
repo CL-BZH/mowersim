@@ -32,18 +32,21 @@ passes, the cutting width $w$ less a small overlap $o$
 walked with the lawn on its left; the first clearance is
 $\zeta_1=b_{\max}+m+\varepsilon$, with $b_{\max}$ the half-width of the mower
 at its widest, the deck housing ($\SI{\cnum{bmax}}{\metre}$), $m$ a safety
-margin ($\SI{\cnum{mgcm}}{\centi\metre}$) and $\varepsilon$ a slack chosen
-by the planner in steps of \SI{5}{\centi\metre}, minimising
-$\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$ ($\ell_\partial$
-the length of the boundary, $F$ the breaks of the first ring: corners without a
-collision-free path, counted \SI{4}{\metre\squared} each; a slack with which
-the mower still comes closer than $m$ to the boundary along the first ring, once
-trimmed, is refused; $\ell_{\mathrm{trim}}$ the length trimmed off this ring).
-On the example lawns
-$\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
+margin ($\SI{\cnum{mgcm}}{\centi\metre}$; course, Section~\bk{sec:margin}) and
+$\varepsilon$ a slack chosen by the planner in steps of \SI{5}{\centi\metre},
+minimising $\varepsilon\ell_\partial+4F+\lambda\,\ell_{\mathrm{trim}}$
+($\ell_\partial$ the length of the boundary, $F$ the breaks of the first ring:
+corners without a collision-free path, counted \SI{4}{\metre\squared} each; a
+slack with which the mower still comes closer than $m$ to the boundary along
+the first ring, once trimmed, is refused; $\ell_{\mathrm{trim}}$ the length
+trimmed off this ring).
+On the rectangle and the L-shape
+$\varepsilon=\SI{\cnum{hlrectangleslack}}{\metre}$ and
 $\zeta_1=\SI{\cnum{cone}}{\metre}$; along a straight border a strip of width
 $\zeta_1-w/2=\SI{\cnum{conestrip}}{\metre}$ stays out of reach of the
-blades.
+blades. On the garden, with its sharp tip,
+$\varepsilon=\SI{\cnum{hlgardenslack}}{\metre}$ and
+$\zeta_1=\SI{\cnum{hlgardenc}}{\metre}$.
 \end{essdef}
 
 \essfig[0.85\linewidth]{figures/offsets}{The garden offset by
@@ -154,7 +157,7 @@ changing its heading.}
         out less); keep the first path that keeps the whole mower on the
         lawn. The last arc of the shift back swings out by
         \SI{\cnum{shiftleast}}{\metre} or more for the default mower: with the
-        slack of \SI{\cnum{hlgardenslack}}{\metre}, on the first ring
+        slack of \SI{\cnum{hlrectangleslack}}{\metre}, on the first ring
         and along straight edges, only $\Delta y=0$, a plain arc, can fit.
   \item Otherwise, a \emph{manoeuvre with reverse}: leave the ring a
         distance $g_b$ before the corner and join the outgoing edge $g_b$ after
@@ -215,7 +218,7 @@ $n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
   \fill[green!55] (\cnum{ringtwoin},1.1) rectangle (\cnum{hpreach},1.5);
   \node at (\cnum{ringtwo},1.3) {ring 2};
   \fill[green!25] (\cnum{hpdeckback},0.4) rectangle (3.2,0.8);
-  \node at (2.95,0.6) {main passes};
+  \node at (2.99,0.6) {main passes};
   \draw[densely dotted] (\cnum{hpdeckback},0) -- (\cnum{hpdeckback},0.9)
   (\cnum{hpstop},0) -- (\cnum{hpstop},0.9)
     (\cnum{hpreach},1.0) -- (\cnum{hpreach},1.6);

@@ -521,7 +521,68 @@ def swept_share(lawn, traj, step=0.05):
 
 
 # the slacks (cm) printed in the table of ex:slackrun
-SLACK_ROWS = {"rectangle": (0, 5), "garden": (0, 5, 10, 15, 45)}
+SLACK_ROWS = {"rectangle": (0, 5), "garden": (0, 5, 10, 15, 20, 25, 45)}
+
+
+def fig_tip_fold():
+    """The first ring at the sharp tip of the garden for two slacks, before and after
+    its close corners are merged, with the corners where it is cut (sec:corners)."""
+    from unittest import mock
+
+    import mowersim.planning.headland as H
+    from mowersim.planning.common import Checker
+    lawn = example_lawns()["garden"]
+    ck, base = Checker(lawn, M, MARGIN), lateral_half_width(M) + MARGIN
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    for ax, slack, wanted in ((axes[0], 0.10, 3), (axes[1], 0.20, 2)):
+        rings, cuts = [], []
+        merge, solve = H.merge_close_corners, H.solve_corner
+
+        def spy_merge(pts, *a, **k):
+            out = merge(pts, *a, **k)
+            rings.append((np.array(pts), np.array(out)))
+            return out
+
+        def spy_solve(vx, *a, **k):
+            found = solve(vx, *a, **k)
+            if not found:
+                cuts.append(np.array(vx.p))
+            return found
+        with mock.patch.object(H, "merge_close_corners", spy_merge), \
+                mock.patch.object(H, "solve_corner", spy_solve):
+            H.rings_at(lawn, base + slack, M, ck, base + slack, False)
+        assert len(cuts) == wanted and all(p[0] < 6 for p in cuts)
+        draw_lawn(ax, lawn, alpha=0.5)
+        pushed, merged = max(rings, key=lambda r: np.ptp(r[0][:, 0]))   # the border's ring
+        for pts, col, lw, z in ((pushed, "#ef6c00", 2.6, 4), (merged, "#1565c0", 1.0, 5)):
+            pts = np.vstack([pts, pts[:1]])
+            ax.plot(pts[:, 0], pts[:, 1], "-", color=col, lw=lw, zorder=z)
+            ax.plot(pts[:, 0], pts[:, 1], "o", color=col, ms=lw + 1.2, zorder=z)
+        for p in cuts:
+            ax.plot(*p, "o", color="#c62828", ms=6, zorder=6)
+        ax.set_xlim(0, 7.5)
+        ax.set_ylim(7, 15)
+        ax.set_aspect("equal")
+        ax.tick_params(labelsize=7)
+        ax.set_title(f"ε = {slack:.2f} m: {len(cuts)} breaks")
+    fig.tight_layout(w_pad=3)
+    save(fig, "tip_fold.pdf")
+
+
+def numbers_shift_room():
+    """sec:corners: the least distance before a right angle to the right at which a turn
+    with a shift can start, over the search of the planner, and half of the short edges
+    of the garden's first ring round the flower bed."""
+    from mowersim.planning.headland import corner_path
+    R = M.min_radius
+    room = min(max(corner_path(np.zeros(2), 0.0, -math.pi / 2, -math.pi / 2, float(dy), rho,
+                               k * R)[1:])
+               for dy in np.arange(0.1, 1.51, 0.1) for rho in (R, R + 0.5, R + 1, R + 2)
+               for k in (2, 4, 8))
+    half = 1.5 + float(NUMS[_GROUP[0]]["hlgardenc"])
+    assert half < room
+    put("shiftroom", room, "{:.3f}")
+    put("bedhalf", half, "{:.3f}")
 
 
 def fig_headlands():
@@ -805,15 +866,16 @@ def fig_short_jump():
     ax.axvline(room, color=red, lw=1.0, ls="--")
     ax.axvline(reach, color="#1565c0", lw=0.9, ls=":")
     ax.plot([X[k]], [Y[k]], "o", color="#1565c0", ms=3.5, zorder=9)
-    w, h = 0.15, 0.24
+    w = reach - room + 0.14
+    h = 1.6 * w
     ax.set_xlim(room - 0.07, room - 0.07 + w)
     ax.set_ylim(Y[k] - h / 2, Y[k] + h / 2)
     ax.set_aspect("equal")
-    ax.annotate("", xy=(reach, Y[k] + 0.09), xytext=(room, Y[k] + 0.09),
+    ax.annotate("", xy=(reach, Y[k] + 0.3 * h), xytext=(room, Y[k] + 0.3 * h),
                 arrowprops=dict(arrowstyle="<->", color="k", lw=0.8, shrinkA=0, shrinkB=0,
                                 mutation_scale=6))
-    ax.text(room - 0.006, Y[k] + 0.09, f"{100 * (reach - room):.1f} cm", fontsize=7,
-            ha="right", va="center", zorder=10,
+    ax.text((room + reach) / 2, Y[k] + 0.35 * h, f"{100 * (reach - room):.1f} cm", fontsize=7,
+            ha="center", va="bottom", zorder=10,
             bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
     ax.set_xticks([round(room, 2), round(border, 2)])
     ax.tick_params(labelsize=7)
@@ -824,6 +886,53 @@ def fig_short_jump():
     axes[0].add_patch(box)
     fig.tight_layout(w_pad=0.6)
     save(fig, "short_jump.pdf")
+
+
+def numbers_l_turns():
+    """sec:plan: the turns of the L-shape in the order with jumps. Those from the short
+    passes to the long ones, at their right ends, are much slower than the others."""
+    pp = _plan("l_shape", "skip")[2]["passes_plan"]
+    length = [float(np.linalg.norm(x.b - x.a)) for x in (pp.swaths[j] for j in pp.order)]
+    turns = _turn_times(pp)
+    slow = [(i, t) for i, _, t in turns if t > 15]
+    assert all(abs(length[i] - length[i - 1]) > 5 for i, _ in slow) and len(slow) == 3
+    rest = [t for _, back, t in turns if t <= 15 and not back]
+    assert len(rest) == len(turns) - 4              # one turn over the last gap
+    put("lslowmin", min(t for _, t in slow), "{:.0f}")
+    put("lslowmax", max(t for _, t in slow), "{:.0f}")
+    put("lfastmax", max(rest), "{:.1f}")
+    ta, ts = (float(NUMS[_GROUP[0]][f"patl_shape{p}time"]) for p in ("adjacent", "skip"))
+    put("patsavingl", 100 * (ta - ts) / ta, "{:.1f}")
+
+
+def numbers_loop_plan():
+    """sec:plan: the plan of the rectangle with jumps, with the loop over the short jump
+    in place of the three-point turn, both passes shortened by ``loopshort``."""
+    from dataclasses import replace
+
+    from mowersim.paths import by_time
+    lawn, traj, info, res = _plan("rectangle", "skip")
+    pp, segs = info["passes_plan"], traj.segments
+    g = float(NUMS[_GROUP[0]]["loopshort"]) / 100
+    lengths = [float(np.linalg.norm(x.b - x.a)) for x in (pp.swaths[j] for j in pp.order)]
+    i = len(segs) - len(pp.trajectory.segments) + len(pp.transfer.segments)
+    for length in lengths[1:]:                  # the passes before and after the turn: i, k
+        k = i + 1
+        while not (segs[k].curvature == 0 and abs(segs[k].length - length) < 1e-6):
+            k += 1
+        if any(sg.reverse for sg in segs[i + 1:k]):
+            break
+        i = k
+    before = [*segs[:i], replace(segs[i], length=segs[i].length - g)]
+    p, q = Trajectory(traj.start, before).end, Trajectory(traj.start, segs[:k]).end
+    q = Pose(q.x + g * math.cos(q.theta), q.y + g * math.sin(q.theta), q.theta)
+    word = by_time(p, q, M, before=False, after=False)[0][1]
+    assert word.letters in ("LRL", "RLR") and all(v > 0 for v in word.lengths)
+    r = evaluate(lawn, M, Trajectory(traj.start, [
+        *before, *(replace(sg, mow=True) for sg in word.segments(M.min_radius)),
+        replace(segs[k], length=segs[k].length - g), *segs[k + 1:]]))
+    assert r.collisions == 0 and not ((res.passes > 0) & (r.passes == 0)).any()
+    put("loopsaved", res.time - r.time, "{:.1f}")
 
 
 def numbers_passes():
@@ -1106,15 +1215,6 @@ def fig_cell_plans():
         n = next(i for i, x in enumerate(pp.trajectory.segments) if x.mow)
         put(f"cptransfer{key}", evaluate(lawn, M, Trajectory(
             pp.trajectory.start, pp.trajectory.segments[:n])).time, "{:.1f}")
-    # the grass left between the flower bed and the border, where the third rings do not
-    # fit, in the plan with jumps: its area and its largest width
-    _, traj, info, res = _cell_plan("garden", "skip")
-    r = res.raster
-    ny, nx = r.shape
-    x, y = (o + (np.arange(n) + 0.5) * r.res for o, n in ((r.x0, nx), (r.y0, ny)))
-    left = r.mask & (res.passes == 0) & ((x > 17) & (x < 25)) & ((y > 2.5) & (y < 5))[:, None]
-    put("cpneckarea", left.sum() * r.res ** 2, "{:.1f}")
-    put("cpneckwidth", left.sum(axis=0).max() * r.res, "{:.1f}")
     rows = (("l_shape", "skip"), ("garden", "adjacent"))
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.6), gridspec_kw={"height_ratios": [20, 21]})
     for row, (name, pattern) in enumerate(rows):
@@ -1131,6 +1231,23 @@ def fig_cell_plans():
             ax.tick_params(labelsize=7)
     fig.tight_layout(h_pad=1.5)
     save(fig, "cell_plans.pdf")
+
+
+def numbers_neck():
+    """sec:cellbycell: the grass left between the flower bed and the border, where the
+    third rings do not fit, in the plan with jumps: its area and the largest width of a
+    band of it (the longest run of missed cells in a column of the raster)."""
+    _, traj, info, res = _cell_plan("garden", "skip")
+    r = res.raster
+    ny, nx = r.shape
+    x, y = (o + (np.arange(n) + 0.5) * r.res for o, n in ((r.x0, nx), (r.y0, ny)))
+    left = r.mask & (res.passes == 0) & ((x > 17) & (x < 25)) & ((y > 2.5) & (y < 5))[:, None]
+    put("cpneckarea", left.sum() * r.res ** 2, "{:.1f}")
+    run, best = np.zeros(nx, int), 0
+    for row in left:
+        run = (run + 1) * row
+        best = max(best, int(run.max()))
+    put("cpneckwidth", best * r.res, "{:.1f}")
 
 
 # ----------------------------------------------------------------- chapter 9
@@ -3464,10 +3581,11 @@ FIGURES = {
               fig_ties, fig_rs_examples, fig_demo, fig_linkage,
               fig_disc_cells, fig_dubins_words, fig_symmetries, fig_turn_room,
               numbers_lawn],
-    "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands],
+    "ch6": [fig_offsets, fig_swing, fig_corner, fig_headlands, fig_tip_fold,
+            numbers_shift_room],
     "ch7": [fig_shift, fig_turn_times, fig_direction, fig_patterns, fig_short_jump,
-            numbers_passes],
-    "ch8": [fig_decomposition, fig_lshape_cells, fig_garden_cells, fig_cell_plans],
+            numbers_l_turns, numbers_loop_plan, numbers_passes],
+    "ch8": [fig_decomposition, fig_lshape_cells, fig_garden_cells, fig_cell_plans, numbers_neck],
     "ch9": [fig_small_grid, fig_hybrid, numbers_free, fig_final, fig_breakdown,
             numbers_l_shape, numbers_order, numbers_more_rings],
     "ch10": [fig_late, fig_ramp, numbers_ramp, fig_ccuturn, fig_adjust, numbers_stages,

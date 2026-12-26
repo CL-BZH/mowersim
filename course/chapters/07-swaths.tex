@@ -644,11 +644,11 @@ for $\Delta = \SI{\cnum{nearjump}}{\metre}$, the word
 $\pw{L}^+\pw{R}^+\pw{L}^-\pw{R}^-$ takes \SI{\cnum{nearjumpalone}}{\second}
 and the three-point turn \SI{\cnum{nearjumprs}}{\second}. But the first one ends
 in reverse; with the stop before the next pass it takes
-\SI{\cnum{nearjumpstop}}{\second}.) The jumps over whole numbers of passes miss this range ($2\lambda =
-\SI{\cnum{jumptwo}}{\metre}$ and $3\lambda = \SI{\cnum{jumpthree}}{\metre}$),
-but the gap before the last pass is usually smaller than $\lambda$, and a jump
-that ends there can fall in it. This is what happens on the rectangle
-(Section~\ref{sec:plan}).
+\SI{\cnum{nearjumpstop}}{\second}.) The jumps over whole numbers of passes miss
+this range ($2\lambda = \SI{\cnum{jumptwo}}{\metre}$ and $3\lambda =
+\SI{\cnum{jumpthree}}{\metre}$), but the gap before the last pass is usually
+smaller than $\lambda$, and a jump that ends there can fall in it. This is what
+happens on the rectangle (Section~\ref{sec:plan}).
 
 \paragraph{All the jumps together.} Figure~\ref{fig:turntimes} shows, for the
 default mower, the time of the fastest turn and the room it needs for jumps of
@@ -1420,9 +1420,16 @@ time (\SI{\cnum{patrectangleskiptime}}{\minute} against
 \cnum{patrectangleskipchanges} changes of direction instead of
 \cnum{patrectangleadjacentchanges}.
 
-\paragraph{The L-shape.} Here the order with jumps is slower. The cost $T(j)$
-assumes that every pass ends on the same line, but the passes of the two arms
-end in different places, and the jumps send the mower from one arm to the other.
+\paragraph{The L-shape.} Here the order with jumps saves only
+\cnum{patsavingl}\%. The cost $T(j)$ assumes that every pass ends on the same
+line. On their left, the passes of the two arms do so, but on their right the
+passes of the lower arm end \SI{13}{\metre} farther than the short passes of the
+upper arm. The jumps send the mower from one arm to the other, and three of its
+turns lead, on the right, from a short pass to a long one: they take
+\cnum{lslowmin} to \SI{\cnum{lslowmax}}{\second} each, against
+\SI{\cnum{lfastmax}}{\second} at most for the other forward turns.
+Chapter~\ref{ch:split} cuts the L-shape into its two arms; the order with jumps
+then saves more.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.6\textwidth}
@@ -1436,9 +1443,9 @@ end in different places, and the jumps send the mower from one arm to the other.
     Middle: the order with jumps, three headland passes and forward turns,
     except the one from the \cnum{shortjumprank} pass driven, a jump too short
     for a forward turn without a loop, which has a reverse leg. Bottom: the
-    L-shape with the lateral order; between the 6th and the 7th pass the
-    mower crosses from one arm to the other, almost everywhere over grass
-    that it has already mowed. Right: the grass cut (green once, orange twice
+    L-shape with the lateral order; the mower goes from the lower arm to the
+    upper one between the 5th and the 6th pass, by a turn on the left like the
+    others. Right: the grass cut (green once, orange twice
     or more, red missed).}
   \label{fig:patterns}
   \end{minipage}
@@ -1461,7 +1468,8 @@ two turns that the planner tries.
     red dashed line: the margin of \SI{\cnum{mgcm}}{\centi\metre}, where the
     room ends. Left: the loop, forward only. Middle: zoom on the small rectangle
     of the left panel: the front corner of the mower (blue dot) goes
-    \SI{\cnum{shortjumplack}}{\centi\metre} beyond the red line. Right: the
+    \SI{\cnum{shortjumplack}}{\centi\metre} beyond the red line, out of the
+    lawn. Right: the
     three-point turn, which stays far inside (blue: forward, red: reverse,
     black triangles: changes of direction).}
   \label{fig:shortjump}
@@ -1473,14 +1481,18 @@ two turns that the planner tries.
     \SI{\cnum{shortjumpahead}}{\metre} beyond the rear axle at the end of the
     pass, and the room after three rings is \SI{\cnum{roomthree}}{\metre}
     (Example~\ref{ex:jumpheadland}): \SI{\cnum{shortjumplack}}{\centi\metre} are
-    missing. The rings were counted for the forward turns over three and four
+    missing, more than the margin, so the front corner would even leave the
+    lawn. The rings were counted for the forward turns over three and four
     passes, which reach only \SI{\cnum{afwdtwo}}{\metre}.
   \item The planner takes the fastest word that fits, a three-point turn of
     \SI{\cnum{shortjumpplan}}{\second} instead of $T(3) =
     \SI{\cnum{Tthree}}{\second}$. It reaches only
     \SI{\cnum{shortjumprsahead}}{\metre}.
   \item With both passes shortened by \SI{\cnum{loopshort}}{\centi\metre} the
-    loop would fit, but the planner shortens passes only when no word fits.
+    loop would fit. This would still be worth doing: the whole plan would take
+    \SI{\cnum{loopsaved}}{\second} less, and no grass would be lost, since the
+    loop, driven with the blades on, cuts what the shortened passes leave. But
+    the planner shortens passes only when no word fits.
 \end{itemize}
 
 \paragraph{What is left uncut.} The uncut \cnum{patuncutmin} to
@@ -1490,10 +1502,11 @@ small gaps where the rings meet the passes. On the rectangle with the lateral
 order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
 \cnum{rectW})}}{\metre} of border is \SI{\cnum{conestrip}}{\metre} wide, about
 \SI{\fpeval{round(2 * (\cnum{rectL} + \cnum{rectW}) * \cnum{conestrip},
-1)}}{\metre\squared}, half of the
+1)}}{\metre\squared}, three fifths of the
 \SI{\fpeval{round((1 - \cnum{patrectangleadjacentcut} / 100) * \cnum{rectA},
-1)}}{\metre\squared} missed; nearly all the rest is at the four corners, about
-\SI{2}{\metre\squared} each, and the passes leave nothing between them.
+1)}}{\metre\squared} missed; nearly all the rest is at the four corners, a
+little more than \SI{2}{\metre\squared} each, and the passes leave nothing
+between them.
 
 \begin{inwords}[unbreakable]
   Between two parallel passes there is a turn, so the passes run in the

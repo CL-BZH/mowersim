@@ -1599,6 +1599,135 @@ def numbers_smooth():
 
 # ---------------------------------------------------------------- chapter 11
 
+def numbers_following():
+    """The examples by hand of chapter 11: a pass driven without feedback, the errors
+    and the two commands at one position, a few steps of the feedback, what the
+    distances of the two controllers change, the bands of two passes."""
+    from dataclasses import replace
+
+    from course_numbers import OVERLAP, rnd
+    from mowersim.follow import Follower, follow
+    from mowersim.kinematics import Segment
+    from mowersim.planning.swaths import fastest_turn
+    rad, L, w = math.radians, M.wheelbase, M.cutting_width
+
+    # sec:openloop: a pass of 15 m, heading 1 degree off or steering 0.5 degree off
+    s, slope, koff = 15.0, rnd(math.sin(rad(1)), 4), rnd(math.tan(rad(0.5)) / L, 5)
+    put("fwslope", slope, "{:.4f}")
+    put("fwheadend", 100 * s * slope, "{:.0f}")
+    put("fwheadgap", OVERLAP / slope, "{:.1f}")
+    put("fwkoff", koff, "{:.5f}")
+    put("fwRoff", 1 / koff, "{:.0f}")
+    put("fwoffend", 100 * (1 - math.cos(koff * s)) / koff, "{:.0f}")
+    put("fwoffgap", math.sqrt(2 * OVERLAP / koff), "{:.1f}")
+    put("fwoffstay", 100 * koff, "{:.1f}")            # prop:steeringoffset, l_s = 1 m
+    put("fwoffstaytwo", 100 * koff * 4, "{:.1f}")     # l_s = 2 m
+
+    # ex:position: path along (0.8, 0.6) from the origin, mower at (3.88, 3.16, 30 deg)
+    t, P, th = np.array([0.8, 0.6]), np.array([3.88, 3.16]), rad(30)
+    n = np.array([-t[1], t[0]])
+    e_y = float(P @ n)
+    e_th = th - math.atan2(t[1], t[0])
+    assert abs(P @ t - 5) < 1e-9 and abs(e_y - 0.2) < 1e-9
+    sin_e = rnd(math.sin(e_th), 4)
+    put("fwref", math.degrees(math.atan2(t[1], t[0])))
+    put("fwethdeg", math.degrees(e_th))
+    put("fwethrad", e_th, "{:.3f}")
+    put("fwsin", sin_e, "{:.4f}")
+
+    def steer(kappa):
+        return math.degrees(math.atan(L * kappa))
+    # ex:feedbackstep: the feedback there, l_s = 1 m
+    kfb = rnd(-e_y - 2 * sin_e, 3)
+    put("fwkheading", -2 * sin_e, "{:.3f}")
+    put("fwkfb", kfb, "{:.3f}")
+    put("fwdfb", steer(kfb), "{:.1f}")
+    dpar = steer(-e_y)
+    put("fwdpar", dpar, "{:.1f}")
+    per = M.max_steer_rate_deg * Follower().dt
+    put("fwperstep", per, "{:.1f}")
+    steps = math.ceil(-dpar / per)
+    put("fwsteps", steps, "{:d}")
+    put("fwstepst", steps * Follower().dt)
+    put("fwstepsm", steps * Follower().dt * M.v_mow)
+    # ex:goalstep: pure pursuit there, with the lookahead distance of straight lines
+    # and with that of arcs
+    for key, ld in (("", rnd(Follower().lookahead * M.v_mow / M.v_turn, 2)),
+                    ("arc", Follower().lookahead)):
+        gx, gy = ld * t - e_y * n
+        a1, a2 = rnd(gx * math.cos(th), 4), rnd(gy * math.sin(th), 4)
+        b1, b2 = rnd(gx * math.sin(th), 4), rnd(gy * math.cos(th), 4)
+        b, l2 = b2 - b1, rnd(ld ** 2 + e_y ** 2, 3)
+        k = rnd(2 * b / l2, 3)
+        for name, val, f in (("x", gx, 3), ("y", gy, 3), ("aone", a1, 4), ("atwo", a2, 4),
+                             ("a", a1 + a2, 4), ("bone", b1, 4), ("btwo", b2, 4),
+                             ("b", b, 4), ("lsq", l2, 3), ("k", k, 3), ("d", steer(k), 1)):
+            if key == "" or name in ("b", "lsq", "k", "d"):
+                put(f"fwg{key}{name}", val, "{:.%df}" % f)
+
+    # tab. of sec:feedback: from 0.3 m, parallel, l_s = 1 m, the curvature held over
+    # 0.5 m: correction of the lateral error alone (A), of both errors (B)
+    for key, gain in (("A", 0.0), ("B", 2.0)):
+        e, h = 0.3, 0.0
+        for i in range(5):
+            k = rnd(-e - gain * h, 3)
+            put(f"fw{key}e{i}", e, "{:.3f}")
+            put(f"fw{key}h{i}", h, "{:.3f}")
+            put(f"fw{key}k{i}", k, "{:.3f}")
+            if (key, i) == ("A", 3):
+                put("fwAdeg", math.degrees(h), "{:.0f}")
+            e, h = rnd(e + 0.5 * h + 0.125 * k, 3), rnd(h + 0.5 * k, 3)
+    # the same without steps: (0.3 + 0.3 s) exp(-s)
+    for i in (1, 2, 3, 5):
+        put(f"fwcrit{i}", 100 * 0.3 * (1 + i) * math.exp(-i), "{:.1f}")
+    # fig:damping: damping coefficients 1/2 and 2
+    om = math.sqrt(0.75)
+    put("fwunder", 30 * math.exp(-0.5 * math.pi / om), "{:.1f}")
+    a, b = 2 - math.sqrt(3), 2 + math.sqrt(3)
+    put("fwover", 30 * (b * math.exp(-5 * a) - a * math.exp(-5 * b)) / (b - a), "{:.1f}")
+    ld = Follower().lookahead * M.v_mow / M.v_turn      # prop:pursuitline
+    put("fwppover", 30 * math.exp(-math.pi), "{:.1f}")
+    put("fwppovers", math.pi * ld, "{:.1f}")
+    run = follow(Trajectory(Pose(0, 0, 0), [Segment(0.0, 20.0)]), M,
+                 Follower(controller="pure_pursuit"), start=Pose(0.0, -0.3, 0.0))
+    put("fwppoversim", 100 * run.trajectory.sample(0.02).y.max(), "{:.1f}")
+
+    # the path of fig:controllers with other distances l_s and l_0, from the path and
+    # from 0.3 m to its right: largest distance to the path in the turn
+    segs = [Segment(0.0, 6.0)] + fastest_turn(M, 4 * (w - OVERLAP), smooth=True) + [
+        Segment(0.0, 6.0)]
+    end = 6.0 + sum(sg.length for sg in segs[1:-1])
+    for ctrl, name, values in (("feedback", "settle", (0.5, 1.0, 2.0)),
+                               ("pure_pursuit", "lookahead", (0.4, 0.8, 1.2, 1.6))):
+        for v in values:
+            for key, y0 in (("on", 0.0), ("off", -0.3)):
+                run = follow(Trajectory(Pose(0, 0, 0), segs), M,
+                             Follower(controller=ctrl, **{name: v}), start=Pose(0.0, y0, 0.0))
+                s = np.cumsum([0.0] + [g.length for g in run.trajectory.segments])
+                s = s[:len(run.errors)]
+                put(f"fw{name}{int(round(10 * v))}{key}",
+                    100 * run.errors[(s >= 6.0) & (s <= end)].max(), "{:.1f}")
+
+    # a straight path of 30 m, l_s = 0.5 m: the swings with the steering rate of the
+    # mower, and with twice this rate
+    for key, rate in (("", 1), ("fast", 2)):
+        mower = replace(M, max_steer_rate_deg=rate * M.max_steer_rate_deg)
+        run = follow(Trajectory(Pose(0, 0, 0), [Segment(0.0, 30.0)]), mower,
+                     Follower(settle=0.5), start=Pose(0.0, -0.3, 0.0))
+        far = run.trajectory.sample(0.02).y.max()   # beyond the path, on the other side
+        put(f"fwswing{key}", far if rate == 1 else 100 * far, "{:.1f}")
+
+    # two passes in cm: errors -3 and 4 (gap), then 3 and 4 (none)
+    half, lam = 100 * w / 2, 100 * (w - OVERLAP)
+    put("fwhalf", half, "{:.1f}")
+    put("fwlam", lam, "{:.0f}")
+    put("fwtwofrom", lam - half, "{:.1f}")
+    put("fwoneto", half - 3, "{:.1f}")
+    put("fwtwostart", lam - half + 4, "{:.1f}")
+    put("fwonetob", half + 3, "{:.1f}")
+    put("fwdeckone", 100 * M.deck_offset * math.sin(rad(1)), "{:.1f}")
+
+
 def fig_controllers():
     """Feedback and pure pursuit from an initial offset, through a forward turn."""
     from mowersim.follow import Follower, follow
@@ -2439,7 +2568,7 @@ FIGURES = {
             numbers_more_rings],
     "ch10": [fig_ramp, fig_ccuturn, fig_clothoid, fig_smooth_turns, fig_smooth_plans,
              numbers_smooth],
-    "ch11": [fig_controllers, fig_following],
+    "ch11": [numbers_following, fig_controllers, fig_following],
     "ch12": [fig_random_cells, fig_learning, fig_search_plans],
 }
 

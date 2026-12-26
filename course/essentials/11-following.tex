@@ -162,7 +162,12 @@ distance $x/|\kappa_{\mathrm{ref}}|$ with
 $x(1+x)=\kappa_{\mathrm{ref}}^2\ell_s^2$, $x>0$.
 \esswords{at full lock, with $\ell_s=\SI{1}{\metre}$, this is
 \SI{\fpeval{round((sqrt(1+4*\cnum{flkthree}^2)-1)/2/\cnum{flkthree},
-2)}}{\metre} for the default mower.}
+2)}}{\metre} for the default mower. On a straight path, a constant error
+$\kappa_{\mathrm{off}}$ of the curvature leaves
+$e_y\approx\kappa_{\mathrm{off}}\,\ell_s^2$
+(Proposition~\bk{prop:steeringoffset}): \SI{\cnum{fwoffstay}}{\centi\metre} for a
+steering $0.5°$ off, which without feedback drifts by
+\SI{\cnum{fwoffend}}{\centi\metre} on \SI{15}{\metre}.}
 \end{essthm}
 
 \esssection{Pure pursuit}
@@ -178,7 +183,10 @@ along the path and asks for the curvature of that arc, at every step. It turns
 when this point enters a bend, too early, so it runs inside the path at the
 entry of a bend, and outside at the exit: in the test of the course, by up to
 \SI{\cnum{ctrlturnpp}}{\centi\metre} in a forward turn, where the feedback with
-feedforward stays within \SI{\cnum{ctrlturnfb}}{\centi\metre}.}
+feedforward stays within \SI{\cnum{ctrlturnfb}}{\centi\metre}. On a straight
+path, it is nearly the feedback with $\ell_s=\ell_d/\sqrt2$, a little less
+damped: from a parallel start, the mower goes past the path by
+$e^{-\pi}\approx4\%$ of the initial error (Proposition~\bk{prop:pursuitline}).}
 \end{essthm}
 
 \esstikz{\begin{tikzpicture}[scale=1.3, >=Stealth, font=\small]

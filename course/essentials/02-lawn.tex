@@ -302,7 +302,9 @@ cancel.
   \item A border that runs along the grid does not, in general, enjoy the
         cancellation of errors: measure the lawn and the cut grass on the same
         raster, so that the coverage ratio compares like with like.
-  \item The shoelace formula gives a \emph{signed} area: a hole given
-        counter-clockwise would be added instead of removed.
+  \item The shoelace formula gives a \emph{signed} area: in the sum
+        $A_s(P_0)+\dots+A_s(P_k)$, a hole listed counter-clockwise would be
+        added instead of removed (the code first turns the lists of vertices to
+        the right direction).
 \end{tight}
 \end{esspitfall}

@@ -106,8 +106,8 @@ passes has no end jump, although the ends of the passes move a lot along it.}
 \end{essdef}
 
 \begin{essmethod}[2]{Choosing the cuts and the directions}{sec:cuts}
-For each candidate direction of the sweep (the edges of the convex hull,
-and every $15°$):
+For each candidate direction of the sweep (the edges of the convex hull longer
+than \SI{0.5}{\metre}, and every $15°$):
 \begin{steps}
   \item decompose as above, and merge each cell smaller than $4w^2$ into
         a neighbour with which it forms a single monotone polygon;

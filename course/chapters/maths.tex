@@ -3892,7 +3892,8 @@ At the distance $s$ along the passes, let
 \]
 Such an $h$ is called a \emph{random process}: a random number for each $s$,
 and a function of $s$ for each run. Figure~\ref{fig:mmeanlength} shows four
-equally likely runs. The mean total length can be found:
+equally likely runs. The mean of the total length of the gaps can be found in
+two ways:
 \begin{itemize}
   \item \emph{by rows}, run after run: the gaps have the lengths $3$, $2$, $2$
     and $1$, with the mean $(3 + 2 + 2 + 1)/4 = 2$;
@@ -3944,6 +3945,13 @@ Both ways measure the same red bars, so the results are equal.
   \label{fig:mmeanlength}
   \end{minipage}
 \end{figure}
+
+The next proposition says the same in general. On both sides of its formula,
+$\mathbb E$ is a mean over the runs, but not of the same numbers. The left-hand
+side is the computation by rows: the integral gives the length of the gaps of
+each run, then $\mathbb E$ is the mean of these lengths. The right-hand side is
+the computation by columns: $\mathbb E$ gives $p(s)$ at each $s$, then the
+integral gives the area under $p$.
 
 \begin{proposition}[unbreakable]{Mean of an integral}{mmeanint}
   Let $h(s, \varsigma) \ge 0$ be a number that depends on $s \in [0, \ell]$ and

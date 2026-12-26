@@ -70,7 +70,8 @@ have to replace it.
 \begin{essdef}[2]{Estimated transfer time}{sec:transfer}
 If a collision-free word (Reeds--Shepp or Dubins) from $q_1$ to $q_2$ exists,
 the transfer is \emph{direct}, and $T_{\mathrm{tr}}(q_1,q_2)$ is the time of the
-fastest such word as a connection, with the stops at its two ends. Otherwise the
+fastest such word as a connection, with a stop at each end where the direction
+of travel changes. Otherwise the
 planner takes the larger of two
 estimates meant as optimistic: the \emph{free time} of the fastest
 word, which ignores the holes, and the \emph{grid time}, the length of
@@ -84,8 +85,9 @@ rounding to the squares.
 \end{essdef}
 
 \begin{essthm}[2]{The cost is the time of the plan}{prop:costistime}
-If every transfer of the order is direct, the plan takes exactly the time of
-the headland plus $T_{\mathrm{cells}}$.
+If every transfer of the order is direct, and the headland, the transfers and
+the paths in the cells all have a positive length, the plan takes exactly the
+time of the headland plus $T_{\mathrm{cells}}$.
 \esswords{the plan is a chain of paths and connections, whose times add up. For
 a transfer that is not direct, the estimate is to be replaced by the time of the
 path found by Hybrid A*.}
@@ -108,7 +110,8 @@ diagonal step.}
   \item \emph{Moves}: from a pose, drive \SI{0.6}{\metre} forward or in
         reverse on one of five arcs, of curvature $-\kmax$, $-\kmax/2$,
         $0$, $\kmax/2$, $\kmax$; check each for collision; cost: the
-        driving time, plus $t_{\mathrm{shift}}$ at a change of direction.
+        driving time, plus $t_{\mathrm{shift}}$ at a change of direction (the
+        first move is compared with the path driven before).
   \item \emph{Bins}: keep the exact poses, but add a pose only if it is the
         best so far in its bin of a
         $\SI{0.3}{\metre}\times\SI{0.3}{\metre}\times5°$ grid over

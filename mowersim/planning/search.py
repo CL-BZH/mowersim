@@ -6,12 +6,12 @@ keeps the best pose found in each cell of a grid over (x, y, theta). Its cost
 is the driving time of the path model (path_time), with a penalty at each
 change of direction. Two ideas make it fast:
 
-* the heuristic is the larger of two lower bounds on the remaining time: the
-  Reeds-Shepp length to the goal ignoring obstacles, and the obstacle-aware
-  grid distance to the goal ignoring the turning radius, both divided by the
-  highest speed;
+* the heuristic is the larger of two estimates of the remaining time: the
+  Reeds-Shepp length to the goal ignoring obstacles (a lower bound), and the
+  obstacle-aware grid distance to the goal ignoring the turning radius (nearly
+  one: up to about 8 % too long), both divided by the highest speed;
 * every few expansions it tries to finish with a direct path (``connect``: one
-  Reeds-Shepp or Dubins word), which succeeds as soon as the goal is in sight.
+  Reeds-Shepp or Dubins word) and stops at the first one that stays on the lawn.
 """
 from __future__ import annotations
 
@@ -29,9 +29,9 @@ from .common import Checker, connect
 
 
 def grid_distance(checker: Checker, goal: Pose, res: float = 0.25) -> tuple:
-    """Distance to the goal over the free cells of a coarse grid (8-connected BFS
-    with Euclidean steps): a lower bound on the length of any path of the rear axle
-    that ignores the turning radius."""
+    """Distance to the goal over the free cells of a coarse grid (Dijkstra, steps to
+    the eight neighbours): nearly a lower bound on the length of the paths of the rear
+    axle, up to about 8 % and the diagonal of a cell too long (course, chapter 9)."""
     r = checker.raster
     k = max(int(round(res / r.res)), 1)
     ny, nx = r.shape[0] // k, r.shape[1] // k

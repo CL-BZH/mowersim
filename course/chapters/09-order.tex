@@ -274,12 +274,13 @@ optimistic, that is, as a time that the transfer cannot beat by much
     \node[brown!50!black] at (4.25,0.2) {hole};
     \draw[very thick, blue!70!black, dashed] (0,0.8) .. controls (3,0.9)
       and (6,1.2) .. (8.6,1.0);
-    \draw[very thick, orange!80!black] (0,0.8) -- (0.5,0.8) -- (3.0,-0.8)
-      -- (5.5,-0.8) -- (8.6,1.0);
+    % side and diagonal steps only, as on the grid
+    \draw[very thick, orange!80!black] (0,0.8) -- (1.2,-0.4) -- (7.2,-0.4)
+      -- (8.6,1.0);
     \draw[->, very thick, green!50!black] (-0.4,0.8) -- (0,0.8);
     \draw[->, very thick, violet] (8.6,1.0) -- (9.0,1.0);
     \node[blue!70!black, above] at (1.6,1.0) {free: one word};
-    \node[orange!80!black, below] at (4.25,-0.9) {grid: around the hole};
+    \node[orange!80!black, below] at (4.25,-0.5) {grid: around the hole};
     \node[left] at (-0.4,0.8) {$q_1$};
     \node[right] at (9.0,1.0) {$q_2$};
   \end{tikzpicture}
@@ -338,7 +339,8 @@ For the direct transfers, the cost is not an estimate:
   Let the plan drive the headland in the time $T_{\mathrm h}$, then the cells
   in an order of cost $T_{\mathrm{cells}}$ (Definition~\ref{def:cellorder}),
   where each $t(i, a)$ is the time of the path driven in the cell. If every
-  transfer of this order is direct, the plan takes $T_{\mathrm h} +
+  transfer of this order is direct, and if the headland, the transfers and the
+  paths in the cells all have a positive length, the plan takes $T_{\mathrm h} +
   T_{\mathrm{cells}}$.
 \end{proposition}
 
@@ -351,15 +353,21 @@ For the direct transfers, the cost is not an estimate:
   times $t(i, a)$ of the cells, which is $T_{\mathrm h} + T_{\mathrm{cells}}$.
 \end{proof}
 
+The lengths have to be positive. When a cell is so small that its only pass is a
+point, the mower drives nothing between the two transfers. If the first transfer
+ends forward and the second one starts in reverse, the mower stops there, but no
+term of $T_{\mathrm{cells}}$ counts this stop: the time of a transfer compares
+its ends with the paths in the cells, not with the other transfer.
+
 When a transfer is not direct, its estimated time in $T_{\mathrm{cells}}$ is to
 be replaced by the time of the path found by the search of the next section.
 
-The grid distance is computed once for every goal $q_2$, by Dijkstra's
-algorithm from $q_2$ over the squares that touch the lawn (shrunk by the
-margin), whether or not the mower fits there, with steps to the eight
-neighbours of a square, diagonal steps included. Only then are the
-transfers of the chosen order planned, with the search of the next section
-where no direct path exists.
+The grid distance is computed once for every goal $q_2$ that has a transfer
+without a direct path, by Dijkstra's algorithm from $q_2$ over the squares that
+touch the lawn (shrunk by the margin), whether or not the mower fits there, with
+steps to the eight neighbours of a square, diagonal steps included. Only
+then are the transfers of the chosen order planned, with the search of the next
+section where no direct path exists.
 
 \section{Hybrid A*}
 \label{sec:hybrid}
@@ -378,7 +386,8 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     driving time (at the speed of Definition~\ref{def:time} for its kind),
     plus $t_{\mathrm{shift}}$ ($\SI{\cnum{mtshift}}{\second}$ for the default
     mower) if it changes the direction of travel. The first move is compared
-    with the pass that the mower has just driven.
+    with the end of the path that the mower has just driven, a pass or a
+    headland ring.
   \item[Bins.]
     \leavevmode\\
     The poses reached are exact, not rounded to a grid, but a pose is added
@@ -719,11 +728,15 @@ cost found is then exactly the time that the plan takes after the headland. In
 the second plan, the last transfer is not direct. Its estimate is
 \SI{\cnum{ordlateguess}}{\second}, and the path that Hybrid A* finds takes
 \SI{\cnum{ordlatetime}}{\second}: the optimal order did not know this, and its
-plan is slower than the greedy one. An order that is optimal for the estimates
-gives the fastest plan only if the estimates are right, and a transfer that
-needs Hybrid A* usually takes longer than estimated. Nor does the planner look
-ahead when it joins the headland rings (Section~\ref{sec:joining}): it takes the
-fastest connection to each ring, even if the last ring then ends far from the
+plan is slower than the greedy one, which has a transfer of this kind too, but
+with a smaller error (\SI{\cnum{ordlategreedyguess}}{\second} estimated,
+\SI{\cnum{ordlategreedytime}}{\second} driven). An order that is optimal for the
+estimates is sure to give the fastest plan only if the estimates are right. In
+the six plans above, \cnum{ordlatecount} transfers need Hybrid A*, and each
+takes \cnum{ordlatemin} to \SI{\cnum{ordlatemax}}{\second} longer than
+estimated. Nor does the planner look ahead when it joins the headland rings
+(Section~\ref{sec:joining}): it takes the fastest of the connections that it
+tries to each ring, even if the last ring then ends far from the
 first cell.
 
 \paragraph{One headland pass more.} The planner counts the least number of
@@ -757,9 +770,14 @@ its corners and its connection to the next one, so the plan gains
 \SI{\fpeval{round(60 * (\cnum{finrectangletime} -
 \cnum{ringrectangletime}), 0)}}{\second}, and about as much on the L-shape. On
 the garden, whose rings are driven mostly at the speed of arcs, there is nothing
-to gain. (With one more pass, the faster order there is the lateral one, which
-needs two rings and is given \cnum{ringgardenmore}.) On the three lawns, one
-more ring cuts a little less grass. The gain is small and depends on the lawn,
+to gain. With the order with jumps, a fourth ring costs time
+(\SI{\cnum{ringgardenskiptime}}{\minute} against
+\SI{\cnum{fingardentime}}{\minute}). With the lateral order, which needs only
+two rings, a third one saves time (\SI{\cnum{ringgardentime}}{\minute} against
+\SI{\cnum{ordgardenadjacenttimeopt}}{\minute}), but this plan, the one in the
+table, is no faster than the plan with jumps and three rings. On the three
+lawns, and with both orders of the passes, one more ring cuts a little less
+grass. The gain is small and depends on the lawn,
 so the planner keeps the least number, which the turns need anyway; another
 number can be given to \code{plan} (\code{headland\_passes}).
 
@@ -795,10 +813,10 @@ curved border makes the headland rings arcs, these take
   by a
   search that drives short arcs forward and in reverse, guided by an estimate of
   the remaining time. When every transfer is a single word, the cost that is
-  minimised is the true time of the plan. On these lawns the best order of
-  the cells gains about half a minute at most against the greedy order of this
-  chapter: most of the time is lost in turns, curves and stops, which the next
-  chapters examine.
+  minimised is the true time of the plan after the headland. On these lawns the
+  best order of the cells gains about half a minute at most against the
+  greedy order of this chapter: most of the time is lost in turns, curves and
+  stops, which the next chapters examine.
 \end{inwords}
 
 \begin{incode}

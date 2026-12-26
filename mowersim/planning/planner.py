@@ -178,7 +178,9 @@ def plan(lawn: Lawn, mower: Mower, pattern: str = "best", order: str = "optimal"
     ``info["time_estimate"]`` is the time of the headland plus the cost minimised by
     the order of the cells; ``info["transfers"]`` lists the (estimated, planned) times
     of the transfers. Without ``smooth``, the time of the trajectory is the estimate plus
-    the differences planned - estimated, which are 0 for every direct transfer."""
+    the differences planned - estimated, which are 0 for every direct transfer. (One
+    exception: in a cell whose only pass has length 0 the mower does not move, and a
+    change of direction between the two transfers around it is not in the estimate.)"""
     if pattern == "best":
         from ..coverage import evaluate
         plans = [plan(lawn, mower, p, order, overlap, margin, headland_passes, smooth,

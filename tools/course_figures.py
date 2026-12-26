@@ -1177,8 +1177,9 @@ def _final(name):
 
 
 def numbers_order():
-    """The optimal order of the cells against the greedy one (section 9.6)."""
+    """The optimal order of the cells against the greedy one (section 9.5)."""
     from mowersim.planning.planner import plan
+    errors = []                            # planned - estimated, where Hybrid A* is needed
     for name, pattern in (("garden", "skip"), ("garden", "adjacent"), ("l_shape", "skip")):
         lawn = example_lawns()[name]
         out = {}
@@ -1186,10 +1187,15 @@ def numbers_order():
             traj, info = plan(lawn, M, pattern=pattern, order=order)
             out[order] = (info["transfer_estimate"], evaluate(lawn, M, traj).time)
             late = [(g, t) for g, t in info["transfers"] if abs(t - g) > 1e-6]
+            errors += [t - g for g, t in late]
             if order == "optimal" and (name, pattern) == ("garden", "adjacent"):
                 (guess, planned), = late       # the only transfer that is not direct
                 put("ordlateguess", guess, "{:.1f}")
                 put("ordlatetime", planned, "{:.1f}")
+            elif (name, pattern) == ("garden", "adjacent"):
+                (guess, planned), = late
+                put("ordlategreedyguess", guess, "{:.1f}")
+                put("ordlategreedytime", planned, "{:.1f}")
             elif order == "optimal":
                 assert not late                # the cost is the time of the plan
                 assert abs(out[order][1] - info["time_estimate"]) < 1e-6
@@ -1203,6 +1209,9 @@ def numbers_order():
         put(k + "timegreedy", tg / 60)
         put(k + "timediff", abs(round(tg / 60, 2) - round(to / 60, 2)))
         put(k + "timeword", "faster" if to <= tg else "slower")
+    put("ordlatecount", {1: "one", 2: "two", 3: "three", 4: "four"}[len(errors)])
+    put("ordlatemin", min(errors), "{:.0f}")
+    put("ordlatemax", max(errors), "{:.0f}")
     # how much the four ways of mowing a cell differ, on the garden's final plan
     from mowersim.planning.common import Checker
     from mowersim.planning.planner import cell_ways
@@ -1228,6 +1237,8 @@ def numbers_more_rings():
             r = evaluate(lawn, M, t)
             assert i["failures"] == 0 and r.collisions == 0
             print(name, pattern, least + 1, r.as_dict(), flush=True)
+            if (name, pattern) == ("garden", "skip"):
+                put("ringgardenskiptime", r.time / 60)
             if best is None or r.time < best[0].time:
                 best = r, i
         r, i = best

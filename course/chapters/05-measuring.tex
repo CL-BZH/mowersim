@@ -525,7 +525,8 @@ and the two passes count as one: for the default mower, over the $g/2 =
     same pass of the blades; a gap longer than $g$, the length $2r$ of a
     blade disc plus a margin ($g = \SI{\cnum{ggap}}{\metre}$ for the default
     mower),
-    starts a new pass. This cell was cut twice.}
+    starts a new pass. This cell was cut twice. (The ticks are drawn farther
+    apart than to scale.)}
   \label{fig:passes}
 \end{figure}
 
@@ -568,7 +569,7 @@ lawn cells (Figure~\ref{fig:collision}). If one does not, the simulator
     \fill[green!15] (-0.7,-0.75) rectangle (1.75,0.75);
     \fill[brown!35] (1.4,-0.2) rectangle (1.75,0.75);
     \draw[brown!60!black] (1.4,0.75) -- (1.4,-0.2) -- (1.75,-0.2);
-    \node[brown!50!black] at (1.6,0.55) {bed};
+    \node[brown!50!black] at (1.58,0.62) {bed};
     % body and deck outlines, with points every h = 0.05 (drawn every 0.1)
     \draw[black!50] (-0.45,-0.475) rectangle (1.55,0.475);
     \draw[black!50] (0.27,-0.515) rectangle (0.83,0.515);
@@ -590,17 +591,22 @@ lawn cells (Figure~\ref{fig:collision}). If one does not, the simulator
         \fill (1.55,\y) circle (0.012);
       \fi
     }
-    \foreach \x in {0.27,0.37,...,0.84} {
-      \fill (\x,0.515) circle (0.012);
-      \fill (\x,-0.515) circle (0.012);
+    % deck housing: 0.56 x 1.03, six and eleven equal intervals
+    \foreach \i in {0,...,6} {
+      \fill ({0.27+\i*0.56/6},0.515) circle (0.012);
+      \fill ({0.27+\i*0.56/6},-0.515) circle (0.012);
+    }
+    \foreach \i in {1,...,10} {
+      \fill (0.27,{-0.515+\i*1.03/11}) circle (0.012);
+      \fill (0.83,{-0.515+\i*1.03/11}) circle (0.012);
     }
     \fill (0,0) circle (0.02) node[below] {$P$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.48\textwidth}
   \caption{The collision test. Points along the outlines of the body and
-    of the deck housing (here every \SI{10}{\centi\metre} for clarity; the
-    code uses $h = \SI{\cnum{hcm}}{\centi\metre}$) are placed at each sample
+    of the deck housing (at most $h = \SI{\cnum{hcm}}{\centi\metre}$ apart,
+    here \SI{10}{\centi\metre} for clarity) are placed at each sample
     pose; the simulator reports a collision if one of them is not in a lawn
     cell (red: over the flower bed).}
   \label{fig:collision}
@@ -705,8 +711,9 @@ For the default mower and $h = \SI{\cnum{hcm}}{\centi\metre}$,
   \varepsilon_{\mathrm{col}} = \cnum{stcoldiag} + \cnum{sthalf} +
   \cnum{stcolmove} = \SI{\cnum{stcoldist}}{\metre} .
 \]
-The outlines can thus clip the edge of a hole by up to
-$\varepsilon_{\mathrm{col}}$ without a report. But, by~(ii), when a hole
+The outlines can thus go over the border or over the edge of a hole without a
+report, but, by~(i), never by more than $\varepsilon_{\mathrm{col}}$. And,
+by~(ii), when a hole
 contains a disc of diameter
 $2\varepsilon_{\mathrm{col}} = \SI{\cnum{stcoldiam}}{\centi\metre}$, as a
 flower bed or the trunk of a grown tree does, the outlines never pass over the
@@ -883,12 +890,13 @@ length of any path that cuts the whole lawn.
       \draw[thick, dashed] \hull;
       \draw[thick] [shift={(0.3,0)}] \hull;
       \fill[blue!70!black] (-0.55,0) circle (0.025) node[below] {$P$};
-      \draw[->, blue!70!black] (-0.55,0) -- node[above] {$|ds|$}
+      \draw[->, blue!70!black] (-0.55,0) -- node[above, pos=0.2] {$|ds|$}
         (-0.25,0);
       \draw[thin] (-0.12,-0.62) -- (-0.12,-0.4);
       \node[font=\footnotesize, anchor=north] at (-0.12,-0.6) {$K(t)$};
-      \draw[thin] (0.62,-0.3) -- (0.75,-0.45)
-        node[font=\footnotesize, anchor=north west] {$K(t{+}dt)$};
+      \draw[thin] (0.54,-0.3) -- (0.68,-0.5)
+        node[font=\footnotesize, anchor=north, inner sep=2pt]
+        {$K(t{+}dt)$};
       \node at (-1.15,1.0) {(c)};
     \end{scope}
   \end{tikzpicture}
@@ -1074,9 +1082,10 @@ that is not symmetric, a turn to one side can sweep less than $w$ per metre,
 but the largest value $w_{\max}$ is never less than $w$. So the
 bound cannot use $w$. For example, let the mower drive half a turn at full
 lock over uncut grass, with the blades engaged once: $P$ drives $\ell = \pi
-\Rmin = \SI{\cnum{htl}}{\metre}$. The deck hull does not come back to where it
-started, so, by the equality case of Proposition~\ref{prop:weff}, $K$ covers
-exactly $a_K + \weff(\kmax)\,\ell$. The blades leave uncut only grass that lay
+\Rmin = \pi \times \cnum{flRfour} = \SI{\cnum{htl}}{\metre}$. The deck hull
+does not come back to where it started, so, by the equality case of
+Proposition~\ref{prop:weff}, $K$ covers exactly $a_K + \weff(\kmax)\,\ell$. The
+blades leave uncut only grass that lay
 in the notch behind them at the start or lies in the notch in front of them at
 the end; on every circle about $C$ that $K$ meets, they pass over all the rest
 of what $K$ covers. With $a_B$ the area of the union of the blade discs, the
@@ -1154,8 +1163,9 @@ is judged on both its coverage $A_{\mathrm{cut}}/A_{\mathrm{raster}}$
 can be good for a useless
 plan. One straight pass of \SI{\cnum{onepassl}}{\metre} along the middle of
 the \SI{20}{\metre} $\times$ \SI{12}{\metre} lawn, with the blades engaged
-once, cuts $a_B + w\,\ell = \SI{\cnum{onepasscut}}{\metre\squared}$:
-its coverage is only \cnum{onepasscov}\,\%, but its efficiency is $\eta =
+once, cuts $a_B + w\,\ell = \SI{\cnum{onepasscut}}{\metre\squared}$ (exact
+areas here, not counted on the raster): its coverage is only
+\cnum{onepasscov}\,\%, but its efficiency is $\eta =
 (w\,\ell - (a_K - a_B))/(w_{\max}\,\ell) =
 \cnum{onepasseta}$, since nothing it drives is wasted. The other way round,
 a plan that drives a complete path three times in a row has a coverage of
@@ -1242,19 +1252,22 @@ versions:
 \end{description}
 
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.68\textwidth]{figures/turn_room}
+  \begin{minipage}[c]{0.56\textwidth}
+  \includegraphics[width=\linewidth]{figures/turn_room}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.41\textwidth}
   \caption{The room needed by the turn into the next pass (the fastest
-    Reeds--Shepp turn, $\pw{L}^+\pw{R}^-\pw{L}^+$). Grey: the points of the
-    footprint at
-    every sample of the turn; outlines: the mower at the end of the pass
-    (green), at its two cusps (dashed) and at the start of the next pass
-    (violet). Standing at the end of the pass, the mower reaches
-    \SI{\cnum{standing}}{\metre} ahead of its rear axle; during the turn,
-    its outline reaches \SI{\cnum{turnahead}}{\metre} ahead, and
-    \SI{\cnum{turnabove}}{\metre} beyond the next
-    pass.}
+    Reeds--Shepp turn, $\pw{L}^+\pw{R}^-\pw{L}^+$: blue forward, red in
+    reverse). Grey: points of the outlines of the body and of the deck housing,
+    at every sample; lines: the mower at the end of the pass (green), at the
+    two cusps (dashed) and at the start of the next pass (violet). Standing at
+    the end of the pass, the
+    mower reaches \SI{\cnum{standing}}{\metre} ahead of its rear axle; during
+    the turn, \SI{\cnum{turnahead}}{\metre} ahead,
+    \SI{\cnum{turnabove}}{\metre} beyond the next pass and
+    \SI{\cnum{turnbelow}}{\metre} on the other side of the pass.}
   \label{fig:turnroom}
+  \end{minipage}
 \end{figure}
 
 Figure~\ref{fig:demo} shows both versions, and the table below gives their
@@ -1283,16 +1296,16 @@ measures.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/demo}
+  \includegraphics[width=0.9\textwidth]{figures/demo}
   \caption{Back and forth on the \SI{20}{\metre} $\times$ \SI{12}{\metre}
     lawn, with the default mower. Left: the path of the middle of the rear
     axle (blue forward, red reverse) and the mower at its start. Right: the
     cut grass (green: once, orange: twice or more, red: missed). Top: the
     passes run to the edge, and the turns drive the mower off the lawn; a
-    strip along the top, a very thin one along the bottom and the corners on
-    the left are not cut. Bottom: the passes leave room for
-    the turns; the mower stays on the lawn, but strips at both ends, along
-    the top and (thinner) along the bottom are not cut.}
+    strip along the top, a very thin one along the bottom, the corners on
+    the left and small pieces at the turns are not cut. Bottom: the passes
+    leave room for the turns; the mower stays on the lawn, but strips at both
+    ends, along the top and (thinner) along the bottom are not cut.}
   \label{fig:demo}
 \end{figure}
 
@@ -1301,8 +1314,9 @@ the lawn but drives off it at every turn: on a real lawn, into the flower bed
 or the fence. Leaving room for the turns keeps the mower on the lawn but
 leaves almost a quarter of it uncut, in strips along the border. The area
 cut twice is mostly the \SI{\cnum{ocm}}{\centi\metre} overlap between
-neighbouring passes (the orange lines, about half of it) and, in each turn,
-the place where its two forward arcs cross.
+neighbouring passes (the orange lines of Figure~\ref{fig:demo}, about half of
+the area cut twice) and, in each turn, the place where the two forward arcs of
+the turn cross.
 
 This is the problem every real mowing pattern solves first: the mower needs a
 \emph{headland}, a band along the boundary where it can turn, and the headland
@@ -1311,6 +1325,7 @@ headland passes, choosing the direction of the main passes and joining
 everything with feasible turns is the subject of the next two chapters.
 
 \begin{incode}
+  \raggedright
   \code{mowersim/kinematics.py}: \code{Trajectory}, \code{Segment},
   \code{Trajectory.sample}. \code{mowersim/coverage.py}: \code{evaluate}
   returns a \code{Result} with every measure of this chapter;

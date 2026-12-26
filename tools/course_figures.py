@@ -299,11 +299,10 @@ def fig_rs_examples():
 
 def fig_demo():
     lawn = example_lawns()["rectangle"]
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6))
+    fig, axes = plt.subplots(2, 2, figsize=(6.3, 4.4))      # drawn at the size it is printed
     for row, room in enumerate((False, True)):
         traj = back_and_forth(lawn, M, room_for_turns=room)
         res = evaluate(lawn, M, traj)
-        d = res.as_dict()
         k = "demoroom" if room else "demoedge"
         put(k + "cut", 100 * res.coverage, "{:.1f}")
         put(k + "missed", res.missed_area, "{:.1f}")
@@ -319,14 +318,14 @@ def fig_demo():
         draw_trajectory(axes[row, 0], traj, lw=1)
         draw_mower(axes[row, 0], M, traj.start)
         draw_coverage(axes[row, 1], res, lawn)
-        what = "passes to the edge" if not room else "room left for the turns"
-        axes[row, 0].set_title(f"{what}: trajectory")
-        axes[row, 1].set_title(f"coverage {d['coverage_%']}%, {d['collisions']} collision "
-                               f"samples\n{d['length_m']} m, {d['time_min']} min")
+        axes[row, 0].set_title("room for the turns" if room else "passes to the edge")
+        axes[row, 1].set_title(f"coverage {100 * res.coverage:.1f}%")
         for ax in axes[row]:
-            ax.tick_params(labelsize=7)
-    fig.tight_layout(h_pad=2.0)
-    fig.savefig(OUT / "demo.png", dpi=110)          # for the README
+            ax.set_xticks(range(0, 21, 5))
+            ax.set_yticks(range(0, 13, 4))
+            ax.tick_params(labelsize=8, labelbottom=room, labelleft=ax is axes[row, 0])
+    fig.tight_layout(h_pad=0.6, w_pad=1.0)
+    fig.savefig(OUT / "demo.png", dpi=130)
     save(fig, "demo.pdf")
 
 
@@ -1646,45 +1645,49 @@ def fig_turn_room():
     put("turnbelow", below)
     put("standing", front_reach(M))
     put("firstpass", below + 0.05)
-    fig, ax = plt.subplots(figsize=(7.0, 4.2))
-    ax.plot(world[:, 0], world[:, 1], ",", color="0.75", zorder=1)
+    fig, ax = plt.subplots(figsize=(3.6, 3.1))              # drawn at the size it is printed
+    ax.plot(world[:, 0], world[:, 1], ",", color="0.78", zorder=1)
     # the outline of the mower at the start, at the cusps and at the end
     from mowersim.kinematics import advance
     poses = [a]
     for seg in segs:
         poses.append(advance(poses[-1], seg.curvature, seg.signed_length))
-    styles = [("#2e7d32", "-"), ("0.35", "--"), ("0.35", "--"), ("#6a1b9a", "-")]
+    green, violet, red = "#2e7d32", "#6a1b9a", "#c62828"
+    styles = [(green, "-"), ("0.35", "--"), ("0.35", "--"), (violet, "-")]
     for q, (col, ls) in zip(poses, styles):
         for outline in (M.body_outline(), M.deck_outline()):
             o = to_world(np.vstack([outline, outline[:1]]), q.x, q.y, q.theta)
-            ax.plot(o[:, 0], o[:, 1], color=col, lw=1.2, ls=ls, zorder=3)
-    draw_trajectory(ax, traj, lw=1.8)
-    ax.axhline(0, color="#2e7d32", lw=0.8, ls="--")
-    ax.axhline(spacing, color="#6a1b9a", lw=0.8, ls="--")
-    ax.text(-3.4, 0.05, "pass", color="#2e7d32", fontsize=8)
-    ax.text(-3.4, spacing + 0.05, "next pass", color="#6a1b9a", fontsize=8)
-    # the three vertical lines, labelled below the x axis with arrows
-    for x, lab, tx in ((0.0, "end of the pass\n(rear axle)", -1.3),
-                       (front_reach(M), f"front of the mower\nstanding: {front_reach(M):.2f} m",
-                        1.1),
-                       (ahead, f"farthest in the turn:\n{ahead:.2f} m", 3.3)):
-        ax.axvline(x, color="k", lw=0.7, ls=":")
-        ax.annotate(lab, xy=(x, 0.0), xycoords=("data", "axes fraction"),
-                    xytext=(tx, -0.24), textcoords=("data", "axes fraction"),
-                    fontsize=7, ha="center", va="top", annotation_clip=False,
-                    arrowprops=dict(arrowstyle="->", lw=0.7, color="k",
-                                    shrinkA=1, shrinkB=0))
-    ax.axhline(spacing + above, color="#c62828", lw=0.7, ls=":")
-    ax.annotate("", xy=(-2.3, spacing + above), xytext=(-2.3, spacing),
-                arrowprops=dict(arrowstyle="<->", color="#c62828", lw=0.9))
-    ax.text(-2.25, spacing + above / 2, f"{above:.2f} m beyond\nthe next pass", fontsize=7,
-            color="#c62828", va="center")
+            ax.plot(o[:, 0], o[:, 1], color=col, lw=1.0, ls=ls, zorder=3)
+    # the blades are engaged in the forward arcs: blue, as in the other figures
+    draw_trajectory(ax, Trajectory(a).extend(fastest(a, b, M, mow=True)), lw=2.0)
+    for q in (poses[0], poses[-1]):
+        ax.plot(q.x, q.y, "o", ms=3.5, color="k", zorder=6)
+    x0, x1 = -1.65, 2.6
+    top, bottom, stand = spacing + above, -below, front_reach(M)
+    for y, col, lab in ((0.0, green, "pass"), (spacing, violet, "next pass")):
+        ax.plot([x0 - 0.25, x1], [y, y], color=col, lw=0.8, ls="--", zorder=2)
+        ax.text(x1 + 0.05, y, lab, color=col, fontsize=8, va="center")
+    # how far the footprint goes: ahead (below the drawing), and beyond the two passes
+    kw = dict(arrowstyle="<->", lw=0.8, shrinkA=0, shrinkB=0, mutation_scale=8)
+    ya, yb = bottom - 0.25, bottom - 0.6
+    for x, y in ((0.0, yb), (stand, ya), (ahead, yb)):
+        ax.plot([x, x], [y - 0.07, top if x == ahead else spacing / 2], color="k", lw=0.6,
+                ls=":", zorder=2)
+    for x, y in ((stand, ya), (ahead, yb)):
+        ax.annotate("", xy=(x, y), xytext=(0.0, y), arrowprops=dict(color="k", **kw))
+        ax.text(x / 2, y, f"{x:.2f} m", fontsize=8, ha="center", va="center",
+                bbox=dict(fc="white", ec="none", pad=0.8))
+    for y0, y1 in ((0.0, bottom), (spacing, top)):
+        ax.plot([x0 - 0.25, ahead], [y1, y1], color=red, lw=0.6, ls=":", zorder=2)
+        ax.annotate("", xy=(x0 - 0.15, y1), xytext=(x0 - 0.15, y0),
+                    arrowprops=dict(color=red, **kw))
+        ax.text(x0 - 0.25, (y0 + y1) / 2, f"{abs(y1 - y0):.2f} m", fontsize=8, color=red,
+                ha="right", va="center")
     ax.set_aspect("equal")
-    ax.set_xlim(-3.5, 4.2)
-    ax.set_ylim(-1.0, spacing + above + 0.3)
-    ax.tick_params(labelsize=7)
-    fig.tight_layout()
-    fig.subplots_adjust(bottom=0.27)
+    ax.set_xlim(x0 - 1.0, x1 + 0.95)
+    ax.set_ylim(yb - 0.12, top + 0.08)
+    ax.axis("off")
+    fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     save(fig, "turn_room.pdf")
 
 

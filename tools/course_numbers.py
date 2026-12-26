@@ -392,7 +392,7 @@ def measuring(M, put):
     put("gdisc", 2 * r)
     put("ggap", 2 * r + GAP0)
     put("ghalf", (2 * r + GAP0) / 2)
-    # Example 5.9: the lower bound on the rectangle
+    # Example "The rectangle": the lower bound
     lawn = example_lawns()["rectangle"]
     from shapely.geometry import Polygon
     A = Polygon(lawn.outer).area
@@ -404,7 +404,7 @@ def measuring(M, put):
     put("lboundw", (A - aK) / M.cutting_width, "{:.1f}")
     put("lbengage", aK / wmax, "{:.2f}")
     # half a turn at full lock: the blades cut more than a_K + w l
-    htl = rnd(math.pi * R3, 3)
+    htl = rnd(math.pi * rnd(M.min_radius, 4), 3)
     put("htl", htl, "{:.3f}")
     put("htbound", aK + M.cutting_width * htl, "{:.3f}")
     # Section 5.4: one straight pass along the rectangle, blades engaged once

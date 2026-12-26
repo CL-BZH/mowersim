@@ -118,10 +118,18 @@ travel; Figure~\ref{fig:errors}).
   \label{fig:errors}
 \end{figure}
 
+The next proposition assumes that the closest point is unique. In the loop, the
+path of the proposition is the stretch on which the closest point is searched:
+the next \SI{4}{\metre} of the current piece, not the whole path. A neighbouring
+pass, which belongs to another part of the path, is then not taken for the pass
+that is being driven, even when it is close to the mower.
+
 \begin{proposition}{How the errors change}{errordyn}
   Let the mower drive forward a distance $s$ near a path, with $|e_y| <
   1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along the path of
-  the closest point, supposed not to be an end of the path. Then
+  the closest point. Suppose that this point is the only closest point of the
+  path, that it is not an end of the path, and that the curvature of the path
+  is continuous near it. Then
   \[
     \frac{de_y}{ds} = \sin e_\theta, \qquad
     \frac{d\tau}{ds} = \frac{\cos e_\theta}{1 - \kappa_{\mathrm{ref}}\,e_y},
@@ -183,11 +191,12 @@ travel; Figure~\ref{fig:errors}).
     = 1 - e_y\,\bn \cdot \kappa_{\mathrm{ref}}\,\bn
     = 1 - \kappa_{\mathrm{ref}}\,e_y ,
   \]
-  which is positive since $|\kappa_{\mathrm{ref}}\,e_y| < 1$. Where the
-  curvature of the path is continuous, $\Psi$ has continuous partial
-  derivatives; hence, by the implicit function theorem
-  (Theorem~\ref{thm:mimplicit}), $\tau$ is a continuously differentiable
-  function of $P$. So is $e_y = (P - Q(\tau)) \cdot \bn(\tau)$, by~$(*)$.
+  which is positive since $|\kappa_{\mathrm{ref}}\,e_y| < 1$. The curvature of
+  the path is continuous near the closest point, so $\Psi$ has continuous
+  partial derivatives there; and the path has no other closest point to $P$.
+  Hence, by Proposition~\ref{prop:mclosestpoint}~(ii), which rests on the
+  implicit function theorem (Theorem~\ref{thm:mimplicit}), $\tau$ is a
+  continuously differentiable function of $P$. So is $e_y = (P - Q(\tau)) \cdot \bn(\tau)$, by~$(*)$.
 
   \emph{Step 4: differentiate $(*)$ in the distance $s$ driven.} The
   derivative $dP/ds$ is the unit vector $\bu$ of the heading. By the chain
@@ -569,8 +578,8 @@ passes; a simple model estimates them.
     p = \Phi_{\mathcal N}\Bigl(-\frac{o}{\sqrt 2\, \sigma_e}\Bigr)
   \]
   of their length, where $\Phi_{\mathcal N}$ is the standard normal
-  distribution function. To keep this fraction below $p_{\max}$, the overlap
-  must be at least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi_{\mathcal N}(-z)
+  distribution function. To keep this fraction at most $p_{\max}$, with $0 <
+  p_{\max} < 1$, the overlap must be at least $o = \sqrt 2\, \sigma_e\, z$, with $\Phi_{\mathcal N}(-z)
   = p_{\max}$
   (Figure~\ref{fig:gapmodel}).
 \end{proposition}

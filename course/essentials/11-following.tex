@@ -54,7 +54,8 @@ that of the path at the closest point).}
 \begin{essthm}[3]{How the errors change}{prop:errordyn}
 Let the mower drive forward a distance $s$ near a path, with
 $|e_y|<1/|\kappa_{\mathrm{ref}}|$, and let $\tau$ be the distance along
-the path of the closest point, supposed not to be an end of the path. Then
+the path of the closest point, supposed to be the only closest point, not an
+end of the path, and with the curvature of the path continuous near it. Then
 \[
   \frac{de_y}{ds}=\sin e_\theta,\qquad
   \frac{d\tau}{ds}=\frac{\cos e_\theta}{1-\kappa_{\mathrm{ref}}e_y},
@@ -210,8 +211,8 @@ expected fraction
   p=\Phi_{\mathcal N}\Bigl(-\frac o{\sqrt2\,\sigma_e}\Bigr)
 \]
 of their length, $\Phi_{\mathcal N}$ the standard normal distribution
-function. To keep this fraction below $p_{\max}$, the overlap must be at
-least $o=\sqrt2\,\sigma_e\,z$ with $\Phi_{\mathcal N}(-z)=p_{\max}$.
+function. To keep this fraction at most $p_{\max}$, with $0<p_{\max}<1$, the
+overlap must be at least $o=\sqrt2\,\sigma_e\,z$ with $\Phi_{\mathcal N}(-z)=p_{\max}$.
 \esswords{the difference of two independent errors has standard deviation
 $\sqrt2\,\sigma_e$; a gap is that difference exceeding $o$.}
 \end{essthm}

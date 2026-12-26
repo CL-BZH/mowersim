@@ -98,9 +98,10 @@ $\SI{\cnum{uextra}}{\second}$ more.
         ($\le\kmax$) of the run until it ends again at its anchor (three
         equations, Levenberg--Marquardt), growing the ramps in stages from
         a fifth of their length (\emph{continuation}).
-  \item If that fails or leaves the lawn, try the other Reeds--Shepp words
-        between the same poses, fastest first (for turns and transfers
-        only). A part where nothing works is kept as planned.
+  \item If that fails or leaves the lawn, try the other Reeds--Shepp and
+        Dubins words between the same poses, fastest first, the stops at their
+        ends counted (for turns and transfers only). A part where nothing
+        works is kept as planned.
 \end{steps}
 \end{essmethod}
 

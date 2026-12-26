@@ -247,12 +247,19 @@ checks.
   \item[Continuous-curvature paths.]
     \leavevmode\\
     The turns with ramps of Chapter~\ref{ch:smooth} are adjusted from
-    Reeds--Shepp paths; the continuous-curvature paths built directly from
-    circles and clothoids (Fraichard and Scheuer~\cite{fraichard2004reeds}),
-    not the shortest either, but closer and closer to the Reeds--Shepp
-    paths when the steering can turn faster and faster, would avoid the
-    numerical adjustment; whether the turns would be faster remains to be
+    Reeds--Shepp and Dubins words; the continuous-curvature paths built directly
+    from circles and clothoids (Fraichard and
+    Scheuer~\cite{fraichard2004reeds}), not the shortest either, but closer and
+    closer to the Reeds--Shepp paths when the steering can turn faster and
+    faster, would avoid the numerical adjustment; whether the turns would be faster remains to be
     measured.
+  \item[Faster turns.]
+    \leavevmode\\
+    The turns are chosen among the words of Chapter~\ref{ch:paths}, and other
+    paths can be faster (Example~\ref{ex:loopwithlines}). The planner also
+    keeps the first word that fits, and shortens the passes only when none
+    does, although a slightly shorter pass can make room for a faster turn, as
+    on the rectangle in Chapter~\ref{ch:swaths}.
   \item[Coverage as a goal.]
     \leavevmode\\
     The planner aims at covering the lawn and measures the result; it could

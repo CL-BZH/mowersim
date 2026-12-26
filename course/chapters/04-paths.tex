@@ -1207,11 +1207,58 @@ $v_{\mathrm{turn}} = \SI{\cnum{mvturn}}{\metre\per\second}$,
 $v_{\mathrm{rev}} = \SI{\cnum{mvrev}}{\metre\per\second}$ and
 $t_{\mathrm{shift}} = \SI{\cnum{mtshift}}{\second}$.
 
-A shortest path is therefore not always a fast one, and the code has two
-functions: \code{shortest} returns a shortest path, and \code{fastest}
-returns, among all the Reeds--Shepp candidates, one with the least time.
-The latter is not a time-optimal planner: the fastest path might be none of the
-candidates.
+In a plan, a path is a piece of a longer one: a turn joins two passes, a
+transfer joins two regions of the lawn. The mower also stops where two
+pieces meet if the direction of travel changes there. A turn that ends in
+reverse, for example, costs one more stop before the next pass, which is
+driven forward. This stop is a cusp of neither piece; it is given to the piece
+that joins the two others:
+
+\begin{definition}{Time of a connection}{conntime}
+  A \emph{connection} is a path $\gamma$ driven just after a path
+  $\gamma_{\mathrm{before}}$ and just before a path $\gamma_{\mathrm{after}}$.
+  Let $n_{\mathrm{ends}} \in \{0, 1, 2\}$ be the number of the ends of $\gamma$
+  where the direction of travel changes (from forward to reverse, or from
+  reverse to forward). The time of $\gamma$ \emph{as a connection} is
+  $t + n_{\mathrm{ends}}\,t_{\mathrm{shift}}$, where $t$ is its time by
+  Definition~\ref{def:time}.
+\end{definition}
+
+\begin{proposition}{The times of the pieces add up}{chaintime}
+  Let a path be made of paths $\gamma_0, \gamma_1, \gamma_2, \dots,
+  \gamma_{2m}$ driven one after the other, each of positive length. Then its
+  time (Definition~\ref{def:time}) is the sum of the times of $\gamma_0,
+  \gamma_2, \dots, \gamma_{2m}$ and of the times as connections of $\gamma_1,
+  \gamma_3, \dots, \gamma_{2m-1}$.
+\end{proposition}
+
+\begin{proof}
+  The segments of the whole path are the segments of the pieces. So the sums
+  over the straight lines, the arcs and the reverse segments are the sums of
+  those of the pieces, and only the cusps are left to count. A cusp lies between
+  two successive segments. If both belong to the same piece, it is a cusp of
+  this piece, counted once in the time of this piece. Otherwise the cusp is
+  the point where a piece $\gamma_i$ meets the next one $\gamma_{i+1}$. One of
+  the numbers $i$ and $i + 1$ is odd, so this point is an end of exactly one of
+  the connections $\gamma_1, \gamma_3, \dots$, and it is counted once, in the
+  time of this connection. Hence each cusp of the whole path is counted once.
+\end{proof}
+
+A shortest path is not always a fast one, and the code has two functions:
+\code{shortest} returns a shortest path, and \code{fastest} returns a candidate
+with the least time (as a connection, when it is told the directions of travel
+before and after). The candidates of \code{fastest} are the Reeds--Shepp words
+and the Dubins words together. The Dubins words are needed because no word of
+the list of 48 is a loop of three forward arcs, such as the bulb turn
+$\pw{R}^+\pw{L}^+\pw{R}^+$: the list contains a shortest path to every goal
+without it. But the mower drives a loop without a stop, and forward, and for
+some goals the loop is the fastest candidate. For the default mower, from
+$(0, 0, 0)$ to $(0, \SI{\cnum{bulbdelta}}{\metre}, \pi)$, the bulb turn takes
+\SI{\cnum{bulbfasttime}}{\second} and the fastest Reeds--Shepp word
+\SI{\cnum{bulbrstime}}{\second}.
+Even so, \code{fastest} is not a time-optimal planner: the fastest path can be
+none of the candidates (Example~\ref{ex:loopwithlines} gives a faster path to
+the same goal).
 
 \begin{example}[unbreakable]{Bulb turn or three-point turn?}{threepoint}
   Take the default mower and $\Delta = w - o = \SI{\cnum{sp}}{\metre}$. In
@@ -1288,8 +1335,10 @@ are different (Figure~\ref{fig:ties}).
   \code{dubins\_words}, the twelve Reeds--Shepp base formulas and
   \code{reeds\_shepp\_words} (Proposition~\ref{prop:symmetries}),
   \code{candidates} (each word is driven to check it reaches the goal),
-  \code{shortest}, \code{fastest} and \code{path\_time}
-  (Definition~\ref{def:time}). \code{python -m mowersim path 0 \cnum{sp} 180
+  \code{shortest}, \code{path\_time} (Definition~\ref{def:time}, and
+  Definition~\ref{def:conntime} with its arguments \code{before} and
+  \code{after}), \code{by\_time} (the words of both families with their times)
+  and \code{fastest}. \code{python -m mowersim path 0 \cnum{sp} 180
   -{}-compare} prints the lengths and times of
   Example~\ref{ex:threepoint}, rounded.
 \end{incode}

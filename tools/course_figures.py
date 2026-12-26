@@ -564,10 +564,10 @@ def fig_turn_times():
     ahd = [turn_ahead(M, k * s, reverse=False) for k in j]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
     axes[0].plot(j, db, "o-", color="#ef6c00", ms=3.5, label="forward only (Dubins)")
-    axes[0].plot(j, rs, "s-", color="#1565c0", ms=3.5, label="with reverse (Reeds–Shepp)")
+    axes[0].plot(j, rs, "s-", color="#1565c0", ms=3.5, label="reverse allowed")
     axes[0].set_ylabel("time of the turn (s)")
     axes[1].plot(j, ahd, "o-", color="#ef6c00", ms=3.5, label="forward only (Dubins)")
-    axes[1].plot(j, ah, "s-", color="#1565c0", ms=3.5, label="with reverse (Reeds–Shepp)")
+    axes[1].plot(j, ah, "s-", color="#1565c0", ms=3.5, label="reverse allowed")
     axes[1].set_ylabel(r"$a_{\mathrm{turn}}$: reach beyond the axle (m)")
     for ax in axes:
         ax.set_xlabel(f"jump (passes, $\\lambda$ = {s:.2f} m)")
@@ -599,6 +599,27 @@ def fig_direction():
     save(fig, "direction.pdf")
 
 
+def _ordinal(n: int) -> str:
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n, 'th')}"
+
+
+def _turn_times(pp):
+    """The turns of a PassPlan without shortened passes: (rank of the pass before it in
+    the order driven, from 1; has a reverse leg; time between the two passes)."""
+    assert pp.turns_backed_off == 0 and pp.turn_failures == 0
+    lengths = [float(np.linalg.norm(x.b - x.a)) for x in (pp.swaths[j] for j in pp.order)]
+    segs, out, i = pp.trajectory.segments, [], len(pp.transfer.segments)
+    for rank, length in enumerate(lengths[1:], 1):
+        k = i + 1
+        while not (segs[k].curvature == 0 and abs(segs[k].length - length) < 1e-6):
+            k += 1
+        turn = segs[i + 1:k]
+        out.append((rank, any(sg.reverse for sg in turn),
+                    path_time(turn, M.v_mow, M.v_turn, M.v_reverse, M.t_shift, False, False)))
+        i = k
+    return out
+
+
 def fig_patterns():
     for name in ("rectangle", "l_shape"):          # the table of section 7.7
         for pattern in ("adjacent", "skip"):
@@ -612,6 +633,32 @@ def fig_patterns():
     ta, ts = _plan("rectangle", "adjacent")[3].time, _plan("rectangle", "skip")[3].time
     ta, ts = round(ta / 60, 2), round(ts / 60, 2)   # the times the text shows
     put("patsaving", 100 * (ta - ts) / ta, "{:.1f}")
+    # the turn that the plan of the rectangle with jumps makes over the short jump: the
+    # only one with a reverse leg
+    pp = _plan("rectangle", "skip")[2]["passes_plan"]
+    slow = [t for t in _turn_times(pp) if t[1]]
+    assert len(slow) == 1 and abs(pp.swaths[pp.order[slow[0][0]]].q
+                                  - pp.swaths[pp.order[slow[0][0] - 1]].q) < 3 * 0.92 - 0.01
+    put("shortjumpplan", slow[0][2])
+    # by how many centimetres both passes must be shortened for the loop to fit
+    from mowersim.paths import by_time
+    from mowersim.planning.common import Checker
+    from mowersim.planning.swaths import _pass_poses
+    ck = Checker(example_lawns()["rectangle"], M, 0.05)
+    first = Trajectory(pp.trajectory.start, pp.transfer.segments).end.theta
+    x, y = (pp.swaths[pp.order[slow[0][0] + k]] for k in (-1, 0))
+    fwd = (slow[0][0] % 2 == 1) == (math.cos(first - pp.theta) > 0)
+    _, b, h, e, _ = _pass_poses(x, pp.theta, fwd, M.deck_offset)
+    a, _, h2, e2, _ = _pass_poses(y, pp.theta, not fwd, M.deck_offset)
+
+    def loop_fits(g):
+        p, q = Pose(*(b - g * e), h), Pose(*(a + g * e2), h2)
+        t, w = by_time(p, q, M, before=False, after=False)[0]
+        assert w.letters in ("LRL", "RLR") and all(v > 0 for v in w.lengths)
+        return ck.free(p, w.segments(M.min_radius))
+    assert not loop_fits(0.0)
+    put("loopshort", next(g for g in range(1, 30) if loop_fits(g / 100)), "{:d}")
+    put("shortjumprank", f"{_ordinal(slow[0][0])} to the {_ordinal(slow[0][0] + 1)}")
     cuts = [_plan(n, p)[3].coverage for n in ("rectangle", "l_shape") for p in ("adjacent", "skip")]
     put("patuncutmin", 100 - 100 * max(cuts), "{:.0f}")
     put("patuncutmax", 100 - 100 * min(cuts), "{:.0f}")
@@ -837,6 +884,14 @@ def numbers_order():
         for order in ("optimal", "greedy"):
             traj, info = plan(lawn, M, pattern=pattern, order=order)
             out[order] = (info["transfer_estimate"], evaluate(lawn, M, traj).time)
+            late = [(g, t) for g, t in info["transfers"] if abs(t - g) > 1e-6]
+            if order == "optimal" and (name, pattern) == ("garden", "adjacent"):
+                (guess, planned), = late       # the only transfer that is not direct
+                put("ordlateguess", guess, "{:.1f}")
+                put("ordlatetime", planned, "{:.1f}")
+            elif order == "optimal":
+                assert not late                # the cost is the time of the plan
+                assert abs(out[order][1] - info["time_estimate"]) < 1e-6
         k = f"ord{name}{pattern}"
         (eo, to), (eg, tg) = out["optimal"], out["greedy"]
         put(k + "estopt", eo, "{:.1f}")
@@ -856,20 +911,34 @@ def numbers_order():
     for c in info["cells"]:
         times = [w.time for w in cell_ways(c, M, info["pattern"], 0.05, False, ck)]
         spreads.append(max(times) - min(times))
-    put("waysmin", math.floor(min(spreads)), "{:d}")
-    put("waysmax", math.ceil(max(spreads)), "{:d}")
+    put("waysmax", max(spreads), "{:.0f}")
 
 
 def numbers_free():
-    """The free time of a transfer is not a lower bound (section 9.3): a bulb turn
-    driven forward can be faster than every Reeds-Shepp word."""
-    from mowersim.paths import fastest
+    """The bulb turn can be faster than every Reeds-Shepp word (section 4.4), and the same
+    loop with a straight line on each side of its middle arc faster than every candidate:
+    the free time of a transfer is not a lower bound (section 9.3)."""
+    from mowersim.kinematics import Segment
+    from mowersim.paths import drive, fastest, reaches
     delta = 2.5
     a, b = Pose(0.0, 0.0, 0.0), Pose(0.0, delta, math.pi)
     speeds = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
     put("bulbdelta", delta, "{:.1f}")
     put("bulbfasttime", path_time(fastest(a, b, M, reverse=False), *speeds))
-    put("bulbrstime", path_time(fastest(a, b, M), *speeds))
+    put("bulbrstime", min(path_time(w.segments(M.min_radius), *speeds)
+                          for w in candidates(a, b, M.min_radius)))
+    R, chi, deg = M.min_radius, math.acos((2 * M.min_radius + delta) / (4 * M.min_radius)), 15
+    put("bulbwdeg", math.degrees(chi), "{:.1f}")
+    c1 = math.radians(deg)
+    line = ((4 * math.cos(c1) - 2) * R - delta) / (2 * math.sin(c1))
+    loop = [Segment(-1 / R, c1 * R), Segment(0.0, line), Segment(1 / R, (math.pi + 2 * c1) * R),
+            Segment(0.0, line), Segment(-1 / R, c1 * R)]
+    assert c1 < chi and reaches(a, b, loop), drive(a, loop)
+    assert path_time(loop, *speeds) < path_time(fastest(a, b, M), *speeds)
+    put("loopdeg", deg, "{:d}")
+    put("loopline", line, "{:.3f}")
+    put("looparcs", (math.pi + 4 * c1) * R, "{:.3f}")
+    put("looptime", path_time(loop, *speeds))
 
 
 def fig_final():
@@ -1014,7 +1083,7 @@ def fig_clothoid():
 
 
 def fig_smooth_turns():
-    from mowersim.planning.swaths import turn_ahead, turn_time
+    from mowersim.planning.swaths import fastest_turn, turn_ahead, turn_time
     sp = M.cutting_width - 0.05
     j = np.arange(1, 11)
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
@@ -1032,6 +1101,9 @@ def fig_smooth_turns():
     put("smturn3p", np.mean([x for k, x in zip(j, dt) if k < jf]), "{:.1f}")
     put("smturnfwd", np.mean([x for k, x in zip(j, dt) if k >= jf]), "{:.1f}")
     put("smturnroom", np.mean(da), "{:.1f}")
+    jump = float(NUMS.get("defaults", {}).get("shortjump", 2.59))    # the jump of chapter 7
+    assert not any(sg.reverse for sg in fastest_turn(M, jump, smooth=True))
+    put("smlooptime", turn_time(M, jump, smooth=True))
     put("smahead3p", turn_ahead(M, sp, smooth=True), "{:.3f}")
     put("smaheadfwd", max(turn_ahead(M, jf * sp, smooth=True),
                           turn_ahead(M, (jf + 1) * sp, smooth=True)), "{:.3f}")

@@ -488,6 +488,25 @@ For the default mower, the limit is $2\sqrt{\Rmin^2 - d^2} =
 Theorem~\ref{thm:dubins} is shorter. Two passes over, the shortest forward path
 is again a bulb turn.
 
+Below this limit every forward turn has a long loop. The loop can still be
+the fastest turn, because the mower drives it without a stop. For the default
+mower we computed the fastest candidate (Section~\ref{sec:nextpass}) for each
+$\Delta$ from \SI{0.01}{\metre} to $2\Rmin$ by steps of \SI{1}{\centi\metre}: it
+is a loop from $\Delta = \SI{\cnum{loopfrom}}{\metre}$ to
+$\Delta = \SI{\cnum{loopto}}{\metre}$, just below the limit. For $\Delta =
+\SI{\cnum{shortjump}}{\metre}$, for instance, the loop
+$\pw{R}^+\pw{L}^+\pw{R}^+$ takes \SI{\cnum{shortjumptime}}{\second} and the
+fastest Reeds--Shepp word, a three-point turn $\pw{L}^+\pw{R}^-\pw{L}^+$,
+\SI{\cnum{shortjumprs}}{\second}. (All these times are times as connections
+between two passes driven forward, Definition~\ref{def:conntime}. Counted
+alone, the word $\pw{L}^+\pw{R}^+\pw{L}^-\pw{R}^-$ would seem better, with
+\SI{\cnum{shortjumpalone}}{\second}. But it ends in reverse; with the stop
+before the next pass it takes \SI{\cnum{shortjumpstop}}{\second}.) The jumps
+over whole
+numbers of passes miss this range ($2\lambda = \SI{\cnum{jumptwo}}{\metre}$ and
+$3\lambda = \SI{\cnum{jumpthree}}{\metre}$), but the gap before the last pass
+is usually smaller than $\lambda$, and a jump that ends there can fall in it.
+
 \begin{example}[unbreakable]{Four passes over}{fourover}
   With $R = \SI{\cnum{flR}}{\metre}$, $2d = \SI{\cnum{twod}}{\metre}$ and
   $\Delta = 4 \lambda = \SI{\cnum{jumpfour}}{\metre}$:
@@ -947,9 +966,12 @@ leaves the room $a_{\mathrm{turn}}$. On an oblique stretch of the boundary, the
 swaths do not stop on the same line: the next pass starts nearer to the
 boundary, or farther from it, than in Section~\ref{sec:shift}. Near the corners
 of the interior the boundary may be closer than expected. For each turn, the
-planner tries the Reeds--Shepp paths from the end of the pass to the start of
-the next, fastest first, and keeps the first one that the collision checker of
-Chapter~\ref{ch:headlands} accepts. If none fits, it stops the previous pass a
+planner tries the Reeds--Shepp and the Dubins words from the end of the pass to
+the start of the next, fastest first, and keeps the first one that the
+collision checker of Chapter~\ref{ch:headlands} accepts. The time of each word
+is its time as a connection between two passes driven forward
+(Definition~\ref{def:conntime}): a word that starts or ends in reverse is
+charged the stop at that end. If none fits, it stops the previous pass a
 distance $g_p$ early and starts the next one a distance $g_n$ late
 (Figure~\ref{fig:shorten}), for the pairs $(g_p, g_n)$ on a grid of
 \SI{0.25}{\metre} up to \SI{3}{\metre}, in increasing order of $g_p + g_n$. The
@@ -1031,9 +1053,17 @@ the gap before the last pass is only \SI{\cnum{lastgap}}{\metre}, so the jump is
 $2 \times \cnum{lambda} + \cnum{lastgap} = \SI{\cnum{shortjump}}{\metre}$
 instead of \SI{\cnum{jumpthree}}{\metre}, below the limit of
 \SI{\cnum{rslfrom}}{\metre} given by Proposition~\ref{prop:forwardright}. The
-only forward turns left have a long loop; the planner takes a Reeds--Shepp word
-with a reverse leg, of \SI{\cnum{shortjumptime}}{\second} instead of
-$T(3) = \SI{\cnum{Tthree}}{\second}$. On the L-shape
+fastest turn over this jump is a loop of \SI{\cnum{shortjumptime}}{\second},
+but it does not fit: it reaches \SI{\cnum{shortjumpahead}}{\metre} beyond the
+rear axle at the end of the pass, and the three rings leave
+$\cnum{condthree} - \cnum{mgm} + \cnum{dr} =
+\SI{\cnum{roomthree}}{\metre}$, enough for the forward turns over three and
+four passes, for which the rings were counted. The planner takes the fastest
+word that fits, a three-point turn with a reverse leg, of
+\SI{\cnum{shortjumpplan}}{\second} instead of
+$T(3) = \SI{\cnum{Tthree}}{\second}$. (With both passes shortened by
+\SI{\cnum{loopshort}}{\centi\metre} the loop would fit, but the planner
+shortens passes only when no word fits.) On the L-shape
 the order with jumps is slower: the cost $T(j)$ assumes that every pass ends on
 the same line, but
 here the passes of the two arms end in different places, and the jumps send the
@@ -1060,8 +1090,8 @@ order, the strip along the \SI{\fpeval{2 * (\cnum{rectL} +
     \cnum{patrectangleadjacenthl} headland passes, and
     \cnum{patrectangleadjacentpasses} passes joined by three-point turns.
     Middle: the order with jumps, three headland passes and forward turns,
-    except the one from the 4th to the 5th pass driven, a jump too short for a
-    forward turn without a loop, which has a reverse leg. Bottom: the
+    except the one from the \cnum{shortjumprank} pass driven, a jump too short
+    for a forward turn without a loop, which has a reverse leg. Bottom: the
     L-shape with the lateral order; between the 6th and the 7th pass the
     mower crosses from one arm to the other, mowing what it has already
     mowed. Right: the grass cut (green once, orange twice or more, red

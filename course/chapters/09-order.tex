@@ -72,9 +72,8 @@ time (the same turns, in mirror image). On a
 cell with oblique ends they generally do not, because the turns move to the
 other end
 of the passes, where the boundary makes them longer or shorter: for the default
-mower on the cells of the garden, the four ways differ by \cnum{waysmin} to
-\cnum{waysmax}
-seconds. The
+mower, on one of the cells of the garden (with the order with jumps), the
+slowest way takes \SI{\cnum{waysmax}}{\second} longer than the fastest. The
 planner therefore plans each way of each cell from its entry and records its
 time $t(i, a)$. A transfer joins the exit of one cell to the entry of the
 next.
@@ -243,9 +242,12 @@ method of Held and Karp~\cite{held1962dynamic} (Figure~\ref{fig:gtsp}).
 
 Solving the problem needs $T_{\mathrm{tr}}(q_1, q_2)$ for every pair of ways,
 before any path
-is planned. The planner first tries the fastest Reeds--Shepp path from $q_1$
-to $q_2$ that the collision checker accepts (Chapter~\ref{ch:headlands}): if
-there is one, its time is $T_{\mathrm{tr}}(q_1, q_2)$. Otherwise it estimates
+is planned. The planner first tries the fastest candidate path from $q_1$
+to $q_2$ (Section~\ref{sec:nextpass}: the Reeds--Shepp and the Dubins words)
+that the collision checker accepts (Chapter~\ref{ch:headlands}): if
+there is one, the transfer is called \emph{direct}, and
+$T_{\mathrm{tr}}(q_1, q_2)$ is its time as a connection between the path that
+ends at $q_1$ and the one that starts at $q_2$ (Definition~\ref{def:conntime}). Otherwise the planner estimates
 $T_{\mathrm{tr}}(q_1, q_2)$ by the larger of two times, each meant as
 optimistic, that is, as a time that the transfer cannot beat by much
 (Figure~\ref{fig:twoestimates}):
@@ -253,8 +255,8 @@ optimistic, that is, as a time that the transfer cannot beat by much
 \begin{description}
   \item[The free time.]
     \leavevmode\\
-    The time of the fastest of the 48 Reeds--Shepp words
-    (Theorem~\ref{thm:reedsshepp}), which ignores the holes and the border.
+    The time, as a connection, of the fastest candidate path, which ignores the
+    holes and the border.
   \item[The grid time.]
     \leavevmode\\
     The length of the shortest path from $q_1$ to $q_2$ on a grid of
@@ -275,40 +277,81 @@ optimistic, that is, as a time that the transfer cannot beat by much
       -- (5.5,-0.8) -- (8.6,1.0);
     \draw[->, very thick, green!50!black] (-0.4,0.8) -- (0,0.8);
     \draw[->, very thick, violet] (8.6,1.0) -- (9.0,1.0);
-    \node[blue!70!black, above] at (1.6,1.0) {free: Reeds--Shepp};
+    \node[blue!70!black, above] at (1.6,1.0) {free: one word};
     \node[orange!80!black, below] at (4.25,-0.9) {grid: around the hole};
     \node[left] at (-0.4,0.8) {$q_1$};
     \node[right] at (9.0,1.0) {$q_2$};
   \end{tikzpicture}
   \caption{The two estimates of a transfer time. The free time
-    follows the fastest Reeds--Shepp path (blue, dashed), which may cross a
-    hole; the grid time follows the shortest path on the grid (orange),
+    follows the fastest Reeds--Shepp or Dubins word (blue, dashed), which may
+    cross a hole; the grid time follows the shortest path on the grid (orange),
     which goes around the hole but turns on the spot. Neither accounts for
     both the holes and the turning radius; the planner takes the larger.}
   \label{fig:twoestimates}
 \end{figure}
 
 Neither estimate is a lower bound. The free time is that of the fastest
-Reeds--Shepp word, and another path can be faster: the bulb turns
-$\pw{R}^+\pw{L}^+\pw{R}^+$ and $\pw{L}^+\pw{R}^+\pw{L}^+$ of Dubins
-(Proposition~\ref{prop:bulb}), driven forward without a stop, are not among
-the 48 words. For the default mower, from $(0, 0, 0)$ to $(0,
-\SI{\cnum{bulbdelta}}{\metre}, \pi)$, a bulb turn takes
-\SI{\cnum{bulbfasttime}}{\second} and the fastest Reeds--Shepp word
-\SI{\cnum{bulbrstime}}{\second}. The grid length can exceed the length
+candidate, and a path that is none of the words can be faster:
+
+\begin{example}{A path faster than every candidate}{loopwithlines}
+  Take the bulb turn $\pw{R}^+\pw{L}^+\pw{R}^+$ from $(0, 0, 0)$ to $(0, \Delta,
+  \pi)$, $0 \le \Delta < 2R$ (Proposition~\ref{prop:bulb}), give its first and
+  last arcs a smaller angle $\chi_1 < \chi$, with $\chi_1 > 0$, and put a
+  straight line of length $\ell_S$ on each side of the middle arc:
+  $\pw{R}^+\pw{S}^+\pw{L}^+\pw{S}^+\pw{R}^+$, with arcs that turn by $\chi_1$,
+  $\pi + 2\chi_1$ and $\chi_1$. The heading goes from $0$ to $-\chi_1$, then to
+  $\pi + \chi_1$, then to $\pi$. The three arcs move the mower as in Step~1 of
+  the proof of Proposition~\ref{prop:bulb}, by $(0,\; (4\cos\chi_1 - 2)R)$ in
+  all, and the two lines by
+  \[
+    \ell_S\,(\cos\chi_1, -\sin\chi_1) + \ell_S\,(-\cos\chi_1, -\sin\chi_1)
+    = (0, -2\,\ell_S\sin\chi_1) .
+  \]
+  So the path ends at $(0, \Delta, \pi)$ for
+  \[
+    \ell_S = \frac{(4\cos\chi_1 - 2)R - \Delta}{2\sin\chi_1} ,
+  \]
+  which is positive, because $\cos\chi_1 > \cos\chi = (2R + \Delta)/(4R)$. For
+  the default mower and $\Delta = \SI{\cnum{bulbdelta}}{\metre}$, $\chi =
+  \cnum{bulbwdeg}°$. With $\chi_1 = \cnum{loopdeg}°$, $\ell_S =
+  \SI{\cnum{loopline}}{\metre}$, the arcs are $(\pi + 4\chi_1)R =
+  \SI{\cnum{looparcs}}{\metre}$ long, and the path takes
+  \[
+    \frac{\cnum{looparcs}}{\cnum{mvturn}} + \frac{2 \times
+    \cnum{loopline}}{\cnum{mvmow}} = \SI{\cnum{looptime}}{\second}
+  \]
+  (computed without rounding), less than the fastest candidate, the bulb turn,
+  which takes \SI{\cnum{bulbfasttime}}{\second}: the arcs are shorter, and the
+  lines are driven faster than arcs.
+\end{example}
+
+The grid length can exceed the length
 of a path that the mower can drive, by up to about \SI{8}{\percent} on a long
 stretch, and by up to the diagonal of a square ($\SI{25}{\centi\metre} \times
 \sqrt 2 \approx \SI{35}{\centi\metre}$) for the rounding of the two ends
 (Proposition~\ref{prop:griddistance}).
 
-A stop is also forgotten. By Definition~\ref{def:time}, the time of a path
-counts the cusps inside the path. When a transfer arrives in reverse at the
-start of the first pass, or leaves the end of a pass in reverse, the mower
-stops once more where the two paths meet, and neither
-$T_{\mathrm{tr}}$ nor $t(i, a)$ counts this $t_{\mathrm{shift}}$. The cost
-$T_{\mathrm{cells}}$ that the planner minimises is therefore an estimate, even
-when all the transfers are direct. The times of the complete plans given
-below count all the stops.
+For the direct transfers, the cost is not an estimate:
+
+\begin{proposition}{The cost is the time of the plan}{costistime}
+  Let the plan drive the headland in the time $T_{\mathrm h}$, then the cells
+  in an order of cost $T_{\mathrm{cells}}$ (Definition~\ref{def:cellorder}),
+  where each $t(i, a)$ is the time of the path driven in the cell. If every
+  transfer of this order is direct, the plan takes $T_{\mathrm h} +
+  T_{\mathrm{cells}}$.
+\end{proposition}
+
+\begin{proof}
+  The plan is a chain: the headland, a transfer, a cell, a transfer, a cell,
+  and so on. A direct transfer is driven along the path whose time as a
+  connection is $T_{\mathrm{tr}}$. Therefore, by
+  Proposition~\ref{prop:chaintime}, the time of the plan is the sum of
+  $T_{\mathrm h}$, of the times $T_{\mathrm{tr}}$ of the transfers and of the
+  times $t(i, a)$ of the cells, which is $T_{\mathrm h} + T_{\mathrm{cells}}$.
+\end{proof}
+
+When a transfer is not direct, its estimated time in $T_{\mathrm{cells}}$ is to
+be replaced by the time of the path found by the search of the next section.
 
 The grid distance is computed once for every goal $q_2$, by Dijkstra's
 algorithm from $q_2$ over the squares that touch the lawn (shrunk by the
@@ -333,9 +376,8 @@ It is the A* search on a graph whose nodes are poses reached by driving:
     and $\kmax$: ten moves, each checked for collision. A move costs its
     driving time (at the speed of Definition~\ref{def:time} for its kind),
     plus $t_{\mathrm{shift}}$ ($\SI{\cnum{mtshift}}{\second}$ for the default
-mower) if it changes the
-    direction
-    of travel.
+    mower) if it changes the direction of travel. The first move is compared
+    with the pass that the mower has just driven.
   \item[Bins.]
     \leavevmode\\
     The poses reached are exact, not rounded to a grid, but a pose is added
@@ -527,8 +569,9 @@ so even ``$P$ stays in free squares'' holds only up to a few centimetres.)
 The poses reached by the moves are exact, so in practice none of them is the
 goal itself. The search ends with a direct path instead: before the
 search, and then at every tenth expansion, from the pose that is
-expanded, it tries a collision-free Reeds--Shepp path to the goal, and stops
-at the first one that exists. In open spaces, this makes the search very short;
+expanded, it tries a collision-free word (Reeds--Shepp or Dubins) to the goal,
+and stops at the first one that exists. In open spaces, this makes the search
+very short;
 around an obstacle, the search has to go on until the mower has the room for
 a direct path (Figure~\ref{fig:hybrid}).
 
@@ -541,8 +584,8 @@ a direct path (Figure~\ref{fig:hybrid}).
     the grid distance to the goal, the part of the
     heuristic that knows about the wall. Right: the poses expanded (light brown
     dots), fanning out along the arcs, and the path found (blue): the
-    search reaches the top of the wall, from where a direct Reeds--Shepp
-    path to the goal is free.}
+    search reaches the top of the wall, from where a single word to the goal
+    is free.}
   \label{fig:hybrid}
 \end{figure}
 
@@ -622,22 +665,10 @@ engagement can lower the bound by $a_K/(w_{\max}\,v_{\mathrm{mow}})$, less than
 \SI{1}{\second} for the default mower. The plans engage the blades several times
 and cut only part of the lawn, as the table
 shows, so for them the bound is only a reference.
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\textwidth]{figures/final}
-  \caption{The complete planner on the three example lawns. Left: the path
-    of the rear axle (blue forward, red reverse, grey blades off) and the
-    order of the cells (numbers). Right: the grass cut (green once, orange
-    twice or more, red missed), with the efficiency $\eta$ of
-    Definition~\ref{def:efficiency}. The order of the passes kept, the
-    faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
-    \code{\cnum{finl_shapepattern}} on the L-shape and
-    \code{\cnum{fingardenpattern}} on the garden.}
-  \label{fig:final}
-\end{figure}
 
-The order of the cells changes little, and the estimates of the transfers
-are its weak point. Against a greedy order that takes each time the cell and
+The order of the cells gains about half a minute at most on these lawns, and
+the estimates of the transfers are its weak point. Against a greedy order that
+takes each time the cell and
 the way with the
 least transfer time plus mowing time (not quite the greedy rule of
 Chapter~\ref{ch:split}, which takes the cell with the closest outermost swath,
@@ -667,12 +698,33 @@ so the times differ slightly), the optimal order of the cells gives:
     \cnum{ordl_shapeskiptimeword} (\SI{\cnum{ordl_shapeskiptimeopt}}{\minute}
     against \SI{\cnum{ordl_shapeskiptimegreedy}}{\minute}).
 \end{itemize}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/final}
+  \caption{The complete planner on the three example lawns. Left: the path
+    of the rear axle (blue forward, red reverse, grey blades off) and the
+    order of the cells (numbers). Right: the grass cut (green once, orange
+    twice or more, red missed), with the efficiency $\eta$ of
+    Definition~\ref{def:efficiency}. The order of the passes kept, the
+    faster of the two: \code{\cnum{finrectanglepattern}} on the rectangle,
+    \code{\cnum{finl_shapepattern}} on the L-shape and
+    \code{\cnum{fingardenpattern}} on the garden.}
+  \label{fig:final}
+\end{figure}
+
 The optimal order can trade a little more estimated transfer for faster
-ways of mowing the cells, and since the transfer estimates are optimistic
-(a transfer that needs Hybrid A* usually takes longer than estimated, and
-the stops at the ends of a transfer are not counted), a plan
-whose order is optimal for the estimates is not always the faster: the
-differences stay within the error of the estimates.
+ways of mowing the cells. In the first and the third plan, all the transfers of
+the optimal order are direct: by Proposition~\ref{prop:costistime}, the least
+cost found is then exactly the time that the plan takes after the headland. In
+the second plan, the last transfer is not direct. Its estimate is
+\SI{\cnum{ordlateguess}}{\second}, and the path that Hybrid A* finds takes
+\SI{\cnum{ordlatetime}}{\second}: the optimal order did not know this, and its
+plan is slower than the greedy one. An order that is optimal for the estimates
+gives the fastest plan only if the estimates are right, and a transfer that
+needs Hybrid A* usually takes longer than estimated. Nor does the planner look
+ahead when it joins the headland rings (Section~\ref{sec:joining}): it takes the
+fastest connection to each ring, even if the last ring then ends far from the
+first cell.
 
 Figure~\ref{fig:breakdown} shows where the time goes. Driving forward
 with the blades off, between the rings and the cells, is
@@ -705,8 +757,10 @@ curved border makes the headland rings arcs, these take
   by comparing all orders in a clever way; the transfers themselves are planned
   by a
   search that drives short arcs forward and in reverse, guided by an estimate of
-  the remaining time. On these lawns the order hardly matters: the time is lost
-  in turns, curves and stops, which the next chapters examine.
+  the remaining time. When every transfer is a single word, the cost that is
+  minimised is the true time of the plan. On these lawns the order of the cells
+  gains about half a minute at most: most of the time is lost in turns,
+  curves and stops, which the next chapters examine.
 \end{inwords}
 
 \begin{incode}

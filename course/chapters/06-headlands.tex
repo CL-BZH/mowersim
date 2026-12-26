@@ -1004,8 +1004,10 @@ shift back fits.
 \paragraph{Manoeuvre with reverse.}
 If no shifted turn fits, the planner stops at a distance $g_b$ before the
 corner on the incoming edge and joins the outgoing edge at $g_b$ after it
-with the fastest candidate Reeds--Shepp path that stays on the lawn
-(Chapter~\ref{ch:paths}), in general with a reverse leg; $g_b$ grows from $0$ by
+with the fastest candidate path of Section~\ref{sec:nextpass} that stays on
+the lawn, in general with a reverse leg; the time of a candidate counts the
+stops where it meets the two edges, both driven forward
+(Definition~\ref{def:conntime}). The distance $g_b$ grows from $0$ by
 steps of \SI{0.2}{\metre} (Figure~\ref{fig:corner}).
 
 \paragraph{No manoeuvre.}
@@ -1166,23 +1168,13 @@ the turn is collision-free.
 
 The planner drives the rings one after the other, outermost first. From the
 end of one ring it tries several entry points on the next (closest first),
-and keeps the fastest of the Reeds--Shepp connections found that stay on the
-lawn, with the blades off. Where obstacles block every direct connection, it
+and keeps the fastest of the connections found that stay on the lawn, with the
+blades off: for each entry point, the fastest Reeds--Shepp or Dubins word,
+with the stops where it meets the two rings
+(Definition~\ref{def:conntime}). Where obstacles block every direct connection,
+it
 searches a path around them (Hybrid A*, Section~\ref{sec:hybrid};
 Figure~\ref{fig:headlands}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\textwidth]{figures/headlands}
-  \caption{Two headland passes on the three example lawns (left: the path of
-    the rear axle, blue forward, red reverse, grey with the blades
-    off; right: the grass cut, green once, orange twice or more, red not yet).
-    The
-    interior is left for the main passes of the next chapter; the corners of
-    the first ring on the rectangle and the L-shape are manoeuvres with a
-    reverse leg, those of the second ring simple arcs.}
-  \label{fig:headlands}
-\end{figure}
 
 The table gives, for each lawn, the clearance kept, the share of the lawn
 cut by the two rings, and their time.
@@ -1202,6 +1194,19 @@ cut by the two rings, and their time.
 \end{tabular}
 \end{center}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/headlands}
+  \caption{Two headland passes on the three example lawns (left: the path of
+    the rear axle, blue forward, red reverse, grey with the blades
+    off; right: the grass cut, green once, orange twice or more, red not yet).
+    The
+    interior is left for the main passes of the next chapter; the corners of
+    the first ring on the rectangle and the L-shape are manoeuvres with a
+    reverse leg, those of the second ring simple arcs.}
+  \label{fig:headlands}
+\end{figure}
+
 \begin{incode}
   \code{mowersim/planning/headland.py}: \code{swing\_out}
   (Definition~\ref{def:swingout}), \code{classify} (bends and corners,
@@ -1213,6 +1218,6 @@ cut by the two rings, and their time.
   (Proposition~\ref{prop:headlandcount}) and \code{link\_rings}.
   \code{mowersim/planning/common.py}: the collision checker \code{Checker}
   (footprint outline and interior points against the lawn shrunk by the
-  margin) and \code{connect}, the fastest collision-free Reeds--Shepp
-  candidate.
+  margin) and \code{connect}, the fastest collision-free candidate
+  (Reeds--Shepp or Dubins word), as a connection between two paths.
 \end{incode}

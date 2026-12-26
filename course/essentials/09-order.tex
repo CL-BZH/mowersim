@@ -3,8 +3,9 @@
 ways, each with its entry and exit. Choosing the order of the cells and
 their ways is a generalised travelling salesman problem, solved exactly
 by dynamic programming over subsets for a few cells. Transfers are
-estimated optimistically, then planned with direct Reeds--Shepp paths or
-with Hybrid A*, a search over arcs guided by an estimate of the time that
+timed on a direct path (one word) where there is one, and estimated
+optimistically elsewhere, then planned with these direct paths or with Hybrid
+A*, a search over arcs guided by an estimate of the time that
 remains.}
 
 \esssection{Ordering the cells}
@@ -67,17 +68,28 @@ have to replace it.
 \esssection{Transfers}
 
 \begin{essdef}[2]{Estimated transfer time}{sec:transfer}
-If a collision-free Reeds--Shepp path from $q_1$ to $q_2$ exists, its time is
-$T_{\mathrm{tr}}(q_1,q_2)$. Otherwise the planner takes the larger of two
-estimates meant as optimistic: the \emph{free time} of the fastest Reeds--Shepp
-path, which ignores the holes, and the \emph{grid time}, the length of
+If a collision-free word (Reeds--Shepp or Dubins) from $q_1$ to $q_2$ exists,
+the transfer is \emph{direct}, and $T_{\mathrm{tr}}(q_1,q_2)$ is the time of the
+fastest such word as a connection, with the stops at its two ends. Otherwise the
+planner takes the larger of two
+estimates meant as optimistic: the \emph{free time} of the fastest
+word, which ignores the holes, and the \emph{grid time}, the length of
 the shortest 8-connected path on a grid of \SI{25}{\centi\metre} squares
 over the lawn (Dijkstra from $q_2$), at the mowing speed, which goes round
-the holes but turns on the spot. Neither is a lower bound: a bulb turn, driven
-forward only, can be faster than every Reeds--Shepp word, and the grid length
+the holes but turns on the spot. Neither is a lower bound: a path that is none
+of the words can be faster (a bulb turn with a straight line on each side of its
+middle arc), and the grid length
 can exceed the length of a real path by about 8\% on a long stretch, plus the
-rounding to the squares. A stop where a transfer meets a pass is not counted.
+rounding to the squares.
 \end{essdef}
+
+\begin{essthm}[2]{The cost is the time of the plan}{prop:costistime}
+If every transfer of the order is direct, the plan takes exactly the time of
+the headland plus $T_{\mathrm{cells}}$.
+\esswords{the plan is a chain of paths and connections, whose times add up. For
+a transfer that is not direct, the estimate is to be replaced by the time of the
+path found by Hybrid A*.}
+\end{essthm}
 
 \begin{essthm}[1]{Distance on a grid with eight neighbours}{prop:griddistance}
 On a grid of squares of side $h_{\mathrm g}$ without obstacles, the shortest
@@ -109,7 +121,8 @@ diagonal step.}
         the grid
         distance above, and $v_{\max}=v_{\mathrm{mow}}$ the highest speed.
   \item Before the search and at every tenth expansion, try a direct
-        collision-free Reeds--Shepp path to the goal, and stop at the first
+        collision-free word (Reeds--Shepp or Dubins) to the goal, and stop at
+        the first
         one that exists.
   \item Give up after 6000 expansions.
 \end{steps}
@@ -162,8 +175,9 @@ $\eta=\cnum{fingardeneta}$; without any collision.
 \begin{tight}
   \item Hybrid A* is neither optimal nor complete: it may miss the best path,
         and it may find no path when one exists.
-  \item The order of the cells changes little on the three example lawns; its
-        weak point is the estimate of the transfers, not the optimisation.
+  \item The order of the cells saves about half a minute at most on the three
+        example lawns; its weak point is the estimate of the transfers that are
+        not direct, not the optimisation.
   \item Held--Karp is exponential in $n$: it is for a handful of cells.
 \end{tight}
 \end{esspitfall}

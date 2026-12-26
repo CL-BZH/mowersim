@@ -546,7 +546,7 @@ def swaths(M, put):
     nine passes and the headland for the forward turns."""
     from itertools import permutations
     from mowersim import Pose, example_lawns
-    from mowersim.paths import candidates
+    from mowersim.paths import candidates, path_time
     from mowersim.planning.common import deck_front, lateral_half_width
     from mowersim.planning.swaths import (improve_order, min_forward_jump, order_cost,
                                           pass_order, turn_ahead, turn_time)
@@ -579,6 +579,7 @@ def swaths(M, put):
     put("condtwo", c1 + s + w / 2 - o)
     put("condtwoneed", rnd(a1, 3) + MARGIN - df, "{:.3f}")
     put("condthree", c1 + 2 * s + w / 2 - o)
+    put("roomthree", c1 + 2 * s + w / 2 - o - MARGIN + df)    # what three rings leave
     put("condthreeneed", rnd(a3, 3) + MARGIN - df, "{:.3f}")
     # the shift between the ends of two passes
     put("dminusr", d - M.blade_radius)
@@ -597,10 +598,32 @@ def swaths(M, put):
     put("lastgap", last)
     put("shortjump", 2 * s + last)
     put("shortjumptime", turn_time(M, 2 * s + last))
+    # the turn over that jump: a loop driven forward, against the words with reverse
+    speeds = (M.v_mow, M.v_turn, M.v_reverse, M.t_shift)
+
+    def rs_time(jump):
+        return min(path_time(w.segments(R), *speeds, before=False, after=False)
+                   for w in candidates(Pose(0, 0, 0), Pose(2 * d, jump, math.pi), R))
+    put("shortjumprs", rs_time(2 * s + last))
+    # the word that is the fastest if the stop at its end is forgotten
+    words = [w for w in candidates(Pose(0, 0, 0), Pose(2 * d, 2 * s + last, math.pi), R)]
+    alone = min(words, key=lambda w: path_time(w.segments(R), *speeds))
+    joined = min(words, key=lambda w: path_time(w.segments(R), *speeds, False, False))
+    assert (alone.letters, [t > 0 for t in alone.lengths]) == ("LRLR", [True, True, False, False])
+    assert (joined.letters, [t > 0 for t in joined.lengths]) == ("LRL", [True, False, True])
+    put("shortjumpalone", path_time(alone.segments(R), *speeds))
+    put("shortjumpstop", path_time(alone.segments(R), *speeds, False, False))
+    put("shortjumpahead", turn_ahead(M, 2 * s + last))
+    loop = [x / 100 for x in range(1, int(200 * R))
+            if turn_time(M, x / 100) < rs_time(x / 100) - 1e-9]
+    assert loop == [x / 100 for x in range(round(100 * loop[0]), round(100 * loop[-1]) + 1)]
+    put("loopfrom", loop[0])
+    put("loopto", loop[-1])
     put("afwd", a3, "{:.3f}")
     put("afwdtwo", a3)
     put("afwdmore", turn_ahead(M, 4 * s) - a1)
     put("jumpfour", 4 * s)
+    put("jumptwo", 2 * s)
     put("jumpthree", 3 * s)
     put("Tslope", (T[10] - T[5]) / 5, "{:.1f}")
     # three passes over: the short right turn of R+S+L+

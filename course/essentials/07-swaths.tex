@@ -112,7 +112,11 @@ angle of its right arc.
 circle of the goal, whose centres must be $2R$ apart. For the default mower the
 limit is \SI{\cnum{rslfrom}}{\metre}: three passes over,
 $\Delta=\SI{\cnum{jumpthree}}{\metre}$, is just enough; nearer, a forward turn
-needs a long loop.}
+needs a long loop. Just below the limit the loop $\pw{R}^+\pw{L}^+\pw{R}^+$ is
+still the fastest candidate (for $\Delta$ from \SI{\cnum{loopfrom}}{\metre} to
+\SI{\cnum{loopto}}{\metre}): for $\Delta=\SI{\cnum{shortjump}}{\metre}$ it takes
+\SI{\cnum{shortjumptime}}{\second}, against \SI{\cnum{shortjumprs}}{\second} for
+the fastest turn with reverse.}
 \end{essthm}
 
 \begin{essex}[2]{Four passes over}{ex:fourover}
@@ -214,9 +218,9 @@ Figure~\bk{fig:direction}).}
 
 \begin{essmethod}[1]{When a turn does not fit}{sec:noturn}
 \begin{steps}
-  \item Try the Reeds--Shepp paths from the end of the pass to the start
-        of the next, fastest first; keep the first that the collision
-        checker accepts.
+  \item Try the Reeds--Shepp and the Dubins words from the end of the pass to
+        the start of the next, fastest first, each with the stops at its two
+        ends; keep the first that the collision checker accepts.
   \item Otherwise stop the previous pass $g_p$ early and start the next
         $g_n$ late, for $(g_p,g_n)$ on a grid of \SI{0.25}{\metre} in
         increasing $g_p+g_n$, blades on along the forward legs.
@@ -238,7 +242,9 @@ Figure~\bk{fig:patterns}).}
         jumping over a few passes is faster but needs a deeper headland.
   \item A jump of three passes that ends at the last pass is shorter than
         $3\lambda$, because of the last gap: it can fall below the limit
-        $2\sqrt{R^2-d^2}$ of the forward turn.
+        $2\sqrt{R^2-d^2}$ of the forward turn. The turn is then a loop, which
+        reaches farther than the turns for which the rings were counted, or, if
+        the loop does not fit, a turn with a reverse leg.
   \item The best direction for the passes need not be that of the longest
         edge of the lawn. The planner compares the times of the passes and
         turns over the interior; the smallest width is across an edge of the

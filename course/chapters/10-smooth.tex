@@ -374,9 +374,10 @@ kept as planned.
   \item[Other words.]
     \leavevmode\\
     If the adjustment fails, or the smoothed run leaves the lawn, the other
-    Reeds--Shepp words between the same poses are tried, fastest first (also
-    starting a little earlier and ending a little later on the two
-    lines). This is done for turns and transfers only:
+    Reeds--Shepp and Dubins words between the same poses are tried, fastest
+    first, each timed as a connection (Definition~\ref{def:conntime}); they may
+    also start a little earlier and end a little later on the two
+    lines. This is done for turns and transfers only:
     runs of at most six segments, or with the blades off, and at most
     \SI{15}{\metre} long. A longer run that still fails is cut again at its
     straight segments of at least \SI{0.3}{\metre} and smoothed part by
@@ -454,7 +455,14 @@ chosen with the times of the turns without ramps. With the option
 order of the passes (Chapter~\ref{ch:swaths}), in the room
 $a_{\mathrm{turn}}$ that sets the number of headland passes
 (Proposition~\ref{prop:headlandcount}), in the turns between passes and in
-the direct transfers (among the eight fastest Reeds--Shepp words). The cuts
+the direct transfers. Each time, ramps are given to the fastest Reeds--Shepp
+and Dubins words (sixteen for $T(j)$ and $a_{\mathrm{turn}}$, eight for a turn
+or a transfer), and the results are compared by their times as connections: the
+stops at the two ends are counted as without ramps. The loops driven forward are
+among these words. For the jump of \SI{\cnum{shortjump}}{\metre} of
+Chapter~\ref{ch:swaths}, the fastest turn found with ramps is still the loop,
+of \SI{\cnum{smlooptime}}{\second} instead of
+\SI{\cnum{shortjumptime}}{\second} without ramps. The cuts
 of the decomposition, the directions of the cells and the order of the cells
 are still chosen with the times of turns and transfers without ramps (only the
 time to mow each cell, in this last choice, counts the ramps), and the rest of

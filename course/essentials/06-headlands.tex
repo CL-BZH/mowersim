@@ -157,8 +157,9 @@ changing its heading.}
         and along straight edges, only $\Delta y=0$, a plain arc, can fit.
   \item Otherwise, a \emph{manoeuvre with reverse}: stop a distance $g_b$
         before the corner and join the outgoing edge $g_b$ after it with
-        the fastest candidate Reeds--Shepp path that stays on the lawn,
-        increasing $g_b$ until one fits.
+        the fastest candidate path (Reeds--Shepp or Dubins word, the stops at
+        its ends counted) that stays on the lawn, increasing $g_b$ until one
+        fits.
   \item Otherwise, cut the ring there and leave the patch uncut.
 \end{steps}
 \end{essmethod}
@@ -205,7 +206,7 @@ $n=1+\lceil\cnum{hpq}\rceil=\cnum{hpn}$.
 \essfig[0.62\linewidth]{figures/headlands}{Two headland passes on the
 three example lawns: path of the rear axle (blue forward, red
 reverse, grey blades off) and grass cut. The rings are joined outermost
-first, by the fastest collision-free Reeds--Shepp connection found, with the
+first, by the fastest collision-free connection found, with the
 blades off (Hybrid A* otherwise); they cut \cnum{hlrectanglecut}\%,
 \cnum{hll_shapecut}\% and \cnum{hlgardencut}\% of the three lawns (course,
 Figure~\bk{fig:headlands}).}

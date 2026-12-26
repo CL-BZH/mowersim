@@ -13,53 +13,53 @@ a car: it cannot turn on the spot, its tightest turn has a radius of more than
 a metre, and to go back along the next strip it must either make a wide loop
 or a manoeuvre with a reverse leg.
 
-This course builds such paths step by step.
+This course builds such paths step by step, with the reason for each step.
+At the end, a program plans a complete path for a lawn given by the points of
+its boundary. On the garden of the examples, with its curved border, a tree
+and a flower bed, the path cuts \SI{\cnum{fingardencut}}{\percent} of the
+grass in \SI{\cnum{fingardentime}}{\minute} with no collision
+(Figure~\ref{fig:final}).
+
+The course is for a reader who wants to understand such a path from the first
+principles: a student, an engineer, or somebody who is converting a mower. No
+knowledge of robotics is needed.
 
 \section{What this course covers}
 
 The first part (Chapters~\ref{ch:lawn} to~\ref{ch:measuring}) lays the
-foundations: what a lawn is, how the mower moves, how to join two poses by the
-shortest drivable path, and how to measure a path. The second part
+foundations: what a lawn is, how the mower moves, what the shortest path is from
+one place and heading to another, and how to measure a path. The second part
 (Chapters~\ref{ch:headlands} to~\ref{ch:search}) builds a planner on them,
 then makes its paths drivable by a real machine and asks what search and
-learning can add (Figure~\ref{fig:courseplan}). Each chapter derives its
-results, then shows where they are in the code. A few deep theorems are quoted
-with a reference instead of a proof: those of Dubins and of Reeds and Shepp on
-the shortest paths, and the Jordan curve theorem (Theorem~\ref{thm:mjordan}).
-
-The reader needs first-year calculus (derivatives, integrals, the chain rule),
-vectors, matrices and trigonometry in the plane. The facts of topology,
-convexity, probability and least squares that the proofs use are collected in
-Appendix~\ref{ch:maths}, with
-their own proofs (except the Jordan curve theorem); the chapters cite them where
-they serve, so the appendix can
-be read when a citation leads there, or skipped at first.
+learning can add (Figure~\ref{fig:courseplan}).
 
 \begin{description}
   \item[Chapter~\ref{ch:lawn}, the lawn.]
     \leavevmode\\
-    Lawns as polygons minus holes, their area, the point-in-polygon test, and
-    the raster on which coverage is measured, with a bound on its error.
+    Lawns as polygons minus holes, their area, how to decide whether a point is
+    on the lawn, and the grid of small squares (the raster) on which the cut
+    grass is measured, with a bound on its error.
   \item[Chapter~\ref{ch:mower}, the mower.]
     \leavevmode\\
-    The machine seen from above, the kinematic bicycle model derived from
-    rolling without slipping, Ackermann steering, the exact motion along an
-    arc, and the area the blades sweep in a turn.
+    The machine seen from above, the equations of its motion (the kinematic
+    bicycle model) derived from rolling without slipping, the angles of the two
+    front wheels, the exact motion along an arc, and the area the blades sweep
+    in a turn.
   \item[Chapter~\ref{ch:paths}, shortest paths.]
     \leavevmode\\
     Dubins paths (forward only) and Reeds--Shepp paths (with reverse), and the
     case every mowing pattern meets: turning into the next strip.
   \item[Chapter~\ref{ch:measuring}, measuring a path.]
     \leavevmode\\
-    Coverage, collisions, time, and a lower bound on the length of any path
-    that mows the whole lawn. A first experiment shows why the boundary of the
-    lawn needs special treatment.
+    The part of the lawn that is cut, collisions, time, and a lower bound on the
+    length of any path that mows the whole lawn. A first experiment shows why
+    the boundary of the lawn needs special treatment.
 \end{description}
 
 \begin{description}
   \item[Chapter~\ref{ch:headlands}, headlands.]
     \leavevmode\\
-    Passes that follow the border and the holes, at a fixed clearance along
+    Passes that follow the border and the holes, at a fixed distance along
     the straight edges and a little more in the bends, and the corners, driven
     without leaving the lawn or cut open.
   \item[Chapter~\ref{ch:swaths}, swaths and turns.]
@@ -83,8 +83,8 @@ be read when a citation leads there, or skipped at first.
     its errors cost.
   \item[Chapter~\ref{ch:search}, search and learning.]
     \leavevmode\\
-    Where the quick estimate of the time of a cell errs, and what planning
-    more or learning from plans can gain.
+    Where the quick estimate of the time of a cell errs, what planning
+    more or learning from plans can gain, and what remains to be done.
 \end{description}
 
 \begin{figure}[H]
@@ -135,17 +135,54 @@ be read when a citation leads there, or skipped at first.
   \label{fig:courseplan}
 \end{figure}
 
+\section{How to read the book}
+
+\paragraph{What to know before.} First-year calculus (derivatives, integrals,
+the chain rule), vectors, matrices and trigonometry in the plane. The facts of
+topology, convexity, probability and least squares that the proofs use are
+collected in Appendix~\ref{ch:maths}. The chapters cite them where they serve,
+so the appendix can be read when a citation leads there.
+
+\paragraph{What to skip at a first reading.} The book proves its results, and
+some proofs are long. The later chapters use mostly the statements: the figure
+and the example next to a statement say what it means, and its proof can wait.
+The introductions of most chapters name the long proofs. Appendix~\ref{ch:gaps},
+one long proof for Chapter~\ref{ch:mower}, can be left out. Three
+theorems are quoted with a reference instead of a proof: those of Dubins and of
+Reeds and Shepp on the shortest paths (Theorems~\ref{thm:dubins}
+and~\ref{thm:reedsshepp}), and the Jordan curve theorem
+(Theorem~\ref{thm:mjordan}).
+
+\paragraph{In which order.} Chapters~\ref{ch:lawn} to~\ref{ch:order} build on
+one another. After them, Chapter~\ref{ch:search} can be read without
+Chapters~\ref{ch:smooth} and~\ref{ch:following}.
+
+\paragraph{The boxes.} Definitions are in blue boxes, theorems in red ones,
+propositions in amber ones, worked examples and background notes in grey ones. A
+teal box, ``In words'', says what to remember of a chapter or of a section. The
+box ``In the code'' names the functions that do what the chapter derives, for
+those who use the program. The symbols are listed in Section~\ref{sec:notation}.
+
 \section{The code}
 
 The planner, the simulator and the measures of this course are implemented in
-the Python package \code{mowersim}, in the same repository. The planned
-trajectories and the coverage maps of the figures are drawn by the code
-(\code{tools/course\_figures.py}), so
-they show what the code computes. A single function, \code{evaluate}, measures
-every planned path, whatever produced it: two methods can then only differ by
-their paths, never by the way they are scored. (Chapter~\ref{ch:following},
-which simulates the drive itself, takes the time from the clock of the
-simulation.)
+the Python package \code{mowersim}, in the same repository. It can plan a path
+on a lawn of one's own, for a mower with other dimensions, draw it and measure
+it:
+\begin{verbatim}
+python -m mowersim plan lawns/garden.json --png plan.png
+\end{verbatim}
+Section~\ref{sec:runcode} gives the installation and the other commands,
+Section~\ref{sec:anothermower} what to measure on another mower. The book can be
+read without the code.
+
+The planned
+trajectories and the coverage maps of the figures are drawn by the code (the
+script \code{course\_figures.py}), so they show what the code computes. A single
+function, \code{evaluate}, measures every planned path, whatever produced it:
+two methods can then only differ by their paths, never by the way they are
+scored. (Chapter~\ref{ch:following}, which simulates the drive itself, takes the
+time from the clock of the simulation.)
 
 \section{Conventions}
 

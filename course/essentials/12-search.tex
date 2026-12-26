@@ -1,20 +1,24 @@
 % Essentials of Chapter 12: Search and learning
 \esschapter{ch:search}{Search and learning}{The quick estimate of a
 cell's time (passes at mowing speed plus one turn between
-consecutive passes) picks the best direction for most of the cells tried.
-Planning every candidate direction settles the others where it is
-affordable; a small linear model learned from planned
-examples sits between the two. Learning fits the few discrete choices,
-not the geometry, for which there are formulas and proofs.}
+consecutive passes) is a few percent too low, mostly because of a few turns that
+do not fit, and picks the best direction for most of the cells tried.
+Planning every candidate direction, cell by cell, settles the others; a small
+linear model learned from planned examples sits between the two. Learning fits
+the few discrete choices, not the geometry, for which there are formulas and
+proofs.}
 
 \begin{essdef}[2]{The estimate and its blind spots}{sec:estimate}
 The time of a cell is the time needed to mow this cell, passes and turns.
 For $N$ passes, the estimate of this time is their total length
 divided by $v_{\mathrm{mow}}$, plus $(N-1)\,T(1)$: the passes at the
-mowing speed and $N-1$ standard turns. A planned cell differs in two ways:
-where the ends of the passes are oblique, the turns join ends that are not
-side by side; a turn that does not fit is replaced by a slower one or the
-passes are shortened.
+mowing speed and $N-1$ standard turns. A planned cell differs mostly by the
+turns that do not fit, near an oblique side or a corner: a slower word replaces
+them (about \SI{\cnum{lrnturnslowtime}}{\second} instead of
+\SI{\cnum{Tone}}{\second}), sometimes with shorter passes. On
+\cnum{lrntest} random cells, \cnum{lrnturnslow} such turns out of
+\cnum{lrnturns} make \cnum{lrnturnslowshare}\% of the time that the estimate
+misses.
 \end{essdef}
 
 \begin{essthm}[2]{How good the estimate is}{sec:estimate}
@@ -23,11 +27,24 @@ off the planned time on average, up to \cnum{lrnestmax}\%, and too low
 for all \cnum{lrnestlow} of them. Yet it picks the best direction for
 \cnum{rgestbest} of
 \cnum{lrncells} cells, and costs \cnum{rgestmean}\% more than the best on
-average (\cnum{rgestworst}\% at worst): an estimate can be off by several
-percent and still rank the options well, when their times differ by much
-more than its errors do. Here, in median over the cells, the errors spread
-over \cnum{rgerrspread} points between the directions of a cell, and the
-median direction takes \cnum{rgmediandir}\% longer than the best one.
+average (\cnum{rgestworst}\% at worst). Here, in median over the cells, the
+errors spread over \cnum{rgerrspread} points between the directions of a cell,
+and the median direction takes \cnum{rgmediandir}\% longer than the best one.
+\end{essthm}
+
+\begin{essthm}[2]{What a wrong estimate costs}{prop:wrongestimate}
+For finitely many directions $\theta$ of a cell, let $t(\theta) > 0$ be the
+planned time, $t_{\mathrm{est}}(\theta) > 0$ the estimate, and
+$\mathrm{err}(\theta) = 1 - t_{\mathrm{est}}(\theta)/t(\theta)$ the relative
+error. If $\theta_{\mathrm b}$ has the least planned time and $\theta_{\mathrm
+e}$ the least estimate, then
+\[
+  \frac{t(\theta_{\mathrm e})}{t(\theta_{\mathrm b})} \le
+  \frac{1 - \mathrm{err}(\theta_{\mathrm b})}{1 - \mathrm{err}(\theta_{\mathrm
+  e})} .
+\]
+An error that is the same in all directions does no harm: only the differences
+between the errors can make the planner choose badly.
 \end{essthm}
 
 \begin{essmethod}[2]{Search: plan instead of estimating}{sec:search}
@@ -35,16 +52,18 @@ median direction takes \cnum{rgmediandir}\% longer than the best one.
   \item For each cell, plan its passes in every candidate direction and
         keep the fastest (the transfers to and from the cell are not
         counted).
-  \item Use the estimates only to prune when too many choices are made
-        together (decomposition, directions and order of the cells).
+  \item Choose the order of the cells and their ways afterwards. All the choices
+        together are too many: on the garden, the directions of the four cells,
+        their order and their ways make \cnum{srchplans} million plans, against
+        \cnum{srchdirssum} plans of a cell.
 \end{steps}
 On the L-shape search changes nothing: its cells are rectangles, for which the
-estimate is nearly exact. On the garden the estimate is \cnum{srchgardenerrmin}
-to \cnum{srchgardenerrmax}\% too low, and picks the best candidate for three
-cells of the four; search changes the direction of the fourth one, which gains
-\SI{\cnum{srchcellgain}}{\second} for the cell alone (and
-\SI{\cnum{srchgardengain}}{\second} for the plan, whose transfers happen to be
-shorter).
+estimate is nearly exact. On the garden search changes the direction of one
+cell, which gains \SI{\cnum{srchcellgain}}{\second} for the cell alone, and
+\SI{\cnum{srchgardengain}}{\second} for the plan: with other places to enter and
+to leave the cell, the transfers happen to be shorter
+(\SI{\cnum{srchgardensearchtrans}}{\second} instead of
+\SI{\cnum{srchgardenestimatetrans}}{\second}).
 \end{essmethod}
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}
@@ -65,10 +84,11 @@ shorter).
 \end{steps}
 The model is off by \cnum{lrnmodmean}\% on average, against
 \cnum{lrnestmean}\% for the estimate. Its weights say what the estimate
-misses: about $\SI{\cnum{lrnw3}}{\second}$ per metre that the ends of the
-passes jump, and a constant per cell; once the jumps are counted, short
+misses: about \SI{\cnum{lrnwcell}}{\second} per cell, and
+\SI{\cnum{lrnw3}}{\second} per metre that the ends of the passes jump; short
 passes and obliqueness bring almost nothing (\cnum{lrnmodthree}\% without
-them). Used to choose the directions, it
+them). The model does not know where the slow turns are: it spreads their cost
+over all the cells. Used to choose the directions, it
 picks the best one for \cnum{rgmodbest} cells instead of \cnum{rgestbest},
 at \cnum{rgmodmean}\% above the best on average instead of
 \cnum{rgestmean}\%; the two choices differ for \cnum{rgdiffer} cells only,
@@ -82,6 +102,8 @@ the extra time of the directions each one picks, against the best
 
 \begin{esspitfall}
 \begin{tight}
+  \item Small errors on the examples used in the fit prove nothing: test on
+        other cells.
   \item A model that learns the whole path would have to rediscover the
         geometry, and by itself would give no guarantee that the mower stays
         on the lawn: learning proposes, the planner checks.

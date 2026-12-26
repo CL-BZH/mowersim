@@ -4,214 +4,504 @@
 The planner of the previous chapters makes many choices with quick
 estimates: the direction of the passes from their length and number, the
 order of the cells from estimated transfers. Chapter~\ref{ch:order} compared
-the second estimate with the plans; this last chapter asks how
-good the first one is, and what can be gained by replacing it, either
-by planning every option and keeping the best (\emph{search}), or by a model
-learned from many planned examples (\emph{learning}). It ends with what the
-course leaves open.
+the second estimate with the plans. This last chapter asks how
+good the first one is. Then it replaces this estimate in two ways: by planning
+every option and keeping the best (\emph{search}), and by a formula whose
+coefficients are fitted to the times of many plans already made
+(\emph{learning}). The chapter ends with what the course leaves open.
+
+There is no long proof here. Section~\ref{sec:learning} uses least squares: the
+line through three points of Example~\ref{ex:mlinefit} is all that is needed to
+follow it.
 
 \section{How good is the estimate?}
 \label{sec:estimate}
 
-Chapter~\ref{ch:swaths} estimates the \emph{time of a cell}, that is, the time
-needed to mow this cell: the passes at mowing speed, and one standard turn
-between each pass and the next ($N - 1$ turns for $N$ passes). A planned cell
-differs in
-two ways: where the ends of the passes are oblique, the turns join passes
-whose ends are not side by side; and a turn that does not fit is replaced by a
-slower one, or the passes are shortened. (The last pass is also closer than
-$\lambda$ to its neighbour, which hardly changes the time of its turn.)
+The \emph{time of a cell} is the time needed to mow this cell, from the start of
+its first pass to the end of its last one. When the planner compares two
+directions $\theta$ for the passes of a cell, it does not know this time: it
+would have to plan the cell. It uses the estimate of Section~\ref{sec:cuts},
+\[
+  t_{\mathrm{est}}(\theta) = \frac{\ell_1 + \dots + \ell_N}{v_{\mathrm{mow}}} +
+  (N - 1)\, T(1) ,
+\]
+where $\ell_1, \dots, \ell_N$ are the lengths of the $N$ passes and $T(1) =
+\SI{\cnum{Tone}}{\second}$ is the time of the turn between two neighbouring
+passes that end side by side, with enough room. We write $t(\theta)$ for the
+time once the passes and the turns are planned. What does the estimate miss?
 
-To measure the difference, the code draws random convex cells (four to
+\begin{example}{One cell, estimated and planned}{onecell}
+  Take the cell with the corners $(4.55, 0)$, $(6, 0)$, $(6, 4.55)$ and
+  $(0, 4.55)$, in metres, and passes along the $\ax{x}$ axis
+  (Figure~\ref{fig:onecell}). The cell has the width \SI{4.55}{\metre} across
+  the passes, which makes five passes, exactly $\lambda =
+  \SI{\cnum{lambda}}{\metre}$ apart. The left side is at $45°$, so each pass
+  starts \SI{\cnum{lambda}}{\metre} further left than the one below it. From the
+  bottom, the lengths are
+  \[
+    \cnum{oclen1} + \cnum{oclen2} + \cnum{oclen3} + \cnum{oclen4} +
+    \cnum{oclen5} = \SI{\cnum{oclen}}{\metre} .
+  \]
+
+  \emph{The estimate} is $\cnum{oclen}/\cnum{mvmow} + 4 \times \cnum{Tone} =
+  \cnum{ocmow} + \cnum{octurns} = \SI{\cnum{ocest}}{\second}$.
+
+  \emph{The plan.} Around the cell there is a band of
+  \SI{\cnum{learnborder}}{\metre}, the depth of two headland passes. The four
+  turns take
+  \[
+    \cnum{octurn1} + \cnum{octurn2} + \cnum{octurn3} + \cnum{octurn4} =
+    \SI{\cnum{ocplanturns}}{\second} .
+  \]
+  The two turns at the vertical side are the standard ones. The second turn
+  joins two ends that are not side by side, and this costs less than
+  \SI{0.1}{\second}. The fourth one also joins such ends. The same word would
+  take \SI{\cnum{ocfree}}{\second}, but its first arc is longer than that of the
+  standard turn (\SI{\cnum{ocfirst}}{\metre} against
+  \SI{\cnum{ocfirstplain}}{\metre}), and the front of the mower would go
+  \SI{\cnum{ocover}}{\centi\metre} over the upper border
+  (Figure~\ref{fig:onecell}, right). The planner has to take another word, which
+  begins and ends in reverse, and to start the last pass
+  \SI{\cnum{ocshort}}{\centi\metre} late (Section~\ref{sec:noturn}). The whole
+  cell takes
+  \[
+    \frac{\cnum{ocdriven}}{\cnum{mvmow}} + \cnum{ocplanturns} =
+    \cnum{ocplanmow} + \cnum{ocplanturns} = \SI{\cnum{ocplan}}{\second} .
+  \]
+  The estimate is \SI{\cnum{ocdiff}}{\second}, or
+  \SI{\cnum{ocerr}}{\percent} of the planned time, too low, because of a single
+  turn.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/one_cell}
+  \caption{The cell of Example~\ref{ex:onecell} (green) in its band (grey).
+    Left: the path of the rear axle (blue forward, red reverse), from the bottom
+    pass to the top one, with the time of each turn. Right: the last turn, as
+    the fastest word would drive it (orange), between the last two swaths
+    (blue). The mower is drawn where its front corner is highest, above the
+    border of the band (black).}
+  \label{fig:onecell}
+\end{figure}
+
+\paragraph{A hundred cells.} One cell proves little. The code draws random
+convex cells (four to
 seven points on an ellipse with half-axes of 3 to \SI{10}{\metre}),
-surrounds each with a band of \SI{\cnum{learnborder}}{\metre} (the
-depth of two headland passes, so that the turns have the room they would have
-inside a lawn),
+surrounds each with the same band of \SI{\cnum{learnborder}}{\metre},
 picks a candidate direction, and plans the cell with the planner of
 Chapter~\ref{ch:swaths}: the lateral order of the passes, the first pass
 driven forward from its start, a margin of
 \SI{\cnum{mgcm}}{\centi\metre} (cells where a turn cannot be planned are drawn
-again;
-Figure~\ref{fig:randomcells}). The random draws start from fixed seeds, so
-the numbers below can be reproduced.
+again; Figure~\ref{fig:randomcells}). The random draws start from fixed seeds,
+so the numbers below can be reproduced.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/random_cells}
+  \includegraphics[width=0.9\textwidth]{figures/random_cells}
   \caption{Four random convex cells drawn in this way (green), with
     their band of
     \SI{\cnum{learnborder}}{\metre} (grey) and their swaths (blue) in a
-    candidate direction; above each, some of the features used below.}
+    candidate direction; above each, some of the features used in
+    Section~\ref{sec:learning}.}
   \label{fig:randomcells}
 \end{figure}
 
-On the \cnum{lrntest} cells kept for testing in
-Section~\ref{sec:learning}, the
+On \cnum{lrntest} such cells, the
 estimate is \SI{\cnum{lrnestmean}}{\percent} off the planned time on
 average, and up to \SI{\cnum{lrnestmax}}{\percent}; it is too low in all
-\cnum{lrnestlow} of them (it ignores the slower turns at oblique ends and
-the passes shortened to make a turn fit). What matters for the planner,
-however, is
-not the time itself but which direction it picks. For \cnum{lrncells} other
-random cells, the code
-plans every candidate direction (a convex cell is monotone in all of them,
-Proposition~\ref{prop:mconvexsets}~(iii);
-directions
-whose plan fails are left out, and cells with fewer than two directions
-that can be planned are drawn again), and compares the best with the one
-the estimate picks: the estimate picks the best direction for
-\cnum{rgestbest} cells, and on average costs \SI{\cnum{rgestmean}}{\percent}
-more than the best (\SI{\cnum{rgestworst}}{\percent} in the worst cell). An
-estimate can be off by several
-percent and still rank the options well. Its errors are not the same for all
-the directions of a cell: between the smallest and the largest, the gap is
-\cnum{rgerrspread} points of percentage (median over the cells). But the times
-themselves differ much more: the median direction of a cell takes
-\SI{\cnum{rgmediandir}}{\percent} longer than its best one (median over the
-cells). The estimate goes wrong only between two directions whose times differ
-by no more than its errors do, and the mistake usually costs little.
+\cnum{lrnestlow} of them. The reason is that of the example. These cells have
+\cnum{lrnturns} turns in all. The time of \cnum{lrnturnsnear} of them is within
+half a second of $T(1)$, and no turn is faster than $T(1)$ by more than
+\SI{0.1}{\second}. Only \cnum{lrnturnslow} turns take over \SI{3}{\second} more
+than $T(1)$, about \SI{\cnum{lrnturnslowtime}}{\second} for most of them; they
+are found in \cnum{lrncellsslow} of the cells, and account for
+\SI{\cnum{lrnturnslowshare}}{\percent} of the time that the estimate misses.
+
+\paragraph{Does the error matter?} The planner does not need the time itself. It
+needs the best direction. If the estimate were \SI{10}{\percent} too low in
+every direction of a cell, the smallest estimate would still belong to the
+fastest direction. Only the differences between the errors can mislead the
+planner:
+
+\begin{proposition}[unbreakable]{What a wrong estimate costs}{wrongestimate}
+  Let $t(\theta) > 0$ be the planned time and $t_{\mathrm{est}}(\theta) > 0$ the
+  estimate of a cell, for finitely many directions $\theta$, and let
+  \[
+    \mathrm{err}(\theta) = \frac{t(\theta) -
+    t_{\mathrm{est}}(\theta)}{t(\theta)} < 1
+  \]
+  be the relative error (positive when the estimate is too low). Let
+  $\theta_{\mathrm b}$ be a direction with the least planned time, and
+  $\theta_{\mathrm e}$ one with the least estimate. Then
+  \[
+    \frac{t(\theta_{\mathrm e})}{t(\theta_{\mathrm b})} \le \frac{1 -
+    \mathrm{err}(\theta_{\mathrm b})}{1 - \mathrm{err}(\theta_{\mathrm e})} .
+  \]
+  In particular, if the error is the same in the two directions, the estimate
+  has chosen a fastest one.
+\end{proposition}
+
+\begin{proof}
+  By the definition of the error, $t_{\mathrm{est}}(\theta) = \bigl(1 -
+  \mathrm{err}(\theta)\bigr)\,t(\theta)$. The direction $\theta_{\mathrm e}$ has
+  the least estimate, so $t_{\mathrm{est}}(\theta_{\mathrm e}) \le
+  t_{\mathrm{est}}(\theta_{\mathrm b})$, that is,
+  \[
+    \bigl(1 - \mathrm{err}(\theta_{\mathrm e})\bigr)\,t(\theta_{\mathrm e}) \le
+    \bigl(1 - \mathrm{err}(\theta_{\mathrm b})\bigr)\,t(\theta_{\mathrm b}) .
+  \]
+  Both $1 - \mathrm{err}(\theta_{\mathrm e})$ and $t(\theta_{\mathrm b})$ are
+  positive; dividing by their product gives the inequality. If the two errors
+  are equal, the right-hand side is $1$, so $t(\theta_{\mathrm e}) \le
+  t(\theta_{\mathrm b})$; since $t(\theta_{\mathrm b})$ is the least time, the
+  two times are equal.
+\end{proof}
+
+\begin{example}{Three cells}{threecells}
+  For each cell of Figure~\ref{fig:threecells}, the code has planned every
+  candidate direction. The table gives the fastest direction
+  $\theta_{\mathrm b}$ and, where it is another one, the direction
+  $\theta_{\mathrm e}$ that the estimate picks.
+  \begin{center}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    cell & direction & passes & estimate & plan & error & extra time \\
+    \midrule
+    (a) & fastest, and picked: $\cnum{tcabestdir}°$ & \cnum{tcabestn} &
+      \SI{\cnum{tcabestest}}{\second} & \SI{\cnum{tcabestplan}}{\second} &
+      \cnum{tcabesterr}\% & 0 \\
+    \midrule
+    (b) & fastest: $\cnum{tcbbestdir}°$ & \cnum{tcbbestn} &
+      \SI{\cnum{tcbbestest}}{\second} & \SI{\cnum{tcbbestplan}}{\second} &
+      \cnum{tcbbesterr}\% & \\
+    & picked: $\cnum{tcbpickdir}°$ & \cnum{tcbpickn} &
+      \SI{\cnum{tcbpickest}}{\second} & \SI{\cnum{tcbpickplan}}{\second} &
+      \cnum{tcbpickerr}\% & \cnum{tcbloss}\% \\
+    \midrule
+    (c) & fastest: $\cnum{tccbestdir}°$ & \cnum{tccbestn} &
+      \SI{\cnum{tccbestest}}{\second} & \SI{\cnum{tccbestplan}}{\second} &
+      \cnum{tccbesterr}\% & \\
+    & picked: $\cnum{tccpickdir}°$ & \cnum{tccpickn} &
+      \SI{\cnum{tccpickest}}{\second} & \SI{\cnum{tccpickplan}}{\second} &
+      \cnum{tccpickerr}\% & \cnum{tccloss}\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \emph{Cell (a)}: the estimate is \cnum{tcabesterr}\% too low, and the choice
+  is right. The second best direction, $\cnum{tcasecdir}°$, takes
+  \SI{\cnum{tcasecplan}}{\second} and is estimated at
+  \SI{\cnum{tcaseest}}{\second}: the estimate is too low by about as much in
+  both.
+
+  \emph{Cell (b)}: the estimates of the two directions differ by
+  \SI{\fpeval{round(\cnum{tcbbestest} - \cnum{tcbpickest}, 1)}}{\second} only,
+  and the wrong one is the smaller. The mistake costs
+  \SI{\fpeval{round(\cnum{tcbpickplan} - \cnum{tcbbestplan}, 1)}}{\second}.
+
+  \emph{Cell (c)}: again two estimates that hardly differ, but here the plan in
+  the direction picked has two slow turns, like the last turn of
+  Example~\ref{ex:onecell}, and the plan in the fastest direction has none. By
+  Proposition~\ref{prop:wrongestimate}, with the errors of the table, the extra
+  time is at most
+  \[
+    \frac{1 - \fpeval{\cnum{tccbesterr}/100}}{1 -
+    \fpeval{\cnum{tccpickerr}/100}} - 1 =
+    \SI{\fpeval{round(100 * ((1 - \cnum{tccbesterr}/100) / (1 -
+    \cnum{tccpickerr}/100) - 1), 1)}}{\percent} ;
+  \]
+  it is \SI{\cnum{tccloss}}{\percent}.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/three_cells}
+  \caption{Three random cells. Top: the cell, with the swaths in the direction
+    that the estimate picks. Bottom: for every candidate direction, from the
+    fastest plan to the slowest, the planned time (black) and the estimate
+    (orange); the red circle marks the smallest estimate.}
+  \label{fig:threecells}
+\end{figure}
+
+These three cells come from a study of \cnum{lrncells} random cells, others than
+the hundred above, with \cnum{lrndirsmin} to \cnum{lrndirsmax} directions
+each: every candidate direction is planned (a convex cell is monotone in all of
+them, Proposition~\ref{prop:mconvexsets}~(iii); directions whose plan fails are
+left out, and cells with fewer than two directions that can be planned are drawn
+again). The estimate picks the best direction for
+\cnum{rgestbest} cells of the \cnum{lrncells}, and on average its choice costs
+\SI{\cnum{rgestmean}}{\percent}
+more than the best. Cell (c) is the worst of all. Why is the choice so often
+right? In a cell, the gap between the smallest and the largest error is
+\cnum{rgerrspread} points of percentage (median over the cells), but
+the times themselves differ much more: the median direction takes
+\SI{\cnum{rgmediandir}}{\percent} longer than the best one (median over the
+cells). By Proposition~\ref{prop:wrongestimate}, a direction much slower than
+the best one can only be picked if its error is much larger too. So the estimate
+goes wrong mostly between directions of nearly the same time, and there a
+mistake costs little.
 
 \section{Search}
 \label{sec:search}
 
-The direct answer to an imperfect estimate is not to estimate: plan the
-cell in every candidate direction and keep the fastest. This finds the best
-candidate for the cell mowed alone; the transfers to the cell and from it are
-not counted. Each plan of a cell
-takes a fraction of a second here, so for a few cells and a dozen
-directions, search is affordable; for many more choices made together (the
-decomposition, the directions and the order of the cells), the number of
-combinations grows too fast to plan them all, and the estimates come back
-as the way to prune them.
+The direct answer to an imperfect estimate is not to estimate: plan the options,
+and keep the fastest. How many options are there? On the garden, with the cut
+into four cells of Figure~\ref{fig:gardencells}, the cells have
+\cnum{srchdirs1}, \cnum{srchdirs2}, \cnum{srchdirs3} and \cnum{srchdirs4}
+candidate directions in which they are monotone.
+\begin{description}
+  \item[Everything together.]
+    \leavevmode\\
+    One direction per cell makes $\cnum{srchdirs1} \times \cnum{srchdirs2}
+    \times \cnum{srchdirs3} \times \cnum{srchdirs4} = \cnum{srchdirsprod}$
+    choices. For each of them, there are $4!$ orders of the cells and $4^4$
+    choices of the ways of mowing them (Definition~\ref{def:way}), $24 \times
+    256 = \cnum{srchorders}$ in all. This makes about \cnum{srchplans} million
+    plans. At ten seconds for a plan, they would take \cnum{srchyears} years.
+  \item[Cell by cell.]
+    \leavevmode\\
+    Each cell alone in each of its directions: $\cnum{srchdirs1} +
+    \cnum{srchdirs2} + \cnum{srchdirs3} + \cnum{srchdirs4} = \cnum{srchdirssum}$
+    plans of a cell, a fraction of a second each.
+\end{description}
+The numbers of options are multiplied in the first case and added in the second.
+So the code searches cell by cell: for each cell, it plans every candidate
+direction, with the lateral order of the passes, and keeps the fastest; the
+order of the cells and their ways are then chosen as in
+Chapter~\ref{ch:order}. The price is that the search looks at each cell as if it
+were alone: the transfers to the cell and from it are not counted.
 
-We try search on the L-shape and on the garden. Planning every candidate
-direction of each of their cells (with the lawn's own
-boundary, and the lateral
-order of the passes; search ranks the directions with the lateral order
-whatever the order of the plan) picks the directions
-\cnum{srchl_shapesearchdirs} for the cells of the L-shape, against
-\cnum{srchl_shapeestimatedirs} by the estimate, and
-\cnum{srchgardensearchdirs} for the cells of the garden, against
-\cnum{srchgardenestimatedirs}. The plans take
-\SI{\cnum{srchl_shapesearchtime}}{\minute} and
-\SI{\cnum{srchgardensearchtime}}{\minute} with search, against
-\SI{\cnum{srchl_shapeestimatetime}}{\minute} and
-\SI{\cnum{srchgardenestimatetime}}{\minute} with the estimate. On the L-shape,
-search changes nothing. On the garden, it changes the direction of one cell of
-the four, and this cell mowed alone takes only
-\SI{\cnum{srchcellgain}}{\second} less. The whole plan gains much more,
-\SI{\cnum{srchgardengain}}{\second}, and it gains them in the
-transfers. In the new direction the cell is entered and left at other places,
-and all the transfers of the new plan are direct, while the plan made with the
-estimate has one that is not (Section~\ref{sec:planner}): together they take
-\SI{\cnum{srchgardensearchtrans}}{\second} instead of
-\SI{\cnum{srchgardenestimatetrans}}{\second}. (The cells, in the ways chosen for
-these transfers, take \SI{\cnum{srchgardenmore}}{\second} more.) Search did not
-look for this: it does not count the transfers. The cells of
-the L-shape are rectangles, for which the estimate is nearly exact (at most
-\SI{\cnum{srchl_shapeerrmax}}{\percent} too low). The cells of the garden have
-curved and oblique sides: there the estimate is \cnum{srchgardenerrmin} to
-\SI{\cnum{srchgardenerrmax}}{\percent} too low, as on the random cells
-above, and it still picks the best candidate for three of the four.
+\paragraph{The L-shape.} Search picks the directions that the estimate has
+picked, \cnum{srchl_shapeestimatedirs}, and the plan does not change
+(\SI{\cnum{srchl_shapesearchtime}}{\minute} with the lateral order). The two
+cells are rectangles, and the estimate is nearly exact (at most
+\SI{\cnum{srchl_shapeerrmax}}{\percent} too low).
+
+\paragraph{The garden.} The cells have curved and oblique sides, and in the
+directions that it picks the estimate is \cnum{srchgardenerrmin} to
+\SI{\cnum{srchgardenerrmax}}{\percent} too low. Search picks
+\cnum{srchgardensearchdirs} for the four cells, against
+\cnum{srchgardenestimatedirs}: only the cell \cnum{srchcellnum} changes. Its
+two directions have nearly the same estimate,
+\SI{\cnum{srchcellestold}}{\second}
+for the old one and \SI{\cnum{srchcellestnew}}{\second} for the new one; planned
+alone, the cell takes \SI{\cnum{srchcellold}}{\second} and
+\SI{\cnum{srchcellnew}}{\second}. This gain of
+\SI{\cnum{srchcellgain}}{\second} is all that the search was looking for.
+
+The whole plan gains much more: it takes
+\SI{\cnum{srchgardensearchtime}}{\minute} instead of
+\SI{\cnum{srchgardenestimatetime}}{\minute}, \SI{\cnum{srchgardengain}}{\second}
+less. The reason is in the transfers. With its passes turned, the cell
+\cnum{srchcellnum} is entered and left at other places, and another order of
+the cells becomes the best one (Figure~\ref{fig:searchplans}). The four
+transfers, in the order in which they are driven, take
+\begin{align*}
+  \text{directions by the estimate:} \quad & \cnum{stestimate1} +
+    \cnum{stestimate2} + \cnum{stestimate3} + \cnum{stestimate4} =
+    \SI{\cnum{srchgardenestimatetrans}}{\second} , \\
+  \text{directions by search:} \quad & \cnum{stsearch1} + \cnum{stsearch2} +
+    \cnum{stsearch3} + \cnum{stsearch4} =
+    \SI{\cnum{srchgardensearchtrans}}{\second} .
+\end{align*}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/search_plans}
+  \caption{The transfers to the cells of the garden (lateral order of the
+    passes), when the directions come from the estimate (left) and from the
+    search (right). In each cell, its number and the direction of its passes;
+    above, the order in which the cells are mowed. Arrows: the transfers with
+    their times, black when a single word is enough, red for the one that needs
+    Hybrid A*.}
+  \label{fig:searchplans}
+\end{figure}
+
+About half of the first sum is the last transfer, the one that
+Section~\ref{sec:planner} met: the planner had estimated it at
+\SI{\cnum{stguess}}{\second}, but no
+single word joins its two poses without a collision, and the path found by
+Hybrid A* takes \SI{\cnum{stestimate4}}{\second}. The new plan has direct
+transfers only. (The cells, in the ways chosen for these transfers, take
+\SI{\cnum{srchgardenmore}}{\second} more in all: this is why the plan gains
+\SI{\cnum{srchgardengain}}{\second} and not
+\SI{\fpeval{round(\cnum{srchgardenestimatetrans} -
+\cnum{srchgardensearchtrans}, 0)}}{\second}.) So the gain is real, but it is
+luck: the search did not count the transfers, and on another lawn a change of
+direction could make them longer.
 
 \section{Learning a better estimate}
 \label{sec:learning}
 
-Between the two, a model can learn from planned examples to predict the
-time of a cell, and replace the estimate where the planner needs a number
-quickly. The features are simple quantities of the swaths: $f_1$ the
-number of passes, $f_2$ their total length, $f_3$ the sum of the jumps of
-their ends from one pass to the next (for both ends, measured along the
-direction of the passes), $f_4$ the number of passes shorter than
-\SI{2}{\metre}, and $f_5 = f_3 / \bigl((f_1 - 1)\lambda\bigr)$ the jump of the
-two ends
-per turn, on average, relative to the spacing $\lambda$ (how oblique the
-ends are; $f_5 = 0$ for a single pass). The estimate itself is not one of them:
-it is $f_2/v_{\mathrm{mow}} + (f_1 - 1)\,T(1)$, a combination of $f_1$, $f_2$
-and a constant, and with it the weights could not be
-read one by one. The model is linear,
+Planning takes time, and the planner compares many cells: one list of cells for
+each direction of the sweep (Section~\ref{sec:cuts}). Is there a formula as
+quick as the estimate, but closer to the plans? The estimate has the form
+\[
+  -T(1) + T(1) \times (\text{number of passes}) + \frac{1}{v_{\mathrm{mow}}}
+  \times (\text{length of the passes}) ,
+\]
+with coefficients that come from the turn and from the speed. We can keep the
+form, add other quantities that describe the cell, and let the planned times of
+many cells decide the coefficients.
+
+\paragraph{The features.} The quantities that describe a cell in a direction are
+called its \emph{features}:
+\begin{itemize}
+  \item $f_1$, the number of passes;
+  \item $f_2$, their total length;
+  \item $f_3$, the sum of the jumps of their ends from one pass to the
+    next, for both ends, measured along the direction of the passes;
+  \item $f_4$, the number of passes shorter than \SI{2}{\metre};
+  \item $f_5 = f_3 / \bigl((f_1 - 1)\lambda\bigr)$, the jump of the two ends per
+    turn, on average, relative to the spacing $\lambda$: how oblique the
+    ends are ($f_5 = 0$ for a single pass).
+\end{itemize}
+The first two are those of the estimate; the other three try to say how
+irregular the cell is. All of them are computed from the swaths, without
+planning a turn (Figure~\ref{fig:features}).
+
+\begin{figure}[H]
+  \begin{minipage}[c]{0.56\textwidth}
+  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\small]
+    % the cell of ex:onecell, to scale
+    \filldraw[thick, draw=green!40!black, fill=green!15] (4.55,0) -- (6,0)
+      -- (6,4.55) -- (0,4.55) -- cycle;
+    \foreach \y/\x in {1.355/3.445, 2.275/2.525, 3.195/1.605, 4.115/0.685}
+      \draw[very thick, blue!70!black] (\x,\y) -- (5.75,\y);
+    \draw[very thick, orange!80!black] (4.365,0.435) -- (5.75,0.435);
+    \foreach \y/\x in {0.435/4.365, 1.355/3.445, 2.275/2.525, 3.195/1.605} {
+      \draw[densely dotted] (\x,\y) -- (\x,\y+0.92);
+      \draw[<->, red!70!black, thick] (\x,\y+0.72) -- (\x-0.92,\y+0.72);
+    }
+    \foreach \y/\x in {1.355/3.445, 2.275/2.525, 3.195/1.605, 4.115/0.685}
+      \draw[densely dotted] (\x,\y) -- (\x,\y-0.25);
+    \node[red!70!black, anchor=east] at (2.2,1.9) {jumps of the ends};
+    \draw[<->] (5.75,-0.25) -- (4.365,-0.25);
+    \node[orange!80!black, below] at (5.06,-0.25) {\SI{\cnum{oclen1}}{\metre}};
+    \draw[<->] (6.2,0.435) -- (6.2,1.355);
+    \node[right] at (6.2,0.895) {$\lambda$};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.4\textwidth}
+  \caption{The features of the cell of Example~\ref{ex:onecell}: $f_1$ counts
+    the five passes, $f_2$ adds their lengths, $f_3$ adds the jumps of their
+    ends (red; here the right ends do not jump), $f_4$ counts the passes
+    shorter than \SI{2}{\metre} (orange). Each jump is as long as the spacing
+    $\lambda$, so $f_5 = 1$. The estimate sees only $f_1$ and $f_2$.}
+  \label{fig:features}
+  \end{minipage}
+\end{figure}
+
+\paragraph{The model.} The time is predicted by
 \[
   \hat t = \beta_0 + \sum_{i=1}^{5} \beta_i f_i ,
 \]
-fitted by least squares (Proposition~\ref{prop:mridge}, with a little ridge
-regularisation, $\alpha_{\mathrm r} = 10^{-3}$, applied to
-all the weights including $\beta_0$, after dividing each feature by its
-largest absolute value) on 400 planned examples and tested on
-\cnum{lrntest} others (Figure~\ref{fig:features}). Every example is a new
-random cell in one direction, so no cell serves both to fit and to test.
+with a constant $\beta_0$ and a weight $\beta_i$ for each feature. (The estimate
+itself is not a sixth feature: it is a combination of $f_1$, $f_2$ and the
+constant, and with it the weights could not be read one by one, as in the
+example with two equal columns after Proposition~\ref{prop:mridge}.) A
+\emph{training example} is a cell in one direction, with its five features and
+its planned time. In Example~\ref{ex:mlinefit}, three training examples with one
+feature gave a line. Here there are 400 training examples, each a new random
+cell in one direction, and the weights are chosen in the same way, to make the
+sum of the squared errors $(t - \hat t\,)^2$ over the examples small. As in
+Proposition~\ref{prop:mridge}, a small penalty on large weights is added
+(ridge, $\alpha_{\mathrm r} = 10^{-3}$, applied to all the weights including
+$\beta_0$, after dividing each feature by its largest absolute value).
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[scale=0.9, >=Stealth, font=\small]
-    % the left ends keep a constant offset from the oblique side
-    \fill[green!15] (0.2,0) -- (8,0) -- (8,4.4) -- (6.6,4.4) -- cycle;
-    \draw[green!40!black, thick] (0.2,0) -- (8,0) -- (8,4.4) -- (6.6,4.4)
-      -- cycle;
-    \foreach \y/\x in {0.4/0.84, 1.3/2.15, 2.2/3.46, 3.1/4.77, 4.0/6.08} {
-      \draw[very thick, blue!70!black] (\x,\y) -- (7.7,\y);
-    }
-    \draw[very thick, orange!80!black] (6.08,4.0) -- (7.7,4.0);
-    \foreach \ya/\xa/\yb/\xb in {0.4/0.84/1.3/2.15, 1.3/2.15/2.2/3.46,
-        2.2/3.46/3.1/4.77, 3.1/4.77/4.0/6.08}
-      \draw[<->, red!70!black, thick] (\xa,\yb-0.22) -- (\xb,\yb-0.22);
-    \node[red!70!black, anchor=east] at (2.9,2.43) {end jumps};
-    \node[orange!80!black, right] at (8.05,4.0) {short};
-    \draw[<->] (0.84,-0.35) -- (7.7,-0.35) node[midway, below]
-      {length of a pass};
-  \end{tikzpicture}
-  \caption{The features of a cell, on an oblique cell with five passes (blue,
-  the short
-    one orange): $f_1$ the number of passes, $f_2$ their total length, $f_3$ the
-    sum of the jumps of their ends from one pass to the next (red; here only
-    the left ends jump), $f_4$ the number of passes shorter than
-    \SI{2}{\metre} (orange), and $f_5$ the jump of the two ends per turn,
-    relative to the
-    spacing. The
-    estimate of Chapter~\ref{ch:swaths} sees only $f_1$
-    and $f_2$.}
-  \label{fig:features}
-\end{figure}
+\begin{example}{The learned time of one cell}{onefeatures}
+  The cell of Example~\ref{ex:onecell} has $f_1 = 5$ passes, $f_2 =
+  \SI{\cnum{oclen}}{\metre}$, four jumps of the left ends, $f_3 = 4 \times
+  \cnum{ofjumpone} = \SI{\cnum{ofjump}}{\metre}$, one pass shorter than
+  \SI{2}{\metre}, $f_4 = 1$, and $f_5 = \cnum{ofjump}/(4 \times \cnum{lambda}) =
+  1$. With the weights found by the fit:
+  \begin{center}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    & value & weight & part of the time (s) \\
+    \midrule
+    constant & 1 & \SI{\cnum{ofw0}}{\second} & $\cnum{ofp0}$ \\
+    $f_1$, number of passes & 5 & \SI{\cnum{ofw1}}{\second} & $\cnum{ofp1}$ \\
+    $f_2$, their length & \SI{\cnum{oclen}}{\metre} &
+      \SI{\cnum{ofw2}}{\second\per\metre} & $\cnum{ofp2}$ \\
+    $f_3$, jumps of the ends & \SI{\cnum{ofjump}}{\metre} &
+      \SI{\cnum{ofw3}}{\second\per\metre} & $\cnum{ofp3}$ \\
+    $f_4$, short passes & 1 & \SI{\cnum{ofw4}}{\second} & $\cnum{ofp4}$ \\
+    $f_5$, obliqueness & 1 & \SI{\cnum{ofw5}}{\second} & $\cnum{ofp5}$ \\
+    \midrule
+    predicted time $\hat t$ & & & $\cnum{ofpred}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  The plan takes \SI{\cnum{ofplan}}{\second}: the model is
+  \SI{\cnum{oferr}}{\percent} too low, the estimate \SI{\cnum{ocerr}}{\percent}.
+\end{example}
 
-The learned model is off by \SI{\cnum{lrnmodmean}}{\percent} on average on
-the test cells (\SI{\cnum{lrnmodmax}}{\percent} at most), against
-\SI{\cnum{lrnestmean}}{\percent} for the estimate alone. Its weights say
-what the estimate misses on such cells. It keeps the estimate almost unchanged,
-\SI{\cnum{lrnw1}}{\second} per pass and \SI{\cnum{lrnw2}}{\second} per
-metre of pass ($\beta_1$ and $\beta_2$, against
-\SI{\cnum{lrnturn}}{\second} per turn and $1/\cnum{mvmow} =
-\SI{\cnum{permetre}}{\second}$ per
-metre in the estimate), and adds about \SI{\cnum{lrnw3}}{\second} per metre
-that the ends of the passes jump from one pass to the next ($\beta_3$), and
-\SI{\cnum{lrnwcell}}{\second} per cell (its constant $\beta_0 =
-\SI{\cnum{lrnw0}}{\second}$, against \SI{-\cnum{lrnturn}}{\second} for the
-estimate, which counts one turn fewer than passes). The two other weights
-are small ($\beta_4 = \SI{\cnum{lrnw4}}{\second}$ per short pass,
-$\beta_5 = \SI{\cnum{lrnw5}}{\second}$), and their features bring almost
+\paragraph{Why test on other cells?} The fit makes the errors small on the
+training examples, so small errors there prove nothing. Take the three cells of
+Example~\ref{ex:mlinefit}, with $1$, $2$ and $3$ passes and the times $30$, $35$
+and \SI{70}{\second}, and allow a weight for $f^2$ too. The formula $55 - 40f +
+15f^2$ then gives the three times exactly: $55 - 40 + 15 = 30$, $55 - 80 + 60 =
+35$ and $55 - 120 + 135 = 70$. For a cell with four passes it predicts $55 - 160
++ 240 = \SI{135}{\second}$, and the line of the example $5 + 20 \times 4 =
+\SI{85}{\second}$. Which one is closer to the truth? The three cells cannot
+tell; a fourth one, not used in the fit, can. So the model is judged on the
+\cnum{lrntest} cells of Section~\ref{sec:estimate}: they are drawn in the same
+way as the 400, but no cell serves both to fit and to test.
+
+\paragraph{The result.} On these test cells, the learned model is off by
+\SI{\cnum{lrnmodmean}}{\percent} on average
+(\SI{\cnum{lrnmodmax}}{\percent} at most), against
+\SI{\cnum{lrnestmean}}{\percent} for the estimate
+(Figure~\ref{fig:learning}, left). What has it learned?
+\begin{itemize}
+  \item \emph{The estimate, almost unchanged:}
+    \SI{\cnum{lrnw1}}{\second} per pass, against \SI{\cnum{lrnturn}}{\second}
+    per turn, and \SI{\cnum{lrnw2}}{\second} per metre of pass, against
+    $1/\cnum{mvmow} = \SI{\cnum{permetre}}{\second}$.
+  \item \emph{About \SI{\cnum{lrnwcell}}{\second} more per cell:} the constant
+    is \SI{\cnum{lrnw0}}{\second}, against
+    \SI{-\cnum{lrnturn}}{\second} for the estimate, which counts one turn fewer
+    than passes.
+  \item \emph{About \SI{\cnum{lrnw3}}{\second} more per metre} that the ends of
+    the passes jump.
+\end{itemize}
+The two other weights bring almost
 nothing: fitted without $f_4$ and $f_5$, the model is off by
 \SI{\cnum{lrnmodthree}}{\percent} on average on the test cells. Fitted with
 $f_1$ and $f_2$ alone, it is off by \SI{\cnum{lrnmodtwo}}{\percent}: most of
-the gain over the estimate comes from the constant and from the weights of the
-passes and of their length, and the jumps add a little.
+the gain over the estimate comes from the constant and from the weights of
+the passes and of their length, and the jumps add a little.
 
-The model is not better on every cell. The fit makes the squares of the errors
-small in seconds, not in percent, and it has almost no example of the cells
-that the model predicts badly: a cell mowed in a single pass takes
-$f_2/v_{\mathrm{mow}}$, exactly
-the estimate, while the model adds about $\beta_0 + \beta_1 =
-\cnum{lrnw0} + \cnum{lrnw1} =
+In other words, the model knows that slow turns exist, not where they are. No
+feature says whether a turn will fit, so the model spreads the cost of the slow
+turns over all the cells: it adds too little for the cell of
+Example~\ref{ex:onecell}, which has a slow turn, and too much for a cell
+without. On a
+rectangle of \SI{10}{\metre} by \SI{4.55}{\metre} with its passes along the long
+side, for instance, the estimate is exact
+(\SI{\cnum{ofrectplan}}{\second}) and the model says
+\SI{\cnum{ofrectpred}}{\second}.
+
+\paragraph{Where the model fails.} A cell mowed in a single pass has no turn. It
+takes $f_2/v_{\mathrm{mow}}$, exactly the estimate, while the model adds about
+$\beta_0 + \beta_1 = \cnum{lrnw0} + \cnum{lrnw1} =
 \SI{\fpeval{round(\cnum{lrnw0} + \cnum{lrnw1}, 1)}}{\second}$, whatever the
-length of the pass (only \cnum{lrnonetrain} of the 400 examples have a single
-pass, and \cnum{lrnonetest} of the test cells). A learned estimate is to be
-trusted only for cells like those it was fitted on.
+length of the pass: a large error for a pass of a few seconds. The fit did not
+see the problem, for two reasons: it makes the squares of the errors small in
+seconds, not in percent, and only \cnum{lrnonetrain} of the 400 examples have a
+single pass. The test did not see it either: none of the test cells has a single
+pass. A learned estimate is to be trusted only for cells like those it was
+fitted on.
 
-Used to choose the directions
-of the same \cnum{lrncells} cells, it picks the best direction for
-\cnum{rgmodbest} cells instead of \cnum{rgestbest}, and costs
+\paragraph{Does it choose better?} Used to choose the directions
+of the \cnum{lrncells} cells of Section~\ref{sec:estimate}, the model picks the
+best direction for \cnum{rgmodbest} cells instead of \cnum{rgestbest}, and costs
 \SI{\cnum{rgmodmean}}{\percent} more than the best on average instead of
 \SI{\cnum{rgestmean}}{\percent}; the worst cell costs
 \SI{\cnum{rgmodworst}}{\percent} with the model and
 \SI{\cnum{rgestworst}}{\percent} with the estimate
-(Figure~\ref{fig:learning}). The two choose different directions for
+(Figure~\ref{fig:learning}, right). The two choose different directions for
 \cnum{rgdiffer} cells only, and the model's is the faster for
 \cnum{rgmodwins} of these: a sign that the model chooses better, but too few
 cells to say by how much.
@@ -233,54 +523,93 @@ cells to say by how much.
 \section{Learning the whole plan?}
 
 The project this course grew from tried another route: learn the whole
-path, cell by cell on a grid, with reinforcement learning and Monte Carlo
-tree search. On a real lawn with a car-like mower, the experience of these
+path, cell by cell on a grid, with two methods. In \emph{reinforcement
+learning}, a program drives a simulated mower, gets points for what it
+does well, such as cutting new grass, and changes its rule of decision, the
+\emph{policy}, to get more of them. \emph{Monte Carlo tree search} tries
+sequences of decisions at random, and spends more and more of its trials on the
+beginnings that have given good results.
+
+On a real lawn with a car-like mower, the experience of these
 chapters suggests where learning fits best. The geometry (offsets, swaths,
 the shortest paths of a car) has formulas with proofs, which the planner uses;
 a learned policy would have to rediscover them, and by itself would
 give no guarantee that the mower stays on the lawn. What remains are the
 choices made with estimates: the cuts, the directions, the order, the
-pattern of the passes. Once the candidates are listed, these choices are few
-and discrete, and each can be evaluated
-by planning, a setting that suits search (Monte Carlo tree search
-among them) and learned estimates: learning proposes, the planner
-checks.
+pattern of the passes. The candidates can be listed, and each can be evaluated
+by planning. Such a setting suits search
+(Monte Carlo tree search among them) and learned estimates: learning proposes,
+the planner checks.
 
 \section{What is left}
 
+Each item says what the planner of this book does, why this is not the last
+word, and what could be tried.
+
 \begin{description}
-  \item[Variable clearance.]
+  \item[Directions and order together.]
     \leavevmode\\
-    The first headland pass keeps the same slack $\varepsilon$ all along
-    (Section~\ref{sec:border}); a slack that grows only near the corners,
-    where a shifted turn needs it (Section~\ref{sec:corners}), could leave less
-    uncut.
-  \item[Continuous-curvature paths.]
+    The direction of a cell is chosen before the order of the cells, without the
+    transfers, although on the garden the transfers decided the gain
+    (Section~\ref{sec:search}). The direction could become a part of the way of
+    mowing a cell (Definition~\ref{def:way}): on the garden, $4 \times
+    \cnum{srchdirssum} = \cnum{srchways}$ ways for the four cells instead of
+    $16$. The recursion of Proposition~\ref{prop:heldkarp} works in the same
+    way, but needs about \cnum{srchwaytransfers} transfer times instead of
+    \num{208} (Example~\ref{ex:gardendp}).
+  \item[Better times for the transfers.]
     \leavevmode\\
-    The turns with ramps of Chapter~\ref{ch:smooth} are adjusted from
-    Reeds--Shepp and Dubins words; the continuous-curvature paths built directly
-    from circles and clothoids (Fraichard and
-    Scheuer~\cite{fraichard2004reeds}), not the shortest either, but closer and
-    closer to the Reeds--Shepp paths when the steering can turn faster and
-    faster, would avoid the numerical adjustment; whether the turns would be
-    faster remains to be measured.
+    When no single word is free, the time of a transfer is estimated, and in the
+    plans of Section~\ref{sec:planner} such transfers took \cnum{ordlatemin} to
+    \SI{\cnum{ordlatemax}}{\second} longer than estimated. Planning them all is
+    long, but those of the order chosen are few: their planned times could
+    replace the estimates, and the order be chosen again, until
+    every transfer of the order has a known time.
   \item[Faster turns.]
     \leavevmode\\
     The turns are chosen among the words of Chapter~\ref{ch:paths}, and other
-    paths can be faster (Example~\ref{ex:loopwithlines}). The planner also
-    keeps the fastest word that fits, and shortens the passes only when none
-    does, although a slightly shorter pass can make room for a faster turn, as
-    on the rectangle in Chapter~\ref{ch:swaths}.
-  \item[Coverage as a goal.]
+    paths can be faster: a loop with two straight lines takes
+    \SI{\cnum{looptime}}{\second} where the fastest word takes
+    \SI{\cnum{bulbfasttime}}{\second} (Example~\ref{ex:loopwithlines}). The
+    planner also keeps the fastest word that fits, and shortens the passes only
+    when none does. On the rectangle, passes shorter by
+    \SI{\cnum{loopshort}}{\centi\metre} would make room for a faster turn
+    (Section~\ref{sec:plan}).
+  \item[A slack that varies.]
     \leavevmode\\
-    The planner aims at covering the lawn and measures the result; it could
-    instead target the gaps that remain (the corners, the strip along the
-    boundary) with short extra passes.
+    The first headland pass keeps the same slack $\varepsilon$ all along
+    (Section~\ref{sec:border}), but the shifted turns need it only near the
+    corners (Section~\ref{sec:corners}). On the rectangle, a slack of
+    \SI{5}{\centi\metre} leaves about
+    \SI{\cnum{slrectanglestrip5}}{\metre\squared} uncut
+    (Example~\ref{ex:slackrun}). A slack that grows only near the corners could
+    leave less.
+  \item[The corners.]
+    \leavevmode\\
+    The planner aims at covering the lawn and measures the result; it does not
+    go back to what is missed. The strip along the boundary is out of reach of
+    the blades, but a part of the patches left at the corners may not be: a
+    short extra pass could be driven into the corner, and out again in reverse.
+    Whether the grass gained is worth the time remains to be measured.
+  \item[Paths with continuous curvature.]
+    \leavevmode\\
+    Chapter~\ref{ch:smooth} replaces the jumps of curvature by ramps with a
+    numerical search. This search can fail: on the garden,
+    \SI{\cnum{smgardenkeptshare}}{\percent} of the length of the path is kept
+    without ramps. Fraichard and
+    Scheuer~\cite{fraichard2004reeds} build paths directly from circles and
+    clothoids. These paths are not the shortest ones either, but they come
+    closer and closer to the Reeds--Shepp paths when the steering can turn
+    faster and faster. They would avoid the numerical search; whether the turns
+    would be faster remains to be measured.
   \item[The real world.]
     \leavevmode\\
-    Slopes, wet grass that makes the wheels slip, the side where the deck
-    throws the grass, a fuel tank or a battery, people and animals crossing
-    the lawn: each changes the model or the plan, and has to be added to the
+    The lawn of the simulator is flat, dry and empty. On a slope the speed can
+    change, and on wet grass the wheels can slip, against the hypothesis of
+    Chapter~\ref{ch:mower}. The deck throws the grass to one side, better not
+    into a flower bed. The tank or the battery runs out, and people and animals
+    cross the lawn: the plan must then be left, and taken up again. Each of
+    these changes the model or the plan, and has to be added to the
     simulator before its cost can be measured. Slopes,
     for one, have been brought into the decomposition of a field and the
     choice of the driving direction~\cite{jin2011coverage}, and into the
@@ -289,12 +618,16 @@ checks.
 \end{description}
 
 \begin{inwords}
-  The quick estimate of the time of a cell picks the best direction for most
-  of the cells tried here, and planning every candidate direction settles the
-  others, where it is affordable. A model learned
-  from plans sits between the two. Learning is most useful here not to
-  replace the geometry, for which there are formulas and proofs, but to make
-  the few high-level choices faster.
+  The quick estimate of the time of a cell is a few percent too low, mostly
+  because of a few turns that do not fit and need a slower manoeuvre. It still
+  picks the best direction for most
+  of the cells tried here, because its errors differ less than the times.
+  Planning every candidate direction, cell by cell, settles the
+  other cases; trying all the choices together would take years. A formula
+  fitted to planned cells sits between the two: closer than the estimate on
+  average, but blind to the place of the slow turns. Learning is most useful
+  here not to replace the geometry, for which there are formulas and proofs, but
+  to make the few high-level choices faster.
 \end{inwords}
 
 \begin{incode}

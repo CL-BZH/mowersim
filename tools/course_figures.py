@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 import matplotlib
@@ -17,7 +18,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
+from shapely import wkb as shapely_wkb  # noqa: E402
 from shapely.geometry import Point  # noqa: E402
+from shapely.geometry import Polygon as ShPolygon  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2192,13 +2195,261 @@ def fig_following():
 
 # ---------------------------------------------------------------- chapter 12
 
+@contextmanager
+def _spy_turns(log):
+    """Record in ``log``, for every turn between two passes of ``plan_passes``: its time,
+    the length given up on the passes, the end of the pass before, the start of the pass
+    after, and the lengths of the two passes."""
+    from unittest import mock
+
+    import mowersim.planning.search as H
+    import mowersim.planning.swaths as S
+    join, astar = S.join, H.hybrid_astar
+
+    def spy_join(end, last, p_start, h, length, *args, **kwargs):
+        r = join(end, last, p_start, h, length, *args, **kwargs)
+        if r is not None:                  # else a search follows, recorded below
+            log.append((r[0].time, r[1] + r[2], end, Pose(*p_start, h), r[0].segments))
+        return r
+
+    def spy_astar(a, b, mower, checker, before=False, after=False, **kwargs):
+        path = astar(a, b, mower, checker, before=before, after=after, **kwargs)
+        if path is not None:
+            t = path_time(path, M.v_mow, M.v_turn, M.v_reverse, M.t_shift, before, after)
+            log.append((t, 0.0, a, b, path))
+        return path
+    with mock.patch.object(S, "join", spy_join), mock.patch.object(H, "hybrid_astar", spy_astar):
+        yield
+
+
+# ex:onecell and ex:onefeatures: five passes one spacing apart, a side at 45 degrees
+ONE_CELL = [(4.55, 0), (6, 0), (6, 4.55), (0, 4.55)]
+
+
+def fig_one_cell():
+    """One cell with an oblique side, planned: the path, the time of each turn, and why
+    the last one is slow. The numbers of ex:onecell, each from the rounded ones before."""
+    from course_numbers import rnd
+    from mowersim.planning.common import Checker, connect, footprint_samples
+    from mowersim.planning.learn import cell_time
+    from mowersim.planning.swaths import swaths
+    cell, log = ShPolygon(ONE_CELL), []
+    band = cell.buffer(2.02, join_style="mitre")
+    with _spy_turns(log):
+        t = cell_time(cell, 0.0, M)
+    sw = swaths(cell, 0.0, M)
+    lengths = [round(float(np.linalg.norm(x.b - x.a)), 3) for x in sw]
+    total, one = round(sum(lengths), 3), rnd(turn_time_next(), 2)
+    for i, v in enumerate(lengths):
+        put(f"oclen{i + 1}", v, "{:.3f}")
+    put("oclen", total, "{:.3f}")
+    turns, mow = rnd(4 * one, 2), rnd(total / M.v_mow, 2)
+    est = rnd(mow + turns, 2)
+    put("ocmow", mow)
+    put("octurns", turns)
+    put("ocest", est)
+    short = [x[1] for x in log]
+    assert len(log) == 4 and short[:3] == [0, 0, 0] and short[3] > 0
+    put("ocshort", 100 * short[3], "{:.0f}")
+    real = [rnd(x[0], 2) for x in log]
+    for i, v in enumerate(real):
+        put(f"octurn{i + 1}", v)
+    put("ocdriven", total - short[3], "{:.3f}")
+    put("ocplanmow", rnd((total - short[3]) / M.v_mow, 2))
+    put("ocplanturns", sum(real))
+    plan = rnd(rnd((total - short[3]) / M.v_mow, 2) + sum(real), 2)
+    assert abs(plan - t) < 0.006
+    put("ocplan", plan)
+    put("ocdiff", plan - est)
+    put("ocerr", 100 * (plan - est) / plan, "{:.1f}")
+    # the last turn: the fastest word, which the checker refuses, where it goes farthest out
+    _, _, a, b, segs = log[3]
+    free = connect(a, b, M, None)
+    put("ocfree", free.time)
+    put("ocfirst", free.segments[0].length)
+    put("ocfirstplain", log[0][4][0].length)
+    lawn = Lawn.make(np.asarray(band.exterior.coords)[:-1], check=False)
+    checker = Checker(lawn, M, 0.05)
+    assert not checker.free(a, free.segments)
+    smp, pts = Trajectory(a, free.segments).sample(0.01), footprint_samples(M, 0.05)
+    # signed distance to the oblique edge of the band, positive outside
+    n = -np.array([1.0, 1.0]) / math.sqrt(2)
+    edge = max(float(np.dot(n, q)) for q in band.exterior.coords)
+    out = [max(float((x * n[0] + y * n[1]) + (np.c_[
+        math.cos(h) * pts[:, 0] - math.sin(h) * pts[:, 1],
+        math.sin(h) * pts[:, 0] + math.cos(h) * pts[:, 1]] @ n).max()) - edge, -9)
+        for x, y, h in zip(smp.x, smp.y, smp.theta)]
+    top = band.bounds[3]
+    up = [float((y + math.sin(h) * pts[:, 0] + math.cos(h) * pts[:, 1]).max()) - top
+          for y, h in zip(smp.y, smp.theta)]
+    print("one cell: refused word beyond the oblique edge / the top by", max(out), max(up))
+    assert max(out) < 0 < max(up)              # over the upper border, not the oblique one
+    put("ocover", 100 * max(up), "{:.0f}")
+    i = int(np.argmax(up))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1.45, 1]})
+    for ax in axes:
+        ax.fill(*band.exterior.xy, color="#e0e0e0")
+        ax.plot(*band.exterior.xy, color="k", lw=0.9)
+        ax.fill(*cell.exterior.xy, color="#c8e6c9", ec="#2e7d32", lw=0.8)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.axis("off")
+    ends = [Pose(float(x.a[0]) - M.deck_offset, float(x.a[1]), 0.0) for x in sw]
+    traj = Trajectory(ends[0])
+    # the plan itself, pass and turn after pass and turn
+    for k, x in enumerate(lengths):
+        cut = short[3] if k == 4 else 0.0
+        traj.then(0.0, x - cut, mow=True)
+        if k < 4:
+            traj.extend(log[k][4])
+    draw_trajectory(axes[0], traj, lw=1.1)
+    for k, (x, y) in enumerate(((7.3, 0.55), (1.0, 1.75), (7.3, 2.4), (-0.8, 3.65))):
+        axes[0].text(x, y, f"{real[k]:.2f} s", fontsize=7, ha="center", va="center", zorder=9,
+                     color="#c62828" if k == 3 else "k",
+                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
+    ax = axes[1]
+    ax.plot(smp.x, smp.y, color="#ef6c00", lw=1.6, zorder=4)
+    draw_mower(ax, M, Pose(smp.x[i], smp.y[i], smp.theta[i]), alpha=0.35, ref_point=True,
+               zorder=3)
+    for x in sw[3:]:
+        ax.plot([x.a[0], x.b[0]], [x.a[1], x.b[1]], color="#1565c0", lw=1.0)
+    ax.set_xlim(-3.2, 3.6)
+    ax.set_ylim(1.9, 7.1)
+    ax.set_title(f"the last turn as a word of {free.time:.2f} s, refused", fontsize=8)
+    axes[0].set_title(f"the plan: {plan:.2f} s", fontsize=8)
+    fig.tight_layout(w_pad=2)
+    save(fig, "one_cell.pdf")
+
+
+def _learned():
+    """The 500 examples of chapter 12 (features, planned times, estimates), the model
+    fitted on the first 400, and the turns of the 100 others."""
+    if not _LEARNED:
+        from mowersim.planning import learn
+        cell_time, turns = learn.cell_time, []
+
+        def recorded(*args, **kwargs):
+            log: list = []
+            with _spy_turns(log):
+                t = cell_time(*args, **kwargs)
+            if t is not None:
+                turns.append(log)
+            return t
+        learn.cell_time = recorded
+        x, y, e = learn.dataset(500, M, seed=0)
+        learn.cell_time = cell_time
+        assert len(turns) == 500
+        _LEARNED.update(x=x, y=y, e=e, model=learn.fit(x[:400], y[:400]), turns=turns[400:])
+    return _LEARNED
+
+
+_LEARNED: dict = {}
+
+
+def numbers_turns():
+    """What the estimate misses on the 100 test cells: the few slow turns."""
+    from mowersim.planning.common import connect
+    d, one = _learned(), turn_time_next()
+    log = [x for turns in d["turns"] for x in turns]
+    t = np.array([x[0] for x in log])
+    free = np.array([connect(x[2], x[3], M, None).time for x in log])
+    missing = float((d["y"] - d["e"])[400:].sum())
+    slow = t - one > 3
+    put("lrnturns", len(t), "{:d}")
+    put("lrnturnsnear", int((np.abs(t - one) < 0.5).sum()), "{:d}")
+    put("lrnturnslow", int(slow.sum()), "{:d}")
+    put("lrnturnslowtime", float(np.median(t[slow])), "{:.0f}")
+    put("lrnturnslowshare", 100 * float((t - one)[slow].sum()) / missing, "{:.0f}")
+    put("lrncellsslow", sum(any(x[0] - one > 3 for x in turns) for turns in d["turns"]), "{:d}")
+    print("turns: fastest", t.min() - one, "refused by the boundary", (t - free)[slow].min(),
+          "share of the boundary", (t - free).sum() / missing, "slow", np.sort(t[slow]).round(2),
+          "shortened", sum(x[1] > 0 for x in log), flush=True)
+    assert t.min() > one - 0.1
+
+
+def numbers_one_model():
+    """ex:onefeatures: the features of the cell of ex:onecell, and the time that the
+    learned model predicts for it."""
+    from mowersim.planning.learn import cell_time, estimate, features
+    model = _learned()["model"]
+    cell, w = ShPolygon(ONE_CELL), model.weights
+    f = features(cell, 0.0, M)
+    assert f[0] == 5 and f[3] == 1 and abs(f[4] - 1) < 1e-9
+    put("ofjump", f[2])
+    put("ofjumpone", f[2] / 4)
+    parts = [round(float(v), 1) for v in (w[0], *(w[1:] * f))]
+    for i, (v, fmt) in enumerate(zip(w, ("{:.2f}", "{:.2f}", "{:.3f}", "{:.3f}", "{:.2f}",
+                                         "{:.2f}"))):
+        put(f"ofw{i}", v, fmt)
+        put(f"ofp{i}", parts[i], "{:.1f}")
+    pred = float(model.predict(f)[0])
+    assert abs(sum(parts) - round(pred, 1)) < 1e-6
+    put("ofpred", pred, "{:.1f}")
+    t = cell_time(cell, 0.0, M)
+    put("ofplan", t, "{:.1f}")
+    put("oferr", 100 * (t - pred) / t, "{:.1f}")
+    # a rectangle with five passes, no slow turn
+    rect = ShPolygon([(0, 0), (10, 0), (10, 4.55), (0, 4.55)])
+    t, e = cell_time(rect, 0.0, M), estimate(rect, 0.0, M)
+    assert abs(t - e) < 0.005 and features(rect, 0.0, M)[0] == 5
+    put("ofrectplan", t, "{:.1f}")
+    put("ofrectpred", float(model.predict(features(rect, 0.0, M))[0]), "{:.1f}")
+
+
+def _three_cells(cells):
+    """Three of the 60 cells: planned and estimated time of every direction."""
+    from mowersim.planning.swaths import swaths
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.3), gridspec_kw={"height_ratios": [1, 1.25]})
+    for k, (poly, rows) in enumerate(cells):
+        name = "abc"[k]
+        rows = sorted(rows)
+        t, e = (np.array([row[i] for row in rows]) for i in (0, 1))
+        th = [row[2] for row in rows]
+        pick = int(e.argmin())
+        assert (pick == 0) == (k == 0)
+        for key, i in (("best", 0), ("pick", pick)) if pick else (("best", 0),):
+            sw = swaths(poly, th[i], M)
+            put(f"tc{name}{key}dir", math.degrees(th[i]), "{:.0f}")
+            put(f"tc{name}{key}n", len(sw), "{:d}")
+            put(f"tc{name}{key}est", e[i], "{:.1f}")
+            put(f"tc{name}{key}plan", t[i], "{:.1f}")
+            put(f"tc{name}{key}err", 100 * (t[i] - e[i]) / t[i], "{:.1f}")
+        if k == 0:                             # the second best direction
+            put("tcasecdir", math.degrees(th[1]), "{:.0f}")
+            put("tcaseest", e[1], "{:.1f}")
+            put("tcasecplan", t[1], "{:.1f}")
+        if pick:
+            put(f"tc{name}loss", 100 * (t[pick] / t[0] - 1), "{:.1f}")
+        ax = axes[0, k]
+        ax.fill(*poly.exterior.xy, color="#c8e6c9", ec="#2e7d32", lw=0.8)
+        for sw in swaths(poly, th[pick], M):
+            ax.plot([sw.a[0], sw.b[0]], [sw.a[1], sw.b[1]], color="#1565c0", lw=0.9)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(f"cell ({name})", fontsize=8)
+        ax = axes[1, k]
+        n = np.arange(1, len(t) + 1)
+        ax.vlines(n, e, t, color="#bdbdbd", lw=1)
+        ax.plot(n, t, "o", ms=3.2, color="k", label="planned")
+        ax.plot(n, e, "o", ms=3.2, color="#ef6c00", label="estimated")
+        ax.plot([n[pick]], [e[pick]], "o", ms=8, mfc="none", mec="#c62828", mew=1.1)
+        ax.set_xlabel("directions, fastest plan first", fontsize=7)
+        ax.set_xticks([1, 5, 10, 15])
+        ax.tick_params(labelsize=7)
+        ax.grid(alpha=0.3)
+    axes[1, 0].set_ylabel("time (s)", fontsize=7)
+    axes[1, 0].legend(fontsize=7, loc="upper left")
+    fig.tight_layout(w_pad=1.5)
+    save(fig, "three_cells.pdf")
+
+
 def fig_learning():
     from mowersim.planning import learn
-    from mowersim.planning.learn import FEATURES, dataset, estimate, fit, regret_study
+    from mowersim.planning.learn import FEATURES, estimate, fit, regret_study
     from mowersim.planning.swaths import turn_time
-    x, y, e = dataset(500, M, seed=0)
+    x, y, e, model = (_learned()[k] for k in ("x", "y", "e", "model"))
     tr, te = slice(0, 400), slice(400, 500)
-    model = fit(x[tr], y[tr])
     pred = model.predict(x[te])
     err_m = np.abs(pred - y[te]) / y[te]
     err_e = np.abs(e[te] - y[te]) / y[te]
@@ -2224,7 +2475,7 @@ def fig_learning():
         few = fit(x[tr][:, :k], y[tr]).predict(x[te][:, :k])
         put(f"lrnmod{word}", 100 * (np.abs(few - y[te]) / y[te]).mean(), "{:.2f}")
     put("lrnonetrain", int((x[tr][:, 0] == 1).sum()), "{:d}")
-    put("lrnonetest", int((x[te][:, 0] == 1).sum()), "{:d}")
+    assert int((x[te][:, 0] == 1).sum()) == 0       # the text says none
     # keep the planned time and the estimate of every direction of the 60 cells
     plans: dict = {}
     cell_time = learn.cell_time
@@ -2232,12 +2483,19 @@ def fig_learning():
     def recorded(poly, theta, *args, **kwargs):
         t = cell_time(poly, theta, *args, **kwargs)
         if t is not None:
-            plans.setdefault(poly.wkb, []).append((t, estimate(poly, theta, M)))
+            plans.setdefault(poly.wkb, []).append((t, estimate(poly, theta, M), theta))
         return t
     learn.cell_time = recorded
     r = np.array(regret_study(60, model, M))
     learn.cell_time = cell_time
-    cells = [np.array(v).T for v in plans.values() if len(v) >= 2]
+    studied = [(shapely_wkb.loads(k), v) for k, v in plans.items() if len(v) >= 2]
+    assert len(studied) == 60
+    cells = [np.array(v).T[:2] for _, v in studied]
+    put("lrndirsmin", min(len(v) for _, v in studied), "{:d}")
+    put("lrndirsmax", max(len(v) for _, v in studied), "{:d}")
+    # a cell with large errors and no loss, one with a small loss, the worst one
+    worst = max(range(60), key=lambda i: cells[i][0][cells[i][1].argmin()] / cells[i][0].min())
+    _three_cells([studied[i] for i in (5, 2, worst)])
     errs = [100 * (e1 - t1) / t1 for t1, e1 in cells]
     put("rgerrspread", np.median([np.ptp(v) for v in errs]), "{:.0f}")
     put("rgmediandir", np.median([100 * (np.median(t1) / t1.min() - 1) for t1, _ in cells]),
@@ -2280,16 +2538,57 @@ def fig_learning():
     save(fig, "learning.pdf")
 
 
+def _garden_transfers(lawn, plans):
+    """The two plans of the garden, with the estimate and with search: the passes and the
+    transfers between the cells, with their times."""
+    # where the labels go: the cells, then the transfers in the order of the drive
+    numbers = ((15, 5.6), (29.3, 9.5), (4.5, 10.7), (25.2, 15.6))
+    times = dict(estimate=((16.4, 12.2), (26.4, 4.2), (17.6, 13.8), (8.0, 7.4)),
+                 search=((12.2, 7.9), (3.4, 7.6), (26.4, 4.2), (19.0, 14.2)))
+    box = dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.5))
+    for ax, how in zip(axes, ("estimate", "search")):
+        info = plans[how]
+        draw_lawn(ax, lawn, alpha=0.5)
+        _fill_cells(ax, info["cells"], swath_lines=True, labels=False)
+        for i, (c, q) in enumerate(zip(info["cells"], numbers), 1):
+            ax.text(*q, f"{i}: {math.degrees(c.theta):.0f}°", fontsize=7, ha="center",
+                    va="center", bbox=box, zorder=9)
+        for rank, ((_, pp), (guess, t)) in enumerate(zip(info["plans"], info["transfers"]), 1):
+            put(f"st{how}{rank}", t, "{:.1f}")
+            smp = Trajectory(pp.trajectory.start, pp.transfer.segments).sample(0.05)
+            direct = abs(guess - t) < 1e-6
+            color = "k" if direct else "#c62828"
+            if not direct:
+                put("stguess", guess, "{:.1f}")
+            ax.plot(smp.x, smp.y, color=color, lw=1.8, zorder=6)
+            ax.plot([smp.x[0]], [smp.y[0]], "o", color=color, ms=3, zorder=6)
+            ax.annotate("", xy=(smp.x[-1], smp.y[-1]), xytext=(smp.x[-4], smp.y[-4]), zorder=6,
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4))
+            ax.text(*times[how][rank - 1], f"{t:.1f} s", color=color, fontsize=7,
+                    ha="center", va="center", bbox=box, zorder=9)
+        order = ", ".join(str(i + 1) for i, _ in info["sequence"])
+        ax.set_title(f"directions by {'the estimate' if how == 'estimate' else 'search'}: "
+                     f"order {order}", fontsize=8)
+        ax.set_xlim(0, 34)
+        ax.set_ylim(0.8, 21.2)
+        ax.axis("off")
+    fig.tight_layout(w_pad=1.5)
+    save(fig, "search_plans.pdf")
+
+
 def fig_search_plans():
     from mowersim.planning.common import Checker
+    from mowersim.planning.cells import is_monotone
     from mowersim.planning.learn import cell_time, estimate
     from mowersim.planning.planner import plan
+    from mowersim.planning.swaths import candidate_directions
     for name in ("l_shape", "garden"):
         lawn = example_lawns()[name]
-        checker, cells, times = Checker(lawn, M, margin=0.05), {}, {}
+        checker, cells, times, plans = Checker(lawn, M, margin=0.05), {}, {}, {}
         for how in ("estimate", "search"):
             traj, info = plan(lawn, M, pattern="adjacent", directions=how)
-            cells[how] = info["cells"]
+            cells[how], plans[how] = info["cells"], info
             r = evaluate(lawn, M, traj)
             dirs = [round(math.degrees(c.theta)) for c in info["cells"]]
             k = f"srch{name}{how}"
@@ -2319,8 +2618,29 @@ def fig_search_plans():
     put("srchgardengain", gain, "{:.0f}")
     put("srchgardenmore", trans - gain, "{:.0f}")
     (a, b), = turned
-    put("srchcellgain", cell_time(a.polygon, a.theta, M, checker=checker)
-        - cell_time(b.polygon, b.theta, M, checker=checker), "{:.1f}")
+    old, new = (cell_time(c.polygon, c.theta, M, checker=checker) for c in (a, b))
+    put("srchcellgain", old - new, "{:.1f}")
+    put("srchcellold", old, "{:.1f}")
+    put("srchcellnew", new, "{:.1f}")
+    put("srchcellnum", cells["search"].index(b) + 1, "{:d}")
+    put("srchcellestold", estimate(a.polygon, a.theta, M), "{:.1f}")
+    put("srchcellestnew", estimate(b.polygon, b.theta, M), "{:.1f}")
+    # how many plans there are: directions of the four cells, orders and ways
+    n = [sum(is_monotone(c.polygon, th) for th in candidate_directions(c.polygon))
+         for c in cells["search"]]
+    for i, v in enumerate(n):
+        put(f"srchdirs{i + 1}", v, "{:d}")
+    put("srchdirssum", sum(n), "{:d}")
+    thousands = "{:,}".format
+    put("srchdirsprod", thousands(math.prod(n)).replace(",", r"\,"))
+    put("srchorders", thousands(math.factorial(4) * 4 ** 4).replace(",", r"\,"))
+    every = math.prod(n) * math.factorial(4) * 4 ** 4
+    put("srchplans", every / 1e6, "{:.0f}")
+    put("srchyears", every * 10 / (365.25 * 86400), "{:.0f}")
+    put("srchways", 4 * sum(n), "{:d}")
+    put("srchwaytransfers", thousands(round((16 * (sum(n) ** 2 - sum(v * v for v in n))
+                                             + 4 * sum(n)) / 1000) * 1000).replace(",", r"\,"))
+    _garden_transfers(lawn, plans)
 
 
 # ------------------------------------------------------------ chapter 3 (bis)
@@ -3096,7 +3416,8 @@ FIGURES = {
              fig_clothoid, fig_smooth_turns, fig_tree_ring, fig_smooth_plans,
              numbers_smooth, numbers_garden_jumps],
     "ch11": [numbers_following, fig_controllers, fig_following],
-    "ch12": [fig_random_cells, fig_learning, fig_search_plans],
+    "ch12": [fig_one_cell, fig_random_cells, numbers_turns, numbers_one_model, fig_learning,
+             fig_search_plans],
 }
 
 

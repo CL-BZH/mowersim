@@ -169,7 +169,7 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
     \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
     \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
     \draw[->, thick, red!70!black] (0,0) -- (60:1)
-      node[pos=0.65, right] {$\bm e$};
+      node[pos=0.5, right=1pt] {$\bm e$};
     \draw[->, thick, orange!80!black] (0,0) -- (150:1)
       node[pos=0.75, below left=-1pt] {$\bm e^\perp$};
     \coordinate (A0) at (0.7500,1.2990);
@@ -180,7 +180,7 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
       node[pos=0.5, above right=-1pt] {$\tau\bm e^\perp$};
     \draw ($(A0)+(240:0.2)$) -- ++(330:0.2) -- ++(60:0.2);
     \fill (A0) circle (0.05) node[above right=1pt] {$A_0$};
-    \fill (Z) circle (0.05) node[left=2pt] {$Z$};
+    \fill (Z) circle (0.05) node[below left] {$Z$};
     \node[anchor=north east, font=\footnotesize] at (2.55,0.1)
       {$Z \cdot \bm e = c$};
     \node at (0.5,-1.1) {(a) the line};
@@ -195,7 +195,7 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
     \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
     \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
     \draw[->, thick, red!70!black] (0,0) -- (60:1)
-      node[pos=0.65, right] {$\bm e$};
+      node[pos=0.5, right=1pt] {$\bm e$};
     \node[green!35!black] at (-0.75,0.9) {$Z \cdot \bm e < c$};
     \node at (1.75,2.35) {$Z \cdot \bm e > c$};
     \node at (0.5,-1.1) {(b) the open half-plane};
@@ -209,7 +209,7 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
     \draw[gray!50] (-1.6,-0.7) rectangle (2.6,2.9);
     \fill (0,0) circle (0.05) node[below right=-1pt] {$O$};
     \draw[->, thick, red!70!black] (0,0) -- (60:1)
-      node[pos=0.65, right] {$\bm e$};
+      node[pos=0.5, right=1pt] {$\bm e$};
     \node[green!35!black] at (-0.75,0.9) {$Z \cdot \bm e \le c$};
     \node at (1.75,2.35) {$Z \cdot \bm e > c$};
     \node at (0.5,-1.1) {(c) the closed half-plane};
@@ -396,7 +396,7 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
     % an interior point
     \coordinate (Y1) at (1.4,1.1);
     \draw[dashed, blue!70!black] (Y1) circle (0.55);
-    \fill (Y1) circle (0.04) node[below right=-1pt] {$Y_1$};
+    \fill (Y1) circle (0.04) node[below=1pt] {$Y_1$};
     % a boundary point
     \coordinate (Y2) at ($(A1)!0.5!(A2)$);
     \draw[dashed, red!70!black] (Y2) circle (0.4);
@@ -407,11 +407,10 @@ $\partial\mathcal A = \partial(\R^2 \setminus \mathcal A)$.
     \coordinate (Z3) at ($(A2)!(Y3)!(A3)$);
     \draw[dashed, violet] let \p1 = ($(Y3) - (Z3)$),
       \n1 = {veclen(\x1,\y1)} in (Y3) circle (\n1);
-    \draw[violet, thick] (Y3) -- (Z3);
+    \draw[violet, thick] (Z3) -- (Y3) node[midway, sloped, above=-1pt,
+      font=\footnotesize] {$\operatorname{dist}$};
     \fill[violet] (Y3) circle (0.04) node[right] {$Y_3$};
     \fill[violet] (Z3) circle (0.04) node[left] {$Z$};
-    \node[violet, font=\footnotesize, above=1pt, fill=white, inner sep=1pt]
-      at ($(Y3)!0.5!(Z3)$) {$\operatorname{dist}$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.5\textwidth}
@@ -586,7 +585,7 @@ space.)
         node[below, font=\footnotesize] {$|Y - Y_0|$};
       \node[blue!70!black, font=\footnotesize, above left=-2pt] at
         ($(Y)!0.6!(T)$) {$\rho_1$};
-      \fill[violet] (0.7,0.75) circle (0.03) node[left] {$Z$};
+      \fill[violet] (0.7,0.75) circle (0.03) node[below=-1pt] {$Z$};
       \node[green!40!black] at (-0.75,0.85) {$B(Y_0, \rho)$};
       \node[blue!70!black, font=\footnotesize] at (0.88,-0.55)
         {$B(Y, \rho_1)$};
@@ -757,9 +756,10 @@ space.)
       \draw[very thick, red!70!black] (A0) -- (A1);
       \draw[->, thick] (A0) -- ($(A0)!0.3!(A1)$);
       \node[below right=-2pt] at ($(A0)!0.25!(A1)$) {$\bm u_0$};
-      \draw[->, thick] (A0) -- ($(A0)+(-0.286,0.916)$)
+      \draw[->, thick] (A0) -- ($(A0)+(-0.3,0.96)$)
         node[left] {$\bm e$};
-      \fill (A0) circle (0.04) node[below left=-1pt] {$A_0$};
+      \fill (A0) circle (0.04);
+      \node at (-0.14,-0.36) {$A_0$};
       \fill (A1) circle (0.04) node[above left=-1pt] {$A_1$};
       \node[green!40!black, font=\footnotesize] at (0.45,-1.75) {$s_\parallel =
       0$};
@@ -3110,7 +3110,8 @@ following properties, which are taken as known:
 \end{enumerate}
 The area of a region bounded by a piecewise smooth simple closed curve is
 also given by Green's theorem
-(Apostol~\cite[Section~11.19]{apostol1969calculus}), which
+(Apostol~\cite[Theorem~11.10 and Section~11.20,
+Example~3]{apostol1969calculus}), which
 Proposition~\ref{prop:shoelace} uses for polygons
 (Definition~\ref{def:polygon}).
 
@@ -3721,7 +3722,7 @@ closer to $P$.
 \begin{figure}[H]
   \begin{minipage}[c]{0.48\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.2, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\footnotesize]
     % path y = 0.12 x^2, P = (0.6, 2); closest point x = 1.083,
     % distance 1.921; other point x = -1.2
     \draw[very thick, blue!70!black, domain=-2.1:2.5, samples=60, ->]
@@ -3772,9 +3773,9 @@ a small move of $P$ moves the closest point a little. This is why
 Proposition~\ref{prop:errordyn} supposes $|e_y| < 1/|\kappa_{\mathrm{ref}}|$.
 
 \begin{figure}[H]
-  \begin{minipage}[c]{0.48\textwidth}
+  \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.25, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[scale=1.1, >=Stealth, font=\footnotesize]
     \draw[very thick, blue!70!black, ->] (195:2) arc (195:345:2);
     \node[blue!70!black, left] at (200:2) {path};
     % (b) two points near C, closest points far apart
@@ -3790,7 +3791,7 @@ Proposition~\ref{prop:errordyn} supposes $|e_y| < 1/|\kappa_{\mathrm{ref}}|$.
     \node[green!40!black] at (0,-1.35) {(a)};
   \end{tikzpicture}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.48\textwidth}
+  \begin{minipage}[c]{0.55\textwidth}
   \caption{Two neighbouring positions of $P$ (small dots), each joined to its
     closest point of a circular path (large dots). (a)~Near the path (green),
     the two closest points are neighbours too. (b)~Near the centre $C$ (red),
@@ -3810,9 +3811,9 @@ The next proposition says that the closest point does not jump when $P_0$ has
 only one closest point.
 
 \begin{figure}[H]
-  \begin{minipage}[c]{0.48\textwidth}
+  \begin{minipage}[c]{0.4\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.15, >=Stealth, font=\footnotesize]
+  \begin{tikzpicture}[scale=1.0, >=Stealth, font=\footnotesize]
     % two passes, y = 0 and y = 1.8, joined by a half-circle of radius 0.9
     \draw[very thick, blue!70!black, ->] (0,0) -- (3.4,0)
       arc (-90:90:0.9) -- (-0.1,1.8);
@@ -3823,7 +3824,7 @@ only one closest point.
       (1.8,0) circle (0.05) (1.8,1.8) circle (0.05);
   \end{tikzpicture}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.48\textwidth}
+  \begin{minipage}[c]{0.57\textwidth}
   \caption{Two neighbouring positions of $P$ (small dots), on either side of the
     middle line (dashed) between two parallel passes, each joined to its closest
     point of the path (large dots). The two closest points are on different

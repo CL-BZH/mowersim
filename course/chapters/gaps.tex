@@ -4,8 +4,9 @@
 This appendix proves Proposition~\ref{prop:discgaps}, which says which circles
 about the centre of rotation cross the two blade discs in two separate arcs
 with a gap in the front notch, then finds the circles with a gap in the back
-notch. Nothing else in the book depends on this appendix. The setting is that
-of Proposition~\ref{prop:discgaps}, in the mower frame: the blade centres $U_1
+notch (Proposition~\ref{prop:backgap}). The chapters use these two results only,
+and nothing from their proofs. The setting is that of
+Proposition~\ref{prop:discgaps}, in the mower frame: the blade centres $U_1
 = (d, y_1)$ and $U_2 = (d, -y_1)$, with $0 < y_1 < r < d$; the discs $D(U_1)$
 (the \emph{inner disc}, on the side of $C$) and $D(U_2)$ (the \emph{outer
 disc}) of radius $r$; the centre of rotation $C = (0, R)$, with $R > y_1$; and
@@ -58,13 +59,14 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
       arc[start angle=-12.46, end angle=12.46, radius=4];
     \draw (C) -- (X) node[pos=0.3, below left, inner sep=1pt] {$\rho$};
     \draw (C) -- (U) node[pos=0.45, above, inner sep=2pt] {$\rho_i$};
-    \draw[red!70!black, thick] (X) -- (U)
-      node[pos=0.55, left, inner sep=2pt] {$|X - U_i|$};
+    \draw[red!70!black, thick] (X) -- (U);
+    \draw[red!70!black, thin] (3.24,-1.6) -- (4.05,-1.6)
+      node[right, inner sep=2pt] {$|X - U_i|$};
     \draw (C) ++(-38:0.9) arc[start angle=-38, end angle=0, radius=0.9];
     \node at (-19:1.25) {$\vartheta$};
     \fill (C) circle (0.06) node[left] {$C$};
     \fill (U) circle (0.06) node[above right, inner sep=1pt] {$U_i$};
-    \fill (X) circle (0.06) node[below, inner sep=2pt] {$X$};
+    \fill (X) circle (0.06) node[below right, inner sep=1pt] {$X$};
     \node[black!60, right] at (21:4) {$\Gamma$};
     \node[green!40!black, above left, inner sep=1pt] at ($(U)+(135:1)$)
       {$D(U_i)$};
@@ -275,9 +277,9 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
       \node[above, font=\footnotesize, inner sep=1.5pt] at (\x,2.3)
         {$\lab$};
     }
-    \draw[red!70!black] (-1.028,-0.574) -- (-1.9,-1.7) node[left,
+    \draw[red!70!black] (-0.70,-0.05) -- (-1.75,-0.25) node[left,
       align=center, font=\footnotesize] {gaps:\\ back notch};
-    \draw[red!70!black] (0.160,-1.062) -- (1.5,-1.7) node[right,
+    \draw[red!70!black] (0.711,0) -- (1.35,-0.1) node[right,
       align=center, font=\footnotesize] {gaps:\\ front notch};
     \draw[black!60, very thin] (-0.6,1.2) -- (-1.3,1.45)
       node[left, font=\footnotesize, inner sep=1.5pt, text=black] {inner disc};
@@ -363,8 +365,8 @@ $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}).
     |H_\perp - U_1| = r\,|\cos\gamma| , \qquad |H_\perp X_1| = r\sin\gamma
   \]
   ($\sin\gamma \ge 0$ on $[0, \pi]$). Seen from $C$, $H_\perp$ is beyond $U_1$
-  when $\gamma < \pi/2$, and between $C$ and $U_1$ when $\gamma > \pi/2$;
-  in both cases
+  when $\gamma < \pi/2$, at $U_1$ when $\gamma = \pi/2$, and between $C$ and
+  $U_1$ when $\gamma > \pi/2$; in the three cases
   \[
     |H_\perp - C| = \rho_1 + r\cos\gamma ,
   \]
@@ -486,8 +488,9 @@ The triangle $CH_\perp X_1$ is
     \end{scope}
     \fill (-1.000,3.200) circle (0.05) node[above] {$C$};
     \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U_1$};
-    \fill (0.6,0) circle (0.045) node[below right=-1pt] {$I$};
-    \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
+    \fill (0.6,0) circle (0.045) (-0.6,0) circle (0.045);
+    \node at (0.87,-0.07) {$I$};
+    \node[left=2pt] at (-0.6,0) {$I'$};
     \fill[blue!70!black] (0.385,-0.123) circle (0.06);
     \node[blue!70!black, below=2pt] at (0.385,-0.123) {$G$};
     \node[right, font=\footnotesize] at (1.065,0.251) {$\rho_+ = |G - C|$};
@@ -521,8 +524,9 @@ The triangle $CH_\perp X_1$ is
     \end{scope}
     \fill (-2.200,1.400) circle (0.05) node[above] {$C$};
     \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U_1$};
-    \fill (0.6,0) circle (0.045) node[below right=-1pt] {$I$};
-    \fill (-0.6,0) circle (0.045) node[below left=-1pt] {$I'$};
+    \fill (0.6,0) circle (0.045) (-0.6,0) circle (0.045);
+    \node at (0.95,0) {$I$};
+    \node[left=2pt] at (-0.6,0) {$I'$};
     \fill[blue!70!black] (0.965,0.537) circle (0.06);
     \node[blue!70!black, right=2pt] at (0.965,0.537) {$G$};
     \draw[thin] (-0.404,-1.164) -- (-0.8,-1.38) node[left,
@@ -590,19 +594,22 @@ The triangle $CH_\perp X_1$ is
     \draw[dashed, black!50] (-2.2,-0.6) -- (-2.2,2.0);
     \draw[black!50] (-2.5,0) -- (1.3,0);
     \draw (P) -- (C);
-    \draw[thick, blue!70!black] (C) -- (I') node[pos=0.42, sloped,
-      below=2pt, font=\footnotesize] {$|I' - C|$};
+    \draw[thick, blue!70!black] (C) -- (I') node[pos=0.62, sloped,
+      below=1pt, font=\footnotesize] {$|I' - C|$};
     \draw[thick, red!70!black] (C) -- (I) node[pos=0.24, sloped, above,
       font=\footnotesize] {$|I - C|$};
     \draw (P) ++(0.18,0) -- ++(0,0.18) -- ++(-0.18,0);
     \fill (C) circle (0.05) node[above] {$C$};
     \fill (P) circle (0.04) node[below left=-1pt] {$P$};
-    \fill (I) circle (0.045) node[above right=-1pt] {$I$};
-    \fill (I') circle (0.045) node[above left=-1pt] {$I'$};
+    \fill (I) circle (0.045);
+    \node at (0.98,0.2) {$I$};
+    \fill (I') circle (0.045) node[above right=-1pt] {$I'$};
     \node[left] at (-2.2,1.0) {$R$};
-    \node[above, font=\footnotesize] at (-1.55,0) {$d - \ell_I$};
-    \draw[decorate, decoration={brace, mirror, amplitude=4pt}]
-      (-2.2,-0.1) -- (0.6,-0.1) node[midway, below=4pt,
+    \draw[decorate, decoration={brace, mirror, amplitude=4pt,
+      aspect=0.4}] (-2.2,-0.1) -- (-0.6,-0.1) node[pos=0.4, below=4pt,
+      font=\footnotesize] {$d - \ell_I$};
+    \draw[decorate, decoration={brace, mirror, amplitude=4pt,
+      aspect=0.65}] (-2.2,-0.75) -- (0.6,-0.75) node[pos=0.65, below=4pt,
       font=\footnotesize] {$d + \ell_I$};
   \end{tikzpicture}
   \end{minipage}\hfill
@@ -671,12 +678,13 @@ The triangle $CH_\perp X_1$ is
     \node[red!70!black] at ($(\d,\y)+(-24:0.13)$) {$\chi_G$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y_1$};
-    \node[above, inner sep=1pt] at (\d+0.017,0.0) {$\ell_I$};
-    \node[right] at (\d+0.045,0.13) {$r$};
+    \node[above, inner sep=1pt] at (\d+0.026,0.0) {$\ell_I$};
+    \node at (\d+0.0475,0.065) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
-    \fill (\d,0) circle (0.003) node[above left] {$H$};
+    \fill (\d,0) circle (0.003);
+    \node[font=\footnotesize, left, inner sep=3pt] at (\d,0.0062) {$H$};
     \fill (\d+\s,0) circle (0.003);
-    \fill (\d-\s,0) circle (0.003) node[below left=-1pt] {$I'$};
+    \fill (\d-\s,0) circle (0.003) node[below=3pt] {$I'$};
     \draw (\d+\s,0) -- (0.70,-0.035) node[right] {$I$};
     \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
     \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
@@ -685,7 +693,7 @@ The triangle $CH_\perp X_1$ is
     \draw[violet] (\cnum{gGxthree},\cnum{gGythree}) -- (0.54,-0.055)
     node[left] {$G$};
     \node at (0.66,0.255) {inner disc};
-    \node at (0.5,-0.09) {outer disc};
+    \node at (0.5,-0.084) {outer disc};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.52\textwidth}
@@ -758,16 +766,17 @@ The triangle $CH_\perp X_1$ is
     \draw[violet, thick] (0,4.6) -- (2.466,-0.085);
     \draw (U) -- (2,0) -- (I);
     \node[left, font=\footnotesize] at (2,0.4) {$y_1$};
-    \node[below, font=\footnotesize, inner sep=1pt] at (2.17,0) {$\ell_I$};
+    \draw[thin] (2.2,0) -- (2.2,-0.32) node[below, font=\footnotesize,
+      inner sep=1pt] {$\ell_I$};
     \fill (P) circle (0.04) node[below left] {$P$};
     \fill (U) circle (0.04) node[right=2pt] {$U_1$};
     \fill (I) circle (0.045);
-    \draw[thin] (I) -- (3.1,-0.15) node[right, inner sep=1pt] {$I$};
+    \draw[thin] (I) -- (3.15,-0.3) node[right, inner sep=1pt] {$I$};
     \draw[fill=white] (R*) circle (0.06) node[left] {$R^*$};
     \fill[red!70!black] (0,2.6) circle (0.06) node[left] {$C$};
     \fill[violet] (0,4.6) circle (0.06) node[left] {$C$};
     \fill[red!70!black] (2.743,0.131) circle (0.06);
-    \node[red!70!black, right] at (2.743,0.2) {$G$};
+    \node[red!70!black, right] at (2.8,0.27) {$G$};
     \fill[violet] (2.466,-0.085) circle (0.06);
   \end{tikzpicture}
   \end{minipage}\hfill
@@ -886,8 +895,9 @@ points take the place of farthest ones.
   The first step multiplies by $\rho_2 > 0$; the second squares two
   positive numbers; the third subtracts $y_1^2(R + y_1)^2$ from both sides;
   the fourth uses $\ell_I^2 = r^2 - y_1^2$ and takes square roots of two
-  positive numbers; the last divides by $\ell_I > 0$. Therefore $N_2$ is
-  outside the inner disc exactly when $R < d\,y_1/\ell_I - y_1$.
+  positive numbers; the last divides by $\ell_I > 0$ and subtracts $y_1$.
+  Therefore $N_2$ is outside the inner disc exactly when $R < d\,y_1/\ell_I -
+  y_1$.
 \end{proof}
 
 Since $d\,y_1/\ell_I - y_1 < R^*$, a turn that gives gaps at the back gives gaps

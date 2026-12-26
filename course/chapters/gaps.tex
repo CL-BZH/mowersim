@@ -17,19 +17,19 @@ Proposition~\ref{prop:discgaps}, in the mower frame: the blade centres $U_1
 (the \emph{inner disc}, on the side of $C$) and $D(U_2)$ (the \emph{outer
 disc}) of radius $r$; the centre of rotation $C = (0, R)$, with $R > y_1$; and
 the distances $\rho_i = |U_i - C|$. The edges of the two discs cross at $I = (d
-+ \ell_I, 0)$ and $I' = (d - \ell_I, 0)$, with $\ell_I = \sqrt{r^2 - y_1^2}$.
-The point $G$ is the point of the inner disc farthest from $C$, at the distance
-$|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}), and $N_2$ the point of the
-outer disc nearest to $C$, at the distance $\rho_2 - r$
++ \ell_I, 0)$ and $I_{\mathrm b} = (d - \ell_I, 0)$, with $\ell_I = \sqrt{r^2 -
+y_1^2}$. The point $G$ is the point of the inner disc farthest from $C$, at the
+distance $|G - C| = \rho_1 + r$ (Figure~\ref{fig:gappoints}), and $N_2$ the
+point of the outer disc nearest to $C$, at the distance $\rho_2 - r$
 (Figure~\ref{fig:backnotch}).
 
 \begin{example}{Four turns of the deck with round numbers}{roundgaps}
   For the deck of Example~\ref{ex:rounddeck}, $d = \SI{0.6}{\metre}$, $y_1 =
   \SI{0.2}{\metre}$ and $r = \SI{0.25}{\metre}$, so $\ell_I = \sqrt{0.25^2 -
-  0.2^2} = \SI{0.15}{\metre}$, $I = (0.75, 0)$ and $I' = (0.45, 0)$. The point
-  $G$ is at the distance $r$ from $U_1$ in the direction of $U_1 - C$, and
-  $N_2$ at the distance $r$ from $U_2$ in the direction of $C - U_2$. In four
-  turns, from gentle to tight (lengths in metres):
+  0.2^2} = \SI{0.15}{\metre}$, $I = (0.75, 0)$ and $I_{\mathrm b} = (0.45, 0)$.
+  The point $G$ is at the distance $r$ from $U_1$ in the direction of $U_1 - C$,
+  and $N_2$ at the distance $r$ from $U_2$ in the direction of $C - U_2$. In
+  four turns, from gentle to tight (lengths in metres):
   \begin{center}
   \begin{tabular}{@{}lllll@{}}
     \toprule
@@ -336,9 +336,10 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
       distance $|E - C| = \sqrt{a^2 + R^2}$, which is $\rho$, grows with $a >
       0$. If $a > d + \ell_I$, then $\rho > |I - C|$, and $|I - C| \ge \rho_-$
       because $I$ is in the overlap: $\Gamma$ is not of the first kind. If $a <
-      d - \ell_I$, then $\rho < |I' - C| \le \rho_+$, because $I'$ is in the
-      overlap: $\Gamma$ is not of the second kind. Hence $a < d - \ell_I$ for
-      the first kind, and $a > d + \ell_I$ for the second.
+      d - \ell_I$, then $\rho < |I_{\mathrm b} - C| \le \rho_+$, because
+      $I_{\mathrm b}$ is in the overlap: $\Gamma$ is not of the second kind.
+      Hence $a < d - \ell_I$ for the first kind, and $a > d + \ell_I$ for the
+      second.
     \item \emph{The whole gap is in one notch.} The points $(d, b)$ of $K$ are
       in the discs: they have $|b| \le y_1 + r$, and $y_1 < r$, so $|b|$ is
       within $r$ of $y_1$. So the gap, which is connected, does not cross the
@@ -417,10 +418,10 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
   $Q$ of the
   overlap that is not on its edge, and follow the half-line from $C$
   through $Q$. Just past $Q$ it is still in the overlap, and, the overlap being
-  bounded, further on it leaves the overlap at a point $Q'$ of the edge. Since
-  $Q'$ is past $Q$
-  on a half-line from $C$, $|Q' - C| > |Q - C|$: $Q$ is not the farthest point
-  (Figure~\ref{fig:edgemax}).
+  bounded, further on it leaves the overlap at a point $Q_{\mathrm e}$ of the
+  edge. Since $Q_{\mathrm e}$ is past $Q$
+  on a half-line from $C$, $|Q_{\mathrm e} - C| > |Q - C|$: $Q$ is not the
+  farthest point (Figure~\ref{fig:edgemax}).
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.52\textwidth}
@@ -444,15 +445,15 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
     \fill (C) circle (0.05) node[above] {$C$};
     \fill (Q) circle (0.05) node[above=1pt] {$Q$};
     \fill[red!70!black] (Q') circle (0.055);
-    \node[red!70!black, below=1pt] at (Q') {$Q'$};
+    \node[red!70!black, below=1pt] at (Q') {$Q_{\mathrm e}$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.45\textwidth}
   \caption{Why the farthest point of the overlap (darker green) is on its
     edge, schematically. The half-line from $C$ through a point $Q$ inside
     the overlap (dotted) crosses the overlap along the thick segment; it
-    leaves it at the point $Q'$ of the edge, beyond $Q$ seen from $C$, so
-    farther from $C$.}
+    leaves it at the point $Q_{\mathrm e}$ of the edge, beyond $Q$ seen from
+    $C$, so farther from $C$.}
   \label{fig:edgemax}
   \end{minipage}
 \end{figure}
@@ -465,21 +466,21 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
   $X_1$ on the edge of the inner disc
   (Figure~\ref{fig:distcircle}), and let $\gamma \in [0, \pi]$ be the
   angle at $U_1$ between $U_1G$ and $U_1X_1$; recall $|U_1 - C| = \rho_1$ and
-  $|X_1 - U_1| = r$. Let $H_\perp$ be the foot of the perpendicular from $X_1$
+  $|X_1 - U_1| = r$. Let $X_\perp$ be the foot of the perpendicular from $X_1$
   to
   the
-  line $CG$. In the right triangle $U_1H_\perp X_1$, of hypotenuse $|X_1 - U_1|
+  line $CG$. In the right triangle $U_1X_\perp X_1$, of hypotenuse $|X_1 - U_1|
   =
   r$, the
   two other sides are
   \[
-    |H_\perp - U_1| = r\,|\cos\gamma| , \qquad |H_\perp X_1| = r\sin\gamma
+    |X_\perp - U_1| = r\,|\cos\gamma| , \qquad |X_\perp X_1| = r\sin\gamma
   \]
-  ($\sin\gamma \ge 0$ on $[0, \pi]$). Seen from $C$, $H_\perp$ is beyond $U_1$
+  ($\sin\gamma \ge 0$ on $[0, \pi]$). Seen from $C$, $X_\perp$ is beyond $U_1$
   when $\gamma < \pi/2$, at $U_1$ when $\gamma = \pi/2$, and between $C$ and
   $U_1$ when $\gamma > \pi/2$; in the three cases
   \[
-    |H_\perp - C| = \rho_1 + r\cos\gamma ,
+    |X_\perp - C| = \rho_1 + r\cos\gamma ,
   \]
   which is positive since $\rho_1 > r$.
 
@@ -519,7 +520,7 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
     \fill (X) circle (0.045) node[above right=-1pt] {$X_1$};
     \fill (X') circle (0.045) node[below left=-1pt] {$X_2$};
     \fill (0.469,-0.193) circle (0.04);
-    \node[below left=0pt] at (0.469,-0.193) {$H_\perp$};
+    \node[below left=0pt] at (0.469,-0.193) {$X_\perp$};
     \fill[violet!80!black] (A) circle (0.06);
     \draw[violet!80!black, <-] (0.62,-1.13) -- (1.2,-1.75) node[below,
       font=\footnotesize] {largest on the arc};
@@ -531,19 +532,19 @@ outer disc nearest to $C$, at the distance $\rho_2 - r$
     $\gamma$ between $U_1G$ and $U_1X_1$: $X_1$ and its mirror image $X_2$
     are at
     the same distance from $C$ (dashed circle about $C$). The right
-    triangle $U_1H_\perp X_1$ (red) has the sides $|H_\perp - U_1| =
+    triangle $U_1X_\perp X_1$ (red) has the sides $|X_\perp - U_1| =
     r|\cos\gamma|$ and
-    $|H_\perp X_1| = r\sin\gamma$. On an arc that
+    $|X_\perp X_1| = r\sin\gamma$. On an arc that
     does not contain $G$ (violet), the distance is largest at the end on
     the side of $G$.}
   \label{fig:distcircle}
 \end{figure}
 
-The triangle $CH_\perp X_1$ is
+The triangle $CX_\perp X_1$ is
   right-angled
-  at $H_\perp$, so by Pythagoras
+  at $X_\perp$, so by Pythagoras
   \begin{align*}
-    |X_1 - C|^2 &= |H_\perp - C|^2 + |H_\perp X_1|^2
+    |X_1 - C|^2 &= |X_\perp - C|^2 + |X_\perp X_1|^2
             = (\rho_1 + r\cos\gamma)^2 + (r\sin\gamma)^2 \\
            &= \rho_1^2 + 2\rho_1 r\cos\gamma + r^2\cos^2\gamma
               + r^2\sin^2\gamma \\
@@ -601,7 +602,7 @@ The triangle $CH_\perp X_1$ is
     \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U_1$};
     \fill (0.6,0) circle (0.045) (-0.6,0) circle (0.045);
     \node at (0.87,-0.07) {$I$};
-    \node[left=2pt] at (-0.6,0) {$I'$};
+    \node[left=2pt] at (-0.6,0) {$I_{\mathrm b}$};
     \fill[blue!70!black] (0.385,-0.123) circle (0.06);
     \node[blue!70!black, below=2pt] at (0.385,-0.123) {$G$};
     \node[right, font=\footnotesize] at (1.065,0.251) {$\rho_+ = |G - C|$};
@@ -637,7 +638,7 @@ The triangle $CH_\perp X_1$ is
     \fill (0,0.8) circle (0.035) node[above left=-1pt] {$U_1$};
     \fill (0.6,0) circle (0.045) (-0.6,0) circle (0.045);
     \node at (0.95,0) {$I$};
-    \node[left=2pt] at (-0.6,0) {$I'$};
+    \node[left=2pt] at (-0.6,0) {$I_{\mathrm b}$};
     \fill[blue!70!black] (0.965,0.537) circle (0.06);
     \node[blue!70!black, right=2pt] at (0.965,0.537) {$G$};
     \draw[thin] (-0.404,-1.164) -- (-0.8,-1.38) node[left,
@@ -649,10 +650,10 @@ The triangle $CH_\perp X_1$ is
   (darker
     green), schematically. The edge of the overlap is an arc of the inner
     disc (blue) and one of the outer disc (orange), meeting at $I$ and
-    $I'$; round the inner disc, the distance to $C$ is largest at $G$, on
-    the line $CU_1$ (dotted). (a) Gentle turn: $G$ is on the blue arc, so
-    $\rho_+ = |G - C|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside the
-    outer
+    $I_{\mathrm b}$; round the inner disc, the distance to $C$ is largest at
+    $G$, on the line $CU_1$ (dotted). (a) Gentle turn: $G$ is on the blue arc,
+    so $\rho_+ = |G - C|$: no gap. (b) Tight turn: $G$ is beyond $I$, outside
+    the outer
     disc, so $\rho_+ = |I - C|$; the circles between $|I - C|$ (dashed) and $|G
     - C|$
     (dotted, red band) have a gap in the front notch.}
@@ -660,7 +661,7 @@ The triangle $CH_\perp X_1$ is
 \end{figure}
 
   \emph{4c: the two arcs of the edge.} The edge of the overlap is made of two
-  arcs, which meet at the corners $I$ and $I' = (d - \ell_I, 0)$
+  arcs, which meet at the corners $I$ and $I_{\mathrm b} = (d - \ell_I, 0)$
   (Figure~\ref{fig:findM}):
   \begin{itemize}
     \item the blue arc, the lower part of the circle of the inner disc;
@@ -670,7 +671,7 @@ The triangle $CH_\perp X_1$ is
   The farthest point $G_2$ of the outer disc is below $U_2$, since $U_2 -
   C = (d, -y_1 - R)$ has a negative second coordinate, so it is not on the
   orange arc, which is above $U_2$ (its points have $b \ge 0 > -y_1$): on the
-  orange arc the distance is largest at $I$ or $I'$,
+  orange arc the distance is largest at $I$ or $I_{\mathrm b}$,
   which are also on the blue arc. So $\rho_+$ is the largest distance to $C$
   on the blue arc alone. Two cases:
   \begin{itemize}
@@ -679,9 +680,9 @@ The triangle $CH_\perp X_1$ is
       \rho_1 + r$ meets the overlap, and no circle has a gap at the front.
     \item Otherwise, by 4b, $\rho_+$ is reached at an end of the blue arc, that
       is, at a corner, and this corner is $I$, which is
-      farther from $C$ than $I'$:
-      $|I - C|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |I' - C|^2$
-      (Figure~\ref{fig:corners}). Then
+      farther from $C$ than $I_{\mathrm b}$:
+      $|I - C|^2 = (d + \ell_I)^2 + R^2 > (d - \ell_I)^2 + R^2 = |I_{\mathrm b}
+      - C|^2$ (Figure~\ref{fig:corners}). Then
       $\rho_+ = |I - C| < |G - C|$, and the circles with $|I - C| < \rho \le |G
       - C|$ have a
       gap at the front.
@@ -707,7 +708,7 @@ The triangle $CH_\perp X_1$ is
     \draw[black!50] (-2.5,0) -- (1.3,0);
     \draw (P) -- (C);
     \draw[thick, blue!70!black] (C) -- (I') node[pos=0.62, sloped,
-      below=1pt, font=\footnotesize] {$|I' - C|$};
+      below=1pt, font=\footnotesize] {$|I_{\mathrm b} - C|$};
     \draw[thick, red!70!black] (C) -- (I) node[pos=0.24, sloped, above,
       font=\footnotesize] {$|I - C|$};
     \draw (P) ++(0.18,0) -- ++(0,0.18) -- ++(-0.18,0);
@@ -715,7 +716,7 @@ The triangle $CH_\perp X_1$ is
     \fill (P) circle (0.04) node[below left=-1pt] {$P$};
     \fill (I) circle (0.045);
     \node at (0.98,0.2) {$I$};
-    \fill (I') circle (0.045) node[above right=-1pt] {$I'$};
+    \fill (I') circle (0.045) node[above right=-1pt] {$I_{\mathrm b}$};
     \node[left] at (-2.2,1.0) {$R$};
     \draw[decorate, decoration={brace, mirror, amplitude=4pt,
       aspect=0.4}] (-2.2,-0.1) -- (-0.6,-0.1) node[pos=0.4, below=4pt,
@@ -728,12 +729,12 @@ The triangle $CH_\perp X_1$ is
   \begin{minipage}[c]{0.55\textwidth}
   \caption{The distances from $C$ to the corners, schematically. $C$ is
     on the line of the rear axle (the vertical line through $P$), at the
-    distance $R$ from its midpoint $P$; $I'$ and $I$ are on the centre line of
-    the deck, at the
-    distances $d - \ell_I$ and $d + \ell_I$ from $P$. The right triangles $PCI'$
-    (blue) and $PCI$ (red), with the right angle at $P$, give
-    $|I' - C|^2 = (d - \ell_I)^2 + R^2$ and $|I - C|^2 = (d + \ell_I)^2 + R^2$:
-    $I$
+    distance $R$ from its midpoint $P$; $I_{\mathrm b}$ and $I$ are on the
+    centre line of the deck, at the
+    distances $d - \ell_I$ and $d + \ell_I$ from $P$. The right triangles
+    $PCI_{\mathrm b}$ (blue) and $PCI$ (red), with the right angle at $P$, give
+    $|I_{\mathrm b} - C|^2 = (d - \ell_I)^2 + R^2$ and $|I - C|^2 = (d +
+    \ell_I)^2 + R^2$: $I$
     is the
     farther corner.}
   \label{fig:corners}
@@ -741,19 +742,19 @@ The triangle $CH_\perp X_1$ is
 \end{figure}
 
   \emph{Step 5: the condition on $R$.} It remains to say when $G$ is on the
-  blue arc, from $I'$ to $I$. Figure~\ref{fig:fslide}
+  blue arc, from $I_{\mathrm b}$ to $I$. Figure~\ref{fig:fslide}
   shows the two cases.
 
   Look at the circle of the inner disc from its centre $U_1$, and measure
   each direction by its angle below the horizontal, forward
-  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\chi \in
+  (Figure~\ref{fig:fzoom}). The point of the circle at the angle $\beta \in
   [0, 90^\circ]$ is
-  $X = U_1 + r(\cos\chi, -\sin\chi) = (d + r\cos\chi, y_1 -
-  r\sin\chi)$. It is in the outer disc when $|X - U_2| \le r$, with
-  $X - U_2 = (r\cos\chi, 2y_1 - r\sin\chi)$:
+  $X = U_1 + r(\cos\beta, -\sin\beta) = (d + r\cos\beta, y_1 -
+  r\sin\beta)$. It is in the outer disc when $|X - U_2| \le r$, with
+  $X - U_2 = (r\cos\beta, 2y_1 - r\sin\beta)$:
   \[
-    |X - U_2|^2 = r^2\cos^2\chi + 4y_1^2 - 4y_1r\sin\chi
-      + r^2\sin^2\chi = r^2 + 4y_1^2 - 4y_1r\sin\chi .
+    |X - U_2|^2 = r^2\cos^2\beta + 4y_1^2 - 4y_1r\sin\beta
+      + r^2\sin^2\beta = r^2 + 4y_1^2 - 4y_1r\sin\beta .
   \]
 
 \begin{figure}[H]
@@ -769,34 +770,34 @@ The triangle $CH_\perp X_1$ is
         \fill[green!45] (\d,-\y) circle (\r);
       \end{scope}
       \draw[green!40!black] (\d,\y) circle (\r) (\d,-\y) circle (\r);
-      % the blue arc: lower arc of the inner disc, from I' to I
+      % the blue arc: lower arc of the inner disc, from I_{\mathrm b} to I
       \draw[line width=2pt, blue!70!black] (\d,\y) ++(-109.95:\r)
         arc[start angle=-109.95, end angle=-70.05, radius=\r];
       % rays from U: through I, and away from C for the two turns
       \draw[dashed] (\d,\y) -- ++(-70.05:0.40);
       \draw[red!70!black, thick] (\d,\y) -- ++(-65.29:0.40);
       \draw[violet, thick] (\d,\y) -- ++(-78.75:0.40);
-      % right triangle U, H, I
+      % right triangle U, U_0, I
       \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
       \draw (\d,0.010) -- (\d+0.010,0.010) -- (\d+0.010,0);
     \end{scope}
-    % the horizontal from U, and the angles chi_I (to I), chi_G (to G)
+    % the horizontal from U, and the angles beta_I (to I), beta_G (to G)
     \draw[densely dotted] (\d,\y) -- (0.74,\y);
     \draw (\d,\y) ++(0:0.05) arc[start angle=0, end angle=-70.05,
       radius=0.05];
-    \node at ($(\d,\y)+(-35:0.065)$) {$\chi_I$};
+    \node at ($(\d,\y)+(-35:0.065)$) {$\beta_I$};
     \draw[red!70!black] (\d,\y) ++(0:0.10) arc[start angle=0,
       end angle=-65.29, radius=0.10];
-    \node[red!70!black] at ($(\d,\y)+(-24:0.13)$) {$\chi_G$};
+    \node[red!70!black] at ($(\d,\y)+(-24:0.13)$) {$\beta_G$};
     \draw[black!50] (0.44,-0.10) rectangle (0.74,0.27);
     \node[left] at (\d,0.12) {$y_1$};
     \node[above, inner sep=1pt] at (\d+0.026,0.0) {$\ell_I$};
     \node at (\d+0.0475,0.065) {$r$};
     \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
     \fill (\d,0) circle (0.003);
-    \node[font=\footnotesize, left, inner sep=3pt] at (\d,0.0062) {$H$};
+    \draw[thin] (\d,0) -- (0.515,0.06) node[left, inner sep=1pt] {$U_0$};
     \fill (\d+\s,0) circle (0.003);
-    \fill (\d-\s,0) circle (0.003) node[below=3pt] {$I'$};
+    \fill (\d-\s,0) circle (0.003) node[below=3pt] {$I_{\mathrm b}$};
     \draw (\d+\s,0) -- (0.70,-0.035) node[right] {$I$};
     \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
     \draw[red!70!black] (\cnum{gGx},\cnum{gGy}) -- (0.69,0.07)
@@ -811,55 +812,55 @@ The triangle $CH_\perp X_1$ is
   \begin{minipage}[c]{0.52\textwidth}
   \caption{Near the corner $I$, at true scale (about the red box of
     Figure~\ref{fig:fslide}, a, enlarged and extended a little to the left
-    so that $I'$ shows). The blue arc goes from $I'$ to
-    $I$. The right triangle $U_1HI$, with $H = (d, 0)$, has the sides $y_1$,
+    so that $I_{\mathrm b}$ shows). The blue arc goes from $I_{\mathrm b}$ to
+    $I$. The right triangle $U_1U_0I$, with $U_0 = (d, 0)$, has the sides $y_1$,
     $r$ and $\ell_I = \sqrt{r^2 - y_1^2}$, so $I = (d + \ell_I, 0)$. Seen from
     $U_1$,
     $G$ lies in the direction away from $C$. At full lock
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) this direction is at the angle
-    $\chi_G$
-    below the horizontal (dotted), smaller than the angle $\chi_I$ of the
+    $\beta_G$
+    below the horizontal (dotted), smaller than the angle $\beta_I$ of the
     line from $U_1$ through $I$ (black, dashed beyond $I$), and $G$ falls in
     front of $I$, off
     the blue arc, outside the outer disc. In a gentle turn
-    ($R = \SI{3}{\metre}$, violet) the angle is larger than $\chi_I$, and
+    ($R = \SI{3}{\metre}$, violet) the angle is larger than $\beta_I$, and
     $G$ falls on the blue arc, inside the outer disc.}
   \label{fig:fzoom}
   \end{minipage}
 \end{figure}
 
-  This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\chi$, that is,
-  dividing by $4y_1r > 0$, when $\sin\chi \ge y_1/r$. Turning down from
+  This is at most $r^2$ exactly when $4y_1^2 \le 4y_1r\sin\beta$, that is,
+  dividing by $4y_1r > 0$, when $\sin\beta \ge y_1/r$. Turning down from
   the horizontal (angle $0$, the front point of the circle) to the
-  vertical (angle $90^\circ$, its lowest point), $\sin\chi$ increases,
+  vertical (angle $90^\circ$, its lowest point), $\sin\beta$ increases,
   so the direction meets first the points outside the outer disc
-  ($\sin\chi < y_1/r$), then the corner $I$ ($\sin\chi = y_1/r$), then
-  the blue arc ($\sin\chi > y_1/r$).
+  ($\sin\beta < y_1/r$), then the corner $I$ ($\sin\beta = y_1/r$), then
+  the blue arc ($\sin\beta > y_1/r$).
   \begin{itemize}
-    \item The corner $I$: in the right triangle $U_1HI$, going from $U_1$ to
+    \item The corner $I$: in the right triangle $U_1U_0I$, going from $U_1$ to
       $I$ drops by $y_1$ over the forward distance $\ell_I$, so $I$ is at the
-      angle $\chi_I$ with $\tan\chi_I = y_1/\ell_I$ (and $\sin\chi_I = y_1/r$,
-      the hypotenuse being $r$).
+      angle $\beta_I$ with $\tan\beta_I = y_1/\ell_I$ (and $\sin\beta_I =
+      y_1/r$, the hypotenuse being $r$).
     \item The point $G$ is in the direction of
       $U_1 - C = (d, -(R - y_1))$, which drops by $R - y_1$ over
-      the forward distance $d > 0$, so $G$ is at the angle $\chi_G$ with
-      $\tan\chi_G = (R - y_1)/d$, between $0$ and $90^\circ$.
+      the forward distance $d > 0$, so $G$ is at the angle $\beta_G$ with
+      $\tan\beta_G = (R - y_1)/d$, between $0$ and $90^\circ$.
   \end{itemize}
-  So $G$ is on the blue arc when $\chi_G \ge \chi_I$, and before $I$, off
-  the blue arc and outside the outer disc, when $\chi_G < \chi_I$, that is,
+  So $G$ is on the blue arc when $\beta_G \ge \beta_I$, and before $I$, off
+  the blue arc and outside the outer disc, when $\beta_G < \beta_I$, that is,
   since $\tan$ increases,
   \[
     \frac{R - y_1}{d} < \frac{y_1}{\ell_I}
     \iff R < y_1 + \frac{d\,y_1}{\ell_I} .
   \]
-  For the deck of Example~\ref{ex:roundgaps}, $\tan\chi_I = 0.2/0.15 = 4/3$ and
-  $\tan\chi_G = (R - 0.2)/0.6$: equal for $R = \SI{1}{\metre}$, and $0.45/0.6 =
+  For the deck of Example~\ref{ex:roundgaps}, $\tan\beta_I = 0.2/0.15 = 4/3$ and
+  $\tan\beta_G = (R - 0.2)/0.6$: equal for $R = \SI{1}{\metre}$, and $0.45/0.6 =
   3/4 < 4/3$ for $R = \SI{0.65}{\metre}$, where there are gaps.
 
   \emph{Where $R^*$ is on the drawing.} One claim of the proposition is left:
   the bound $R^* = y_1 + d\,y_1/\ell_I$ is the distance from $P$ at which the
   line through $I$ and $U_1$ meets the line of the rear axle
-  (Figure~\ref{fig:rstar}). The limit case $\chi_G = \chi_I$ is when $C$,
+  (Figure~\ref{fig:rstar}). The limit case $\beta_G = \beta_I$ is when $C$,
   $U_1$ and $I$ are on one line, that is, when $C = (0, R)$ is where the
   line through $I$ and $U_1$ crosses the line of the rear axle.
 
@@ -939,12 +940,13 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
 (Figure~\ref{fig:backnotch}).
 
 \begin{proposition}{Circles with a gap in the back notch}{backgap}
-  In the setting of Proposition~\ref{prop:discgaps}, let $I' = (d - \ell_I, 0)$
-  be the back corner of the overlap and $N_2$ the point of the outer disc
-  nearest to $C$. Some circles about $C$ cross the two discs in two separate
-  arcs, with a gap in the back notch, exactly when $N_2$ lies outside the inner
-  disc; they are then those of radius $\rho$ with $|N_2 - C| \le \rho < |I' -
-  C|$. The point $N_2$ lies outside the inner disc exactly when
+  In the setting of Proposition~\ref{prop:discgaps}, let $I_{\mathrm b} = (d -
+  \ell_I, 0)$ be the back corner of the overlap and $N_2$ the point of the outer
+  disc nearest to $C$. Some circles about $C$ cross the two discs in two
+  separate arcs, with a gap in the back notch, exactly when $N_2$ lies outside
+  the inner disc; they are then those of radius $\rho$ with $|N_2 - C| \le \rho
+  < |I_{\mathrm b} - C|$. The point $N_2$ lies outside the inner disc exactly
+  when
   \[
     R \;<\; \frac{d\,y_1}{\ell_I} - y_1 .
   \]
@@ -955,7 +957,7 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
   \begin{tikzpicture}[scale=1.55, >=Stealth, font=\small, baseline=(b)]
     % schematic: r = 1, blade centres (0, +-0.9), l_I = 0.436, d = 2:
     % bound d y1/l_I - y1 = 3.23; (a) R = 1: C = (-2, 1), rho_2 = 2.7586,
-    % N_2 at 1.7586, I' at 1.8565 from C
+    % N_2 at 1.7586, I_{\mathrm b} at 1.8565 from C
     \coordinate (b) at (0,-2.35);
     \coordinate (C) at (-2,1);
     \begin{scope}
@@ -981,7 +983,8 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
     \fill (0,0.9) circle (0.035) node[right] {$U_1$};
     \fill (0,-0.9) circle (0.035) node[right] {$U_2$};
     \fill (-0.436,0) circle (0.04);
-    \draw[thin] (-0.436,0) -- (0.05,0.3) node[right, inner sep=1pt] {$I'$};
+    \draw[thin] (-0.436,0) -- (0.05,0.3) node[right, inner sep=1pt] {$I_{\mathrm
+    b}$};
     \fill (0.436,0) circle (0.04) node[right=2pt] {$I$};
     \fill[blue!70!black] (-0.725,-0.2113) circle (0.045);
     \draw[thin, blue!70!black] (-0.725,-0.2113) -- (-1.3,-0.1)
@@ -1012,7 +1015,7 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
       node[left=-1pt] {to $C$};
     \fill (0,0.9) circle (0.035) node[right] {$U_1$};
     \fill (0,-0.9) circle (0.035) node[right] {$U_2$};
-    \fill (-0.436,0) circle (0.04) node[left=2pt] {$I'$};
+    \fill (-0.436,0) circle (0.04) node[left=2pt] {$I_{\mathrm b}$};
     \fill (0.436,0) circle (0.04) node[right=2pt] {$I$};
     \fill[blue!70!black] (-0.3651,0.031) circle (0.045);
     \draw[thin, blue!70!black] (-0.3651,0.031) -- (-0.95,0.3)
@@ -1022,11 +1025,11 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
   \caption{The back notch in two left turns of the same deck (schematic). $N_2$
     is the point of the outer disc nearest to $C$, on the line from $U_2$ to
     $C$ (dotted). (a) Tight turn: $N_2$ is in the back notch, and the circles
-    between the one through $N_2$ (dotted) and the one through $I'$ (dashed)
-    have a gap there (red band). (b) Gentle turn: $N_2$ is on the edge of the
-    overlap, on the orange arc from $I'$ to $I$, and a circle about $C$ that
-    reaches the outer disc (dotted: the first one) meets the overlap at once:
-    no gap.}
+    between the one through $N_2$ (dotted) and the one through $I_{\mathrm b}$
+    (dashed) have a gap there (red band). (b) Gentle turn: $N_2$ is on the edge
+    of the overlap, on the orange arc from $I_{\mathrm b}$ to $I$, and a circle
+    about $C$ that reaches the outer disc (dotted: the first one) meets the
+    overlap at once: no gap.}
   \label{fig:backnotch}
 \end{figure}
 
@@ -1061,9 +1064,9 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
       U_1)/\rho_1$, whose second coordinate $y_1 + r(R - y_1)/\rho_1$ is
       positive. So $N_{\mathrm{in}}$ is not on the blue arc, and, since the
       distance to $C$ grows with the angle from $N_{\mathrm{in}}$, on the blue
-      arc it is smallest at an end, $I$ or $I'$. These two points are also on
-      the orange arc; therefore $\rho_-$ is the smallest distance to $C$ on the
-      orange arc alone.
+      arc it is smallest at an end, $I$ or $I_{\mathrm b}$. These two points are
+      also on the orange arc; therefore $\rho_-$ is the smallest distance to $C$
+      on the orange arc alone.
     \item \emph{The orange arc} is the part $b \ge 0$ of the outer circle: the
       points with $b \ge 0$ are at least as near to $U_1$ as to $U_2$, so those
       of the outer circle are in the inner disc, and the points with $b < 0$
@@ -1077,10 +1080,10 @@ disc, whose nearest point to $C$ is $N_2$, without reaching the overlap
       = |N_2 - C| = \rho_2 - r$, and no circle has a gap at the back.
     \item If $N_2$ is outside the inner disc (Figure~\ref{fig:backnotch}, a),
       $N_2$ is not on the orange arc.
-      The distance to $C$ is then smallest at an end of this arc, at $I'$,
-      which is nearer to $C$ than $I$ (Figure~\ref{fig:corners}). So $\rho_- =
-      |I' - C| > |N_2 - C| = \rho_2 - r$, and the circles with $|N_2 - C| \le
-      \rho < |I' - C|$ have a gap at the back.
+      The distance to $C$ is then smallest at an end of this arc, at $I_{\mathrm
+      b}$, which is nearer to $C$ than $I$ (Figure~\ref{fig:corners}). So
+      $\rho_- = |I_{\mathrm b} - C| > |N_2 - C| = \rho_2 - r$, and the circles
+      with $|N_2 - C| \le \rho < |I_{\mathrm b} - C|$ have a gap at the back.
   \end{itemize}
 
   \emph{Step 3: the condition on $R$.} By Step~2, $N_2$, a point of the outer

@@ -65,12 +65,15 @@ The letters of this appendix are local to it:
 $\mathcal A$, $\mathcal B$ are sets of points, $\mathcal F$ a closed set,
 $\mathcal C$ a connected set, $\mathcal K$ a component, $\mathcal J$ an
 interval of $\R$, $\gamma$ a path, $\Gamma$ a curve, $\bm v$, $\bm w$ vectors
-and $\bm e$ a
-unit vector. Three conventions: $\mathcal A \subset \mathcal B$ means that
-every point of $\mathcal A$ is in $\mathcal B$, and allows $\mathcal A =
-\mathcal B$; two sets \emph{meet} when they have a common point; the
-\emph{complement} of a set of points $\mathcal A$ is $\R^2 \setminus \mathcal
-A$, the set of the points of the plane that are not in $\mathcal A$.
+and $\bm e$ a unit vector. Some letters that have a fixed meaning in the
+chapters serve here for other things, always introduced where they appear: $c$,
+$d$, $h$, $r$, $s$, $v$ and $R$ are numbers, $\delta$, $\varepsilon$ and $\eta$
+small positive ones, and $W$ and $T$ points. Three conventions: $\mathcal A
+\subset \mathcal B$ means that every point of $\mathcal A$ is in $\mathcal B$,
+and allows $\mathcal A = \mathcal B$; two sets \emph{meet} when they have a
+common point; the \emph{complement} of a set of points $\mathcal A$ is $\R^2
+\setminus \mathcal A$, the set of the points of the plane that are not in
+$\mathcal A$.
 
 \section{Distances}
 \label{sec:mdist}
@@ -138,11 +141,11 @@ coordinate of a point $Z$ is $Z \cdot \bm e$ (Figure~\ref{fig:mlines}).
     s e_2 + \tau e_1 &= (w_1e_1 + w_2e_2)e_2 + (-w_1e_2 + w_2e_1)e_1
       = w_2(e_1^2 + e_2^2) = w_2 ,
   \end{align*}
-  so $Z - O = s\,\bm e + \tau\,\bm e^\perp$. Conversely, if $Z - O =
-  s'\bm e + \tau'\bm e^\perp$, the dot product with $\bm e$ gives $Z \cdot
-  \bm e = s'$, because $\bm e \cdot \bm e = 1$ and $\bm e^\perp \cdot \bm e
-  = 0$; likewise the dot product with $\bm e^\perp$ gives $Z \cdot \bm
-  e^\perp = \tau'$. Hence the pair is unique.
+  so $Z - O = s\,\bm e + \tau\,\bm e^\perp$. Conversely, if $Z - O = s_1\bm e +
+  \tau_1\bm e^\perp$, the dot product with $\bm e$ gives $Z \cdot \bm e = s_1$,
+  because $\bm e \cdot \bm e = 1$ and $\bm e^\perp \cdot \bm e = 0$; likewise
+  the dot product with $\bm e^\perp$ gives $Z \cdot \bm e^\perp = \tau_1$. Hence
+  the pair is unique.
 
   (ii) By (i), $Z \cdot \bm e = c$ if and only if $s = c$, that is, $Z = O
   + c\,\bm e + \tau\,\bm e^\perp = A_0 + \tau\,\bm e^\perp$ for some
@@ -1525,8 +1528,8 @@ Figure~\ref{fig:msweep} shows the two extreme values for two directions $\bm v$.
 
 For functions, too, convexity lets us look at the ends only: on a closed bounded
 interval, a convex function has its largest value at an end, and a concave
-function its smallest value. The proof of Theorem~\ref{thm:minwidth} finds the
-smallest width of the lawn in this way.
+function its smallest value (Figure~\ref{fig:mconvexfn}). The proof of
+Theorem~\ref{thm:minwidth} finds the smallest width of the lawn in this way.
 
 \begin{definition}[unbreakable]{Convex and concave functions}{mconvexfn}
   A real function $f$ on an interval $\mathcal J$ is \emph{convex} if
@@ -3984,8 +3987,9 @@ closest point depend on the position $P$ of the mower? For a curved path there
 is in general no formula: we only know an equation that the closest point
 satisfies. Yet Chapter~\ref{ch:following} has to differentiate the position of
 the closest point (Proposition~\ref{prop:errordyn}). The implicit function
-theorem makes this possible. Only Proposition~\ref{prop:errordyn} uses this
-section, so a first reading can skip it. We start with an example.
+theorem makes this possible. Only Proposition~\ref{prop:errordyn} and the
+paragraph that follows its proof use this section, so a first reading can skip
+it. We start with an example.
 
 \emph{The question.} Take an equation $\Psi(x, \tau) = 0$ between two numbers:
 $x$ is given, and $\tau$ is the unknown. Suppose that we know a solution
@@ -5303,12 +5307,12 @@ next proposition proves it, for any number of features, with the penalty.
     J(\bm\beta) = |\bm d - \mathsf F \bm\beta|^2 + \alpha_{\mathrm r}
     |\bm\beta|^2 ,
   \]
-  where the square of a norm is the sum of the squares of the components.
-  If $(\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\,\hat{\bm
-  \beta} = \mathsf F^{\mathsf T} \bm d$, then $\hat{\bm\beta}$ minimises
-  $J$. If $\alpha_{\mathrm r} > 0$, the matrix $\mathsf F^{\mathsf
-  T}\mathsf F + \alpha_{\mathrm r} I$ is invertible, and $\hat{\bm\beta}$
-  is the only minimiser.
+  where the square of a norm is the sum of the squares of the components. Let
+  $\mathrm{Id}$ be the identity matrix. If $(\mathsf F^{\mathsf T}\mathsf F +
+  \alpha_{\mathrm r} \mathrm{Id})\,\hat{\bm \beta} = \mathsf F^{\mathsf T} \bm
+  d$, then $\hat{\bm\beta}$ minimises $J$. If $\alpha_{\mathrm r} > 0$, the
+  matrix $\mathsf F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} \mathrm{Id}$ is
+  invertible, and $\hat{\bm\beta}$ is the only minimiser.
 \end{proposition}
 
 \begin{proof}
@@ -5330,8 +5334,8 @@ next proposition proves it, for any number of features, with the penalty.
   \end{align*}
   The vector in the parentheses is $\mathsf F^{\mathsf T}\bm q -
   \alpha_{\mathrm r}\hat{\bm\beta} = \mathsf F^{\mathsf T}\bm d - (\mathsf
-  F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} I)\hat{\bm\beta} = \bm 0$, by the
-  hypothesis on $\hat{\bm\beta}$. Therefore
+  F^{\mathsf T}\mathsf F + \alpha_{\mathrm r} \mathrm{Id})\hat{\bm\beta} = \bm
+  0$, by the hypothesis on $\hat{\bm\beta}$. Therefore
   \[
     J(\hat{\bm\beta} + \bm\delta) = J(\hat{\bm\beta}) + |\mathsf F
     \bm\delta|^2 + \alpha_{\mathrm r} |\bm\delta|^2 \ge J(\hat{\bm\beta}) .
@@ -5345,7 +5349,7 @@ next proposition proves it, for any number of features, with the penalty.
   by $(*)$ $J(\hat{\bm\beta} + \bm\delta) > J(\hat{\bm\beta})$. \emph{The
   matrix is invertible:} a square matrix is invertible if it sends no vector
   other than $\bm 0$ to $\bm 0$. Let $(\mathsf F^{\mathsf T}\mathsf F +
-  \alpha_{\mathrm r} I)\bm\delta = \bm 0$. Taking the dot product with
+  \alpha_{\mathrm r} \mathrm{Id})\bm\delta = \bm 0$. Taking the dot product with
   $\bm\delta$,
   \[
     0 = \bm\delta \cdot \mathsf F^{\mathsf T}\mathsf F\bm\delta +

@@ -9,7 +9,8 @@ in the later chapters too. The last column gives the place of the definition.
 
 % the title of a group of rows, kept with the row that follows
 \newcommand{\symbolgroup}[1]{\multicolumn{3}{@{}l}{\textbf{#1}} \\*}
-\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.47\textwidth}l@{}}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.425\textwidth}
+    >{\raggedright\arraybackslash}p{0.245\textwidth}@{}}
   \toprule
   symbol & meaning & where \\
   \midrule
@@ -25,6 +26,12 @@ in the later chapters too. The last column gives the place of the definition.
   $\partial\mathcal A$, $\overline{\mathcal A}$ & boundary and closure; for a
     polygon, its edges $\partial P$ and $\overline P = P \cup \partial P$ &
     Definition~\ref{def:mboundary} \\
+    $O$ & origin of the lawn's frame; in a dot product, a point $X$ stands for
+    the vector $X - O$ & Section~\ref{sec:mdist} \\
+  $|X - Y|$, $\operatorname{dist}(Y, \mathcal A)$ & distance between two points,
+    from a point to a set & Definitions~\ref{def:mnorm}, \ref{def:minf} \\
+  $B(Y, \rho)$, $\bar B(Y, \rho)$ & open and closed disc of centre $Y$ and
+    radius $\rho$ & Definition~\ref{def:mnorm} \\
   $A_s$ & signed area of a polygon & Proposition~\ref{prop:shoelace} \\
   $h$ & side of a raster cell & Section~\ref{sec:raster} \\
   $A_{\mathrm{raster}}$ & area of the lawn measured on the raster &
@@ -54,7 +61,9 @@ in the later chapters too. The last column gives the place of the definition.
   $\bv_Q$ & velocity (a vector) of a point $Q$ of the mower &
     Proposition~\ref{prop:pointvel} \\
   $J$ & rotation by $+90°$ & Proposition~\ref{prop:pointvel} \\
-  $L$, $T$ & wheelbase, track & Figure~\ref{fig:mower} \\
+    $L$, $T$ & wheelbase, track & Figure~\ref{fig:mower} \\
+  $F$ & middle of the front axle, centre of the virtual front wheel &
+    Figure~\ref{fig:bicycle} \\
   $T_K$ & distance between the kingpins & Section~\ref{sec:ackermann} \\
   $\delta$ & steering angle & Theorem~\ref{thm:bicycle} \\
   $\delta_{\max}$ & largest steering angle & Section~\ref{sec:deck} \\
@@ -70,6 +79,8 @@ in the later chapters too. The last column gives the place of the definition.
   $y_1$, $y_2$, $c$ & lateral positions of the blade centres
     ($y_2 = -y_1$ for a symmetric deck), distance between them &
     Section~\ref{sec:deck} \\
+    $U_1$, $U_2$, $\rho_1$, $\rho_2$ & blade centres, their distances from $C$ &
+    Proposition~\ref{prop:blades} \\
   $L_{\mathrm{rear}}$, $L_{\mathrm{front}}$, $W_{\mathrm{body}}$,
     $m_{\mathrm{deck}}$ & overhangs and width of the body, margin of the
     deck housing & Section~\ref{sec:deck} \\
@@ -77,17 +88,26 @@ in the later chapters too. The last column gives the place of the definition.
     a turn & Proposition~\ref{prop:blades} \\
   $\weff(\kappa)$ & effective width: area swept per metre driven &
     Proposition~\ref{prop:weff} \\
-  $K$, $a_K$ & deck hull, its area & Proposition~\ref{prop:hullshape} \\
+    $K$, $a_K$ & deck hull, its area & Proposition~\ref{prop:hullshape} \\
+  $I$, $G$, $\ell_I$, $R^*$ & front corner of the notch between the blade discs,
+    point of the inner disc farthest from $C$, half-width of the overlap of the
+    discs, radius below which there are gaps &
+    Proposition~\ref{prop:discgaps} \\
   \addlinespace
   \symbolgroup{Paths and turns: Chapter~\ref{ch:paths}}
   $\mathcal{S}$ & start frame of a path: origin at the start of $P$, $\ax{x}$
   axis along the start heading & Chapter~\ref{ch:paths} \\
-  $q_g$ & goal pose of a path or a search & Definition~\ref{def:feasible} \\
+    $q_0$, $q_g$ & start and goal pose of a path or a search &
+    Definition~\ref{def:feasible} \\
+  $\hat x$, $\hat y$, $\varphi$ & goal seen from the start, in turning radii,
+    and change of heading & Proposition~\ref{prop:normalise} \\
+  $\atantwo(y, x)$ & angle of the vector $(x, y)$ with the $\ax{x}$ axis, in
+    $(-\pi, \pi]$ & Example~\ref{ex:lslnum} \\
   $\pw{L}$, $\pw{R}$, $\pw{S}$, $\pw{C}$ (upright) & letters of the path
     words: left arc, right arc, straight line, arc on either side &
     Chapter~\ref{ch:paths} \\
-  $\chi$ & angle of the first arc of the bulb turn &
-    Proposition~\ref{prop:bulb} \\
+    $\psi$, $\chi$ & angle of the first arc of the three-point turn, of the bulb
+    turn & Propositions~\ref{prop:threepointturn}, \ref{prop:bulb} \\
   $v_{\mathrm{mow}}$, $v_{\mathrm{turn}}$, $v_{\mathrm{rev}}$ & speeds on
     straight lines, on arcs and in reverse & Definition~\ref{def:time} \\
   $t_{\mathrm{shift}}$, $n_{\mathrm{cusps}}$ & time lost at a cusp, number
@@ -122,12 +142,21 @@ in the later chapters too. The last column gives the place of the definition.
   $\eta$ & efficiency & Definition~\ref{def:efficiency} \\
   \addlinespace
   \symbolgroup{Headlands: Chapter~\ref{ch:headlands}}
-  $\zeta_k$, $\lambda$, $o$, $m$ & clearance of headland pass $k$, spacing,
-    overlap, margin & Chapter~\ref{ch:headlands} \\
+    $\Omega_\zeta$ & lawn offset by the distance $\zeta$ &
+    Definition~\ref{def:offset} \\
+  $o$, $\lambda = w - o$ & overlap and spacing of two neighbouring passes &
+    Sections~\ref{sec:nextpass}, \ref{sec:offset} \\
+  $\zeta_k$, $n$ & clearance of headland pass $k$, number of headland passes &
+    Sections~\ref{sec:offset}, \ref{sec:howmany} \\
+  $m$ & safety margin between the mower and the boundary &
+    Section~\ref{sec:border} \\
   $\varepsilon$ & slack added to the first clearance (in proofs, any small
     positive number) & Section~\ref{sec:border} \\
   $b_{\max}$ & half-width of the mower & Section~\ref{sec:border} \\
-  $e(R)$ & swing-out on an arc of radius $R$ & Definition~\ref{def:swingout}
+    $e(R)$ & swing-out on an arc of radius $R$ & Definition~\ref{def:swingout}
+    \\
+  $\rho_f$, $\psi^*$ & distance from $C$ of the front corner of the body, its
+    angle ahead of the line of the rear axle & Proposition~\ref{prop:swingwhen}
     \\
   $g_b$ & distance from a corner at which a manoeuvre starts &
     Section~\ref{sec:corners} \\
@@ -138,8 +167,8 @@ in the later chapters too. The last column gives the place of the definition.
   $\varpi$ & lateral position of a swath & Definition~\ref{def:swath} \\
   $W(\theta)$, $N$ & width of a region across $\theta$, number of passes &
     Sections~\ref{sec:direction}, \ref{sec:swaths} \\
-  $\Delta$ & jump: lateral distance between two passes &
-    Sections~\ref{sec:nextpass}, \ref{sec:shift} \\
+    $\Delta$ & lateral distance between a pass and the one driven next, called
+    the jump & Sections~\ref{sec:nextpass}, \ref{sec:jump} \\
   $T(j)$ & time of a turn over $j$ passes & Definition~\ref{def:passorder}
     \\
   $T_{\mathrm{ord}}$ & time of an order of the passes &
@@ -157,8 +186,10 @@ in the later chapters too. The last column gives the place of the definition.
     mowed in a way & Definition~\ref{def:cellorder} \\
   $q_{\mathrm h}$ & pose at the end of the headland &
     Definition~\ref{def:cellorder} \\
-  $T_{\mathrm{cells}}$ & time of an order of the cells &
+    $T_{\mathrm{cells}}$ & time of an order of the cells &
     Definition~\ref{def:cellorder} \\
+  $T_{\mathrm h}$ & time of the headland & Proposition~\ref{prop:costistime}
+    \\
   $T^*(S, i, a)$ & least time of an order of the cells of $S$ ending with
     $(i, a)$ & Proposition~\ref{prop:heldkarp} \\
   $T_0$ & cost from the start in A* & Section~\ref{sec:hybrid} \\
@@ -172,8 +203,10 @@ in the later chapters too. The last column gives the place of the definition.
     change of $\kappa$ per metre driven & Proposition~\ref{prop:sharpness} \\
   $\ell_c$ & length of a ramp from $0$ to $\kmax$ &
     Example~\ref{ex:fullramp} \\
-  $\theta_c$ & angle that this ramp turns & Proposition~\ref{prop:ccuturn}
-    \\
+    $\theta_c$, $(x_c, y_c)$ & angle that this ramp turns, its end &
+    Example~\ref{ex:ramphand} \\
+  $M = (M_x, M_y)$ & centre of the arc after this ramp &
+    Proposition~\ref{prop:ccuturn} \\
   \addlinespace
   \symbolgroup{Following the path: Chapter~\ref{ch:following}}
   $\Delta t$ & time step of the simulated loop & Section~\ref{sec:loop} \\
@@ -190,7 +223,12 @@ in the later chapters too. The last column gives the place of the definition.
     distance & Proposition~\ref{prop:purepursuit} \\
   $\sigma_p$, $\sigma_\theta$, $\sigma_e$ & standard deviations of the
     position, heading and lateral errors &
-    Sections~\ref{sec:loop}, \ref{sec:errors} \\
+        Sections~\ref{sec:loop}, \ref{sec:errors} \\
+  $\xi_1$, $\xi_2$ & lateral errors of two neighbouring passes &
+    Section~\ref{sec:errors} \\
+  $\mathcal N(\bar\xi, \sigma^2)$, $\Phi_{\mathcal N}$ & normal law,
+    distribution function of the standard normal law &
+    Definition~\ref{def:mnormal} \\
   \addlinespace
   \symbolgroup{Search and learning: Chapter~\ref{ch:search}}
   $t(\theta)$, $\mathrm{err}(\theta)$ & planned time of a cell mowed in the
@@ -202,16 +240,74 @@ in the later chapters too. The last column gives the place of the definition.
     ridge penalty & Section~\ref{sec:learning} \\
 \end{longtable}
 
-Letters that serve inside a single proof, figure or example are defined
-there and are not listed: points such as $I$, $G$, $H$, $M$, $X$, $Y$,
-$Z$, sets such as $B$, $D$, $E$, $F$, $S$, and angles such as $\alpha$,
-$\gamma$, $\psi$. Counts and indices ($i$, $j$, $k$, $m$, $n$) are
-also defined where they are used. Two letters have a second meaning: in
-Chapter~\ref{ch:lawn} and in Appendix~\ref{ch:maths}, $P$ is a polygon, and
-$P_0, \dots, P_k$ are the border and the holes of a lawn; in
-Chapter~\ref{ch:following}, $\tau$
-is the distance along the path of its closest point to the mower, and
-$\bm t$ and $\bn$ the unit tangent and normal of the path there.
+Letters that serve inside a single proof, figure or example are defined there
+and are not listed: points such as $Q$, $X$, $Y$, $Z$, sets such as $B$, $D$,
+$S$, functions such as $f$, and angles such as $\alpha$, $\beta$, $\gamma$.
+Counts and indices ($i$, $j$, $k$, $n$) are also defined where they are used.
+
+Some letters of the table come back with another meaning, always said on the
+spot:
+\begin{itemize}
+  \item in Chapter~\ref{ch:lawn} and in Appendix~\ref{ch:maths}, $P$ is a
+    polygon, and $P_0, \dots, P_k$ are the border and the holes of a lawn;
+  \item in Chapter~\ref{ch:following}, $\tau$ is the distance along the path of
+    its closest point to the mower, and $\bm t$ and $\bn$ are the unit tangent
+    and normal of the path there;
+  \item a small positive number of a proof is called $\varepsilon$ or $\delta$;
+  \item in Section~\ref{sec:smoothplans}, A, B, C and D are the names of four
+    plans, always after the word ``plan'' or ``plans'';
+  \item Appendix~\ref{ch:maths} has its own letters, listed at its beginning.
+\end{itemize}
+
+\section{Words}
+\label{sec:words}
+
+A few common words have a precise meaning in this book.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}
+    >{\raggedright\arraybackslash}p{0.5\textwidth}
+    >{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+  \toprule
+  word & meaning & where \\
+  \midrule
+  \endfirsthead
+  \toprule
+  word & meaning & where \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  anchor, run & middle of a long straight segment, where smoothing keeps the
+    pose; the path between two anchors & Section~\ref{sec:smoothing} \\
+  bend, corner & vertex of a ring that the mower follows on an arc; vertex that
+    needs a manoeuvre & Section~\ref{sec:curved} \\
+  cell & small square of the raster (Chapters~\ref{ch:lawn}
+    and~\ref{ch:measuring}); part of the interior mowed by its own passes (from
+    Chapter~\ref{ch:split} on) & Definition~\ref{def:raster},
+    Section~\ref{sec:boustrophedon} \\
+  collision, feasible & part of the mower off the lawn at a sample; drivable
+    and without collision & Definition~\ref{def:collision} \\
+  cusp & point where the direction of travel changes &
+    Definition~\ref{def:feasible} \\
+  footprint & body and deck housing, seen from above & Section~\ref{sec:deck}
+    \\
+  headland, ring & band along the boundary, mowed first; closed path of the rear
+    axle that follows the border or a hole & Chapter~\ref{ch:headlands},
+    Section~\ref{sec:offset} \\
+  interior & what the headland leaves to the parallel passes &
+    Section~\ref{sec:swaths} \\
+  lateral order, order with jumps & each pass after its neighbour; the order of
+    least cost, which jumps over passes (\code{adjacent} and \code{skip} in the
+    code) & Section~\ref{sec:passorder} \\
+  pass, swath & one straight drive with the blades on; the segment that the
+    centre of the deck follows & Definition~\ref{def:swath} \\
+  transfer & drive with the blades off to the next cell &
+    Section~\ref{sec:transfer} \\
+  way & how a cell is mowed: direction of its order and of its first pass &
+    Definition~\ref{def:way} \\
+  word & sequence of the letters of a path, such as
+    $\pw{L}^+\pw{S}^+\pw{L}^+$ & Section~\ref{sec:letters} \\
+\end{longtable}
 
 \section{Running the code}
 \label{sec:runcode}
@@ -287,9 +383,11 @@ per second).
   \code{max\_steer\_rate\_deg} & $\dot\delta_{\max}$ & $\delta_{\max}$ divided
     by the seconds that the steering takes from straight to full lock, while
     driving & \cnum{msteerrate} \\
-  \code{wheel\_diameter}, \code{wheel\_width} & & the wheels, for the drawings
-    only & \\
+  
 \end{longtable}
+
+The file also has \code{wheel\_diameter} and \code{wheel\_width}, which serve in
+the drawings only.
 
 \emph{The largest steering angle} is hard to measure on the wheels, because the
 two front wheels do not turn by the same angle (Section~\ref{sec:ackermann}).

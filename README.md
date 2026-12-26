@@ -25,8 +25,9 @@ grass cut (green once, orange twice or more, red missed).*
 | garden with a tree and a flower bed | 86.7% | 15.2 min | 0 |
 
 What is left uncut is mostly a strip along the boundary, out of reach of the blades
-(the job of a string trimmer), and the corners. The strip is 23 cm wide along a
-straight border, because the planner keeps the mower 15 cm away from the boundary.
+(the job of a string trimmer), and the corners. The strip is 23 cm wide along the
+borders of the first two lawns, because the planner keeps the mower at least 15 cm
+away from the boundary; it is wider on the garden, whose sharp tip needs more room.
 This margin covers the errors of the position; the course says how to choose it
 (Section 11.6). The default mower is a
 typical tractor-style ride-on: 1.20 m wheelbase, 40° maximum steering angle, two

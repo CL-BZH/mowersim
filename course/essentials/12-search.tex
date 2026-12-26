@@ -54,18 +54,21 @@ between the errors can make the planner choose badly.
         keep the fastest (the transfers to and from the cell are not
         counted).
   \item Choose the order of the cells and their ways afterwards. All the choices
-        together are too many: on the garden, the directions of the four cells,
-        their order and their ways make \cnum{srchplans} million plans, against
+        together are too many: on the garden, the directions of the five cells,
+        their order and their ways make \cnum{srchplans} billion plans, against
         \cnum{srchdirssum} plans of a cell.
 \end{steps}
 On the L-shape search changes nothing: its cells are rectangles, for which the
 estimate is nearly exact. On the garden, with the lateral order of the passes,
-search changes the direction of one cell, which gains
+it changes nothing either, although the estimate is up to
+\cnum{srchgardenerrmax}\% too low. When the same garden is planned for a margin
+of \SI{5}{\centi\metre} instead of \SI{\cnum{mgcm}}{\centi\metre}, search
+changes the direction of one of the four cells, which gains
 \SI{\cnum{srchcellgain}}{\second} for the cell alone, and
-\SI{\cnum{srchgardengain}}{\second} for the plan: with other places to enter and
-to leave the cell, the transfers happen to be shorter
-(\SI{\cnum{srchgardensearchtrans}}{\second} instead of
-\SI{\cnum{srchgardenestimatetrans}}{\second}).
+\SI{\cnum{srchgain}}{\second} for the plan: with other places to enter and to
+leave the cell, the transfers happen to be shorter
+(\SI{\cnum{srchgardenfivesearchtrans}}{\second} instead of
+\SI{\cnum{srchgardenfiveestimatetrans}}{\second}).
 \end{essmethod}
 
 \begin{essmethod}[2]{Learning a better estimate}{sec:learning}

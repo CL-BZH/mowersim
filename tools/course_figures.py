@@ -2446,7 +2446,7 @@ def fig_one_cell():
     checker = Checker(lawn, M, MARGIN)
     assert not checker.free(a, free.segments)
     smp, pts = Trajectory(a, free.segments).sample(0.01), footprint_samples(M, 0.05)
-    # signed distance to the oblique edge of the band, positive outside
+    # signed distances to the oblique edge and to the top of the band, positive outside
     n = -np.array([1.0, 1.0]) / math.sqrt(2)
     edge = max(float(np.dot(n, q)) for q in band.exterior.coords)
     out = [max(float((x * n[0] + y * n[1]) + (np.c_[
@@ -2457,8 +2457,9 @@ def fig_one_cell():
     up = [float((y + math.sin(h) * pts[:, 0] + math.cos(h) * pts[:, 1]).max()) - top
           for y, h in zip(smp.y, smp.theta)]
     print("one cell: refused word beyond the oblique edge / the top by", max(out), max(up))
-    assert max(out) < 0 < max(up)              # over the upper border, not the oblique one
-    put("ocover", 100 * max(up), "{:.0f}")
+    # inside the band, but nearer to the upper border than the margin
+    assert max(out) < -MARGIN < max(up) < 0
+    put("ocnear", -100 * max(up), "{:.0f}")
     i = int(np.argmax(up))
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1.45, 1]})
     for ax in axes:
@@ -2483,6 +2484,7 @@ def fig_one_cell():
                      color="#c62828" if k == 3 else "k",
                      bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
     ax = axes[1]
+    ax.plot(*band.buffer(-MARGIN, join_style="mitre").exterior.xy, "k--", lw=0.7)
     ax.plot(smp.x, smp.y, color="#ef6c00", lw=1.6, zorder=4)
     draw_mower(ax, M, Pose(smp.x[i], smp.y[i], smp.theta[i]), alpha=0.35, ref_point=True,
                zorder=3)
@@ -2713,8 +2715,8 @@ def fig_learning():
 
 
 def _garden_transfers(lawn, plans):
-    """The two plans of the garden, with the estimate and with search: the passes and the
-    transfers between the cells, with their times."""
+    """The two plans of the garden for a margin of 5 cm, with the estimate and with search:
+    the passes and the transfers between the cells, with their times."""
     # where the labels go: the cells, then the transfers in the order of the drive
     numbers = ((15, 5.6), (29.3, 9.5), (4.5, 10.7), (25.2, 15.6))
     times = dict(estimate=((16.4, 12.2), (26.4, 4.2), (17.6, 13.8), (8.0, 7.4)),
@@ -2752,69 +2754,141 @@ def _garden_transfers(lawn, plans):
 
 
 def fig_search_plans():
-    from mowersim.planning.common import Checker
     from mowersim.planning.cells import is_monotone
+    from mowersim.planning.common import Checker
     from mowersim.planning.learn import cell_time, estimate
     from mowersim.planning.planner import plan
     from mowersim.planning.swaths import candidate_directions
-    for name in ("l_shape", "garden"):
+    # the two lawns, then the garden planned for a margin of 5 cm
+    cells, times, plans = {}, {}, {}
+    for key, name, margin in (("l_shape", "l_shape", MARGIN), ("garden", "garden", MARGIN),
+                              ("gardenfive", "garden", 0.05)):
         lawn = example_lawns()[name]
-        checker, cells, times, plans = Checker(lawn, M, margin=MARGIN), {}, {}, {}
+        checker = Checker(lawn, M, margin=margin)
         for how in ("estimate", "search"):
-            traj, info = plan(lawn, M, pattern="adjacent", directions=how)
-            cells[how], plans[how] = info["cells"], info
+            traj, info = plan(lawn, M, pattern="adjacent", directions=how, margin=margin)
+            cells[key, how], plans[key, how] = info["cells"], info
             r = evaluate(lawn, M, traj)
             dirs = [round(math.degrees(c.theta)) for c in info["cells"]]
-            k = f"srch{name}{how}"
+            k = f"srch{key}{how}"
             put(k + "dirs", ", ".join(f"{x}°" for x in dirs))
             put(k + "time", r.time / 60)
-            put(k + "cut", 100 * r.coverage, "{:.1f}")
-            times[how] = r.time, sum(t for _, t in info["transfers"])
-            put(k + "trans", times[how][1], "{:.1f}")
+            times[key, how] = r.time, sum(t for _, t in info["transfers"])
+            put(k + "trans", times[key, how][1], "{:.1f}")
             if how == "estimate":               # how far the estimate is from the plan
                 errs = [100 * (1 - estimate(c.polygon, c.theta, M)
                                / cell_time(c.polygon, c.theta, M, checker=checker))
                         for c in info["cells"]]
-                put(f"srch{name}errmin", min(errs), "{:.1f}")
-                put(f"srch{name}errmax", max(errs), "{:.1f}")
-            print(f"{name} {how}: directions {dirs}, cut {100 * r.coverage:.2f}%, "
+                put(f"srch{key}errmin", min(errs), "{:.1f}")
+                put(f"srch{key}errmax", max(errs), "{:.1f}")
+                print("errors of the estimate (%)", np.round(errs, 1))
+            print(f"{key} {how}: directions {dirs}, cut {100 * r.coverage:.2f}%, "
                   f"{r.time / 60:.2f} min, collisions {r.collisions}", flush=True)
-    # what the text says: the same directions on the L-shape, one cell of the four of the
-    # garden turned, and all the transfers of the plan by search direct
+    # what the text says: with the default margin, the same directions; with 5 cm, one cell
+    # of the four of the garden turned, and all the transfers of the plan by search direct
     num = NUMS[_GROUP[0]]
-    assert num["srchl_shapeestimatedirs"] == num["srchl_shapesearchdirs"]
-    turned = [(a, b) for a, b in zip(cells["estimate"], cells["search"])
-              if abs(a.theta - b.theta) > 1e-6]
-    assert len(cells["search"]) == 4 and len(turned) == 1
+    for key in ("l_shape", "garden"):
+        assert num[f"srch{key}estimatedirs"] == num[f"srch{key}searchdirs"]
+    old_cells, new_cells = cells["gardenfive", "estimate"], cells["gardenfive", "search"]
+    turned = [(a, b) for a, b in zip(old_cells, new_cells) if abs(a.theta - b.theta) > 1e-6]
+    assert len(old_cells) == len(new_cells) == 4 and len(turned) == 1
     assert all(abs(t - g) < 1e-6 for g, t in info["transfers"])
     # both plans have the same headland: the gain is in the transfers and in the cells
-    gain, trans = (x - y for x, y in zip(times["estimate"], times["search"]))
-    put("srchgardengain", gain, "{:.0f}")
-    put("srchgardenmore", trans - gain, "{:.0f}")
+    gain, trans = (x - y for x, y in zip(times["gardenfive", "estimate"],
+                                         times["gardenfive", "search"]))
+    put("srchgain", gain, "{:.0f}")
+    put("srchmore", trans - gain, "{:.0f}")
     (a, b), = turned
     old, new = (cell_time(c.polygon, c.theta, M, checker=checker) for c in (a, b))
     put("srchcellgain", old - new, "{:.1f}")
     put("srchcellold", old, "{:.1f}")
     put("srchcellnew", new, "{:.1f}")
-    put("srchcellnum", cells["search"].index(b) + 1, "{:d}")
+    put("srchcellnum", new_cells.index(b) + 1, "{:d}")
     put("srchcellestold", estimate(a.polygon, a.theta, M), "{:.1f}")
     put("srchcellestnew", estimate(b.polygon, b.theta, M), "{:.1f}")
-    # how many plans there are: directions of the four cells, orders and ways
+    # how many plans there are with the default margin: directions of the five cells (those
+    # of fig_garden_cells, right), orders and ways
     n = [sum(is_monotone(c.polygon, th) for th in candidate_directions(c.polygon))
-         for c in cells["search"]]
+         for c in cells["garden", "search"]]
+    print("directions of the cells of the garden", n)
+    assert len(n) == 5
     for i, v in enumerate(n):
         put(f"srchdirs{i + 1}", v, "{:d}")
     put("srchdirssum", sum(n), "{:d}")
-    thousands = "{:,}".format
-    put("srchdirsprod", thousands(math.prod(n)).replace(",", r"\,"))
-    put("srchorders", thousands(math.factorial(4) * 4 ** 4).replace(",", r"\,"))
-    every = math.prod(n) * math.factorial(4) * 4 ** 4
-    put("srchplans", every / 1e6, "{:.0f}")
-    put("srchyears", every * 10 / (365.25 * 86400), "{:.0f}")
+
+    def thousands(v):
+        return f"{v:,}".replace(",", r"\,")
+    put("srchdirsprod", thousands(math.prod(n)))
+    orders = math.factorial(5) * 4 ** 5
+    put("srchorders", thousands(orders))
+    every = math.prod(n) * orders
+    put("srchplans", every / 1e9, "{:.0f}")
+    put("srchyears", thousands(round(int(every * 10 / (365.25 * 86400)), -2)))
     put("srchways", 4 * sum(n), "{:d}")
+    # transfer times: from the headland to every way, and between ways of two cells
     put("srchwaytransfers", thousands(round((16 * (sum(n) ** 2 - sum(v * v for v in n))
-                                             + 4 * sum(n)) / 1000) * 1000).replace(",", r"\,"))
-    _garden_transfers(lawn, plans)
+                                             + 4 * sum(n)) / 1000) * 1000))
+    _garden_transfers(lawn, {how: plans["gardenfive", how] for how in ("estimate", "search")})
+
+
+def numbers_tip_cell():
+    """The garden with the default margin: the cell that the estimate gets most wrong, its
+    slow turn, and its two fastest directions once planned."""
+    from mowersim.planning.cells import best_decomposition, is_monotone
+    from mowersim.planning.common import Checker, connect
+    from mowersim.planning.headland import plan_headland
+    from mowersim.planning.learn import cell_time, estimate
+    from mowersim.planning.swaths import candidate_directions
+    lawn = example_lawns()["garden"]
+    checker = Checker(lawn, M, MARGIN)
+    cells = best_decomposition(plan_headland(lawn, M, passes=2, checker=checker).interior, M)
+
+    def planned(c, th):
+        return cell_time(c.polygon, th, M, checker=checker)
+    c = max(cells, key=lambda c: 1 - estimate(c.polygon, c.theta, M) / planned(c, c.theta))
+    log: list = []
+    with _spy_turns(log):
+        t = planned(c, c.theta)
+    slow = [x for x in log if x[0] - turn_time_next() > 3]
+    assert len(slow) == 1 and c.polygon.centroid.x < 8
+    # the fastest word for this turn is refused: it does not fit
+    print("tip cell: slow turn", slow[0][0], "free", connect(*slow[0][2:4], M, None).time)
+    assert connect(*slow[0][2:4], M, None).time < slow[0][0] - 3
+    times = sorted((v, th) for th in candidate_directions(c.polygon)
+                   if is_monotone(c.polygon, th) and (v := planned(c, th)) is not None)
+    # the direction of the estimate is the fastest, by more than the error of the estimate
+    assert times[0] == (t, c.theta) and times[1][0] - t > t - estimate(c.polygon, c.theta, M)
+    put("srchtipnum", cells.index(c) + 1, "{:d}")
+    put("srchtipslow", slow[0][0], "{:.1f}")
+    put("srchtipplan", t, "{:.1f}")
+    put("srchtipnext", times[1][0], "{:.1f}")
+
+
+def numbers_shorter_passes():
+    """The rectangle, in the order with jumps: the turn over the short jump becomes a loop
+    when the two passes that it joins are shortened by ``loopshort`` centimetres (chapter
+    7). The time gained by the plan; the text says that it does not cut less grass."""
+    from dataclasses import replace
+
+    from mowersim.paths import by_time
+    lawn, traj, info, res = _plan("rectangle", "skip")
+    g, segs = written("ch7", "loopshort") / 100, list(traj.segments)
+    n = len(info["passes_plan"].order)
+    at = [i for i, x in enumerate(segs) if x.mow and x.curvature == 0 and x.length > 10][-n:]
+    (i, j), = [(a, b) for a, b in zip(at, at[1:]) if any(x.reverse for x in segs[a:b])]
+    p, q = (Trajectory(traj.start, segs[:k]).end for k in (i + 1, j))
+    p, q = (Pose(o.x + d * math.cos(o.theta), o.y + d * math.sin(o.theta), o.theta)
+            for o, d in ((p, -g), (q, g)))
+    t, word = by_time(p, q, M, before=False, after=False)[0]
+    assert word.letters in ("LRL", "RLR")
+    loop = [replace(x, mow=True) for x in word.segments(M.min_radius)]
+    first, last = (replace(segs[k], length=segs[k].length - g) for k in (i, j))
+    r = evaluate(lawn, M, Trajectory(
+        traj.start, segs[:i] + [first] + loop + [last] + segs[j + 1:]))
+    print(f"shorter passes: loop {t:.2f} s, plan {res.time:.2f} -> {r.time:.2f} s, "
+          f"cut {100 * res.coverage:.2f} -> {100 * r.coverage:.2f}%")
+    assert r.coverage >= res.coverage and r.collisions == 0
+    put("loopgain", res.time - r.time, "{:.1f}")
 
 
 # ------------------------------------------------------------ chapter 3 (bis)
@@ -3594,7 +3668,7 @@ FIGURES = {
     "ch11": [numbers_following, fig_controllers, fig_following, numbers_margin_runs,
              numbers_margins],
     "ch12": [fig_one_cell, fig_random_cells, numbers_turns, numbers_one_model, fig_learning,
-             fig_search_plans],
+             fig_search_plans, numbers_tip_cell, numbers_shorter_passes],
 }
 
 

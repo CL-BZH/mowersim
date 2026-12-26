@@ -58,8 +58,9 @@ time once the passes and the turns are planned. What does the estimate miss?
   \SI{0.1}{\second}. The fourth one also joins such ends. The same word would
   take \SI{\cnum{ocfree}}{\second}, but its first arc is longer than that of the
   standard turn (\SI{\cnum{ocfirst}}{\metre} against
-  \SI{\cnum{ocfirstplain}}{\metre}), and the front of the mower would go
-  \SI{\cnum{ocover}}{\centi\metre} over the upper border
+  \SI{\cnum{ocfirstplain}}{\metre}), and the front of the mower would come
+  within \SI{\cnum{ocnear}}{\centi\metre} of the upper border, inside the margin of
+  \SI{\cnum{mgcm}}{\centi\metre} that the planner keeps
   (Figure~\ref{fig:onecell}, right). The planner has to take another word, which
   begins and ends in reverse, and to start the last pass
   \SI{\cnum{ocshort}}{\centi\metre} late (Section~\ref{sec:noturn}). The whole
@@ -80,8 +81,9 @@ time once the passes and the turns are planned. What does the estimate miss?
     Left: the path of the rear axle (blue forward, red reverse), from the bottom
     pass to the top one, with the time of each turn. Right: the last turn, as
     the fastest word would drive it (orange), between the last two swaths
-    (blue). The mower is drawn where its front corner is highest, above the
-    border of the band (black).}
+    (blue). The mower is drawn where its front corner is highest, between the
+    border of the band (black) and the dashed line, at the margin
+    $m = \SI{\cnum{mgcm}}{\centi\metre}$ from this border.}
   \label{fig:onecell}
 \end{figure}
 
@@ -246,23 +248,25 @@ mistake costs little.
 
 The direct answer to an imperfect estimate is not to estimate: plan the options,
 and keep the fastest. How many options are there? On the garden, with the cut
-into four cells of Figure~\ref{fig:gardencells}, the cells have
-\cnum{srchdirs1}, \cnum{srchdirs2}, \cnum{srchdirs3} and \cnum{srchdirs4}
-candidate directions in which they are monotone.
+into five cells of Figure~\ref{fig:gardencells}, right, the cells have
+\cnum{srchdirs1}, \cnum{srchdirs2}, \cnum{srchdirs3}, \cnum{srchdirs4} and
+\cnum{srchdirs5} candidate directions in which they are monotone.
 \begin{description}
   \item[Everything together.]
     \leavevmode\\
     One direction per cell makes $\cnum{srchdirs1} \times \cnum{srchdirs2}
-    \times \cnum{srchdirs3} \times \cnum{srchdirs4} = \cnum{srchdirsprod}$
-    choices. For each of them, there are $4!$ orders of the cells and $4^4$
-    choices of the ways of mowing them (Definition~\ref{def:way}), $24 \times
-    256 = \cnum{srchorders}$ in all. This makes about \cnum{srchplans} million
-    plans. At ten seconds for a plan, they would take \cnum{srchyears} years.
+    \times \cnum{srchdirs3} \times \cnum{srchdirs4} \times \cnum{srchdirs5} =
+    \cnum{srchdirsprod}$
+    choices. For each of them, there are $5!$ orders of the cells and $4^5$
+    choices of the ways of mowing them (Definition~\ref{def:way}), $120 \times
+    1024 = \cnum{srchorders}$ in all. This makes about \cnum{srchplans} billion
+    plans. At ten seconds for a plan, they would take about \cnum{srchyears}
+    years.
   \item[Cell by cell.]
     \leavevmode\\
     Each cell alone in each of its directions: $\cnum{srchdirs1} +
-    \cnum{srchdirs2} + \cnum{srchdirs3} + \cnum{srchdirs4} = \cnum{srchdirssum}$
-    plans of a cell, a fraction of a second each.
+    \cnum{srchdirs2} + \cnum{srchdirs3} + \cnum{srchdirs4} + \cnum{srchdirs5} =
+    \cnum{srchdirssum}$ plans of a cell, a fraction of a second each.
 \end{description}
 The numbers of options are multiplied in the first case and added in the second.
 So the code searches cell by cell: for each cell, it plans every candidate
@@ -279,9 +283,25 @@ cells are rectangles, and the estimate is nearly exact (at most
 
 \paragraph{The garden.} The cells have curved and oblique sides, and in the
 directions that it picks the estimate is \cnum{srchgardenerrmin} to
-\SI{\cnum{srchgardenerrmax}}{\percent} too low. Search picks
-\cnum{srchgardensearchdirs} for the four cells, against
-\cnum{srchgardenestimatedirs}: only the cell \cnum{srchcellnum} changes. Its
+\SI{\cnum{srchgardenerrmax}}{\percent} too low. The largest error is on the cell
+\cnum{srchtipnum}, at the left tip: one of its turns does not fit, as in
+Example~\ref{ex:onecell}, and a slower word takes its place
+(\SI{\cnum{srchtipslow}}{\second}). Yet search
+picks the same directions as the estimate, \cnum{srchgardenestimatedirs} for the
+five cells, and the plan does not change
+(\SI{\cnum{srchgardensearchtime}}{\minute} with the lateral order). In the cell
+\cnum{srchtipnum}, the direction picked takes \SI{\cnum{srchtipplan}}{\second}
+once planned, and the second best \SI{\cnum{srchtipnext}}{\second}: the
+difference between the two is larger than the error of the estimate.
+
+\paragraph{The garden with a smaller margin.} Search changes the plan when the
+same garden is planned for a margin of \SI{5}{\centi\metre}
+(\code{margin=0.05} in the code). The headland is then closer to the boundary,
+and the interior is cut into four cells instead of five
+(Figure~\ref{fig:searchplans}). In the directions that it picks, the estimate is
+\cnum{srchgardenfiveerrmin} to \SI{\cnum{srchgardenfiveerrmax}}{\percent} too
+low. Search picks \cnum{srchgardenfivesearchdirs} for the four cells, against
+\cnum{srchgardenfiveestimatedirs}: only the cell \cnum{srchcellnum} changes. Its
 two directions have nearly the same estimate,
 \SI{\cnum{srchcellestold}}{\second}
 for the old one and \SI{\cnum{srchcellestnew}}{\second} for the new one; planned
@@ -290,8 +310,8 @@ alone, the cell takes \SI{\cnum{srchcellold}}{\second} and
 \SI{\cnum{srchcellgain}}{\second} is all that the search was looking for.
 
 The whole plan gains much more: it takes
-\SI{\cnum{srchgardensearchtime}}{\minute} instead of
-\SI{\cnum{srchgardenestimatetime}}{\minute}, \SI{\cnum{srchgardengain}}{\second}
+\SI{\cnum{srchgardenfivesearchtime}}{\minute} instead of
+\SI{\cnum{srchgardenfiveestimatetime}}{\minute}, \SI{\cnum{srchgain}}{\second}
 less. The reason is in the transfers. With its passes turned, the cell
 \cnum{srchcellnum} is entered and left at other places, and another order of
 the cells becomes the best one (Figure~\ref{fig:searchplans}). The four
@@ -299,36 +319,36 @@ transfers, in the order in which they are driven, take
 \begin{align*}
   \text{directions by the estimate:} \quad & \cnum{stestimate1} +
     \cnum{stestimate2} + \cnum{stestimate3} + \cnum{stestimate4} =
-    \SI{\cnum{srchgardenestimatetrans}}{\second} , \\
+    \SI{\cnum{srchgardenfiveestimatetrans}}{\second} , \\
   \text{directions by search:} \quad & \cnum{stsearch1} + \cnum{stsearch2} +
     \cnum{stsearch3} + \cnum{stsearch4} =
-    \SI{\cnum{srchgardensearchtrans}}{\second} .
+    \SI{\cnum{srchgardenfivesearchtrans}}{\second} .
 \end{align*}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/search_plans}
-  \caption{The transfers to the cells of the garden (lateral order of the
-    passes), when the directions come from the estimate (left) and from the
-    search (right). In each cell, its number and the direction of its passes;
-    above, the order in which the cells are mowed. Arrows: the transfers with
-    their times, black when a single word is enough, red for the one that needs
-    Hybrid A*.}
+  \caption{The transfers to the cells of the garden, planned for a margin of
+    \SI{5}{\centi\metre} (lateral order of the passes), when the directions
+    come from the estimate (left) and from the search (right). In each cell,
+    its number and the direction of its passes; above, the order in which the
+    cells are mowed. Arrows: the transfers with their times, black when a
+    single word is enough, red for the one that needs Hybrid A*.}
   \label{fig:searchplans}
 \end{figure}
 
-About half of the first sum is the last transfer, the one that
-Section~\ref{sec:planner} met: the planner had estimated it at
-\SI{\cnum{stguess}}{\second}, but no
-single word joins its two poses without a collision, and the path found by
-Hybrid A* takes \SI{\cnum{stestimate4}}{\second}. The new plan has direct
-transfers only. (The cells, in the ways chosen for these transfers, take
-\SI{\cnum{srchgardenmore}}{\second} more in all: this is why the plan gains
-\SI{\cnum{srchgardengain}}{\second} and not
-\SI{\fpeval{round(\cnum{srchgardenestimatetrans} -
-\cnum{srchgardensearchtrans}, 0)}}{\second}.) So the gain is real, but it is
-luck: the search did not count the transfers, and on another lawn a change of
-direction could make them longer.
+About half of the first sum is the last transfer, one of those that the planner
+underestimates (Section~\ref{sec:planner}): it had estimated this transfer at
+\SI{\cnum{stguess}}{\second}, but no single word joins its two poses without a
+collision, and the path found by Hybrid A* takes
+\SI{\cnum{stestimate4}}{\second}. The new plan has direct transfers only. (The
+cells, in the ways chosen for these transfers, take
+\SI{\cnum{srchmore}}{\second} more in all: this is why the plan gains
+\SI{\cnum{srchgain}}{\second} and not
+\SI{\fpeval{round(\cnum{srchgardenfiveestimatetrans} -
+\cnum{srchgardenfivesearchtrans}, 0)}}{\second}.) So the gain is real, but it
+is luck: the search did not count the transfers, and on another lawn a change
+of direction could make them longer.
 
 \section{Learning a better estimate}
 \label{sec:learning}
@@ -550,13 +570,16 @@ word, and what could be tried.
   \item[Directions and order together.]
     \leavevmode\\
     The direction of a cell is chosen before the order of the cells, without the
-    transfers, although on the garden the transfers decided the gain
+    transfers, although on the garden with the margin of \SI{5}{\centi\metre}
+    the transfers decided the gain
     (Section~\ref{sec:search}). The direction could become a part of the way of
-    mowing a cell (Definition~\ref{def:way}): on the garden, $4 \times
-    \cnum{srchdirssum} = \cnum{srchways}$ ways for the four cells instead of
-    $16$. The recursion of Proposition~\ref{prop:heldkarp} works in the same
-    way, but needs about \cnum{srchwaytransfers} transfer times instead of
-    \num{208} (Example~\ref{ex:gardendp}).
+    mowing a cell (Definition~\ref{def:way}): on the garden with the default
+    margin, $4 \times
+    \cnum{srchdirssum} = \cnum{srchways}$ ways for the five cells instead of
+    $4 \times 5 = 20$. The recursion of Proposition~\ref{prop:heldkarp} works in
+    the same way, but needs about \cnum{srchwaytransfers} transfer times instead
+    of $4 \times 5 + 16 \times 5 \times 4 = 340$ (the formula of
+    Example~\ref{ex:gardendp} for five cells).
   \item[Better times for the transfers.]
     \leavevmode\\
     When no single word is free, the time of a transfer is estimated, and in the
@@ -572,16 +595,23 @@ word, and what could be tried.
     \SI{\cnum{looptime}}{\second} where the fastest word takes
     \SI{\cnum{bulbfasttime}}{\second} (Example~\ref{ex:loopwithlines}). The
     planner also keeps the fastest word that fits, and shortens the passes only
-    when none does. On the rectangle, passes shorter by
-    \SI{\cnum{loopshort}}{\centi\metre} would make room for a faster turn
-    (Section~\ref{sec:plan}).
+    when none does. On the rectangle, in the order with jumps, two passes
+    shorter by \SI{\cnum{loopshort}}{\centi\metre} would make room for a faster
+    turn (Section~\ref{sec:plan}). The plan would take
+    \SI{\cnum{loopgain}}{\second} less, and would not cut less grass. In
+    general the time gained has to be weighed against the grass left at the
+    ends of the passes.
   \item[A slack that varies.]
     \leavevmode\\
     The first headland pass keeps the same slack $\varepsilon$ all along
     (Section~\ref{sec:border}), but the shifted turns need it only near the
     corners (Section~\ref{sec:corners}). On the rectangle, a slack of
     \SI{5}{\centi\metre} leaves about
-    \SI{\cnum{slrectanglestrip5}}{\metre\squared} uncut
+    \SI{\cnum{slrectanglestrip5}}{\metre\squared} uncut, besides the strip
+    that would be left without slack. On the garden the sharp tip on the left makes the
+    planner keep a slack of \SI{\fpeval{round(100 * \cnum{hlgardenslack},
+    0)}}{\centi\metre} all along the boundary, which leaves about
+    \SI{\cnum{slgardenstrip20}}{\metre\squared}
     (Example~\ref{ex:slackrun}). A slack that grows only near the corners could
     leave less.
   \item[The corners.]
@@ -635,9 +665,10 @@ word, and what could be tried.
   \code{cell\_time}, \code{dataset}, \code{fit} (the linear model),
   \code{choose\_direction} (by estimate, model or search) and
   \code{regret\_study}; \code{plan(..., directions="search")} in
-  \code{mowersim/planning/planner.py}. From the command line:
+  \code{mowersim/planning/planner.py}. From the command line, the plan of
+  Figure~\ref{fig:searchplans}, right:
   \begin{verbatim}
 python -m mowersim plan lawns/garden.json --directions search \
-    --pattern adjacent
+    --pattern adjacent --margin 0.05
   \end{verbatim}
 \end{incode}

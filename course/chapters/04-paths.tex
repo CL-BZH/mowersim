@@ -18,6 +18,7 @@ wait, and so can the end of Section~\ref{sec:reedsshepp}, from ``One formula per
 word is a choice'' on, which is about the code.
 
 \section{The problem, and how to simplify it}
+\label{sec:letters}
 
 Three things are given: the pose where the mower is, the pose where it must
 arrive, and its minimum turning radius. A path between the two poses is looked
@@ -289,9 +290,9 @@ turning radii:
 
   \emph{One to one.} $\Phi$ can be undone:
   $X = P_0 + R\,\mathrm{Rot}_{-\theta_0}^{\mathsf T}\,\Phi(X)$, since
-  $\mathrm{Rot}_{-\theta_0}^{\mathsf T}\mathrm{Rot}_{-\theta_0} = I$
-  ($\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ is the rotation by $+\theta_0$). The
-  same computation
+  $\mathrm{Rot}_{-\theta_0}^{\mathsf T}\mathrm{Rot}_{-\theta_0} = \mathrm{Id}$,
+  the identity matrix ($\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ is the rotation by
+  $+\theta_0$). The same computation
   with $\mathrm{Rot}_{-\theta_0}^{\mathsf T}$ and $R$ in place of
   $\mathrm{Rot}_{-\theta_0}$ and $1/R$ takes the paths
   back, hence the one-to-one correspondence.
@@ -663,6 +664,8 @@ differences of headings.
 \end{proof}
 
 \begin{example}{$\pw{LSL}$ to $(4, 1.5, 60°)$}{lslnum}
+  Write $\atantwo(y, x)$ for the angle, in $(-\pi, \pi]$, from the $\ax{x}$
+  axis to the vector $(x, y) \ne (0, 0)$ (the second coordinate comes first).
   With $\varphi = 60°$: $C_1 = (4 - \sin 60°,\; 1.5 + \cos 60°) = (4 -
   0.86603,\; 1.5 + 0.5) = (3.13397, 2.0)$, so $C_1 - C_0 = (3.13397, 1.0)$ and
   \begin{align*}
@@ -950,13 +953,14 @@ word of the list, not longer either. Reeds and Shepp found the list itself with
 a computer: for random goals, they tried whether two words of a list, driven
 one after the other, make a path shorter than all the words of the list; if so,
 the list is not complete. Section~15.3 of LaValle's \emph{Planning
-Algorithms}~\cite{lavalle2006planning} lists the 48 words, with the range of each of their arcs. The theorem says ``at least
-one'', where Theorem~\ref{thm:dubins} says ``every'': with reverse, there can
-be infinitely many shortest paths, most of them with more than two cusps
+Algorithms}~\cite{lavalle2006planning} lists the 48 words, with the range of
+each of their arcs. The theorem says ``at least one'', where
+Theorem~\ref{thm:dubins} says ``every'': with reverse, there can be infinitely
+many shortest paths, most of them with more than two cusps
 (Proposition~\ref{prop:threepointturn}). Two of the 48 words,
-$\pw{L}^-\pw{R}^+\pw{L}^-$ and $\pw{R}^-\pw{L}^+\pw{R}^-$, can even be left
-out: LaValle reports (Figure~15.10 of his book) that Sussmann and Tang proved
-the other 46 to be enough. The code keeps all 48.
+$\pw{L}^-\pw{R}^+\pw{L}^-$ and $\pw{R}^-\pw{L}^+\pw{R}^-$, can even be left out:
+LaValle reports (Figure~15.10 of his book) that Sussmann and Tang proved the
+other 46 to be enough. The code keeps all 48.
 
 \paragraph{How to read a family.} Two arcs that follow each other in a word are
 always on opposite sides, one L and one R. A family without a straight line thus
@@ -1677,10 +1681,10 @@ arcs, as Reeds and Shepp~\cite{reeds1990optimal} noticed:
   > \pi$ (Theorem~\ref{thm:dubins}), and $D = |C_1 - C_0|$. The circles of
   two successive arcs touch at the point where the path goes from one to the
   other, so $|M - C_0| = |M - C_1| = 2$ and the middle arc runs from the
-  middle of $MC_0$ to the middle of $MC_1$. Let $\gamma \in [0, \pi]$ be the
-  angle of the isosceles triangle $C_0 M C_1$ at $M$: $\sin(\gamma/2) = D/4$.
-  The middle arc is $\gamma$ or $2\pi - \gamma$, and $m > \pi$, so $m = 2\pi -
-  \gamma$. The heading ends at $\pi$ modulo $2\pi$: modulo $2\pi$,
+  middle of $MC_0$ to the middle of $MC_1$. Let $\beta \in [0, \pi]$ be the
+  angle of the isosceles triangle $C_0 M C_1$ at $M$: $\sin(\beta/2) = D/4$.
+  The middle arc is $\beta$ or $2\pi - \beta$, and $m > \pi$, so $m = 2\pi -
+  \beta$. The heading ends at $\pi$ modulo $2\pi$: modulo $2\pi$,
   \[
     -\ell_1 + m - \ell_3 = \pi \quad (\pw{RLR}), \qquad
     \ell_1 - m + \ell_3 = \pi \quad (\pw{LRL}) .
@@ -1690,7 +1694,7 @@ arcs, as Reeds and Shepp~\cite{reeds1990optimal} noticed:
   \ge 0$ and $0 < m - \pi < 2\pi$, it follows that $\ell_1 + \ell_3 \ge m -
   \pi$. So the length of the word is at least
   \[
-    m + (m - \pi) = 2(2\pi - \gamma) - \pi = 3\pi - 2\gamma
+    m + (m - \pi) = 2(2\pi - \beta) - \pi = 3\pi - 2\beta
     = 3\pi - 4\arcsin\frac{D}{4} .
   \]
   This bound decreases when $D$ increases. For $\pw{RLR}$, $C_0 = (0, -1)$ and

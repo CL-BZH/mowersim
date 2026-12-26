@@ -1026,12 +1026,12 @@ the right.
   translation: turn the mower by $\Delta\theta$ about $P$, then slide it so
   that $P$ reaches its new place. When $\Delta\theta$ is not a multiple of
   $2\pi$ it is even a single rotation, about a fixed point $Z$ of the plane:
-  writing $\mathrm{Rot}$ for the rotation by $\Delta\theta$ and
-  $P_{\mathrm{new}}$ for the new place of $P$, the move sends a point $X$ to
-  $P_{\mathrm{new}} + \mathrm{Rot}(X - P)$, and $Z$ is fixed when
-  $(\mathrm{Id} - \mathrm{Rot})\,Z = P_{\mathrm{new}} - \mathrm{Rot}\,P$;
-  the matrix $\mathrm{Id} - \mathrm{Rot}$ has determinant $2 -
-  2\cos\Delta\theta \neq 0$, so there is exactly one such point.
+  writing $\mathrm{Rot}$ for the matrix of the rotation by $\Delta\theta$,
+  $\mathrm{Id}$ for the identity matrix and $P_{\mathrm{new}}$ for the new place
+  of $P$, the move sends a point $X$ to $P_{\mathrm{new}} + \mathrm{Rot}(X -
+  P)$, and $Z$ is fixed when $(\mathrm{Id} - \mathrm{Rot})\,Z = P_{\mathrm{new}}
+  - \mathrm{Rot}\,P$; the matrix $\mathrm{Id} - \mathrm{Rot}$ has determinant $2
+  - 2\cos\Delta\theta \neq 0$, so there is exactly one such point.
   For example, for a half turn ($\Delta\theta = 180°$), $\mathrm{Rot} =
   -\mathrm{Id}$ and the equation is $2Z = P_{\mathrm{new}} + P$: $Z$ is the
   middle of the segment from $P$ to $P_{\mathrm{new}}$.
@@ -3472,7 +3472,7 @@ is, on $R$ (Figure~\ref{fig:fslide}).
           \draw[dashed] (\d,\y) -- ++(-70.05:0.40);
           \draw[red!70!black, thick] (\d,\y) -- ++(-65.29:0.40);
           \draw[violet, thick] (\d,\y) -- ++(-78.75:0.40);
-          % right triangle U, H, I
+          % right triangle U, U_0, I
           \draw[thick] (\d,\y) -- (\d,0) -- (\d+\s,0) -- cycle;
           \draw (\d,0.012) -- (\d+0.012,0.012) -- (\d+0.012,0);
         \end{scope}
@@ -3481,7 +3481,8 @@ is, on $R$ (Figure~\ref{fig:fslide}).
         \node[above, inner sep=1pt] at (\d+0.027,0.0) {$\ell_I$};
         \node at (\d+0.0475,0.065) {$r$};
         \fill (\d,\y) circle (0.003) node[above left] {$U_1$};
-        \fill (\d,0) circle (0.003) node[left] {$H$};
+        \fill (\d,0) circle (0.003);
+        \draw[thin] (\d,0) -- (0.517,0.06) node[left, inner sep=1pt] {$U_0$};
         \fill (\d+\s,0) circle (0.003);
         \draw (\d+\s,0) -- (0.695,-0.02) node[right] {$I$};
         \fill[red!70!black] (\cnum{gGx},\cnum{gGy}) circle (0.004);
@@ -3504,8 +3505,8 @@ is, on $R$ (Figure~\ref{fig:fslide}).
     ($R = \SI{\cnum{flRtwo}}{\metre}$, red) $C$ is below $R^*$; in a gentle turn
     ($R = \SI{3}{\metre}$, violet) it is above. Each coloured line goes
     from $C$ through $U_1$ to $G$. (b) The red box of (a),
-    enlarged, with $H = (d, 0)$. Seen from $U_1$,
-    $G$ lies
+    enlarged, with $U_0 = (d, 0)$, the middle of the two blade centres. Seen
+    from $U_1$, $G$ lies
     in the direction away from $C$. At full lock this direction is
     flatter than the dashed line from $U_1$ through $I$, and $G$ falls in
     front of $I$, outside the outer disc. In the gentle turn it is

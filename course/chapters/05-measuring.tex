@@ -159,7 +159,8 @@ count cells, as we did for the area of the lawn (Definition~\ref{def:raster}).
   once. The area cut twice is \SI{4}{\metre\squared}, the area missed $18 - 14 =
   \SI{4}{\metre\squared}$, and the coverage $14/18 = 78\,\%$. The exact area of
   the grass cut is \SI{10.2}{\metre\squared}: cells almost as large as the
-  blade disc are far too coarse (\emph{Accuracy}, below).
+  blade disc are far too coarse (see the paragraph \emph{Accuracy} in this
+  section).
 \end{example}
 
 \begin{figure}[H]
@@ -289,18 +290,18 @@ wide, a quarter of a cell, along the edge of the marked region.
   Figure~\ref{fig:missed}). The proposition does not rule this out: it
   bounds it. Such a centre is within $h/4$ of a blade disc at a sample, so
   the wrongly unmarked cells lie along the edge of the marked region, and
-  the blades never jump over a cell in the middle of their swath.
+  the blades never jump over a cell in the middle of the band that they cut.
 
   \medskip
   This is what the proposition is for: it chooses the simulator's sampling
   step. The band where grass can be missed, at most $h/4$ wide, is narrower
-  than a cell, and the raster counts whole cells along the same edges (see
-  \emph{Accuracy} below), so sampling more finely would cost time without
+  than a cell, and the raster counts whole cells along the same edges (see the
+  paragraph \emph{Accuracy}), so sampling more finely would cost time without
   making the measure noticeably more accurate. The step $\Delta s$ is the one
   that this bound guarantees: about \cnum{stper} samples per metre for the
   default mower (Example~\ref{ex:stepnum}). (The bound $\Rmin +
-  \rho_{\mathrm{tip}}$ on the distance of a blade point from $C$ is not
-  reached, so a sharper bound would allow a slightly longer step.)
+  \rho_{\mathrm{tip}}$ on the distance of a blade point from $C$ is not reached,
+  so a sharper bound would allow a slightly longer step.)
 \end{inwords}
 
 \begin{figure}[H]
@@ -355,7 +356,7 @@ wide, a quarter of a cell, along the edge of the marked region.
   $|\omega|\,|Q - C|$, and so does $P$: $|v| = |\omega|\,|P - C| =
   |\omega|\,R$. Hence $|\omega| = |v|/R$, and the speed of $Q$ is
   \[
-    |v_Q| = \frac{|Q - C|}{R}\,|v| .
+    |\bv_Q| = \frac{|Q - C|}{R}\,|v| .
   \]
 
   \emph{Step 2: bound on $|Q - C|$.} By the triangle inequality
@@ -365,20 +366,20 @@ wide, a quarter of a cell, along the edge of the marked region.
   $\rho_{\mathrm{tip}}$ (with equality only for the farthest point). So
   $|Q - C| \le R + \rho_{\mathrm{tip}}$, and
   \[
-    |v_Q| \le \frac{R + \rho_{\mathrm{tip}}}{R}\,|v|
+    |\bv_Q| \le \frac{R + \rho_{\mathrm{tip}}}{R}\,|v|
     = \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{R}\Bigr)|v|
     \le \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{\Rmin}\Bigr)|v| ,
   \]
   the last step because $R \ge \Rmin$ gives
   $\rho_{\mathrm{tip}}/R \le \rho_{\mathrm{tip}}/\Rmin$. On a straight
-  segment every point moves like $P$, $|v_Q| = |v|$, which satisfies the
+  segment every point moves like $P$, $|\bv_Q| = |v|$, which satisfies the
   same bound.
 
   \emph{Step 3: distance moved between two samples}
   (Figure~\ref{fig:samplestep}).
   Between two samples $P$ drives the distance $\int |v|\,dt \le
   \Delta s$. The distance $Q$ moves is
-  at most the length of its path, $\int |v_Q|\,dt$, so at most
+  at most the length of its path, $\int |\bv_Q|\,dt$, so at most
   \[
     \Bigl(1 + \frac{\rho_{\mathrm{tip}}}{\Rmin}\Bigr) \int |v|\,dt
     \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin}\,\Delta s
@@ -406,7 +407,7 @@ wide, a quarter of a cell, along the edge of the marked region.
   Step~2 holds at every moment, so, with integrals from $t$ to $t_*$ (taken as
   positive distances),
   \[
-    \int |v_Q|\,dt \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \int |v|\,dt
+    \int |\bv_Q|\,dt \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \int |v|\,dt
     \le \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac{\Delta s}2
     = \frac{\Rmin + \rho_{\mathrm{tip}}}{\Rmin} \cdot \frac h4\,
     \frac{\Rmin}{\Rmin + \rho_{\mathrm{tip}}} = \frac h4 .
@@ -936,42 +937,45 @@ the distance between the samples are counted too?
     \draw[->] (Qs) -- ($(Z)+(-0.06,0.06)$) node[pos=0.65, right=3pt]
       {$\le \frac h{\sqrt2}$};
     \fill[red!70!black] (Q) circle (0.06) node[left] {$Q(t)$};
-    \fill[red!70!black] (Qp) circle (0.06) node[left] {$Q'(t)$};
-    \fill[blue!70!black] (Qs) circle (0.06) node[right=4pt] {$Q'(t_*)$};
+    \fill[red!70!black] (Qp) circle (0.06) node[left] {$Q_{\mathrm t}(t)$};
+    \fill[blue!70!black] (Qs) circle (0.06) node[right=4pt] {$Q_{\mathrm
+    t}(t_*)$};
     \fill (Z) circle (0.06) node[below] {$Z$};
     \node[anchor=north] at (5.3,0.5) {lawn cell};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.46\textwidth}
   \caption{The three distances of the proof of~(i). A point $Q$ of the outline
-    at the moment $t$ (red line) is near a tested point $Q'$; $Q'$ moves little
-    until the sample $t_*$ (blue, dashed: the outline at this sample), where it
-    is in a lawn cell, near the centre $Z$ of this cell. Not to scale.}
+    at the moment $t$ (red line) is near a tested point $Q_{\mathrm t}$;
+    $Q_{\mathrm t}$ moves little until the sample $t_*$ (blue, dashed: the
+    outline at this sample), where it is in a lawn cell, near the centre $Z$ of
+    this cell. Not to scale.}
   \label{fig:threedist}
   \end{minipage}
 \end{figure}
 
   \emph{(i)} Let $Q$ be a point of one of the outlines, and let $t$ be a
   moment. On the side of the outline that contains $Q$, the tested points are
-  at most $h$ apart and include both ends, so one of them, $Q'$, is at most
-  $h/2$ from $Q$; the mower is rigid, so $|Q(t) - Q'(t)| \le h/2$. Let $t_*$
-  be the sample nearest to $t$ in distance driven. Steps~4 and~5 of the proof
-  of Proposition~\ref{prop:step}, with $\rho_{\mathrm{body}}$ in place of
-  $\rho_{\mathrm{tip}}$ in the bound of the speed, give
+  at most $h$ apart and include both ends, so one of them, $Q_{\mathrm t}$, is
+  at most $h/2$ from $Q$; the mower is rigid, so $|Q(t) - Q_{\mathrm t}(t)| \le
+  h/2$. Let $t_*$ be the sample nearest to $t$ in distance driven. Steps~4 and~5
+  of the proof of Proposition~\ref{prop:step}, with $\rho_{\mathrm{body}}$ in
+  place of $\rho_{\mathrm{tip}}$ in the bound of the speed, give
   \[
-    |Q'(t) - Q'(t_*)|
+    |Q_{\mathrm t}(t) - Q_{\mathrm t}(t_*)|
     \le \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin} \cdot \frac{\Delta s}2
     = \frac h4\,
       \frac{\Rmin + \rho_{\mathrm{body}}}{\Rmin + \rho_{\mathrm{tip}}} .
   \]
-  No collision is reported at the sample $t_*$, so $Q'(t_*)$ is in a lawn
-  cell. The centre $Z$ of this cell is a point of the lawn
+  No collision is reported at the sample $t_*$, so $Q_{\mathrm t}(t_*)$ is in a
+  lawn cell. The centre $Z$ of this cell is a point of the lawn
   (Definition~\ref{def:raster}), and a point of a square of side $h$ is at
-  most half a diagonal from its centre: $|Q'(t_*) - Z| \le h/\sqrt2$. By the
-  triangle inequality (Proposition~\ref{prop:mtriangle}~(ii)), used twice,
+  most half a diagonal from its centre: $|Q_{\mathrm t}(t_*) - Z| \le h/\sqrt2$.
+  By the triangle inequality (Proposition~\ref{prop:mtriangle}~(ii)), used
+  twice,
   \[
-    |Q(t) - Z| \le |Q(t) - Q'(t)| + |Q'(t) - Q'(t_*)| + |Q'(t_*) - Z|
-    \le \varepsilon_{\mathrm{col}} .
+    |Q(t) - Z| \le |Q(t) - Q_{\mathrm t}(t)| + |Q_{\mathrm t}(t) - Q_{\mathrm
+    t}(t_*)| + |Q_{\mathrm t}(t_*) - Z| \le \varepsilon_{\mathrm{col}} .
   \]
 
   \emph{(ii)} Suppose that no collision is reported. Let $Q$ be the point of
@@ -1336,9 +1340,9 @@ hand.
   one end of the lawn to the other, $P$ drives $20 - 2r = 20 - \cnum{mhdisc} =
   \SI{\cnum{mhpass}}{\metre}$ on each: in all, $\cnum{mhn} \times
   \cnum{mhpass} = \SI{\cnum{mhstraight}}{\metre}$. These passes cut everything
-  but \SI{\cnum{mhuncut}}{\metre\squared} at their ends, where the discs are round.
-  If the blades are engaged on the passes only, $n = \cnum{mhn}$ and the bound
-  is
+  but \SI{\cnum{mhuncut}}{\metre\squared} at their ends, where the discs are
+  round. If the blades are engaged on the passes only, $n = \cnum{mhn}$ and the
+  bound is
   \[
     \frac{\cnum{rectA} - \cnum{mhn} \times \cnum{hlaK}}{\cnum{weff}} =
     \SI{\cnum{mhboundn}}{\metre} .
@@ -1373,9 +1377,9 @@ had not been before, and never over the border. A single straight pass breaks
 the first condition; a neighbouring pass that overlaps, or a turn over cut
 grass, breaks the second. The theorem does not say whether some path meets all
 these conditions, nor how long the shortest path is. It says that no path is
-shorter than the bound, which is what we need to judge a plan: a cleverer planner
-that cuts the whole lawn, with the blades engaged once, saves at most $\cnum{mhtotal}
-- \cnum{lbound} = \SI{\cnum{mhdiff}}{\metre}$ on the plan of
+shorter than the bound, which is what we need to judge a plan: a cleverer
+planner that cuts the whole lawn, with the blades engaged once, saves at most
+$\cnum{mhtotal} - \cnum{lbound} = \SI{\cnum{mhdiff}}{\metre}$ on the plan of
 Example~\ref{ex:boundhand}.
 
 For a symmetric deck, $w_{\max} = \weff(\kmax)$. What if the deck is not

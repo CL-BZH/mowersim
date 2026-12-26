@@ -566,12 +566,11 @@ of the $n$ vertices, as seen from $X$, are excluded.
   $P$, outside, in $P$, and outside.
 
   Parametrise the ray as $Y(\tau) = X + \tau\,\bm e$, $\tau \ge 0$, with
-  $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}, and
-  the aside
-  below), $\R^2 \setminus \partial P$ has two components
-  (Definition~\ref{def:mcomponent}), the polygon $P$ itself (bounded) and
-  the outside $E$ (unbounded), and $\partial P$ is the boundary of each
-  (Definition~\ref{def:polygon}).
+  $|\bm e| = 1$. By the Jordan curve theorem (Theorem~\ref{thm:mjordan}; see
+  also the aside ``The Jordan curve theorem'' in this section), $\R^2 \setminus
+  \partial P$ has two components (Definition~\ref{def:mcomponent}), the polygon
+  $P$ itself (bounded) and the outside $\mathcal E$ (unbounded), and $\partial
+  P$ is the boundary of each (Definition~\ref{def:polygon}).
 
   \emph{Step 1: the crossings are finitely many.} If the ray contained a
   whole edge, it would contain the two ends of that edge, which are
@@ -635,16 +634,16 @@ of the $n$ vertices, as seen from $X$, are excluded.
     \node at (1.05,0.6) {$B^-$};
     \node[green!40!black, right=1pt] at (70:1.9) {$S$};
     \node[green!40!black] at (-2.1,-0.9) {$P$};
-    \node at (2.1,-1.1) {$E$};
+    \node at (2.1,-1.1) {$\mathcal E$};
   \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.51\textwidth}
   \caption{Step~2: the ray (blue) crosses the edge $S$ at $Y_j$. The disc $B$
     (dashed), of radius $\rho_j$, reaches the nearest of the other edges but
     does not meet them, so $S$ cuts $B$ into two half-discs. One of them, $B^+$
-    (blue), is in $P$ (green), the other, $B^-$ (orange), in the outside $E$.
-    The point $Y_j^-$ of the ray, before the crossing, and the point $Y_j^+$,
-    after it, are in different half-discs.}
+    (blue), is in $P$ (green), the other, $B^-$ (orange), in the outside
+    $\mathcal E$. The point $Y_j^-$ of the ray, before the crossing, and the
+    point $Y_j^+$, after it, are in different half-discs.}
   \label{fig:crosschange}
   \end{minipage}
 \end{figure}
@@ -654,12 +653,12 @@ of the $n$ vertices, as seen from $X$, are excluded.
   not meet $\partial P$; so each lies in one component
   (Proposition~\ref{prop:mcomponents}~(i)). Suppose that both lie in $P$.
   Then every point of $B$ is in $P$ or on $S$, and $B$ contains no point of
-  $E$; so $\operatorname{dist}(Y_j, E) \ge \rho_j > 0$, and $Y_j$ is not on
-  the boundary of $E$ (Definition~\ref{def:mboundary}). But $Y_j \in \partial
-  P$, and $\partial P$ is the boundary of $E$: a contradiction. If both lie
-  in $E$, then $\operatorname{dist}(Y_j, P) \ge \rho_j > 0$, and $Y_j$ is not
-  on the boundary of $P$: again a contradiction. So one half-disc lies in $P$
-  and the other in $E$.
+  $\mathcal E$; so $\operatorname{dist}(Y_j, \mathcal E) \ge \rho_j > 0$, and
+  $Y_j$ is not on the boundary of $\mathcal E$ (Definition~\ref{def:mboundary}).
+  But $Y_j \in \partial P$, and $\partial P$ is the boundary of $\mathcal E$: a
+  contradiction. If both lie in $\mathcal E$, then $\operatorname{dist}(Y_j, P)
+  \ge \rho_j > 0$, and $Y_j$ is not on the boundary of $P$: again a
+  contradiction. So one half-disc lies in $P$ and the other in $\mathcal E$.
 
   \emph{2c. The ray goes from one half-disc to the other.} Take a point of
   the ray just before $Y_j$ and one just after:
@@ -689,7 +688,7 @@ of the $n$ vertices, as seen from $X$, are excluded.
   P$ lies in one
   component
   (Proposition~\ref{prop:mcomponents}~(i)). Hence $Y(\mathcal J)$ lies in $P$
-  or in $E$.
+  or in $\mathcal E$.
 
   \emph{Step 4: far out, the ray is outside.} Since $\partial P$ is bounded, it
   lies
@@ -697,23 +696,23 @@ of the $n$ vertices, as seen from $X$, are excluded.
   is connected (Proposition~\ref{prop:mcomponents}~(iii)), unbounded and
   disjoint from $\partial P$. Since it is connected,
   it lies in one component, and since it is unbounded, that component is
-  $E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
-  \notin D$, and therefore $Y(\tau) \in E$.
+  $\mathcal E$. For $\tau > \rho$, $|Y(\tau) - X| = \tau > \rho$, so $Y(\tau)
+  \notin D$, and therefore $Y(\tau) \in \mathcal E$.
 
   \emph{Conclusion when $m = 0$.} The ray does not meet $\partial P$, so $Y([0,
   \infty))$ lies in one component, by Step 3 with $\mathcal J = [0, \infty)$. By
-  Step 4 it contains points of $E$, so it lies in $E$. Hence $X = Y(0) \in
-  E$: $X$ is outside, and the number of crossings, $0$, is even, as the
-  rule states.
+  Step 4 it contains points of $\mathcal E$, so it lies in $\mathcal E$. Hence
+  $X = Y(0) \in \mathcal E$: $X$ is outside, and the number of crossings, $0$,
+  is even, as the rule states.
 
   \emph{Conclusion when $m \ge 1$.} Write $\mathcal J_0 = [0, \tau_1)$,
   $\mathcal J_j =
   (\tau_j, \tau_{j+1})$ for $1 \le j < m$, and $\mathcal J_m = (\tau_m,
   \infty)$.
   By Step 3, $Y(\mathcal J_j)$ lies in one component; call it
-  $\mathcal C_j \in \{P, E\}$. For $1 \le j \le m$, by Step 2 the point
-  $Y_j^-$ is in $Y(\mathcal J_{j-1})$ and $Y_j^+$ in $Y(\mathcal J_j)$, and
-  they are in
+  $\mathcal C_j \in \{P, \mathcal E\}$. For $1 \le j \le m$, by Step 2
+  the point $Y_j^-$ is in $Y(\mathcal J_{j-1})$ and $Y_j^+$ in $Y(\mathcal
+  J_j)$, and they are in
   different components: $\mathcal C_j \ne \mathcal C_{j-1}$. There are only
   two components, so $\mathcal C_j$ is the other one than $\mathcal
   C_{j-1}$, and by induction on $j$,
@@ -721,15 +720,15 @@ of the $n$ vertices, as seen from $X$, are excluded.
     \mathcal C_j = \mathcal C_0 \ \text{if $j$ is even}, \qquad
     \mathcal C_j \ne \mathcal C_0 \ \text{if $j$ is odd}.
   \]
-  By Step 4, $Y(\tau) \in E$ for $\tau$ large, and such $\tau$ are in
-  $\mathcal J_m$, so $\mathcal C_m = E$. Finally $X = Y(0) \in Y(\mathcal
-  J_0)$, so $X \in
+  By Step 4, $Y(\tau) \in \mathcal E$ for $\tau$ large, and such $\tau$ are in
+  $\mathcal J_m$, so $\mathcal C_m = \mathcal E$. Finally $X = Y(0) \in
+  Y(\mathcal J_0)$, so $X \in
   \mathcal C_0$:
   \begin{itemize}
-    \item if $m$ is even, $\mathcal C_0 = \mathcal C_m = E$, and $X$ is
+    \item if $m$ is even, $\mathcal C_0 = \mathcal C_m = \mathcal E$, and $X$ is
       outside;
-    \item if $m$ is odd, $\mathcal C_0 \ne \mathcal C_m = E$, so $\mathcal
-      C_0 = P$, and $X$ is in $P$. \qedhere
+    \item if $m$ is odd, $\mathcal C_0 \ne \mathcal C_m = \mathcal E$, so
+      $\mathcal C_0 = P$, and $X$ is in $P$. \qedhere
   \end{itemize}
 \end{proof}
 
@@ -792,7 +791,7 @@ in~(d), where an edge lies on the ray.
         \draw[ray] (0,0) -- (3.3,0);
         \draw[low] (0,-0.3) -- (3.3,-0.3);
         \fill (0,0) circle (0.055) node[above] {$X$};
-        \fill (0,-0.3) circle (0.055) node[below] {$X'$};
+        \fill (0,-0.3) circle (0.055) node[below] {$X_\varepsilon$};
       \end{scope}
     }
     \begin{scope}
@@ -822,8 +821,9 @@ in~(d), where an edge lies on the ray.
   \end{tikzpicture}
   \caption{A horizontal ray (blue) from a point $X$ through a vertex. The edges
     that the convention counts, with one end on the ray or above and the other
-    strictly below, are red; the others are green. The dashed ray, a little
-    lower, passes through no vertex and crosses exactly the red edges.}
+    strictly below, are red; the others are green. The dashed ray starts at
+    $X_\varepsilon$, a little lower; it passes through no vertex and crosses
+    exactly the red edges.}
   \label{fig:rayvertex}
 \end{figure}
 
@@ -853,12 +853,13 @@ in~(d), where an edge lies on the ray.
     \text{no vertex has its second coordinate in } [y_X - \varepsilon, y_X) :
   \]
   a vertex $V_i$ lower than $X$ has $y_i < y_X - \varepsilon$.
-  Let $X' = (x_X, y_X - \varepsilon)$. The points of the segment $[X, X']$ are
-  at most $\varepsilon$ away from $X$, so this segment does not meet
-  $\partial P$. The segment is convex, hence connected
+  Let $X_\varepsilon = (x_X, y_X - \varepsilon)$. The points of the segment $[X,
+  X_\varepsilon]$ are at most $\varepsilon$ away from $X$, so this segment does
+  not meet $\partial P$. The segment is convex, hence connected
   (Theorem~\ref{thm:mconnected}~(iv)); thus, by
-  Proposition~\ref{prop:mcomponents}~(i), $X$ and $X'$ are in the same component
-  of $\R^2 \setminus \partial P$: $X \in P$ if and only if $X' \in P$.
+  Proposition~\ref{prop:mcomponents}~(i), $X$ and $X_\varepsilon$ are in the
+  same component of $\R^2 \setminus \partial P$: $X \in P$ if and only if
+  $X_\varepsilon \in P$.
 
   \emph{Step 2: the lower line meets the straddling edges and no other.} By the
   choice of $\varepsilon$, the second coordinate of each vertex is either at
@@ -872,17 +873,18 @@ in~(d), where an edge lies on the ray.
   edge. For each height $y \in [y_X - \varepsilon, y_X]$, $S$ has exactly one
   point at the height $y$, and the first coordinate $x_S(y)$ of this point is an
   affine function of $y$. The number $x_S(y) - x_X$ is not $0$: otherwise the
-  point $(x_X, y)$ of $[X, X']$ would be on $S$, hence on $\partial P$, against
-  Step~1. The function $x_S - x_X$ is continuous and never $0$ on an interval;
-  therefore, by the intermediate value theorem
+  point $(x_X, y)$ of $[X, X_\varepsilon]$ would be on $S$, hence on $\partial
+  P$, against Step~1. The function $x_S - x_X$ is continuous and never $0$ on an
+  interval; therefore, by the intermediate value theorem
   (Theorem~\ref{thm:mconnected}~(ii)), its sign is constant. So $S$ is on the
-  right of $X$ at the height $y_X$ if and only if $S$ is on the right of $X'$ at
-  the height $y_X - \varepsilon$.
+  right of $X$ at the height $y_X$ if and only if $S$ is on the right of
+  $X_\varepsilon$ at the height $y_X - \varepsilon$.
 
   \emph{Conclusion.} By Steps~2 and~3, the edges counted in the statement are
-  those that the horizontal ray from $X'$ to the right crosses. This ray passes
-  through no vertex; hence, by Proposition~\ref{prop:crossing}, their number is
-  odd if and only if $X' \in P$, that is, by Step~1, if and only if $X \in P$.
+  those that the horizontal ray from $X_\varepsilon$ to the right crosses. This
+  ray passes through no vertex; hence, by Proposition~\ref{prop:crossing}, their
+  number is odd if and only if $X_\varepsilon \in P$, that is, by Step~1, if and
+  only if $X \in P$.
 \end{proof}
 
 For the point $X_3$ of Figure~\ref{fig:crossing}, the horizontal edge on the
@@ -977,30 +979,30 @@ For a simple polygon, this does not happen.
   other edges. By Steps~2a and~2b of the proof of
   Proposition~\ref{prop:crossing}, the line of $S$ cuts the open disc of centre
   $Y$ and radius $\operatorname{dist}(Y, F) > 0$ into two half-discs, one in $P$
-  and the other in the outside $E$. We say that $P$ is on the left at $Y$ if the
-  half-disc on the left of the walker is the one in $P$.
+  and the other in the outside $\mathcal E$. We say that $P$ is on the left at
+  $Y$ if the half-disc on the left of the walker is the one in $P$.
 
-  \emph{Step 1: the side is the same at all the points of an edge.} Let $Y$ and
-  $Y'$ be two points of $S$, not vertices (Figure~\ref{fig:polygonside}, a). The
-  edge $S$ meets the other edges only at its ends, so the segment $[Y, Y']$ does
-  not meet $F$. The function $\operatorname{dist}(\cdot, F)$ is continuous
-  (Proposition~\ref{prop:mcontfns}~(i)), and positive on this segment by
-  Proposition~\ref{prop:mdiscs}~(iv), since $F$ is closed. The segment is
+  \emph{Step 1: the side is the same at all the points of an edge.} Let $Y_1$
+  and $Y_2$ be two points of $S$, not vertices (Figure~\ref{fig:polygonside},
+  a). The edge $S$ meets the other edges only at its ends, so the segment $[Y_1,
+  Y_2]$ does not meet $F$. The function $\operatorname{dist}(\cdot, F)$ is
+  continuous (Proposition~\ref{prop:mcontfns}~(i)), and positive on this segment
+  by Proposition~\ref{prop:mdiscs}~(iv), since $F$ is closed. The segment is
   compact; therefore, by Theorem~\ref{thm:mextreme}, this function has a
-  smallest value $\delta > 0$ on $[Y, Y']$. Let $\mathcal R$ be the open
-  rectangle on the left of $S$ with the side $[Y, Y']$ and the width $\delta$. A
-  point of $\mathcal R$ is not on the line of $S$, and is at a distance less
-  than $\delta$ from a point of $[Y, Y']$, whereas the points of $F$ are at a
-  distance of at least $\delta$ from all the points of $[Y, Y']$. Hence
-  $\mathcal R$ does not meet $\partial P$. Since $\mathcal R$ is convex, hence
-  connected (Theorem~\ref{thm:mconnected}~(iv)), $\mathcal R$ lies in one
-  component of $\R^2 \setminus \partial P$
+  smallest value $\delta > 0$ on $[Y_1, Y_2]$. Let $\mathcal R$ be the open
+  rectangle on the left of $S$ with the side $[Y_1, Y_2]$ and the width
+  $\delta$. A point of $\mathcal R$ is not on the line of $S$, and is at a
+  distance less than $\delta$ from a point of $[Y_1, Y_2]$, whereas the points
+  of $F$ are at a distance of at least $\delta$ from all the points of $[Y_1,
+  Y_2]$. Hence $\mathcal R$ does not meet $\partial P$. Since $\mathcal R$ is
+  convex, hence connected (Theorem~\ref{thm:mconnected}~(iv)), $\mathcal R$ lies
+  in one component of $\R^2 \setminus \partial P$
   (Proposition~\ref{prop:mcomponents}~(i)). The points of
-  $\mathcal R$ close to $Y$ are in the left half-disc at $Y$, and those close to
-  $Y'$ in the left half-disc at $Y'$. So both half-discs have points in
-  $\mathcal R$, and each lies in one component; thus both lie in the same
-  component as $\mathcal R$. Therefore $P$ is on the left at $Y$ if and only if
-  $P$ is on the left at $Y'$.
+  $\mathcal R$ close to $Y_1$ are in the left half-disc at $Y_1$, and those
+  close to $Y_2$ in the left half-disc at $Y_2$. So both half-discs have points
+  in $\mathcal R$, and each lies in one component; thus both lie in the same
+  component as $\mathcal R$. Therefore $P$ is on the left at $Y_1$ if and only
+  if $P$ is on the left at $Y_2$.
 
 \begin{figure}[H]
   \begin{minipage}[c]{0.5\textwidth}
@@ -1010,20 +1012,20 @@ For a simple polygon, this does not happen.
     \fill[blue!25] (0.6,0) rectangle (2.7,0.75);
     \draw[blue!70!black, dashed] (0.6,0) -- (0.6,0.75) -- (2.7,0.75) --
       (2.7,0);
-    % the radius of a half-disc, dist(Y, F), is at least the width 0.75 of R
+    % the radius of a half-disc, dist(Y_1, F), is at least the width 0.75 of R
     \draw[orange!80!black] (1.4,0) arc[start angle=0, end angle=180,
       radius=0.8];
     \draw[orange!80!black] (3.6,0) arc[start angle=0, end angle=180,
       radius=0.9];
     \draw[thick, green!40!black] (-0.3,0) -- (3.7,0);
     \draw[->, thick, green!40!black] (-0.3,0) -- (1.85,0);
-    \fill (0.6,0) circle (0.05) node[below] {$Y$};
-    \fill (2.7,0) circle (0.05) node[below] {$Y'$};
+    \fill (0.6,0) circle (0.05) node[below] {$Y_1$};
+    \fill (2.7,0) circle (0.05) node[below] {$Y_2$};
     \node[blue!60!black] at (1.65,0.38) {$\mathcal R$};
     \node[green!40!black, below] at (3.45,0) {$S$};
     \node[green!40!black] at (3.4,1.3) {$P$};
     \node at (1.7,-0.95) {(a)};
-    % (b) at a vertex: arriving along S, leaving along S'
+    % (b) at a vertex: arriving along S, leaving along S_+
     \begin{scope}[xshift=5.9cm, yshift=0.35cm]
       \fill[green!15] (0,0) -- (180:1.55) arc[start angle=180, end angle=60,
         radius=1.55] -- cycle;
@@ -1036,7 +1038,7 @@ For a simple polygon, this does not happen.
       \fill (0,0) circle (0.05) node[below right=-1pt] {$V$};
       \node[blue!60!black] at (118:0.6) {$\Sigma$};
       \node[green!40!black, below] at (180:1.4) {$S$};
-      \node[green!40!black, right] at (60:1.4) {$S'$};
+      \node[green!40!black, right] at (60:1.4) {$S_+$};
       \node[green!40!black] at (128:1.25) {$P$};
       \node at (0,-1.3) {(b)};
     \end{scope}
@@ -1045,45 +1047,46 @@ For a simple polygon, this does not happen.
   \begin{minipage}[c]{0.43\textwidth}
   \caption{The side of the polygon $P$ (green) along $\partial P$, walked in the
     direction of the arrows. (a) The rectangle $\mathcal R$ (blue) lies on the
-    left of the edge $S$ and has points in the left half-discs at $Y$ and at
-    $Y'$ (orange), whose radii are at least the width $\delta$ of $\mathcal
+    left of the edge $S$ and has points in the left half-discs at $Y_1$ and at
+    $Y_2$ (orange), whose radii are at least the width $\delta$ of $\mathcal
     R$. (b) At the vertex $V$, the sector $\Sigma$ (blue) is on the
     left of the edge $S$ by which the walker arrives and on the left of the edge
-    $S'$ by which the walker leaves.}
+    $S_+$ by which the walker leaves.}
   \label{fig:polygonside}
   \end{minipage}
 \end{figure}
 
   \emph{Step 2: the side is the same before and after a vertex.} Let $V$ be a
-  vertex, $S$ the edge by which the walker arrives at $V$ and $S'$ the edge by
+  vertex, $S$ the edge by which the walker arrives at $V$ and $S_+$ the edge by
   which the walker leaves (Figure~\ref{fig:polygonside}, b). Since $P$ is
   simple, $V$ is on no other edge. The union of the other edges is closed;
   therefore, by Proposition~\ref{prop:mdiscs}~(iv), an open disc $B$ of centre
   $V$ does not meet them. We take $B$ of a radius smaller than the lengths of
-  $S$ and $S'$. Then $B \cap \partial P$ is made of two radii of $B$, one on $S$
-  and one on $S'$, which are different since $S$ and $S'$ meet only at $V$. The
-  two radii cut $B$ into two open sectors. Two points of a sector are joined, in
-  this sector, by a radial segment and an arc of centre $V$; hence each sector
-  is connected (Theorem~\ref{thm:mconnected}~(iv)), does not meet $\partial P$,
-  and lies in one component (Proposition~\ref{prop:mcomponents}~(i)).
+  $S$ and $S_+$. Then $B \cap \partial P$ is made of two radii of $B$, one on
+  $S$ and one on $S_+$, which are different since $S$ and $S_+$ meet only at
+  $V$. The two radii cut $B$ into two open sectors. Two points of a sector are
+  joined, in this sector, by a radial segment and an arc of centre $V$; hence
+  each sector is connected (Theorem~\ref{thm:mconnected}~(iv)), does not meet
+  $\partial P$, and lies in one component
+  (Proposition~\ref{prop:mcomponents}~(i)).
 
   Let $\Sigma$ be the sector that a radius sweeps when it turns clockwise from
-  the radius on $S$ to the radius on $S'$. The sweep starts and ends on the left
-  of the walker:
+  the radius on $S$ to the radius on $S_+$. The sweep starts and ends on the
+  left of the walker:
   \begin{itemize}
     \item \emph{On arriving.} The radius on $S$ goes from $V$ backwards, against
       the walker's direction. A clockwise turn brings a vector that points
       backwards first to the left, then forward. So the sweep starts on the left
       of $S$: the points of $B$ close to $S$ and on its left are in $\Sigma$.
-    \item \emph{On leaving.} The radius on $S'$ goes from $V$ forward, in the
+    \item \emph{On leaving.} The radius on $S_+$ goes from $V$ forward, in the
       walker's direction. A clockwise turn that ends forward comes from the
-      left. So the sweep ends on the left of $S'$: the points of $B$ close to
-      $S'$ and on its left are in $\Sigma$.
+      left. So the sweep ends on the left of $S_+$: the points of $B$ close to
+      $S_+$ and on its left are in $\Sigma$.
   \end{itemize}
-  So the left half-discs at the points of $S$ and of $S'$ close
+  So the left half-discs at the points of $S$ and of $S_+$ close
   to $V$ have points in $\Sigma$, and lie in the same component as $\Sigma$.
   Therefore $P$ is on the left at the points of $S$ close to $V$ if and only if
-  $P$ is on the left at the points of $S'$ close to $V$.
+  $P$ is on the left at the points of $S_+$ close to $V$.
 
   \emph{Conclusion.} By Step~1 the side is constant along each edge, and by
   Step~2 it is the same on two consecutive edges; hence the side is the same
@@ -1377,30 +1380,30 @@ Figure~\ref{fig:lens}.
     \fill (0,0) circle (0.03) node[left] {$O_1$};
     \fill (\d,0) circle (0.03) node[right] {$O_2$};
     \fill (\d/2,0) circle (0.03) node[above right=-1pt] {$M$};
-    \fill (\d/2,\h) circle (0.03) node[above] {$I$};
-    \fill (\d/2,-\h) circle (0.03) node[below] {$I'$};
+    \fill (\d/2,\h) circle (0.03) node[above] {$I_1$};
+    \fill (\d/2,-\h) circle (0.03) node[below] {$I_2$};
     \draw[<->] (0,-0.25) -- (\d/2,-0.25);
   \end{tikzpicture}
   \caption{The overlap of two discs of radius $r$ whose centres $O_1$ and
     $O_2$ are $c$ apart (drawn with $c = 1.2\,r$; for the blades of the default
     mower,
-    $c = \cnum{lcr}\,r$ and the lens is much thinner). The circles cross at $I$
-    and $I'$; the chord $II'$ meets $O_1O_2$ at its midpoint $M$ and cuts
-    the lens (green) into two equal circular segments. The segment on the
-    right of the chord is the sector $O_1II'$ of angle $2\alpha$ (the
-    triangle and the right half of the lens) minus the triangle $O_1II'$
-    (orange, drawn transparent so that the lens shows through), with
-    $\cos\alpha = (c/2)/r$.}
+    $c = \cnum{lcr}\,r$ and the lens is much thinner). The circles cross at
+    $I_1$ and $I_2$; the chord $I_1I_2$ meets $O_1O_2$ at its midpoint $M$ and
+    cuts the lens (green) into two equal circular segments. The segment on the
+    right of the chord is the sector $O_1I_1I_2$ of angle $2\alpha$ (the
+    triangle and the right half of the lens) minus the triangle $O_1I_1I_2$
+    (orange, drawn transparent so that the lens shows through), with $\cos\alpha
+    = (c/2)/r$.}
   \label{fig:lens}
 \end{figure}
 
 \begin{proof}
-  Let $O_1$ and $O_2$ be the centres, and $I$ and $I'$ the two points where
+  Let $O_1$ and $O_2$ be the centres, and $I_1$ and $I_2$ the two points where
   the circles cross. Both are at distance $r$ from $O_1$ and from $O_2$, so
-  they lie on the perpendicular bisector of $O_1O_2$: the chord $II'$ is
+  they lie on the perpendicular bisector of $O_1O_2$: the chord $I_1I_2$ is
   perpendicular to $O_1O_2$ and meets it at its midpoint $M$, at distance
   $c/2$ from each centre. The chord cuts the lens into two circular
-  segments, which are equal: the reflection in the line $II'$ (the
+  segments, which are equal: the reflection in the line $I_1I_2$ (the
   perpendicular bisector of $O_1O_2$) exchanges the two discs, hence the two
   segments. They are the part of the disc of centre $O_1$ beyond
   the chord, on the side of $O_2$, and the part of the disc of centre $O_2$
@@ -1408,26 +1411,26 @@ Figure~\ref{fig:lens}.
   nearer to $O_2$ than to $O_1$, so if this point is in the disc of centre
   $O_1$, it is in the other disc too, hence in the lens.
 
-  The first segment is the sector $O_1II'$ minus the triangle $O_1II'$.
-  In the right triangle $O_1MI$, the hypotenuse has the length $|I - O_1| = r$
-  and the side next to its angle $\alpha$ at $O_1$ the length $|M - O_1| =
+  The first segment is the sector $O_1I_1I_2$ minus the triangle $O_1I_1I_2$.
+  In the right triangle $O_1MI_1$, the hypotenuse has the length $|I_1 - O_1| =
+  r$ and the side next to its angle $\alpha$ at $O_1$ the length $|M - O_1| =
   c/2$, so
   \[
     \cos\alpha = \frac{c/2}{r} = \frac{c}{2r},
     \qquad
-    |I - M| = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
+    |I_1 - M| = \sqrt{r^2 - \frac{c^2}{4}} = \frac12\sqrt{4r^2 - c^2} .
   \]
-  The triangles $O_1MI$ and $O_1MI'$ are mirror images in the line
-  $O_1O_2$, so the angle of $O_1MI'$ at $O_1$ is $\alpha$ too, and the sector
+  The triangles $O_1MI_1$ and $O_1MI_2$ are mirror images in the line
+  $O_1O_2$, so the angle of $O_1MI_2$ at $O_1$ is $\alpha$ too, and the sector
   has
   angle $2\alpha$. A sector of angle $2\alpha$ is the fraction
   $2\alpha/(2\pi)$ of the disc, so its area is
   $\frac{2\alpha}{2\pi}\,\pi r^2 = r^2\alpha$.
-  The triangle has the base $|I' - I| = 2\,|I - M|$ and the height $|M - O_1| =
-  c/2$, so its area
+  The triangle has the base $|I_2 - I_1| = 2\,|I_1 - M|$ and the height $|M -
+  O_1| = c/2$, so its area
   is
   \[
-    \frac12 \times 2\,|I - M| \times \frac c2
+    \frac12 \times 2\,|I_1 - M| \times \frac c2
     = \frac c2 \times \frac12\sqrt{4r^2 - c^2}
     = \frac c4\sqrt{4r^2 - c^2} .
   \]

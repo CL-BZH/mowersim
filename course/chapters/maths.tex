@@ -4121,9 +4121,13 @@ The continuity of the partial derivatives counts too. Let $f(x, y) = x^2 y/(x^2
 + y^2)$, and $f(0, 0) = 0$. This function is $0$ on the two axes, so its two
 partial derivatives at $(0, 0)$ are $0$, and the rule would give the derivative
 $0$ for $x(t) = y(t) = t$ at $t = 0$. But $f(t, t) = t^3/(2t^2) = t/2$ has the
-derivative $1/2$. The rule fails because the partial derivatives of $f$ are not
-continuous at $(0, 0)$: for instance, $\partial f/\partial x = 2xy^3/(x^2 +
-y^2)^2$ is $1/2$ at every point $(t, t)$ with $t \ne 0$, and $0$ at $(0, 0)$.
+derivative $1/2$. The rule fails at the second move of
+Figure~\ref{fig:mchain}~(a), which starts
+at the corner $P_1 = (\Delta t, 0)$. When $u$ tends to $0$, $f(\Delta t, u)/u =
+\Delta t^2/(\Delta t^2 + u^2)$ tends to $1$: the slope at $P_1$ in the direction
+of $\ax y$ is $1$, however small $\Delta t$ is, and not close to the slope $0$
+at
+$P = (0, 0)$. So $\partial f/\partial y$ is not continuous at $(0, 0)$.
 
 Proposition~\ref{prop:feedback} also needs the functions whose second
 derivative is $0$. Their slope does not change, so their graph should be a

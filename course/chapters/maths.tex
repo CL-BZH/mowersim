@@ -3866,10 +3866,12 @@ t), y(t))$ (Figure~\ref{fig:mchain}~(a)):
   f(P_2) - f(P) = \bigl[f(P_1) - f(P)\bigr] + \bigl[f(P_2) - f(P_1)\bigr] .
 \]
 Only $x$ changes in the first bracket. For a small $\Delta x$, this bracket is
-about $\frac{\partial f}{\partial x}\,\Delta x$: the slope of $f$ in the
-direction of $\ax x$, times $\Delta x$. Only $y$ changes in the
-second bracket, which is about $\frac{\partial f}{\partial y}\,\Delta y$.
-Dividing the sum by $\Delta t$ gives the two terms of the chain rule.
+about $\frac{\partial f}{\partial x}\,\Delta x$: the slope of $f$ at $P$ in the
+direction of $\ax x$, times $\Delta x$. Only $y$ changes in the second bracket,
+which is about the slope at $P_1$ in the direction of $\ax y$, times $\Delta y$.
+Since the partial derivatives are continuous, this slope is close to the slope
+$\frac{\partial f}{\partial y}$ at $P$. Dividing the sum by $\Delta t$ gives the
+two terms of the chain rule.
 
 \begin{figure}[H]
   \begin{minipage}[b]{0.37\textwidth}
@@ -3955,9 +3957,10 @@ Dividing the sum by $\Delta t$ gives the two terms of the chain rule.
 
 \emph{On the graph of $f$.} Draw the value $f(x, y)$ as a height above the point
 $(x, y)$ (Figure~\ref{fig:mchain}~(b)). These heights form a surface, the graph
-of $f$. The plane that touches the graph above $P$ is the tangent plane: its
-slope is $\partial f/\partial x$ in the direction of $\ax x$, and $\partial
-f/\partial y$ in the direction of $\ax y$. Along the two moves, this plane
+of $f$. The plane that touches the graph above $P$ is the tangent plane: it has
+the same slopes as $f$ at $P$, $\partial f/\partial x$ in the direction of $\ax
+x$ and $\partial f/\partial y$ in the direction of $\ax y$. Along the two
+moves, this plane
 climbs by $\frac{\partial f}{\partial x}\,\Delta x$, then by $\frac{\partial
 f}{\partial y}\,\Delta y$. The graph climbs by the sum of the two, plus a rest.
 In the example, $x$ goes from $3$ to $3 + 0.8\,\Delta t$, so $x^2$ goes from

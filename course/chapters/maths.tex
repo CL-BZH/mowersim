@@ -3838,23 +3838,141 @@ functions $x(t)$ and $y(t)$, the chain rule is
   \frac{d}{dt} f\bigl(x(t), y(t)\bigr) = \frac{\partial f}{\partial x}\,
     \frac{dx}{dt} + \frac{\partial f}{\partial y}\,\frac{dy}{dt} ,
 \]
-where the partial derivatives are taken at $(x(t), y(t))$
-(Pugh~\cite[Chapter~5, Theorems~8 and~9~(c)]{pugh2015real}). A function of two
+where the partial derivatives are taken at $(x(t), y(t))$. We explain this rule
+on an example, and prove it after the mean value theorem below (see also
+Pugh~\cite[Chapter~5, Theorems~8 and~9~(c)]{pugh2015real}). A function of two
 variables or more with continuous partial derivatives is also continuous
 (\cite[Chapter~5, Theorems~6 and~8]{pugh2015real}).
 
 For example, a mower is at the point $(3, 4)$, in metres, at a distance of
 \SI{5}{\metre} from a tree at $(0, 0)$, and drives at \SI{1}{\metre\per\second}
-in the direction of the $\ax x$ axis: $dx/dt = 1$ and $dy/dt = 0$. How fast does
-its distance $\rho$ to the tree grow? Let $f(x, y) = x^2 + y^2$, so that $\rho^2
-= f(x(t), y(t))$. The two chain rules give
+in the direction of the unit vector $(0.8, 0.6)$: $dx/dt = 0.8$ and $dy/dt =
+0.6$. How fast does its distance $\rho$ to the tree grow? Let $f(x, y) = x^2 +
+y^2$, so that $\rho^2 = f(x(t), y(t))$. The two chain rules give
 \[
   2\rho\,\frac{d\rho}{dt} = \frac{d}{dt} f\bigl(x(t), y(t)\bigr) =
-    2x\,\frac{dx}{dt} + 2y\,\frac{dy}{dt} = 6 \times 1 + 8 \times 0 = 6 ,
+    2x\,\frac{dx}{dt} + 2y\,\frac{dy}{dt} = 6 \times 0.8 + 8 \times 0.6 = 9.6 ,
   \qquad
-  \frac{d\rho}{dt} = \frac{6}{2 \times 5} = 0.6 :
+  \frac{d\rho}{dt} = \frac{9.6}{2 \times 5} = 0.96 :
 \]
-the distance grows by \SI{0.6}{\metre\per\second}.
+the distance grows by \SI{0.96}{\metre\per\second}.
+
+\emph{Why do the two terms add?} During a time $\Delta t$, the mower goes from
+$P = (x(t), y(t))$ to $P_2 = (x(t + \Delta t), y(t + \Delta t))$. Let $\Delta x
+= x(t + \Delta t) - x(t)$ and $\Delta y = y(t + \Delta t) - y(t)$. We replace
+this move by two moves along the axes, through the corner $P_1 = (x(t + \Delta
+t), y(t))$ (Figure~\ref{fig:mchain}~(a)):
+\[
+  f(P_2) - f(P) = \bigl[f(P_1) - f(P)\bigr] + \bigl[f(P_2) - f(P_1)\bigr] .
+\]
+Only $x$ changes in the first bracket. For a small $\Delta x$, this bracket is
+about $\frac{\partial f}{\partial x}\,\Delta x$: the slope of $f$ in the
+direction of $\ax x$, times $\Delta x$. Only $y$ changes in the
+second bracket, which is about $\frac{\partial f}{\partial y}\,\Delta y$.
+Dividing the sum by $\Delta t$ gives the two terms of the chain rule.
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.37\textwidth}
+  \raggedright
+  % P = (3, 4), P_1 = (4.6, 4), P_2 = (4.6, 5.2) : Delta t = 2
+  \begin{tikzpicture}[scale=1.58, >=Stealth, font=\footnotesize]
+    \draw[->] (2.55,3.55) -- (5.1,3.55) node[above=1pt] {$x$};
+    \draw[->] (2.55,3.55) -- (2.55,5.6) node[left] {$y$};
+    \draw[densely dotted] (3,3.55) -- (3,4) (4.6,3.55) -- (4.6,4)
+      (2.55,4) -- (3,4) (2.55,5.2) -- (4.6,5.2);
+    \draw[thick, blue!70!black, ->] (3,4) -- (4.56,5.17);
+    \draw[thick, red!70!black] (3,4) -- (4.6,4)
+      node[midway, below=1pt] {$\Delta x$};
+    \draw[thick, green!40!black] (4.6,4) -- (4.6,5.2)
+      node[midway, right=1pt] {$\Delta y$};
+    \fill (3,4) circle (0.03) (4.6,4) circle (0.03) (4.6,5.2) circle (0.03);
+    \node[above left=-1pt] at (3,4) {$P$};
+    \node[below right=-1pt] at (4.6,4) {$P_1$};
+    \node[above right=-1pt] at (4.6,5.2) {$P_2$};
+    \foreach \x/\t in {3/{x(t)}, 4.6/{x(t + \Delta t)}}
+      \draw (\x,3.58) -- (\x,3.52) node[below] {$\t$};
+    \draw (2.58,4) -- (2.52,4) node[left] {$y(t)$};
+    \draw (2.58,5.2) -- (2.52,5.2) node[left] {$y(t + \Delta t)$};
+    \node at (3.8,2.98) {(a)};
+  \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.62\textwidth}
+  \raggedleft
+  % exact projection of the graph of f = x^2 + y^2, heights from 13 up;
+  % tangent plane at P: 25 + 6 (x - 3) + 8 (y - 4)
+  \begin{tikzpicture}[x={(1.98cm,-0.24cm)}, y={(1.1cm,0.7cm)},
+      z={(0cm,0.108cm)}, >=Stealth, font=\footnotesize]
+    \draw[->] (2.5,3.4,13) -- (5.6,3.4,13) node[below] {$x$};
+    \draw[->] (2.5,3.4,13) -- (2.5,4.4,13) node[right=-1pt] {$y$};
+    \draw[->] (2.5,3.4,13) -- (2.5,3.4,42) node[above] {height $f$};
+    \filldraw[fill=blue!10, fill opacity=0.7, draw=blue!50!black]
+      (2.7,3.75,21.2) -- (5.55,3.75,38.3) -- (5.55,5.45,51.9)
+      -- (2.7,5.45,34.8) -- cycle;
+    \node[blue!60!black, anchor=south east] at (3.35,5.45,38.9)
+      {tangent plane};
+    \draw[thick, blue!70!black, ->] (3,4,13) -- (4.56,5.17,13);
+    \draw[red!70!black] (3,4,13) -- (4.6,4,13);
+    \draw[green!40!black] (4.6,4,13) -- (4.6,5.2,13);
+    \draw[densely dotted] (3,4,13) -- (3,4,25) (4.6,4,13) -- (4.6,4,25)
+      (4.6,5.2,13) -- (4.6,5.2,34.6);
+    \draw[densely dashed, red!70!black] (3,4,25) -- (4.6,4,25);
+    \draw[thick, red!70!black] (3,4,25) -- (4.6,4,34.6);
+    \draw[thick, red!70!black, ->] (4.6,4,25) -- (4.6,4,34.2);
+    \draw[densely dashed, green!40!black] (4.6,4,34.6) -- (4.6,5.2,34.6);
+    \draw[thick, green!40!black] (4.6,4,34.6) -- (4.6,5.2,44.2);
+    \draw[thick, green!40!black, ->] (4.6,5.2,34.6) -- (4.6,5.2,43.8);
+    \draw[thick, orange!90!black] (4.6,5.2,44.2) -- (4.6,5.2,48.2);
+    \draw[very thick, violet, domain=0:2, samples=40]
+      plot ({3 + 0.8*\x}, {4 + 0.6*\x}, {25 + 9.6*\x + \x*\x});
+    \fill (3,4,13) circle (0.05cm) (4.6,4,13) circle (0.05cm)
+      (4.6,5.2,13) circle (0.05cm);
+    \fill (3,4,25) circle (0.05cm) (4.6,4,34.6) circle (0.05cm)
+      (4.6,5.2,44.2) circle (0.05cm);
+    \fill[violet] (4.6,5.2,48.2) circle (0.05cm);
+    \node[below left=-1pt] at (3,4,13) {$P$};
+    \node[below=1pt] at (4.6,4,13) {$P_1$};
+    \node[right=1pt] at (4.6,5.2,13) {$P_2$};
+    \node[red!70!black, right] at (4.6,4,28)
+      {$\frac{\partial f}{\partial x}\Delta x$};
+    \node[green!40!black, right] at (4.6,5.2,38.5)
+      {$\frac{\partial f}{\partial y}\Delta y$};
+    \node[orange!80!black, right] at (4.6,5.2,46.8) {rest};
+    \node[violet, above left=-1pt] at (4.05,4.79,39) {graph of $f$};
+    \node at (3.9,3.4,4) {(b)};
+  \end{tikzpicture}
+  \end{minipage}
+  \caption{The two terms of the chain rule, in the example, for $\Delta t =
+    \SI{2}{\second}$ (the axes do not start at $0$). (a) Seen from above: the
+    move from $P$ to $P_2$ (blue) is replaced by a move along
+    $\ax x$ (red) and a move along $\ax y$ (green). (b) The values of $f$ as
+    heights: above these two moves, the tangent plane climbs first by
+    $\frac{\partial f}{\partial x}\Delta x$ (red arrow), then by
+    $\frac{\partial f}{\partial y}\Delta y$ (green arrow). The graph of $f$
+    above the blue move (violet) ends higher than the plane, by the rest
+    (orange).}
+  \label{fig:mchain}
+\end{figure}
+
+\emph{On the graph of $f$.} Draw the value $f(x, y)$ as a height above the point
+$(x, y)$ (Figure~\ref{fig:mchain}~(b)). These heights form a surface, the graph
+of $f$. The plane that touches the graph above $P$ is the tangent plane: its
+slope is $\partial f/\partial x$ in the direction of $\ax x$, and $\partial
+f/\partial y$ in the direction of $\ax y$. Along the two moves, this plane
+climbs by $\frac{\partial f}{\partial x}\,\Delta x$, then by $\frac{\partial
+f}{\partial y}\,\Delta y$. The graph climbs by the sum of the two, plus a rest.
+In the example, $x$ goes from $3$ to $3 + 0.8\,\Delta t$, so $x^2$ goes from
+$9$ to $9 + 4.8\,\Delta t + 0.64\,\Delta t^2$; and $y$ goes from $4$ to $4 +
+0.6\,\Delta t$, so $y^2$ goes from $16$ to $16 + 4.8\,\Delta t + 0.36\,\Delta
+t^2$. Hence
+\[
+  f(P_2) - f(P) = \underbrace{4.8\,\Delta t}_{\text{along } \ax x}
+  + \underbrace{4.8\,\Delta t}_{\text{along } \ax y}
+  + \underbrace{\Delta t^2}_{\text{rest}} .
+\]
+In \SI{2}{\second}, the plane climbs by $9.6 + 9.6 = 19.2$ and the rest is $4$.
+Divided by $\Delta t$, the climb of the plane is always $9.6$, and the rest is
+$\Delta t$, which tends to $0$: the derivative is $9.6$. The rest
+does not count, because it decreases faster than $\Delta t$.
 
 We also have to go back from the derivative to the function: if a quantity has
 the derivative $0$, does it stay constant? The mean value theorem
@@ -3961,6 +4079,48 @@ The hypotheses count. The function $f(u) = |u|$ on $[-1, 1]$ has $f(1) - f(-1) =
 $f'(u) = \pm 1$ elsewhere. And a function with the value $0$ on $(0, 1)$ and $1$
 on $(2, 3)$ has the derivative $0$ everywhere on $(0, 1) \cup (2, 3)$ without
 being constant: this set is not an interval.
+
+\emph{Proof of the chain rule for two variables.} With the mean value theorem,
+the two brackets of the explanation are no longer ``about'' a product: they are
+equal to one. Let $\Delta t \ne 0$, small enough for the two moves of
+Figure~\ref{fig:mchain}~(a) to stay where $f$ is defined.
+\begin{itemize}
+  \item \emph{First move.} The function $u \mapsto f(u, y(t))$ has the
+    derivative $\frac{\partial f}{\partial x}(u, y(t))$. Hence, by
+    Theorem~\ref{thm:mmeanvalue}, there is $\vartheta_1$ between $x(t)$ and
+    $x(t + \Delta t)$ with $f(P_1) - f(P) = \frac{\partial f}{\partial
+    x}(\vartheta_1, y(t))\,\Delta x$.
+  \item \emph{Second move.} The function $u \mapsto f(x(t + \Delta t), u)$ has
+    the derivative $\frac{\partial f}{\partial y}(x(t + \Delta t), u)$. Hence
+    there is $\vartheta_2$ between $y(t)$ and $y(t + \Delta t)$ with $f(P_2) -
+    f(P_1) = \frac{\partial f}{\partial y}(x(t + \Delta t), \vartheta_2)\,\Delta
+    y$.
+\end{itemize}
+(If $\Delta x = 0$, both sides of the first equality are $0$, and we take
+$\vartheta_1 = x(t)$; if $\Delta y = 0$, we take $\vartheta_2 = y(t)$.) We add
+the two equalities and divide by $\Delta t$:
+\[
+  \frac{f(P_2) - f(P)}{\Delta t} =
+    \frac{\partial f}{\partial x}\bigl(\vartheta_1, y(t)\bigr)\,
+      \frac{\Delta x}{\Delta t} +
+    \frac{\partial f}{\partial y}\bigl(x(t + \Delta t), \vartheta_2\bigr)\,
+      \frac{\Delta y}{\Delta t} .
+\]
+Let $\Delta t$ tend to $0$. The functions $x$ and $y$ are differentiable at $t$,
+hence continuous there, so $x(t + \Delta t)$ tends to $x(t)$ and $y(t + \Delta
+t)$ to $y(t)$. Therefore $\vartheta_1$ tends to $x(t)$ and $\vartheta_2$ to
+$y(t)$: the two points where the partial derivatives are taken tend to $P$.
+Since the partial derivatives are continuous, their values tend to those at $P$.
+Finally, $\Delta x/\Delta t$ tends to $dx/dt$ and $\Delta y/\Delta t$ to
+$dy/dt$. This gives the chain rule.\hfill$\square$
+
+The continuity of the partial derivatives counts too. Let $f(x, y) = x^2 y/(x^2
++ y^2)$, and $f(0, 0) = 0$. This function is $0$ on the two axes, so its two
+partial derivatives at $(0, 0)$ are $0$, and the rule would give the derivative
+$0$ for $x(t) = y(t) = t$ at $t = 0$. But $f(t, t) = t^3/(2t^2) = t/2$ has the
+derivative $1/2$. The rule fails because the partial derivatives of $f$ are not
+continuous at $(0, 0)$: for instance, $\partial f/\partial x = 2xy^3/(x^2 +
+y^2)^2$ is $1/2$ at every point $(t, t)$ with $t \ne 0$, and $0$ at $(0, 0)$.
 
 Proposition~\ref{prop:feedback} also needs the functions whose second
 derivative is $0$. Their slope does not change, so their graph should be a
@@ -4176,7 +4336,7 @@ $\mathcal J$, as $-\sqrt{1 - x^2}$ for the circle. Before the proof, which can
 be skipped at a first reading, here is the question of the mower on the simplest
 curved path that is not a circle.
 
-\begin{example}{The closest point of a parabola}{mparabola}
+\begin{example}[unbreakable]{The closest point of a parabola}{mparabola}
   The path is the parabola of the points $(\tau, \frac12\tau^2)$, and a mower is
   at the point $P = (x, y)$, in metres. Which point of the path is closest to
   $P$?
@@ -4370,6 +4530,17 @@ without a formula for $\tau_\star$: this is what the theorem is for.
   $|\tau_\star(P) - \tau_\star(P_1)| < \varepsilon$. So $\tau_\star$ is
   continuous at $P_1$ (Figure~\ref{fig:msteps45}~(a)).
 
+  \emph{Step 5: the derivative in $x$.} Let $P = (x, y) \in \mathcal U$, and let
+  $P_h = (x + h, y)$ be another point of $\mathcal U$, with $h \ne 0$. Write
+  $\tau = \tau_\star(P)$ and $\tau + k = \tau_\star(P_h)$. Both $\Psi(P, \tau)$
+  and $\Psi(P_h, \tau + k)$ are $0$, so
+  \[
+    0 = \bigl[\Psi(P_h, \tau + k) - \Psi(P, \tau + k)\bigr] + \bigl[\Psi(P, \tau
+      + k) - \Psi(P, \tau)\bigr] .
+  \]
+  Only $x$ changes in the first bracket, and only $\tau$ in the second
+  (Figure~\ref{fig:msteps45}~(b)).
+
 \begin{figure}[H]
   \begin{minipage}[b]{0.49\textwidth}
   \raggedright
@@ -4435,16 +4606,7 @@ without a formula for $\tau_\star$: this is what the theorem is for.
   \label{fig:msteps45}
 \end{figure}
 
-  \emph{Step 5: the derivative in $x$.} Let $P = (x, y) \in \mathcal U$, and let
-  $P_h = (x + h, y)$ be another point of $\mathcal U$, with $h \ne 0$. Write
-  $\tau = \tau_\star(P)$ and $\tau + k = \tau_\star(P_h)$. Both $\Psi(P, \tau)$
-  and $\Psi(P_h, \tau + k)$ are $0$, so
-  \[
-    0 = \bigl[\Psi(P_h, \tau + k) - \Psi(P, \tau + k)\bigr] + \bigl[\Psi(P, \tau
-      + k) - \Psi(P, \tau)\bigr] .
-  \]
-  Only $x$ changes in the first bracket, and only $\tau$ in the second
-  (Figure~\ref{fig:msteps45}~(b)). By the
+  By the
   mean value theorem (Theorem~\ref{thm:mmeanvalue}), applied to each bracket,
   there are $x_h$ between $x$ and $x + h$, and $\tau_h$ between $\tau$ and $\tau
   + k$ ($\tau_h = \tau$ if $k = 0$), such that
@@ -4704,7 +4866,7 @@ says how far from its mean a random number usually is, in the same unit as this
 number. Two numbers are independent when knowing one does not change the
 probabilities of the other.
 
-\begin{example}{Two passes with three possible errors}{mtwopasses}
+\begin{example}[unbreakable]{Two passes with three possible errors}{mtwopasses}
   The lateral errors $\xi_1$ and $\xi_2$ of two neighbouring passes, in
   centimetres and counted positive to the same side, are independent, and each
   is $-1$, $0$ or $1$ with the probabilities $\frac14$, $\frac12$, $\frac14$. An

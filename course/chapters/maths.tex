@@ -3839,10 +3839,11 @@ variables, and two functions $x(t)$ and $y(t)$, the chain rule is
     \frac{dx}{dt} + \frac{\partial f}{\partial y}\,\frac{dy}{dt} ,
 \]
 where the partial derivatives are taken at $(x(t), y(t))$. The rule holds when
-$x$ and $y$ are differentiable at $t$ and $f$ has continuous partial
-derivatives, as in this book. We start with an example; the proof, and what the
-rule really needs, come after the mean value theorem below (see also
-Pugh~\cite[Chapter~5, Theorems~8 and~9~(c)]{pugh2015real}).
+$x$ and $y$ are differentiable at $t$, and $f$ at $(x(t), y(t))$
+(Pugh~\cite[Chapter~5, Theorem~9~(c)]{pugh2015real}). In this book, $f$ always
+has continuous partial derivatives; so $f$ is differentiable, and also
+continuous (\cite[Chapter~5, Theorems~6 and~8]{pugh2015real}). The rule then
+has a simple geometric proof.
 
 For example, a mower is at the point $(3, 4)$, in metres, at a distance of
 \SI{5}{\metre} from a tree at $(0, 0)$, and drives at \SI{1}{\metre\per\second}
@@ -3872,8 +3873,8 @@ But this move starts at $P_1$, not at
 $P$: its slopes are those of $f$ in the direction of $\ax y$ at $P_1$ and all
 along the move. Since $\partial f/\partial y$ is continuous, they are all close
 to its value at $P$ when $\Delta t$ is small, and this bracket is about
-$\frac{\partial f}{\partial y}\,\Delta y$. Dividing the sum by $\Delta t$ gives
-the two terms of the chain rule.
+$\frac{\partial f}{\partial y}\,\Delta y$. Dividing by $\Delta t$ gives the
+rule; the mean value theorem will make this exact.
 
 \begin{figure}[H]
   \begin{minipage}[b]{0.37\textwidth}
@@ -4118,51 +4119,6 @@ $y(t)$: the two points where the partial derivatives are taken tend to $P$.
 Since the partial derivatives are continuous, their values tend to those at $P$.
 Finally, $\Delta x/\Delta t$ tends to $dx/dt$ and $\Delta y/\Delta t$ to
 $dy/dt$. This gives the chain rule.\hfill$\square$
-
-Without this continuity, the rule can fail. Let $f(x, y) = x^2 y/(x^2 + y^2)$,
-and $f(0, 0) = 0$. This function is $0$ on the two axes, so its two partial
-derivatives at $(0, 0)$ are $0$, and the rule would give the derivative $0$ for
-$x(t) = y(t) = t$ at $t = 0$. But $f(t, t) = t^3/(2t^2) = t/2$ has the
-derivative $1/2$. The two moves of Figure~\ref{fig:mchain}~(a) show why. The
-second one starts at the corner $P_1 = (\Delta t, 0)$. When $u$ tends to $0$,
-$f(\Delta t, u)/u = \Delta t^2/(\Delta t^2 + u^2)$ tends to $1$: the slope at
-$P_1$ in the direction of $\ax y$ is $1$, however small $\Delta t$ is, and not
-close to the slope $0$ at $P = (0, 0)$. The corner does not always show the
-failure: for $f(x, y) = xy^2/(x^2 + y^2)$, the slope at $P_1$ is $0$, as at $P$,
-but it is $1/2$ at the end $P_2$ of the second move, and $f(t, t) = t/2$ again.
-
-\emph{What the chain rule needs.} The proof needs the continuity because it goes
-through the corner, and so compares slopes at different points. The chain rule
-itself needs less: $x$ and $y$ are differentiable at $t$, and $f$ is
-\emph{differentiable} at $P$. This means that, for every point $X$ near $P$,
-\[
-  f(X) = f(P) + \frac{\partial f}{\partial x}\,\Delta x +
-    \frac{\partial f}{\partial y}\,\Delta y + \text{rest} ,
-  \qquad \frac{\text{rest}}{|X - P|} \text{ tends to } 0 \text{ when } X
-    \text{ tends to } P ,
-\]
-where $(\Delta x, \Delta y) = X - P$ and the partial derivatives are taken at
-$P$: near $P$, the graph is very close to the tangent plane, in all directions
-at once. Then we go from $P$ to $X = P_2$ in one move, and divide by $\Delta t$.
-The terms with $\Delta x$ and $\Delta y$ give the chain rule. The rest is $0$
-if $P_2 = P$; otherwise we write
-\[
-  \frac{\text{rest}}{\Delta t} = \frac{\text{rest}}{|P_2 - P|} \times
-    \frac{|P_2 - P|}{\Delta t} .
-\]
-The first factor tends to $0$. The second one stays bounded, since its absolute
-value tends to the speed of the point; therefore the product tends to $0$. The
-only slopes in this proof are those at $P$.
-
-A function of two variables or more with continuous partial derivatives is
-differentiable, and therefore continuous (\cite[Chapter~5, Theorems~6
-and~8]{pugh2015real}). But a differentiable function can have partial
-derivatives that are not continuous. Let
-$f(X) = |X|^2 \sin(1/|X|)$, and $f(0, 0) = 0$. At $P = (0, 0)$, the partial
-derivatives are $0$ and the rest is $f(X)$, with $|f(X)|/|X| \le |X|$: this
-function is differentiable at $(0, 0)$, and the chain rule holds there. But for
-$x > 0$, $\frac{\partial f}{\partial x}(x, 0) = 2x \sin(1/x) - \cos(1/x)$ has
-no limit when $x$ tends to $0$.
 
 Proposition~\ref{prop:feedback} also needs the functions whose second
 derivative is $0$. Their slope does not change, so their graph should be a

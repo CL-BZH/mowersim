@@ -4,10 +4,10 @@ Which path should a robot mower follow to cut a whole lawn, if it steers like a
 car? It cannot turn on the spot: its tightest turn has a radius of 1.43 m, but
 the next strip of grass is only 0.92 m away. This repository answers with
 
-* **a course**, [`course/main.pdf`](course/main.pdf), that builds such a path
+* **a course** ([PDF](https://github.com/CL-BZH/mowersim/releases/download/latest/Mowersim_Course.pdf)) that builds such a path
   step by step, from the geometry of the mower to a path that it can follow,
   with the proofs, many drawings and worked examples;
-* **a short version**, [`course/essentials.pdf`](course/essentials.pdf): what to
+* **a short version**, the Essentials ([PDF](https://github.com/CL-BZH/mowersim/releases/download/latest/Mowersim_Essentials.pdf)): what to
   retain from each chapter;
 * **a program**, the Python package `mowersim`, that does what the course
   derives: it plans the path on a lawn given as a polygon with holes (trees,
@@ -142,7 +142,9 @@ latexmk -pdf essentials.tex             # the Essentials volume (after main.tex)
 ```
 
 The Essentials volume reads its numbers and pages from `main.aux`, so build the
-course first.
+course first. On every push to `main` the workflow `.github/workflows/build.yml`
+compiles both volumes and publishes the PDFs linked at the top of this page; it
+also runs the tests.
 
 The numbers that the course quotes are not typed: `tools/course_figures.py`
 writes them, with the figures, to `course/figures/numbers-<group>.tex`, and

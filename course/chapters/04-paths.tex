@@ -196,7 +196,7 @@ turning radii:
 \end{figure}
 
 \begin{proof}
-  Write points as columns, $X = (x, y)^{\mathsf T}$, and $P_0$, $P_g$ for
+  Write $X = (x, y)$ for a point, and $P_0$, $P_g$ for
   the positions of $P$ at the poses $q_0$, $q_g$. The map of
   Figure~\ref{fig:normalise} is
   made of three steps:
@@ -205,44 +205,44 @@ turning radii:
       origin;
     \item the rotation by $-\theta_0$, of matrix
       \[
-        \mathrm{Rot}_{-\theta_0} = \begin{pmatrix} \cos(-\theta_0) &
+        \mathrm{Rot}_{-\theta_0} = \begin{bmatrix} \cos(-\theta_0) &
         -\sin(-\theta_0) \\
-                            \sin(-\theta_0) & \cos(-\theta_0) \end{pmatrix}
-          = \begin{pmatrix} \cos\theta_0 & \sin\theta_0 \\
-                            -\sin\theta_0 & \cos\theta_0 \end{pmatrix} ;
+                            \sin(-\theta_0) & \cos(-\theta_0) \end{bmatrix}
+          = \begin{bmatrix} \cos\theta_0 & \sin\theta_0 \\
+                            -\sin\theta_0 & \cos\theta_0 \end{bmatrix} ;
       \]
     \item the scaling by $1/R$, of matrix
-      $\Lambda = \begin{pmatrix} 1/R & 0 \\ 0 & 1/R \end{pmatrix}$.
+      $\Lambda = \begin{bmatrix} 1/R & 0 \\ 0 & 1/R \end{bmatrix}$.
   \end{itemize}
   So a point $X$ goes to $\Phi(X) = \Lambda\,\mathrm{Rot}_{-\theta_0}\,(X -
   P_0)$. In homogeneous
   coordinates (a third coordinate, equal to $1$, is added to each point, so that
   a translation is the product by a matrix too), this is
   \[
-    \begin{pmatrix} \hat x \\ \hat y \\ 1 \end{pmatrix}
+    \begin{bmatrix} \hat x \\ \hat y \\ 1 \end{bmatrix}
     =
-    \begin{pmatrix} \frac1R & 0 & 0 \\ 0 & \frac1R & 0 \\ 0 & 0 & 1
-    \end{pmatrix}
-    \begin{pmatrix} \cos\theta_0 & \sin\theta_0 & 0 \\
+    \begin{bmatrix} \frac1R & 0 & 0 \\ 0 & \frac1R & 0 \\ 0 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix} \cos\theta_0 & \sin\theta_0 & 0 \\
                     -\sin\theta_0 & \cos\theta_0 & 0 \\ 0 & 0 & 1
-    \end{pmatrix}
-    \begin{pmatrix} 1 & 0 & -x_0 \\ 0 & 1 & -y_0 \\ 0 & 0 & 1
-    \end{pmatrix}
-    \begin{pmatrix} x_g \\ y_g \\ 1 \end{pmatrix} ,
+    \end{bmatrix}
+    \begin{bmatrix} 1 & 0 & -x_0 \\ 0 & 1 & -y_0 \\ 0 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix} x_g \\ y_g \\ 1 \end{bmatrix} ,
   \]
   and multiplying out gives the formulas for $\hat x$ and $\hat y$ of the
   statement; the same product takes $P_0$ to $(0, 0)$.
 
   \emph{Headings.} The heading $\theta$ is the direction of the unit
-  vector $\bu(\theta) = (\cos\theta, \sin\theta)^{\mathsf T}$, and
+  vector $\bu(\theta) = (\cos\theta, \sin\theta)$, and
   \[
-    \mathrm{Rot}_{-\theta_0}\,\bu(\theta)
-    = \begin{pmatrix} \cos\theta_0\cos\theta + \sin\theta_0\sin\theta \\
-                      -\sin\theta_0\cos\theta + \cos\theta_0\sin\theta
-      \end{pmatrix}
-    = \begin{pmatrix} \cos(\theta - \theta_0) \\ \sin(\theta - \theta_0)
-      \end{pmatrix}
-    = \bu(\theta - \theta_0) .
+    \begin{aligned}
+      \mathrm{Rot}_{-\theta_0}\,\bu(\theta)
+      &= (\cos\theta_0\cos\theta + \sin\theta_0\sin\theta,\
+          -\sin\theta_0\cos\theta + \cos\theta_0\sin\theta) \\
+      &= \bigl(\cos(\theta - \theta_0),\ \sin(\theta - \theta_0)\bigr)
+       = \bu(\theta - \theta_0) .
+    \end{aligned}
   \]
   The translation and the scaling do not change directions, so every
   heading decreases by $\theta_0$: $q_0$ gets the heading $0$, and $q_g$
@@ -255,8 +255,7 @@ turning radii:
   says, in vector form and with the curvature $\kappa = d\theta/ds$ ($s$
   the signed distance travelled),
   \[
-    \frac{dP}{dt} = \begin{pmatrix} v\cos\theta \\ v\sin\theta
-    \end{pmatrix} = v\,\bu(\theta) ,
+    \frac{dP}{dt} = (v\cos\theta,\ v\sin\theta) = v\,\bu(\theta) ,
     \qquad
     \frac{d\theta}{dt} = v\,\kappa ,
   \]

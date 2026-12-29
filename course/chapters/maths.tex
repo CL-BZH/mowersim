@@ -5382,11 +5382,11 @@ on large weights. We start with one feature, three examples and no penalty.
   \emph{With matrices.} Put the examples in the rows and the features in the
   columns, with a column of $1$ for the constant $\beta_0$:
   \[
-    \mathsf F = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix} , \quad
-    \bm d = \begin{pmatrix} 30 \\ 35 \\ 70 \end{pmatrix} , \quad
-    \mathsf F^{\mathsf T}\mathsf F = \begin{pmatrix} 3 & 6 \\ 6 & 14
-      \end{pmatrix} , \quad
-    \mathsf F^{\mathsf T}\bm d = \begin{pmatrix} 135 \\ 310 \end{pmatrix} .
+    \mathsf F = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix} , \quad
+    \bm d = (30, 35, 70) , \quad
+    \mathsf F^{\mathsf T}\mathsf F = \begin{bmatrix} 3 & 6 \\ 6 & 14
+      \end{bmatrix} , \quad
+    \mathsf F^{\mathsf T}\bm d = (135, 310) .
   \]
   The predictions are $\mathsf F\bm\beta$, the errors $\bm d - \mathsf
   F\bm\beta$, and the two equations are $\mathsf F^{\mathsf T}\mathsf F\bm\beta
@@ -5394,11 +5394,11 @@ on large weights. We start with one feature, three examples and no penalty.
 
   \smallskip
   \emph{As a projection} (Figure~\ref{fig:mlinefit}~(b))\emph{.} The vectors
-  $\mathsf F\bm\beta$ are the combinations of the two columns of $\mathsf F$:
-  they fill a plane of the space $\R^3$. We look for the vector of this plane
+  $\mathsf F\bm\beta$ are the combinations of the vectors $(1, 1, 1)$ and
+  $(1, 2, 3)$, whose columns form $\mathsf F$: they fill a plane of the space $\R^3$. We look for the vector of this plane
   closest to $\bm d$; it is the foot of the perpendicular from $\bm d$ to the
   plane. So the vector of the errors, $\bm q = (5, -10, 5)$, is perpendicular to
-  the two columns: $5 - 10 + 5 = 0$ and $1 \times 5 + 2 \times (-10) + 3 \times
+  these two vectors: $5 - 10 + 5 = 0$ and $1 \times 5 + 2 \times (-10) + 3 \times
   5 = 0$. These are the two equations again.
 \end{example}
 
@@ -5534,9 +5534,9 @@ features $(1, 1)$ and $(2, 2)$ and the values $2$ and $4$. All the weights with
 $\beta_1 + \beta_2 = 2$ predict both values exactly, $(1, 1)$ as well as $(101,
 -99)$, and
 \[
-  \mathsf F^{\mathsf T}\mathsf F = \begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix}
-    \begin{pmatrix} 1 & 1 \\ 2 & 2 \end{pmatrix} =
-    \begin{pmatrix} 5 & 5 \\ 5 & 5 \end{pmatrix}
+  \mathsf F^{\mathsf T}\mathsf F = \begin{bmatrix} 1 & 2 \\ 1 & 2 \end{bmatrix}
+    \begin{bmatrix} 1 & 1 \\ 2 & 2 \end{bmatrix} =
+    \begin{bmatrix} 5 & 5 \\ 5 & 5 \end{bmatrix}
 \]
 is not invertible. In general this happens when a column of $\mathsf F$ is a
 combination of the others: $\mathsf F\bm\delta = \bm 0$ for some $\bm\delta \ne
